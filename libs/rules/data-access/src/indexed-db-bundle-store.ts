@@ -1,3 +1,5 @@
+import { BundleBody, BundlePath } from '@pioneer/rules/sdk';
+
 import type { BundleStore, StoredKey } from './bundle-store';
 
 const DATABASE = 'pioneer-content';
@@ -61,38 +63,49 @@ export class IndexedDbBundleStore implements BundleStore {
     this.#factory = factory;
   }
 
-  public readonly read = async (key: StoredKey): Promise<unknown> => {
+  public readonly read = async (key: StoredKey): Promise<BundleBody | undefined> => {
     const store = await this.#store('readonly');
-    return settled<unknown>(store.get(key));
+    const body = BundleBody.safeParse(await settled(store.get(key)));
+
+    return body.success ? body.data : undefined;
   };
 
-  public readonly write = async (key: StoredKey, body: unknown): Promise<void> => {
+  public readonly write = async (key: StoredKey, body: BundleBody): Promise<void> => {
     const store = await this.#store('readwrite');
     store.put(body, key);
     await committed(store.transaction);
   };
 
-  public readonly keys = async (): Promise<readonly StoredKey[]> => {
+  public readonly keys = async (): Promise<ReadonlyArray<StoredKey>> => {
     const store = await this.#store('readonly');
     const keys = await settled(store.getAllKeys());
-    return keys.filter((key): key is StoredKey => typeof key === 'string');
+
+    return keys.flatMap((key) => {
+      const stored = BundlePath.safeParse(key);
+
+      return stored.success ? [stored.data] : [];
+    });
   };
 
-  public readonly remove = async (keys: readonly StoredKey[]): Promise<void> => {
+  public readonly remove = async (keys: ReadonlyArray<StoredKey>): Promise<void> => {
     const store = await this.#store('readwrite');
+
     for (const key of keys) {
       store.delete(key);
     }
+
     await committed(store.transaction);
   };
 
   async #store(mode: IDBTransactionMode): Promise<IDBObjectStore> {
     const database = await this.#open();
+
     return database.transaction(BUNDLES, mode).objectStore(BUNDLES);
   }
 
   async #open(): Promise<IDBDatabase> {
     this.#database ??= this.#upgradeAndOpen();
+
     return this.#database;
   }
 
@@ -101,6 +114,7 @@ export class IndexedDbBundleStore implements BundleStore {
     request.addEventListener('upgradeneeded', () => {
       request.result.createObjectStore(BUNDLES);
     });
+
     try {
       const database = await opened(request);
       // A newer version open in another tab waits on this connection: let it go, and open again on the next use.
@@ -108,6 +122,7 @@ export class IndexedDbBundleStore implements BundleStore {
         database.close();
         this.#database = undefined;
       });
+
       return database;
     } catch (error) {
       // Opening again may work (another tab released a lock), so a failure is not kept.

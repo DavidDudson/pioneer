@@ -3,6 +3,7 @@ import {
   equippedRules,
   heldShields,
   itemContent,
+  layersLeft,
   PlayCommandField,
   SELF,
   ShieldCondition,
@@ -12,8 +13,8 @@ import {
   SpendKind,
 } from '@pioneer/character/domain';
 import type { Character, PlayCommand, PlayState } from '@pioneer/character/domain';
-import { EntrySlug, HitPoints } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import { effectiveLicense, EntrySlug, HitPoints, isLegacyLicense } from '@pioneer/rules/sdk';
+import type { ContentId, ContentRegistry, ShardDamage } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { sheetSlotContent } from './sheet-slot-content';
@@ -34,14 +35,21 @@ export interface ShieldIds {
   readonly block: ContentId;
 }
 
-/** The ids of the entries the content has for Raise a Shield and Shield Block; undefined when it lacks one. */
+/**
+ * The ids of the entries the content has for Raise a Shield and Shield Block; undefined when it lacks one. A legacy
+ * entry of the same slug (the Core Rulebook's own Raise a Shield effect) is left out, so the remaster entry is the one.
+ */
 export function shieldIds(registry: ContentRegistry): ShieldIds | undefined {
   const bySlug = new Map(
-    registry.packs.flatMap((pack) => pack.otherEntries).map((entry): [EntrySlug, ContentId] => [entry.slug, entry.id]),
+    registry.packs
+      .flatMap((pack) => pack.otherEntries.filter((entry) => !isLegacyLicense(effectiveLicense(entry, pack.manifest))))
+      .map((entry): [EntrySlug, ContentId] => [entry.slug, entry.id]),
   );
+
   const raise = bySlug.get(RAISE_A_SHIELD);
   const raised = bySlug.get(RAISED);
   const block = bySlug.get(SHIELD_BLOCK);
+
   return raise === undefined || raised === undefined || block === undefined ? undefined : { raise, raised, block };
 }
 
@@ -61,16 +69,31 @@ export interface ShieldLine {
   readonly hitPoints: number;
   readonly left: number;
   readonly condition: ShieldCondition;
+  /** A battle form's shield: it has no Hit Points to show. */
+  readonly undamageable: boolean;
+  /** The cast of the spell that gives it raised it, so it blocks with no Raise a Shield. */
+  readonly raised: boolean;
+  /** The damage to roll when the Shield Block that ends its effect breaks it; none for a shield that does not. */
+  readonly shards: ShardDamage | undefined;
+  /** The layers a layered shield has left, which a block breaks; none for a shield without layers. */
+  readonly layersLeft: number | undefined;
 }
 
 /** The shields the character holds, with the damage the play state records on each. */
-export function shieldLines(registry: ContentRegistry, character: Character, play: PlayState): readonly ShieldLine[] {
+export function shieldLines(
+  registry: ContentRegistry,
+  character: Character,
+  play: PlayState,
+): ReadonlyArray<ShieldLine> {
   const slots = sheetSlotContent(registry);
   const items = itemContent(registry);
   const held = heldShields(character.document.inventory, items, () => equippedRules(character.document, items, slots));
-  return held.map(({ entry, item, hardness, hitPoints, brokenThreshold }): ShieldLine => {
-    const stats = { hardness, hitPoints, brokenThreshold };
+
+  return held.map(({ entry, item, hardness, hitPoints, brokenThreshold, undamageable, granted }): ShieldLine => {
+    const plain = { hardness, hitPoints, brokenThreshold };
+    const stats = undamageable === true ? { ...plain, undamageable } : plain;
     const damage = play.shields[item] ?? NONE;
+
     return {
       key: item,
       name: slots.lookup.entry(entry)?.name ?? entry,
@@ -78,6 +101,10 @@ export function shieldLines(registry: ContentRegistry, character: Character, pla
       hitPoints,
       left: shieldHitPoints(stats, damage),
       condition: shieldCondition(stats, damage),
+      undamageable: undamageable === true,
+      raised: granted?.raised === true,
+      shards: granted?.endsOnBlock === true ? granted.shards : undefined,
+      layersLeft: granted?.layered === true ? layersLeft(play, granted) : undefined,
     };
   });
 }

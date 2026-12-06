@@ -2,12 +2,15 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
 
+import { NO_REFERENCES } from './entry-references';
+import type { EntryReferences } from './entry-references';
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object, item = 'Align the Stars'): RuleTranslation {
+function translated(raw: Fields, item = 'Align the Stars'): RuleTranslation {
   return translateRules(ENTRY, [raw], {
     lang: { PF2E: { Prompt: 'Pick one.', Yes: 'Yes', No: 'No' } },
     values: { item },
@@ -31,7 +34,9 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.ChoiceSet,
         choices: [
@@ -48,6 +53,8 @@ describe('ChoiceSet from Foundry', () => {
   test('a ChoiceSet without a flag takes the slug of its item, as Foundry does', () => {
     const { rules } = translated({ choices: YES_NO, key: RuleElementKey.ChoiceSet, rollOption: 'inizkar-ally' });
 
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { flag: string }).flag).toBe('align-the-stars');
   });
 
@@ -63,6 +70,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual([
       { label: 'Yes', value: '1', predicate: ['option:sheriffs-blessing'] },
       { label: 'No', value: '2' },
@@ -81,6 +90,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual([
       { label: 'Yes', value: 'claw' },
       { label: 'No', predicate: [{ gte: ['item:level', 4] }], value: 'wings' },
@@ -123,6 +134,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { rollOption: string }).rollOption).toBe('kinetic-gate:initial');
   });
 
@@ -135,6 +148,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual({
       kind: ContentKind.Feat,
       filter: ['item:category:skill', 'item:level:1', 'option:blessed'],
@@ -150,6 +165,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual({
       kind: ContentKind.ClassFeature,
       filter: ['item:tag:summoner-eidolon'],
@@ -165,6 +182,8 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual({
       kind: ContentKind.Feat,
       filter: [{ lte: ['item:level', 'self:level'] }, 'item:trait:impulse'],
@@ -180,7 +199,9 @@ describe('ChoiceSet from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    const { choices } = rules[0] as { choices: { value: string; label: string }[] };
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
+    const { choices } = rules[0] as { choices: Array<{ value: string; label: string }> };
     expect(choices).toHaveLength(16);
     expect(choices[0]).toEqual({ value: 'acrobatics', label: 'Acrobatics' });
   });
@@ -216,6 +237,7 @@ describe('ChoiceSet from Foundry: a pick nothing reads', () => {
       key: RuleElementKey.GrantItem,
       uuid: '{item|flags.system.rulesSelections.fighterSkill}',
     };
+
     const { rules, untranslated } = translateRules(ENTRY, [PICK, grant], {
       lang: { PF2E: { Yes: 'Yes', No: 'No' } },
       values: { item: 'Fighter' },
@@ -223,5 +245,52 @@ describe('ChoiceSet from Foundry: a pick nothing reads', () => {
 
     expect(untranslated).toEqual([]);
     expect(rules.map(({ key }) => key)).toEqual([RuleElementKey.ChoiceSet, RuleElementKey.GrantItem]);
+  });
+});
+
+describe('ChoiceSet from Foundry: choices that name entries by compendium UUID', () => {
+  const SOULHEART = ContentId.parse('00000000-0000-5000-8000-000000000001');
+  const SOULHEART_GREATER = ContentId.parse('00000000-0000-5000-8000-000000000002');
+
+  const references: EntryReferences = {
+    ...NO_REFERENCES,
+    byUuid: new Map([
+      ['Compendium.pf2e.equipment-srd.Item.Soulheart', SOULHEART],
+      ['Compendium.pf2e.equipment-srd.Item.Soulheart (Greater)', SOULHEART_GREATER],
+    ]),
+  };
+
+  const grant = { key: RuleElementKey.GrantItem, uuid: '{item|flags.system.rulesSelections.armor}' };
+
+  function withReferences(choices: ReadonlyArray<object>): RuleTranslation {
+    const pick = { choices, flag: 'armor', key: RuleElementKey.ChoiceSet };
+
+    return translateRules(ENTRY, [pick, grant], { lang: {}, values: { item: 'Armor' }, references });
+  }
+
+  test('each choice is the entry it resolves to, labelled with the name in its UUID', () => {
+    const { rules, untranslated } = withReferences([
+      { value: 'Compendium.pf2e.equipment-srd.Item.Soulheart', predicate: ['parent:origin:item:slug:soulheart'] },
+      { value: 'Compendium.pf2e.equipment-srd.Item.Soulheart (Greater)', label: 'Greater' },
+    ]);
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: the input is the rule under test, so rules[0] is its translation.
+    // The cast names only the fields the test reads from that element.
+    expect((rules[0] as { choices: unknown }).choices).toEqual([
+      { value: SOULHEART, label: 'Soulheart', predicate: ['parent:origin:item:slug:soulheart'] },
+      { value: SOULHEART_GREATER, label: 'Greater' },
+    ]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules[1] as unknown).toEqual({ key: RuleElementKey.GrantItem, item: { choice: 'armor' } });
+  });
+
+  test('a UUID that does not resolve, or names a document by id, leaves the ChoiceSet in the backlog', () => {
+    const unresolved = withReferences([{ value: 'Compendium.pf2e.equipment-srd.Item.Unknown Armor' }]);
+    const byId = withReferences([{ value: 'Compendium.pf2e.equipment-srd.Item.AbCdEfGhIjKlMnOp' }]);
+
+    expect(unresolved.rules).toEqual([]);
+    expect(byId.rules).toEqual([]);
   });
 });

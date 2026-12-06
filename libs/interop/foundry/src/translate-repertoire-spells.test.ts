@@ -16,20 +16,23 @@ import {
 
 const { ChoiceSet, RepertoireSpells, SpellcastingEntry, SpellSlots } = RuleElementKey;
 
+/** What a sorcerer's gifts hold under besides their pick: the dedication's player picks its own spells. */
+const NOT_FROM_DEDICATION = { not: 'feat:sorcerer-dedication' };
+
 /** A feature, its entry slug, and the spells its gifts resolve against, by name. */
 interface Imported {
   readonly slug: string;
   readonly fixture: DocumentFixture;
-  readonly spells: readonly string[];
+  readonly spells: ReadonlyArray<string>;
 }
 
 /** A spell document for each of `names`. */
-function spellsNamed(names: readonly string[]): DocumentFixture[] {
+function spellsNamed(names: ReadonlyArray<string>): Array<DocumentFixture> {
   return names.map((name, index) => ({ id: `sPeLlGiFt${String(index).padStart(7, '0')}`, name, type: 'spell' }));
 }
 
 /** The rule elements of `key` the feature gains when imported with its spells. */
-function keyed(key: string, { slug, fixture, spells }: Imported): Record<string, unknown>[] {
+function keyed(key: string, { slug, fixture, spells }: Imported): Array<Record<string, unknown>> {
   return rulesIn(translate([fixture, ...spellsNamed(spells)]), slug).filter(
     (rule): rule is Record<string, unknown> =>
       typeof rule === 'object' && rule !== null && 'key' in rule && rule.key === key,
@@ -37,7 +40,7 @@ function keyed(key: string, { slug, fixture, spells }: Imported): Record<string,
 }
 
 /** The spellcasting entries the feature gains, not its focus entry (translate-sorcerer-bloodlines.test.ts). */
-function ownEntries(feature: Imported): Record<string, unknown>[] {
+function ownEntries(feature: Imported): Array<Record<string, unknown>> {
   return keyed(SpellcastingEntry, feature).filter(({ preparation }) => preparation !== 'focus');
 }
 
@@ -84,7 +87,7 @@ describe('translateKindData: repertoire spells', () => {
       { key: SpellcastingEntry, slug: 'sorcerer', tradition: 'divine', attribute: 'cha', preparation: 'spontaneous' },
     ]);
     const [gifts] = keyed(RepertoireSpells, DEMONIC);
-    expect(gifts).toMatchObject({ entry: 'sorcerer' });
+    expect(gifts).toMatchObject({ entry: 'sorcerer', predicate: [NOT_FROM_DEDICATION] });
     expect(gifts?.['spells']).toEqual([
       { rank: 'cantrip', spell: spell('caustic-blast') },
       { rank: 1, spell: spell('fear') },
@@ -103,7 +106,10 @@ describe('translateKindData: repertoire spells', () => {
     const [choice] = keyed(ChoiceSet, DRACONIC);
     const entries = ownEntries(DRACONIC);
     const gifts = keyed(RepertoireSpells, DRACONIC);
-    const ofDivine = gifts.find(({ predicate }) => String(predicate) === 'draconic-exemplar:divine');
+
+    const ofDivine = gifts.find(
+      ({ predicate }) => Array.isArray(predicate) && predicate[0] === 'draconic-exemplar:divine',
+    );
 
     expect(choice).toMatchObject({ flag: 'draconic-exemplar', rollOption: 'draconic-exemplar' });
     expect(entries.map(({ tradition, predicate }) => [tradition, predicate])).toEqual([
@@ -112,7 +118,9 @@ describe('translateKindData: repertoire spells', () => {
       ['occult', ['draconic-exemplar:occult']],
       ['primal', ['draconic-exemplar:primal']],
     ]);
-    expect(gifts.find(({ predicate }) => predicate === undefined)?.['spells']).toContainEqual({
+    expect(
+      gifts.find(({ predicate }) => JSON.stringify(predicate) === JSON.stringify([NOT_FROM_DEDICATION]))?.['spells'],
+    ).toContainEqual({
       rank: 3,
       spell: spell('haste'),
     });
@@ -135,7 +143,10 @@ describe('translateKindData: repertoire spells', () => {
     const [entry] = ownEntries(ELEMENTAL);
     const [choice] = keyed(ChoiceSet, ELEMENTAL);
     const gifts = keyed(RepertoireSpells, ELEMENTAL);
-    const ofFire = gifts.find(({ predicate }) => String(predicate) === 'elemental-influence:fire');
+
+    const ofFire = gifts.find(
+      ({ predicate }) => Array.isArray(predicate) && predicate[0] === 'elemental-influence:fire',
+    );
 
     expect(entry).toMatchObject({ slug: 'sorcerer', tradition: 'primal', preparation: 'spontaneous' });
     expect(choice).toMatchObject({ flag: 'elemental-influence' });
@@ -176,6 +187,7 @@ describe('translateKindData: repertoire spells', () => {
       fixture: ORACLE_SPELLCASTING,
       spells: [],
     });
+
     const slots = keyed(SpellSlots, { slug: 'sorcerer-spellcasting', fixture: SORCERER_SPELLCASTING, spells: [] });
     const rankOne = slots.filter(({ rank }) => rank === 1).map(({ value, predicate }) => [value, predicate]);
 

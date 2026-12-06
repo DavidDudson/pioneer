@@ -6,6 +6,7 @@ import { ContentLoader } from '@pioneer/rules/data-access';
 import type { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 import type { HeritagePickerRow } from '@pioneer/rules/ui';
 import { Temporal } from '@pioneer/shared/kernel';
+import type { MessageParams } from '@pioneer/shared/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
@@ -17,20 +18,23 @@ import { CHARACTER_CONTENT_KINDS } from './content-registry-query';
 import { ancestryRows, backgroundRows, heritageRows } from './origin-rows';
 
 const READS = {
-  translate: (key: string, params?: object): string => `${key} ${JSON.stringify(params ?? {})}`,
+  translate: (key: string, params?: MessageParams): string => `${key} ${JSON.stringify(params ?? {})}`,
 };
 
-async function registry(kinds: readonly ContentKind[] = CHARACTER_CONTENT_KINDS): Promise<ContentRegistry> {
+async function registry(kinds: ReadonlyArray<ContentKind> = CHARACTER_CONTENT_KINDS): Promise<ContentRegistry> {
   TestBed.configureTestingModule({ providers: provideServerStateTesting() });
+
   return TestBed.inject(ContentLoader).registry(kinds);
 }
 
 /** A level 1 character with the ancestry named `name` picked. */
 function characterOf(content: ContentRegistry, name: string): Character {
   const ancestry = content.ancestries().find((entry) => entry.definition.name === name);
+
   if (ancestry === undefined) {
     throw new Error(`Expected the content to hold the ${name} ancestry`);
   }
+
   return new CharacterBuilder().atLevel(1).withAncestry(ancestry.id).build();
 }
 
@@ -41,8 +45,8 @@ function withoutAncestry(character: Character): Character {
 
 /** The heritages split by whose they are, for the Elf character. */
 function heritagesOf(
-  rows: readonly HeritagePickerRow[],
-): Record<'elven' | 'others' | 'versatile', HeritagePickerRow[]> {
+  rows: ReadonlyArray<HeritagePickerRow>,
+): Record<'elven' | 'others' | 'versatile', Array<HeritagePickerRow>> {
   return {
     elven: rows.filter((row) => row.ancestry === 'Elf'),
     others: rows.filter((row) => row.ancestry !== undefined && row.ancestry !== 'Elf'),
@@ -71,7 +75,8 @@ describe('origin rows', () => {
 
       expect(elf).toMatchObject({ hitPoints: 6, size: 'medium', speed: 30, flaws: ['con'] });
       expect(elf?.languages).toStrictEqual(expect.arrayContaining(['Common', 'Elven']));
-      expect(elf?.traits).toStrictEqual(expect.arrayContaining(['Elf', 'Humanoid']));
+      expect(elf?.traits.map(({ label }) => label)).toStrictEqual(expect.arrayContaining(['Elf', 'Humanoid']));
+      expect(elf?.traits.map(({ trait }) => trait)).toStrictEqual(expect.arrayContaining(['elf', 'humanoid']));
     });
   });
 

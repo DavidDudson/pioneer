@@ -1,4 +1,4 @@
-import { characterGrants, deityContent, DEITY_SLOT, needsDeity, rootSlotOptions } from '@pioneer/character/domain';
+import { characterGrants, DEITY_SLOT, deityContent, needsDeity, rootSlotOptions } from '@pioneer/character/domain';
 import type { Character, SheetDeity } from '@pioneer/character/domain';
 import { RichText, Selector } from '@pioneer/rules/sdk';
 import type { ContentRegistry, DeityData } from '@pioneer/rules/sdk';
@@ -15,9 +15,10 @@ export interface DeityLineSources {
 }
 
 /** A deity's divine skills by name; one the registry has no statistic for reads as its selector. */
-function deitySkills(registry: ContentRegistry, data: DeityData): readonly string[] {
+function deitySkills(registry: ContentRegistry, data: DeityData): ReadonlyArray<string> {
   return data.skills.map((skill) => {
     const entry = registry.statisticsFor(Selector.parse(skill)).at(-1);
+
     return entry === undefined ? String(skill) : String(entry.definition.name);
   });
 }
@@ -26,10 +27,10 @@ function deitySkills(registry: ContentRegistry, data: DeityData): readonly strin
 export function sheetDeityLine(deity: SheetDeity, { registry, unlistedWeapon }: DeityLineSources): DeityLine {
   const { data } = deity;
   const skills = deitySkills(registry, data);
-  return {
+
+  const line: DeityLine = {
     name: String(deity.name),
     fonts: data.font,
-    ...(data.sanctification === undefined ? {} : { sanctification: data.sanctification }),
     domains: data.domains.primary,
     alternateDomains: data.domains.alternate,
     favoredWeapons: deity.favoredWeapons.map(({ weapon, name }) =>
@@ -39,6 +40,8 @@ export function sheetDeityLine(deity: SheetDeity, { registry, unlistedWeapon }: 
     skills,
     description: deity.description,
   };
+
+  return data.sanctification === undefined ? line : { ...line, sanctification: data.sanctification };
 }
 
 /** What the deity rows read besides the deities: words, and the character they are offered to. */
@@ -56,11 +59,12 @@ export function sheetDeityRows(
   registry: ContentRegistry,
   character: Character,
   { translate, unlistedWeapon }: DeityRowReads,
-): readonly DeityPickerRow[] {
+): ReadonlyArray<DeityPickerRow> {
   const content = sheetSlotContent(registry);
   const offered = new Set(rootSlotOptions(character.document, content, DEITY_SLOT).map((option) => option.value));
   const cleric = needsDeity(characterGrants(character.document, content).rollOptions);
   const deities = deityContent(registry);
+
   const none: DeityPickerRow = {
     id: NOT_CHOSEN,
     name: translate('character.sheet.deity.none'),
@@ -73,10 +77,12 @@ export function sheetDeityRows(
     sources: [],
     disabledReason: undefined,
   };
+
   const rows = deities.options
     .filter((deity) => offered.has(deity.id))
     .map((deity): DeityPickerRow => {
       const { data } = deity;
+
       return {
         id: deity.id,
         name: String(deity.name),
@@ -85,6 +91,7 @@ export function sheetDeityRows(
         domains: data.domains.primary,
         favoredWeapons: data.weapons.map((weapon) => {
           const name = deities.weaponName(weapon);
+
           return name === undefined ? unlistedWeapon(String(weapon)) : String(name);
         }),
         skills: deitySkills(registry, data),
@@ -93,5 +100,6 @@ export function sheetDeityRows(
         disabledReason: cleric && data.font.length === 0 ? translate('character.sheet.deity.needsFont') : undefined,
       };
     });
+
   return [none, ...rows];
 }

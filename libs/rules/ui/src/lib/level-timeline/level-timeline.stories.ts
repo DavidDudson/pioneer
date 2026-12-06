@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { expect, within } from 'storybook/test';
 
 import {
+  AUTOMATIC_TIMELINE,
   BARD_TIMELINE,
+  BROKEN_PLAN_TIMELINE,
   FIGHTER_TIMELINE,
   PLANNING_SKILLS_TIMELINE,
   PLANNING_TIMELINE,
@@ -15,6 +17,7 @@ const meta: Meta<LevelTimeline> = {
   title: 'Rules/Level timeline',
   component: LevelTimeline,
 };
+
 export default meta;
 
 /** While the character's slots load. */
@@ -58,5 +61,25 @@ export const PlanningSkillsAndBoosts: LevelTimelineStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByText('Level 5 skill increase')[0]).toBeVisible();
+  },
+};
+
+/** A planned feat whose prerequisites no longer hold: the level is flagged, and the slot says why. */
+export const BrokenPlan: LevelTimelineStory = {
+  args: { rows: BROKEN_PLAN_TIMELINE },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('Plan breaks here')).toBeVisible();
+  },
+};
+
+/** What a level improves by itself, apart from its choices: a feature, a rank rise and slot gains, each with its source. */
+export const Automatic: LevelTimelineStory = {
+  args: { rows: AUTOMATIC_TIMELINE },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByText('Automatic')[0]).toBeVisible();
+    await expect(canvas.getByText('Shield Block')).toBeVisible();
+    await expect(canvas.getByText('Reflex becomes expert')).toBeVisible();
   },
 };

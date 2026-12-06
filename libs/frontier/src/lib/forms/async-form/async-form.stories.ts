@@ -3,12 +3,16 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { FormField } from '@angular/forms/signals';
 
 import { AsyncButton } from '../../actions/async-button/async-button.component';
+import { TextInput } from '../../controls/text-input/text-input.component';
 import { Grid } from '../../layout/grid/grid.component';
 import { Stack } from '../../layout/stack/stack.component';
 import { failSlowly, succeedSlowly } from '../../testing/story-actions';
 import { StoryForm } from '../../testing/story-form.directive';
 import type { StoryFormModel } from '../../testing/story-form.directive';
-import { TextField } from '../text-field/text-field.component';
+import { FieldError } from '../field/error/error.component';
+import { Field } from '../field/field.component';
+import { FieldHint } from '../field/hint/hint.component';
+import { Label } from '../field/label/label.component';
 import { AsyncForm } from './async-form.component';
 
 type AsyncFormStory = StoryObj<AsyncForm<StoryFormModel>>;
@@ -18,8 +22,16 @@ const TEMPLATE = `
     <fr-async-form [form]="form" [action]="action" [describeError]="describeError" (succeeded)="succeeded()">
       <fr-stack gap="md">
         <fr-grid [columns]="2">
-          <fr-text-field label="Name" placeholder="Valeros" [formField]="form.name" />
-          <fr-text-field label="Player" hint="Optional" [formField]="form.player" />
+          <fr-field>
+            <fr-label>Name</fr-label>
+            <fr-text-input placeholder="Valeros" [formField]="form.name" />
+            <fr-field-error />
+          </fr-field>
+          <fr-field>
+            <fr-label>Player</fr-label>
+            <fr-text-input [formField]="form.player" />
+            <fr-field-hint>Optional</fr-field-hint>
+          </fr-field>
         </fr-grid>
         <fr-stack direction="horizontal" justify="end">
           <fr-async-button type="submit" variant="primary" pendingLabel="Creating" successLabel="Created">
@@ -39,7 +51,11 @@ const TEMPLATE = `
 const meta: Meta<AsyncForm<StoryFormModel>> = {
   title: 'Forms/Async Form',
   component: AsyncForm,
-  decorators: [moduleMetadata({ imports: [AsyncButton, FormField, Grid, Stack, StoryForm, TextField] })],
+  decorators: [
+    moduleMetadata({
+      imports: [AsyncButton, Field, FieldError, FieldHint, FormField, Grid, Label, Stack, StoryForm, TextInput],
+    }),
+  ],
   argTypes: {
     form: { control: false },
     action: { control: false },
@@ -49,6 +65,7 @@ const meta: Meta<AsyncForm<StoryFormModel>> = {
   args: { action: succeedSlowly },
   render: (args) => ({ props: args, template: TEMPLATE }),
 };
+
 export default meta;
 
 export const Succeeds: AsyncFormStory = {};

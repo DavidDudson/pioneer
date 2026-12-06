@@ -9,6 +9,7 @@ import {
   SlotRank,
   Slug,
   SpellRank,
+  Take,
 } from '@pioneer/rules/sdk';
 import { MessageDescriptorSchema } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -33,6 +34,7 @@ export const SlotStatus = {
   /** A pick the slot doesn't offer, or whose content isn't loaded. */
   Invalid: 'invalid',
 } as const;
+
 export type SlotStatus = ValueOf<typeof SlotStatus>;
 
 /**
@@ -48,7 +50,12 @@ export const SlotSubjectKind = {
   Choice: 'choice',
   Spell: 'spell',
   Signature: 'signature',
+  /** A spell the witch's familiar knows (ADR-0044). */
+  FamiliarSpell: 'familiar-spell',
+  /** One of the day's familiar or master abilities (Player Core, Familiar Abilities). */
+  FamiliarAbility: 'familiar-ability',
 } as const;
+
 export type SlotSubjectKind = ValueOf<typeof SlotSubjectKind>;
 
 /** A prepared slot's rank: cantrips, or 1 to 10. */
@@ -70,10 +77,11 @@ export const SlotSubject = z.discriminatedUnion('kind', [
     entry: ContentId.optional(),
     entryName: ContentText.optional(),
   }),
-  /** A `ChoiceSet` on `entry`, asking `prompt`. */
+  /** A `ChoiceSet` on `entry`, asking `prompt`; on a later take of a repeatable feat, `take` says which. */
   z.strictObject({
     kind: z.literal(SlotSubjectKind.Choice),
     entry: ContentId,
+    take: Take.optional(),
     entryName: ContentText.optional(),
     prompt: ContentText.optional(),
   }),
@@ -92,7 +100,12 @@ export const SlotSubject = z.discriminatedUnion('kind', [
   }),
   /** The signature spell of `rank` on the spontaneous entry `entry` (#479). */
   z.strictObject({ kind: z.literal(SlotSubjectKind.Signature), entry: Slug, rank: SpellRank }),
+  /** A spell the familiar of the witch entry `entry` knows: a cantrip, or a spell of `rank` at most. */
+  z.strictObject({ kind: z.literal(SlotSubjectKind.FamiliarSpell), entry: Slug, rank: PreparedRankSchema }),
+  /** One of the day's familiar or master abilities. */
+  z.strictObject({ kind: z.literal(SlotSubjectKind.FamiliarAbility) }),
 ]);
+
 export type SlotSubject = z.output<typeof SlotSubject>;
 
 /**
@@ -132,6 +145,7 @@ export const CharacterSlot = z.discriminatedUnion('status', [
     selectionName: ContentText.optional(),
   }),
 ]);
+
 export type CharacterSlot = z.output<typeof CharacterSlot>;
 
 /** Why a stored pick is invalid; one message key per reason. */
@@ -149,4 +163,12 @@ export const SlotInvalidMessage = {
   SpellNotInRepertoire: 'rules.choices.invalid.spellNotInRepertoire',
   PrerequisitesNotMet: 'rules.choices.invalid.prerequisitesNotMet',
   DedicationLocked: 'rules.choices.invalid.dedicationLocked',
+  /** An imported feat no slot offers, kept on the character. */
+  NoSlot: 'rules.choices.invalid.noSlot',
+  /** An imported heritage the ancestry does not offer, kept on the character. */
+  NoHeritageSlot: 'rules.choices.invalid.noHeritageSlot',
+  /** An imported language no language slot has room for, kept on the character. */
+  NoLanguageSlot: 'rules.choices.invalid.noLanguageSlot',
+  /** An imported spell no prepared or repertoire slot took, kept on the character. */
+  NoSpellSlot: 'rules.choices.invalid.noSpellSlot',
 } as const;

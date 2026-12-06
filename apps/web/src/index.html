@@ -6,12 +6,34 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <!-- FontStylesheets adds the face stylesheets after boot; connecting now saves the TLS handshakes then. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script>
       // Apply the stored theme and mode before first paint; ThemeStore (frontier) owns them after boot.
       try {
         const root = document.documentElement;
-        root.dataset.theme = localStorage.getItem('fr-theme') ?? 'frontier';
-        root.dataset.mode = localStorage.getItem('fr-mode') ?? 'dark';
+        const theme = localStorage.getItem('fr-theme');
+        // Keep in step with Theme (frontier lib/theme/theme.ts). A stored "dynamic" follows the open page's theme,
+        // which only the app knows, and a stale value is unknown: both start on the default.
+        const themes = [
+          'frontier',
+          'veil',
+          'desert',
+          'arctic',
+          'mountain',
+          'plains',
+          'tide',
+          'cirrus',
+          'swamp',
+          'underground',
+          'forest',
+          'jungle',
+        ];
+        root.dataset.theme = themes.includes(theme) ? theme : 'frontier';
+        const mode = localStorage.getItem('fr-mode');
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.mode = mode === 'system' ? (systemDark ? 'dark' : 'light') : (mode ?? 'dark');
       } catch {}
     </script>
   </head>

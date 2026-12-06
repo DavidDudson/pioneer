@@ -3,17 +3,20 @@ import { describe, expect, test } from 'bun:test';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import type { JsonObject } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = ContentEntry.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 /** Each issue as `<path> <message key>`, sorted. */
-function found(value: unknown): readonly string[] {
+function found(value: JsonValue): ReadonlyArray<string> {
   return issues(value)
     .map((issue) => `${issue.path.join('.')} ${issue.message.key}`)
     .toSorted();
@@ -21,10 +24,29 @@ function found(value: unknown): readonly string[] {
 
 const PACK = 'player-core';
 const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.parse(slug));
-const prose = (text: string): unknown[] => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+const prose = (text: string): Array<unknown> => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+
+/** The fields every entry carries, before its kind and data. */
+interface Envelope {
+  readonly id: string;
+  readonly pack: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+}
+
+/** An entry with its kind and data. */
+interface KindedEntry extends Envelope {
+  readonly kind: string;
+  readonly data: JsonObject;
+}
 
 /** The envelope of a Player Core entry, without its kind and data. */
-function entry(slug: string, name: string): object {
+function entry(slug: string, name: string): Envelope {
   return {
     id: idOf(slug),
     pack: PACK,
@@ -140,7 +162,7 @@ const dispelMagic = {
 };
 
 /** Fireball with `part` as its only damage part. */
-function withPart(part: object): object {
+function withPart(part: JsonObject): KindedEntry {
   return { ...fireball, data: { ...fireball.data, damage: [part] } };
 }
 
@@ -180,6 +202,7 @@ describe('spell kind', () => {
 
   test('a defence names a save or what it is against', () => {
     const empty = { ...fireball, data: { ...fireball.data, defense: {} } };
+
     const notASave = {
       ...fireball,
       data: { ...fireball.data, defense: { save: { statistic: 'ac', basic: true } } },
@@ -206,6 +229,7 @@ describe('spell kind', () => {
       ...fireball,
       data: { ...fireball.data, damage: [...fireball.data.damage, ...fireball.data.damage] },
     };
+
     const unknownPart = {
       ...fireball,
       data: {
@@ -242,6 +266,7 @@ describe('spell kind', () => {
 
   test('fixed heightening names each rank once, above the spell, and changes something', () => {
     const tenCreatures = { any: [{ count: 10, of: 'creature' }] };
+
     const invalid = {
       ...command,
       data: {
@@ -256,6 +281,7 @@ describe('spell kind', () => {
         },
       },
     };
+
     const unchanged = { ...command, data: { ...command.data, heightening: { type: 'fixed', ranks: [{ rank: 5 }] } } };
 
     expect(issues(invalid)).toStrictEqual([

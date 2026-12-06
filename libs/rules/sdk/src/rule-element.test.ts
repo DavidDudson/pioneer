@@ -5,19 +5,21 @@ import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel'
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { RuleElement } from './rule-element';
 import { SOURCE_SLUG_MAX } from './statistic';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = RuleElement.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 const SHIELD_BLOCK = '5c2d9a7e-3b1f-5e8c-a4d6-7f0b1c2e3d4f';
 
 /** Remastered content written as rule elements, one or more per key. */
-const examples: object[] = [
+const examples: Array<object> = [
   { key: 'GrantItem', item: SHIELD_BLOCK },
   { key: 'GrantItem', item: { choice: 'weapon-group' }, flag: 'weapon-mastery', allowDuplicate: false },
   {
@@ -87,6 +89,7 @@ const examples: object[] = [
   { key: 'Immunity', type: ['critical-hits'], predicate: ['self:effect:fortification'] },
   { key: 'Weakness', type: ['fire', 'energy'], value: 5 },
   { key: 'Weakness', type: ['vitality'], value: 'floor(@item.level / 2) + 2' },
+  { key: 'Weakness', type: ['area-damage', 'splash-damage'], value: 5 },
   { key: 'Resistance', type: ['physical'], value: 5, exceptions: ['adamantine'] },
   {
     key: 'Resistance',
@@ -249,8 +252,8 @@ describe('RuleElement', () => {
     ]);
   });
 
-  test('a weakness or resistance names damage types or groups, never a material', () => {
-    expect(issues({ key: 'Weakness', type: ['cold-iron'], value: 5 })).toMatchObject([{ path: ['type', 0] }]);
+  test('a weakness or resistance may name a material or rune as well as a damage type', () => {
+    expect(issues({ key: 'Weakness', type: ['cold-iron', 'ghost-touch', 'fire'], value: 5 })).toStrictEqual([]);
   });
 
   test('a weakness or resistance is at least 1', () => {

@@ -5,7 +5,7 @@ import { ActionStatus } from '@pioneer/rules/engine';
 import { ACTION_COUNT } from '@pioneer/rules/sdk';
 
 import { ActionUser } from './action-user';
-import type { UsableLine } from './action-user';
+import type { UsableLine, UsePayOption } from './action-user';
 import { ActionsMessage } from './actions-messages';
 
 const ONE_ACTION = 1;
@@ -38,23 +38,40 @@ export class UseButtons {
   protected readonly usable = computed((): boolean => {
     const { cost, status, affordable, payment } = this.line() ?? {};
     const spends = cost !== undefined || payment !== undefined;
+
     return this.#user !== null && spends && status !== ActionStatus.Unavailable && affordable !== false;
   });
 
   /** For a variable cost, the counts it can be used for, fewest first; empty for a fixed cost. */
-  protected readonly counts = computed((): readonly number[] => {
+  protected readonly counts = computed((): ReadonlyArray<number> => {
     const { cost, upTo, affordableUpTo } = this.line() ?? {};
     const from = cost === undefined ? undefined : ACTION_COUNT[cost];
+
     if (from === undefined || upTo === undefined) {
       return [];
     }
+
     const most = Math.min(upTo, affordableUpTo ?? upTo);
+
     return Array.from({ length: Math.max(most - from + 1, 0) }, (_slot, index) => from + index);
   });
+
+  /** The ways to pay for using it, one button each; empty when it is paid for one way. */
+  protected readonly payOptions = computed((): ReadonlyArray<UsePayOption> => this.line()?.payOptions ?? []);
+
+  /** The thing used, paid for as `option` says: its payment in place of the line's own. */
+  protected readonly useWith = (option: UsePayOption) => async (): Promise<void> => {
+    const line = this.line();
+
+    if (line !== undefined) {
+      await this.#user?.use({ line: { ...line, payment: option.payment }, actions: undefined });
+    }
+  };
 
   /** The thing used, for `actions` of them when its cost varies; the page spends from the turn. */
   protected readonly useFor = (actions: number | undefined) => async (): Promise<void> => {
     const line = this.line();
+
     if (line !== undefined) {
       await this.#user?.use({ line, actions });
     }

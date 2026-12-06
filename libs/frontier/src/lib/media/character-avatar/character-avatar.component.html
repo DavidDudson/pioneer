@@ -1,0 +1,21 @@
+<span [class]="portraitClasses">
+  <fr-avatar decorative [name]="name()" [src]="src()" [text]="text()" [size]="size()" />
+  <span [class]="overlays().vignette"></span>
+  <span [class]="overlays().splatter"></span>
+  <span [class]="overlays().darkness"></span>
+</span>
+@if (cue(); as cue) {
+  <span [class]="cueClasses">
+    <span [class]="cueChipClasses"><fr-icon tone="danger" [icon]="cue.icon" [label]="cue.label" /></span>
+  </span>
+}
+@if (ringGlyphs(); as glyphs) {
+  <span [class]="ringClasses"><fr-icon fitted tone="subtle" [icon]="glyphs.track" [label]="glyphs.label" /></span>
+  <span [class]="ringClasses"><fr-icon fitted [tone]="glyphs.tone" [icon]="glyphs.fill" /></span>
+  <span [class]="ringClasses"><fr-icon fitted tone="info" [icon]="glyphs.extra" /></span>
+}
+<span [class]="nameClasses"
+  ><span frFullTextTip [class]="nameTextClasses">{{ name() }}</span></span
+>
+<span [class]="startClasses"><ng-content select="[frCharacterAvatarStart]" /></span>
+<span [class]="endClasses"><ng-content select="[frCharacterAvatarEnd]" /></span>

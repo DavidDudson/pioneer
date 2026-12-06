@@ -16,6 +16,7 @@ import { ACTION, actions, OWN_TURN, playIn, Serial, spendId, spendOf, turnOf } f
 import { StaffCommandField } from './staff-commands';
 import { NO_STAFF } from './staff-limits';
 import { TEST_SPEND, within } from './testing';
+import type { JsonObject } from './testing';
 import { ActionCount, TurnPhase } from './turn-state';
 
 const NONE = ResourceCount.parse(0);
@@ -31,7 +32,7 @@ function undo(serial: Serial): PlayCommand {
 }
 
 /** The first spend, which also pays `extra`. */
-function pays(extra: object): PlayCommand {
+function pays(extra: JsonObject): PlayCommand {
   return { ...spendOf(FIRST, ONE_ACTION), ...extra };
 }
 
@@ -40,18 +41,22 @@ describe('a spend that records a staff cast', () => {
   const SLOT = slotCountKey(Slug.parse('sorcerer'), undefined, SpellRank.parse(1));
   const CAST = { item: STAFF, spell: ACTION, slot: SLOT };
   const CHARGES = ResourceCount.parse(2);
+
   const staffLimits: PlayLimits = {
     ...LIMITS,
     counted: { ...NO_SLOTS, slots: new Map([[SLOT, { max: ResourceCount.parse(1), boundary: Boundary.Day }]]) },
     staff: { ...NO_STAFF, castCost: CHARGES },
   };
+
   const staffPlay = (): PlayState => {
     const play = playIn(OWN_TURN);
+
     return {
       ...play,
       resources: { ...play.resources, staff: { [STAFF]: { max: ResourceCount.parse(4), spent: NONE } } },
     };
   };
+
   const cast = { ...spendOf(FIRST, ONE_ACTION), staff: CAST };
 
   test('pays the staff charges and the slot, and logs the cast with the spend', () => {
@@ -83,6 +88,7 @@ describe('a spend that records a staff cast', () => {
       counted: staffLimits.counted,
       points: { [Resource.HeroPoints]: ONE, [Resource.FocusPoints]: ONE },
     };
+
     const twice: SpendCommand = { ...cast, field: SpendCommandField.SpendAction };
     expect(spendRefusal(staffPlay(), { ...twice, slot: SLOT }, limits)).toBe(SpendProblem.PaymentConflict);
     expect(spendRefusal(staffPlay(), { ...twice, focus: true }, limits)).toBe(SpendProblem.PaymentConflict);
@@ -92,6 +98,8 @@ describe('a spend that records a staff cast', () => {
   test('names the staff cast a spend makes and the one its undoing takes back', () => {
     const spent = applyPlayCommand(staffPlay(), cast, staffLimits);
     expect(spentStaffOf(spent, cast)).toStrictEqual({ field: StaffCommandField.CastStaff, ...CAST });
+    // SAFETY: pays() and undo() build a command of the SpendCommand kind; their declared return type is the whole
+    // PlayCommand union.
     expect(spentStaffOf(spent, undo(FIRST) as SpendCommand)).toStrictEqual({
       field: StaffCommandField.UncastStaff,
       ...CAST,
@@ -102,6 +110,7 @@ describe('a spend that records a staff cast', () => {
 
 describe('a spend that expends a slot or a Focus Point', () => {
   const SLOT = slotCountKey(Slug.parse('wizard'), undefined, SpellRank.parse(1));
+
   const withSlots: PlayLimits = {
     ...LIMITS,
     counted: { ...NO_SLOTS, slots: new Map([[SLOT, { max: ONE, boundary: Boundary.Day }]]) },
@@ -125,7 +134,11 @@ describe('a spend that expends a slot or a Focus Point', () => {
   test('refuses a slot with none left and a Focus Point with none held', () => {
     const play = playIn(OWN_TURN);
     const none = { counted: NO_SLOTS, points: LIMITS.resources };
+    // SAFETY: pays() and undo() build a command of the SpendCommand kind; their declared return type is the whole
+    // PlayCommand union.
     const slotted = spendRefusal(play, pays({ slot: SLOT }) as SpendCommand, none);
+    // SAFETY: pays() and undo() build a command of the SpendCommand kind; their declared return type is the whole
+    // PlayCommand union.
     const focused = spendRefusal(play, pays({ focus: true }) as SpendCommand, none);
     expect(slotted).toBe(SpendProblem.NoSlotLeft);
     expect(focused).toBe(SpendProblem.NoFocusLeft);
@@ -133,6 +146,8 @@ describe('a spend that expends a slot or a Focus Point', () => {
 
   test('leaves the turn as it was when the slot is gone', () => {
     const spent = applyPlayCommand(playIn(OWN_TURN), pays({ slot: SLOT }), withSlots);
+    // SAFETY: spreading a spend command and replacing its id gives a spend command, a PlayCommand.
+    // The spread is typed loosely.
     const second = { ...pays({ slot: SLOT }), id: spendId(SECOND) } as PlayCommand;
     const refused = applyPlayCommand(spent, second, withSlots);
     expect(refused.spendLog).toHaveLength(1);

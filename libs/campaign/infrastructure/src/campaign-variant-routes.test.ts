@@ -20,7 +20,15 @@ import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
-import { packService, itemApprovalService, ruleLimitService, variantService } from './testing/campaign-pack-fixtures';
+import {
+  itemApprovalService,
+  itemTransferService,
+  keyItemService,
+  packService,
+  partyStashService,
+  ruleLimitService,
+  variantService,
+} from './testing/campaign-pack-fixtures';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -48,6 +56,7 @@ function app(): Api {
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
   const inviteRepository = new InMemoryCampaignInviteRepository();
   const catalog = new InMemoryVariantRuleCatalog();
+
   const party = new CampaignPartyService(
     {
       campaigns,
@@ -57,6 +66,7 @@ function app(): Api {
     },
     clock,
   );
+
   const services = {
     campaigns: new CampaignService({ campaigns, invites: inviteRepository, directory }, clock),
     invites: new CampaignInviteService(campaigns, inviteRepository, clock),
@@ -65,8 +75,13 @@ function app(): Api {
     variants: variantService(campaigns, clock, catalog),
     ruleLimits: ruleLimitService(campaigns, clock),
     itemApprovals: itemApprovalService(campaigns, clock),
+    keyItems: keyItemService(campaigns, clock),
+    itemTransfers: itemTransferService(campaigns, clock),
+    partyStash: partyStashService(campaigns),
   };
+
   const handler = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+
   return { handler, catalog };
 }
 
@@ -76,20 +91,23 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  return new Request(`http://localhost${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface VariantRulesJson {
   readonly manageable: boolean;
-  readonly enabled: readonly { readonly name: string; readonly packTitle: string }[];
-  readonly available: readonly { readonly name: string }[];
+  readonly enabled: ReadonlyArray<{ readonly name: string; readonly packTitle: string }>;
+  readonly available: ReadonlyArray<{ readonly name: string }>;
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
   return (await response.json()) as TBody;
 }
 
@@ -98,11 +116,13 @@ async function campaign({ handler, catalog }: Api): Promise<string> {
   const created = await handler.handle(
     request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
   );
+
   const { id } = await json<{ readonly id: string }>(created);
   const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
   const { token } = await json<{ readonly token: string }>(issued);
   await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
   catalog.offer(CampaignId.parse(id), [withoutLevel, gritty]);
+
   return id;
 }
 
@@ -110,9 +130,11 @@ describe('variant rule routes', () => {
   test('the GM enables a variant rule; a player sees it', async () => {
     const api = app();
     const id = await campaign(api);
+
     const enabled = await api.handler.handle(
       request('POST', `/campaigns/${id}/variant-rules`, { as: amiri, body: { variantId: withoutLevel.variantId } }),
     );
+
     expect(enabled.status).toBe(200);
     const asGm = await json<VariantRulesJson>(enabled);
     expect(asGm.manageable).toBe(true);
@@ -131,13 +153,17 @@ describe('variant rule routes', () => {
   test('a variant rule no pack in use defines is a 404, a malformed id a 422', async () => {
     const api = app();
     const id = await campaign(api);
+
     const unknown = await api.handler.handle(
       request('POST', `/campaigns/${id}/variant-rules`, { as: amiri, body: { variantId: newId() } }),
     );
+
     expect(unknown.status).toBe(404);
+
     const malformed = await api.handler.handle(
       request('POST', `/campaigns/${id}/variant-rules`, { as: amiri, body: { variantId: 'nope' } }),
     );
+
     expect(malformed.status).toBe(422);
     const disable = await api.handler.handle(request('DELETE', `/campaigns/${id}/variant-rules/nope`, { as: amiri }));
     expect(disable.status).toBe(422);
@@ -149,13 +175,17 @@ describe('variant rule routes', () => {
     const body = { variantId: gritty.variantId };
     const byPlayer = await api.handler.handle(request('POST', `/campaigns/${id}/variant-rules`, { as: ezren, body }));
     expect(byPlayer.status).toBe(403);
+
     const disabledByPlayer = await api.handler.handle(
       request('DELETE', `/campaigns/${id}/variant-rules/${gritty.variantId}`, { as: ezren }),
     );
+
     expect(disabledByPlayer.status).toBe(403);
+
     const byStranger = await api.handler.handle(
       request('POST', `/campaigns/${id}/variant-rules`, { as: stranger, body }),
     );
+
     expect(byStranger.status).toBe(404);
     const unseen = await api.handler.handle(request('GET', `/campaigns/${id}/variant-rules`, { as: stranger }));
     expect(unseen.status).toBe(404);
@@ -167,9 +197,11 @@ describe('variant rule routes', () => {
     await api.handler.handle(
       request('POST', `/campaigns/${id}/variant-rules`, { as: amiri, body: { variantId: gritty.variantId } }),
     );
+
     const disabled = await api.handler.handle(
       request('DELETE', `/campaigns/${id}/variant-rules/${gritty.variantId}`, { as: amiri }),
     );
+
     expect(disabled.status).toBe(200);
     const remaining = await json<VariantRulesJson>(disabled);
     expect(remaining.enabled).toStrictEqual([]);

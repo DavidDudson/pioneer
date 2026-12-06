@@ -1,0 +1,40 @@
+<fr-surface padding="sm">
+  <fr-stack align="center" gap="xs">
+    @if (character(); as character) {
+      <fr-button variant="inline" [ariaLabel]="'character.sheet.hp.label' | transloco" (click)="open.set(true)">
+        <pio-vitals-avatar
+          [name]="character.name"
+          [src]="portrait()"
+          [current]="hp()?.current"
+          [max]="hp()?.max"
+          [temp]="hp()?.temp ?? 0"
+          [failedSaves]="failedSaves()"
+        >
+          <pio-condition-badge frCharacterAvatarStart [conditions]="conditions()" />
+          <fr-badge frCharacterAvatarEnd tone="accent" variant="solid">{{
+            'character.sheet.levelBadge' | transloco: { level: character.level }
+          }}</fr-badge>
+        </pio-vitals-avatar>
+      </fr-button>
+      @if (hp(); as hp) {
+        <pio-sheet-hit-points-figure [hp]="hp" (opened)="open.set(true)" />
+      }
+      <fr-modal [title]="'character.sheet.hp.label' | transloco" [(open)]="open">
+        <fr-stack>
+          <fr-inline-field [label]="'character.sheet.level' | transloco" [edit]="level">
+            <fr-number-input frInlineEditor [min]="levelMin" [max]="levelMax" />
+          </fr-inline-field>
+          <pio-sheet-hit-points />
+        </fr-stack>
+      </fr-modal>
+    } @else {
+      <fr-skeleton width="md" />
+    }
+    <pio-sheet-portrait-controls />
+    @if (identity(); as identity) {
+      <fr-text tone="muted">{{ 'character.sheet.header.identity' | transloco: identity }}</fr-text>
+    } @else {
+      <fr-skeleton width="md" />
+    }
+  </fr-stack>
+</fr-surface>

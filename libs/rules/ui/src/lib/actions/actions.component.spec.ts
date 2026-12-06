@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { STATISTIC_ROLLER } from '../statistics/statistic-roller';
 import type { RollableStatistic, StatisticRoller } from '../statistics/statistic-roller';
 import { GRABBED_ACTIONS, PRONE_ACTIONS, SHIELD_RAISED_ACTIONS, STANDING_ACTIONS } from '../testing/action-fixtures';
+import { inOneKind } from '../testing/action-kinds';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
 import type { ActionLine } from './action-line';
 import { ActionUser } from './action-user';
@@ -26,7 +27,7 @@ interface Options {
 }
 
 async function render(
-  lines: readonly ActionLine[] | undefined,
+  lines: ReadonlyArray<ActionLine> | undefined,
   { mode = ActionMode.Encounter, view = ActionsViewKind.Now, roller, user }: Options = {},
 ): Promise<ComponentFixture<ActionsView>> {
   TestBed.configureTestingModule({
@@ -38,32 +39,35 @@ async function render(
     ],
   });
   const fixture = TestBed.createComponent(ActionsView);
-  fixture.componentRef.setInput('lines', lines);
+  fixture.componentRef.setInput('lines', lines === undefined ? undefined : inOneKind(lines));
   fixture.componentRef.setInput('mode', mode);
   fixture.componentRef.setInput('view', view);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function hostOf(fixture: ComponentFixture<ActionsView>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** The names of the rows in the order shown. */
-function namesOf(fixture: ComponentFixture<ActionsView>): string[] {
+function namesOf(fixture: ComponentFixture<ActionsView>): Array<string> {
   return [...hostOf(fixture).querySelectorAll('pio-action-row')].map((row) =>
     textOf(row.querySelector('fr-text') ?? row),
   );
 }
 
-function headingsOf(fixture: ComponentFixture<ActionsView>): string[] {
+function headingsOf(fixture: ComponentFixture<ActionsView>): Array<string> {
   return [...hostOf(fixture).querySelectorAll('h3')].map((heading) => textOf(heading));
 }
 
 function rowText(fixture: ComponentFixture<ActionsView>, name: string): string {
   const row = [...hostOf(fixture).querySelectorAll('pio-action-row')].find((candidate) =>
-    textOf(candidate).startsWith(name),
+    textOf(candidate).includes(name),
   );
+
   return row === undefined ? '' : textOf(row);
 }
 
@@ -74,39 +78,38 @@ function press(fixture: ComponentFixture<ActionsView>, label: string): void {
 
 describe(ActionsView, () => {
   describe('the Now view', () => {
-    it('lists the usable actions of the mode grouped by cost, leaving out those that cannot be used', async () => {
+    it('lists the usable actions of the mode grouped by cost, by name in each group, leaving out those that cannot be used', async () => {
       const fixture = await render(STANDING_ACTIONS);
 
       expect(headingsOf(fixture)).toStrictEqual(['1 action', '2 actions']);
       expect(namesOf(fixture)).toStrictEqual([
-        'Stride',
-        'Stand',
-        'Escape',
         'Demoralize',
+        'Escape',
         'Grapple',
+        'Stand',
+        'Stride',
         'Disable a Device',
       ]);
     });
 
-    it('marks an action with requirements it cannot test, and leaves the unusable and dormant ones out', async () => {
+    it('leaves the unusable and dormant ones out', async () => {
       const fixture = await render(STANDING_ACTIONS);
       const text = textOf(hostOf(fixture));
 
-      expect(rowText(fixture, 'Disable a Device')).toContain('Check its requirements before using it.');
       expect(text).not.toContain('Pick a Lock');
       expect(text).not.toContain('Shield Block');
     });
 
-    it('puts Stand and Crawl first when prone, the most pressing first', async () => {
+    it('sorts by name when prone, not by what the situation calls for', async () => {
       const fixture = await render(PRONE_ACTIONS);
 
-      expect(namesOf(fixture).slice(0, 2)).toStrictEqual(['Stand', 'Crawl']);
+      expect(namesOf(fixture)).toStrictEqual(['Crawl', 'Demoralize', 'Stand', 'Stride']);
     });
 
-    it('puts Escape first when grabbed, ahead of the other actions of its cost', async () => {
+    it('sorts by name when grabbed', async () => {
       const fixture = await render(GRABBED_ACTIONS);
 
-      expect(namesOf(fixture)[0]).toBe('Escape');
+      expect(namesOf(fixture)).toStrictEqual(['Demoralize', 'Escape', 'Stride']);
     });
 
     it('enables Shield Block while a shield is raised', async () => {
@@ -137,12 +140,11 @@ describe(ActionsView, () => {
   });
 
   describe('the All view', () => {
-    it('lists every action with its status, and the reason an unusable one is', async () => {
+    it('lists every action with its status', async () => {
       const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
 
       expect(namesOf(fixture)).toHaveLength(STANDING_ACTIONS.length);
       expect(rowText(fixture, 'Pick a Lock')).toContain('Unavailable');
-      expect(rowText(fixture, 'Pick a Lock')).toContain('Needs trained proficiency in thievery.');
       expect(rowText(fixture, 'Stride')).toContain('Available');
     });
 
@@ -179,7 +181,8 @@ describe(ActionsView, () => {
 
   describe('rolling', () => {
     it('rolls an action that rolls with one click, by its name and best skill', async () => {
-      const rolled: RollableStatistic[] = [];
+      const rolled: Array<RollableStatistic> = [];
+
       const fixture = await render(STANDING_ACTIONS, {
         roller: {
           roll: (check): void => {
@@ -204,11 +207,12 @@ describe(ActionsView, () => {
 /** An action user that remembers what it was asked to use. */
 interface Recorder {
   readonly user: ActionUser;
-  readonly used: ActionUse[];
+  readonly used: Array<ActionUse>;
 }
 
 function recorder(): Recorder {
-  const used: ActionUse[] = [];
+  const used: Array<ActionUse> = [];
+
   return {
     used,
     user: {
@@ -220,7 +224,7 @@ function recorder(): Recorder {
   };
 }
 
-function buttonsOf(fixture: ComponentFixture<ActionsView>): HTMLButtonElement[] {
+function buttonsOf(fixture: ComponentFixture<ActionsView>): Array<HTMLButtonElement> {
   return [...hostOf(fixture).querySelectorAll('pio-action-row button')].filter(
     (button): button is HTMLButtonElement => button instanceof HTMLButtonElement,
   );
@@ -259,16 +263,18 @@ describe('using an action', () => {
   });
 });
 
-function rowTexts(fixture: ComponentFixture<ActionsView>): string[] {
+function rowTexts(fixture: ComponentFixture<ActionsView>): Array<string> {
   return [...hostOf(fixture).querySelectorAll('pio-action-row')].map((row) => textOf(row));
 }
 
 /** The first of the standing actions, which the tests below make dear or cheap. */
 function firstStanding(): ActionLine {
   const [first] = STANDING_ACTIONS;
+
   if (first === undefined) {
     throw new Error('The standing actions are empty');
   }
+
   return first;
 }
 

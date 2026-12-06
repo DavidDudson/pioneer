@@ -30,12 +30,14 @@ import {
 const { ChoiceSet, FocusSpells, SpellcastingEntry } = RuleElementKey;
 
 /** The values a `ChoiceSet` offers. */
-function valuesOf(choice: Record<string, unknown> | undefined): string[] {
-  const choices = Array.isArray(choice?.['choices']) ? (choice['choices'] as { value: string }[]) : [];
+function valuesOf(choice: Record<string, unknown> | undefined): Array<string> {
+  // SAFETY: Array.isArray on the line above proved choices is an array, and a ChoiceSet's elements carry a value.
+  const choices = Array.isArray(choice?.['choices']) ? (choice['choices'] as Array<{ value: string }>) : [];
+
   return choices.map(({ value }) => value);
 }
 
-function keyed(key: string, name: string, fixture: DocumentFixture): Record<string, unknown>[] {
+function keyed(key: string, name: string, fixture: DocumentFixture): Array<Record<string, unknown>> {
   return rulesIn(translate([fixture]), name).filter(
     (rule): rule is Record<string, unknown> =>
       typeof rule === 'object' && rule !== null && 'key' in rule && rule.key === key,
@@ -45,7 +47,10 @@ function keyed(key: string, name: string, fixture: DocumentFixture): Record<stri
 const spell = (slug: string): string => idOf(`spell:${slug}`);
 
 /** The domains Player Core prints an advanced domain spell for. */
-const WITH_ADVANCED = [...DOMAIN_SPELLS].filter(([, [, advanced]]) => advanced !== undefined).map(([domain]) => domain);
+const WITH_ADVANCED = DOMAIN_SPELLS.entries()
+  .filter(([, [, advanced]]) => advanced !== undefined)
+  .map(([domain]) => domain)
+  .toArray();
 
 describe('translateKindData: focus spells', () => {
   test('Composition Spells makes the bard a focus caster with Counter Performance and Courageous Anthem', () => {
@@ -81,7 +86,7 @@ describe('translateKindData: focus spells', () => {
     const choices = keyed(ChoiceSet, 'domain-initiate', DOMAIN_INITIATE);
     expect(choices).toHaveLength(1);
     const values = valuesOf(choices[0]);
-    const domains: readonly string[] = Object.values(DeityDomain);
+    const domains: ReadonlyArray<string> = Object.values(DeityDomain);
     expect(values.filter((value) => !domains.includes(value))).toEqual([]);
     expect(new Set(values).size).toBe(values.length);
   });
@@ -180,6 +185,7 @@ describe('translateKindData: focus spells', () => {
         expect(RuleElement.safeParse(rule).success).toBe(true);
       }
     }
+
     expect(keyed(FocusSpells, 'wizard-spellcasting', WIZARD_SPELLCASTING)).toEqual([]);
   });
 

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { Selector, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
@@ -18,7 +19,7 @@ interface Family {
   readonly selector: string;
   readonly per: string;
   readonly base: string;
-  readonly domains?: readonly string[];
+  readonly domains?: ReadonlyArray<string>;
   readonly kind?: string;
 }
 
@@ -41,12 +42,14 @@ const STRIKE = family({
   base: '@weapon.attr + @weapon.prof',
   domains: ['check', 'attack-roll', 'strike-attack-roll'],
 });
+
 const SPELL_ATTACK = family({
   selector: 'spell-attack',
   per: 'spellcasting',
   base: '@spellcasting.attr + @spellcasting.prof',
   domains: ['spell-attack-roll'],
 });
+
 const SPELL_DC = family({ selector: 'spell-dc', per: 'spellcasting', base: '10 + @stat.spell-attack', kind: 'dc' });
 
 const LONGSWORD = wielded({ slug: 'longsword', category: 'martial', traits: ['versatile-p'], potency: 1 });
@@ -55,7 +58,7 @@ const SHORTBOW = wielded({ slug: 'shortbow', category: 'martial', traits: ['dead
 const FIST = wielded({ slug: 'fist', category: 'unarmed', traits: ['agile', 'finesse', 'nonlethal'] });
 
 /** A level 3 character, Dexterity higher than Strength: expert in simple weapons, trained in martial and arcane. */
-function character(json: object = {}): StatisticInputs {
+function character(json: JsonObject = {}): StatisticInputs {
   return StatisticInputsJson.parse({
     level: 3,
     attributes: { str: 1, dex: 4, con: 2, int: 3, wis: 1, cha: 0 },
@@ -65,9 +68,9 @@ function character(json: object = {}): StatisticInputs {
 }
 
 function derive(
-  definitions: readonly StatisticDefinition[],
+  definitions: ReadonlyArray<StatisticDefinition>,
   inputs: StatisticInputs,
-  rules: readonly RuleInPlay[] = [],
+  rules: ReadonlyArray<RuleInPlay> = [],
 ): ReadonlyMap<Selector, StatisticResult> {
   return deriveStatistics({ definitions, proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS }, inputs, {
     rules,
@@ -79,13 +82,14 @@ function totals(results: ReadonlyMap<Selector, StatisticResult>): Record<string,
   return Object.fromEntries([...results].map(([selector, result]) => [selector, result.ok ? result.total : undefined]));
 }
 
-function inputIssues(json: object): readonly FieldIssue[] {
+function inputIssues(json: JsonObject): ReadonlyArray<FieldIssue> {
   const result = StatisticInputsJson.safeParse(json);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 /** The dagger's Strike for a character with `attributes`. */
-function daggerStrike(attributes: object): number | undefined {
+function daggerStrike(attributes: JsonObject): number | undefined {
   return totals(derive([STRIKE], character({ attributes, weapons: [DAGGER] })))['strike:dagger'];
 }
 
@@ -94,6 +98,7 @@ function scimitarStrike(favored: boolean, favoredRank: string, martialRank = 'tr
   const scimitar = wielded({ slug: 'scimitar', category: 'martial', traits: [], favored });
   const ranks = { 'attack:martial': martialRank, 'attack:favored-weapon': favoredRank };
   const results = derive([STRIKE], character({ weapons: [scimitar], ranks }));
+
   return totals(results)['strike:scimitar'];
 }
 
@@ -137,6 +142,7 @@ describe('statistics derived per weapon', () => {
       inPlay(flatModifier('circumstance', 2, ['dex-based']), 'dexterous'),
       inPlay(flatModifier('item', 3, ['str-based']), 'mighty'),
     ];
+
     const results = derive([STRIKE], character({ weapons: [LONGSWORD, SHORTBOW] }), rules);
     // The longsword's +1 potency loses to the +3 item bonus: only the highest item bonus applies.
     expect(totals(results)).toStrictEqual({ 'strike:longsword': 6 + 1 + 3, 'strike:shortbow': 9 + 1 + 2 });
@@ -217,6 +223,7 @@ describe('source inputs', () => {
         { slug: 'arcane', tradition: 'occult', attribute: 'cha' },
       ],
     });
+
     expect(issues).toStrictEqual([
       { path: ['weapons', 1, 'slug'], message: message(EngineMessage.DuplicateSource, { slug: 'longsword' }) },
       { path: ['spellcasting', 1, 'slug'], message: message(EngineMessage.DuplicateSource, { slug: 'arcane' }) },

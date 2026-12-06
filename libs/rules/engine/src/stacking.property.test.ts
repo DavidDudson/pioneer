@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ModifierType, RollOption, Selector } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { RuleJson } from '@pioneer/rules/sdk/testing';
 import {
   array,
   assert,
@@ -35,12 +36,14 @@ const inputs = StatisticInputsJson.parse({
   attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
   ranks: {},
 });
+
 const ac = statistic('ac', '10', ['dex-based']);
 const facts = new PredicateFacts([RollOption.parse('self:effect:raise-a-shield')], CORE_NAMESPACES);
 
 /** Types that stack by type, and predicates that hold, fail or depend on the situation. */
 const TYPED = Object.values(ModifierType).filter((type) => type !== ModifierType.Untyped);
 const PREDICATES = [undefined, ['self:effect:raise-a-shield'], ['self:effect:rage'], ['terrain:forest']];
+
 /** The slug some modifiers carry, so adjustments can find them. */
 const SLUG = 'cover';
 
@@ -48,7 +51,7 @@ interface ModifierSpec {
   readonly type: string;
   readonly value: number;
   readonly target: string;
-  readonly predicate: readonly string[] | undefined;
+  readonly predicate: ReadonlyArray<string> | undefined;
   readonly slug: string | undefined;
 }
 
@@ -65,16 +68,32 @@ function modifierSpec(types: Arbitrary<string>): Arbitrary<ModifierSpec> {
 }
 
 /** The fields beside type, value and target: the predicate if any, and the attribute an attribute modifier names. */
-function extraFields({ type, predicate, slug }: ModifierSpec): Record<string, unknown> {
-  return {
-    ...(predicate === undefined ? {} : { predicate }),
-    ...(slug === undefined ? {} : { slug }),
-    ...(type === ModifierType.Attribute ? { attribute: 'dex' } : {}),
-  };
+interface ExtraFields {
+  predicate?: ReadonlyArray<string>;
+  slug?: string;
+  attribute?: string;
+}
+
+function extraFields({ type, predicate, slug }: ModifierSpec): ExtraFields {
+  const fields: ExtraFields = {};
+
+  if (predicate !== undefined) {
+    fields.predicate = predicate;
+  }
+
+  if (slug !== undefined) {
+    fields.slug = slug;
+  }
+
+  if (type === ModifierType.Attribute) {
+    fields.attribute = 'dex';
+  }
+
+  return fields;
 }
 
 /** Each spec as a rule in play on its own entry, so ids are distinct and independent of order. */
-function rules(specs: readonly ModifierSpec[]): RuleInPlay[] {
+function rules(specs: ReadonlyArray<ModifierSpec>): Array<RuleInPlay> {
   return specs.map((spec, index) =>
     inPlay({ ...flatModifier(spec.type, spec.value, [spec.target]), ...extraFields(spec) }, `modifier-${index}`),
   );
@@ -85,7 +104,7 @@ interface AdjustmentSpec {
   readonly slug: string | undefined;
   readonly suppress: boolean;
   readonly value: number;
-  readonly predicate: readonly string[] | undefined;
+  readonly predicate: ReadonlyArray<string> | undefined;
 }
 
 const adjustmentSpecs = array(
@@ -98,41 +117,63 @@ const adjustmentSpecs = array(
   { maxLength: ADJUSTMENTS_MAX },
 );
 
-function adjustments(specs: readonly AdjustmentSpec[]): RuleInPlay[] {
-  return specs.map(({ slug, suppress, value, predicate }, index) =>
-    inPlay(
-      {
-        key: 'AdjustModifier',
-        selectors: ['ac'],
-        ...(slug === undefined ? {} : { slug }),
-        ...(suppress ? { suppress } : { mode: 'add', value }),
-        ...(predicate === undefined ? {} : { predicate }),
-      },
-      `adjustment-${index}`,
-    ),
-  );
+interface AdjustmentFields extends RuleJson {
+  key: string;
+  selectors: ReadonlyArray<string>;
+  slug?: string;
+  suppress?: boolean;
+  mode?: string;
+  value?: number;
+  predicate?: ReadonlyArray<string>;
 }
 
-function deriveIn(rulesInPlay: readonly RuleInPlay[], known: PredicateFacts): StatisticValue {
+function adjustmentElement({ slug, suppress, value, predicate }: AdjustmentSpec): AdjustmentFields {
+  const element: AdjustmentFields = { key: 'AdjustModifier', selectors: ['ac'] };
+
+  if (slug !== undefined) {
+    element.slug = slug;
+  }
+
+  if (suppress) {
+    element.suppress = suppress;
+  } else {
+    element.mode = 'add';
+    element.value = value;
+  }
+
+  if (predicate !== undefined) {
+    element.predicate = predicate;
+  }
+
+  return element;
+}
+
+function adjustments(specs: ReadonlyArray<AdjustmentSpec>): Array<RuleInPlay> {
+  return specs.map((spec, index) => inPlay(adjustmentElement(spec), `adjustment-${index}`));
+}
+
+function deriveIn(rulesInPlay: ReadonlyArray<RuleInPlay>, known: PredicateFacts): StatisticValue {
   const result: StatisticResult | undefined = deriveStatistics(
     { definitions: [ac], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS },
     inputs,
     { rules: rulesInPlay, facts: known },
   ).get(Selector.parse('ac'));
+
   if (result?.ok !== true) {
     throw new Error('AC always derives');
   }
+
   return result;
 }
 
-function derive(rulesInPlay: readonly RuleInPlay[]): StatisticValue {
+function derive(rulesInPlay: ReadonlyArray<RuleInPlay>): StatisticValue {
   return deriveIn(rulesInPlay, facts);
 }
 
 const specs = array(modifierSpec(typedOrNot), { maxLength: MODIFIERS_MAX });
 
 /** An applied typed line on AC and a conditional one of its type and sign no larger, which it beats. */
-const beatenPair: Arbitrary<ModifierSpec[]> = tuple(
+const beatenPair: Arbitrary<Array<ModifierSpec>> = tuple(
   constantFrom(...TYPED),
   integer({ min: 1, max: VALUE_MAX }),
   constantFrom(1, -1),
@@ -150,8 +191,9 @@ function beatenByOf({ status }: BreakdownLine): RuleId | undefined {
 }
 
 /** The applied lines of the line's type and direction that are at least as large as it. */
-function rivalsOf(line: BreakdownLine, lines: readonly BreakdownLine[]): BreakdownLine[] {
+function rivalsOf(line: BreakdownLine, lines: ReadonlyArray<BreakdownLine>): Array<BreakdownLine> {
   const value = line.value ?? 0;
+
   return lines.filter(
     (rival) =>
       rival.status.kind === LineStatusKind.Applied &&
@@ -165,11 +207,13 @@ describe('stacking (properties)', () => {
   test('the breakdown does not depend on the order of the rules', () => {
     const reordered = specs.chain((given) => {
       const inPlayRules = rules(given);
+
       return tuple(
         constant(inPlayRules),
         shuffledSubarray(inPlayRules, { minLength: inPlayRules.length, maxLength: inPlayRules.length }),
       );
     });
+
     assert(
       property(reordered, ([given, shuffled]) => {
         expect(derive(shuffled)).toStrictEqual(derive(given));
@@ -192,6 +236,7 @@ describe('stacking (properties)', () => {
     const untyped = array(modifierSpec(constant(ModifierType.Untyped)), { maxLength: MODIFIERS_MAX }).map((given) =>
       given.map((spec) => ({ ...spec, predicate: undefined })),
     );
+
     assert(
       property(untyped, (given) => {
         const sum = given.reduce((total, { value }) => total + value, 0);
@@ -204,10 +249,12 @@ describe('stacking (properties)', () => {
     assert(
       property(specs, (given) => {
         const { lines } = derive(rules(given));
+
         const typedConditional = lines.filter(
           ({ status, modifier }) =>
             status.kind === LineStatusKind.Conditional && modifier.type !== ModifierType.Untyped,
         );
+
         for (const line of typedConditional) {
           const rivals = rivalsOf(line, lines);
           const beatenBy = beatenByOf(line);
@@ -232,14 +279,17 @@ describe('stacking (properties)', () => {
       [RollOption.parse('self:effect:raise-a-shield'), RollOption.parse('terrain:forest')],
       CORE_NAMESPACES,
     );
+
     assert(
       property(tuple(specs, beatenPair, adjustmentSpecs), ([given, pair, adjusting]) => {
         const rulesInPlay = [...rules([...given, ...pair]), ...adjustments(adjusting)];
+
         const beaten = new Set(
           derive(rulesInPlay)
             .lines.filter((line) => beatenByOf(line) !== undefined)
             .map(({ modifier }) => modifier.id),
         );
+
         const withoutBeaten = rulesInPlay.filter((rule) => !beaten.has(ruleIdOf(rule)));
         expect(deriveIn(rulesInPlay, situation).total).toBe(deriveIn(withoutBeaten, situation).total);
       }),
@@ -251,6 +301,7 @@ describe('stacking (properties)', () => {
       ([given, type, value]) =>
         given.some((spec) => spec.type === type && spec.predicate === undefined && spec.value >= value),
     );
+
     assert(
       property(withLower, ([given, type, value]) => {
         const before = derive(rules(given)).total;

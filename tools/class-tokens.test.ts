@@ -64,3 +64,44 @@ describe('classTokenProblem: forced colours', () => {
     expect(classTokenProblem(classes, false)).toBeUndefined();
   });
 });
+
+describe('classTokenProblem: removed status-role tokens', () => {
+  const roles = ['accent', 'danger', 'success', 'warning', 'info'];
+
+  const utilities = ['bg', 'text', 'border', 'border-x', 'divide', 'outline', 'decoration', 'fill', 'stroke'];
+
+  const removed = roles.flatMap((role) =>
+    utilities.flatMap((utility) => [`${utility}-${role}-emphasis`, `${utility}-${role}-on-emphasis`]),
+  );
+
+  test.each([...removed, 'hover:bg-info-emphasis'])('flags %s', (classes) => {
+    expect(classTokenProblem(classes, false)?.messageId).toBe('removedColour');
+  });
+
+  test.each(['bg-accent-solid', 'text-danger-on-solid', 'duration-emphasis ease-emphasis'])('allows %s', (classes) => {
+    expect(classTokenProblem(classes, false)).toBeUndefined();
+  });
+});
+
+describe('classTokenProblem: sharp and flat', () => {
+  test.each(['rounded-md', 'rounded-full', 'rounded', 'shadow-sm', 'ring-2'])('flags %s', (classes) => {
+    expect(classTokenProblem(classes, false)?.messageId).toBe('sharp');
+  });
+
+  test('allows the one toast radius (ADR-0074)', () => {
+    expect(classTokenProblem('rounded-toast', false)).toBeUndefined();
+  });
+});
+
+describe('classTokenProblem: motion tokens', () => {
+  test.each(['ease-in-out', 'animate-spin', 'transition-all', 'hover:duration-fast'])('flags %s', (classes) => {
+    expect(classTokenProblem(classes, false)?.messageId).toBe('motion');
+  });
+
+  test.each(['transition-fade duration-enter ease-enter', 'animate-pop', 'transition-colors duration-move'])(
+    'allows %s',
+    (classes) => {
+      expect(classTokenProblem(classes, false)).toBeUndefined();
+    },
+  );
+});

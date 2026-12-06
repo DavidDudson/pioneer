@@ -55,6 +55,7 @@ these statistics in code rather than as items. So far it holds:
 | Will         | `save:will`                                              | `check` | `@attr.wis + @prof.save.will`                     | `check`, `saving-throw`, `wis-based`                         |
 | Perception   | `perception`                                             | `check` | `@attr.wis + @prof.perception`                    | `check`, `wis-based`                                         |
 | Skills       | `skill:<slug>`                                           | `check` | `@attr.<key> + @prof.skill.<slug>`                | `check`, `skill-check`, `<key>-based`                        |
+| Attributes   | `attribute:<key>`                                        | `check` | `@attr.<key>`                                     | `check`, `attribute-check`, `<key>-based`                    |
 | Hit Points   | `hp:max`                                                 | `value` | `@ancestry.hp + (@class.hp + @attr.con) * @level` | `hp`                                                         |
 | Speed        | `speed:land`                                             | `value` | `@ancestry.speed`                                 | `speed`, `all-speeds`, `land-speed`                          |
 | Other Speeds | `speed:fly`, `speed:swim`, `speed:climb`, `speed:burrow` | `value` | `0`                                               | `speed`, `all-speeds`, `<type>-speed`                        |
@@ -72,6 +73,7 @@ Domains use one vocabulary, following Foundry's names so imported selectors keep
 - `<attribute>-based` (`str-based` to `cha-based`): every statistic keyed to that attribute.
 - `saving-throw`: the three saves.
 - `skill-check`: the 16 skills and every Lore.
+- `attribute-check`: the six attribute checks, a flat d20 plus the modifier, so fortune and the like reach them.
 - `lore`: every Lore.
 - `hp`: maximum Hit Points.
 - `speed` and `all-speeds`: every Speed. `<type>-speed` (`land-speed`): one movement type, as in Foundry.
@@ -88,7 +90,9 @@ Core: untrained `0`, trained `2 + @level` up to legendary `8 + @level`), and the
 `proficiency-without-level` (GM Core): a `ProficiencyBonus` rule element whose table drops level and makes untrained
 -2. A variant enabled for a character is put in play like any rule element, with a `variant` origin hop, and each base
 term reading `@prof` names it ([ADR-0026](../adr/0026-proficiency-bonus-table-is-content.md)). `characterStatistics` and
-`rollSetups` take the enabled variants in `StatisticSources.variants` and put them in play ahead of the character's items.
+`rollSetups` take the enabled variants in `StatisticSources.variants` and put them in play after the character's
+items, before the character's own overrides. The last alteration of an item property wins, so a variant's
+(Automatic Bonus Progression's `override`) is final and no rune an item holds can raise a grade after it.
 
 The fly, swim, climb and burrow Speeds start at 0: an ancestry gives none, so a `Change` that upgrades one
 (`speed:fly`) raises it from nothing, and one that finds a Speed already higher leaves it. A Speed penalty from the
@@ -124,8 +128,9 @@ The entries are the `SpellcastingEntry` elements in play (`spellcastingInPlay`),
   weapon's `strike:<slug>` as a synthetic `item` modifier with the slug `weapon-potency`, labelled by a message and
   with the weapon's origin, so it stacks with other item bonuses to attack rolls (a mutagen's): only the highest
   applies, and the breakdown shows the potency line suppressed when another wins. Automatic Bonus
-  Progression (GM Core) needs no formula change either: it removes potency runes, so weapons carry no `potency` and
-  get no line, and its variant pack adds its own `potency`-typed `FlatModifier` to attack rolls. The slug lets an
+  Progression (GM Core) needs no formula change either: its variant pack sets the `potency` of weapons and armour to 0
+  with `ItemAlteration`s, so weapons get no line, and adds its own `potency`-typed `FlatModifier` to attack rolls, AC,
+  Perception and saves by level. The slug lets an
   `AdjustModifier` find the line for anything that changes a rune's bonus.
 - Worn armour's bonus (its own and its potency rune's) is not a base term either. The engine adds it to `ac` as a
   synthetic `item` modifier with the slug `armor-bonus`, named by the armour and with its origin (an `inventory`
@@ -146,6 +151,14 @@ Known limits: a thrown melee weapon gets its melee Strike only; Strike damage is
 flat bonus below, with no damage dice or alterations from rule elements yet (`DamageDice`, `DamageAlteration`), and
 no critical specialisation.
 
+### Special statistics
+
+A `SpecialStatistic` element that extends the class DC gives the character a check and a DC the engine derives with the
+rest (`specialStatistics`, appended to the statistic content in `rolledWithSpecial`): `<slug>-attack-roll` (or
+`<slug>-check` for a `check`) is `@stat.class-dc - 10` and `<slug>-dc` is `@stat.class-dc`, so a modifier or note that
+selects them reaches something (a kineticist's `impulse-attack-roll`). One whose predicate fails gives nothing, and a
+slug is given once. `class-spell`, `itemCasting` and statistics that extend nothing are not carried (ADR-0008).
+
 ### Strike damage and the multiple attack penalty
 
 A Strike is the pair of statistics `strike:<weapon>` (the attack roll) and `strike-damage:<weapon>` (the flat damage
@@ -164,8 +177,10 @@ it adds), plus what the engine reads off the weapon itself. `deriveStrikes` (ste
   increment and, for a `consumable` weapon, the stack it throws from (`quantity`), so a stack of bombs is one Strike
   and the sheet shows how many are left. Throwing and spending the stack belong to the play loop.
 - **Multiple attack penalty.** -5 on a second attack and -10 on a third, or -4 and -8 with an `agile` weapon. It is
-  a pair of numbers on the Strike, not a statistic: a `MultipleAttackPenalty` rule element (already in the SDK)
-  reaches it when the play loop lands, since the penalty applies per turn rather than per Strike.
+  a pair of numbers on the Strike, not a statistic. `MultipleAttackPenalty` elements whose selectors reach the attack and
+  whose predicate holds set the second step, and the gentlest step (nearest 0) among them counts when it beats the
+  weapon's; the third attack is twice the second. One whose predicate depends on the situation (a finisher) is listed as
+  conditional, not applied. The dexterity cap is the lowest of the worn armour's and every `DexterityCap` element's.
 - **Strikes a feature gives.** `Strike` has two shapes: `fist: true`, and an attack of its own with a `slug`,
   `category`, `damage` and optionally `group`, `traits` and `range`, which the engine treats as a held weapon with the
   element's origin (`display.label` names it on the sheet). The Foundry importer reads `damage.base` as `damage`.
@@ -280,6 +295,8 @@ Statistic base formulas and rule element values share one vocabulary of referenc
 | `@stat.<selector>`   | actor        | Another statistic's base, before its modifiers, such as the spell attack in a spell DC      |
 | `@item.level`        | item         | The level of the item the rule element is on                                                |
 | `@item.value`        | item         | The value of the condition the rule element is on: 2 on Frightened 2                        |
+| `@item.origin.level` | item         | The level of the spell or feat that applied the effect the element is on                    |
+| `@flag.<flag>`       | actor        | An actor flag a rule element sets: `@flag.consumeFear`, `@flag.corrosiveBody.rank`          |
 | `@weapon.attr`       | weapon       | The modifier the weapon attacks with: Strength, Dexterity at range, the higher with finesse |
 | `@weapon.prof`       | weapon       | The proficiency bonus for the weapon's category, `attack:<category>`                        |
 | `@spellcasting.attr` | spellcasting | The modifier for the spellcasting entry's attribute                                         |
@@ -321,6 +338,8 @@ The catalogue also holds the Foundry spellings the importer translates (`FOUNDRY
 | `@actor.system.proficiencies.spellcasting.rank`                               | `@rank.spellcasting`       |
 | `@item.level`, `@item.system.level.value`                                     | `@item.level`              |
 | `@item.badge.value`, `@item.system.value.value`                               | `@item.value`              |
+| `@item.origin.level`                                                          | `@item.origin.level`       |
+| `@actor.flags.system.<flag>`                                                  | `@flag.<flag>`             |
 
 The importer reports any other Foundry path as untranslatable. The exporter writes the first spelling listed. Paths
 join the catalogue when the engine can supply their values. Formulas inside Foundry's bracketed values and
@@ -438,18 +457,29 @@ because that is the dataset we import and the system we export to (see
 | Group       | Rule elements                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Structure   | `GrantItem`, `ChoiceSet`, `RollOption` (incl. toggles), `ItemAlteration`                                                                                                                                                                                                                                                                                                                                                                                               |
-| Numbers     | `FlatModifier`, `AdjustModifier`, `Change` (add, upgrade, downgrade, override, multiply), `DexterityCap`, `MultipleAttackPenalty`                                                                                                                                                                                                                                                                                                                                      |
+| Numbers     | `FlatModifier`, `AdjustModifier`, `Change` (add, upgrade, downgrade, override, multiply), `DexterityCap` (Foundry's `DexterityModifierCap`), `MultipleAttackPenalty`                                                                                                                                                                                                                                                                                                   |
 | Proficiency | `Proficiency` (raise a rank), `MartialProficiency`, `ProficiencyBonus` (replace the bonus table)                                                                                                                                                                                                                                                                                                                                                                       |
 | Magic       | `SpellcastingEntry` (a spellcasting entry: tradition, attribute, preparation), `SpellSlots` (slots or cantrips for an entry), `PoolSpells` (the spells a pool takes), `DeitySpells` (the deity's spells join an entry's list), `SignatureSpells` (signature spells for a spontaneous entry), `FocusSpells` (a focus entry's focus spells), `InnateSpells` (the spells an innate entry casts), `RepertoireSpells` (spells a spontaneous entry must know, one slot each) |
 | Checks      | `RollTwice`, `SubstituteRoll`, `AdjustDegreeOfSuccess`, `RollNote`                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Strikes     | `Strike`, `AdjustStrike`, `DamageDice`, `DamageAlteration`, `CriticalSpecialization`                                                                                                                                                                                                                                                                                                                                                                                   |
-| Defences    | `Immunity`, `Weakness`, `Resistance`, `TempHitPoints`, `FastHealing`                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Strikes     | `Strike`, `AdjustStrike`, `DamageDice`, `DamageAlteration`, `CriticalSpecialization`, `CriticalEffect`, `CriticalRange`, `HitEffect`                                                                                                                                                                                                                                                                                                                                   |
+| Defences    | `Immunity`, `Weakness`, `Resistance`, `TempHitPoints`, `FastHealing`, `LoseHitPoints`                                                                                                                                                                                                                                                                                                                                                                                  |
 | Creature    | `BaseSpeed`, `Sense`, `CreatureSize`, `BattleForm`, `Language`, `ActorTraits`, `SpecialResource`, `SpecialStatistic`, `Aura`                                                                                                                                                                                                                                                                                                                                           |
 | Actions     | `GrantAction` (an action becomes available, with its own predicate)                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 Each element is a discriminated union member with its own zod schema in `libs/rules/sdk`. Every element has an
 optional `predicate`, a `priority`, and an optional `display` hint. Unknown keys are a validation error; the
 importer reports Foundry elements it cannot translate rather than dropping them silently.
+
+A `CriticalEffect` happens on a critical hit unless its `trigger` says otherwise: `hit` (any hit that deals damage,
+pacifying) or `natural-twenty` (a natural 20 that is a critical hit, vorpal). `reaction` marks one the wielder
+spends a reaction on. Besides a condition or damage, its effect can be `pacify` or `decapitate`, each against a save.
+The Strike only shows these effects, worded from the fields; the engine applies nothing to the target.
+
+A `HitEffect` is what a hit does to its target: a condition (`frightened 1`, `off-guard`), a content effect, a Speed or
+attack penalty, no Step, or difficult terrain, for a `duration` and against an optional `save`. It happens on any hit
+unless its `trigger` says otherwise (the `CriticalEffect` triggers). Companion support benefits and advanced
+maneuvers use it. Like `CriticalEffect`, the Strike carries it as `hitEffects` and the engine applies nothing; the
+Strike does not show it yet.
 
 The Structure, Numbers and Proficiency groups are in the SDK. `Proficiency` raises one statistic's rank on its
 selector, weapon and armour categories included (`attack:martial`), standing in for Foundry's rank
@@ -491,6 +521,13 @@ rank ([ADR-0062](../adr/0062-repertoire-spells-are-a-rule-element.md)): a sorcer
 granted spells; each fills the first free repertoire slot of its rank. `spellcastingInPlay` gives each entry its slots
 and pools, each pool with its spells, whether a `DeitySpells` names it, whether it has signature spells, its focus
 spells and its repertoire spells.
+
+Foundry's `EphemeralEffect` has no element of its own. One that gives the target a condition while a roll resolves
+(an attack the target is off-guard to) imports as a `RollOption` `target:condition:<slug>` in the roll's domain, which
+predicates read like any option. Selectors of one attack roll, or a strike and spell attack, with their damage, are set
+in the attack roll's domain (`attack-roll` for both attacks); the damage selectors fold into it. An effect item or
+action, an effect on the origin, and selectors of several weapons stay in the importer backlog: they need another
+creature's state, which a roll option cannot carry.
 
 ## Derivation pipeline
 
@@ -557,7 +594,17 @@ any kind of entry can grant any other.
   under `item:` (`item:trait:fighter`, `item:level:1`, as Foundry writes them). They replace whatever the character
   has under `item:`, and never mix with its `feat:` or `self:` facts. Unknown candidates are offered with their
   summary. Offers sort by name, then id, so a builder list is stable. A query that matches nothing is an open slot
-  with an empty offer, not an error.
+  with an empty offer, not an error. A query may also set `ownTrait` (`class` or `ancestry`): the candidate must carry
+  a trait named like one of the character's `class:` or `ancestry:` facts, so Natural Ambition offers "a 1st-level
+  class feat for your class" and Ancestral Paragon "a 1st-level ancestry feat". Foundry reads the actor's trait inside
+  the filter (`item:trait:{actor|system.details.class.trait}`), which a roll option cannot spell. With two classes
+  (Dual Class) either counts; with none picked the offer is empty. A feat candidate reads a little more than its
+  envelope says, as the rules do (`candidate-options.ts`): a skill feat also has `general` ("any general feat
+  (including skill feats)", Player Core), a Universal Ancestry feat has the trait of the character's ancestry (Fey
+  Influence), an archetype feat has the trait of the character's class (a class feat slot takes it), and a feat an
+  archetype lists under Additional Feats has `archetype` and the archetype's level for a
+  character holding its dedication (Shield Warden for Knight Vigilant). A `ChoiceSet` that lists only feats is a
+  feat slot too (Voice of Nature).
 - A slot's offer is worked out the first time it is read, against the facts its walk read, and kept. The slots
   returned come from the settled round, so those are the resolution's `facts`. No round needs the offer: an open slot
   grants nothing, and an answered slot tests only its pick (looked up by id, of the query's kind, filter not false;
@@ -570,6 +617,10 @@ Grant and choice predicates read facts the set itself provides, so resolution ru
 grants as above against the facts of the round before, then derives the facts again from the set it reached:
 
 - the level, as `self:level:<level>` (an input; a negative level sets none);
+- each attribute modifier, as `attribute:<attribute>:mod:<n>` (an input, `GrantInputs.attributes`, since boosts and
+  flaws are the character's picks and not rule elements; a negative modifier sets none). The `attribute` and
+  `perception` namespaces are known in the core table, so a feat prerequisite and a rule element predicate read the
+  same answer. Perception ranks, `perception:rank:<n>`, come from the character's skill ranks with the skills' (ADR-0053);
 - each entry's kind option, as Foundry writes it: `class:fighter`, `feature:<slug>` for a class or ancestry feature,
   `feat:<slug>`, `ancestry:`, `heritage:`, `background:`, `self:condition:<slug>`, `self:effect:<slug>`. Creatures
   and statistics set none;
@@ -657,15 +708,20 @@ origin chain:
 - Weaknesses and resistances do not stack. Per type or group, the highest unconditional value counts, and the
   others are listed under it as superseded. A conditional one is kept beside it, since it may beat it when it
   applies.
-- A target is one damage type or a group (`physical`, `energy`, `all`), and group membership is
-  `DAMAGE_GROUP_TYPES` in the SDK, never content.
+- A target is one damage type, a group (`physical`, `energy`, `all`) or a source (`area-damage`,
+  `splash-damage`). Group membership is `DAMAGE_GROUP_TYPES` in the SDK, never content. A source target applies to
+  an instance by where it came from: `applyDamage` takes `area` in its options for a roll from an area effect, and an
+  instance has splash when its roll has splash terms of its type. Like any other target, only the highest weakness or
+  resistance that covers an instance counts.
 - The unconditional defences, with conditional ones whose toggles are on, form a `DamageTarget`, so the damage
   pipeline in `libs/rules/dice` takes the character's defences as it takes any creature's.
 - Exceptions travel with the defence: `DamageAdjustment` gains an optional `exceptions` list of damage traits
   (materials such as adamantine or cold iron, `magical`). The engine never filters on them, since it does not know
   the damage; `libs/rules/dice` checks them per instance when it picks the highest weakness or resistance, and
-  skips one whose exception the instance has. `DamageInstance` carries no traits yet, so until Strike damage
-  records them (Epic 4.6) an exception is shown on the sheet but never matches, and the defence applies in full.
+  skips one whose exception the damage counts as. `applyDamage` takes `counts` in its options: the materials and
+  property runes the damage counts as. A Strike's damage carries them (`StrikeDamage.counts`: its materials and
+  property runes after item alterations and `AdjustStrike`), so a silver weapon is not resisted by `physical except
+silver`. Damage with no `counts` matches no exception, and the defence applies in full.
 
 `deriveDefences` in `libs/rules/engine` does this, beside `deriveStatistics` and over the same inputs; `type` is a
 list, as in Foundry, and each type or group it names becomes its own line. A value formula reads the character's
@@ -680,11 +736,17 @@ instance and must fall back to a lower one when the instance has the higher one'
 
 Not read yet, so the schemas reject them rather than apply a defence wrongly:
 
-- Weaknesses and resistances to a material (`weakness 5 cold-iron`), which are not damage types or groups; they
-  arrive with damage traits on `DamageInstance`.
+- Weaknesses and resistances to a material (`weakness 5 cold-iron`), which are not damage types or groups; `counts`
+  is what they will read, but the schemas still reject them.
 - `exceptions` on `Immunity`: `DamageTarget`'s immunities are bare slugs with no room for them.
 - Foundry's `mode` on `Immunity` (removing one), `doubleVs` on `Resistance`, and `override` on weaknesses and
-  resistances. The Epic 2.6 translator reports content that uses them as untranslated.
+  resistances. The Epic 2.6 translator reports content that uses them as untranslated, and so it does these, each
+  kept in the backlog on purpose until the schema can say it:
+  - `custom` types with a `definition` (a predicate over the damage and its origin: "spirit damage from fiends",
+    fall damage), and `exceptions` given as such definitions (bronze, incorporeal creatures).
+  - A type read from an actor flag (`{actor|flags.system.*}`) or a pick no sibling `ChoiceSet` expands.
+  - A value read from an actor or item flag, or from a condition's value (`@actor.conditions.cursebound.value`).
+  - `applyOnce` on a weakness.
 
 ### Senses
 
@@ -704,14 +766,33 @@ Foundry's `force` (a sense replacing a better one) is not read, so the importer 
 
 ### Vitals and size
 
-`vitalsInPlay` in `libs/rules/engine` reads the `FastHealing`, `TempHP` and `CreatureSize` elements whose predicate
-holds; one that depends on the situation gives nothing on the sheet. Values are numbers or formulas over the
-character, and one below 1, or a formula with no value, is ignored. Recovery and temporary Hit Points do not add up
-(Player Core): of fast healing, of regeneration and of temporary Hit Points the highest counts, with every element that
-gives it as an origin. `CreatureSize` applies in the order found: a named size sets the size, a number of steps moves it
-(never below tiny, never past its `maximumSize` when growing). The reach is the size's, unless the last element that
-names one overrides it or adds to it. The result is read-only on the sheet: the play state still holds the temporary
-Hit Points a player enters, and no recovery is applied for them.
+`vitalsInPlay` in `libs/rules/engine` reads the `FastHealing`, `TempHP`, `LoseHitPoints`, `HealingBonus`,
+`TurnStartSave` and `CreatureSize` elements whose predicate holds; one that depends on the situation gives nothing on
+the sheet. Values are numbers or formulas over the character, and one below 1, or a formula with no value, is ignored.
+Recovery and temporary Hit Points do not add up (Player Core): of fast healing, of regeneration and of temporary Hit
+Points the highest counts, with every element that gives it as an origin. A healing bonus (the Hit Points a moonweave
+rune adds to the first healing from a spell or effect, which the Hit Point controls offer on healing the player marks
+as from one) is Pioneer's own element: the highest counts, by the same choice. `CreatureSize` applies in the order
+found: a named size sets the size, a number of steps moves it (never below tiny, never past its `maximumSize` when
+growing). The reach is the size's, unless the last element that names one overrides it or adds to it. The result is
+read-only on the sheet: the play state still holds the temporary Hit Points a player enters, and no recovery is
+applied for them.
+
+`TurnStartSave` (a spellwatch rune) says the character may attempt a new save against one hostile spell at the start of
+each turn. The engine only reports it (`hostileSpellSave`, with the rune as origin). The effects list then offers "end
+it" on each effect whose source is the GM, for the player to press after rolling the save: effects carry no save type or
+DC, and the once-a-turn limit is a note, not state. Creature-side runes (aim-aiding's cover, unnerving's penalty on the
+attacker) stay recorded gaps: ADR-0018 leaves other creatures and cover to Foundry. Armour runes whose only mechanic is
+an activation (advancing, gliding, portable, raiment, malleable, swallow-spike and winged (greater), with their greater
+and major grades) list it in the pack, with its action cost and no frequency; play shows it on the sheet but applies
+none of its effect.
+
+`LoseHitPoints` (Foundry's own element) costs Hit Points when its item is added: `vitalsInPlay` reports the total of the
+elements in play (`lostHitPoints`, with the origins) and the part with `recoverable: false`. The loss is damage that is
+not dealt: applying an effect on the server takes what the new elements add (temporary Hit Points and the death track are
+left alone), and healing keeps the damage at the unrecoverable part while the elements last. What an ended effect cost is
+not given back. Drained's own element is dropped by the importer, as its maximum Hit Points modifier already lowers
+current Hit Points; a Drained that is lowered gives Hit Points back, where the rules do not (follow-up).
 
 ### Battle forms
 
@@ -721,20 +802,26 @@ traits) and the flags `canCast`, `canSpeak`, `hasHands` and `keepsOwnUnarmed`. E
 its `start` spell rank, so a heightened form is data. A value is a number or a formula over the character
 (`18 + @level`). Records in Foundry (skills, senses, Strikes) are lists here, and a Strike's `slug` names it. A weakness
 or resistance may name a damage trait (`water`, `holy`) as well as a damage type; the engine decides what it matches.
-The importer reads the element in full; one that depends on a pick (Dragon Form's damage type and speeds), a formula
-over `@item`, or a Strike without a damage type stays in the backlog. The engine applies the replaced statistics only;
-Strikes, temporary Hit Points, defences and traits follow.
+The importer reads the element in full; one that depends on a pick (Dragon Form's dragon: burrow, climb and swim speeds,
+breath resistance and extra jaws damage), a formula over `@item`, or a Strike without a damage type stays in the
+backlog.
+The engine applies the replaced statistics, Strikes, temporary Hit Points, defences, traits and restrictions.
 
 #### Replaced statistics
 
 `battleFormInPlay` picks the form in force: a `BattleForm` element whose predicate holds, the one with the smallest
-rule id if several do (polymorph exclusivity comes with form transformation). Only `form` is read; `brackets` wait for
-a spell rank to heighten to. The form stage runs after the modifier phase and any set override, which keeps a pin:
+rule id if several do. Effects with the `polymorph` trait are exclusive first (`exclusiveEffects`): the newest wins, so
+only its rules reach this pick. The form is heightened first (`heightened`): the brackets that start at or below the
+spell rank of the item the element sits on (`@item.level`) are laid over it, lowest first. A bracket replaces a size,
+temporary Hit Points or form traits, merges speeds and Armor Class fields, and merges lists by name (skill, sense,
+Strike slug, damage type), a Strike's damage field by field. Without a rank the base form stands. The form stage
+runs after the modifier phase and any set override, which keeps a pin:
 
 - **Armor Class** is the form's `armorClass.modifier` plus the lines that still apply. The form removes every positive
   item bonus (armour's among them); status, circumstance and untyped lines and item penalties stay. Armour's check
-  penalty on skills stays too, unless `ignoreCheckPenalty`; a removed line is `Suppressed` with the reason `form`, and
-  the form is the rule that removed it. The form's value stands only if it beats the character's own total ("use your
+  penalty on skills goes too unless the form says `ignoreCheckPenalty: false` (every Player Core battle form ignores
+  it and the Speed reduction, so that is the default); a removed line is `Suppressed` with the reason `form`, and the
+  form is the rule that removed it. The form's value stands only if it beats the character's own total ("use your
   own if higher"); otherwise nothing changes.
 - **Skills** the form lists are set the same way, with `ownIfHigher: false` setting them outright.
 - **Speeds**: when the form lists speeds, each `speed:<movement>` is set to the form's value (0 for one it does not
@@ -742,12 +829,71 @@ a spell rank to heighten to. The form stage runs after the modifier phase and an
 - **Senses**: a form that lists senses replaces all of the character's (`sensesInPlay`); one that lists none leaves
   them.
 - **Size** (`vitalsInPlay`): a form that names a size sets it before `CreatureSize` elements apply, and the reach is
-  that size's.
+  that size's. `gearSize` is that size when an element also sets `resizeEquipment`: the sheet says so on worn and held
+  gear. Bulk counts against the wearer's size, so resized gear keeps its listed Bulk; damage and reach don't change.
 
 A replaced statistic carries a `form` (`FormReplacement`): which rule, the form's base and total, the character's own
 total, whether the form's or the character's own stands (`source`), and a message-keyed `summary` ("22 from Plant Form
 (arboreal); yours 19"). Its `computed` and `total` are the form's base plus the applied lines when the form stands.
 A form value with no value (a formula over a missing class) fails the statistic.
+
+#### Strikes and temporary Hit Points
+
+`deriveStrikes` asks `strikesUnderForm` (`battle-form-strikes.ts`) which weapons and statistics the Strikes come from
+while a form is in force; it needs the rule elements in play (`StrikeRulesInput`), and without a form nothing changes.
+
+- **Weapon Strikes are suppressed.** The form's `strikes` replace them. The character's own unarmed Strikes (weapons of
+  category `unarmed`, the fist) stay only when the form sets `keepsOwnUnarmed`. A form Strike whose predicate does not
+  hold is left out.
+- **Attack**: the form Strike's `modifier` is its whole attack modifier, a number or a formula over the character. The
+  higher of it and the character's best own unarmed attack stands, and the Strike's attack carries a `form`
+  (`FormReplacement`) saying which. A character with no unarmed Strike has nothing to compare, so the form's stands.
+- **Damage**: the form's dice, die and type, with its flat `damage.modifier` as the Strike's damage bonus (the
+  character's Strength does not add). `DamageDice`, `DamageAlteration` and `Note` elements reach a form Strike as they
+  do a weapon's. A form Strike has no damage line unless it names dice and a type.
+- A form Strike is a `WeaponInputs` of category `unarmed` unless it names one, with the form as its origin.
+- **Temporary Hit Points** (`vitalsInPlay`): `tempHP` joins the `TempHP` elements, so the highest of them counts and
+  the form is an origin of the amount when it gives it. It is derived, so it goes when the form does.
+
+#### Defences, traits and restrictions
+
+- **Defences** (`deriveDefences`): the form's `immunities`, `weaknesses` and `resistances` join those of the `Immunity`,
+  `Weakness` and `Resistance` elements, with the form as origin (`battle-form-defences.ts`). They are applied, since
+  the form's predicate holds, and a value may be a formula over the character. The highest per type or group counts, so
+  a form's resistance 5 supersedes the character's own 3 to the same type. A weakness or resistance that names a trait
+  (`holy`) rather than a damage type or group is left out: the damage pipeline matches only types and groups.
+- **Traits** (`factsUnderForm`): the form's `traits` become the character's roll options (`self:trait:plant`) while it
+  lasts. The character's equipped facts carry them, so every predicate reads them. A form's own predicate should
+  not depend on the traits it grants: it is tested again on the facts that carry them.
+- **Restrictions** (`availableActions`, `battle-form-actions.ts`): an action is unavailable, with a reason that names
+  the form (`engine.action.formCantCast`, `formCantSpeak`, `formNoHands`), when the form sets `canCast: false` and the
+  action casts a spell (Cast a Spell, or a spell), `canSpeak: false` and it has the `auditory` or `linguistic` trait,
+  or `hasHands: false` and it has the `manipulate` trait. A flag the form leaves out forbids nothing, so the importer
+  states all three for every form (casting and speech forbidden, hands only where Foundry gives them), as the Battle Form
+  trait says; the sheet words them beside the spell lists and on the action rows (play-and-campaigns.md, "Sheet
+  modes"). An action needing several things the form lacks gives a reason for each.
+- **Granted actions** (`characterActions`, `available-actions.ts`): each `{ action }` in the form's `actions` names an
+  Action entry the character has while the form lasts (Insect Form's Web). It joins the other candidates with the form
+  as its origin, so the restrictions above and the frequency and affordability checks apply to it as to any action. A
+  bracket or variant does not change the list.
+- **Granted shields** (`shieldsInPlay`, `granted-shields.ts`; `heldShields`, `held-shields.ts`): a `GrantShield` element
+  (Shield, Glass Shield, Shielded Arm, Bone Shield) and the form's own `shield` (Avatar's 15 Hardness) give a shield
+  while their effect lasts. It is a `HeldShield` beside the inventory ones, with an id derived from the rule's id since
+  no inventory item holds it. Hardness, Hit Points and Broken Threshold take the `brackets` that start at or below the
+  spell rank the effect was cast at. Raise a Shield and Shield Block treat it as any shield: Hardness prevents its
+  share and the character takes the rest. Without `hitPoints` it takes none (flagged `undamageable`, never broken and
+  no damage kept); a Broken Threshold of 0 is a shield that never breaks, only falls at 0 Hit Points. A destroyed shield
+  is whole again unless `endsWhenDestroyed` ends its effect, and `endsOnBlock` ends the effect after one block
+  (`afterBlock`, `shield-commands.ts`). With `recreatedOnSustain` (Bone Shield) a destroyed shield instead stays
+  destroyed, its damage left at its Hit Points, while its effect carries the `spell` (the `ActiveSpellId`) it was applied
+  from; sustaining that active spell makes it whole (`shieldsRecreated`, applied by `applyPlayCommand` when a Sustain
+  spend is accepted). An effect applied with no spell has nothing to sustain, so its shield is whole again at once. The
+  server does not touch the inventory for a block with one.
+- **Melded gear and appearance** (sheet only, no engine change): in a form (and not in the base view,
+  `SheetState.melded`) the worn and held items are melded into it. Inventory rows carry a `melded` note, and an
+  invested item that still works says its constant effects apply but it cannot be activated. The form's traits
+  (`formTraits`) are its roll options (`self:trait:plant`): the Exploration appearance shows them above the
+  character's own, and the social and Recall Knowledge skill rows note them.
 
 ### Strike dice and notes
 
@@ -755,7 +901,9 @@ A form value with no value (a formula over a missing class) fails the statistic.
 `DamageAlteration` and `Note` elements whose predicate holds and whose selectors reach a Strike's rolls: for damage
 `strike-damage:<slug>`, `strike-damage`, `<slug>-damage` and `damage`, for the attack `strike:<slug>`, `strike`,
 `<slug>-attack`, `attack`, `attack-roll` and `strike-attack-roll`. An element that depends on the situation (the target
-is undead) gives nothing here. Elements apply in the order found:
+is undead: a predicate over `target:` options) gives nothing until a roll claims it (`ModifierInputs.situation`, as for
+statistics); the Strike lists the elements it would change it with in `conditional`, for the roll to offer. Elements
+apply in the order found:
 
 - A `DamageDice` with a `dieSize` adds `ExtraDice` of its own (one die by default), typed `damageType` or as the weapon,
   in its `category` and for a critical hit only when `critical`. Without a `dieSize` it adds `diceNumber` to the
@@ -775,8 +923,20 @@ numbers from its content. An element that depends on the situation gives nothing
 found:
 
 - A numeric property (`ac-bonus`, `check-penalty`, `dex-cap`, `hardness`, `hp-max`, `range-increment`,
-  `speed-penalty`, `strength`) changes by its `mode`, never below 0. An item with no value for the property (armour
-  with no Dexterity cap, a melee weapon's range increment) takes one from `upgrade`, `downgrade` and `override` only.
+  `speed-penalty`, `strength`, `potency`, `striking`, `resilient`) changes by its `mode`, never below 0. An item with no
+  value for the property (armour with no Dexterity cap, a melee weapon's range increment) takes one from `upgrade`,
+  `downgrade` and `override` only.
+- `potency`, `striking` and `resilient` are the grades of the item's fundamental runes, which the Strike's potency and
+  damage dice and the armour's AC bonus and save bonus read after the alterations. Automatic Bonus Progression
+  overrides them (to 0, then to the devastating attack dice of the character's level for `striking`).
+  Overrides apply in array order and the last one that holds wins: a variant's rules come after the items', so
+  Automatic Bonus Progression's override beats a mythic potency rune's upgrade, and its four `striking` overrides carry
+  level predicates that cannot hold together. Inventory weapons and armour are altered, and so are
+  the Strikes the character's grants give (a fist): `grantedStrikes` runs each through the same alterations, so an
+  unarmed Strike gets the devastating attack dice. An authorized rune's needles and a released animated weapon's attack
+  read the altered grades too (`weaponGrades`), never the raw runes.
+- An `etched` element reaches only the inventory item the rune it comes from is etched onto. `potency` is the grade the
+  item's runes give, which a mythic potency rune upgrades to 4 (ADR-0078).
 - `traits`, `materials` and `property-runes` add or remove one value; `damage-type` overrides the weapon's.
 - A value that is a formula reads no references, as the item is read before the character's numbers are known. One that
   needs them has no value and changes nothing.
@@ -787,6 +947,22 @@ cap, check penalty and Strength through the AC and skill breakdowns, a shield's 
 Threshold beside the Strikes, and a weapon's traits, range increment and damage type on its Strike. A weapon's
 materials and the property runes an element adds are listed on its Strike. A property rune etched on the item works
 through its own rules, not through this list. `speed-penalty` is altered but nothing reads armour's speed penalty yet.
+
+### Movement cost
+
+A `MovementCost` element (a Pioneer element: Foundry has none) says what entering each 5-foot square costs beyond the
+square itself while its predicate holds. Difficult terrain carries 5 and greater difficult terrain 10, as rules of the
+two environments. `deriveStatistics` applies it as the last step of a Speed, after a battle form: the Speeds the element
+names (land unless it says otherwise) drop to the distance a Stride covers, `floor(speed / (5 + extra)) * 5`, so a Speed
+of 25 covers 10 over difficult terrain and 5 over greater difficult terrain. It works on the total, so every bonus to
+the Speed counts first. When several elements reach a Speed the costliest counts, and a Speed a set override pinned, one
+that failed, and one the cost would not lower stay as they are. The result carries `movementCost` (the source, the extra
+cost and the Speed before it), which the breakdown words as "Difficult Terrain: a Stride covers 10 feet, not 25".
+
+Immunity to the terrain is a fact. `factsUnderForm` adds `self:immunity:<type>` for each `Immunity` element whose
+predicate holds and each immunity of a battle form, so the environment's cost is predicated on
+`not self:immunity:difficult-terrain` and a character with that immunity keeps the Speed. The immunity also shows in the
+immunity list like any other.
 
 ## Predicates and conditional modifiers
 
@@ -834,10 +1010,10 @@ The namespace is a roll option's first word. The table is content: the core rule
 `rollOptionNamespaces` (`content/packs/core-rules/pack.json`), checked against the roll options in Foundry's feats,
 class and ancestry features, conditions, effects and equipment:
 
-| Kind        | Namespaces                                                                                                                                                                                                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Known       | `self`, `item`, `parent`, `class`, `feat`, `feature`, `ancestry`, `heritage`, `background`, `deity`, `armor`, `skill`, `defense`                                                                                                         |
-| Situational | `self:action`, `self:flanking`, `self:participant`, `action`, `attack`, `bonus`, `check`, `damage`, `encounter`, `inflicts`, `lighting`, `origin`, `penalty`, `proficiency`, `situation`, `spellcasting`, `target`, `terrain`, any other |
+| Kind        | Namespaces                                                                                                                                                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Known       | `self`, `item`, `parent`, `class`, `feat`, `feature`, `ancestry`, `heritage`, `background`, `deity`, `armor`, `skill`, `defense`                                                                                                                                   |
+| Situational | `self:action`, `self:companion:mounted`, `self:flanking`, `self:participant`, `action`, `attack`, `bonus`, `check`, `damage`, `encounter`, `inflicts`, `lighting`, `origin`, `penalty`, `proficiency`, `situation`, `spellcasting`, `target`, `terrain`, any other |
 
 The longest listed namespace an option starts with decides, so `self:participant:initiative:rank` is situational
 while `self:effect:rage` is known. `item` and `parent` are known because the engine always evaluates them against a

@@ -1,39 +1,83 @@
 <fr-stack gap="lg">
-  <fr-section-index [label]="'character.sheet.sections' | transloco">
-    @for (section of sectionOrder; track section.anchor) {
-      <fr-section-link [anchor]="section.anchor">{{ section.headingKey | transloco }}</fr-section-link>
-    }
-  </fr-section-index>
+  <pio-sheet-section-tabs [sections]="sectionOrder" />
 
-  <fr-section [anchor]="sections.roleplay.anchor" [heading]="sections.roleplay.headingKey | transloco">
-    <pio-sheet-roleplay-section />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.roleplay.anchor"
+    [anchor]="sections.roleplay.anchor"
+    [heading]="sections.roleplay.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-roleplay-section />
+    </ng-template>
   </fr-section>
 
   <fr-section
+    [concealed]="shown()?.anchor !== sections.explorationActivity.anchor"
     [anchor]="sections.explorationActivity.anchor"
     [heading]="sections.explorationActivity.headingKey | transloco"
   >
-    <pio-sheet-exploration-activity />
+    <ng-template frSectionBody>
+      <pio-sheet-exploration-activity />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.actions.anchor" [heading]="sections.actions.headingKey | transloco">
-    <pio-sheet-actions [mode]="Mode" />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.actions.anchor"
+    [anchor]="sections.actions.anchor"
+    [heading]="sections.actions.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-actions [mode]="Mode" />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.deity.anchor" [heading]="sections.deity.headingKey | transloco">
-    <fr-async-region>
-      <ng-template frAsyncPending><pio-deity loading /></ng-template>
-      <ng-template let-content [frAsyncData]="sheet.registry">
-        <pio-sheet-deity-section [field]="deity" [registry]="content" />
-      </ng-template>
-    </fr-async-region>
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.deity.anchor"
+    [anchor]="sections.deity.anchor"
+    [heading]="sections.deity.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <fr-async-region>
+        <ng-template frAsyncPending><pio-deity loading /></ng-template>
+        <ng-template let-content [frAsyncData]="sheet.registry">
+          <pio-sheet-deity-section [field]="deity" [registry]="content" />
+        </ng-template>
+      </fr-async-region>
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.languages.anchor" [heading]="sections.languages.headingKey | transloco">
-    <pio-sheet-languages-section />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.companions.anchor"
+    [anchor]="sections.companions.anchor"
+    [heading]="sections.companions.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-companions-section />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.inventory.anchor" [heading]="sections.inventory.headingKey | transloco">
-    <pio-inventory-section [investments]="sheet.investments()" [engine]="sheet.engineQuery()" />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.languages.anchor"
+    [anchor]="sections.languages.anchor"
+    [heading]="sections.languages.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-languages-section />
+    </ng-template>
+  </fr-section>
+
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.inventory.anchor"
+    [anchor]="sections.inventory.anchor"
+    [heading]="sections.inventory.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-inventory-section
+        [investments]="sheet.investments()"
+        [engine]="sheet.engineQuery()"
+        [melded]="sheet.melded()"
+        [resizedTo]="sheet.gearSize()"
+      />
+    </ng-template>
   </fr-section>
 </fr-stack>

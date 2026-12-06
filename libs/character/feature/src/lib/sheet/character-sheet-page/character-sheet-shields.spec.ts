@@ -4,21 +4,24 @@ import { SheetMode } from '@pioneer/character/domain';
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
 import { cutTo } from '../../testing/test-packs';
-import { ACTION_CONTENT_KINDS } from '../sheet-actions';
+import { ACTION_STAFF_CONTENT_KINDS } from '../sheet-actions';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'strikes');
 
 const PLAY_URL = `/api/characters/${id}/play`;
 const CHARACTER_URL = `/api/characters/${id}`;
-const PACKS = [...cutTo(ACTION_CONTENT_KINDS), ITEM_FIXTURE_FILES];
+const PACKS = [...cutTo(ACTION_STAFF_CONTENT_KINDS), ITEM_FIXTURE_FILES];
 
 const SHIELD = '77777777-7777-4777-8777-777777777777';
+
 /** The Raise a Shield effect in Player Core. */
 const RAISED_EFFECT = '6d28ce6a-b876-5711-b183-9f1528122d4b';
+
 /** The sheet derives again after each edit, which takes longer than the default wait. */
 const SETTLE = 8000;
 const TURN = { phase: 'turn', actions: 3, quickened: 0, reactionUsed: false };
@@ -36,16 +39,20 @@ const HOLDING = {
 };
 
 /** The play state with the shield having taken `damage`, raised or not. */
-function playWith(damage: number, effects: readonly object[] = [], revision = 1): object {
+function playWith(damage: number, effects: ReadonlyArray<JsonObject> = [], revision = 1): JsonObject {
   return { revision, play: { hp: { damage: 0, temp: 0 }, turn: TURN, shields: { [SHIELD]: damage }, effects } };
 }
 
 async function shieldsOf(root: HTMLElement): Promise<HTMLElement> {
-  return vi.waitFor(() => {
-    const shields = present(root.querySelector<HTMLElement>('pio-sheet-shields'));
-    expect(textOf(shields)).toContain('Hardness 5');
-    return shields;
-  });
+  return vi.waitFor(
+    () => {
+      const shields = present(root.querySelector<HTMLElement>('pio-sheet-shields'));
+      expect(textOf(shields)).toContain('Hardness 5');
+
+      return shields;
+    },
+    { timeout: SETTLE },
+  );
 }
 
 function blockOf(shields: HTMLElement): HTMLButtonElement {

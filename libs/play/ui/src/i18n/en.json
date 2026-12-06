@@ -25,6 +25,22 @@
       "failure": "Failure",
       "criticalFailure": "Critical failure"
     },
+    "natural": {
+      "high": "Natural 20!",
+      "low": "Natural 1!"
+    },
+    "toast": {
+      "unadjusted": "of {total}",
+      "openLog": "Roll log"
+    },
+    "outcome": {
+      "basicSave": {
+        "criticalSuccess": "Takes no damage",
+        "success": "Takes half damage",
+        "failure": "Takes full damage",
+        "criticalFailure": "Takes double damage"
+      }
+    },
     "damageCategory": {
       "persistent": "Persistent",
       "splash": "Splash"

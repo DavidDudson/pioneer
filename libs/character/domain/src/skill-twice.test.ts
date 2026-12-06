@@ -1,28 +1,35 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentId, ContentKind, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { SkillTrainingSourceKind } from './skill-trained';
 import type { SkillTrainingSource } from './skill-trained';
 import { skillsTrainedTwice } from './skill-twice';
 import { slotContent } from './slot-reads';
-import { CharacterBuilder, playerCoreClassId, playerCoreClasses, skillFixtureId, skillFixtures } from './testing';
+import { CharacterBuilder, playerCoreClasses, playerCoreClassId, skillFixtureId, skillFixtures } from './testing';
 
 const ALL = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+
 const backgrounds = new ContentPackBuilder()
   .withId('twice-backgrounds')
   .withBackground('acolyte', [ALL], [{ key: 'Proficiency', selector: 'skill:religion', rank: 'trained' }])
   .withBackground('adept', [ALL], [{ key: 'Proficiency', selector: 'skill:religion', rank: 'expert' }])
   .build();
+
 const acolyte = new ContentPackBuilder().withId('twice-backgrounds').idOf(ContentKind.Background, 'acolyte');
 
 const adept = new ContentPackBuilder().withId('twice-backgrounds').idOf(ContentKind.Background, 'adept');
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 registry.register(skillFixtures());
+
 registry.register(backgrounds);
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 function cleric(): CharacterBuilder {
@@ -34,11 +41,11 @@ function cleric(): CharacterBuilder {
 
 /** A skill trained twice, by id, with its sources. */
 interface TwiceRead {
-  readonly skill: ContentId;
-  readonly sources: readonly SkillTrainingSource[];
+  readonly skill: ChoiceValue;
+  readonly sources: ReadonlyArray<SkillTrainingSource>;
 }
 
-function twice(builder: CharacterBuilder): TwiceRead[] {
+function twice(builder: CharacterBuilder): Array<TwiceRead> {
   return skillsTrainedTwice(builder.build().document, content).map(({ skill, sources }) => ({
     skill: skill.id,
     sources,

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2244"
       }
     ],
     "description": [
@@ -173,7 +175,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:curse"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If an enemy fails a saving throw against a spell you cast that has the curse trait, you gain temporary Hit Points equal to double that spell's rank. These temporary Hit Points last 10 minutes. The enemy must be a significant threat and can't have been a willing subject of the curse."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.tRmoj42jniQOdjYS"
     },
@@ -210,7 +230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2244"
       }
     ],
     "description": [
@@ -436,7 +458,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:curse"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If an enemy fails a saving throw against a spell you cast that has the curse trait, you gain temporary Hit Points equal to double that spell's rank. These temporary Hit Points last 10 minutes. The enemy must be a significant threat and can't have been a willing subject of the curse."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.eIGcGgQDBihvJsEo"
     },
@@ -473,7 +513,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2244"
       }
     ],
     "description": [
@@ -763,7 +805,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:curse"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If an enemy fails a saving throw against a spell you cast that has the curse trait, you gain temporary Hit Points equal to double that spell's rank. These temporary Hit Points last 10 minutes. The enemy must be a significant threat and can't have been a willing subject of the curse."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.jHCPejseO01ki3lO"
     },
@@ -800,7 +860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1971"
       }
     ],
     "description": [
@@ -840,6 +902,245 @@
     }
   },
   {
+    "id": "93fd7dc7-1f24-518b-96ca-062a66f6f0eb",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:alghollthu-lash",
+    "name": "Alghollthu Lash",
+    "level": 7,
+    "rarity": "uncommon",
+    "traits": ["disarm", "finesse", "nonlethal", "reach", "trip"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This fleshy "
+          },
+          {
+            "type": "text",
+            "text": "+1 striking whip",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " is obviously crafted from the tentacle of some fearsome beast, likely an alghollthu, and constantly drips slime."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " command"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The next creature you successfully Strike with this weapon is exposed to alghollthu slime."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Alghollthu Slime",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " (curse, occult)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Saving Throw",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude",
+            "dc": 25
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stage 1",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " no ill effect (1 round)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stage 2",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " the victim's skin softens, making the creature "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Stage 3",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " the victim's skin transforms into a clear, slimy membrane, making it "
+          },
+          {
+            "type": "ref",
+            "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+            "label": "Drained 2"
+          },
+          {
+            "type": "text",
+            "text": " until the curse ends; every hour this membrane remains dry, the creature's drained condition increases by 1 (permanent). A remove disease spell can counteract this curse, but immunity to disease offers no protection against it."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include a tentacle from an alghollthu."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QyzNxesxaSdPo3Pd"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 350
+        }
+      },
+      "bulk": 1,
+      "activations": [
+        {
+          "slug": "alghollthu-lash",
+          "name": "Alghollthu Lash",
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          }
+        }
+      ],
+      "category": "martial",
+      "group": "flail",
+      "baseItem": "whip",
+      "damage": {
+        "dice": 1,
+        "die": "d4",
+        "damageType": "slashing"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      },
+      "runes": {
+        "potency": 1,
+        "striking": 1,
+        "property": []
+      }
+    }
+  },
+  {
     "id": "bdb85bc8-2fcd-54e5-a2d7-2e2e017f74bf",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -851,7 +1152,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1881"
       }
     ],
     "description": [
@@ -962,7 +1265,59 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 23
+            "dc": 23,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is dazzled until the end of your next turn and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is dazzled until the end of your next turn and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1122,7 +1477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1882"
       }
     ],
     "description": [
@@ -1267,7 +1624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 193,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2392"
       }
     ],
     "description": [
@@ -1692,6 +2051,66 @@
     }
   },
   {
+    "id": "8ccb563e-22bb-54be-98e1-b1e671d4f055",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:atlatl",
+    "name": "Atlatl",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["propulsive"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=329"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Atlatls are long, narrow pieces of shaped wood or antler used as levers to hurl darts faster and farther than would otherwise be possible. An atlatl uses darts as ammunition."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Ka49l6JYNi41tgVi"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "sp": 2
+        }
+      },
+      "bulk": 1,
+      "category": "simple",
+      "group": "dart",
+      "baseItem": "atlatl",
+      "damage": {
+        "dice": 1,
+        "die": "d6",
+        "damageType": "piercing"
+      },
+      "range": 60,
+      "reload": 1,
+      "ammunition": {
+        "type": "dart",
+        "capacity": 1
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "4bfe5084-44df-5bff-99a1-8c30501354da",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -1703,7 +2122,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=330"
       }
     ],
     "description": [
@@ -1760,7 +2181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2155"
       }
     ],
     "description": [
@@ -1906,7 +2329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=271"
       }
     ],
     "description": [
@@ -1957,7 +2382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2245"
       }
     ],
     "description": [
@@ -2177,7 +2604,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2245"
       }
     ],
     "description": [
@@ -2469,7 +2898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2245"
       }
     ],
     "description": [
@@ -2825,7 +3256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=272"
       }
     ],
     "description": [
@@ -2876,7 +3309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 190,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2374"
       }
     ],
     "description": [
@@ -2954,7 +3389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=273"
       }
     ],
     "description": [
@@ -3005,7 +3442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1878"
       }
     ],
     "description": [
@@ -3280,7 +3719,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1902"
       }
     ],
     "description": [
@@ -3523,7 +3964,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1902"
       }
     ],
     "description": [
@@ -3766,7 +4209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=332"
       }
     ],
     "description": [
@@ -3818,7 +4263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2246"
       }
     ],
     "description": [
@@ -4121,7 +4568,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2246"
       }
     ],
     "description": [
@@ -4472,7 +4921,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2246"
       }
     ],
     "description": [
@@ -4868,7 +5319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1903"
       }
     ],
     "description": [
@@ -4964,7 +5417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1903"
       }
     ],
     "description": [
@@ -5060,7 +5515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=344"
       }
     ],
     "description": [
@@ -5116,7 +5573,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=275"
       }
     ],
     "description": [
@@ -5167,7 +5626,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2360"
       }
     ],
     "description": [
@@ -5471,7 +5932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2247"
       }
     ],
     "description": [
@@ -5837,7 +6300,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=276"
       }
     ],
     "description": [
@@ -5888,7 +6353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=333"
       }
     ],
     "description": [
@@ -5940,7 +6407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2248"
       }
     ],
     "description": [
@@ -6017,7 +6486,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Time Sense"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "8a96ccd0-fc0d-5f4f-a988-848642060b7d"
                 }
               ]
             }
@@ -6061,7 +6534,15 @@
                 },
                 {
                   "type": "text",
-                  "text": " Loose Time's Arrow, "
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "060aa334-20a2-539a-9ba3-ea2c4ddf70ab"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
                 },
                 {
                   "type": "ref",
@@ -6145,7 +6626,15 @@
                 },
                 {
                   "type": "text",
-                  "text": " Quicken Time, "
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "039701f1-7630-5b01-b627-ff1f9c5a6ded"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
                 },
                 {
                   "type": "ref",
@@ -6153,7 +6642,11 @@
                 },
                 {
                   "type": "text",
-                  "text": ", Stagnate Time"
+                  "text": ", "
+                },
+                {
+                  "type": "ref",
+                  "id": "d69f061f-e2dc-54c4-a456-bda7e37f313c"
                 }
               ]
             }
@@ -6197,7 +6690,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Time Beacon"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "a12a8dde-819d-5b13-84ba-0e509380f1d7"
                 }
               ]
             }
@@ -6271,7 +6768,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2361"
       }
     ],
     "description": [
@@ -6512,7 +7011,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=277"
       }
     ],
     "description": [
@@ -6563,7 +7064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2249"
       }
     ],
     "description": [
@@ -6742,7 +7245,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2249"
       }
     ],
     "description": [
@@ -6977,7 +7482,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2249"
       }
     ],
     "description": [
@@ -7260,7 +7767,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=278"
       }
     ],
     "description": [
@@ -7311,7 +7820,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=345"
       }
     ],
     "description": [
@@ -7368,7 +7879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=279"
       }
     ],
     "description": [
@@ -7419,7 +7932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1883"
       }
     ],
     "description": [
@@ -7702,7 +8217,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2138"
       }
     ],
     "description": [
@@ -7948,7 +8465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2250"
       }
     ],
     "description": [
@@ -8273,7 +8792,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2250"
       }
     ],
     "description": [
@@ -8674,7 +9195,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1884"
       }
     ],
     "description": [
@@ -8754,6 +9277,276 @@
     }
   },
   {
+    "id": "d19bbef6-492f-5646-a7e9-b4e4ec845075",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:dragonscale-staff",
+    "name": "Dragonscale Staff",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["monk", "parry", "reach", "trip"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This "
+          },
+          {
+            "type": "text",
+            "text": "+1 striking bo staff",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " is covered in scales shed by or harvested from a dragon. When benefiting from the circumstance bonus to AC granted by the bo staff's parry trait, you also gain resistance 5 to acid, cold, electricity, fire, or poison, according to the type of damage dealt by the breath weapon of the dragon that provided the scales; for instance, a staff made with scales taken from a white dragon would provide cold resistance. When this resistance prevents you from taking damage, the "
+          },
+          {
+            "type": "text",
+            "text": "dragonscale staff",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " deals an additional 1 damage of the type matching its resistance for 1 round."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include scales from a dragon with a breath weapon that deals acid, cold, electricity, fire, or poison damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.4jZqYIyouoK7xe8u"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 240
+        }
+      },
+      "bulk": 2,
+      "category": "martial",
+      "group": "club",
+      "baseItem": "bo-staff",
+      "damage": {
+        "dice": 1,
+        "die": "d8",
+        "damageType": "bludgeoning"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "two"
+      },
+      "runes": {
+        "potency": 1,
+        "striking": 1,
+        "property": []
+      }
+    }
+  },
+  {
+    "id": "d0b50f88-8b3f-53cb-a267-c41a65e43712",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:dragontooth-club",
+    "name": "Dragontooth Club",
+    "level": 13,
+    "rarity": "uncommon",
+    "traits": ["fatal-d10", "versatile-s"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dragon teeth line the edges of this "
+          },
+          {
+            "type": "text",
+            "text": "+2 greater striking leiomano",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ". The leiomano also has a flaming, frost, shock, or corrosive rune, as appropriate for the dragon from which the teeth were taken, which also grants the weapon the associated energy trait (for instance, fire for a club made with teeth taken from a red dragon)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " Interact (evocation, magical)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per minute"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You swing the leiomano, sending several of the dragon teeth shooting through the air on jets of energy. The dragon teeth deal "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "3d6",
+                "damageType": "piercing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " and 3d6 damage of the energy type corresponding to the weapon in a "
+          },
+          {
+            "type": "template",
+            "shape": "cone",
+            "size": 15
+          },
+          {
+            "type": "text",
+            "text": " ("
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "dc": 29,
+            "basic": true
+          },
+          {
+            "type": "text",
+            "text": "). The teeth hunt down their targets, correcting their flight in midair, which reduces any circumstance bonus from cover by 2."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include teeth from a dragon with a breath weapon that deals acid, cold, electricity, fire, or poison damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.SQrkh42q3EYgygx8"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 3000
+        }
+      },
+      "bulk": 1,
+      "activations": [
+        {
+          "slug": "dragontooth-club",
+          "name": "Dragontooth Club",
+          "frequency": {
+            "max": 1,
+            "per": "minute"
+          }
+        }
+      ],
+      "category": "martial",
+      "group": "club",
+      "baseItem": "leiomano",
+      "damage": {
+        "dice": 1,
+        "die": "d6",
+        "damageType": "slashing"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      },
+      "runes": {
+        "potency": 2,
+        "striking": 2,
+        "property": []
+      }
+    }
+  },
+  {
     "id": "4c67fa4d-0477-51fe-8d7b-89e617abe301",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -8765,7 +9558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1885"
       }
     ],
     "description": [
@@ -8957,7 +9752,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=280"
       }
     ],
     "description": [
@@ -9008,7 +9805,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=281"
       }
     ],
     "description": [
@@ -9059,7 +9858,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=282"
       }
     ],
     "description": [
@@ -9110,7 +9911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=283"
       }
     ],
     "description": [
@@ -9161,7 +9964,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=284"
       }
     ],
     "description": [
@@ -9212,7 +10017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=285"
       }
     ],
     "description": [
@@ -9263,7 +10070,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=286"
       }
     ],
     "description": [
@@ -9322,7 +10131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2251"
       }
     ],
     "description": [
@@ -9579,6 +10390,204 @@
     }
   },
   {
+    "id": "452cb757-dfe2-5f15-82f1-aa0f2b2ce4d3",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:ghast-stiletto",
+    "name": "Ghast Stiletto",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["agile", "finesse", "thrown-10", "versatile-s"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A "
+          },
+          {
+            "type": "text",
+            "text": "ghast stiletto",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " is a "
+          },
+          {
+            "type": "text",
+            "text": "+1 dagger",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " wrapped in the still-undead skin of a ghast. While you wield the dagger, you gain a +1 status bonus to all saves against paralysis."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " command, Interact (divine, necromancy, olfactory)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per hour"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The ghast stiletto afflicts the next living target struck by the dagger with a terrible wound that emits the foul stench of the grave. For the next minute, the target creature, as well as any creatures within a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": ", must succeed at a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:fortitude",
+            "dc": 16
+          },
+          {
+            "type": "text",
+            "text": " save or become "
+          },
+          {
+            "type": "ref",
+            "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (plus "
+          },
+          {
+            "type": "ref",
+            "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " as long as it's sickened on a critical failure). While within the emanation, the creature takes a –2 circumstance penalty to saves against disease and to recover from the sickened condition. A creature that succeeds at its save is temporarily immune for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Craft Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial raw materials must include skin from a ghast."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["inflicts:paralysis"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VSxLv1JRSo10waL0"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 60
+        }
+      },
+      "bulk": "light",
+      "activations": [
+        {
+          "slug": "ghast-stiletto",
+          "name": "Ghast Stiletto",
+          "frequency": {
+            "max": 1,
+            "per": "hour"
+          }
+        }
+      ],
+      "category": "simple",
+      "group": "knife",
+      "baseItem": "dagger",
+      "damage": {
+        "dice": 1,
+        "die": "d4",
+        "damageType": "piercing"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      },
+      "runes": {
+        "potency": 1,
+        "property": []
+      }
+    }
+  },
+  {
     "id": "10c42240-d441-5057-a7bf-ba4a365119e1",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -9590,7 +10599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2363"
       }
     ],
     "description": [
@@ -9833,7 +10844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1886"
       }
     ],
     "description": [
@@ -10035,7 +11048,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1874"
       }
     ],
     "description": [
@@ -10148,7 +11163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2252"
       }
     ],
     "description": [
@@ -10386,7 +11403,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2252"
       }
     ],
     "description": [
@@ -10680,7 +11699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2252"
       }
     ],
     "description": [
@@ -11046,7 +12067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=336"
       }
     ],
     "description": [
@@ -11098,7 +12121,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2253"
       }
     ],
     "description": [
@@ -11494,7 +12519,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=287"
       }
     ],
     "description": [
@@ -11545,7 +12572,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=288"
       }
     ],
     "description": [
@@ -11596,7 +12625,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1890"
       }
     ],
     "description": [
@@ -11968,7 +12999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=289"
       }
     ],
     "description": [
@@ -12019,7 +13052,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=291"
       }
     ],
     "description": [
@@ -12070,7 +13105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=346"
       }
     ],
     "description": [
@@ -12127,7 +13164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=292"
       }
     ],
     "description": [
@@ -12178,7 +13217,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2254"
       }
     ],
     "description": [
@@ -12319,7 +13360,15 @@
                 },
                 {
                   "type": "text",
-                  "text": " Pocket Library, "
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "73d79c19-3012-52c9-a8f9-e8feb3a44b16"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
                 },
                 {
                   "type": "ref",
@@ -12421,7 +13470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2254"
       }
     ],
     "description": [
@@ -12562,7 +13613,15 @@
                 },
                 {
                   "type": "text",
-                  "text": " Pocket Library, "
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "73d79c19-3012-52c9-a8f9-e8feb3a44b16"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
                 },
                 {
                   "type": "ref",
@@ -12618,7 +13677,15 @@
                 },
                 {
                   "type": "text",
-                  "text": " Pocket Library, "
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "73d79c19-3012-52c9-a8f9-e8feb3a44b16"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
                 },
                 {
                   "type": "ref",
@@ -12748,7 +13815,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1904"
       }
     ],
     "description": [
@@ -12859,7 +13928,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1904"
       }
     ],
     "description": [
@@ -12970,7 +14041,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=293"
       }
     ],
     "description": [
@@ -13021,7 +14094,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2255"
       }
     ],
     "description": [
@@ -13222,7 +14297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2255"
       }
     ],
     "description": [
@@ -13503,7 +14580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2255"
       }
     ],
     "description": [
@@ -13872,7 +14951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=294"
       }
     ],
     "description": [
@@ -13923,7 +15004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=296"
       }
     ],
     "description": [
@@ -13974,7 +15057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=347"
       }
     ],
     "description": [
@@ -14030,7 +15115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1891"
       }
     ],
     "description": [
@@ -14119,7 +15206,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=297"
       }
     ],
     "description": [
@@ -14170,7 +15259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=298"
       }
     ],
     "description": [
@@ -14221,7 +15312,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=299"
       }
     ],
     "description": [
@@ -14272,7 +15365,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=337"
       }
     ],
     "description": [
@@ -14329,7 +15424,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2256"
       }
     ],
     "description": [
@@ -14649,7 +15746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1872"
       }
     ],
     "description": [
@@ -14783,7 +15882,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1875"
       }
     ],
     "description": [
@@ -14988,7 +16089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=300"
       }
     ],
     "description": [
@@ -15047,7 +16150,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1879"
       }
     ],
     "description": [
@@ -15154,7 +16259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1876"
       }
     ],
     "description": [
@@ -15365,7 +16472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=301"
       }
     ],
     "description": [
@@ -15416,7 +16525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=338"
       }
     ],
     "description": [
@@ -15473,7 +16584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=302"
       }
     ],
     "description": [
@@ -15524,7 +16637,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=303"
       }
     ],
     "description": [
@@ -15575,7 +16690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1887"
       }
     ],
     "description": [
@@ -15820,7 +16937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1877"
       }
     ],
     "description": [
@@ -15920,7 +17039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1905"
       }
     ],
     "description": [
@@ -16016,7 +17137,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1905"
       }
     ],
     "description": [
@@ -16112,7 +17235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=339"
       }
     ],
     "description": [
@@ -16168,7 +17293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1906"
       }
     ],
     "description": [
@@ -16207,7 +17334,68 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 28
+            "dc": 28,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is sickened 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " while sickened."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ", and slowed 1 while sickened."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -16367,7 +17555,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1906"
       }
     ],
     "description": [
@@ -16406,7 +17596,68 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 15
+            "dc": 15,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is sickened 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " while sickened."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ", and slowed 1 while sickened."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -16565,7 +17816,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1906"
       }
     ],
     "description": [
@@ -16604,7 +17857,68 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 37
+            "dc": 37,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is sickened 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " while sickened."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ", and slowed 1 while sickened."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -16764,7 +18078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1906"
       }
     ],
     "description": [
@@ -16803,7 +18119,68 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 17
+            "dc": 17,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is sickened 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " while sickened."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ", and slowed 1 while sickened."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -16963,7 +18340,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2257"
       }
     ],
     "description": [
@@ -17272,7 +18651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1892"
       }
     ],
     "description": [
@@ -17447,7 +18828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1893"
       }
     ],
     "description": [
@@ -17624,7 +19007,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2258"
       }
     ],
     "description": [
@@ -17949,7 +19334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2258"
       }
     ],
     "description": [
@@ -18330,7 +19717,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2258"
       }
     ],
     "description": [
@@ -18784,6 +20173,66 @@
     }
   },
   {
+    "id": "f4285840-0b1c-52eb-b44b-8d5e7729a864",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:spraysling",
+    "name": "Spraysling",
+    "level": 0,
+    "rarity": "uncommon",
+    "traits": ["halfling", "propulsive", "scatter-5"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=340"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A spraysling is similar to a standard sling but with a wider cup fitted with a thin blade affixed to the cup's edges. When used to make an attack with a specially prepared packet of spray pellets, the razor slices open the packet and the weapon launches a cluster of stinging pellets."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XguFCTUBh1yqJXd1"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 1
+        }
+      },
+      "bulk": "light",
+      "category": "martial",
+      "group": "sling",
+      "baseItem": "spraysling",
+      "damage": {
+        "dice": 1,
+        "die": "d6",
+        "damageType": "bludgeoning"
+      },
+      "range": 20,
+      "reload": 1,
+      "ammunition": {
+        "type": "sling-bullets",
+        "capacity": 1
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "d97c9796-3cd0-5a03-840c-784f94b9444d",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -18795,7 +20244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2259"
       }
     ],
     "description": [
@@ -19055,7 +20506,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2259"
       }
     ],
     "description": [
@@ -19379,7 +20832,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2259"
       }
     ],
     "description": [
@@ -19750,7 +21205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2260"
       }
     ],
     "description": [
@@ -19924,7 +21381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2260"
       }
     ],
     "description": [
@@ -20162,7 +21621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2260"
       }
     ],
     "description": [
@@ -20456,7 +21917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2261"
       }
     ],
     "description": [
@@ -20646,7 +22109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2261"
       }
     ],
     "description": [
@@ -20892,7 +22357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2261"
       }
     ],
     "description": [
@@ -21202,7 +22669,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2262"
       }
     ],
     "description": [
@@ -21382,7 +22851,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2262"
       }
     ],
     "description": [
@@ -21618,7 +23089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2262"
       }
     ],
     "description": [
@@ -21910,7 +23383,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1880"
       }
     ],
     "description": [
@@ -22002,7 +23477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=341"
       }
     ],
     "description": [
@@ -22048,6 +23525,66 @@
     }
   },
   {
+    "id": "eda3895e-d96b-5a3d-aad8-afd1d28245ec",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:taw-launcher",
+    "name": "Taw Launcher",
+    "level": 0,
+    "rarity": "uncommon",
+    "traits": ["conrasu", "deadly-d10", "modular"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=342"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This complex device is a crossbow and fires small wooden bullets known as taws. A system of blades within the launcher can rapidly reshape a taw as it's loaded, allowing the launcher to fire taws of different shapes, such as fléchettes."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wbJPWXKzQBKYZ74s"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 10
+        }
+      },
+      "bulk": 1,
+      "category": "advanced",
+      "group": "crossbow",
+      "baseItem": "taw-launcher",
+      "damage": {
+        "dice": 1,
+        "die": "d10",
+        "damageType": "bludgeoning"
+      },
+      "range": 100,
+      "reload": 1,
+      "ammunition": {
+        "type": "bolts",
+        "capacity": 1
+      },
+      "usage": {
+        "type": "held",
+        "hands": "two"
+      }
+    }
+  },
+  {
     "id": "7b9e8fee-bd41-5140-8359-ac131ad15cd5",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -22059,7 +23596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=304"
       }
     ],
     "description": [
@@ -22107,6 +23646,60 @@
     }
   },
   {
+    "id": "8cd33e5e-8b86-5d04-8041-062791686e74",
+    "pack": "treasure-vault",
+    "kind": "weapon",
+    "slug": "weapon:three-section-naginata",
+    "name": "Three-Section Naginata",
+    "level": 0,
+    "rarity": "uncommon",
+    "traits": ["deadly-d8", "forceful", "sweep", "versatile-b"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=305"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A fusion of a naginata and sansetsukon, this three-section weapon has a sweeping, curved blade along each of the outer sections. Though difficult for anyone but an expert weapon master to use effectively, the three-section naginata can be wielded at devastating speed to slice or smash apart a foe."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Brs4linGy3GAod5y"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 12
+        }
+      },
+      "bulk": 2,
+      "category": "advanced",
+      "group": "flail",
+      "baseItem": "three-section-naginata",
+      "damage": {
+        "dice": 1,
+        "die": "d8",
+        "damageType": "slashing"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "two"
+      }
+    }
+  },
+  {
     "id": "4449b459-cf7f-5b55-ba0d-88bbf10c11d0",
     "pack": "treasure-vault",
     "kind": "weapon",
@@ -22118,7 +23711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1894"
       }
     ],
     "description": [
@@ -22278,7 +23873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1907"
       }
     ],
     "description": [
@@ -22370,7 +23967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1907"
       }
     ],
     "description": [
@@ -22462,7 +24061,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=306"
       }
     ],
     "description": [
@@ -22513,7 +24114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1888"
       }
     ],
     "description": [
@@ -22694,7 +24297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1889"
       }
     ],
     "description": [
@@ -22874,7 +24479,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2145"
       }
     ],
     "description": [
@@ -23152,7 +24759,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=307"
       }
     ],
     "description": [
@@ -23203,7 +24812,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=308"
       }
     ],
     "description": [
@@ -23254,7 +24865,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2367"
       }
     ],
     "description": [
@@ -23277,7 +24890,60 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 50
+            "dc": 50,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "No additional effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The glaive siphons the creature's essence, rendering it "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 1"
+                },
+                {
+                  "type": "text",
+                  "text": ". If the creature dies from the Strike or while drained in this way, the creature's soul is bound in the glaive."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 4"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -23731,7 +25397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2146"
       }
     ],
     "description": [
@@ -24252,7 +25920,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1873"
       }
     ],
     "description": [
@@ -24398,7 +26068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=348"
       }
     ],
     "description": [
@@ -24455,7 +26127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2263"
       }
     ],
     "description": [
@@ -24883,7 +26557,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2264"
       }
     ],
     "description": [
@@ -25100,7 +26776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2264"
       }
     ],
     "description": [
@@ -25389,7 +27067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2264"
       }
     ],
     "description": [

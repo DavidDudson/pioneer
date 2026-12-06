@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -39,7 +41,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -68,7 +72,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5197",
+        "page": 238
       }
     ],
     "description": [
@@ -234,7 +240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -262,7 +270,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5199",
+        "page": 239
       }
     ],
     "description": [
@@ -343,7 +353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5197",
+        "page": 238
       }
     ],
     "description": [
@@ -509,7 +521,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5198",
+        "page": 239
       }
     ],
     "description": [
@@ -589,7 +603,75 @@
             "type": "check",
             "statistic": "save:will",
             "dc": 19,
-            "options": ["inflicts:off-guard", "inflicts:prone", "inflicts:frightened", "inflicts:fleeing"]
+            "options": ["inflicts:off-guard", "inflicts:prone", "inflicts:frightened", "inflicts:fleeing"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The undead creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The undead creature becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The undead creature becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and is off-guard as long as it remains frightened."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": ", and the undead is also "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " as long as it remains frightened. If the undead knows of a nearby empty grave, it must flee toward that grave—if it enters the grave, it drops "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": " into the grave and remains prone until it is no longer frightened."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -746,7 +828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5201",
+        "page": 239
       }
     ],
     "description": [
@@ -883,7 +967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -911,7 +997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -939,7 +1027,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5202",
+        "page": 240
       }
     ],
     "description": [
@@ -1212,7 +1302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -1240,7 +1332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5193",
+        "page": 235
       }
     ],
     "description": [],
@@ -1268,7 +1362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5194",
+        "page": 236
       }
     ],
     "description": [
@@ -1476,7 +1572,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5194",
+        "page": 236
       }
     ],
     "description": [
@@ -1614,7 +1712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5194",
+        "page": 236
       }
     ],
     "description": [
@@ -1822,7 +1922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5194",
+        "page": 236
       }
     ],
     "description": [
@@ -2030,7 +2132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5194",
+        "page": 236
       }
     ],
     "description": [
@@ -2155,7 +2259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5204",
+        "page": 241
       }
     ],
     "description": [
@@ -2265,7 +2371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5195",
+        "page": 238
       }
     ],
     "description": [
@@ -2421,7 +2529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5195",
+        "page": 238
       }
     ],
     "description": [

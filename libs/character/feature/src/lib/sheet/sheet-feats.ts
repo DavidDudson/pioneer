@@ -1,30 +1,27 @@
 import { featSlots, PrerequisiteStatus, SlotStatus } from '@pioneer/character/domain';
-import type { Character, CharacterSlot, FeatOption, FeatSlot } from '@pioneer/character/domain';
-import { BlockKind, ContentKind, FeatCategory, InlineKind, Rarity } from '@pioneer/rules/sdk';
 import type {
-  ContentEntry,
-  ContentId,
-  ContentRegistry,
-  InlineNode,
-  RichText,
-  SlotKey,
-  SourceRef,
-} from '@pioneer/rules/sdk';
-import { ActionKind, PrerequisiteState } from '@pioneer/rules/ui';
-import type { FeatPickerRow, PrerequisiteLine } from '@pioneer/rules/ui';
+  Character,
+  CharacterSlot,
+  FeatOption,
+  FeatSlot,
+  PrerequisiteClauseStatus,
+} from '@pioneer/character/domain';
+import { ContentKind, FeatCategory, Rarity, Trait } from '@pioneer/rules/sdk';
+import type { ContentEntry, ContentId, ContentRegistry, SlotKey, SourceRef } from '@pioneer/rules/sdk';
+import { ActionKind, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
+import type { Chip, FeatPickerRow, PrerequisiteLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';
+import { traitChips } from './sheet-build';
 import { sheetEntry } from './sheet-entry-previews';
-import { sheetFeatGroups } from './sheet-feat-groups';
-import type { SheetFeatGroup } from './sheet-feat-groups';
 import { sheetTrainedAgain, trainedAgainNote } from './sheet-skill-repeats';
 import type { TrainedAgain, Translate } from './sheet-skill-repeats';
 import { sheetSlotContent } from './sheet-slot-content';
 
 /** The kinds the feat pickers read: the character's, so its entries resolve, the feats and their archetypes. */
-export const FEAT_CONTENT_KINDS: readonly ContentKind[] = [
+export const FEAT_CONTENT_KINDS: ReadonlyArray<ContentKind> = [
   ...CHARACTER_CONTENT_KINDS,
   ContentKind.Feat,
   ContentKind.Archetype,
@@ -34,7 +31,7 @@ export const FEAT_CONTENT_KINDS: readonly ContentKind[] = [
 export interface SheetFeatSlot {
   readonly key: SlotKey;
   readonly label: MessageDescriptor;
-  readonly options: readonly SheetFeatOption[];
+  readonly options: ReadonlyArray<SheetFeatOption>;
   /** The stored pick's name, so a pick the slot no longer offers still reads by name. */
   readonly storedName: string | undefined;
   /** What each of some feats would train again, by skill name; reads only the ones asked about. */
@@ -60,34 +57,19 @@ export interface SheetFeatOption {
   readonly category: FeatCategory;
   readonly action: ActionKind;
   readonly rarity: Rarity;
-  readonly traits: readonly string[];
-  readonly sources: readonly SourceRef[];
+  readonly traits: ReadonlyArray<Chip>;
+  readonly sources: ReadonlyArray<SourceRef>;
   readonly status: PrerequisiteStatus;
+  /** Each clause of the prerequisites with its own state, for a feat with several; undefined for any other. */
+  readonly clauses: ReadonlyArray<PrerequisiteClauseStatus> | undefined;
   /** What the prerequisites are, as printed; none for a feat without any. */
   readonly prerequisites: string | undefined;
   readonly locked: SheetFeatLock | undefined;
 }
 
-/** The feats section: the slots up to the character's level, those above it, and the feats it has, by slot type. */
+/** Every feat slot, lowest first, with the feats each offers at its level (#492): the level tabs' pickers. */
 export interface SheetFeats {
-  readonly slots: readonly SheetFeatSlot[];
-  /** The slots above the character's level, lowest first, with the feats each offers once the character is there (#492). */
-  readonly planned: readonly SheetFeatSlot[];
-  readonly groups: readonly SheetFeatGroup[];
-}
-
-/** The words of rich text: its text, and each reference by its label or the name of the entry it names. */
-function plainText(text: RichText, nameOf: (id: ContentId) => string | undefined): string {
-  const inline = (node: InlineNode): string => {
-    if (node.type === InlineKind.Text) {
-      return node.text;
-    }
-    return node.type === InlineKind.Ref ? (node.label ?? nameOf(node.id) ?? '') : '';
-  };
-  return text
-    .map((block) => (block.type === BlockKind.Paragraph ? block.content.map((node) => inline(node)).join('') : ''))
-    .join(' ')
-    .trim();
+  readonly planned: ReadonlyArray<SheetFeatSlot>;
 }
 
 /** What a feat entry says that the domain's option does not: how it is taken and used, and where it is printed. */
@@ -95,20 +77,11 @@ interface FeatFacts {
   readonly category: FeatCategory;
   readonly action: ActionKind;
   readonly rarity: Rarity;
-  readonly traits: readonly string[];
-  readonly sources: readonly SourceRef[];
+  readonly traits: ReadonlyArray<Chip>;
+  readonly sources: ReadonlyArray<SourceRef>;
 }
 
-/** A feat's cost: its action glyph, a variable one, or none for a passive feat. */
-function actionKindOf(entry: ContentEntry & { readonly kind: typeof ContentKind.Feat }): ActionKind {
-  const { cost, upTo } = entry.data.action ?? {};
-  if (cost === undefined) {
-    return ActionKind.Passive;
-  }
-  return upTo === undefined ? cost : ActionKind.Variable;
-}
-
-function factsOf(entry: ContentEntry | undefined): FeatFacts {
+function factsOf(registry: ContentRegistry, entry: ContentEntry | undefined): FeatFacts {
   if (entry?.kind !== ContentKind.Feat) {
     return {
       category: FeatCategory.General,
@@ -118,31 +91,41 @@ function factsOf(entry: ContentEntry | undefined): FeatFacts {
       sources: [],
     };
   }
+
   return {
     category: entry.data.category,
-    action: actionKindOf(entry),
+    action: featActionKind(entry),
     rarity: entry.rarity,
-    traits: entry.traits,
+    traits: traitChips(
+      registry,
+      entry.traits.map((trait) => Trait.parse(trait)),
+    ),
     sources: entry.sources,
   };
 }
 
-function optionOf(
-  option: FeatOption,
-  nameOf: (id: ContentId) => string | undefined,
-  entryOf: (id: ContentId) => ContentEntry | undefined,
-): SheetFeatOption {
-  const prerequisites = option.prerequisites === undefined ? undefined : plainText(option.prerequisites, nameOf);
+/** What a feat option is worded from: the registry that names its traits, and the entries it reads. */
+interface OptionReads {
+  readonly registry: ContentRegistry;
+  readonly nameOf: (id: ContentId) => string | undefined;
+  readonly entryOf: (id: ContentId) => ContentEntry | undefined;
+}
+
+function optionOf(option: FeatOption, { registry, nameOf, entryOf }: OptionReads): SheetFeatOption {
+  const prerequisites = option.prerequisites === undefined ? undefined : richTextWords(option.prerequisites, nameOf);
+
   const locked =
     option.locked === undefined
       ? undefined
       : { archetype: nameOf(option.locked.archetype) ?? '', needed: option.locked.needed };
+
   return {
     value: option.value,
     label: option.label,
     level: option.level,
-    ...factsOf(entryOf(option.value)),
+    ...factsOf(registry, entryOf(option.value)),
     status: option.status,
+    clauses: option.clauses,
     prerequisites,
     locked,
   };
@@ -153,51 +136,54 @@ function labelOf(slot: FeatSlot, nameOf: (id: ContentId) => string | undefined):
   if (slot.prompt !== undefined) {
     return message('character.sheet.feats.slot', { prompt: slot.prompt, level: slot.level });
   }
+
   return message('character.sheet.feats.slotFrom', { entry: nameOf(slot.entry) ?? '', level: slot.level });
 }
 
-function slotRead(slots: readonly CharacterSlot[], key: SlotKey): CharacterSlot | undefined {
+function slotRead(slots: ReadonlyArray<CharacterSlot>, key: SlotKey): CharacterSlot | undefined {
   return slots.find((slot) => slot.key === key);
 }
 
 /**
- * The sheet's feats (#466): each feat slot up to the character's level, lowest first, with the feats it offers at its
- * level and whether the character meets their prerequisites there, and the feats the character has by slot type (#487).
- * Slots above the level are the plan (#492), read the same way at the level they open.
+ * The sheet's feats (#466): each feat slot, lowest first, with the feats it offers at its level and whether the
+ * character meets their prerequisites there (#492).
  */
 export function sheetFeats(
   registry: ContentRegistry,
   character: Character,
-  slots: readonly CharacterSlot[],
+  slots: ReadonlyArray<CharacterSlot>,
 ): SheetFeats {
   const content = sheetSlotContent(registry);
   const nameOf = (id: ContentId): string | undefined => content.lookup.entry(id)?.name;
   const entryOf = (id: ContentId): ContentEntry | undefined => sheetEntry(registry, id);
   const reads = featSlots(character.document, content);
+
   const slotOf = (slot: FeatSlot): SheetFeatSlot => {
     const read = slotRead(slots, slot.key);
+
     return {
       key: slot.key,
       label: labelOf(slot, nameOf),
-      options: slot.options.map((option) => optionOf(option, nameOf, entryOf)),
+      options: slot.options.map((option) => optionOf(option, { registry, nameOf, entryOf })),
       trainedAgain: sheetTrainedAgain(registry, character, slot.key),
       storedName: read !== undefined && 'selectionName' in read ? read.selectionName : undefined,
       reason: read?.status === SlotStatus.Invalid ? read.reason : undefined,
     };
   };
-  return {
-    slots: reads.filter((slot) => slot.level <= character.document.level).map((slot) => slotOf(slot)),
-    planned: reads.filter((slot) => slot.level > character.document.level).map((slot) => slotOf(slot)),
-    groups: sheetFeatGroups(registry, character),
-  };
+
+  return { planned: reads.map((slot) => slotOf(slot)) };
 }
 
 /** Why a feat can't be picked, or that its prerequisites can't be checked; undefined for a feat with nothing in the way. */
 function unavailableReason(option: SheetFeatOption, translate: Translate): string | undefined {
   const prerequisites = option.prerequisites ?? '';
+
   if (option.locked !== undefined) {
-    return translate('character.sheet.feats.locked', option.locked);
+    const { archetype, needed } = option.locked;
+
+    return translate('character.sheet.feats.locked', { archetype, needed });
   }
+
   return option.status === PrerequisiteStatus.Unmet
     ? translate('character.sheet.feats.unmet', { prerequisites })
     : undefined;
@@ -209,17 +195,26 @@ export interface FeatRowReads {
   readonly trainedAgain: TrainedAgain;
 }
 
-/** The prerequisites as the cell shows them: the printed text once, with the state the engine read for the feat. */
-function prerequisiteLines(option: SheetFeatOption): readonly PrerequisiteLine[] {
+const PREREQUISITE_STATES: Readonly<Record<PrerequisiteStatus, PrerequisiteState>> = {
+  [PrerequisiteStatus.Met]: PrerequisiteState.Met,
+  [PrerequisiteStatus.Unmet]: PrerequisiteState.Unmet,
+  [PrerequisiteStatus.Unknown]: PrerequisiteState.Unknown,
+};
+
+/**
+ * The prerequisites as the cell shows them: a line for each clause of a feat with several, each in its own state;
+ * otherwise the printed text once, in the state the engine read for the feat.
+ */
+function prerequisiteLines(option: SheetFeatOption): ReadonlyArray<PrerequisiteLine> {
+  if (option.clauses !== undefined) {
+    return option.clauses.map(({ text, status }) => ({ label: text, state: PREREQUISITE_STATES[status] }));
+  }
+
   if (option.prerequisites === undefined || option.prerequisites === '') {
     return [];
   }
-  const states: Readonly<Record<PrerequisiteStatus, PrerequisiteState>> = {
-    [PrerequisiteStatus.Met]: PrerequisiteState.Met,
-    [PrerequisiteStatus.Unmet]: PrerequisiteState.Unmet,
-    [PrerequisiteStatus.Unknown]: PrerequisiteState.Unknown,
-  };
-  return [{ label: option.prerequisites, state: states[option.status] }];
+
+  return [{ label: option.prerequisites, state: PREREQUISITE_STATES[option.status] }];
 }
 
 /**
@@ -227,14 +222,21 @@ function prerequisiteLines(option: SheetFeatOption): readonly PrerequisiteLine[]
  * met, or that is a dedication still locked, can't be picked, and says why; one whose prerequisites can't be checked
  * can be, since unknown is never read as not met. One that would train a skill the character is trained in already
  * says so (#674) and stays pickable.
+ *
+ * `hidden` are the feats the filters leave out. They get no row and nothing is read for them: what a feat would train
+ * again is the costly part (about a millisecond a feat), and the player's filters usually leave most feats out.
  */
 export function featRows(
-  options: readonly SheetFeatOption[],
+  options: ReadonlyArray<SheetFeatOption>,
   { translate, trainedAgain }: FeatRowReads,
-): readonly FeatPickerRow[] {
-  const marks = trainedAgain(options.map((option) => option.value));
-  return options.map((option): FeatPickerRow => {
+  hidden: ReadonlySet<string> = new Set(),
+): ReadonlyArray<FeatPickerRow> {
+  const shown = options.filter((option) => !hidden.has(option.value));
+  const marks = trainedAgain(shown.map((option) => option.value));
+
+  return shown.map((option): FeatPickerRow => {
     const skills = marks.get(option.value);
+
     return {
       id: option.value,
       name: option.label,

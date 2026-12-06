@@ -3,6 +3,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { FakeInfiniteQuery } from '../../testing/fake-infinite-query';
 import { LoadMoreHost } from '../../testing/load-more-host';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
@@ -17,18 +18,23 @@ interface Rendered {
   readonly host: HTMLElement;
 }
 
-async function render(inputs: Readonly<Record<string, unknown>> = {}): Promise<Rendered> {
+async function render(inputs: ComponentInputs<LoadMoreHost> = {}): Promise<Rendered> {
   const fixture = TestBed.createComponent(LoadMoreHost);
   const query = new FakeInfiniteQuery<string>(FIRST);
   fixture.componentRef.setInput('query', query);
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   await settle();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('fr-load-more');
+
   if (host === null) {
     throw new Error('Expected an fr-load-more');
   }
+
   return { fixture, query, host };
 }
 
@@ -44,17 +50,19 @@ function button(host: HTMLElement): HTMLButtonElement | null {
 
 function press(host: HTMLElement): void {
   const element = button(host);
+
   if (element === null) {
     throw new Error('Expected a load-more button');
   }
+
   element.click();
 }
 
-function items(host: HTMLElement): HTMLElement[] {
+function items(host: HTMLElement): Array<HTMLElement> {
   return [...host.querySelectorAll<HTMLElement>('fr-list-item')];
 }
 
-function names(host: HTMLElement): string[] {
+function names(host: HTMLElement): Array<string> {
   return items(host).map((item) => item.textContent.trim());
 }
 
@@ -144,7 +152,7 @@ describe(LoadMore, () => {
     await settle();
     query.fail(new Error('500'));
     await settle();
-    expect(host.querySelector('fr-message')?.textContent.trim()).toBe('Could not load more. Try again.');
+    expect(host.querySelector('fr-alert')?.textContent.trim()).toBe('Could not load more. Try again.');
     expect(host.querySelector('fr-skeleton')).toBeNull();
     expect(names(host)).toStrictEqual([...FIRST]);
     expect(document.activeElement).toBe(button(host));
@@ -160,7 +168,7 @@ describe(LoadMore, () => {
     await settle();
     query.land(SECOND);
     await settle();
-    expect(host.querySelector('fr-message')).toBeNull();
+    expect(host.querySelector('fr-alert')).toBeNull();
     expect(names(host)).toStrictEqual([...FIRST, ...SECOND]);
   });
 
@@ -170,6 +178,6 @@ describe(LoadMore, () => {
     await settle();
     query.fail(new Error('500'));
     await settle();
-    expect(host.querySelector('fr-message')?.textContent.trim()).toBe('Could not load more spells.');
+    expect(host.querySelector('fr-alert')?.textContent.trim()).toBe('Could not load more spells.');
   });
 });

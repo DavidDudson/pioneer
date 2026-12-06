@@ -3,18 +3,21 @@ import { describe, expect, test } from 'bun:test';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import { ContentEntry } from './typed-content-entry';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = ContentEntry.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 const PACK = 'player-core';
 const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.parse(slug));
 const playerCorePage = { kind: 'book', book: 'player-core', page: 42 };
+
 /** A free boost: any of the six. */
 const ALL_ATTRIBUTES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const description = [{ type: 'paragraph', content: [{ type: 'text', text: 'Short and adaptable.' }] }];
@@ -56,6 +59,7 @@ const giantRat = {
   rules: [],
   externalIds: { foundry: 'Compendium.pf2e.pathfinder-monster-core.Actor.abc123' },
   data: {
+    role: 'monster',
     size: 'small',
     perception: 5,
     attributes: { str: 1, dex: 3, con: 2, int: -4, wis: 1, cha: -3 },

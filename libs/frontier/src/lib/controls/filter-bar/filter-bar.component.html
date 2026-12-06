@@ -1,38 +1,89 @@
-<div role="group" [class]="barClasses" [attr.aria-label]="'frontier.filterBar.label' | transloco">
-  <div [class]="rowClasses">
-    @for (chip of chips(); track chip.index) {
-      <div [class]="chipClasses">
-        <fr-button
-          [size]="Size.Sm"
-          [variant]="ButtonVariant.Ghost"
-          [ariaLabel]="'frontier.filterBar.edit' | transloco: { filter: chip.phrase }"
-          (pressed)="edit(chip.index)"
-        >
-          <fr-text>{{ chip.field }}</fr-text>
-          <fr-text>{{ chip.operator }}</fr-text>
-          <fr-text>{{ chip.values }}</fr-text>
-        </fr-button>
-        <fr-button
-          iconOnly
-          [size]="Size.Sm"
-          [variant]="ButtonVariant.Ghost"
-          [ariaLabel]="'frontier.filterBar.remove' | transloco: { filter: chip.phrase }"
-          (pressed)="remove(chip.index)"
-        >
-          <fr-icon [icon]="closeIcon" />
-        </fr-button>
-      </div>
-    }
-    <fr-button [size]="Size.Sm" [variant]="ButtonVariant.Secondary" (pressed)="add()">{{
-      'frontier.filterBar.add' | transloco
-    }}</fr-button>
-    @if (chips().length > 0) {
-      <fr-button [size]="Size.Sm" [variant]="ButtonVariant.Ghost" (pressed)="clear()">{{
-        'frontier.filterBar.clearAll' | transloco
-      }}</fr-button>
-    }
-  </div>
-  @if (open()) {
-    <fr-filter-editor [fields]="fields()" [initial]="initial()" (applied)="apply($event)" (cancelled)="close()" />
+<ng-template #chipRow let-readonly>
+  @for (chip of chips(); track chip.index ?? count()) {
+    <fr-filter-chip
+      [property]="chip.field.label"
+      [operator]="chip.condition.operator"
+      [operators]="chip.operators"
+      [value]="chip.text"
+      [readonly]="readonly"
+      [expanded]="panelOpen() && editing() === chip.index"
+      [controls]="panelId"
+      (segmentPressed)="press(chip, $event)"
+      (operatorChanged)="setOperator(chip, $event)"
+      (removed)="remove(chip)"
+      (dropped)="drop(chip)"
+    />
   }
-</div>
+</ng-template>
+
+<fr-stack role="group" gap="xs" [attr.aria-label]="'frontier.filterBar.label' | transloco">
+  <fr-box shownFrom="lg">
+    <fr-stack gap="xs">
+      <div [class]="rowClasses">
+        <ng-container [ngTemplateOutlet]="chipRow" [ngTemplateOutletContext]="{ $implicit: false }" />
+        <fr-dropdown
+          [label]="'frontier.filterBar.menu.label' | transloco"
+          [caption]="'frontier.filterBar.add' | transloco"
+          [(open)]="menuOpen"
+        >
+          <fr-filter-menu [fields]="fields()" (picked)="pick($event)" />
+        </fr-dropdown>
+        @if (count() > 0) {
+          <fr-button [size]="Size.Sm" [variant]="ButtonVariant.Ghost" (pressed)="clear()">{{
+            'frontier.filterBar.clearAll' | transloco
+          }}</fr-button>
+        }
+      </div>
+      @if (panelOpen() && target(); as chip) {
+        <div
+          role="group"
+          [id]="panelId"
+          [class]="panelClasses"
+          [attr.aria-label]="'frontier.filterBar.editor' | transloco"
+        >
+          <fr-filter-values
+            [field]="chip.field"
+            [operator]="chip.condition.operator"
+            [values]="chip.condition.values"
+            (valuesChange)="setValues($event)"
+            (searched)="searched.emit({ field: chip.field.id, query: $event })"
+            (moreRequested)="moreRequested.emit(chip.field.id)"
+          />
+          <div [class]="rowClasses">
+            <fr-button [size]="Size.Sm" [variant]="ButtonVariant.Ghost" (pressed)="done()">{{
+              'frontier.filterBar.done' | transloco
+            }}</fr-button>
+          </div>
+        </div>
+      }
+    </fr-stack>
+  </fr-box>
+  <fr-box hiddenFrom="lg">
+    <div [class]="rowClasses">
+      <fr-button [size]="Size.Sm" [variant]="ButtonVariant.Secondary" (pressed)="setDrawer(true)">{{
+        'frontier.filterBar.filtersButton' | transloco: { count: count() }
+      }}</fr-button>
+      <ng-container [ngTemplateOutlet]="chipRow" [ngTemplateOutletContext]="{ $implicit: true }" />
+    </div>
+    <fr-drawer
+      param="filters"
+      [open]="drawerOpen()"
+      [title]="'frontier.filterBar.drawer.title' | transloco"
+      (openChange)="setDrawer($event)"
+    >
+      <fr-stack gap="sm">
+        @for (row of chips(); track row.index ?? count()) {
+          <fr-filter-drawer-row
+            [field]="row.field"
+            [condition]="row.condition"
+            (changed)="update(row.index, $event)"
+            (removed)="remove(row)"
+            (searched)="searched.emit($event)"
+            (moreRequested)="moreRequested.emit($event)"
+          />
+        }
+        <fr-filter-menu [fields]="fields()" (picked)="pick($event)" />
+      </fr-stack>
+    </fr-drawer>
+  </fr-box>
+</fr-stack>

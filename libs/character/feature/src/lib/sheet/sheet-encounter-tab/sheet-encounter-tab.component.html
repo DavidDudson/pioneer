@@ -1,62 +1,61 @@
 <fr-stack gap="lg">
-  <pio-sheet-turn-bar />
+  <pio-sheet-turn-panel />
   <pio-sheet-spend-log />
 
-  <fr-section-index [label]="'character.sheet.sections' | transloco">
-    @for (section of sectionOrder; track section.anchor) {
-      <fr-section-link [anchor]="section.anchor">{{ section.headingKey | transloco }}</fr-section-link>
-    }
-  </fr-section-index>
+  <pio-sheet-section-tabs [sections]="sectionOrder()" />
 
-  <fr-section [anchor]="sections.defences.anchor" [heading]="sections.defences.headingKey | transloco">
-    <fr-async-region>
-      <ng-template frAsyncPending><pio-defences [defences]="undefined" /></ng-template>
-      <ng-template [frAsyncData]="sheet.registry"
-        ><pio-defences [defences]="picks.defences()" [entryNames]="picks.entryNames()"
-      /></ng-template>
-    </fr-async-region>
-  </fr-section>
-
-  <fr-section [anchor]="sections.skills.anchor" [heading]="sections.skills.headingKey | transloco">
-    <fr-stack gap="md">
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.strikes.anchor"
+    [anchor]="sections.strikes.anchor"
+    [heading]="sections.strikes.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
       <fr-async-region>
-        <ng-template frAsyncPending><pio-statistics [statistics]="undefined" /></ng-template>
+        <ng-template frAsyncPending><pio-strikes [strikes]="undefined" /></ng-template>
         <ng-template [frAsyncData]="sheet.engineQuery()"
-          ><pio-statistics [statistics]="picks.skills()" [entryNames]="picks.entryNames()"
+          ><pio-strikes
+            [strikes]="strikes()"
+            [attacksMade]="attacksMade()"
+            [shields]="picks.shields()"
+            [suppressed]="picks.suppressedStrikes()"
+            [entryNames]="picks.entryNames()"
+            [originNames]="sheet.originNames()"
         /></ng-template>
       </fr-async-region>
-      <pio-sheet-pick-fields [fields]="picks.skillFields()" />
-    </fr-stack>
+      <pio-sheet-shields />
+      <pio-sheet-consumables />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.strikes.anchor" [heading]="sections.strikes.headingKey | transloco">
-    <fr-async-region>
-      <ng-template frAsyncPending><pio-strikes [strikes]="undefined" /></ng-template>
-      <ng-template [frAsyncData]="sheet.engineQuery()"
-        ><pio-strikes
-          [strikes]="strikes()"
-          [attacksMade]="attacksMade()"
-          [shields]="picks.shields()"
-          [entryNames]="picks.entryNames()"
-      /></ng-template>
-    </fr-async-region>
-    <pio-sheet-shields />
-    <pio-sheet-consumables />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.actions.anchor"
+    [anchor]="sections.actions.anchor"
+    [heading]="sections.actions.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-actions [mode]="Mode" />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.actions.anchor" [heading]="sections.actions.headingKey | transloco">
-    <pio-sheet-actions [mode]="Mode" />
-  </fr-section>
+  <pio-sheet-companion-sections [shown]="shown()" />
 
-  <fr-section [anchor]="sections.spellcasting.anchor" [heading]="sections.spellcasting.headingKey | transloco">
-    <fr-async-region>
-      <ng-template frAsyncPending><pio-spellcasting [entries]="undefined" /></ng-template>
-      <ng-template [frAsyncData]="sheet.registry"
-        ><pio-spellcasting [entries]="picks.spellcasting()" [entryNames]="picks.entryNames()"
-      /></ng-template>
-    </fr-async-region>
-    <pio-sheet-spells [casts]="casts()" [focuses]="focuses()" />
-    <pio-sheet-staves />
-    <pio-sheet-wands />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.spellcasting.anchor"
+    [anchor]="sections.spellcasting.anchor"
+    [heading]="sections.spellcasting.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <fr-async-region>
+        <ng-template frAsyncPending><pio-spellcasting [entries]="undefined" /></ng-template>
+        <ng-template [frAsyncData]="sheet.registry"
+          ><pio-spellcasting
+            [entries]="picks.spellcasting()"
+            [entryNames]="picks.entryNames()"
+            [originNames]="sheet.originNames()"
+        /></ng-template>
+      </fr-async-region>
+      <pio-sheet-spells [casts]="casts()" />
+      <pio-sheet-cast-items />
+    </ng-template>
   </fr-section>
 </fr-stack>

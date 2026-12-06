@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3875"
       }
     ],
     "description": [
@@ -71,6 +73,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -89,7 +94,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3862"
       }
     ],
     "description": [
@@ -168,7 +175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3876"
       }
     ],
     "description": [
@@ -237,6 +246,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -255,7 +267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3863"
       }
     ],
     "description": [
@@ -335,7 +349,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3863"
       }
     ],
     "description": [
@@ -415,7 +431,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3877"
       }
     ],
     "description": [
@@ -511,6 +529,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "793aaf5b-d7fe-5ee0-a975-2e390c49b87a",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -529,7 +551,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3878"
       }
     ],
     "description": [
@@ -589,7 +613,58 @@
             "dc": {
               "against": "class-or-spell-dc"
             },
-            "options": ["inflicts:blinded", "inflicts:dazzled", "inflicts:stunned"]
+            "options": ["inflicts:blinded", "inflicts:dazzled", "inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round and dazzled for 1 round after the blindness ends."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and blinded for 1 round, and dazzled for 1 round after the blindness ends."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -694,6 +769,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -712,7 +790,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3879"
       }
     ],
     "description": [
@@ -817,7 +897,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3880"
       }
     ],
     "description": [
@@ -894,6 +976,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "4e39b07f-fa18-5fd7-b9cf-f387ecc283b3",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -912,7 +998,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3880"
       }
     ],
     "description": [
@@ -989,6 +1077,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "4e39b07f-fa18-5fd7-b9cf-f387ecc283b3",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1007,7 +1099,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3864"
       }
     ],
     "description": [
@@ -1146,7 +1240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3881"
       }
     ],
     "description": [
@@ -1233,6 +1329,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "a5a10f1b-c3b1-5c42-b710-f9ae2554d6be",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1251,7 +1351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3882"
       }
     ],
     "description": [
@@ -1319,6 +1421,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1337,7 +1442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3883"
       }
     ],
     "description": [
@@ -1405,6 +1512,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1423,7 +1533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3884"
       }
     ],
     "description": [
@@ -1492,6 +1604,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "92e80e27-278f-54cb-9d9b-4c2a371ee0ec",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1510,7 +1626,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3885"
       }
     ],
     "description": [
@@ -1634,7 +1752,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3886"
       }
     ],
     "description": [
@@ -1712,6 +1832,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1730,7 +1853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3887"
       }
     ],
     "description": [
@@ -1815,6 +1940,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1833,7 +1961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3888"
       }
     ],
     "description": [
@@ -1902,6 +2032,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "c4f12e04-a4a0-5a2b-9067-1245771dae37",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1920,7 +2054,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3889"
       }
     ],
     "description": [
@@ -1980,6 +2116,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "4620f0d4-2009-58a9-84df-b5561e104b37",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1998,7 +2138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3890"
       }
     ],
     "description": [
@@ -2106,7 +2248,78 @@
             "dc": {
               "against": "class-or-spell-dc"
             },
-            "options": ["inflicts:frightened"]
+            "options": ["inflicts:frightened"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": " from the shock."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ". For the remainder of the "
+                },
+                {
+                  "type": "text",
+                  "text": "penultimate heartbeat",
+                  "marks": ["emphasis"]
+                },
+                {
+                  "type": "text",
+                  "text": "'s duration, the creature can't reduce the value of the frightened condition below 1 if it ends its turn where it can see you."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": ". For the remainder of the "
+                },
+                {
+                  "type": "text",
+                  "text": "penultimate heartbeat",
+                  "marks": ["emphasis"]
+                },
+                {
+                  "type": "text",
+                  "text": "'s duration, the creature can't reduce the value of the frightened condition below 2 if it ends its turn where it can see you."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2231,6 +2444,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2249,7 +2465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3891"
       }
     ],
     "description": [
@@ -2360,6 +2578,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "b38a9035-5568-5bcc-900b-4814c2d802d2",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2378,7 +2600,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3892"
       }
     ],
     "description": [
@@ -2438,6 +2662,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2456,7 +2683,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3865"
       }
     ],
     "description": [
@@ -2535,7 +2764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3893"
       }
     ],
     "description": [
@@ -2629,6 +2860,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2679,7 +2913,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3866"
       }
     ],
     "description": [
@@ -2767,7 +3003,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3894"
       }
     ],
     "description": [
@@ -2845,6 +3083,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "aaa48c49-a934-5571-9e67-3745ecca6bb7",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2863,7 +3105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3895"
       }
     ],
     "description": [
@@ -2994,6 +3238,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3012,7 +3259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3896"
       }
     ],
     "description": [
@@ -3081,6 +3330,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "36225662-9b8f-59a0-808a-0c950236cfbb",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3099,7 +3352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3896"
       }
     ],
     "description": [
@@ -3168,6 +3423,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "36225662-9b8f-59a0-808a-0c950236cfbb",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3186,7 +3445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3897"
       }
     ],
     "description": [
@@ -3246,6 +3507,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "841596e6-76b9-55b1-94aa-972d9effc1f5",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3264,7 +3529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3897"
       }
     ],
     "description": [
@@ -3324,6 +3591,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "841596e6-76b9-55b1-94aa-972d9effc1f5",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3342,7 +3613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3897"
       }
     ],
     "description": [
@@ -3402,6 +3675,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "841596e6-76b9-55b1-94aa-972d9effc1f5",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3420,7 +3697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3898"
       }
     ],
     "description": [
@@ -3497,6 +3776,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "31720489-efeb-5eff-a480-4dcc6f79e9ff",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3515,7 +3798,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3901"
       }
     ],
     "description": [
@@ -3592,6 +3877,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"

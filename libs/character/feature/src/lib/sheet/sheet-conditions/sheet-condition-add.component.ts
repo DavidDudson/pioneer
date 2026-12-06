@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ConditionInstanceId, PlayCommandField, UNLIMITED } from '@pioneer/character/domain';
 import type { PlayCommand } from '@pioneer/character/domain';
-import { AsyncButton, NumberInput, Select, Stack } from '@pioneer/frontier';
+import { AsyncButton, NumberInput, Stack } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { ConditionValue, ContentId } from '@pioneer/rules/sdk';
+import { OptionPicker } from '@pioneer/rules/ui';
 import { newId } from '@pioneer/shared/kernel';
 
 import { CONDITION_VALUE_MAX } from '../sheet-conditions';
@@ -18,20 +19,20 @@ const FIRST_VALUE = 1;
  */
 @Component({
   selector: 'pio-sheet-condition-add',
-  imports: [AsyncButton, NumberInput, Select, Stack, TranslocoPipe],
+  imports: [OptionPicker, AsyncButton, NumberInput, Stack, TranslocoPipe],
   templateUrl: './sheet-condition-add.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetConditionAdd {
-  public readonly options = input.required<readonly ConditionOption[]>();
+  public readonly options = input.required<ReadonlyArray<ConditionOption>>();
   public readonly busy = input.required<boolean>();
   public readonly send = input.required<(command: PlayCommand) => Promise<void>>();
-  public readonly describeError = input.required<(error: unknown) => string>();
+  public readonly describeError = input.required<(error: Error) => string>();
 
   protected readonly valueMax = CONDITION_VALUE_MAX;
   protected readonly valueMin = FIRST_VALUE;
 
-  protected readonly choices = computed((): readonly SelectOption<string>[] =>
+  protected readonly choices = computed((): ReadonlyArray<SelectOption<string>> =>
     this.options().map(({ id, name }) => ({ value: id, label: name })),
   );
 
@@ -44,22 +45,26 @@ export class SheetConditionAdd {
   );
   protected readonly canAdd = computed((): boolean => {
     const option = this.pickedOption();
+
     return option !== undefined && (!option.valued || this.#startable());
   });
 
   protected readonly add = async (): Promise<void> => {
     const option = this.pickedOption();
+
     if (option === undefined) {
       return;
     }
+
+    const instance = {
+      id: ConditionInstanceId.parse(newId()),
+      condition: ContentId.parse(option.id),
+      duration: UNLIMITED,
+    };
+
     await this.send()({
       field: PlayCommandField.AddCondition,
-      condition: {
-        id: ConditionInstanceId.parse(newId()),
-        condition: ContentId.parse(option.id),
-        ...(option.valued ? { value: ConditionValue.parse(this.startValue()) } : {}),
-        duration: UNLIMITED,
-      },
+      condition: option.valued ? { ...instance, value: ConditionValue.parse(this.startValue()) } : instance,
     });
     this.picked.set(undefined);
     this.startValue.set(FIRST_VALUE);
@@ -67,6 +72,7 @@ export class SheetConditionAdd {
 
   #startable(): boolean {
     const value = this.startValue();
+
     return this.startComplete() && value >= FIRST_VALUE && value <= CONDITION_VALUE_MAX;
   }
 }

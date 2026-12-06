@@ -1,5 +1,6 @@
 import { contentKey, SourceKind } from '@pioneer/rules/sdk';
 import type { BookId, ContentEntry, SourceRef } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 
 /**
  * Page numbers and AoN links the replaced pack already had (content-model.md, "Foundry import"): an imported entry
@@ -20,28 +21,34 @@ function located(source: SourceRef, previous: ReadonlyMap<BookId, BookSource>): 
   if (source.kind !== SourceKind.Book) {
     return source;
   }
+
   const before = previous.get(source.book);
   const page = source.page ?? before?.page;
   const aon = source.aon ?? before?.aon;
+
   return {
     ...source,
-    ...(page === undefined ? {} : { page }),
-    ...(aon === undefined ? {} : { aon }),
+    ...present({ page }),
+    ...present({ aon }),
   };
 }
 
 /** `entries`, each with the page and AoN link of the `existing` entry it replaces, where it lacks them. */
 export function carrySources(
-  entries: readonly ContentEntry[],
-  existing: readonly ContentEntry[],
-): readonly ContentEntry[] {
+  entries: ReadonlyArray<ContentEntry>,
+  existing: ReadonlyArray<ContentEntry>,
+): ReadonlyArray<ContentEntry> {
   const replaced = new Map(existing.map((entry) => [contentKey(entry.pack, entry.slug), entry]));
+
   return entries.map((entry) => {
     const before = replaced.get(contentKey(entry.pack, entry.slug));
+
     if (before === undefined) {
       return entry;
     }
+
     const previous = bookSources(before);
+
     return { ...entry, sources: entry.sources.map((source) => located(source, previous)) };
   });
 }

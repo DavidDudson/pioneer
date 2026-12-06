@@ -15,20 +15,21 @@ import {
   WIZARD_DEDICATION,
   WIZARD_SPELLCASTING,
 } from './testing/spellcasting-fixtures';
+import type { Fields } from './translate-choice-reads';
 import type { ImportTranslation } from './translate-import';
 
 const { SpellcastingEntry: Entry, Proficiency, SpellSlots, ChoiceSet, FocusSpells } = RuleElementKey;
 const ELSEWHERE: ReadonlySet<string> = new Set([SpellSlots, ChoiceSet, FocusSpells]);
 
 /** The rules an entry gains, less its spell slots and focus spells (`translate-spell-slots.test.ts`, `translate-focus-spells.test.ts`). */
-function castingRules(translation: ImportTranslation, name: string): unknown[] {
+function castingRules(translation: ImportTranslation, name: string): Array<unknown> {
   return rulesIn(translation, name).filter(
     (rule) => !(typeof rule === 'object' && rule !== null && 'key' in rule && ELSEWHERE.has(String(rule.key))),
   );
 }
 
 /** Holds for a cleric of `doctrine` from `level` on. */
-function from(doctrine: string, level: number): object {
+function from(doctrine: string, level: number): Fields {
   return { and: [`feature:${doctrine}`, { gte: ['self:level', level] }] };
 }
 
@@ -119,6 +120,7 @@ describe('translateKindData: spellcasting entries', () => {
     const broken = translate([
       { ...WIZARD_SPELLCASTING, system: { ...WIZARD_SPELLCASTING.system, category: 'nonsense' } },
     ]);
+
     const dedication = translate([
       { ...WIZARD_DEDICATION, system: { ...WIZARD_DEDICATION.system, category: 'nonsense' } },
     ]);

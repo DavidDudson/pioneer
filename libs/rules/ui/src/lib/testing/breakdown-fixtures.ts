@@ -36,6 +36,7 @@ import {
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
+import type { StatisticNamer } from '../breakdown/reference-names';
 import type { NamedStatistic } from '../statistics/statistics.component';
 
 const PLAYER_CORE = PackId.parse('player-core');
@@ -46,12 +47,15 @@ const SHIELD = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('shield:st
 const FRIGHTENED = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('condition:frightened')));
 export const GOLEM_FORM = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('spell:golem-form')));
 export const MAGE_ARMOR = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('spell:mage-armor')));
+
 /** A made-up feat, so the fixture claims nothing about a real one's rules. */
 export const GLOOM_WALKER = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('feat:gloom-walker')));
+
 /** Made up, like Gloom Walker. */
 export const STEADY_GRIP = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('feat:steady-grip')));
 export const SURE_FOOTING = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('feat:sure-footing')));
 export const CLIMBING_HOOKS = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse('equipment:climbing-hooks')));
+
 export const WITHOUT_LEVEL = ContentId.parse(
   contentId(CORE_RULES, EntrySlug.parse('variant-rule:proficiency-without-level')),
 );
@@ -70,6 +74,15 @@ export const ENTRY_NAMES: ReadonlyMap<ContentId, string> = new Map([
   [CLIMBING_HOOKS, 'Climbing Hooks'],
 ]);
 
+const STATISTIC_NAME_BY_SELECTOR: ReadonlyMap<Selector, string> = new Map([
+  [Selector.parse('save:will'), 'Will'],
+  [Selector.parse('perception'), 'Perception'],
+]);
+
+/** What the statistics the fixtures' terms read are called; any other has no name. */
+export const STATISTIC_NAMES_FIXTURE: StatisticNamer = (selector): string | undefined =>
+  STATISTIC_NAME_BY_SELECTOR.get(selector);
+
 export function origin(entry: ContentId): Origin {
   return Origin.parse({ hops: [], entry, sources: [{ kind: 'book', book: 'player-core', page: 1 }] });
 }
@@ -86,9 +99,11 @@ interface LineOptions {
   readonly status?: LineStatus;
   /** The line's own label; by default, its entry's name. */
   readonly label?: ModifierLabel;
+  /** The rules whose `AdjustModifier` changed the line's value, in order. */
+  readonly adjustedBy?: ReadonlyArray<RuleId>;
 }
 
-export function line(entry: ContentId, { type, value, status, label }: LineOptions): BreakdownLine {
+export function line(entry: ContentId, { type, value, status, label, adjustedBy }: LineOptions): BreakdownLine {
   return {
     modifier: {
       id: ruleId(entry),
@@ -100,7 +115,7 @@ export function line(entry: ContentId, { type, value, status, label }: LineOptio
       origin: origin(entry),
     },
     value: value === undefined ? undefined : FormulaValue.parse(value),
-    adjustedBy: [],
+    adjustedBy: adjustedBy ?? [],
     status: status ?? { kind: LineStatusKind.Applied },
   };
 }
@@ -117,10 +132,10 @@ export function term(formula: string, value: number, sign: TermSign = TermSign.P
 }
 
 interface StatisticOptions {
-  readonly base: readonly BaseTerm[];
-  readonly lines?: readonly BreakdownLine[];
+  readonly base: ReadonlyArray<BaseTerm>;
+  readonly lines?: ReadonlyArray<BreakdownLine>;
   /** `Change`s and set overrides in the order they ran; the last applied set override pins the total. */
-  readonly overrides?: readonly OverrideLine[];
+  readonly overrides?: ReadonlyArray<OverrideLine>;
 }
 
 /**
@@ -129,15 +144,19 @@ interface StatisticOptions {
  */
 export function statistic(selector: string, { base, lines = [], overrides = [] }: StatisticOptions): StatisticValue {
   const formulaValue = base.reduce((sum, { value }) => sum + value, 0);
+
   const changed = overrides.findLast(
     ({ phase, status }) => phase === OverridePhase.Base && status.kind === OverrideStatusKind.Applied,
   );
+
   const baseValue = changed?.result ?? formulaValue;
   const applied = lines.filter(({ status }) => status.kind === LineStatusKind.Applied);
   const computed = applied.reduce((sum, { value }) => sum + (value ?? 0), baseValue);
+
   const pin = overrides.findLast(
     ({ phase, status }) => phase === OverridePhase.Total && status.kind === OverrideStatusKind.Applied,
   );
+
   return {
     ok: true,
     selector: Selector.parse(selector),
@@ -219,7 +238,7 @@ export const FIGHTER_AC: StatisticValue = statistic('ac', {
   ],
 });
 
-const FIGHTER_FORTITUDE: StatisticValue = statistic('save:fortitude', {
+export const FIGHTER_FORTITUDE: StatisticValue = statistic('save:fortitude', {
   base: [term('@attr.con', CON), term('@prof.save.fortitude', FORTITUDE_PROFICIENCY)],
 });
 
@@ -241,7 +260,7 @@ export const CYCLE: StatisticFailure = {
 };
 
 /** The sheet's statistics for a level 3 fighter, in display order. */
-export const FIGHTER_STATISTICS: readonly NamedStatistic[] = [
+export const FIGHTER_STATISTICS: ReadonlyArray<NamedStatistic> = [
   { name: 'Armor Class', kind: StatisticKind.Dc, result: FIGHTER_AC },
   { name: 'Fortitude', kind: StatisticKind.Check, result: FIGHTER_FORTITUDE },
   { name: 'Will', kind: StatisticKind.Check, result: FIGHTER_WILL },
@@ -275,7 +294,7 @@ const ROGUE_STEALTH: StatisticValue = statistic('skill:stealth', {
 });
 
 /** The fighter's statistics, then a skill with conditional lines. */
-export const CONDITIONAL_STATISTICS: readonly NamedStatistic[] = [
+export const CONDITIONAL_STATISTICS: ReadonlyArray<NamedStatistic> = [
   ...FIGHTER_STATISTICS,
   { name: 'Stealth', kind: StatisticKind.Check, result: ROGUE_STEALTH },
 ];

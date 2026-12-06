@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7928"
       }
     ],
     "description": [
@@ -60,7 +62,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7991"
       }
     ],
     "description": [
@@ -99,6 +103,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Faithful Steed",
+          "predicate": ["feat:faithful-steed"]
+        },
+        {
+          "text": "trained in Survival",
+          "predicate": [
+            {
+              "gte": ["skill:survival:rank", 1]
+            }
+          ]
+        }
       ]
     }
   },
@@ -114,7 +132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7797"
       }
     ],
     "description": [
@@ -163,7 +183,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       }
     }
   },
@@ -179,7 +202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7995"
       }
     ],
     "description": [
@@ -243,7 +268,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7895"
       }
     ],
     "description": [
@@ -307,7 +334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7889"
       }
     ],
     "description": [
@@ -371,7 +400,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7899"
       }
     ],
     "description": [
@@ -474,7 +505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7901"
       }
     ],
     "description": [
@@ -567,7 +600,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7903"
       }
     ],
     "description": [
@@ -693,7 +728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7911"
       }
     ],
     "description": [
@@ -802,6 +839,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Aldori Duelist Dedication",
+          "predicate": ["feat:aldori-duelist-dedication"]
+        },
+        {
+          "text": "you have taken the last name of Aldori, sworn to the Aldori swordpact, and demonstrated skill at swordplay by winning a duel using only a sword in the presence of an Aldori swordlord."
+        }
+      ],
       "archetype": "46799de3-7dd6-5334-b826-254e35916864"
     }
   },
@@ -817,7 +863,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7907"
       }
     ],
     "description": [
@@ -879,7 +927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7980"
       }
     ],
     "description": [
@@ -929,6 +979,16 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "War Mage Dedication",
+          "predicate": ["feat:war-mage-dedication"]
+        },
+        {
+          "text": "Bespell Strikes",
+          "predicate": ["feat:bespell-strikes"]
+        }
       ]
     }
   },
@@ -944,7 +1004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7844"
       }
     ],
     "description": [
@@ -978,7 +1040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7867"
       }
     ],
     "description": [
@@ -1102,7 +1166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7868"
       }
     ],
     "description": [
@@ -1202,7 +1268,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7845"
       }
     ],
     "description": [
@@ -1328,7 +1396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7897"
       }
     ],
     "description": [
@@ -1389,7 +1459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7803"
       }
     ],
     "description": [
@@ -1435,7 +1507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7804"
       }
     ],
     "description": [
@@ -1497,7 +1571,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7893"
       }
     ],
     "description": [
@@ -1565,7 +1641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7887"
       }
     ],
     "description": [
@@ -1633,7 +1711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7815"
       }
     ],
     "description": [
@@ -1703,7 +1783,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7808"
       }
     ],
     "description": [
@@ -1756,7 +1838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7985"
       }
     ],
     "description": [
@@ -1801,7 +1885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7938"
       }
     ],
     "description": [
@@ -1831,7 +1917,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:thievery"
+            "statistic": "skill:thievery",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The next time the weapon is Launched or the vehicle moves, it targets or moves to a square of your choice instead of its intended target."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the weapon or vehicle targets or moves to a random square."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The sabotage fails."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1949,7 +2055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7862"
       }
     ],
     "description": [
@@ -2055,7 +2163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7873"
       }
     ],
     "description": [
@@ -2146,7 +2256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7874"
       }
     ],
     "description": [
@@ -2163,7 +2275,42 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:stunned"]
+            "options": ["inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Choose an ally. Until the start of your next turn, the creature can't use reactions against that ally."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature can't use reactions until the start of your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, plus the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2263,7 +2410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7831"
       }
     ],
     "description": [
@@ -2303,7 +2452,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:taunt"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "bodyguard"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.hLchognQOno3KWr1"
     },
@@ -2323,7 +2480,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7781"
       }
     ],
     "description": [
@@ -2389,7 +2548,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7963"
       }
     ],
     "description": [
@@ -2437,7 +2598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7998"
       }
     ],
     "description": [
@@ -2485,6 +2648,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Captain Dedication",
+          "predicate": ["feat:captain-dedication"]
+        },
+        {
+          "text": "expert in Diplomacy or Intimidation",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:diplomacy:rank", 2]
+                },
+                {
+                  "gte": ["skill:intimidation:rank", 2]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "b0ef3404-2369-5c1c-9aa0-6aa9871f6589"
     }
   },
@@ -2500,7 +2684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7776"
       }
     ],
     "description": [
@@ -2567,7 +2753,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7994"
       }
     ],
     "description": [
@@ -2631,6 +2819,27 @@
           "prefix": "skill"
         },
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "feat",
+        "choices": [
+          {
+            "value": "da16011c-dfcb-5204-bc52-0c1f48812de2",
+            "label": "Group Coercion"
+          },
+          {
+            "value": "8e689441-f2b0-591d-93f7-18070fbb7d67",
+            "label": "Group Impression"
+          }
+        ],
+        "prompt": "Select a skill."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "feat"
+        }
       }
     ],
     "externalIds": {
@@ -2649,6 +2858,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Charisma +2",
+          "predicate": [
+            {
+              "gte": ["attribute:cha:mod", 2]
+            }
+          ]
+        },
+        {
+          "text": "you don't have an animal companion, construct companion, or other companion that functions similarly"
+        }
+      ],
       "archetype": "b0ef3404-2369-5c1c-9aa0-6aa9871f6589"
     }
   },
@@ -2664,7 +2886,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7769"
       }
     ],
     "description": [
@@ -2713,7 +2937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7770"
       }
     ],
     "description": [
@@ -2804,7 +3030,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7809"
       }
     ],
     "description": [
@@ -2908,7 +3136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7877"
       }
     ],
     "description": [
@@ -2981,7 +3211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7878"
       }
     ],
     "description": [
@@ -3069,7 +3301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7886"
       }
     ],
     "description": [
@@ -3150,7 +3384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7793"
       }
     ],
     "description": [
@@ -3201,7 +3437,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7824"
       }
     ],
     "description": [
@@ -3277,7 +3515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7821"
       }
     ],
     "description": [
@@ -3330,7 +3570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8001"
       }
     ],
     "description": [
@@ -3376,7 +3618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7837"
       }
     ],
     "description": [
@@ -3413,7 +3657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7914"
       }
     ],
     "description": [
@@ -3484,7 +3730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7913"
       }
     ],
     "description": [
@@ -3543,6 +3791,17 @@
       {
         "key": "GrantItem",
         "item": "cda0387c-82c8-5259-a0fd-edff712c33a8"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow", "item:base:repeating-hand-crossbow"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3576,7 +3835,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7986"
       }
     ],
     "description": [
@@ -3654,6 +3915,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "trained in Nature",
+          "predicate": [
+            {
+              "gte": ["skill:nature:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -3693,7 +3968,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7971"
       }
     ],
     "description": [
@@ -3805,7 +4082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7988"
       }
     ],
     "description": [
@@ -3844,6 +4123,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "expert in Acrobatics or Athletics",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:acrobatics:rank", 2]
+                },
+                {
+                  "gte": ["skill:athletics:rank", 2]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       }
@@ -3861,7 +4161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7974"
       }
     ],
     "description": [
@@ -3976,7 +4278,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7941"
       }
     ],
     "description": [
@@ -4026,6 +4330,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guerrilla Dedication",
+          "predicate": ["feat:guerrilla-dedication"]
+        },
+        {
+          "text": "Poisoned Sticks and Stones",
+          "predicate": ["feat:poisoned-sticks-and-stones"]
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -4044,7 +4358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7968"
       }
     ],
     "description": [
@@ -4098,7 +4414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7794"
       }
     ],
     "description": [
@@ -4191,7 +4509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7798"
       }
     ],
     "description": [
@@ -4289,7 +4609,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7811"
       }
     ],
     "description": [
@@ -4335,7 +4657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7826"
       }
     ],
     "description": [
@@ -4377,7 +4701,49 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:fleeing", "inflicts:prone"]
+            "options": ["inflicts:fleeing", "inflicts:prone"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature cannot take any hostile actions that include you as a target for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, and the target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature drops any weapons or items it is holding, lies "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": " on the ground, and does not take any hostile actions against you or your allies for 1 minute, or until you or one of your allies attacks it."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4495,7 +4861,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7880"
       }
     ],
     "description": [
@@ -4512,7 +4880,59 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:clumsy", "inflicts:off-guard"]
+            "options": ["inflicts:clumsy", "inflicts:off-guard"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes no additional effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 2"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn. Once it loses this clumsy condition, it's off-guard for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4636,7 +5056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7822"
       }
     ],
     "description": [
@@ -4718,6 +5140,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "master in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 3]
+            }
+          ]
+        },
+        {
+          "text": "Officer's Medical Training",
+          "predicate": ["feat:officers-medical-training"]
+        }
+      ],
       "action": {
         "cost": "three",
         "requirementsText": [
@@ -4746,7 +5182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7910"
       }
     ],
     "description": [
@@ -4831,7 +5269,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7869"
       }
     ],
     "description": [
@@ -4848,7 +5288,58 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:off-guard", "inflicts:prone", "inflicts:stunned"]
+            "options": ["inflicts:off-guard", "inflicts:prone", "inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes no additional effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " to you until the end of the current turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is knocked "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is knocked prone and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4980,7 +5471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7851"
       }
     ],
     "description": [
@@ -5082,7 +5575,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7965"
       }
     ],
     "description": [
@@ -5178,7 +5673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7816"
       }
     ],
     "description": [
@@ -5231,7 +5728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7900"
       }
     ],
     "description": [
@@ -5277,7 +5776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7902"
       }
     ],
     "description": [
@@ -5384,7 +5885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7908"
       }
     ],
     "description": [
@@ -5494,7 +5997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7810"
       }
     ],
     "description": [
@@ -5528,7 +6033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7846"
       }
     ],
     "description": [
@@ -5550,7 +6057,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:intercept-attack"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can use Intercept Attack when an ally would take acid, cold, electricity, fire, or sonic damage, not only when they would take physical damage."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.YezCCZgVOmgQPHhW"
     },
@@ -5581,7 +6106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7946"
       }
     ],
     "description": [
@@ -5691,7 +6218,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8002"
       }
     ],
     "description": [
@@ -5737,7 +6266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7996"
       }
     ],
     "description": [
@@ -5800,7 +6331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7923"
       }
     ],
     "description": [
@@ -5813,7 +6346,39 @@
           },
           {
             "type": "check",
-            "statistic": "skill:deception"
+            "statistic": "skill:deception",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -5906,7 +6471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7992"
       }
     ],
     "description": [
@@ -5982,7 +6549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7922"
       }
     ],
     "description": [
@@ -6073,6 +6642,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Charisma +2",
+          "predicate": [
+            {
+              "gte": ["attribute:cha:mod", 2]
+            }
+          ]
+        },
+        {
+          "text": "trained in Deception and Diplomacy",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            },
+            {
+              "gte": ["skill:diplomacy:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "1593c2e8-c219-5666-a9cd-ddc0cdbc712b"
     }
   },
@@ -6088,7 +6678,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7847"
       }
     ],
     "description": [
@@ -6182,7 +6774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7959"
       }
     ],
     "description": [
@@ -6230,7 +6824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7819"
       }
     ],
     "description": [
@@ -6269,7 +6865,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:feat",
+          {
+            "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.xdqSgSfybmBOCw5q"
     },
@@ -6300,7 +6919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7939"
       }
     ],
     "description": [
@@ -6317,7 +6938,68 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:frightened", "inflicts:fleeing"]
+            "options": ["inflicts:frightened", "inflicts:fleeing"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -6468,7 +7150,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7863"
       }
     ],
     "description": [
@@ -6521,7 +7205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7969"
       }
     ],
     "description": [
@@ -6567,7 +7253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7829"
       }
     ],
     "description": [
@@ -6619,7 +7307,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7966"
       }
     ],
     "description": [
@@ -6681,7 +7371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7884"
       }
     ],
     "description": [
@@ -6723,7 +7415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7857"
       }
     ],
     "description": [
@@ -6745,7 +7439,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:taunt"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.i991vEx2T7y5L6Ke"
     },
@@ -6810,7 +7522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7892"
       }
     ],
     "description": [
@@ -6926,6 +7640,24 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Strength +2",
+          "predicate": [
+            {
+              "gte": ["attribute:str:mod", 2]
+            }
+          ]
+        },
+        {
+          "text": "Constitution +2",
+          "predicate": [
+            {
+              "gte": ["attribute:con:mod", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "6e255da8-0835-5e1f-a52d-567b0720df49"
     }
   },
@@ -6941,7 +7673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7894"
       }
     ],
     "description": [
@@ -6972,6 +7706,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guardian Dedication",
+          "predicate": ["feat:guardian-dedication"]
+        },
+        {
+          "text": "class granting no more Hit Points per level than 10 + your Constitution modifier"
+        }
+      ],
       "archetype": "6e255da8-0835-5e1f-a52d-567b0720df49"
     }
   },
@@ -6987,7 +7730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7896"
       }
     ],
     "description": [
@@ -7041,7 +7786,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7931"
       }
     ],
     "description": [
@@ -7188,7 +7935,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7932"
       }
     ],
     "description": [
@@ -7254,7 +8003,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7799"
       }
     ],
     "description": [
@@ -7328,7 +8079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7838"
       }
     ],
     "description": [
@@ -7374,7 +8127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7934"
       }
     ],
     "description": [
@@ -7430,6 +8185,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guerrilla Dedication",
+          "predicate": ["feat:guerrilla-dedication"]
+        },
+        {
+          "text": "expert in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -7459,7 +8228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7785"
       }
     ],
     "description": [
@@ -7481,7 +8252,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:flicker"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:flicker"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:jotunborn",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:flicker"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Sustain this spell, increase the distance you teleport to 15 feet."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.mBYXOPc37AawNza6"
     },
@@ -7501,7 +8307,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7782"
       }
     ],
     "description": [
@@ -7639,7 +8447,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7975"
       }
     ],
     "description": [
@@ -7748,7 +8558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7919"
       }
     ],
     "description": [
@@ -7833,7 +8645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7921"
       }
     ],
     "description": [
@@ -7944,7 +8758,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7916"
       }
     ],
     "description": [
@@ -7991,6 +8807,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Crossbow Infiltrator Dedication",
+          "predicate": ["feat:crossbow-infiltrator-dedication"]
+        },
+        {
+          "text": "expert in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -8009,7 +8839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7981"
       }
     ],
     "description": [
@@ -8041,7 +8873,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:area"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:intimidating-spell", "option:damaging-effect"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.SQM1Rrqihn1IoJJD"
     },
@@ -8075,7 +8926,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7925"
       }
     ],
     "description": [
@@ -8105,7 +8958,21 @@
           },
           {
             "type": "check",
-            "statistic": "skill:deception"
+            "statistic": "skill:deception",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target gains weakness to the selected type of damage equal to 3 + half your level for 1 round."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target gains weakness 5 to the selected type of damage for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -8193,7 +9060,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7926"
       }
     ],
     "description": [
@@ -8297,7 +9166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7943"
       }
     ],
     "description": [
@@ -8395,7 +9266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7898"
       }
     ],
     "description": [
@@ -8432,6 +9305,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guardian Dedication",
+          "predicate": ["feat:guardian-dedication"]
+        },
+        {
+          "text": "expert in Fortitude saves"
+        }
+      ],
       "archetype": "6e255da8-0835-5e1f-a52d-567b0720df49"
     }
   },
@@ -8447,7 +9329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7772"
       }
     ],
     "description": [
@@ -8499,7 +9383,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7773"
       }
     ],
     "description": [
@@ -8586,7 +9472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7774"
       }
     ],
     "description": [
@@ -8653,7 +9541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7777"
       }
     ],
     "description": [
@@ -8691,7 +9581,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7783"
       }
     ],
     "description": [
@@ -8756,7 +9648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7771"
       }
     ],
     "description": [
@@ -8806,7 +9700,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7778"
       }
     ],
     "description": [
@@ -8862,7 +9758,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7789"
       }
     ],
     "description": [
@@ -8965,7 +9863,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7786"
       }
     ],
     "description": [
@@ -9018,7 +9918,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7790"
       }
     ],
     "description": [
@@ -9040,7 +9942,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:jotunborn",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TH4mB4nyHqmBAOnR"
     },
@@ -9060,7 +9979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7858"
       }
     ],
     "description": [
@@ -9125,7 +10046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7875"
       }
     ],
     "description": [
@@ -9217,7 +10140,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7832"
       }
     ],
     "description": [
@@ -9291,7 +10216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7997"
       }
     ],
     "description": [
@@ -9337,7 +10264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8003"
       }
     ],
     "description": [
@@ -9423,6 +10352,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Captain Dedication",
+          "predicate": ["feat:captain-dedication"]
+        },
+        {
+          "text": "legendary in Diplomacy or Intimidation",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:diplomacy:rank", 4]
+                },
+                {
+                  "gte": ["skill:intimidation:rank", 4]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "b0ef3404-2369-5c1c-9aa0-6aa9871f6589"
     }
   },
@@ -9438,7 +10388,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7947"
       }
     ],
     "description": [
@@ -9492,7 +10444,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7949"
       }
     ],
     "description": [
@@ -9585,7 +10539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7950"
       }
     ],
     "description": [
@@ -9662,7 +10618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7944"
       }
     ],
     "description": [
@@ -9720,7 +10678,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7945"
       }
     ],
     "description": [
@@ -9777,7 +10737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7955"
       }
     ],
     "description": [
@@ -9823,7 +10785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7951"
       }
     ],
     "description": [
@@ -9909,7 +10873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7953"
       }
     ],
     "description": [
@@ -9955,7 +10921,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7918"
       }
     ],
     "description": [
@@ -10002,6 +10970,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Crossbow Infiltrator Dedication",
+          "predicate": ["feat:crossbow-infiltrator-dedication"]
+        },
+        {
+          "text": "trained in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "03f0441b-db7d-55b3-b30d-20a8fcc5e528"
     }
   },
@@ -10017,7 +10999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7853"
       }
     ],
     "description": [
@@ -10109,7 +11093,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7940"
       }
     ],
     "description": [
@@ -10227,7 +11213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7833"
       }
     ],
     "description": [
@@ -10241,7 +11229,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:taunt"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BcrBeAtl1sVyGmy1"
     },
@@ -10261,7 +11267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7977"
       }
     ],
     "description": [
@@ -10325,6 +11333,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "War Mage Dedication",
+          "predicate": ["feat:war-mage-dedication"]
+        },
+        {
+          "text": "Battle Medicine",
+          "predicate": ["feat:battle-medicine"]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -10353,7 +11371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7930"
       }
     ],
     "description": [
@@ -10367,7 +11387,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["feat:fabricate-truth"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AFREL0ZE4F832eQG"
     },
@@ -10399,7 +11438,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7827"
       }
     ],
     "description": [
@@ -10433,7 +11474,61 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:controlled", "inflicts:stunned"]
+            "options": ["inflicts:controlled", "inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is uninterested in joining you and is temporarily immune to further uses of this ability for 24 hours."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " as it is forced to consider the merits of your offer."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target swaps sides and joins you for the duration of the battle. It gains the "
+                },
+                {
+                  "type": "ref",
+                  "id": "3f5dc8b4-dcc0-5a99-8501-aff382e8d341"
+                },
+                {
+                  "type": "text",
+                  "text": " condition, but it can attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": {
+                    "against": "class-dc"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " save whenever it takes damage or whenever you direct it to take an action that goes against its nature. On a success, the effect ends and it rejoins its former allies."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As a failure, but the target is so impressed by your leadership that it thanks you for the privilege of fighting alongside you; if it is still alive at the end of combat, it turns over any coins, wealth or other monetary possessions it has as tribute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10563,7 +11658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=6413"
       }
     ],
     "description": [
@@ -10613,7 +11710,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e8c80ccf-2e06-5ae0-98d9-3d2627ee6990"]
   },
   {
     "id": "353c88dd-683d-5b66-9438-145ffc507fde",
@@ -10627,7 +11725,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7864"
       }
     ],
     "description": [
@@ -10678,7 +11778,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7987"
       }
     ],
     "description": [
@@ -10742,6 +11844,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "trained in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -10770,7 +11886,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7958"
       }
     ],
     "description": [
@@ -10837,7 +11955,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7964"
       }
     ],
     "description": [
@@ -10913,6 +12033,11 @@
       {
         "key": "GrantItem",
         "item": "8e5bd4bc-1312-5c5c-813d-2c8dc4d3fbf7"
+      },
+      {
+        "key": "GrantItem",
+        "item": "bc06bc53-091c-5496-92f8-3fa750a6a410",
+        "flag": "mobile-assault"
       }
     ],
     "externalIds": {
@@ -10931,6 +12056,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "ability to cast spells from spell slots"
+        },
+        {
+          "text": "ability to cast summon undead"
+        }
+      ],
       "archetype": "ea1f9da5-204d-5d3c-b445-00cc47a953fd"
     }
   },
@@ -10946,7 +12079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7879"
       }
     ],
     "description": [
@@ -10996,7 +12131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7848"
       }
     ],
     "description": [
@@ -11172,7 +12309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7805"
       }
     ],
     "description": [
@@ -11251,7 +12390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7812"
       }
     ],
     "description": [
@@ -11302,6 +12443,272 @@
       {
         "key": "Language",
         "slots": 1
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "first-trained-skill",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": ["skill:acrobatics:rank:0"]
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana",
+            "predicate": ["skill:arcana:rank:0"]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": ["skill:athletics:rank:0"]
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting",
+            "predicate": ["skill:crafting:rank:0"]
+          },
+          {
+            "value": "deception",
+            "label": "Deception",
+            "predicate": ["skill:deception:rank:0"]
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy",
+            "predicate": ["skill:diplomacy:rank:0"]
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": ["skill:intimidation:rank:0"]
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine",
+            "predicate": ["skill:medicine:rank:0"]
+          },
+          {
+            "value": "nature",
+            "label": "Nature",
+            "predicate": ["skill:nature:rank:0"]
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism",
+            "predicate": ["skill:occultism:rank:0"]
+          },
+          {
+            "value": "performance",
+            "label": "Performance",
+            "predicate": ["skill:performance:rank:0"]
+          },
+          {
+            "value": "religion",
+            "label": "Religion",
+            "predicate": ["skill:religion:rank:0"]
+          },
+          {
+            "value": "society",
+            "label": "Society",
+            "predicate": ["skill:society:rank:0"]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": ["skill:stealth:rank:0"]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": ["skill:survival:rank:0"]
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": ["skill:thievery:rank:0"]
+          }
+        ]
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "first-trained-skill",
+          "prefix": "skill"
+        },
+        "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "second-trained-skill",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": ["skill:acrobatics:rank:0"]
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana",
+            "predicate": ["skill:arcana:rank:0"]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": ["skill:athletics:rank:0"]
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting",
+            "predicate": ["skill:crafting:rank:0"]
+          },
+          {
+            "value": "deception",
+            "label": "Deception",
+            "predicate": ["skill:deception:rank:0"]
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy",
+            "predicate": ["skill:diplomacy:rank:0"]
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": ["skill:intimidation:rank:0"]
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine",
+            "predicate": ["skill:medicine:rank:0"]
+          },
+          {
+            "value": "nature",
+            "label": "Nature",
+            "predicate": ["skill:nature:rank:0"]
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism",
+            "predicate": ["skill:occultism:rank:0"]
+          },
+          {
+            "value": "performance",
+            "label": "Performance",
+            "predicate": ["skill:performance:rank:0"]
+          },
+          {
+            "value": "religion",
+            "label": "Religion",
+            "predicate": ["skill:religion:rank:0"]
+          },
+          {
+            "value": "society",
+            "label": "Society",
+            "predicate": ["skill:society:rank:0"]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": ["skill:stealth:rank:0"]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": ["skill:survival:rank:0"]
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": ["skill:thievery:rank:0"]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "expert-skill",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": ["skill:acrobatics:rank:1"]
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana",
+            "predicate": ["skill:arcana:rank:1"]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": ["skill:athletics:rank:1"]
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting",
+            "predicate": ["skill:crafting:rank:1"]
+          },
+          {
+            "value": "deception",
+            "label": "Deception",
+            "predicate": ["skill:deception:rank:1"]
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy",
+            "predicate": ["skill:diplomacy:rank:1"]
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": ["skill:intimidation:rank:1"]
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine",
+            "predicate": ["skill:medicine:rank:1"]
+          },
+          {
+            "value": "nature",
+            "label": "Nature",
+            "predicate": ["skill:nature:rank:1"]
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism",
+            "predicate": ["skill:occultism:rank:1"]
+          },
+          {
+            "value": "performance",
+            "label": "Performance",
+            "predicate": ["skill:performance:rank:1"]
+          },
+          {
+            "value": "religion",
+            "label": "Religion",
+            "predicate": ["skill:religion:rank:1"]
+          },
+          {
+            "value": "society",
+            "label": "Society",
+            "predicate": ["skill:society:rank:1"]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": ["skill:stealth:rank:1"]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": ["skill:survival:rank:1"]
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": ["skill:thievery:rank:1"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -11324,7 +12731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7890"
       }
     ],
     "description": [
@@ -11376,7 +12785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7891"
       }
     ],
     "description": [
@@ -11428,7 +12839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7795"
       }
     ],
     "description": [
@@ -11510,7 +12923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7906"
       }
     ],
     "description": [
@@ -11570,6 +12985,20 @@
             {
               "type": "text",
               "text": "Aldori Duelist Dedication; trained in Deception"
+            }
+          ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Aldori Duelist Dedication",
+          "predicate": ["feat:aldori-duelist-dedication"]
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
             }
           ]
         }
@@ -11695,7 +13124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8004"
       }
     ],
     "description": [
@@ -11763,7 +13194,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7825"
       }
     ],
     "description": [
@@ -11899,7 +13332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7830"
       }
     ],
     "description": [
@@ -11966,7 +13401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7881"
       }
     ],
     "description": [
@@ -12043,7 +13480,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7820"
       }
     ],
     "description": [
@@ -12141,7 +13580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7779"
       }
     ],
     "description": [
@@ -12200,7 +13641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7791"
       }
     ],
     "description": [
@@ -12275,6 +13718,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "hour"
@@ -12294,7 +13740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7787"
       }
     ],
     "description": [
@@ -12363,7 +13811,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7784"
       }
     ],
     "description": [
@@ -12425,7 +13875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7775"
       }
     ],
     "description": [
@@ -12501,7 +13953,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7796"
       }
     ],
     "description": [
@@ -12592,7 +14046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7935"
       }
     ],
     "description": [
@@ -12685,7 +14141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 14,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7780"
       }
     ],
     "description": [
@@ -12779,7 +14237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7828"
       }
     ],
     "description": [
@@ -12832,7 +14292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7924"
       }
     ],
     "description": [
@@ -12862,7 +14324,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:diplomacy"
+            "statistic": "skill:diplomacy",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You adjust the starting attitude of the settlement's inhabitants toward the targeted faction by two steps. In addition, you gain a +1 circumstance bonus on initiative rolls made in encounters that include members of your targeted faction while in the settlement for 1 week."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the inhabitants' attitude is adjusted by one step."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The propaganda attempt backfires. The attitude of the settlement's inhabitants toward you decreases by one step."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -12933,6 +14415,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Field Propagandist Dedication",
+          "predicate": ["feat:field-propagandist-dedication"]
+        },
+        {
+          "text": "expert in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "1593c2e8-c219-5666-a9cd-ddc0cdbc712b"
     }
   },
@@ -12948,7 +14444,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7970"
       }
     ],
     "description": [
@@ -13050,7 +14548,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7849"
       }
     ],
     "description": [
@@ -13136,7 +14636,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7834"
       }
     ],
     "description": [
@@ -13262,7 +14764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7954"
       }
     ],
     "description": [
@@ -13364,7 +14868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7882"
       }
     ],
     "description": [
@@ -13402,7 +14908,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:intercept-attack"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:shield-block"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.VeejX9bGhI9di1eL"
     },
@@ -13433,7 +14974,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7823"
       }
     ],
     "description": [
@@ -13499,7 +15042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7840"
       }
     ],
     "description": [
@@ -13557,7 +15102,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7936"
       }
     ],
     "description": [
@@ -13627,6 +15174,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guerrilla Dedication",
+          "predicate": ["feat:guerrilla-dedication"]
+        },
+        {
+          "text": "trained in either Diplomacy or Intimidation"
+        }
+      ],
       "archetype": "662ea97a-53c8-5892-94b2-0fdcc48c0e88"
     }
   },
@@ -13642,7 +15198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7813"
       }
     ],
     "description": [
@@ -13722,7 +15280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7800"
       }
     ],
     "description": [
@@ -13779,7 +15339,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       }
     }
   },
@@ -13795,7 +15358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7990"
       }
     ],
     "description": [
@@ -13889,6 +15454,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "expert in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -13917,7 +15496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7962"
       }
     ],
     "description": [
@@ -14018,7 +15599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7917"
       }
     ],
     "description": [
@@ -14112,7 +15695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7948"
       }
     ],
     "description": [
@@ -14229,7 +15814,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7915"
       }
     ],
     "description": [
@@ -14292,7 +15879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7859"
       }
     ],
     "description": [
@@ -14384,7 +15973,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7854"
       }
     ],
     "description": [
@@ -14429,7 +16020,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7870"
       }
     ],
     "description": [
@@ -14490,7 +16083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7855"
       }
     ],
     "description": [
@@ -14548,7 +16143,60 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:stunned"]
+            "options": ["inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -14677,7 +16325,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7905"
       }
     ],
     "description": [
@@ -14763,7 +16413,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7871"
       }
     ],
     "description": [
@@ -14836,7 +16488,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7984"
       }
     ],
     "description": [
@@ -14850,7 +16504,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:tag:bespell-strikes"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.76MJ4dyEFim6dfoa"
     },
@@ -14881,7 +16540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7952"
       }
     ],
     "description": [
@@ -14958,7 +16619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7801"
       }
     ],
     "description": [
@@ -15003,7 +16666,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7967"
       }
     ],
     "description": [
@@ -15049,7 +16714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7957"
       }
     ],
     "description": [
@@ -15095,7 +16762,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7860"
       }
     ],
     "description": [
@@ -15202,7 +16871,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7883"
       }
     ],
     "description": [
@@ -15224,7 +16895,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:shield-from-arrows"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "shield-from-spells"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:shield-from-arrows"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ueQoFDPHUe3dqmS1"
     },
@@ -15306,7 +17002,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7978"
       }
     ],
     "description": [
@@ -15388,6 +17086,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "War Mage Dedication",
+          "predicate": ["feat:war-mage-dedication"]
+        },
+        {
+          "text": "you can cast the shield cantrip"
+        }
+      ],
       "action": {
         "cost": "free",
         "requirementsText": [
@@ -15416,7 +17123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7861"
       }
     ],
     "description": [
@@ -15548,7 +17257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7835"
       }
     ],
     "description": [
@@ -15582,7 +17293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7841"
       }
     ],
     "description": [
@@ -15668,7 +17381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7850"
       }
     ],
     "description": [
@@ -15742,7 +17457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7806"
       }
     ],
     "description": [
@@ -15812,7 +17529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7982"
       }
     ],
     "description": [
@@ -15865,7 +17584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7842"
       }
     ],
     "description": [
@@ -15946,7 +17667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7972"
       }
     ],
     "description": [
@@ -16041,7 +17764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7836"
       }
     ],
     "description": [
@@ -16175,7 +17900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7961"
       }
     ],
     "description": [
@@ -16243,7 +17970,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       }
     }
   },
@@ -16259,7 +17989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7979"
       }
     ],
     "description": [
@@ -16321,7 +18053,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7956"
       }
     ],
     "description": [
@@ -16370,7 +18104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 15,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7788"
       }
     ],
     "description": [
@@ -16425,7 +18161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7933"
       }
     ],
     "description": [
@@ -16469,6 +18207,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guerrilla Dedication",
+          "predicate": ["feat:guerrilla-dedication"]
+        },
+        {
+          "text": "trained in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "662ea97a-53c8-5892-94b2-0fdcc48c0e88"
     }
   },
@@ -16484,7 +18236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7983"
       }
     ],
     "description": [
@@ -16550,7 +18304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7817"
       }
     ],
     "description": [
@@ -16597,6 +18353,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The opponent completes its attack against your ally."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The opponent targets you with the triggering attack instead."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, and you gain a +2 circumstance bonus to your AC against the triggering attack."
+                }
+              ]
             }
           },
           {
@@ -16696,7 +18472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7993"
       }
     ],
     "description": [
@@ -16780,7 +18558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7856"
       }
     ],
     "description": [
@@ -16806,7 +18586,62 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:off-guard", "inflicts:prone"]
+            "options": ["inflicts:off-guard", "inflicts:prone"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is knocked "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is knocked prone and takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "1d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage from the fall."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -16926,7 +18761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7865"
       }
     ],
     "description": [
@@ -16967,7 +18804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7912"
       }
     ],
     "description": [
@@ -17040,6 +18879,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Aldori Duelist Dedication",
+          "predicate": ["feat:aldori-duelist-dedication"]
+        },
+        {
+          "text": "you have broken or forsaken the Aldori swordpact"
+        }
+      ],
       "archetype": "46799de3-7dd6-5334-b826-254e35916864"
     }
   },
@@ -17055,7 +18903,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7888"
       }
     ],
     "description": [
@@ -17172,7 +19022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7802"
       }
     ],
     "description": [
@@ -17289,7 +19141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7999"
       }
     ],
     "description": [
@@ -17344,7 +19198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7818"
       }
     ],
     "description": [
@@ -17383,7 +19239,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:feat",
+          {
+            "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.drAXPlcNyrIdPm1L"
     },
@@ -17414,7 +19293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7843"
       }
     ],
     "description": [
@@ -17451,7 +19332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7909"
       }
     ],
     "description": [
@@ -17524,7 +19407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7942"
       }
     ],
     "description": [
@@ -17571,6 +19456,23 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Guerrilla Dedication",
+          "predicate": ["feat:guerrilla-dedication"]
+        },
+        {
+          "text": "master in Stealth and Survival",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 3]
+            },
+            {
+              "gte": ["skill:survival:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "662ea97a-53c8-5892-94b2-0fdcc48c0e88"
     }
   },
@@ -17586,7 +19488,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7929"
       }
     ],
     "description": [
@@ -17650,7 +19554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7866"
       }
     ],
     "description": [
@@ -17734,7 +19640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7904"
       }
     ],
     "description": [
@@ -17843,7 +19751,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7814"
       }
     ],
     "description": [
@@ -17873,7 +19783,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:rapid-assessment"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qwp56E1xrgoi9Q2Z"
     },
@@ -17904,7 +19832,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7920"
       }
     ],
     "description": [
@@ -17974,7 +19904,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7807"
       }
     ],
     "description": [
@@ -18020,7 +19952,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7885"
       }
     ],
     "description": [
@@ -18065,7 +19999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7989"
       }
     ],
     "description": [
@@ -18121,7 +20057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7937"
       }
     ],
     "description": [
@@ -18180,7 +20118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8000"
       }
     ],
     "description": [
@@ -18226,7 +20166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7973"
       }
     ],
     "description": [
@@ -18295,6 +20237,59 @@
             "statistic": "save:will",
             "dc": {
               "against": "spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -18440,7 +20435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7976"
       }
     ],
     "description": [
@@ -18516,7 +20513,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7872"
       }
     ],
     "description": [
@@ -18579,7 +20578,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7960"
       }
     ],
     "description": [

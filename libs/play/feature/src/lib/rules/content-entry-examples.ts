@@ -21,8 +21,20 @@ import {
   steelShield,
   striking,
 } from './equipment-examples';
+import { paragraph } from './example-json';
+import type { JsonValue } from './example-json';
 import { arcane, consecrate, fireball, heroism } from './magic-examples';
-import { aid, darkvision, draconic, fire, freeArchetype, grabbed, manipulate } from './rules-core-examples';
+import {
+  aid,
+  darkvision,
+  draconic,
+  fire,
+  freeArchetype,
+  grabbed,
+  manipulate,
+  underwater,
+  wolf,
+} from './rules-core-examples';
 
 const PLAYER_CORE = PackId.parse('player-core');
 const MONSTER_CORE = PackId.parse('monster-core');
@@ -49,8 +61,6 @@ const RAT_CONSTITUTION = 2;
 const RAT_INTELLIGENCE = -4;
 const RAT_WISDOM = 1;
 const RAT_CHARISMA = -3;
-
-const paragraph = (text: string): unknown => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 
 const human = {
   id: contentId(PLAYER_CORE, EntrySlug.parse('ancestry:human')),
@@ -88,6 +98,7 @@ const giantRat = {
   description: [paragraph('A rat the size of a dog, quick to bite and quicker to spread disease.')],
   rules: [],
   data: {
+    role: 'monster',
     size: 'small',
     perception: RAT_PERCEPTION,
     attributes: {
@@ -129,7 +140,7 @@ const armorClass = {
 };
 
 /** A valid entry per registered kind, for the playground's content entry mode. */
-export const EXAMPLE_CONTENT_ENTRIES: Readonly<Record<RegisteredKind, unknown>> = {
+export const EXAMPLE_CONTENT_ENTRIES: Readonly<Record<RegisteredKind, JsonValue>> = {
   [ContentKind.Action]: aid,
   [ContentKind.Ancestry]: human,
   [ContentKind.AncestryFeature]: keenEyes,
@@ -138,12 +149,14 @@ export const EXAMPLE_CONTENT_ENTRIES: Readonly<Record<RegisteredKind, unknown>> 
   [ContentKind.Background]: farmhand,
   [ContentKind.Class]: fighter,
   [ContentKind.ClassFeature]: reactiveStrike,
+  [ContentKind.CompanionSpecies]: wolf,
   [ContentKind.Condition]: grabbed,
   [ContentKind.Consumable]: minorHealingPotion,
   [ContentKind.Creature]: giantRat,
   [ContentKind.DamageType]: fire,
   [ContentKind.Deity]: pharasma,
   [ContentKind.Effect]: heroism,
+  [ContentKind.Environment]: underwater,
   [ContentKind.Equipment]: backpack,
   [ContentKind.Feat]: suddenCharge,
   [ContentKind.Heritage]: skilledHuman,
@@ -172,12 +185,14 @@ export const CONTENT_KIND_KEYS: Readonly<Record<RegisteredKind, string>> = {
   [ContentKind.Background]: 'play.rules.contentKind.background',
   [ContentKind.Class]: 'play.rules.contentKind.class',
   [ContentKind.ClassFeature]: 'play.rules.contentKind.classFeature',
+  [ContentKind.CompanionSpecies]: 'play.rules.contentKind.companionSpecies',
   [ContentKind.Condition]: 'play.rules.contentKind.condition',
   [ContentKind.Consumable]: 'play.rules.contentKind.consumable',
   [ContentKind.Creature]: 'play.rules.contentKind.creature',
   [ContentKind.DamageType]: 'play.rules.contentKind.damageType',
   [ContentKind.Deity]: 'play.rules.contentKind.deity',
   [ContentKind.Effect]: 'play.rules.contentKind.effect',
+  [ContentKind.Environment]: 'play.rules.contentKind.environment',
   [ContentKind.Equipment]: 'play.rules.contentKind.equipment',
   [ContentKind.Feat]: 'play.rules.contentKind.feat',
   [ContentKind.Heritage]: 'play.rules.contentKind.heritage',

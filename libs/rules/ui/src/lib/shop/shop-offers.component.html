@@ -1,10 +1,13 @@
 @if (offers(); as offers) {
   @if (offers.length === 0) {
     <fr-empty-state
-      [icon]="emptyIcon"
-      [title]="Message.NoneTitle | transloco"
-      [description]="Message.NoneDescription | transloco"
-    />
+      ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-header
+        ><fr-empty-state-title>{{ Message.NoneTitle | transloco }}</fr-empty-state-title
+        ><fr-empty-state-description>{{
+          Message.NoneDescription | transloco
+        }}</fr-empty-state-description></fr-empty-state-header
+      ></fr-empty-state
+    >
   } @else {
     <fr-stack gap="sm">
       <fr-list gap="xs">
@@ -36,7 +39,7 @@
             <fr-skeleton width="md" />
             <fr-skeleton width="sm" />
           </fr-stack>
-          <fr-skeleton shape="block" width="xs" />
+          <fr-skeleton kind="block" width="xs" />
         </fr-stack>
       </fr-list-item>
     }

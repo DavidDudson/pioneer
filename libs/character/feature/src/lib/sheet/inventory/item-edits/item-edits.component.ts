@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   CharacterPatchField,
@@ -12,23 +11,27 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, InventoryItem, ItemContent, ItemEntry } from '@pioneer/character/domain';
 import {
-  AsyncButton,
   Grid,
+  injectTranslate,
+  InlineEditor,
   InlineField,
   LocaleFormat,
   NumberInput,
-  Select,
   Stack,
   TextInput,
   ToggleButton,
 } from '@pioneer/frontier';
-import { filter, merge } from 'rxjs';
+import { Picker } from '@pioneer/frontier/data';
+import { provideRulesPropertyKinds } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
 import { sheetField } from '../../sheet-field';
-import { CarryChoice, carryOf, choiceOf, injectCarryOptions } from '../carry-options';
-import { injectPlaceOptions } from '../place-options';
+import { CarryChoice, carryOf, choiceOf } from '../carry-options';
+import { injectCarryPicker } from '../carry-picker';
+import { ItemAcknowledge } from '../item-acknowledge/item-acknowledge.component';
+import { ItemRemove } from '../item-remove/item-remove.component';
+import { injectPlacePicker } from '../place-picker';
 import { LOOSE } from '../sheet-inventory';
 
 /** A name the player gives, or none to go back to the content's. */
@@ -53,8 +56,21 @@ interface InvestLabels {
  */
 @Component({
   selector: 'pio-item-edits',
-  imports: [AsyncButton, Grid, InlineField, NumberInput, Select, Stack, TextInput, ToggleButton, TranslocoPipe],
+  imports: [
+    Grid,
+    InlineField,
+    ItemAcknowledge,
+    ItemRemove,
+    NumberInput,
+    Picker,
+    Stack,
+    TextInput,
+    ToggleButton,
+    TranslocoPipe,
+    InlineEditor,
+  ],
   templateUrl: './item-edits.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemEdits {
@@ -68,11 +84,11 @@ export class ItemEdits {
   readonly #store = inject(CharacterStore);
   readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
   /** "Invested" and "Not invested", re-read when the language changes or the messages load. */
   readonly #investLabels = computed((): InvestLabels => {
     this.#messages();
+
     return {
       on: this.#i18n.translate('character.sheet.inventory.invested'),
       off: this.#i18n.translate('character.sheet.inventory.notInvested'),
@@ -88,26 +104,23 @@ export class ItemEdits {
 
   readonly #entry: Signal<ItemEntry | undefined> = computed(() => {
     const item = this.#item();
+
     return item === undefined ? undefined : this.content().get(item.item);
   });
 
-  protected readonly places = injectPlaceOptions(this.content, this.id);
-  protected readonly carries = injectCarryOptions(this.#entry);
+  protected readonly places = injectPlacePicker(this.content, this.id);
+  protected readonly carries = injectCarryPicker(this.#entry);
   /**
    * Whether investing is offered: the item works only invested (the invested trait, or armour with runes), or it is
    * invested already, as armour stays once its last rune is erased or moved, so its slot can be freed.
    */
   protected readonly investable = computed(() => {
     const item = this.#item();
+
     return isInvestable(item, this.#entry()) || item?.invested === true;
   });
-  /** Whether removing loses what adding again can't restore: the player's name, or where its contents were. */
-  protected readonly lossy = computed((): boolean => {
-    const item = this.#item();
-    const holds = this.#store.selected()?.document.inventory.items.some((each) => each.container === this.id());
-    return item?.name !== undefined || holds === true;
-  });
-
+  /** Whether the GM gave the item as a key item: its player cannot change how many there are, or remove or sell it. */
+  protected readonly locked = computed((): boolean => this.#item()?.keyItem !== undefined);
   protected readonly quantity = sheetField<number>(this.#holder, {
     read: () => this.#item()?.quantity ?? NO_QUANTITY,
     empty: NO_QUANTITY,
@@ -126,11 +139,14 @@ export class ItemEdits {
     schema: NameDraft,
     save: async (value) => {
       const name = NameDraft.parse(value);
-      await this.#store.patch({
-        field: CharacterPatchField.RenameItem,
-        id: this.id(),
-        ...(name === '' ? {} : { name }),
-      });
+
+      if (name === '') {
+        await this.#store.patch({ field: CharacterPatchField.RenameItem, id: this.id() });
+
+        return;
+      }
+
+      await this.#store.patch({ field: CharacterPatchField.RenameItem, id: this.id(), name });
     },
   });
   protected readonly place = sheetField<string | undefined>(this.#holder, {
@@ -139,13 +155,16 @@ export class ItemEdits {
     schema: PlaceDraft,
     save: async (value) => {
       const container = PlaceDraft.parse(value ?? LOOSE);
-      await this.#store.patch({
-        field: CharacterPatchField.MoveItem,
-        id: this.id(),
-        ...(container === LOOSE ? {} : { container }),
-      });
+
+      if (container === LOOSE) {
+        await this.#store.patch({ field: CharacterPatchField.MoveItem, id: this.id() });
+
+        return;
+      }
+
+      await this.#store.patch({ field: CharacterPatchField.MoveItem, id: this.id(), container });
     },
-    format: (value) => this.places().find((option) => option.value === value)?.label ?? '',
+    format: (value) => this.places.rows.all().find((row) => row.value === value)?.label ?? '',
   });
 
   protected readonly carry = sheetField<string | undefined>(this.#holder, {
@@ -158,7 +177,7 @@ export class ItemEdits {
         id: this.id(),
         carry: carryOf(CarryDraft.parse(value)),
       }),
-    format: (value) => this.carries().find((option) => option.value === value)?.label ?? '',
+    format: (value) => this.carries.rows.all().find((row) => row.value === value)?.label ?? '',
   });
   protected readonly invest = sheetField<boolean>(this.#holder, {
     read: () => this.#item()?.invested === true,
@@ -168,8 +187,4 @@ export class ItemEdits {
       this.#store.patch({ field: CharacterPatchField.InvestItem, id: this.id(), invested: InvestedDraft.parse(value) }),
     format: (value) => this.#investLabels()[value ? 'on' : 'off'],
   });
-
-  protected readonly remove = async (): Promise<void> => {
-    await this.#store.patch({ field: CharacterPatchField.RemoveItem, id: this.id() });
-  };
 }

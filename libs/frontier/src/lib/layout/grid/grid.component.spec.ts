@@ -2,39 +2,64 @@ import { ApplicationRef, createComponent, EnvironmentInjector } from '@angular/c
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, onTestFinished } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { Grid } from './grid.component';
+import type { GridColumns } from './grid.component';
 
 interface Rendered {
   readonly host: HTMLElement;
   readonly grid: Element;
-  readonly items: readonly Element[];
+  readonly items: ReadonlyArray<Element>;
 }
 
 /** Renders `fr-grid` with two spans projected and returns its host, inner element and the spans. */
-async function render(inputs: Readonly<Record<string, unknown>>): Promise<Rendered> {
+async function render(inputs: ComponentInputs<Grid>): Promise<Rendered> {
   const items = [document.createElement('span'), document.createElement('span')];
+
   const component = createComponent(Grid, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [items],
   });
+
   onTestFinished(() => {
     component.destroy();
   });
+
   for (const [name, value] of Object.entries(inputs)) {
     component.setInput(name, value);
   }
+
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(component.hostView);
   await appRef.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = component.location.nativeElement as HTMLElement;
   const grid = host.firstElementChild;
+
   if (grid === null) {
     throw new Error('Grid rendered no inner element');
   }
+
   return { host, grid, items };
 }
 
 describe(Grid, () => {
+  it('does not leave the legacy align attribute, which would centre the text inside', async () => {
+    const hostElement = document.createElement('fr-grid');
+    hostElement.setAttribute('align', 'center');
+
+    const component = createComponent(Grid, { environmentInjector: TestBed.inject(EnvironmentInjector), hostElement });
+    onTestFinished(() => {
+      component.destroy();
+    });
+
+    const appRef = TestBed.inject(ApplicationRef);
+    appRef.attachView(component.hostView);
+    await appRef.whenStable();
+
+    expect(hostElement.hasAttribute('align')).toBe(false);
+  });
+
   it('is its own query container: two stretched columns at a medium gap by default', async () => {
     const { host, grid } = await render({});
     expect(host.className).toContain('@container');
@@ -58,7 +83,7 @@ describe(Grid, () => {
     expect(grid.className).toContain('items-baseline');
   });
 
-  it.each([
+  it.each<[GridColumns, Array<string>, Array<string>]>([
     [1, ['grid-cols-1'], ['@md:grid-cols-2']],
     [2, ['grid-cols-1', '@md:grid-cols-2'], ['@lg:grid-cols-3']],
     [3, ['grid-cols-1', '@md:grid-cols-2', '@lg:grid-cols-3'], []],
@@ -67,6 +92,7 @@ describe(Grid, () => {
   ])('steps %i columns up at its own container sizes', async (columns, present, absent) => {
     const { grid } = await render({ columns });
     expect([...grid.classList]).toStrictEqual(expect.arrayContaining(present));
+
     for (const name of absent) {
       expect([...grid.classList]).not.toContain(name);
     }

@@ -21,9 +21,10 @@ import {
   playerCoreClasses,
   playerCoreClassId,
 } from '@pioneer/character/domain/testing';
+import type { JsonObject } from '@pioneer/character/domain/testing';
 import { DieFace } from '@pioneer/rules/dice';
 import { fixedContent } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, nextVersion, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, nextVersion, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -36,7 +37,7 @@ const WAND = InventoryItemId.parse(newId());
 const ONE = ResourceCount.parse(1);
 const HELD = { state: 'held', hands: 1 };
 
-function wandItem(fields: object = {}): InventoryItem {
+function wandItem(fields: JsonObject = {}): InventoryItem {
   return InventoryItemSchema.parse({
     id: WAND,
     item: itemFixtureId(ItemFixture.FireballWand),
@@ -47,9 +48,13 @@ function wandItem(fields: object = {}): InventoryItem {
 }
 
 /** A 5th-level wizard, who casts 3rd-rank spells, holding the wand of Fireball as `fields` say. */
-function wizardWith(fields: object = {}, name = 'Ezren'): Character {
+function wizardWith(fields: JsonObject = {}, name = 'Ezren'): Character {
   const wizard = new CharacterBuilder().named(name).atLevel(5).picking('class', playerCoreClassId('wizard')).build();
-  return wizard.withInventory({ items: [wandItem(fields)], coins: CoinsSchema.parse({}) }, clock.now());
+
+  return wizard.withInventory(
+    { items: [wandItem(fields)], customItems: [], coins: CoinsSchema.parse({}), ledger: [] },
+    clock.now(),
+  );
 }
 
 const cast: PlayCommand = { field: PlayCommandField.CastWand, item: WAND };
@@ -76,6 +81,7 @@ describe('PlayService wands', () => {
   async function patch(command: PlayCommand): Promise<CharacterPlay> {
     const saved = await play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command });
     ({ revision } = saved);
+
     return saved;
   }
 
@@ -87,12 +93,13 @@ describe('PlayService wands', () => {
     await insert(wizardWith());
   });
 
-  async function refused(command: PlayCommand): Promise<unknown> {
+  async function refused(command: PlayCommand): Promise<Error> {
     return rejection(play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command }));
   }
 
-  async function itemsNow(): Promise<readonly InventoryItem[]> {
+  async function itemsNow(): Promise<ReadonlyArray<InventoryItem>> {
     const { document } = await characters.get(ezren.ownerId, ezren.id);
+
     return document.inventory.items;
   }
 
@@ -142,10 +149,12 @@ describe('PlayService wands', () => {
     await patch(cast);
     await patch(overcharge(15));
     expect(await refused(overcharge(15))).toBeInstanceOf(ValidationError);
+
     const repaired = await characters.patch(ezren.ownerId, ezren.id, {
       expectedVersion: nextVersion(ezren.version),
       patch: { field: CharacterPatchField.SetItemBroken, id: WAND, broken: false },
     });
+
     expect(repaired.character.document.inventory.items[0]?.broken).toBeUndefined();
   });
 

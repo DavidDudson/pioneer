@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=5"
       }
     ],
     "description": [
@@ -54,7 +56,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1857"
       }
     ],
     "description": [
@@ -169,7 +173,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1857"
       }
     ],
     "description": [
@@ -284,7 +290,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=6"
       }
     ],
     "description": [
@@ -327,7 +335,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=7"
       }
     ],
     "description": [
@@ -388,7 +398,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=8"
       }
     ],
     "description": [
@@ -431,7 +443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=9"
       }
     ],
     "description": [
@@ -475,7 +489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=10"
       }
     ],
     "description": [
@@ -518,7 +534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1858"
       }
     ],
     "description": [
@@ -656,7 +674,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1858"
       }
     ],
     "description": [
@@ -811,7 +831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1858"
       }
     ],
     "description": [
@@ -966,7 +988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=11"
       }
     ],
     "description": [
@@ -1009,7 +1033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=12"
       }
     ],
     "description": [
@@ -1052,7 +1078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1979"
       }
     ],
     "description": [
@@ -1199,7 +1227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=13"
       }
     ],
     "description": [
@@ -1242,7 +1272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=14"
       }
     ],
     "description": [
@@ -1285,7 +1317,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=15"
       }
     ],
     "description": [
@@ -1328,7 +1362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1859"
       }
     ],
     "description": [
@@ -1457,7 +1493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1859"
       }
     ],
     "description": [
@@ -1586,7 +1624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -1689,7 +1729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -1792,7 +1834,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -1895,7 +1939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -1998,7 +2044,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -2101,7 +2149,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1860"
       }
     ],
     "description": [
@@ -2204,7 +2254,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2365"
       }
     ],
     "description": [
@@ -2357,7 +2409,41 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 42
+            "dc": 42,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " until its next turn begins."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is blinded for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is blinded for 2d4 hours."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2531,7 +2617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1861"
       }
     ],
     "description": [
@@ -2710,7 +2798,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=16"
       }
     ],
     "description": [
@@ -2753,7 +2843,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1862"
       }
     ],
     "description": [
@@ -2891,7 +2983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1863"
       }
     ],
     "description": [

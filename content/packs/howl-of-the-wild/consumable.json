@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3254"
       }
     ],
     "description": [
@@ -81,7 +83,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3255"
       }
     ],
     "description": [
@@ -142,6 +146,7 @@
       },
       "bulk": "light",
       "category": "catalyst",
+      "effect": "bb1f16e0-57ba-5ed6-a626-b6a2b364f0c6",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -160,7 +165,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3228"
       }
     ],
     "description": [
@@ -209,7 +216,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 35
+            "dc": 35,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The animal is unaffected. It doesn't necessarily become aware of the pheromones, although intelligent animals might become suspicious if they observe others of their kind being affected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The animal's attitude toward the affected creature improves by one step. If this improves its attitude to at least indifferent, it can't take hostile actions against the affected creature, though the change in attitude ends as soon as the affected creature takes a hostile action against the animal or its allies."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases by two steps."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases to helpful."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -307,7 +340,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3228"
       }
     ],
     "description": [
@@ -356,7 +391,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 19
+            "dc": 19,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The animal is unaffected. It doesn't necessarily become aware of the pheromones, although intelligent animals might become suspicious if they observe others of their kind being affected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The animal's attitude toward the affected creature improves by one step. If this improves its attitude to at least indifferent, it can't take hostile actions against the affected creature, though the change in attitude ends as soon as the affected creature takes a hostile action against the animal or its allies."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases by two steps."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases to helpful."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -454,7 +515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3228"
       }
     ],
     "description": [
@@ -503,7 +566,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 27
+            "dc": 27,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The animal is unaffected. It doesn't necessarily become aware of the pheromones, although intelligent animals might become suspicious if they observe others of their kind being affected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The animal's attitude toward the affected creature improves by one step. If this improves its attitude to at least indifferent, it can't take hostile actions against the affected creature, though the change in attitude ends as soon as the affected creature takes a hostile action against the animal or its allies."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases by two steps."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the attitude increases to helpful."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -601,7 +690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3229"
       }
     ],
     "description": [
@@ -662,7 +753,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3256"
       }
     ],
     "description": [
@@ -731,7 +824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3257"
       }
     ],
     "description": [
@@ -801,7 +896,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3258"
       }
     ],
     "description": [
@@ -884,7 +981,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3239"
       }
     ],
     "description": [
@@ -1036,6 +1135,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -1054,7 +1156,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3234"
       }
     ],
     "description": [
@@ -1233,6 +1337,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1251,7 +1358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3259"
       }
     ],
     "description": [
@@ -1321,7 +1430,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3231"
       }
     ],
     "description": [
@@ -1436,6 +1547,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1454,7 +1568,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3235"
       }
     ],
     "description": [
@@ -1542,6 +1658,10 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "0ad0a841-c635-573a-91fa-1009e87b838f",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1560,7 +1680,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3260"
       }
     ],
     "description": [
@@ -1621,7 +1743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3261"
       }
     ],
     "description": [
@@ -1709,7 +1833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3262"
       }
     ],
     "description": [
@@ -1770,7 +1896,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3236"
       }
     ],
     "description": [
@@ -1858,6 +1986,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "0e9f67c3-47e5-54ea-965b-ae8331d11c17",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1876,7 +2008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3237"
       }
     ],
     "description": [
@@ -1964,6 +2098,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "43e36143-d2ad-5be9-914b-3f14e22f9dd9",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1982,7 +2120,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3230"
       }
     ],
     "description": [
@@ -2137,6 +2277,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -2155,7 +2298,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3230"
       }
     ],
     "description": [
@@ -2310,6 +2455,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -2328,7 +2476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3230"
       }
     ],
     "description": [
@@ -2483,6 +2633,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -2501,7 +2654,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3232"
       }
     ],
     "description": [
@@ -2643,6 +2798,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2661,7 +2819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3263"
       }
     ],
     "description": [
@@ -2731,7 +2891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3264"
       }
     ],
     "description": [
@@ -2805,7 +2967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3240"
       }
     ],
     "description": [
@@ -2968,6 +3132,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2986,7 +3153,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3233"
       }
     ],
     "description": [
@@ -3221,6 +3390,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3239,7 +3411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3241"
       }
     ],
     "description": [
@@ -3391,6 +3565,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -3409,7 +3586,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3238"
       }
     ],
     "description": [
@@ -3478,6 +3657,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "8628af6c-0e99-521f-a1c9-dc17442a3637",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3496,7 +3679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3238"
       }
     ],
     "description": [
@@ -3565,6 +3750,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "62d349ef-1f58-5201-bdb5-08bbe97fdf37",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3583,7 +3772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3238"
       }
     ],
     "description": [
@@ -3652,6 +3843,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "e48a2450-314f-5522-9f78-42af4dadcf94",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3670,7 +3865,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3265"
       }
     ],
     "description": [
@@ -3731,6 +3928,7 @@
       },
       "bulk": "light",
       "category": "catalyst",
+      "effect": "489b4b39-d9d8-55b9-aaf3-e65676e9cb07",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3749,7 +3947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3266"
       }
     ],
     "description": [
@@ -3810,7 +4010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3267"
       }
     ],
     "description": [

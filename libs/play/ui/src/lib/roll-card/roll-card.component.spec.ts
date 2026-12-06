@@ -7,6 +7,7 @@ import type { RollView } from '../roll-view';
 import { providePlayUiI18nTesting } from '../testing/provide-play-ui-testing';
 import {
   ADJUSTED_DEGREE,
+  BASIC_SAVE_FAILURE,
   CANCELLED_CHECK,
   CRITICAL_FAILURE,
   CRITICAL_SUCCESS,
@@ -16,7 +17,9 @@ import {
   PLAIN_CHECK,
   SUCCESS,
   TOGGLE_REASONS,
+  UNWORDED_SUCCESS,
   WITH_TOGGLES,
+  WORDED_FAILURE,
 } from '../testing/roll-fixtures';
 import { RollCard } from './roll-card.component';
 
@@ -28,15 +31,19 @@ async function render(
   TestBed.configureTestingModule({ providers: [providePlayUiI18nTesting()] });
   const fixture = TestBed.createComponent(RollCard);
   fixture.componentRef.setInput('roll', roll);
+
   if (inputs.dc !== undefined) {
     fixture.componentRef.setInput('dc', inputs.dc);
   }
+
   fixture.componentRef.setInput('dcEditable', inputs.dcEditable ?? false);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function hostOf(fixture: ComponentFixture<RollCard>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
@@ -44,6 +51,7 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -109,6 +117,23 @@ describe(RollCard, () => {
     expect(textOf(host)).toContain('Success to Critical success, from Juggernaut');
   });
 
+  it('shows the words a check in text gives for the degree rolled', async () => {
+    const host = hostOf(await render(WORDED_FAILURE));
+    expect(textOf(host)).toContain('You flee for 1 round.');
+  });
+
+  it('shows what a basic save does at the degree rolled', async () => {
+    const host = hostOf(await render(BASIC_SAVE_FAILURE));
+    expect(textOf(host)).toContain('Takes full damage');
+  });
+
+  it('shows no outcome when the check has no words for the degree rolled', async () => {
+    const host = hostOf(await render(UNWORDED_SUCCESS));
+    const text = textOf(host);
+    expect(text).not.toContain('You flee');
+    expect(text).not.toContain('Takes');
+  });
+
   it('says nothing of a degree without a DC', async () => {
     const host = hostOf(await render(PLAIN_CHECK));
 
@@ -131,7 +156,7 @@ describe(RollCard, () => {
     { name: 'letters', typed: 'ab', expected: [] },
   ])('emits for $name as typed', async ({ typed, expected, dc }) => {
     const fixture = await render(PLAIN_CHECK, { dc, dcEditable: true });
-    const emitted: (Dc | undefined)[] = [];
+    const emitted: Array<Dc | undefined> = [];
     fixture.componentInstance.dcChange.subscribe((typedDc) => {
       emitted.push(typedDc);
     });
@@ -161,6 +186,7 @@ describe(RollCard, () => {
 
     const toggled = textOf(hostOf(await render(WITH_TOGGLES)));
     expect(toggled).toContain('Rolled with');
+
     for (const reason of TOGGLE_REASONS) {
       expect(toggled).toContain(reason);
     }

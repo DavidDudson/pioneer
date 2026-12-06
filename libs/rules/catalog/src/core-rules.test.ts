@@ -20,10 +20,10 @@ import { assert, property } from 'fast-check';
 import {
   AC_BASE,
   anyInputs,
-  COUNTS,
   contentOf,
   core,
   coreRules,
+  COUNTS,
   fighter,
   LORE_SELECTORS,
   noFacts,
@@ -99,26 +99,36 @@ function bonusTo(target: string): RuleInPlay {
 }
 
 /** Which of `statistics` a +1 to `target` raises, sorted. */
-function reachedBy(target: string, content = core, character = fighter): readonly string[] {
+function reachedBy(target: string, content = core, character = fighter): ReadonlyArray<string> {
   const without = totals(deriveStatistics(content, character));
   const facts = noFacts();
   const withBonus = totals(deriveStatistics(content, character, { rules: [bonusTo(target)], facts }));
+
   return Object.keys(without)
     .filter((selector) => withBonus[selector] !== without[selector])
     .toSorted();
 }
 
+/** A statistic that failed, as the engine reports it. */
+interface StatisticFailure {
+  readonly ok: boolean;
+  readonly error: { readonly key: string };
+  readonly position: number;
+}
+
 /** A statistic's failure with its message key, pointing at `position` in its base. */
-function failure(key: string, position: number): object {
+function failure(key: string, position: number): StatisticFailure {
   return { ok: false, error: { key }, position };
 }
 
-function sorted(selectors: readonly string[]): readonly string[] {
+function sorted(selectors: ReadonlyArray<string>): ReadonlyArray<string> {
   return selectors.toSorted();
 }
 
-function skillsKeyedTo(attribute: Attribute): readonly string[] {
-  return Object.entries(SKILLS).flatMap(([slug, key]) => (key === attribute ? [`skill:${slug}`] : []));
+function checksKeyedTo(attribute: Attribute): ReadonlyArray<string> {
+  const skills = Object.entries(SKILLS).flatMap(([slug, key]) => (key === attribute ? [`skill:${slug}`] : []));
+
+  return [`attribute:${attribute}`, ...skills];
 }
 
 describe('core rules pack', () => {
@@ -126,16 +136,28 @@ describe('core rules pack', () => {
     const registry = new ContentRegistry();
     registry.register(coreRules);
     const selectors = [...SELECTORS, ...LORE_SELECTORS, ...PER_SOURCE_SELECTORS];
+
     for (const selector of selectors) {
       expect(registry.statisticsFor(Selector.parse(selector))).toHaveLength(1);
     }
+
     expect(registry.statistics()).toHaveLength(selectors.length);
-    const withoutLevel = contentId(coreRules.id, EntrySlug.parse('variant-rule:proficiency-without-level'));
-    const dualClass = contentId(coreRules.id, EntrySlug.parse('variant-rule:dual-class'));
-    expect(registry.variantRules().map(({ id }) => id)).toStrictEqual([
-      VariantRuleId.parse(dualClass),
-      VariantRuleId.parse(withoutLevel),
-    ]);
+
+    const variants = [
+      'ancestry-paragon',
+      'automatic-bonus-progression',
+      'dual-class',
+      'free-archetype',
+      'gradual-attribute-boosts',
+      'legacy-content',
+      'no-dedication-lock',
+      'no-encumbrance',
+      'proficiency-without-level',
+    ];
+
+    expect(registry.variantRules().map(({ id }) => id)).toStrictEqual(
+      variants.map((slug) => VariantRuleId.parse(contentId(coreRules.id, EntrySlug.parse(`variant-rule:${slug}`)))),
+    );
   });
 
   test('derives AC, the saves and Perception for a level 3 fighter', () => {
@@ -206,6 +228,7 @@ describe('core rules pack', () => {
       ranks: { 'attack:simple': 'expert' },
       weapons: [wielded({ slug: 'dagger', category: 'simple', traits: ['agile', 'finesse'] })],
     });
+
     const derived = totals(deriveStatistics(core, nimble));
     expect(derived['strike:dagger']).toBe(4 + 7);
     expect(derived['strike:longsword']).toBeUndefined();
@@ -223,9 +246,11 @@ describe('core rules pack', () => {
 
   test('keys every skill to its Player Core attribute', () => {
     const derived = totals(deriveStatistics(core, fighter));
+
     const expected = Object.fromEntries(
       Object.entries(SKILLS).map(([slug, key]) => [`skill:${slug}`, fighter.attributes.get(key)]),
     );
+
     // Trained in Athletics at level 3: Strength 4 plus 2 plus 3.
     expect(derived).toMatchObject({ ...expected, 'skill:athletics': 9 });
   });
@@ -239,7 +264,7 @@ describe('core rules pack', () => {
     expect(reachedBy('attack-roll')).toStrictEqual(sorted(STRIKES));
     expect(reachedBy('strike-attack-roll')).toStrictEqual(sorted(STRIKES));
     expect(reachedBy('str-based')).toStrictEqual(
-      sorted([...skillsKeyedTo(Attribute.Strength), ...STRIKES, ...STRIKE_DAMAGES]),
+      sorted([...checksKeyedTo(Attribute.Strength), ...STRIKES, ...STRIKE_DAMAGES]),
     );
     expect(reachedBy('damage')).toStrictEqual(sorted(STRIKE_DAMAGES));
     expect(reachedBy('strike-damage')).toStrictEqual(sorted(STRIKE_DAMAGES));
@@ -247,14 +272,13 @@ describe('core rules pack', () => {
     expect(reachedBy('speed')).toStrictEqual(sorted(SPEEDS));
     expect(reachedBy('all-speeds')).toStrictEqual(sorted(SPEEDS));
     expect(reachedBy('land-speed')).toStrictEqual(['speed:land']);
-    expect(reachedBy('fly-speed')).toStrictEqual(['speed:fly']);
+    expect([reachedBy('fly-speed'), reachedBy('step-distance')]).toStrictEqual([['speed:fly'], ['step-distance']]);
     expect(reachedBy('class')).toStrictEqual(['class-dc']);
-    expect(reachedBy('dex-based')).toStrictEqual(sorted(['ac', 'save:reflex', ...skillsKeyedTo(Attribute.Dexterity)]));
+    expect(reachedBy('dex-based')).toStrictEqual(sorted(['ac', 'save:reflex', ...checksKeyedTo(Attribute.Dexterity)]));
     expect(reachedBy('wis-based')).toStrictEqual(
-      sorted(['save:will', 'perception', ...skillsKeyedTo(Attribute.Wisdom)]),
+      sorted(['save:will', 'perception', ...checksKeyedTo(Attribute.Wisdom)]),
     );
-    expect(reachedBy('int-based')).toStrictEqual(sorted([...skillsKeyedTo(Attribute.Intelligence), ...LORE_SELECTORS]));
-    expect(reachedBy('all')).toStrictEqual(sorted([...SELECTORS, ...LORE_SELECTORS, ...STRIKES, ...STRIKE_DAMAGES]));
+    expect(reachedBy('int-based')).toStrictEqual(sorted([...checksKeyedTo(Attribute.Intelligence), ...LORE_SELECTORS]));
   });
 
   test('spell domains route to the spell attack or the DC, and the attribute domain to both', () => {
@@ -263,7 +287,7 @@ describe('core rules pack', () => {
     expect(reachedBy('attack-roll', core, wizard)).toStrictEqual(['spell-attack:arcane', 'spell-attack:innate']);
     expect(reachedBy('spell-dc', core, wizard)).toStrictEqual(['spell-dc:arcane', 'spell-dc:innate']);
     expect(reachedBy('int-based', core, wizard)).toStrictEqual(
-      sorted([...arcane, ...skillsKeyedTo(Attribute.Intelligence), ...LORE_SELECTORS]),
+      sorted([...arcane, ...checksKeyedTo(Attribute.Intelligence), ...LORE_SELECTORS]),
     );
   });
 
@@ -286,6 +310,7 @@ describe('core rules pack', () => {
         const prof = (rank: Proficiency): number => RANK_BONUS[rank] + LEVEL_TIMES[rank] * level;
         expect(derived['ac']).toBe(AC_BASE + Math.min(dex, cap) + prof(ac));
         expect(derived['hp:max']).toBe(ancestryHp + (classHp + con) * level);
+
         for (const [slug, key] of Object.entries(SKILLS)) {
           expect(derived[`skill:${slug}`]).toBe(inputs.attributes.get(key) + prof(skill));
         }

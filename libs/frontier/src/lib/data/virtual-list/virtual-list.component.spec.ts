@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { VirtualListHost } from '../../testing/virtual-list-host';
 import { Space } from '../../tokens';
 import { VirtualEstimate, VirtualList } from './virtual-list.component';
@@ -10,7 +11,7 @@ import { VirtualEstimate, VirtualList } from './virtual-list.component';
 const ROW_PX = 100;
 const LONG_LIST = 1000;
 
-function creatures(count: number): string[] {
+function creatures(count: number): Array<string> {
   return Array.from({ length: count }, (_slot, index) => `Creature ${index}`);
 }
 
@@ -20,35 +21,52 @@ interface Rendered {
   readonly stable: () => Promise<void>;
 }
 
-async function render(items: readonly string[], inputs: Readonly<Record<string, unknown>> = {}): Promise<Rendered> {
+const nextFrame = async (): Promise<void> =>
+  new Promise((resolve) => {
+    requestAnimationFrame(() => {
+      resolve();
+    });
+  });
+
+async function render(items: ReadonlyArray<string>, inputs: ComponentInputs<VirtualListHost> = {}): Promise<Rendered> {
   const fixture = TestBed.createComponent(VirtualListHost);
   fixture.componentRef.setInput('items', items);
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   const stable = async (): Promise<void> => {
     await fixture.whenStable();
     fixture.detectChanges();
     await fixture.whenStable();
+    // A browser reports a row's size to the virtualizer's ResizeObserver on the next frame, not in this task.
+    await nextFrame();
+    fixture.detectChanges();
+    await fixture.whenStable();
   };
+
   await stable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const list = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('fr-virtual-list');
+
   if (list === null) {
     throw new Error('Expected an fr-virtual-list');
   }
+
   return { fixture, list, stable };
 }
 
-function rowElements(list: HTMLElement): HTMLElement[] {
+function rowElements(list: HTMLElement): Array<HTMLElement> {
   return [...list.querySelectorAll<HTMLElement>('[role="listitem"]')];
 }
 
-function indices(list: HTMLElement): number[] {
+function indices(list: HTMLElement): Array<number> {
   return rowElements(list).map((row) => Number(row.dataset['index']));
 }
 
 /** The text of each `fr-text` in a row. */
-function texts(row: HTMLElement): string[] {
+function texts(row: HTMLElement): Array<string> {
   return [...row.querySelectorAll('fr-text')].map((text) => text.textContent.trim());
 }
 
@@ -80,6 +98,13 @@ async function scrollPage(rendered: Rendered, top: number): Promise<void> {
 describe(VirtualList, () => {
   beforeEach(() => {
     // Nothing is laid out in jsdom: every row is ROW_PX tall and the list starts at the top of the page.
+    // A browser lays rows out and measures them for real, so they are ROW_PX tall there too and agree with the stubs.
+    const rowSize = document.createElement('style');
+    rowSize.textContent = `[role="listitem"] { box-sizing: border-box; height: ${ROW_PX}px; }`;
+    document.head.append(rowSize);
+    onTestFinished(() => {
+      rowSize.remove();
+    });
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(ROW_PX);
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
       DOMRect.fromRect({ width: ROW_PX, height: ROW_PX }),

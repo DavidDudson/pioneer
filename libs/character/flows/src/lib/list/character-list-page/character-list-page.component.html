@@ -1,0 +1,44 @@
+<fr-page>
+  <fr-page-header
+    [title]="'character.list.title' | transloco"
+    [description]="'character.list.description' | transloco"
+  />
+  <fr-page-body>
+    <fr-stack gap="xl">
+      <fr-stack direction="horizontal" justify="between">
+        <fr-link appearance="button" [to]="['new']">{{ 'character.list.createCharacter' | transloco }}</fr-link>
+        @for (extra of extras(); track extra) {
+          <ng-container *ngComponentOutlet="extra" />
+        }
+      </fr-stack>
+
+      <pio-character-list-view
+        [fields]="fields()"
+        [filters]="view.filters()"
+        [search]="view.search()"
+        [columns]="columns()"
+        [sorting]="view.sorting()"
+        [visible]="view.visible()"
+        [density]="view.density() ?? Density.Comfortable"
+        [presets]="view.presets()"
+        [views]="view.views()"
+        [currentView]="view.currentView()"
+        [savedNames]="view.savedNames()"
+        [list]="list"
+        [pages]="pages"
+        (filtersChange)="filter($event)"
+        (searched)="search($event)"
+        (fieldMoreRequested)="moreValues($event)"
+        (sortingChange)="sortBy($event)"
+        (visibleChange)="view.setVisible($event)"
+        (densityChange)="view.setDensity($event)"
+        (presetSaved)="view.savePreset($event.name, $event.columns)"
+        (presetRemoved)="view.removePreset($event)"
+        (viewUsed)="view.useView($event)"
+        (viewSaved)="view.saveView($event)"
+        (viewRemoved)="view.removeView($event)"
+        (cleared)="clear()"
+      />
+    </fr-stack>
+  </fr-page-body>
+</fr-page>

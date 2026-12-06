@@ -1,25 +1,32 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { MAX_SEGMENTS, Meter, MeterVariant } from './meter.component';
 
 /** Renders a meter labelled "Hit points" with `inputs` and returns its host element. */
-async function render(inputs: Readonly<Record<string, unknown>>): Promise<HTMLElement> {
+async function render(inputs: ComponentInputs<Meter>): Promise<HTMLElement> {
   const fixture = TestBed.createComponent(Meter);
   fixture.componentRef.setInput('label', 'Hit points');
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 function meter(host: HTMLElement): HTMLMeterElement {
   const element = host.querySelector('meter');
+
   if (element === null) {
     throw new Error('no meter');
   }
+
   return element;
 }
 
@@ -29,7 +36,7 @@ function number(host: HTMLElement): HTMLElement | null | undefined {
 }
 
 /** The segment blocks, when drawn as segments. */
-function segments(host: HTMLElement): HTMLElement[] {
+function segments(host: HTMLElement): Array<HTMLElement> {
   return [...host.querySelectorAll<HTMLElement>(':scope > span[aria-hidden] > span')];
 }
 
@@ -48,6 +55,7 @@ describe(Meter, () => {
       high: 15,
       optimum: 30,
     });
+
     const element = meter(host);
     expect(element.getAttribute('aria-label')).toBe('Hit points');
     expect([element.value, element.min, element.max, element.low, element.high, element.optimum]).toStrictEqual([
@@ -62,6 +70,12 @@ describe(Meter, () => {
     expect(number(host)?.getAttribute('aria-hidden')).toBe('true');
   });
 
+  it('sets the number in tabular, lining figures, so it does not shift as the value changes', async () => {
+    const host = await render({ value: 12, max: 30 });
+    expect(number(host)?.className).toContain('tabular-nums');
+    expect(number(host)?.className).toContain('lining-nums');
+  });
+
   it('formats the numbers in the UI locale', async () => {
     const host = await render({ value: 1200, max: 2500 });
     expect(number(host)?.textContent.trim()).toBe('1,200/2,500');
@@ -70,6 +84,7 @@ describe(Meter, () => {
   it('fills with the accent without thresholds and a status tone with them', async () => {
     const plain = await render({ value: 2, max: 30 });
     expect(meter(plain).className).toContain('meter-value:bg-accent-solid');
+
     const low = await render({
       value: 2,
       max: 30,
@@ -77,6 +92,7 @@ describe(Meter, () => {
       high: 15,
       optimum: 30,
     });
+
     expect(meter(low).className).toContain('meter-value:bg-danger-solid');
   });
 
@@ -89,6 +105,7 @@ describe(Meter, () => {
       optimum: 0,
       variant: MeterVariant.Segmented,
     });
+
     expect(segments(host).map((segment) => segment.classList.contains('bg-warning-solid'))).toStrictEqual([
       true,
       true,
@@ -105,6 +122,7 @@ describe(Meter, () => {
       max: 4,
       variant: MeterVariant.Segmented,
     });
+
     expect(segments(host).map((segment) => segment.classList.contains('bg-accent-solid'))).toStrictEqual([
       true,
       true,
@@ -118,6 +136,7 @@ describe(Meter, () => {
       max: MAX_SEGMENTS + 1,
       variant: MeterVariant.Segmented,
     });
+
     expect(segments(host)).toHaveLength(0);
     expect(meter(host).classList.contains('sr-only')).toBe(false);
   });
@@ -136,12 +155,15 @@ describe(Meter, () => {
       max: 4,
       variant: MeterVariant.Segmented,
     });
+
     expect(segments(fractionalValue)).toHaveLength(0);
+
     const fractionalRange = await render({
       value: 1,
       max: 3.5,
       variant: MeterVariant.Segmented,
     });
+
     expect(segments(fractionalRange)).toHaveLength(0);
   });
 });

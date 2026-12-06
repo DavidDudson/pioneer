@@ -3,7 +3,8 @@ import type { DebugElement } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { frontierMessages, SelectField } from '@pioneer/frontier';
+import { frontierMessages } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -17,6 +18,7 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -28,6 +30,7 @@ async function open(): Promise<RouterTestingHarness> {
       provideI18n({ en: async () => frontierMessages }),
     ],
   });
+
   return RouterTestingHarness.create(`/homebrew/${id}`);
 }
 
@@ -48,21 +51,26 @@ async function openLoaded(): Promise<RouterTestingHarness> {
   const harness = await open();
   const http = TestBed.inject(HttpTestingController);
   http.expectOne(`/api/homebrew/packs/${id}`).flush(loadedPack);
-  // The dependencies section loads beside the pack and holds the page unstable until it is answered.
+  // The dependencies section loads beside the pack and and the entries section hold the page unstable until they are answered.
   await vi.waitFor(() => {
     http
       .expectOne(`/api/homebrew/packs/${id}/dependencies`)
       .flush({ editable: true, dependencies: [], candidates: [] });
   });
+  await vi.waitFor(() => {
+    http.expectOne(`/api/homebrew/packs/${id}/entries?archived=false`).flush([]);
+  });
   await harness.fixture.whenStable();
   await vi.waitFor(() => {
     expect(present(harness.routeNativeElement).textContent).toContain('amiri-feats');
   });
+
   return harness;
 }
 
 function visibilityField(harness: RouterTestingHarness): DebugElement {
-  const [field] = harness.fixture.debugElement.queryAll((each) => each.componentInstance instanceof SelectField);
+  const [field] = harness.fixture.debugElement.queryAll((each) => each.componentInstance instanceof Picker);
+
   return present(field);
 }
 
@@ -80,8 +88,6 @@ describe('PackHomePage', () => {
       entryCount: 0,
       updatedAt: '2026-10-10T10:00:00.000Z',
     });
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       const text = present(harness.routeNativeElement).textContent;
       expect(text).toContain('amiri-feats');
@@ -96,8 +102,6 @@ describe('PackHomePage', () => {
     TestBed.inject(HttpTestingController)
       .expectOne(`/api/homebrew/packs/${id}`)
       .flush({ type: 'not-found' }, { status: 404, statusText: 'Not Found' });
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain('Could not load this pack.');
     });
@@ -111,8 +115,6 @@ describe('PackHomePage', () => {
     expect(request.request.method).toBe('PATCH');
     expect(request.request.body).toStrictEqual({ visibility: 'public' });
     request.flush({ ...loadedPack, visibility: 'public' });
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain('Public: everyone signed in');
     });
@@ -140,8 +142,6 @@ describe('PackHomePage', () => {
       },
       { status: 409, statusText: 'Conflict' },
     );
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       const text = present(harness.routeNativeElement).textContent;
       expect(text).toContain('Kingmaker, Rise of the Runelords');
@@ -149,20 +149,19 @@ describe('PackHomePage', () => {
     });
   });
 
-  it('puts the select back on the real visibility when a change fails for any other reason', async () => {
+  it('puts the picker back on the real visibility when a change fails for any other reason', async () => {
     const harness = await openLoaded();
     visibilityField(harness).triggerEventHandler('valueChange', 'public');
     TestBed.inject(HttpTestingController)
       .expectOne(`/api/homebrew/packs/${id}/visibility`)
       .flush({ type: 'internal', title: 'Error', status: 500 }, { status: 500, statusText: 'Server Error' });
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain(
         'Could not change who can see this pack. Try again.',
       );
     });
-    const field = visibilityField(harness).componentInstance as SelectField<string>;
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    const field = visibilityField(harness).componentInstance as Picker<string, object>;
     expect(field.value()).toBe('private');
   });
 
@@ -175,8 +174,6 @@ describe('PackHomePage', () => {
         { type: 'forbidden', title: 'Forbidden', status: 403, message: { key: 'problem.forbidden' } },
         { status: 403, statusText: 'Forbidden' },
       );
-    await harness.fixture.whenStable();
-
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain(
         'Only the pack’s owner can change who can see it.',

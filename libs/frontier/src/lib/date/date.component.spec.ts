@@ -10,14 +10,19 @@ async function render(value: DateValue, format?: DateFormat): Promise<HTMLTimeEl
   TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
   const fixture = TestBed.createComponent(DateDisplay);
   fixture.componentRef.setInput('value', value);
+
   if (format !== undefined) {
     fixture.componentRef.setInput('format', format);
   }
+
   await fixture.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const time = (fixture.nativeElement as HTMLElement).querySelector('time');
+
   if (time === null) {
     throw new Error('fr-date rendered no <time>');
   }
+
   return time;
 }
 
@@ -51,4 +56,13 @@ describe(DateDisplay, () => {
     const time = await render(twoHoursAgo, DateFormat.Relative);
     expect(time.textContent.trim()).toBe('2 hours ago');
   });
+
+  it.each([DateFormat.Date, DateFormat.DateTime, DateFormat.Relative])(
+    'renders a six-digit year in the %s format',
+    async (format) => {
+      const time = await render(Temporal.PlainDate.from('+100000-01-01'), format);
+      expect(time.getAttribute('datetime')).toBe('+100000-01-01');
+      expect(time.textContent.trim()).not.toBe('');
+    },
+  );
 });

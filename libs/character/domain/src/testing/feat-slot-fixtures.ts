@@ -2,6 +2,8 @@ import { ContentId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentPack } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
+import type { JsonObject } from './json-fixture';
+
 const builder = new ContentPackBuilder().withId('feat-slots');
 
 /** The fixture feats, by name. */
@@ -28,9 +30,10 @@ export function featSlotFixtureId(name: FeatSlotFixture): ContentId {
 export const FEAT_SLOT_FIGHTER = ContentId.parse(builder.idOf(ContentKind.Class, 'fighter'));
 
 /** A class feat slot at `level`, as the importer writes one (`kind-fields.ts`). */
-function classFeatSlot(level: number): object[] {
+function classFeatSlot(level: number): Array<JsonObject> {
   const flag = `class-feat-${level}`;
   const predicate = level === 1 ? {} : { predicate: [{ gte: ['self:level', level] }] };
+
   return [
     {
       key: 'ChoiceSet',
@@ -44,13 +47,17 @@ function classFeatSlot(level: number): object[] {
 }
 
 const FIGHTER = ['fighter'];
+
 /** A proficiency rank by number, as roll options write it: master (3). */
 const MASTER_RANK = 3;
+
 /** The levels of the fixture fighter's later feat slots: its 4th-level class feat, and the feature it gains at 8th. */
 const FOURTH = 4;
 const EIGHTH = 8;
+
 /** Features the fighter gains at 8th level: one with a feat slot of its own, one that grants Power Attack. */
 const AT_8 = { predicate: [{ gte: ['self:level', EIGHTH] }] };
+
 const rules = [
   { key: 'Proficiency', selector: 'skill:athletics', rank: 'trained' },
   { key: 'Proficiency', selector: 'perception', rank: 'expert' },
@@ -72,7 +79,7 @@ export const FEAT_SLOT_KEYS = {
   bonus: SlotKey.parse(`${builder.idOf(ContentKind.ClassFeature, 'bonus-feat')}:0`),
 } as const;
 
-const prerequisites = (text: string): object[] => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+const prerequisites = (text: string): Array<JsonObject> => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
 
 /**
  * A fighter trained in Athletics and expert in Perception, with feat slots at 1st, 2nd and 4th level and, from 8th, a
@@ -91,6 +98,27 @@ export const FEAT_SLOT_FIXTURES: ContentPack = builder
     },
   })
   .withFeat('reactive-shield', { traits: FIGHTER, data: { prerequisites: prerequisites('an animal companion') } })
+  .withFeat('shield-brawler', {
+    traits: FIGHTER,
+    data: {
+      prerequisites: prerequisites('expert in Athletics; expert in Perception; an animal companion'),
+      prerequisiteClauses: [
+        { text: 'expert in Athletics', predicate: [{ gte: ['skill:athletics:rank', 2] }] },
+        { text: 'expert in Perception', predicate: [{ gte: ['perception:rank', 2] }] },
+        { text: 'an animal companion' },
+      ],
+    },
+  })
+  .withFeat('field-medic', {
+    traits: FIGHTER,
+    data: {
+      prerequisites: prerequisites('trained in Athletics; expert in Perception'),
+      prerequisiteClauses: [
+        { text: 'trained in Athletics', predicate: [{ gte: ['skill:athletics:rank', 1] }] },
+        { text: 'expert in Perception', predicate: [{ gte: ['perception:rank', 2] }] },
+      ],
+    },
+  })
   .withFeat('keen-eye', { traits: FIGHTER, data: { prerequisitePredicate: [{ gte: ['perception:rank', 2] }] } })
   .withFeat('brawn', { traits: FIGHTER, data: { prerequisitePredicate: [{ gte: ['attribute:str:mod', 2] }] } })
   .withFeat('brutish-shove', { level: 2, traits: FIGHTER, data: { prerequisitePredicate: ['feat:power-attack'] } })

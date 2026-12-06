@@ -22,26 +22,30 @@ const COUNT_MESSAGES = {
 function violationReason(violation: RuleViolation, runes: RuneContent): MessageDescriptor {
   if (violation.rule === RuleBreak.RuneNotAllowed) {
     const name = runes.get(violation.rune)?.name;
+
     return name === undefined
       ? message(ViolationMessage.UnknownRune)
       : message(ViolationMessage.RuneNotAllowed, { rune: name });
   }
+
   return message(COUNT_MESSAGES[violation.rule], { limit: violation.limit, actual: violation.actual });
 }
 
 /** The reasons each item breaks a rule, by the item's id; an item that breaks none has no entry. */
 export function reasonsByItem(
-  violations: readonly RuleViolation[],
+  violations: ReadonlyArray<RuleViolation>,
   runes: RuneContent,
-): ReadonlyMap<InventoryItemId, readonly MessageDescriptor[]> {
-  const reasons = new Map<InventoryItemId, MessageDescriptor[]>();
+): ReadonlyMap<InventoryItemId, ReadonlyArray<MessageDescriptor>> {
+  const reasons = new Map<InventoryItemId, Array<MessageDescriptor>>();
+
   for (const violation of violations) {
     reasons.set(violation.item, [...(reasons.get(violation.item) ?? []), violationReason(violation, runes)]);
   }
+
   return reasons;
 }
 
 /** How many items break at least one rule. */
-export function ruleBreakingCount(violations: readonly RuleViolation[]): number {
+export function ruleBreakingCount(violations: ReadonlyArray<RuleViolation>): number {
   return new Set(violations.map((each) => each.item)).size;
 }

@@ -4,16 +4,18 @@ import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { RuleElement } from './rule-element';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = RuleElement.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 /** Deity (Cleric)'s holy trait and fist, a plant heritage's traits, and the cleric's deity spells. */
-const examples: object[] = [
+const examples: Array<object> = [
   { key: 'ActorTraits', add: ['holy'], predicate: ['sanctification:holy'] },
   { key: 'ActorTraits', add: ['plant'], remove: ['animal', 'beast', 'humanoid', 'construct'] },
   { key: 'Strike', fist: true, predicate: ['deity:primary:favored-weapon:fist'] },
@@ -42,12 +44,13 @@ describe("a cleric's deity grant elements", () => {
       category: 'unarmed',
       damage: { dice: 1, die: 'd8', damageType: 'piercing' },
     };
+
     expect(issues(jaws)).toStrictEqual([]);
     expect(issues({ key: 'Strike', fist: false })).toMatchObject([{ path: ['fist'] }]);
-    expect(issues({ key: 'Strike' })).toStrictEqual([{ path: [], message: message(RulesMessage.StrikeShape) }]);
-    expect(issues({ ...jaws, fist: true })).toStrictEqual([{ path: [], message: message(RulesMessage.StrikeShape) }]);
+    expect(issues({ key: 'Strike' })).toStrictEqual([{ path: [], message: message(RulesMessage.StrikeSource) }]);
+    expect(issues({ ...jaws, fist: true })).toStrictEqual([{ path: [], message: message(RulesMessage.StrikeSource) }]);
     expect(issues({ key: 'Strike', slug: 'jaws', category: 'unarmed' })).toStrictEqual([
-      { path: [], message: message(RulesMessage.StrikeShape) },
+      { path: [], message: message(RulesMessage.StrikeSource) },
     ]);
   });
 });

@@ -65,6 +65,8 @@ UI behaviour:
   opens the setup panel with the claims already chosen. A Strike's attack row offers its conditional attack lines the
   same way, and the attack total and the multiple attack penalty steps follow what is claimed. `RollOption` toggles
   stay on the character.
+  An action row words the conditional lines of its roll beneath its cost and source, in both views, as a statistic
+  row does.
 
 Turn tracking (actions spent, reaction used, start/end of turn effects such as frightened decreasing) is local to the
 sheet. Campaign play runs in Foundry VTT, which tracks turns itself (ADR-0018).
@@ -148,7 +150,8 @@ skipped; nothing about it is stored.
   spells not sustained this turn and ends them on confirm, so none lapses unnoticed.
 - **Dismiss**: any active spell or effect can be dismissed from the list at any time, which removes it and its
   effects. A spell that needs the Dismiss action spends 1 action when dismissed during the turn; elsewhere removal
-  is free.
+  is free. A spell that ends early under a trigger of its own (a free action or reaction) costs no Dismiss action
+  and carries a `dismissNote`, which the Dismiss button shows while hovered or focused.
 
 The **active list** shows every active spell and effect: name, source (cast by this character, applied by an ally,
 a GM's boon), remaining duration or "sustained", and its Sustain and Dismiss buttons. It sits on the Encounter tab
@@ -166,7 +169,9 @@ needs a structured trigger, since `trigger` is rich text. Actions and effects ga
 `damage-taken`) that the engine matches against turn events; the rich text stays as the displayed wording
 (content-model.md, "Trigger events"). Foundry has no such field, so a matcher over the trigger text fills it with
 `bun run content:triggers`, a pass over the committed packs (ADR-0031), and corrections are edits to the packs;
-actions with a trigger but no `triggerEvent` show in the coverage report. An ability
+actions with a trigger but no `triggerEvent` show in the coverage report, grouped by normalised wording with a count each,
+most common first, which shows the wordings to teach the matcher next. A wording matches only as a whole, so one with a
+condition the predicate can't express ("You Strike a creature that is off-guard") stays unmatched. An ability
 without a `triggerEvent` is never prompted or applied; it stays in the action lists for the player to use by hand.
 
 When an event fires, the matching abilities are collected:
@@ -199,8 +204,7 @@ epics fill (skills, Strikes, spells, actions, feats and features, inventory, not
   are read-only too.
 - Each section is a region labelled by its level 2 heading, so both the landmark list and the heading list reach
   it.
-- A section index after the shell's skip link links to each section; following a link moves focus to that
-  section's heading. Sections are `fr-section`s and the index is `fr-section-index`; the order lives in one const in
+- Sections are `fr-section`s, reached through the sheet's section tabs; the order lives in one const in
   the sheet feature (`SHEET_SECTIONS`), which later epics extend. A section whose content has not landed yet still
   takes its place in the order, holding an empty state.
 - In a grid of like values whose cells are edited in place (attributes), arrow keys move between cells with roving
@@ -344,6 +348,10 @@ by all four:
   exploration activities, Perception, social and Recall Knowledge skills, languages and lore, inventory and notes.
 - **Downtime**: daily preparations, rituals, crafting, earn income, retraining and the shop.
 
+While a character is in a form, the shared header names it in words (its name, the form chosen, the spell rank and the
+rounds left) with Dismiss, on every tab. A toggle shows the base sheet, the character without its polymorph effects, marked
+as a reference view; it is a display choice, kept in the open sheet and not saved, and it does not end the form.
+
 Encounter, Exploration and Downtime filter actions by the content's `modes`, so no list is hand-maintained. The
 last tab is remembered per character, as a display preference (ADR-0013). On a narrow screen the tabs stay one
 row and each tab's sections stack.
@@ -375,6 +383,44 @@ Demoralize by Goblin Warrior, round 3"). A condition the character's stored inpu
 worked out on every read rather than stored, and play sync leaves it out
 ([ADR-0039](../adr/0039-derived-conditions-are-grant-roots.md)).
 
+Effects with the `polymorph` trait are mutually exclusive in the effective set: the newest applied wins, and the older
+ones grant nothing. The derivation lists them as replaced effects so play can end them. Applying one also ends the one
+before it in the same edit, together with the temporary Hit Points it gave (an effect with a `BattleForm` rule counts
+as polymorph even when its content lacks the trait). An active form keeps the form chosen, the spell rank it was cast
+at and the temporary Hit Points it raised, so Dismiss, expiry and replacement all end it the same way.
+
+A polymorph effect need not be a battle form. One with the trait and ordinary rule elements (`CreatureSize`,
+`RollOption`, `FlatModifier`) and no `BattleForm` changes size, roll options and modifiers, replaces no statistic and
+restricts no section; it is exclusive with every other polymorph effect, battle form or not. The header names it like
+any form, and the Exploration tab says the appearance there is the character's own, not the form's. Only a polymorph
+effect is cast at a rank; the server refuses a rank on any other.
+A form whose `ChoiceSet` choice is gated on `{ gte: [parent:origin:item:level, N] }` is offered only from rank N: the
+add picker lists it once the rank reaches N (`formRanks` in `libs/character/domain`), and the server refuses it below N,
+or with no rank (the `rank` problem). Only a plain `gte` on that fact is read; the rule engine itself never sees it.
+
+A form spell lists the forms it offers in its `effects`, each optionally behind a predicate on the character's roll
+options (Untamed Form lists the Insect Form and Dragon Form effects only for `feat:insect-shape` and
+`feat:dragon-shape`). Casting it opens the form picker: it offers the forms the character satisfies and previews each
+beside the character's own numbers (`sheetFormPreview`): size, Strikes, senses and what the form takes away (casting,
+speech, hands). Confirming spends the slot and puts the form on in one edit (`apply` on the spend). A spell with
+`shiftsForm` (Untamed Shift) instead changes the form the character is in to another of its `effects`, keeping the time
+left and swapping the temporary Hit Points. The server checks both against the spell's content (`contentRefusal`): the
+form must be listed and offered, and a shift must change a polymorph effect on the character. The general apply-effect
+edit is not a cast and is not checked this way; it is how a player or GM adds any effect to the sheet.
+
+A polymorph action lists its forms the same way, in the `effects` of its action data (the Change Shape Werecreature
+Dedication grants lists the werecreature effect behind `feat:werecreature-dedication`). Using it opens the same picker,
+worded "Use", and the spend carries `apply` with no rank, as an action has none. The server checks the listing in
+`contentRefusal` as for a spell. Players can still add the effect by hand.
+
+Humanoid Form is the committed example. It picks a size (`CreatureSize`, with the reach of that size), adds the
+`humanoid` trait and offers two toggles: passing as a humanoid (the Deception bonuses) and a sense. The sense is a
+toggle with suboptions rather than a second choice, because an active form keeps one chosen roll option.
+
+A hybrid or persistent form keeps the character's statistics and adds pieces: a werecreature's `Change Shape` effect
+picks `animal` or `hybrid` and, by the kind the Dedication picked, gives unarmed `Strike` elements and raises Speeds
+(`Change`). The character keeps its AC and its own Strikes, and the added attacks list beside them.
+
 End-of-turn bookkeeping (frightened decreasing, persistent damage flat checks, effect expiry) is a pure function
 over play state and the turn event, so it can run in the browser and on the server identically.
 
@@ -385,7 +431,48 @@ the player spends them. A GM's boon (a god's blessing, a one-off favour) is an `
 (M7), which the player applies to their character. Buffs from allies (Aid, Bless, a feat that grants +1 to a roll)
 are applied the same way by the player receiving them, with the giver recorded as the source; nothing writes to
 another player's sheet (ADR-0018). Permanent boons are part of the build (`build.boons`), so Pioneer keeps them in
-every sync mode; temporary ones are play state.
+every sync mode; temporary ones are play state. A boon with uses is an effect whose duration is `uses` with a count:
+the active effect carries the uses it has left, the `spendEffectUse` edit takes one, and spending the last one ends
+the effect, so the count is never below one while it is on the character.
+
+### Environments
+
+An environment (underwater, darkness, extreme cold) is a situation the character is in, not a condition: the
+`environment` content kind (content-model.md). Play state keeps the ones the character is in as `environments`, a list of
+content ids, each once, set by the `setEnvironment` edit (on or off, by id; the service refuses turning on an id the
+character's content lacks). Each is a grant root behind an `environment` origin hop, so its `rules` apply and show in
+breakdowns while it is listed, and it sets the `self:environment:<name>` roll option for predicates. What it forbids
+(`restrictionsInPlay`) is read from the content: each restriction has an id and a reason, which the Exploration tab lists
+under the environment toggles. A `LiftRestriction` rule element on anything in play lifts one
+(`characterLiftedRestrictions`), and the list then says what lifted it. The official underwater environment is Aquatic
+Combat (Player Core, page 437) in `content/packs/player-core/environment.json`: its rules are the effect's, and its
+restrictions are fire actions and speech (which costs the air). Dim light, darkness and the three kinds of terrain
+(difficult, greater difficult, hazardous) are in the same file, from Player Core pages 432 and 423: the light ones add a
+note to attack and Perception rolls, and the terrain ones are text for the table to apply. Heat, cold and other slow
+costs are the environment's `consequences`, below.
+
+Holding the breath (Aquatic Combat, "Drowning and Suffocating") is its own play state, `breath` (`breath.ts`): the
+rounds of air left (5 plus the Constitution modifier when held) and the saves against suffocation made. The
+`setBreath` edit sets it as it is and `clearBreath` ends it, so holding, losing air and breathing again are each undone
+by the edit that restores the breath before. Ending a turn spends a round of air, or two when the character attacked
+or cast a spell that turn: attacks are counted in the turn state, and a spend of a spell is logged with `cast`
+(`spend-log.ts`), which the turn end reads. A critical hit is detected from the damage taken: the sheet's
+damage entry has a Critical hit toggle, and damage applied as critical costs a round of air at once (`afterDamage`). Speech
+is not an action the sheet spends and nothing else in the play state shows it, so it stays manual: Lose a round and
+Speak or cast, which also override what was detected. Out of air, the character is suffocating: it gets the Unconscious
+condition at once, whether the air ran out at a turn end or the breath was set to none by hand, with a turn-log event
+for the former. At each turn end it rolls a Fortitude save (the sheet's `save:fortitude` total) against DC 20, 5 more
+each time. A failure takes 1d10 damage, a 1d10 more each time, and a critical failure is death.
+
+Environment consequences are read when time passes, not at turn end. Play state keeps `exposure`, the rounds spent in
+each environment the character is in: it starts at none when an environment is turned on and is dropped when it is
+turned off (`environment-exposure.ts`). The `passTime` turn command (`environment-time.ts`; 10 minutes and 1 hour
+buttons on the sheet) adds its duration to every clock, then each consequence of the environment happens as often as its
+`after` period was crossed (`repeats` makes it recur; a long wait is capped at 144 times). A consequence either deals
+`damage` (a category and a type) or `applies` a condition. Damage rolls the low end of the GM Core category range
+(minor 1d6, moderate 4d6, major 8d6, massive 16d6), goes through the character's defences and takes Hit Points, with an
+`environmentDamage` event; a condition is applied once with unlimited duration and not again while the character has
+it (`environmentCondition` event). A dead character takes nothing.
 
 ### Rest and daily preparations
 
@@ -463,7 +550,8 @@ that Start turn counts down during an encounter, giving the uses back at 0. Out 
 no clock, the item shows its uses spent and a Reset button, and Rest gives them back. Day uses come back at daily
 preparations. Uses per 24 hours, week, month or year come back only through Reset. An activation with no uses left
 is unavailable with the reason ("used this hour, 42 rounds left"), and undoing a use refunds it and clears the
-countdown it started.
+countdown it started. The rounds left are `resources.countdowns`, by the same key as the spent uses; the `resetUse` edit
+gives a key's uses back and drops its countdown.
 
 An activation marked `overcharge` (a staff printing "once per day, plus overcharge") has one further overcharged use per
 item, counted apart from its `frequency` uses under `<item>:<slug>:overcharge` and coming back on the same boundary.
@@ -511,7 +599,8 @@ campaign_invites      id, campaign_id, token_hash (unique), created_by, created_
 campaign_characters   id, campaign_id, member_id, character_id (unique), attached_at
                       (a character is in one campaign at most and leaves with its member)
 character_packs       id, character_id, pack_id, enabled_by, enabled_at
-                      (the packs a character outside campaigns uses; in a campaign it uses the campaign's, ADR-0060)
+                      (the packs a character outside campaigns uses; in a campaign it picks from the campaign's, and content it holds from
+                      its own packs stays in its registry, flagged unsupported, ADR-0060)
 campaign_variant_rules   id, campaign_id, variant_id, enabled_by, enabled_at
                       (the variant rules a GM turned on; variant_id has no foreign key, ADR-0061)
 character_variant_rules  id, character_id, variant_id, enabled_by, enabled_at
@@ -522,6 +611,8 @@ character_rule_limits   id, character_id, limit, value, set_by, set_at
                       (the table limits a character outside campaigns set for itself; in a campaign it is held to the campaign's, ADR-0064)
 campaign_item_approvals   id, campaign_id, character_id, item_id, rule, rune, value, approved_by, approved_at, archived_at
                       (the rule-breaking items a GM approved, up to the count in value; revoking archives the row, ADR-0064)
+campaign_key_items        id, campaign_id, name, base_item_id, base_item_name, runes, notes, holder_id, created_at, archived_at
+                      (the key items a GM gave characters; the holder's inventory line links back by keyItem; archived, never deleted, ADR-0064)
 campaign_links        id, campaign_id, token_hash (unique), created_at, last_used_at, revoked_at
                       (one live link per campaign; a new one revokes the last)
 ```
@@ -576,7 +667,31 @@ campaign_links        id, campaign_id, token_hash (unique), created_at, last_use
 - **Item transfer.** A member offers an item (with its runes, custom name and contents) or coins from one of their
   campaign characters to another; the recipient's owner accepts or declines, and the giver can withdraw until then.
   Accepting moves it in one transaction that checks both characters' versions, so neither side re-adds it by hand.
+  `POST /campaigns/:id/transfers/:transferId/accept` and `/decline` are the recipient owner's alone (anyone else, the
+  giver included, gets a 404). The composition root opens one database transaction and builds the offer and character
+  repositories on it: the offer must still be pending, the giver must be at the version the offer was made at, and the
+  recipient is written at the version read in the transaction. A stale side is a 409 `VersionConflictError`, a giver
+  who no longer holds the line or coins, a key item, or a recipient with no room a 409 with a message key, and the
+  whole accept rolls back. A line moves with what it holds, stowed and not invested, and the pending offer lists the
+  names of everything inside it, however deep (`contents`), so the recipient sees what comes with a container before
+  accepting. Coin offers do not reserve coins, so the purse is checked again at accept. The offer and both characters
+  are audited under the accepting commands.
+  `POST /campaigns/:id/transfers/:transferId/withdraw` is the giver owner's alone (anyone else, the recipient
+  included, gets a 404). It only marks the offer withdrawn, audited as `withdraw-campaign-transfer`, and touches
+  neither character. Withdrawing again is a no-op that answers the same; withdrawing an accepted or declined offer is
+  a 409, and a withdrawn offer cannot be accepted or declined. Of a withdraw and an accept at once, the pending-only
+  update lets exactly one win. A giver's sheet edit after the offer makes it unacceptable (a 409 on the stored giver
+  version), so withdrawing is the giver's way out.
   Inventory is build data, so transfers work in every sync mode.
+- **Party stash.** The party holds things in common in one flat inventory per campaign
+  ([ADR-0076](../adr/0076-the-party-inventory-is-one-flat-container-that-adds-no-bulk.md)). A member puts one of their
+  campaign characters' lines in (`POST /campaigns/:id/party-stash/deposit`) or takes a line out to one
+  (`POST /campaigns/:id/party-stash/take`); `GET /campaigns/:id/party-stash` lists it. The line moves with what it holds
+  in one transaction that checks the character's version and the stash's, so a conflict on either is a 409 and
+  nothing moves. What the stash holds adds Bulk to no one, any member can take (no lock), and a key item's line is
+  refused. A deposit that fills the stash and a take that fills the character are separate 409 messages; a line that is
+  gone is a 404. Moves are audited under the character's `MoveToPartyStash` command and the stash's
+  `save-campaign-party-stash`.
 - **Permissions.** Policies live in the campaign context's application layer, with the acting user from identity's
   `RequestAuthenticator` (ADR-0007), or the campaign from a link token for module routes. Owners edit builds;
   members see the party overview.

@@ -5,6 +5,7 @@ import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { SlotInvalidMessage, SlotStatus, SlotSubjectKind } from './character-slot';
+import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
 import { preparedSlots } from './prepared-spells';
 import { castRanks, SignaturePickProblem, signatureSlots } from './signature-spells';
@@ -15,8 +16,11 @@ import { CharacterBuilder, playerCoreClasses, playerCoreClassId, spellFixtureId,
 import type { SpellFixture } from './testing';
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 registry.register(spellFixtures());
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 const KEY_ATTRIBUTE = 'boost:1:class:0';
@@ -28,17 +32,19 @@ function bard(level: number, picks: Readonly<Record<string, SpellFixture>> = {})
     .picking('class', playerCoreClassId('bard'))
     .picking(KEY_ATTRIBUTE, 'cha')
     .atLevel(level);
+
   for (const [slot, spell] of Object.entries(picks)) {
     builder = builder.picking(slot, spellFixtureId(spell));
   }
+
   return builder.build().document;
 }
 
-function repertoireKeys(document: CharacterDocument): string[] {
+function repertoireKeys(document: CharacterDocument): Array<string> {
   return preparedSlots(document, preparedReads(document, content)).map((slot) => String(slot.key));
 }
 
-function signaturesOf(document: CharacterDocument): SignatureSlot[] {
+function signaturesOf(document: CharacterDocument): Array<SignatureSlot> {
   return signatureSlots(document, preparedReads(document, content));
 }
 
@@ -46,7 +52,7 @@ function signatureOf(document: CharacterDocument, key: string): SignatureSlot | 
   return signaturesOf(document).find((slot) => slot.key === SlotKey.parse(key));
 }
 
-function ranks(...values: readonly number[]): SpellRank[] {
+function ranks(...values: ReadonlyArray<number>): Array<SpellRank> {
   return values.map((value) => SpellRank.parse(value));
 }
 
@@ -69,6 +75,7 @@ describe('repertoire slots', () => {
 
   test("a repertoire slot offers its tradition's spells of its rank or lower, learned heightened", () => {
     const document = bard(5);
+
     const slot = preparedSlots(document, preparedReads(document, content)).find(
       (each) => each.key === SlotKey.parse('repertoire:bard:3:0'),
     );
@@ -140,7 +147,9 @@ describe('signature slots', () => {
 
   test('character reads carry repertoire and signature slots', () => {
     const document = bard(5, { 'repertoire:bard:1:0': 'force-barrage', 'signature:bard:1': 'force-barrage' });
-    const read = (key: string): unknown => characterSlots(document, content).find((each) => each.key === key);
+
+    const read = (key: string): CharacterSlot | undefined =>
+      characterSlots(document, content).find((each) => each.key === key);
 
     expect(read('repertoire:bard:1:0')).toMatchObject({
       status: SlotStatus.Filled,

@@ -5,10 +5,12 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import { cva, cx } from 'class-variance-authority';
 
 import { Tone } from '../../tokens';
+import { FullTextTip } from '../full-text-tip/full-text-tip.directive';
 import { textVariants } from '../text.variants';
 import type { TextVariant } from '../text.variants';
 
 export const HeadingLevel = { One: 1, Two: 2, Three: 3, Four: 4 } as const;
+
 export type HeadingLevel = ValueOf<typeof HeadingLevel>;
 
 /** Read out while busy: the heading's only text then is a skeleton, so it would otherwise be empty. */
@@ -35,7 +37,7 @@ const LEVEL_VARIANT: Record<HeadingLevel, TextVariant> = {
  */
 @Component({
   selector: 'fr-heading',
-  imports: [NgTemplateOutlet, TranslocoPipe],
+  imports: [FullTextTip, NgTemplateOutlet, TranslocoPipe],
   templateUrl: './heading.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },

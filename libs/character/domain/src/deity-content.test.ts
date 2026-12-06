@@ -11,8 +11,11 @@ const pack = new ContentPackBuilder()
   .withDeity('sarenrae', { font: ['heal'], domains: { primary: ['healing'], alternate: [] } })
   .withDeity('abadar', { font: ['heal'], domains: { primary: ['cities'], alternate: [] } })
   .withDeity('kalistrade', { category: 'philosophy' });
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const deities = deityContent(registry);
 
 describe('deityContent', () => {
@@ -23,6 +26,7 @@ describe('deityContent', () => {
 
   test('reads a deity by id without its sources, which the server contract does not carry', () => {
     const read = deities.deity(ContentId.parse(pack.idOf(ContentKind.Deity, 'sarenrae')));
+    // SAFETY: a deity entry read from the pack is an object, so Object.keys can list its fields.
     expect(Object.keys(read as object).toSorted()).toEqual(['data', 'description', 'id', 'name']);
   });
 });

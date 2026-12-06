@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5216"
       }
     ],
     "description": [
@@ -155,6 +157,9 @@
       },
       "bulk": "light",
       "category": "poison",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"

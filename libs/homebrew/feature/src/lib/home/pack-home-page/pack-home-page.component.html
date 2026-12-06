@@ -4,9 +4,8 @@
     <fr-stack gap="xl">
       <fr-async-region [errorMessage]="'homebrew.pack.loadError' | transloco">
         <ng-template frAsyncPending>
-          <fr-surface>
-            <fr-stack gap="md">
-              <fr-heading variant="subheading" [level]="2">{{ 'homebrew.pack.detailsHeading' | transloco }}</fr-heading>
+          <fr-card loading>
+            <fr-card-content>
               <fr-description-list>
                 <fr-description-item [term]="'homebrew.pack.slug' | transloco"
                   ><fr-skeleton width="sm"
@@ -15,13 +14,12 @@
                   ><fr-skeleton width="sm"
                 /></fr-description-item>
               </fr-description-list>
-            </fr-stack>
-          </fr-surface>
+            </fr-card-content>
+          </fr-card>
         </ng-template>
         <ng-template let-pack [frAsyncData]="store.selected">
-          <fr-surface>
-            <fr-stack gap="md">
-              <fr-heading variant="subheading" [level]="2">{{ 'homebrew.pack.detailsHeading' | transloco }}</fr-heading>
+          <fr-card [heading]="'homebrew.pack.detailsHeading' | transloco">
+            <fr-card-content>
               <fr-description-list>
                 <fr-description-item [term]="'homebrew.pack.slug' | transloco">
                   <fr-text>{{ pack.slug }}</fr-text>
@@ -39,21 +37,29 @@
                   <fr-text><fr-date [value]="pack.updatedAt" /></fr-text>
                 </fr-description-item>
               </fr-description-list>
-            </fr-stack>
-          </fr-surface>
+            </fr-card-content>
+          </fr-card>
           <fr-surface>
             <fr-stack gap="sm">
-              <fr-select-field
-                [label]="'homebrew.pack.visibilityLabel' | transloco"
-                [error]="visibilityError()"
-                [options]="visibilityOptions()"
-                [value]="chosen() ?? pack.visibility"
-                [disabled]="saving()"
-                (valueChange)="chooseVisibility(pack, $event)"
-              />
+              <fr-field>
+                <fr-label>{{ 'homebrew.pack.visibilityLabel' | transloco }}</fr-label>
+                <fr-picker
+                  [rows]="visibility.rows.shown()"
+                  [columns]="visibility.columns()"
+                  [rowValue]="visibility.value"
+                  [rowLabel]="visibility.label"
+                  [value]="chosen() ?? pack.visibility"
+                  [disabled]="saving()"
+                  (valueChange)="chooseVisibility(pack, $event)"
+                  (searched)="visibility.rows.query.set($event)"
+                  (sorted)="visibility.rows.ordering.set($event)"
+                />
+                <fr-field-error>{{ visibilityError() }}</fr-field-error>
+              </fr-field>
               <fr-text>{{ 'homebrew.pack.visibilityHint' | transloco }}</fr-text>
             </fr-stack>
           </fr-surface>
+          <pio-pack-entries [packId]="pack.id" />
           <pio-pack-dependencies [packId]="pack.id" />
         </ng-template>
       </fr-async-region>

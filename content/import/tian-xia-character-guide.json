@@ -39,22 +39,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "ancestry-feature:head-gem",
-      "foundry": "Compendium.pf2e.ancestryfeatures.Item.HYefFkddD9lOhFM8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Head Gem"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "ancestry-feature:horns-sarangay",
       "foundry": "Compendium.pf2e.ancestryfeatures.Item.LhgVj9GhPsXGfwAM",
       "gaps": [
@@ -118,22 +102,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "predicate": ["item:slug:change-shape"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.ChangeShape.Tanuki"
-              }
-            ]
           }
         },
         {
@@ -201,168 +169,8 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "predicate": ["item:slug:change-shape"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.ChangeShape.Yaoguai"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "background:professional-letter-writer",
-      "foundry": "Compendium.pf2e.backgrounds.Item.rAvoo4cwdkWiGNe0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "value": "Compendium.pf2e.feats-srd.Item.Specialty Crafting"
-              },
-              {
-                "value": "Compendium.pf2e.feats-srd.Item.Multilingual"
-              }
-            ],
-            "flag": "feat",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.SkillFeat"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.feat}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "class-feature:aloof-firmament",
-      "foundry": "Compendium.pf2e.classfeatures.Item.9CC5Ek0Mq768Lhgx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellcasting:category:prepared",
-              "spellcasting:tradition:arcane",
-              {
-                "or": [
-                  {
-                    "and": [
-                      "item:slug:water-walk",
-                      {
-                        "gte": ["self:level", 7]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "item:slug:wall-of-wind",
-                      {
-                        "gte": ["self:level", 11]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "item:slug:variable-gravity",
-                      {
-                        "gte": ["self:level", 13]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "property": "other-tags",
-            "value": "studious-spell"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "class-feature:unfurling-brocade",
-      "foundry": "Compendium.pf2e.classfeatures.Item.y0WQzzshwGIymZsr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellcasting:category:prepared",
-              "spellcasting:tradition:arcane",
-              {
-                "or": [
-                  {
-                    "and": [
-                      "item:slug:web",
-                      {
-                        "gte": ["self:level", 7]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "item:slug:whirling-scarves",
-                      {
-                        "gte": ["self:level", 11]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "item:slug:planar-tether",
-                      {
-                        "gte": ["self:level", 13]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "property": "other-tags",
-            "value": "studious-spell"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Impossible Magic"
         }
       ]
     },
@@ -403,25 +211,6 @@
             "selector": "skill-check",
             "type": "circumstance",
             "value": "@item.flags.system.rulesSelections.acupuncturist"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-blade-of-the-heart",
-      "foundry": "Compendium.pf2e.feat-effects.Item.5yfA4sAo0CjXIYDr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:tag:starlit-sentinel-weapon"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "property": "property-runes",
-            "value": "{item|flags.system.rulesSelections.rune}"
           }
         }
       ]
@@ -511,59 +300,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-lightning-armillary",
-      "foundry": "Compendium.pf2e.feat-effects.Item.QVk0oRgc1pRwhG7U",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.NoLabel",
-                "value": "d6"
-              },
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.YesLabel",
-                "value": "d8"
-              }
-            ],
-            "flag": "dieSize",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.FamiliarSage.LightningRingsOvercharge.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.WeaponOrUnarmed"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "electricity",
-            "diceNumber": 1,
-            "dieSize": "{item|flags.system.rulesSelections.dieSize}",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "effect:effect-memory-of-skill",
       "foundry": "Compendium.pf2e.feat-effects.Item.K0VkhTXXmyGPilVN",
       "gaps": [
@@ -644,59 +380,6 @@
         },
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitEarth",
-                "value": {
-                  "element": "earth",
-                  "resistance": "void",
-                  "weakness": "vitality"
-                }
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": {
-                  "damageType": "fire",
-                  "element": "fire",
-                  "resistance": "vitality",
-                  "weakness": "void"
-                }
-              },
-              {
-                "label": "PF2E.TraitMetal",
-                "value": {
-                  "element": "metal",
-                  "resistance": "vitality",
-                  "weakness": "void"
-                }
-              },
-              {
-                "label": "PF2E.TraitWater",
-                "value": {
-                  "element": "water",
-                  "resistance": "void",
-                  "weakness": "vitality"
-                }
-              },
-              {
-                "label": "PF2E.TraitWood",
-                "value": {
-                  "element": "wood",
-                  "resistance": "void",
-                  "weakness": "vitality"
-                }
-              }
-            ],
-            "flag": "prepareElementalMedicine",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Element"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "key": "FlatModifier",
@@ -709,35 +392,6 @@
             "selector": "saving-throw",
             "type": "circumstance",
             "value": "@item.flags.system.rulesSelections.value"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["prepare-elemental-medicine:skill:occultism"],
-            "type": "{item|flags.system.rulesSelections.prepareElementalMedicine.resistance}",
-            "value": "ternary(gte(@item.origin.skills.occultism.rank,4),8,ternary(gte(@item.origin.skills.occultism.rank,3),4,2))"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["prepare-elemental-medicine:skill:occultism"],
-            "type": "{item|flags.system.rulesSelections.prepareElementalMedicine.weakness}",
-            "value": "ternary(gte(@item.origin.skills.occultism.rank,4),8,ternary(gte(@item.origin.skills.occultism.rank,3),4,2))"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "option": "prepare-elemental-medicine:{item|flags.system.rulesSelections.prepareElementalMedicine.element}",
-            "predicate": ["feat:intensified-element-stance"]
           }
         },
         {
@@ -756,95 +410,9 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-protective-pose",
-      "foundry": "Compendium.pf2e.feat-effects.Item.qIPl31SfvT993Lyz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitAcid",
-                "value": "acid"
-              },
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitElectricity",
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitSonic",
-                "value": "sonic"
-              }
-            ],
-            "flag": "damageType",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EnergyType"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.damageType}",
-            "value": "floor(@item.origin.level/2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "effect:effect-rainbow-vinegar",
       "foundry": "Compendium.pf2e.equipment-effects.Item.bHCpqwKH9JM8FZa6",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rainbow-vinegar-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rainbow Vinegar (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rainbow-vinegar-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rainbow Vinegar (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "rainbow-vinegar"
-          }
-        },
         {
           "type": "rule",
           "key": "DamageDice",
@@ -886,147 +454,6 @@
             },
             "key": "ChoiceSet",
             "rollOption": "regional-specialty"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.NoLabel",
-                "value": 3
-              },
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.YesLabel",
-                "value": 4
-              }
-            ],
-            "flag": "bonus",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.WanderingChef.RegionalSpecialty.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "and": [
-                      "regional-specialty:wood",
-                      {
-                        "or": ["item:trait:disease", "item:trait:poison", "regional-specialty-bonus"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "regional-specialty:fire",
-                      {
-                        "or": ["inflicts:doomed", "inflicts:frightened", "regional-specialty-bonus"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "regional-specialty:earth",
-                      {
-                        "or": ["inflicts:enfeebled", "regional-specialty-bonus"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "regional-specialty:metal",
-                      {
-                        "or": ["inflicts:stupefied", "regional-specialty-bonus"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "regional-specialty:water",
-                      {
-                        "or": ["inflicts:deafened", "inflicts:drained", "regional-specialty-bonus"]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "selector": "saving-throw",
-            "type": "item",
-            "value": "@item.flags.system.rulesSelections.bonus"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-signature-weapon",
-      "foundry": "Compendium.pf2e.feat-effects.Item.OqZtUOemGXgi9HDM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|flags.system.rulesSelections.weapon}"]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "dawnsilver"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "duskwood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "peachwood"
           }
         }
       ]
@@ -1149,169 +576,6 @@
             "predicate": ["action:recall-knowledge"],
             "removeAfterRoll": true,
             "selector": "skill-check"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-unleash-yaoguai-might",
-      "foundry": "Compendium.pf2e.feat-effects.Item.OBsItGQScxHyUcmR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitBludgeoning",
-                "value": "bludgeoning"
-              },
-              {
-                "label": "PF2E.TraitPiercing",
-                "value": "piercing"
-              },
-              {
-                "label": "PF2E.TraitSlashing",
-                "value": "slashing"
-              }
-            ],
-            "flag": "objectResistanceType",
-            "key": "ChoiceSet",
-            "predicate": ["change-shape:yaoguai", "self:heritage:born-of-item"],
-            "prompt": "PF2E.SpecificRule.Prompt.DamageType"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["change-shape:yaoguai", "self:heritage:born-of-item"],
-            "type": "{item|flags.system.rulesSelections.objectResistanceType}",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": [
-              "change-shape:yaoguai",
-              {
-                "not": "legendary-monster-boost:enlarge"
-              }
-            ],
-            "reach": {
-              "override": "10"
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"],
-            "reach": {
-              "override": "15"
-            },
-            "resizeEquipment": true,
-            "value": "huge"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:stance-intensified-element-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.EWiuxy4H1mCVcmud",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitEarth",
-                "predicate": ["prepare-elemental-medicine:earth"],
-                "value": "acid"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "predicate": ["prepare-elemental-medicine:fire"],
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitMetal",
-                "predicate": ["prepare-elemental-medicine:metal"],
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitWater",
-                "predicate": ["prepare-elemental-medicine:water"],
-                "value": "sonic"
-              },
-              {
-                "label": "PF2E.TraitWood",
-                "predicate": ["prepare-elemental-medicine:wood"],
-                "value": "cold"
-              }
-            ],
-            "flag": "damageType",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "{item|flags.system.rulesSelections.damageType}",
-            "diceNumber": "ternary(gte(@actor.flags.system.prepareElementalMedicine.skillRank,4),2,1)",
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "and": ["prepare-elemental-medicine:earth", "target:trait:water"]
-                  },
-                  {
-                    "and": [
-                      "prepare-elemental-medicine:fire",
-                      {
-                        "or": ["target:trait:metal", "intensified-element-stance-construct-damage"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      "prepare-elemental-medicine:metal",
-                      {
-                        "or": ["target:trait:plant", "target:trait:wood", "intensified-element-stance-construct-damage"]
-                      }
-                    ]
-                  },
-                  {
-                    "and": ["prepare-elemental-medicine:water", "target:trait:fire"]
-                  },
-                  {
-                    "and": [
-                      "prepare-elemental-medicine:water",
-                      {
-                        "or": ["target:trait:earth", "intensified-element-stance-construct-damage"]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "selector": ["spell-damage", "strike-damage"]
           }
         }
       ]
@@ -1442,35 +706,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:stance-twisting-petal-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.7Eh8gHNcRNs9iIR8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "slashing",
-                "dice": 1,
-                "die": "d6"
-              }
-            },
-            "group": "brawling",
-            "key": "Strike",
-            "label": "PF2E.SpecificRule.Stance.Attack.GaleBlossom",
-            "range": null,
-            "replaceAll": false,
-            "slug": "gale-blossom",
-            "traits": ["agile", "finesse", "nonlethal", "shove", "nonlethal"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "equipment:head-gem",
       "foundry": "Compendium.pf2e.equipment-srd.Item.FA1mAc7rEyC9vzZa",
       "gaps": [
@@ -1528,42 +763,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:adamantine-mantra",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nCVX6szvnW1Js57w",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:blessing-of-defiance", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:blessing-of-defiance", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:additional-servings",
       "foundry": "Compendium.pf2e.feats-srd.Item.243yFdMntCMPLLrp",
       "gaps": [
@@ -1575,169 +774,6 @@
             "mode": "upgrade",
             "path": "system.resources.versatileVials.max",
             "value": "4 + @item.timesTaken"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:ancestral-form",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UWOSRX6FH6MZDlEw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:animal-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:animal-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:lizardfolk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:ancestral-healer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PajUTojvRtTTEPPQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:clear-mind", "item:slug:sound-body"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:clear-mind", "item:slug:sound-body"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:and-will-do-so-once-more",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9nkcjb63ibLJrzRV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "{item|name}",
-            "mode": "add",
-            "predicate": ["item:slug:all-this-will-happen-again"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:arboreal-conversationalist",
-      "foundry": "Compendium.pf2e.feats-srd.Item.AO45is6WXyK9XzMl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:speak-with-plants", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:speak-with-plants", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:awaken-the-obake",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XECkaKwvc8M8ec9H",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fear", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fear", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:poppet"
           }
         }
       ]
@@ -1758,80 +794,6 @@
             "predicate": ["item:damage:type:bleed"],
             "property": "pd-recovery-dc",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:blood-must-have-blood",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lzXVF6VTaPRfGDgj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blood-vendetta", "item:slug:share-life"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blood-vendetta", "item:slug:share-life"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:hungerseed"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:brilliant-vision",
-      "foundry": "Compendium.pf2e.feats-srd.Item.b95x1RNTFtp5TCM3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:see-the-unseen", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:see-the-unseen", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaoguai"
           }
         }
       ]
@@ -1870,48 +832,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:colugos-traversal",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xlPT1vT8pkgV3iCp",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:gentle-landing", "item:slug:jump"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:gentle-landing", "item:slug:jump"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
         }
       ]
     },
@@ -2045,50 +965,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:dissolutions-sovereignty",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PbSyQ8PRlG3x42zY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:duplicate-foe", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:duplicate-foe", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:wayang"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:distant-waterbirds-poise",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3HaftIWhhxIGWzE7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:dokkaebi-fire",
       "foundry": "Compendium.pf2e.feats-srd.Item.gRa4bvQn7rI1LoRl",
       "gaps": [
@@ -2120,30 +996,6 @@
             "slug": "burn-it-persistent",
             "type": "status",
             "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:ignition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:ignition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:goblin"
           }
         }
       ]
@@ -2271,63 +1123,9 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:energy-fortification",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qaiwbAb1PaKrZ2O0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:prepare-elemental-medicine"],
-            "property": "other-tags",
-            "value": "energy-fortification"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:false-priest-form",
       "foundry": "Compendium.pf2e.feats-srd.Item.UJdKgw8rbpkyoaeR",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:divine-lance", "item:slug:haunting-hymn"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:divine-lance", "item:slug:haunting-hymn"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:tanuki"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
@@ -2356,22 +1154,6 @@
       "slug": "feat:familiars-resolve",
       "foundry": "Compendium.pf2e.feats-srd.Item.BQ50m0Jb9qyoPchi",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:familiars-resolve"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.FamiliarsResolve"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -2411,18 +1193,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:feast-planner",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SuIRAnpe0RvNrx6I",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core 2"
         }
       ]
     },
@@ -2511,102 +1281,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:flames-of-vision",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3OmL54xnVTx1pW25",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:clairvoyance", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:clairvoyance", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:goblin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:flower-chimera",
-      "foundry": "Compendium.pf2e.feats-srd.Item.F6bfZLBMS9fUtQiQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:spiritual-guardian", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:spiritual-guardian", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:form-of-the-beloved-mother",
-      "foundry": "Compendium.pf2e.feats-srd.Item.GDyYYA91A3r80Oec",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:animal-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:animal-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:nagaji"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:form-up",
       "foundry": "Compendium.pf2e.feats-srd.Item.UpnXrLhJZ06HTaJh",
       "gaps": [
@@ -2670,18 +1344,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:ghost-path-epiphany",
-      "foundry": "Compendium.pf2e.feats-srd.Item.G96zcEKvxtWLn701",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:golden-dragons-bounty",
       "foundry": "Compendium.pf2e.feats-srd.Item.HvbVV8wjJmVmkYt7",
       "gaps": [
@@ -2720,48 +1382,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:horn-and-bone-incantation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JXKbfwsyYWcqZUUl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:animal-form", "item:slug:humanoid-form"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:animal-form", "item:slug:humanoid-form"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:hypnotic-gaze",
       "foundry": "Compendium.pf2e.feats-srd.Item.nok1dwVWHvb4SNuw",
       "gaps": [
@@ -2781,10 +1401,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Impossible Lands"
         }
       ]
     },
@@ -2807,64 +1423,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.1i2Ms9egpbnzuUjQ",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:enlarge", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:enlarge", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:kobold"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:kijimuna-whistle",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Bekco7lCUkqyLi6S",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-plant-or-fungus", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-plant-or-fungus", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
-          }
         }
       ]
     },
@@ -2899,80 +1459,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:kodama-call",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qp6O9QBifW9bj7IV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:helpful-wood-spirits", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:helpful-wood-spirits", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:light-bending-jewel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sSdlbJYQQD2TwIIb",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:invisibility", "item:slug:translocate"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:invisibility", "item:slug:translocate"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
         }
       ]
     },
@@ -3035,38 +1521,6 @@
             "path": "system.attributes.familiarAbilities.value",
             "priority": 19,
             "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:mooneater",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FKS9nLz07v9x49sE",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:eclipse-burst", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:eclipse-burst", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:lizardfolk"
           }
         }
       ]
@@ -3146,38 +1600,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:no-hands-no-problem",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xunnqCkAszIlanLF",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:telekinetic-hand", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:telekinetic-hand", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:poppet"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:numbing-spice-exhalation",
       "foundry": "Compendium.pf2e.feats-srd.Item.vsibRIwbWoG37tuC",
       "gaps": [
@@ -3194,115 +1616,12 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:oni-weapon-familiarity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3o5tWjDIcfIARHIj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": [
-              {
-                "gte": ["self:level", 5]
-              },
-              {
-                "or": [
-                  "item:base:khakkhara",
-                  "item:base:nodachi",
-                  "item:base:ogre-hook",
-                  "item:base:tetsubo",
-                  "item:tag:hungerseed-horns"
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:onis-mask",
-      "foundry": "Compendium.pf2e.feats-srd.Item.YrawssRNHsyqYuHi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:hungerseed"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:peonys-flourish",
       "foundry": "Compendium.pf2e.feats-srd.Item.jFdCLA9X9WloBvv3",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:phantom-orchestra",
-      "foundry": "Compendium.pf2e.feats-srd.Item.18B3fL77WgEY25M1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:figment", "item:slug:ventriloquism"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:figment", "item:slug:ventriloquism"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:tanuki"
-          }
         }
       ]
     },
@@ -3327,38 +1646,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:river-adaptation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ruRhslwl9ReaVcY4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:feet-to-fins", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:feet-to-fins", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:lizardfolk"
-          }
         }
       ]
     },
@@ -3499,70 +1786,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:sash-of-the-wind",
-      "foundry": "Compendium.pf2e.feats-srd.Item.e8DABlCNZ0h0i9OA",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fly", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fly", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fly"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:scarlet-strands",
-      "foundry": "Compendium.pf2e.feats-srd.Item.n4JiVs3f72XS99f6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:web", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:web", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:scorched-on-the-crackling-mountain",
       "foundry": "Compendium.pf2e.feats-srd.Item.Xdtwvy3RrrorHEzX",
       "gaps": [
@@ -3576,38 +1799,6 @@
             "predicate": ["item:damage:type:fire"],
             "property": "pd-recovery-dc",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:secrets-of-the-past",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Wu6refn3bqI1vYvi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hypercognition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hypercognition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:samsaran"
           }
         }
       ]
@@ -3653,126 +1844,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:sheltering-jewel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.g9nHhqb8Bl1njopV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:vital-beacon", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:vital-beacon", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:signature-weapon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yiZwGVErxzWCJOlW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|flags.system.rulesSelections.weapon}"]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "dawnsilver"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "duskwood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "peachwood"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:solo-dancer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.0Rr1uS9pmYa5j9f9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": [
-              "encounter:round:1",
-              {
-                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-              }
-            ],
-            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
         }
       ]
     },
@@ -3829,198 +1900,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:spiritual-echo",
-      "foundry": "Compendium.pf2e.feats-srd.Item.kHZ6OCP0Yj2xBvHB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:spirit-sense", "spellcasting:innate", "heritage:full-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:status", "spellcasting:innate", "heritage:half-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:darkness", "spellcasting:innate", "heritage:new-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:creation", "spellcasting:innate", "heritage:waning-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:blood-vendetta", "spellcasting:innate", "heritage:waxing-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:spirit-sense", "spellcasting:innate", "heritage:full-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:status", "spellcasting:innate", "heritage:half-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:darkness", "spellcasting:innate", "heritage:new-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:creation", "spellcasting:innate", "heritage:waning-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:blood-vendetta", "spellcasting:innate", "heritage:waxing-moon-sarangay"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:spiritual-headhunter",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Y5w2BOMeZpbSC6Ss",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:talking-corpse", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:talking-corpse", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:lizardfolk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:splendid-illusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bft7gWfibx3BY5BK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-scene", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-scene", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:tanuki"
-          }
         }
       ]
     },
@@ -4141,38 +2020,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:stem-the-tide",
-      "foundry": "Compendium.pf2e.feats-srd.Item.aW6Fg2Nowl4oB3qP",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:protector-tree", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:protector-tree", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
         }
       ]
     },
@@ -4313,22 +2160,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:storming-gaze", "storming-gaze:tempest-gaze"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         }
@@ -4353,48 +2184,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:the-moon-weavers-art",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ceQ09tTO4M7qwHXv",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:illusory-object", "item:slug:invisible-item"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:illusory-object", "item:slug:invisible-item"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:sarangay"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:this-too-shall-pass",
       "foundry": "Compendium.pf2e.feats-srd.Item.dxqBfIJEzoUJapyF",
       "gaps": [
@@ -4409,42 +2198,6 @@
             "property": "frequency-per",
             "value": "PT1H"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:transcend-the-azimuth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Ce5xvrkgh9eyOJLL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:cosmic-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:cosmic-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
         }
       ]
     },
@@ -4588,22 +2341,6 @@
             "text": "PF2E.SpecificRule.Magus.UnsheathingTheSwordLight.Note",
             "title": "{item|name}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:vermillion-threads",
-      "foundry": "Compendium.pf2e.feats-srd.Item.gcDnshdIZVfp9bbz",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Impossible Magic"
         }
       ]
     },
@@ -4613,22 +2350,6 @@
       "slug": "feat:vexing-tempest",
       "foundry": "Compendium.pf2e.feats-srd.Item.IsWrDVtDsWDKTPSi",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:air", "spellshape:vexing-tempest"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -4685,38 +2406,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:water-to-water",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yWt2Em1Cz7mgDS1R",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:samsaran"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:wayang-lore",
       "foundry": "Compendium.pf2e.feats-srd.Item.riuC44zpzZLGJUul",
       "gaps": [
@@ -4739,88 +2428,12 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:wayang-weapon-familiarity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5ij2nnZj4v2dx5N1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": [
-              {
-                "gte": ["self:level", 5]
-              },
-              {
-                "or": [
-                  "item:base:blowgun",
-                  "item:base:fighting-fan",
-                  "item:base:longspear",
-                  "item:base:machete",
-                  "item:base:sai",
-                  "item:base:trident"
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Impossible Lands"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:whirling-in-the-summer-storm",
       "foundry": "Compendium.pf2e.feats-srd.Item.EqNhUXGFjk99QzCg",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:whispers-in-the-night",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qYJyzAk8TOWPjaAL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:darkness", "item:slug:ventriloquism"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:darkness", "item:slug:ventriloquism"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:goblin"
-          }
         }
       ]
     },
@@ -4875,18 +2488,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:witness-of-earth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.NhBKdOa02dCMxUnG",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:world-breaking-footfall",
       "foundry": "Compendium.pf2e.feats-srd.Item.9oQRX6ss2pSqMZBr",
       "gaps": [
@@ -4897,48 +2498,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:world-protectors-hospitality",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2sVR3Z1TPZ8pQdQ0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:create-food", "item:slug:cleanse-cuisine"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:create-food", "item:slug:cleanse-cuisine"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:yaksha"
-          }
         }
       ]
     },
@@ -4963,22 +2522,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:bakuwa-lizardfolk",
-      "foundry": "Compendium.pf2e.heritages.Item.OIW3UYrdaWLwUZCh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Bakuwa Lizardfolk Bony Plates"
-          }
         }
       ]
     },
@@ -5104,65 +2647,9 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "heritage:dokkaebi-goblin",
-      "foundry": "Compendium.pf2e.heritages.Item.gf2CfXocpIQgRsCY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:figment", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:figment", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:goblin"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "heritage:gandharva",
       "foundry": "Compendium.pf2e.heritages.Item.lBSO9RuEUv2P4rnp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-instrument", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-instrument", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:sprite"
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",
@@ -5374,54 +2861,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "heritage:shimmertongue-nagaji",
-      "foundry": "Compendium.pf2e.heritages.Item.Cmj0pI0GPHl7kBUB",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.J7T7bDLaQGoY1sMF"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:steadfast-tanuki",
-      "foundry": "Compendium.pf2e.heritages.Item.5gqcEsJ4gkE6W5jj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "value": "Compendium.pf2e.feats-srd.Item.Everyday Form"
-              },
-              {
-                "value": "Compendium.pf2e.feats-srd.Item.Teakettle Form"
-              }
-            ],
-            "flag": "steadfastTanuki",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Feat"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.steadfastTanuki}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "heritage:tsukumogami-poppet",
       "foundry": "Compendium.pf2e.heritages.Item.cKgxEWnRVazFPi3M",
       "gaps": [
@@ -5448,36 +2887,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Lost Omens The Grand Bazaar"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:virtuous-tanuki",
-      "foundry": "Compendium.pf2e.heritages.Item.JtrZ2TcPXP1uIcmd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "consumable",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "self:condition:sickened",
-              {
-                "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
-              }
-            ],
-            "priority": 121,
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Conditions.Sickened.AllowEatOrDrink"
-              }
-            ]
-          }
         }
       ]
     },
@@ -5612,25 +3021,46 @@
       ]
     },
     {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "weapon:twisting-gale",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2iKqXkRAq8qwlFlT",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "runes.property",
-          "raw": "impactful"
-        }
-      ]
-    },
-    {
       "type": "vocabulary",
       "kind": "damage-type",
       "slug": "untyped",
       "reason": "unmapped-value",
       "detail": "untyped"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "hungerseed",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionHungerseed"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "sarangay",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionSarangay"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "tanuki",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionTanuki"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "yaksha",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionYaksha"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "yaoguai",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionYaoguai"
     }
   ]
 }

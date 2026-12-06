@@ -71,6 +71,7 @@ async function account(users: InMemoryUserRepository, role: UserRole): Promise<U
   const member = User.fromProfile(id, new ProfileBuilder().build(), NOW);
   const user = User.codec.decode({ ...User.codec.encode(member), role });
   await users.insertWithAccount(user, OAuthProvider.GitHub, ProviderSubject.parse(newId()));
+
   return id;
 }
 
@@ -86,18 +87,21 @@ async function fixture(): Promise<Fixture> {
   const reports = new BugReportService(repository, new InMemoryCharacterSnapshotSource(), fixedClock(NOW.toString()));
   const triage = new BugReportTriageService(repository, users);
   const api = new Elysia().use(problemHandler).use(bugReportRoutes(reports, triage, new FakeAuthenticator()));
+
   return { api, maintainer, member, older, newer };
 }
 
 async function call(api: AnyElysia, { method, path, user, body }: Call): Promise<Response> {
-  const headers = { 'content-type': 'application/json', ...(user === undefined ? {} : actingAs(user)) };
-  return api.handle(
-    new Request(`http://localhost${path}`, {
-      method,
-      headers,
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    }),
-  );
+  const headers = new Headers(user === undefined ? undefined : actingAs(user));
+  headers.set('content-type', 'application/json');
+
+  const init: RequestInit = { method, headers };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return api.handle(new Request(`http://localhost${path}`, init));
 }
 
 describe('bug report triage routes', () => {
@@ -110,7 +114,8 @@ describe('bug report triage routes', () => {
   test('a maintainer lists the reports newest first, saying which carry a snapshot', async () => {
     const response = await call(setup.api, { method: 'GET', path: '/bug-reports', user: setup.maintainer });
     expect(response.status).toBe(200);
-    const items = (await response.json()) as { id: string; hasSnapshot: boolean }[];
+    // SAFETY: the triage list route answers with one item per report, each carrying `id` and `hasSnapshot`; the status is asserted above.
+    const items = (await response.json()) as Array<{ id: string; hasSnapshot: boolean }>;
     expect(items.map(({ id }) => id)).toStrictEqual([setup.newer.id, setup.older.id]);
     expect(items.map(({ hasSnapshot }) => hasSnapshot)).toStrictEqual([true, false]);
   });

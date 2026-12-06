@@ -5,6 +5,7 @@ import type { AnyElysia } from 'elysia';
 
 import { campaigns } from './campaigns';
 import { characters } from './characters';
+import { compression } from './compression';
 import { content } from './content';
 import type { Database } from './database';
 import type { Env } from './env';
@@ -20,7 +21,7 @@ import { PioneerCharacterSnapshots } from './pioneer-character-snapshots';
 export type AppExtension = (identity: Identity) => AnyElysia;
 
 /** Composition root: the only place adapters, services and routes meet. */
-export function createApp(db: Database, env: Env, extensions: readonly AppExtension[] = []): AnyElysia {
+export function createApp(db: Database, env: Env, extensions: ReadonlyArray<AppExtension> = []): AnyElysia {
   const clock = systemClock;
   // Identity needs the character export for bug report snapshots, and the characters need identity's authenticator.
   const snapshots = new PioneerCharacterSnapshots();
@@ -30,15 +31,28 @@ export function createApp(db: Database, env: Env, extensions: readonly AppExtens
 
   let app: AnyElysia = new Elysia({ prefix: API_PREFIX })
     .use(problemHandler)
+    .use(compression)
     .use(csrf(env))
     .get('/health', () => ({ status: 'ok' }))
     .use(identityParts.routes)
     .use(character.routes)
-    .use(campaigns(db, clock, { authenticator: identityParts.authenticator, flaggedItems: character.flaggedItems }))
+    .use(
+      campaigns(db, clock, {
+        authenticator: identityParts.authenticator,
+        flaggedItems: character.flaggedItems,
+        vitals: character.vitals,
+        keyItems: character.keyItems,
+        keyItemPromotion: character.keyItemPromotion,
+        transferLines: character.transferLines,
+        content: character.content,
+      }),
+    )
     .use(homebrew(db, clock, identityParts.authenticator))
     .use(content(db, identityParts.authenticator));
+
   for (const extend of extensions) {
     app = app.use(extend(identityParts));
   }
+
   return app;
 }

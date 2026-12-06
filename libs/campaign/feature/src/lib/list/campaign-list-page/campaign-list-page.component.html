@@ -2,16 +2,17 @@
   <fr-page-header [title]="'campaign.list.title' | transloco" [description]="'campaign.list.description' | transloco" />
   <fr-page-body>
     <fr-stack gap="xl">
-      <fr-surface>
-        <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
-          <fr-stack gap="md">
-            <fr-heading variant="subheading" [level]="2">{{ 'campaign.list.newHeading' | transloco }}</fr-heading>
-            <fr-text-field
-              [label]="'campaign.list.nameLabel' | transloco"
-              [placeholder]="'campaign.list.namePlaceholder' | transloco"
-              [hint]="'campaign.list.nameHint' | transloco"
-              [formField]="form.name"
-            />
+      <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
+        <fr-card [heading]="'campaign.list.newHeading' | transloco">
+          <fr-card-content>
+            <fr-field>
+              <fr-label>{{ 'campaign.list.nameLabel' | transloco }}</fr-label>
+              <fr-text-input [placeholder]="'campaign.list.namePlaceholder' | transloco" [formField]="form.name" />
+              <fr-field-hint>{{ 'campaign.list.nameHint' | transloco }}</fr-field-hint>
+              <fr-field-error />
+            </fr-field>
+          </fr-card-content>
+          <fr-card-footer>
             <fr-stack direction="horizontal" justify="end">
               <fr-async-button
                 type="submit"
@@ -22,39 +23,90 @@
                 {{ 'campaign.list.create' | transloco }}
               </fr-async-button>
             </fr-stack>
-          </fr-stack>
-        </fr-async-form>
-      </fr-surface>
+          </fr-card-footer>
+        </fr-card>
+      </fr-async-form>
 
-      <fr-async-region [errorMessage]="'campaign.list.loadError' | transloco">
-        <ng-template frAsyncPending>
-          <fr-stack gap="md">
-            @for (placeholder of placeholders; track placeholder) {
-              <fr-surface><fr-skeleton width="lg" /></fr-surface>
-            }
-          </fr-stack>
-        </ng-template>
-        <ng-template let-campaigns [frAsyncData]="store.list">
-          <fr-virtual-list gap="md" estimate="md" [itemKey]="campaignKey">
-            <ng-template let-campaign [frVirtualItem]="campaigns">
-              <fr-surface>
-                <fr-stack gap="2xs">
-                  <fr-link variant="subheading" [to]="[campaign.id]">{{ campaign.name }}</fr-link>
-                  <fr-text tone="muted">{{
-                    'campaign.list.members' | transloco: { count: campaign.members.length }
-                  }}</fr-text>
-                  <fr-text variant="caption" tone="subtle"
-                    >{{ 'campaign.list.started' | transloco }} <fr-date format="relative" [value]="campaign.createdAt"
-                  /></fr-text>
-                </fr-stack>
-              </fr-surface>
-            </ng-template>
-          </fr-virtual-list>
-          @if (campaigns.length === 0) {
-            <fr-text element="p" tone="muted">{{ 'campaign.list.empty' | transloco }}</fr-text>
+      <fr-stack gap="none">
+        <fr-table-toolbar [label]="'campaign.list.label' | transloco">
+          <fr-search-input
+            frToolbarSearch
+            [ariaLabel]="'campaign.list.search' | transloco"
+            [placeholder]="'campaign.list.search' | transloco"
+            [value]="view.search()"
+            (searched)="search($event)"
+          />
+          <fr-filter-bar frToolbarFilters [fields]="fields()" [value]="view.filters()" (valueChange)="filter($event)" />
+          @if (total(); as shown) {
+            <fr-text frToolbarCount element="p" variant="caption" tone="muted">{{
+              'campaign.list.count' | transloco: { count: shown }
+            }}</fr-text>
           }
-        </ng-template>
-      </fr-async-region>
+        </fr-table-toolbar>
+
+        <fr-async-region [errorMessage]="'campaign.list.loadError' | transloco">
+          <ng-template frAsyncPending>
+            <fr-table
+              hideCaption
+              loading
+              [caption]="'campaign.list.caption' | transloco"
+              [data]="[]"
+              [columns]="columns()"
+            />
+          </ng-template>
+          <ng-template let-campaigns [frAsyncData]="store.list">
+            @if (campaigns.total === 0) {
+              @if (!store.list.isPlaceholderData()) {
+                <fr-empty-state>
+                  <fr-empty-state-media [icon]="emptyIcon" />
+                  <fr-empty-state-header>
+                    <fr-empty-state-title>{{
+                      (narrowed() ? 'campaign.list.noMatches' : 'campaign.list.empty') | transloco
+                    }}</fr-empty-state-title>
+                    @if (narrowed()) {
+                      <fr-empty-state-description>{{
+                        'campaign.list.noMatchesHint' | transloco
+                      }}</fr-empty-state-description>
+                    }
+                  </fr-empty-state-header>
+                  @if (narrowed()) {
+                    <fr-button (pressed)="clear()">{{ 'campaign.list.clear' | transloco }}</fr-button>
+                  }
+                </fr-empty-state>
+              }
+            } @else {
+              <fr-table
+                hideCaption
+                [caption]="'campaign.list.caption' | transloco"
+                [data]="campaigns.items"
+                [columns]="columns()"
+                [rowId]="campaignKey"
+              />
+              @let pages = pageCount(campaigns.total, campaigns.pageSize);
+              <fr-stack
+                direction="horizontal"
+                justify="between"
+                align="center"
+                role="navigation"
+                [attr.aria-label]="'campaign.list.pages.label' | transloco"
+              >
+                <fr-text tone="muted" aria-live="polite">{{
+                  'campaign.list.pages.indicator'
+                    | transloco: { page: campaigns.page, pages: pages, total: campaigns.total }
+                }}</fr-text>
+                <fr-stack direction="horizontal" gap="sm">
+                  <fr-button [disabled]="campaigns.page <= 1" (pressed)="goTo(campaigns.page - 1)">{{
+                    'campaign.list.pages.previous' | transloco
+                  }}</fr-button>
+                  <fr-button [disabled]="campaigns.page >= pages" (pressed)="goTo(campaigns.page + 1)">{{
+                    'campaign.list.pages.next' | transloco
+                  }}</fr-button>
+                </fr-stack>
+              </fr-stack>
+            }
+          </ng-template>
+        </fr-async-region>
+      </fr-stack>
     </fr-stack>
   </fr-page-body>
 </fr-page>

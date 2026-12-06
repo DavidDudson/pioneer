@@ -2,11 +2,19 @@
   <fr-stack gap="sm">
     <fr-heading variant="subheading" [level]="4">{{ name() }}</fr-heading>
     <pio-kit-contents [lines]="lines()" />
-    <fr-select-field
-      [label]="'character.sheet.inventory.place' | transloco"
-      [options]="places()"
-      [formField]="form.container"
-    />
+    <fr-field>
+      <fr-label>{{ 'character.sheet.inventory.place' | transloco }}</fr-label>
+      <fr-picker
+        [rows]="places.rows.shown()"
+        [columns]="places.columns()"
+        [rowValue]="places.value"
+        [rowLabel]="places.label"
+        [formField]="form.container"
+        (searched)="places.rows.query.set($event)"
+        (sorted)="places.rows.ordering.set($event)"
+      />
+      <fr-field-error />
+    </fr-field>
     @if (bill(); as bill) {
       <pio-shop-bill
         [cost]="bill.cost"

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Rituals.aspx?ID=169"
       }
     ],
     "description": [
@@ -196,7 +198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Rituals.aspx?ID=170"
       }
     ],
     "description": [
@@ -403,7 +407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Rituals.aspx?ID=171"
       }
     ],
     "description": [

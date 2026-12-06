@@ -5,7 +5,7 @@ import * as z from 'zod';
 import { Slug } from './content-id';
 import { RulesMessage } from './messages';
 import { Predicate } from './predicate';
-import { RuleElementKey, ruleElementBase, RuleValue } from './rule-element-base';
+import { ruleElementBase, RuleElementKey, RuleValue } from './rule-element-base';
 import { NumericAlterationMode, TraitAlterationMode } from './rule-element-item-alteration';
 import { WeaponCategory } from './rule-element-proficiency';
 import { Trait } from './trait';
@@ -19,8 +19,9 @@ const TRAITS_MAX = 16;
 const Traits = z.array(Trait).max(TRAITS_MAX).readonly().check(uniqueItems);
 
 /** Whether a Strike element gives exactly one shape: the fist, or an attack of its own with a slug, category and damage. */
-function hasOneShape({ fist, slug, category, damage }: StrikeFields): boolean {
+function hasOneSource({ fist, slug, category, damage }: StrikeFields): boolean {
   const own = slug !== undefined && category !== undefined && damage !== undefined;
+
   return fist === true ? slug === undefined && category === undefined && damage === undefined : own;
 }
 
@@ -49,7 +50,8 @@ type StrikeFields = z.infer<z.ZodObject<typeof strikeFields>>;
  */
 export const StrikeElement = z
   .strictObject(strikeFields)
-  .refine(hasOneShape, issueParams(message(RulesMessage.StrikeShape)));
+  .refine(hasOneSource, issueParams(message(RulesMessage.StrikeSource)));
+
 export type StrikeElement = z.infer<typeof StrikeElement>;
 
 /** What an adjustment of Strikes changes besides their traits. */
@@ -58,22 +60,29 @@ export const StrikeProperty = {
   Materials: 'materials',
   PropertyRunes: 'property-runes',
   RangeIncrement: 'range-increment',
+  Reach: 'reach',
 } as const;
+
 export type StrikeProperty = ValueOf<typeof StrikeProperty>;
 
 const AddMode = z.literal(NumericAlterationMode.Add);
 
-/** Fields of every adjustment: which Strikes it reaches (their roll options, `item:ranged`); all of them when absent. */
+/**
+ * Fields of every adjustment: which Strikes it reaches (their roll options, `item:ranged`); all of them when absent.
+ * `etched` narrows it to the weapon the element's item is etched on, as a property rune's elements need.
+ */
 const adjustmentBase = {
   key: z.literal(RuleElementKey.AdjustStrike),
   strikes: Predicate.optional(),
+  etched: z.literal(true).optional(),
   ...ruleElementBase,
 };
 
 /**
  * Changes the Strikes of the character's weapons that satisfy `strikes`, as Foundry pf2e's `AdjustStrike` does
  * (ADR-0008): a trait added or removed (`holy`), a material (`silver`) or a property rune (`ghost-touch`) a weapon
- * counts as having for the Strike, or its range increment. The `property` decides which modes and values fit.
+ * counts as having for the Strike, its range increment, or the reach it has (a melee weapon's, in feet, when it is
+ * longer than the wielder's own). The `property` decides which modes and values fit.
  */
 export const AdjustStrikeElement = z.discriminatedUnion('property', [
   z.strictObject({
@@ -100,5 +109,12 @@ export const AdjustStrikeElement = z.discriminatedUnion('property', [
     mode: z.enum(NumericAlterationMode),
     value: RuleValue,
   }),
+  z.strictObject({
+    ...adjustmentBase,
+    property: z.literal(StrikeProperty.Reach),
+    mode: z.enum(NumericAlterationMode),
+    value: RuleValue,
+  }),
 ]);
+
 export type AdjustStrikeElement = z.infer<typeof AdjustStrikeElement>;

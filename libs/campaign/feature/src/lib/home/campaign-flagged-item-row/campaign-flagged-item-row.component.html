@@ -1,13 +1,14 @@
 <fr-list-item>
-  <fr-stack direction="horizontal" gap="sm" align="center" wrap>
-    <fr-stack gap="3xs" grow>
-      <fr-text weight="medium">{{
-        'campaign.itemReview.item' | transloco: { item: item().itemName, character: item().characterName }
-      }}</fr-text>
-      <fr-text variant="caption" tone="subtle">{{ reason() | transloco: reasonParams() }}</fr-text>
-    </fr-stack>
+  <fr-item-content
+    [heading]="'campaign.itemReview.item' | transloco: { item: item().itemName, character: item().characterName }"
+    [byline]="reason() | transloco: reasonParams()"
+  >
     @if (approval() !== undefined) {
       <fr-badge>{{ 'campaign.itemReview.approvedByGm' | transloco }}</fr-badge>
+    }
+  </fr-item-content>
+  <fr-item-actions>
+    @if (approval() !== undefined) {
       @if (manageable()) {
         <fr-async-button
           size="sm"
@@ -21,6 +22,15 @@
     } @else if (manageable()) {
       <fr-async-button
         size="sm"
+        [action]="promote"
+        [describeError]="describePromoteError"
+        [confirmLabel]="'campaign.itemReview.promoteConfirm' | transloco: confirmPromote()"
+        [pendingLabel]="'campaign.itemReview.promoting' | transloco"
+        [successLabel]="'campaign.itemReview.promoted' | transloco"
+        >{{ 'campaign.itemReview.promote' | transloco }}</fr-async-button
+      >
+      <fr-async-button
+        size="sm"
         [action]="approve"
         [describeError]="describeError"
         [pendingLabel]="'campaign.itemReview.approving' | transloco"
@@ -28,5 +38,5 @@
         >{{ 'campaign.itemReview.approve' | transloco }}</fr-async-button
       >
     }
-  </fr-stack>
+  </fr-item-actions>
 </fr-list-item>

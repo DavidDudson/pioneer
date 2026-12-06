@@ -3,15 +3,17 @@ import { describe, expect, test } from 'bun:test';
 import { triggerMatches } from '@pioneer/rules/catalog';
 import { ContentEntryFile, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
+import type { JsonObject, JsonValue } from './entry-json.ts';
 import { enrichTriggerFile } from './trigger-enrichment.ts';
 
 const PACK = 'player-core';
-const prose = (words: string): unknown[] => [{ type: 'paragraph', content: [{ type: 'text', text: words }] }];
+const prose = (words: string): Array<JsonValue> => [{ type: 'paragraph', content: [{ type: 'text', text: words }] }];
 
 /** A Player Core entry's JSON, as a pack file holds it. */
-function entry(name: string, kind: string, data: object): object {
+function entry(name: string, kind: string, data: JsonObject): object {
   const slug = `${kind}:${name}`;
-  return {
+
+  const base = {
     id: contentId(PackId.parse(PACK), EntrySlug.parse(slug)),
     pack: PACK,
     slug,
@@ -22,18 +24,25 @@ function entry(name: string, kind: string, data: object): object {
     sources: [{ kind: 'book', book: 'player-core', page: 1 }],
     description: [],
     rules: [],
-    ...(kind === 'action' ? {} : { level: 1 }),
-    data,
   };
+
+  return kind === 'action' ? { ...base, data } : { ...base, level: 1, data };
 }
 
-const free = (words: string): object => ({ cost: 'free', trigger: prose(words) });
+/** A free action as a pack file holds it, with the words of its trigger. */
+interface FreeActionJson extends JsonObject {
+  readonly cost: string;
+  readonly trigger: ReadonlyArray<JsonValue>;
+}
+
+const free = (words: string): FreeActionJson => ({ cost: 'free', trigger: prose(words) });
 const TURN_START = { event: 'turn-start' };
 const FOCUS = { event: 'cast-spell', predicate: ['item:trait:focus'] };
 
 /** The file after the pass, with matches read from its own entries. */
-function enrich(file: readonly object[]): readonly unknown[] | undefined {
+function enrich(file: ReadonlyArray<object>): ReadonlyArray<unknown> | undefined {
   const matches = triggerMatches(ContentEntryFile.parse(file), new Map());
+
   return enrichTriggerFile(file, new Map(matches.map((match) => [match.entry, match.triggerEvent])));
 }
 
@@ -56,6 +65,7 @@ describe('trigger enrichment', () => {
       ...free('Your turn begins.'),
       triggerEvent: { event: 'turn-end' },
     });
+
     const unmatched = entry('unmatched', 'action', free('An ally is about to use an action.'));
     const steady = entry('steady', 'action', free('Your turn begins.'));
 

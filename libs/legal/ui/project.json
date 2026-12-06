@@ -1,0 +1,15 @@
+{
+  "name": "legal-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/legal/ui/src",
+  "prefix": "pio",
+  "tags": ["scope:legal", "type:ui", "platform:web"],
+  "targets": {
+    "storybook": {
+      "options": {
+        "port": 6011
+      }
+    }
+  }
+}

@@ -1,6 +1,5 @@
-<fr-surface>
-  <fr-stack gap="md">
-    <fr-heading variant="subheading" [level]="2">{{ 'campaign.packs.heading' | transloco }}</fr-heading>
+<fr-card [heading]="'campaign.packs.heading' | transloco">
+  <fr-card-content>
     <fr-async-region [errorMessage]="'campaign.packs.loadError' | transloco">
       <ng-template frAsyncPending>
         <fr-stack gap="sm">
@@ -13,11 +12,15 @@
         </fr-stack>
       </ng-template>
       <ng-template let-packs [frAsyncData]="store.packs">
-        <fr-stack gap="md">
+        <fr-stack>
           @if (packs.enabled.length === 0) {
-            <fr-empty-state [icon]="emptyIcon" [title]="'campaign.packs.empty' | transloco" />
+            <fr-empty-state
+              ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
+                'campaign.packs.empty' | transloco
+              }}</fr-empty-state-title></fr-empty-state
+            >
           } @else {
-            <fr-list gap="sm">
+            <fr-list>
               @for (pack of packs.enabled; track pack.packId) {
                 <pio-campaign-pack-row
                   [pack]="pack"
@@ -36,5 +39,5 @@
         </fr-stack>
       </ng-template>
     </fr-async-region>
-  </fr-stack>
-</fr-surface>
+  </fr-card-content>
+</fr-card>

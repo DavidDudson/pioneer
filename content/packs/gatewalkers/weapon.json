@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 235,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4032"
       }
     ],
     "description": [
@@ -99,7 +101,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 235,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4032"
       }
     ],
     "description": [
@@ -187,7 +191,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 235,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4032"
       }
     ],
     "description": [
@@ -275,7 +281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4022"
       }
     ],
     "description": [
@@ -332,7 +340,43 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 17
+            "dc": 17,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, then dazzled for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",

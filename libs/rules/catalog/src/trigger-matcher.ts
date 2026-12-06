@@ -18,12 +18,16 @@ export type RefNames = ReadonlyMap<ContentId, ContentText>;
  */
 const KNOWN_TRIGGERS: ReadonlyMap<string, TriggerEvent> = new Map<string, TriggerEvent>([
   ['you roll initiative', { event: TriggerEventType.Initiative }],
+  ['you roll for initiative', { event: TriggerEventType.Initiative }],
   ['your turn begins', { event: TriggerEventType.TurnStart }],
   ['you begin your turn', { event: TriggerEventType.TurnStart }],
+  ['you start your turn', { event: TriggerEventType.TurnStart }],
+  ['your turn starts', { event: TriggerEventType.TurnStart }],
   ['at the start of your turn', { event: TriggerEventType.TurnStart }],
   ['the start of your turn', { event: TriggerEventType.TurnStart }],
   ['your turn ends', { event: TriggerEventType.TurnEnd }],
   ['you end your turn', { event: TriggerEventType.TurnEnd }],
+  ['you finish your turn', { event: TriggerEventType.TurnEnd }],
   ['at the end of your turn', { event: TriggerEventType.TurnEnd }],
   ['the end of your turn', { event: TriggerEventType.TurnEnd }],
   ['you cast a spell', { event: TriggerEventType.CastSpell }],
@@ -36,6 +40,8 @@ const KNOWN_TRIGGERS: ReadonlyMap<string, TriggerEvent> = new Map<string, Trigge
   ['you make a strike', { event: TriggerEventType.Strike }],
   ['you attempt a strike', { event: TriggerEventType.Strike }],
   ['you take damage', { event: TriggerEventType.DamageTaken }],
+  ['you are dealt damage', { event: TriggerEventType.DamageTaken }],
+  ['you are damaged', { event: TriggerEventType.DamageTaken }],
 ]);
 
 /** The words an inline node shows; undefined for a node that carries more than words (a check, damage, a glyph). */
@@ -43,25 +49,53 @@ function inlineText(node: InlineNode, names: RefNames): string | undefined {
   if (node.type === InlineKind.Text) {
     return node.text;
   }
+
   if (node.type === InlineKind.Ref) {
     return node.label ?? names.get(node.id);
   }
+
   return undefined;
 }
 
 /** A one-paragraph trigger as plain words, or undefined when it is anything richer. */
 function triggerWords(trigger: RichText, names: RefNames): string | undefined {
   const [block, ...rest] = trigger;
+
   if (block?.type !== BlockKind.Paragraph || rest.length > 0) {
     return undefined;
   }
+
   const words = block.content.map((node) => inlineText(node, names));
+
   return words.every((word) => word !== undefined) ? words.join('') : undefined;
 }
 
 /** Lowercase, single spaces, no closing full stop. */
 function normalise(words: string): string {
-  return words.replaceAll('’', "'").replaceAll(/\s+/gu, ' ').trim().replace(/\.$/u, '').toLowerCase();
+  return words
+    .replaceAll('’', "'")
+    .replaceAll(/\s+/gu, ' ')
+    .trim()
+    .replace(/\s*\.$/u, '')
+    .toLowerCase();
+}
+
+const NOT_WORDS = '<…>';
+
+function phrasingText(node: InlineNode, names: RefNames): string {
+  return inlineText(node, names) ?? NOT_WORDS;
+}
+
+/**
+ * A trigger's wording normalised for grouping in the coverage report: lowercase, single spaces, no closing full stop,
+ * and `<…>` for anything that isn't words (an unnamed link, a check, a glyph). Paragraphs are joined by ` / `.
+ */
+export function triggerPhrasing(trigger: RichText, names: RefNames): string {
+  const paragraphs = trigger.map((block) =>
+    block.type === BlockKind.Paragraph ? block.content.map((node) => phrasingText(node, names)).join('') : NOT_WORDS,
+  );
+
+  return paragraphs.map((words) => normalise(words)).join(' / ');
 }
 
 /**
@@ -70,6 +104,7 @@ function normalise(words: string): string {
  */
 export function matchTrigger(trigger: RichText, names: RefNames): TriggerEvent | undefined {
   const words = triggerWords(trigger, names);
+
   return words === undefined ? undefined : KNOWN_TRIGGERS.get(normalise(words));
 }
 
@@ -78,9 +113,11 @@ export function entryAction(entry: ContentEntry): ActionData | undefined {
   if (entry.kind === ContentKind.Action) {
     return entry.data;
   }
+
   if (entry.kind === ContentKind.Feat || entry.kind === ContentKind.ClassFeature) {
     return entry.data.action;
   }
+
   return undefined;
 }
 
@@ -100,13 +137,16 @@ export interface TriggerMatch {
  * event keeps it, so a hand correction is never overwritten. An action whose requirements are only wording is skipped:
  * the engine can't read them, so its event needs a predicate set by hand, or it would fire when they aren't met.
  */
-export function triggerMatches(entries: readonly ContentEntry[], names: RefNames): readonly TriggerMatch[] {
+export function triggerMatches(entries: ReadonlyArray<ContentEntry>, names: RefNames): ReadonlyArray<TriggerMatch> {
   return entries.flatMap((entry) => {
     const action = entryAction(entry);
+
     if (action?.trigger === undefined || action.triggerEvent !== undefined || isWordingOnly(action)) {
       return [];
     }
+
     const triggerEvent = matchTrigger(action.trigger, names);
+
     return triggerEvent === undefined ? [] : [{ entry: contentKey(entry.pack, entry.slug), triggerEvent }];
   });
 }

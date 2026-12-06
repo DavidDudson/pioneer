@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9338"
       }
     ],
     "description": [
@@ -103,7 +105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4268"
       }
     ],
     "description": [
@@ -188,7 +192,8 @@
         "max": 1,
         "per": "round"
       }
-    }
+    },
+    "supersedes": ["5f5f3ba8-3d8c-5192-a097-d005f7deed9d"]
   },
   {
     "id": "60059b8f-c2c8-5740-9ad7-cf72ea02c5ca",
@@ -235,7 +240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4261"
       }
     ],
     "description": [
@@ -244,7 +251,15 @@
         "content": [
           {
             "type": "text",
-            "text": "You cycle arcane power through your body and weapon using specialized forms, breathing, or footwork. While you're in the stance, your melee Strikes gain the arcane trait (making them magical) and deal 1 extra force damage, and you gain resistance 1 to damage from spells. If you have the Weapon Specialization class feature, the damage and resistance increase to 2, and if you have "
+            "text": "You cycle arcane power through your body and weapon using specialized forms, breathing, or footwork. While you're in the stance, your melee Strikes gain the arcane trait (making them magical) and deal 1 extra force damage, and you gain resistance 1 to damage from spells. If you have the "
+          },
+          {
+            "type": "ref",
+            "id": "ffa82ea1-1d92-58b0-b19c-ae3e23446328"
+          },
+          {
+            "type": "text",
+            "text": " class feature, the damage and resistance increase to 2, and if you have "
           },
           {
             "type": "ref",
@@ -274,7 +289,8 @@
       "cost": "one",
       "category": "offensive",
       "selfEffect": "ea08ae3e-9a17-5aa1-b588-35c887c34925"
-    }
+    },
+    "supersedes": ["c37a3b0e-49e0-5ac4-a746-da1dfcb3852e"]
   },
   {
     "id": "9d00a8e8-7025-50a1-a568-99ab93044399",
@@ -333,7 +349,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4270"
       }
     ],
     "description": [
@@ -371,7 +389,8 @@
     },
     "data": {
       "category": "interaction"
-    }
+    },
+    "supersedes": ["8fd196f1-3f5f-5e44-82da-16f57f461989"]
   },
   {
     "id": "850122d8-cacd-5d29-8bc9-afcf8cf2a6ef",
@@ -694,7 +713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 11,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4262"
       }
     ],
     "description": [
@@ -936,7 +957,51 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "options": ["inflicts:drained"]
+            "options": ["inflicts:drained"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "No effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains a small amount of life force. The enemy takes additional void damage equal to half your level."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains enough life force to satisfy itself. The enemy takes additional void damage equal to half your level and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 1"
+                },
+                {
+                  "type": "text",
+                  "text": ". Your eidolon gains temporary Hit Points equal to the enemy's level, which last for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains an incredible amount of life force and is thoroughly glutted with energy. As failure, but the enemy is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and the temporary Hit Points are equal to double the enemy's level."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1029,7 +1094,8 @@
     "data": {
       "cost": "two",
       "category": "offensive"
-    }
+    },
+    "supersedes": ["173ef221-de89-5283-9cfb-770bac753030"]
   },
   {
     "id": "a878e0c5-b88e-5601-b272-8cc401a28717",
@@ -1222,7 +1288,33 @@
           },
           {
             "type": "check",
-            "statistic": "save:reflex"
+            "statistic": "save:reflex",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The enemy is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes no damage, but takes a –10 foot circumstance penalty to its Speeds."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes half damage, takes a –10-foot circumstance penalty to its Speeds, and at the end of each of its turns, takes half damage again."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The enemy is immobilized, takes full damage, and at the end of each of its turns, takes full damage again."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1516,7 +1608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4271"
       }
     ],
     "description": [
@@ -1626,7 +1720,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4263"
       }
     ],
     "description": [
@@ -1687,7 +1783,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4265"
       }
     ],
     "description": [
@@ -1720,7 +1818,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4267"
       }
     ],
     "description": [
@@ -1758,7 +1858,8 @@
     "data": {
       "cost": "three",
       "category": "interaction"
-    }
+    },
+    "supersedes": ["655b420d-b55f-5eef-b14c-c4e3a257ac7c"]
   },
   {
     "id": "338ad80e-d5d3-509d-aa07-452d2475ef93",
@@ -1847,7 +1948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9338"
       }
     ],
     "description": [
@@ -1930,7 +2033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9363"
       }
     ],
     "description": [
@@ -2141,7 +2246,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9376"
       }
     ],
     "description": [
@@ -2328,7 +2435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4269"
       }
     ],
     "description": [
@@ -2402,7 +2511,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["a1590210-2f4e-51fe-9e44-f96d8f964c4d"]
   },
   {
     "id": "c1f1e123-88c2-57b8-9311-da81d19d6200",
@@ -2415,7 +2525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9355"
       }
     ],
     "description": [
@@ -2482,7 +2594,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9301"
       }
     ],
     "description": [
@@ -2516,7 +2630,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 11,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4260"
       }
     ],
     "description": [
@@ -2556,14 +2672,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "gte": ["item:cast:actions", 1]
+          },
+          "item:trait:focus",
+          "item:trait:magus"
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You recharge your Spellstrike when you cast a conflux spell that takes at least 1 action to cast."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.QDW9H8XLIjuW2fE4"
     },
     "data": {
       "cost": "two",
       "category": "offensive"
-    }
+    },
+    "supersedes": ["3ed95565-78ac-5824-9bfd-2bdb6073b247"]
   },
   {
     "id": "cbf4adc5-edaf-5ba9-b0ef-f8b6cbf6fa24",
@@ -2766,7 +2908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=4264"
       }
     ],
     "description": [

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2627"
       }
     ],
     "description": [
@@ -161,7 +163,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 2d8 bludgeoning, and after a successful Strike, you can spend an action to attempt to Grab the target."
+                        "text": " 2d8 bludgeoning, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target."
                       }
                     ]
                   }
@@ -223,7 +233,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 2d10 piercing, and after a successful Strike, you can spend an action to attempt to Grab the target"
+                        "text": " 2d10 piercing, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target"
                       }
                     ]
                   }
@@ -488,8 +506,10 @@
         "unit": "minute"
       },
       "traditions": ["occult"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["9147d4da-5892-5a7b-b50a-11eeb6148033"]
   },
   {
     "id": "5439e142-97e9-5025-8cff-16cf5ed3a0dc",
@@ -503,7 +523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2628"
       }
     ],
     "description": [
@@ -686,7 +708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2629"
       }
     ],
     "description": [
@@ -1110,8 +1134,10 @@
         "unit": "minute"
       },
       "traditions": ["divine"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["e6ed2213-a292-5168-bab1-247b3c965f69"]
   },
   {
     "id": "4de5ff4f-99c5-5900-8a63-13f852832366",
@@ -1125,7 +1151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2630"
       }
     ],
     "description": [
@@ -1195,7 +1223,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["7e832f4e-5542-5e82-850d-7c0fb2233b19"]
   },
   {
     "id": "b70eb9a1-c983-53f5-82ab-c32277a7d83e",
@@ -1209,7 +1238,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2920"
       }
     ],
     "description": [
@@ -1374,7 +1405,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2631"
       }
     ],
     "description": [
@@ -1430,7 +1463,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["8951fb13-3b50-52c7-b577-51b0a7902f25"]
   },
   {
     "id": "aeb538b5-4888-5d16-a014-e7d39d72f949",
@@ -1444,7 +1478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2632"
       }
     ],
     "description": [
@@ -1492,7 +1528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2633"
       }
     ],
     "description": [
@@ -1646,7 +1684,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8776f34d-5110-5894-aa3c-e5fc98c731ce"]
   },
   {
     "id": "845dd58a-a977-5bea-bb03-3a3fd62a6ab1",
@@ -1660,7 +1699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2634"
       }
     ],
     "description": [
@@ -1775,7 +1816,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["fce4999b-8645-5551-af73-3635f246544f"]
   },
   {
     "id": "1746e65b-4e24-5d7f-8cab-b48c81f74c7a",
@@ -1789,7 +1831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2635"
       }
     ],
     "description": [
@@ -1935,7 +1979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2886"
       }
     ],
     "description": [
@@ -2010,7 +2056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2636"
       }
     ],
     "description": [
@@ -2096,7 +2144,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["a6b65b65-e1d6-5ae9-8156-80c721e26be3"]
   },
   {
     "id": "68f9dc27-4d1b-5796-a9fe-454cdbdbda8c",
@@ -2110,7 +2159,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2637"
       }
     ],
     "description": [
@@ -2190,7 +2241,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8275f040-aff1-59a8-adbc-599c0d0e5806"]
   },
   {
     "id": "a30ba665-964a-55b1-93d4-10e19294e7a0",
@@ -2204,7 +2256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2638"
       }
     ],
     "description": [
@@ -2351,7 +2405,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["c3509c38-411e-5745-afa4-00cb568d2574"]
   },
   {
     "id": "4a9dbd85-edc6-5c36-b5aa-adb0b2b30f9f",
@@ -2365,7 +2420,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2639"
       }
     ],
     "description": [
@@ -2490,7 +2547,8 @@
           }
         }
       ]
-    }
+    },
+    "supersedes": ["74bcd96c-0aa9-5830-84fe-c7ff651ece65"]
   },
   {
     "id": "7317b6ad-a3dd-5b7d-bf38-8d7591f09e1e",
@@ -2504,7 +2562,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2640"
       }
     ],
     "description": [
@@ -2588,7 +2648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2641"
       }
     ],
     "description": [
@@ -2711,7 +2773,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["5ffbd6ce-6d7b-546a-b8cf-8778f4ebeb01"]
   },
   {
     "id": "4438d31e-f2bd-50f1-b662-1fb7c12d4926",
@@ -2725,7 +2788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2642"
       }
     ],
     "description": [
@@ -2950,7 +3015,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2887"
       }
     ],
     "description": [
@@ -3090,7 +3157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2643"
       }
     ],
     "description": [
@@ -3254,7 +3323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2644"
       }
     ],
     "description": [
@@ -3363,7 +3434,8 @@
       },
       "traditions": ["divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["e394601c-8f71-567c-a865-a7b700c3cb51"]
   },
   {
     "id": "5d80bb69-f10d-5c12-883c-e1bdca7a68ff",
@@ -3377,7 +3449,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2888"
       }
     ],
     "description": [
@@ -3466,7 +3540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2889"
       }
     ],
     "description": [
@@ -3616,7 +3692,8 @@
           "damageType": "bleed",
           "kinds": ["damage"]
         }
-      ]
+      ],
+      "dismiss": true
     }
   },
   {
@@ -3631,7 +3708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2645"
       }
     ],
     "description": [
@@ -3835,7 +3914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2646"
       }
     ],
     "description": [
@@ -3909,7 +3990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2890"
       }
     ],
     "description": [
@@ -3997,7 +4080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2647"
       }
     ],
     "description": [
@@ -4092,7 +4177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2891"
       }
     ],
     "description": [
@@ -4189,7 +4276,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2875"
       }
     ],
     "description": [
@@ -4279,7 +4368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2913"
       }
     ],
     "description": [
@@ -4365,7 +4456,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["53d21ae7-276b-537f-93ad-59042f49c527"]
   },
   {
     "id": "e17f23ee-b810-51d9-9d64-60631a609405",
@@ -4379,7 +4471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2648"
       }
     ],
     "description": [
@@ -4474,7 +4568,8 @@
       },
       "traditions": ["arcane", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["59b9b369-f21c-5ece-bb50-efb788e41c25"]
   },
   {
     "id": "c851429d-5a76-5401-8742-d996f37d6a3a",
@@ -4488,7 +4583,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2649"
       }
     ],
     "description": [
@@ -4563,7 +4660,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["d7faa52f-310c-5a82-b828-b3800ff7d9e9"]
   },
   {
     "id": "08c1d079-57d3-5e8f-855a-1538771a25e4",
@@ -4577,7 +4675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2892"
       }
     ],
     "description": [
@@ -4628,7 +4728,8 @@
         "unit": "minute"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -4643,7 +4744,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2650"
       }
     ],
     "description": [
@@ -4814,7 +4917,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["dfee43e3-e469-5dcd-972e-7ce48cd9db73"]
   },
   {
     "id": "cb35ea1c-5c5e-5c32-8060-7a494a2ddf86",
@@ -4828,7 +4932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2651"
       }
     ],
     "description": [
@@ -4919,7 +5025,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2893"
       }
     ],
     "description": [
@@ -5102,7 +5210,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2652"
       }
     ],
     "description": [
@@ -5201,7 +5311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2870"
       }
     ],
     "description": [
@@ -5381,7 +5493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2653"
       }
     ],
     "description": [
@@ -5538,7 +5652,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f81063ca-56a9-54c3-b39f-fdc6f4979996"]
   },
   {
     "id": "a61aa424-81c2-564d-8eda-3698b6398cfa",
@@ -5552,7 +5667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2654"
       }
     ],
     "description": [
@@ -5626,7 +5743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2655"
       }
     ],
     "description": [
@@ -5705,7 +5824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2926"
       }
     ],
     "description": [
@@ -5858,7 +5979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2656"
       }
     ],
     "description": [
@@ -5892,7 +6015,8 @@
       },
       "traditions": ["divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["66175913-683c-52ea-9792-bdbbc8924514"]
   },
   {
     "id": "dcc68295-1396-5801-9247-92b3a9fff201",
@@ -5906,7 +6030,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2657"
       }
     ],
     "description": [
@@ -5968,7 +6094,8 @@
       },
       "traditions": ["primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["cd80c17c-ffce-508e-8e53-718b7e7ef2b1"]
   },
   {
     "id": "d3960d4b-30e6-5fa5-a483-b7d66eee70ff",
@@ -5982,7 +6109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2658"
       }
     ],
     "description": [
@@ -6170,7 +6299,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2659"
       }
     ],
     "description": [
@@ -6227,7 +6358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2894"
       }
     ],
     "description": [
@@ -6338,7 +6471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2876"
       }
     ],
     "description": [
@@ -6434,7 +6569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2660"
       }
     ],
     "description": [
@@ -6553,7 +6690,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b9a33b55-666f-518f-810f-ec0abc6fd4ad"]
   },
   {
     "id": "c1e76342-22ed-5d14-93c5-7dd4ce05f01f",
@@ -6567,7 +6705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2661"
       }
     ],
     "description": [
@@ -6754,7 +6894,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2662"
       }
     ],
     "description": [
@@ -7093,8 +7235,10 @@
         "unit": "minute"
       },
       "traditions": ["divine", "primal"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["5a652add-c832-57e7-ad60-44ed03a43440"]
   },
   {
     "id": "7bf31e74-4069-545c-bc57-645df32f178d",
@@ -7108,7 +7252,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2663"
       }
     ],
     "description": [
@@ -7156,7 +7302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2664"
       }
     ],
     "description": [
@@ -7204,7 +7352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2895"
       }
     ],
     "description": [
@@ -7262,7 +7412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2665"
       }
     ],
     "description": [
@@ -7453,7 +7605,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2666"
       }
     ],
     "description": [
@@ -7531,7 +7685,8 @@
         "upTo": true
       },
       "traditions": ["divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -7546,7 +7701,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2667"
       }
     ],
     "description": [
@@ -7648,7 +7805,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2668"
       }
     ],
     "description": [
@@ -8103,7 +8262,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 1d6 slashing plus 1d6 void, and after a successful Strike, you can spend an action to attempt to Grab the target."
+                        "text": " 1d6 slashing plus 1d6 void, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target."
                       }
                     ]
                   }
@@ -8210,8 +8377,10 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["aac5f772-4f6d-52ab-a530-bb639796e3ad"]
   },
   {
     "id": "e8505996-de7d-5a81-9cd5-d1d03f632018",
@@ -8225,7 +8394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2669"
       }
     ],
     "description": [
@@ -8394,7 +8565,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["d7b65ebc-a726-5bbf-8f41-75780c68d4b2"]
   },
   {
     "id": "75dbf1ba-f7ee-5307-8c41-34a23641c3b0",
@@ -8408,7 +8580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2896"
       }
     ],
     "description": [
@@ -8548,7 +8722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 182,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2897"
       }
     ],
     "description": [
@@ -8713,7 +8889,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2670"
       }
     ],
     "description": [
@@ -8773,7 +8951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2671"
       }
     ],
     "description": [
@@ -8925,7 +9105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2672"
       }
     ],
     "description": [
@@ -9105,7 +9287,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2673"
       }
     ],
     "description": [
@@ -9211,7 +9395,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8984e5f7-c9bb-54be-90a1-106e283ed9e0"]
   },
   {
     "id": "340d43dc-1b53-5d3f-98ef-99fa4e8e1cde",
@@ -9225,7 +9410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2674"
       }
     ],
     "description": [
@@ -9743,8 +9930,10 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["4cdddf9a-b79f-53ac-855d-60778fe88cff"]
   },
   {
     "id": "224f2326-544e-5d6b-846b-e43b55ba105c",
@@ -9758,7 +9947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2675"
       }
     ],
     "description": [
@@ -10399,8 +10590,10 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["6c5f6ab3-e241-51fd-85e1-34860f3091df"]
   },
   {
     "id": "9026d7aa-efe7-5fee-a495-fe17cfad0854",
@@ -10414,7 +10607,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2877"
       }
     ],
     "description": [
@@ -10457,7 +10652,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["23aa72a8-86a1-5b76-beed-4ae8b0aba84f"]
   },
   {
     "id": "5329bdb2-fc61-59ec-94e9-54702ff6bdd6",
@@ -10471,7 +10667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2676"
       }
     ],
     "description": [
@@ -10597,7 +10795,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2677"
       }
     ],
     "description": [
@@ -10701,7 +10901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2678"
       }
     ],
     "description": [
@@ -10889,7 +11091,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2679"
       }
     ],
     "description": [
@@ -11022,7 +11226,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b7f66b14-a189-5b57-b0a4-6b217fbebe76"]
   },
   {
     "id": "f478aa48-64ea-558f-8e24-3c2f936c295f",
@@ -11036,7 +11241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2680"
       }
     ],
     "description": [
@@ -11106,7 +11313,8 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -11121,7 +11329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2681"
       }
     ],
     "description": [
@@ -11235,7 +11445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2682"
       }
     ],
     "description": [
@@ -11337,7 +11549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2683"
       }
     ],
     "description": [
@@ -11481,7 +11695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 182,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2898"
       }
     ],
     "description": [
@@ -11751,7 +11967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2684"
       }
     ],
     "description": [
@@ -11800,7 +12018,8 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -11815,7 +12034,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2685"
       }
     ],
     "description": [
@@ -11883,7 +12104,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["f4c409f3-ccff-5daa-9acc-11b50e9502ee"]
   },
   {
     "id": "b4122add-21bf-5887-b462-c16c088b2424",
@@ -11897,7 +12119,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2914"
       }
     ],
     "description": [
@@ -11988,7 +12212,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2686"
       }
     ],
     "description": [
@@ -12033,7 +12259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2687"
       }
     ],
     "description": [
@@ -12208,7 +12436,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 3d12 bludgeoning plus Push 10 feet"
+                        "text": " 3d12 bludgeoning plus "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "5e41a046-b596-58c3-9259-0d67db5e73e1"
+                      },
+                      {
+                        "type": "text",
+                        "text": " 10 feet"
                       }
                     ]
                   }
@@ -12820,7 +13056,8 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -12835,7 +13072,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2688"
       }
     ],
     "description": [
@@ -12915,7 +13154,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2689"
       }
     ],
     "description": [
@@ -13146,7 +13387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2690"
       }
     ],
     "description": [
@@ -13340,7 +13583,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2691"
       }
     ],
     "description": [
@@ -13428,7 +13673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2692"
       }
     ],
     "description": [
@@ -13555,7 +13802,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2693"
       }
     ],
     "description": [
@@ -13631,7 +13880,8 @@
       },
       "traditions": ["primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["39725f6e-6ef5-5779-a31a-e5010c320ae4"]
   },
   {
     "id": "d6600dd2-6f78-599e-97c1-2800e0de4fbf",
@@ -13645,7 +13895,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2915"
       }
     ],
     "description": [
@@ -13679,7 +13931,15 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Your eidolon gains Scent as an imprecise sense up to 30 feet."
+                  "text": "Your eidolon gains "
+                },
+                {
+                  "type": "ref",
+                  "id": "9ee100f5-f4c4-5957-a734-49bc4b3ab0c3"
+                },
+                {
+                  "type": "text",
+                  "text": " as an imprecise sense up to 30 feet."
                 }
               ]
             }
@@ -13840,7 +14100,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["a33730f4-1919-5153-9250-9e5863ceb2a4"]
   },
   {
     "id": "db2e892c-342f-5f07-9034-a3e7e6886abe",
@@ -13854,7 +14115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2694"
       }
     ],
     "description": [
@@ -13941,7 +14204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2695"
       }
     ],
     "description": [
@@ -14106,7 +14371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2916"
       }
     ],
     "description": [
@@ -14225,7 +14492,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2924"
       }
     ],
     "description": [
@@ -14278,7 +14547,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2922"
       }
     ],
     "description": [
@@ -14388,7 +14659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2696"
       }
     ],
     "description": [
@@ -14485,7 +14758,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2697"
       }
     ],
     "description": [
@@ -14547,7 +14822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2698"
       }
     ],
     "description": [
@@ -14597,7 +14874,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2699"
       }
     ],
     "description": [
@@ -14705,7 +14984,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["4b52f4a7-a492-5156-bd7d-ac9502c80a60"]
   },
   {
     "id": "a2415dbf-1f1b-5585-80ac-d6b2053f3ce1",
@@ -14719,7 +14999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2700"
       }
     ],
     "description": [
@@ -14807,7 +15089,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["d3adbdc0-7b81-5c62-aeab-fa9616c843c7"]
   },
   {
     "id": "6532b9de-6762-51f6-a967-cf53bd9dd200",
@@ -14821,7 +15104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2701"
       }
     ],
     "description": [
@@ -14910,7 +15195,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2702"
       }
     ],
     "description": [
@@ -15496,8 +15783,10 @@
         "unit": "minute"
       },
       "traditions": ["occult", "primal"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["feffde32-4a7b-54de-85ac-34656c647064"]
   },
   {
     "id": "2d4e9598-1e79-5a33-b0ec-34f4f5720108",
@@ -15511,7 +15800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2703"
       }
     ],
     "description": [
@@ -15693,7 +15984,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2704"
       }
     ],
     "description": [
@@ -15881,7 +16174,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2705"
       }
     ],
     "description": [
@@ -15997,7 +16292,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["171ebe69-a2ca-5d65-bad6-63e239fb8ba1"]
   },
   {
     "id": "1127c301-6bfd-5996-beec-6e99c45296d3",
@@ -16011,7 +16307,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2706"
       }
     ],
     "description": [
@@ -16073,7 +16371,8 @@
         "interval": 2,
         "damage": []
       }
-    }
+    },
+    "supersedes": ["09c75959-46fb-512d-9b38-ba88b2d987de"]
   },
   {
     "id": "930da74d-bfbc-5ba0-a3d6-2d5ffc99bfce",
@@ -16087,7 +16386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 182,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2899"
       }
     ],
     "description": [
@@ -16150,7 +16451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2707"
       }
     ],
     "description": [
@@ -16200,7 +16503,8 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -16215,7 +16519,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2708"
       }
     ],
     "description": [
@@ -16248,7 +16554,8 @@
           "kinds": ["damage"]
         }
       ]
-    }
+    },
+    "supersedes": ["1eb981d1-e480-5d04-96ab-371243dc90d2"]
   },
   {
     "id": "17998379-fa97-5130-add1-95f1efbee4c2",
@@ -16262,7 +16569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2878"
       }
     ],
     "description": [
@@ -16352,7 +16661,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2879"
       }
     ],
     "description": [
@@ -16429,7 +16740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2709"
       }
     ],
     "description": [
@@ -16647,7 +16960,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2710"
       }
     ],
     "description": [
@@ -16691,7 +17006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2711"
       }
     ],
     "description": [
@@ -16858,7 +17175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2712"
       }
     ],
     "description": [
@@ -17041,7 +17360,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2713"
       }
     ],
     "description": [
@@ -17138,7 +17459,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["1f107e92-0587-5f43-b3d8-fa71fe81a87a"]
   },
   {
     "id": "96ad1e97-7681-54d5-8c20-34af8b836b04",
@@ -17152,7 +17474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2714"
       }
     ],
     "description": [
@@ -17307,7 +17631,8 @@
             "formula": "2d8"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -17322,7 +17647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2715"
       }
     ],
     "description": [
@@ -17402,7 +17729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2716"
       }
     ],
     "description": [
@@ -17513,7 +17842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2717"
       }
     ],
     "description": [
@@ -17686,7 +18017,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["acda5c19-7535-50f2-af21-602819f5c402"]
   },
   {
     "id": "4ae59304-6ed4-52ef-8a42-7111f10cdff4",
@@ -17700,7 +18032,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2718"
       }
     ],
     "description": [
@@ -17758,7 +18092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2719"
       }
     ],
     "description": [
@@ -17815,7 +18151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2720"
       }
     ],
     "description": [
@@ -17919,7 +18257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2721"
       }
     ],
     "description": [
@@ -18049,7 +18389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2722"
       }
     ],
     "description": [
@@ -18169,7 +18511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2723"
       }
     ],
     "description": [
@@ -18290,7 +18634,8 @@
           }
         }
       ]
-    }
+    },
+    "supersedes": ["1450e3eb-04b6-56c4-a78d-170086bda553"]
   },
   {
     "id": "2573d7e4-4c4e-5f13-9d99-988eaa71392f",
@@ -18304,7 +18649,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2724"
       }
     ],
     "description": [
@@ -18455,7 +18802,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2725"
       }
     ],
     "description": [
@@ -18503,7 +18852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2726"
       }
     ],
     "description": [
@@ -18550,7 +18901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2880"
       }
     ],
     "description": [
@@ -18603,7 +18956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2727"
       }
     ],
     "description": [
@@ -18751,7 +19106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2728"
       }
     ],
     "description": [
@@ -18828,7 +19185,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6d642324-0d9a-5155-bf36-bcdc848b4a1d"]
   },
   {
     "id": "bb1fbf27-ce25-52b9-ba05-08872c2a4307",
@@ -18842,7 +19200,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2729"
       }
     ],
     "description": [
@@ -18962,7 +19322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2730"
       }
     ],
     "description": [
@@ -19011,7 +19373,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2731"
       }
     ],
     "description": [
@@ -19049,6 +19413,213 @@
     }
   },
   {
+    "id": "fccb5278-2a29-5d6e-a312-3069f396a0db",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:horizon-thunder-sphere",
+    "name": "Horizon Thunder Sphere",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["attack", "concentrate", "electricity", "manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2732"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gather magical energy into your palm, forming a concentrated ball of electricity that crackles and rumbles like impossibly distant thunder. Make a ranged spell attack roll against your target's AC. On a success, you deal 3d6 electricity damage. On a critical success, the target takes double damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round. The number of actions you spend when Casting this Spell determines its range as well as other parameters."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " This spell has a range of 30 feet."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": " This spell has a range of 60 feet and deals half damage on a failure (but not a critical failure) as the electricity lashes out and jolts the target."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " If you spend 3 actions Casting the Spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. After attacking the target, whether you hit or miss, the ball of lightning explodes, dealing (@item.rank*2)d6[electricity] damage to all other creatures in a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": " around the target (basic Reflex save). Additionally, you spark with electricity for 1 minute, dealing (@item.rank)[electricity] damage to creatures that Grapple you or that hit you with an unarmed Strike or a non-reach melee weapon."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+1)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial damage on a hit, as well as the burst damage for 2-round casting time, each increase by 2d6, and the damage creatures take if they Grapple or hit you while you're in your sparking state increases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.8Uzc9WKqRr755S5d"
+    },
+    "data": {
+      "rank": 1,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature"
+          }
+        ]
+      },
+      "traditions": ["arcane", "primal"],
+      "damage": [
+        {
+          "key": "0",
+          "formula": "3d6",
+          "damageType": "electricity",
+          "kinds": ["damage"]
+        }
+      ],
+      "heightening": {
+        "type": "interval",
+        "interval": 1,
+        "damage": [
+          {
+            "key": "0",
+            "formula": "2d6"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 60
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "3d6",
+              "damageType": "electricity",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "time": {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 60
+          },
+          "defense": {
+            "save": {
+              "statistic": "save:reflex",
+              "basic": true
+            }
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "3d6",
+              "damageType": "electricity",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["0b4b4396-7bd4-5c97-a97a-10f4efb3834d"]
+  },
+  {
     "id": "bed0f5f6-bbc8-5ff4-9521-c3cae0dd2a45",
     "pack": "impossible-magic",
     "kind": "spell",
@@ -19060,7 +19631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2733"
       }
     ],
     "description": [
@@ -19146,7 +19719,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -19161,7 +19735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2921"
       }
     ],
     "description": [
@@ -19259,7 +19835,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2734"
       }
     ],
     "description": [
@@ -19424,7 +20002,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["904fb8ef-fe41-5177-b4fe-915ad10c5f7e"]
   },
   {
     "id": "35b8e9ea-f5fb-57b9-b723-0e16c3ef4802",
@@ -19438,7 +20017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2735"
       }
     ],
     "description": [
@@ -19598,7 +20179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2736"
       }
     ],
     "description": [
@@ -19804,7 +20387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 145,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2737"
       }
     ],
     "description": [
@@ -19931,7 +20516,8 @@
           "kinds": ["damage"]
         }
       ]
-    }
+    },
+    "supersedes": ["8b30705b-c2d5-5d4a-8cb0-eac3a774bd61"]
   },
   {
     "id": "711297e6-fc2d-5e70-9235-91fbed4cb5ea",
@@ -19945,7 +20531,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 145,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2738"
       }
     ],
     "description": [
@@ -20257,7 +20845,8 @@
       "traditions": ["divine"],
       "damage": [],
       "counteraction": true
-    }
+    },
+    "supersedes": ["b0b051ff-8e4e-5673-999d-7a381924575b"]
   },
   {
     "id": "59374b0e-4ec8-58bb-93b7-e27f8521ce01",
@@ -20271,7 +20860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2739"
       }
     ],
     "description": [
@@ -20521,7 +21112,8 @@
       },
       "traditions": ["arcane"],
       "damage": []
-    }
+    },
+    "supersedes": ["68c283f7-02cf-502b-bbd7-30f3719645a2"]
   },
   {
     "id": "2a3f186c-1b75-59e8-add4-4bf2021e53e1",
@@ -20535,7 +21127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2740"
       }
     ],
     "description": [
@@ -20790,7 +21384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2741"
       }
     ],
     "description": [
@@ -21500,7 +22096,8 @@
       },
       "traditions": ["primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["4da6f7cd-b622-5e76-b6eb-8cf0e92b31f7"]
   },
   {
     "id": "8103e9ab-2e8f-51f4-a11c-934386a9fc6f",
@@ -21514,7 +22111,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2742"
       }
     ],
     "description": [
@@ -21759,7 +22358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2743"
       }
     ],
     "description": [
@@ -22000,7 +22601,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2744"
       }
     ],
     "description": [
@@ -22166,7 +22769,59 @@
           },
           {
             "type": "check",
-            "statistic": "save:will"
+            "statistic": "save:will",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is frightened 3. It's also "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7fea8f9-c457-5b9f-9283-f567fa557184"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round or until it's no longer frightened, whichever comes first."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -22286,7 +22941,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["73bdbdb1-83a6-521d-a6ba-041310c0c250"]
   },
   {
     "id": "e60f0875-d22e-5782-9275-880a55441541",
@@ -22300,7 +22956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2745"
       }
     ],
     "description": [
@@ -22349,7 +23007,49 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "options": ["inflicts:grabbed", "inflicts:restrained"]
+            "options": ["inflicts:grabbed", "inflicts:restrained"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature takes no damage."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "cab530ff-ca20-5f0a-8a5e-b9fdb322b146"
+                },
+                {
+                  "type": "text",
+                  "text": " by a vine for the duration of the spell or until they Escape."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "b374c4c9-d230-5167-8878-38e08932a071"
+                },
+                {
+                  "type": "text",
+                  "text": " by a vine for the duration of the spell or until they Escape."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -22465,7 +23165,51 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "options": ["inflicts:enfeebled"]
+            "options": ["inflicts:enfeebled"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5aa15fa8-99a7-56a4-8237-f605177275dd",
+                  "label": "Enfeebled 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is enfeebled 2 for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5aa15fa8-99a7-56a4-8237-f605177275dd",
+                  "label": "Enfeebled 3"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -22599,7 +23343,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2746"
       }
     ],
     "description": [
@@ -22663,7 +23409,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -22678,7 +23425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2747"
       }
     ],
     "description": [
@@ -22755,7 +23504,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2b78f2f1-cf87-5596-a674-375139b3fbea"]
   },
   {
     "id": "d9740604-3ad7-5446-8cf1-a96815ac0c74",
@@ -22769,7 +23519,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2748"
       }
     ],
     "description": [
@@ -22818,7 +23570,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["e7e3d108-4e04-51a2-9efe-78cbc6197eb1"]
   },
   {
     "id": "184bfcdd-a178-5c10-95fe-b959762d1392",
@@ -22832,7 +23585,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2749"
       }
     ],
     "description": [
@@ -23000,7 +23755,8 @@
       },
       "traditions": ["occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["36fb66e1-f21d-5aa8-b880-e41a6528e009"]
   },
   {
     "id": "8678ce3d-07a4-5dc6-b721-eeab2bd9b3f9",
@@ -23014,7 +23770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2750"
       }
     ],
     "description": [
@@ -23152,6 +23910,217 @@
     }
   },
   {
+    "id": "8bc752c0-b299-592a-8d5d-c4e56e06c293",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:inner-radiance-torrent",
+    "name": "Inner Radiance Torrent",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["concentrate", "force", "light", "manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2751"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gradually merge several kinds of energy into your cupped hands before firing off a storm of bolts and beams that deal 4d4 force damage to all creatures in a 60-foot line. Creatures in the area must attempt a basic Reflex save. On a critical failure, they're also "
+          },
+          {
+            "type": "ref",
+            "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round. The number of actions you spend when Casting this Spell determines the area. If the line passes through an area of magical darkness or targets a creature affected by magical darkness, "
+          },
+          {
+            "type": "text",
+            "text": "inner radiance torrent",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " attempts to counteract the darkness."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " The line is 60 feet long."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": " The line is 120 feet long."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " If you spend 3 actions casting the spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. The line is 120 feet long, the damage dealt by this spell increases by 4d4, and you enter a shining state for 1 minute, causing you to glow with light and deal (max(2,@item.rank)-1)[force] damage to creatures that end their turn adjacent to you."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+1)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial damage, as well as the additional damage for the 2-round casting time, each increase by 2d4, and the damage to adjacent creatures dealt while in your shining state increases by 1."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.eSEmqOBuywoJ6tYd"
+    },
+    "data": {
+      "rank": 2,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "area": {
+        "shape": "line",
+        "size": 60
+      },
+      "defense": {
+        "save": {
+          "statistic": "save:reflex",
+          "basic": true
+        }
+      },
+      "traditions": ["divine", "occult"],
+      "damage": [
+        {
+          "key": "0",
+          "formula": "4d4",
+          "damageType": "force",
+          "kinds": ["damage"]
+        }
+      ],
+      "heightening": {
+        "type": "interval",
+        "interval": 1,
+        "damage": [
+          {
+            "key": "0",
+            "formula": "2d4"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "4d4",
+              "damageType": "force",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "4d4",
+              "damageType": "force",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Inner Radiance Torrent (2 Rounds)",
+          "time": {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "8d4",
+              "damageType": "force",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "4d4"
+              }
+            ]
+          }
+        }
+      ],
+      "counteraction": true
+    },
+    "supersedes": ["8c7bbc47-c608-5f5f-b7a2-e5405dded973"]
+  },
+  {
     "id": "846b8373-6608-503d-b7f4-7a5e0f011d4a",
     "pack": "impossible-magic",
     "kind": "spell",
@@ -23163,7 +24132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2752"
       }
     ],
     "description": [
@@ -23212,7 +24183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2753"
       }
     ],
     "description": [
@@ -23316,7 +24289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2754"
       }
     ],
     "description": [
@@ -23402,7 +24377,8 @@
       },
       "traditions": ["primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["e117b898-a0ad-5aed-a941-e67fb7fc2c0e"]
   },
   {
     "id": "0e77861a-ebaa-560e-83fe-9dc857c48094",
@@ -23416,7 +24392,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2755"
       }
     ],
     "description": [
@@ -23486,7 +24464,8 @@
       },
       "traditions": ["divine", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["afbbdb93-0204-5041-9165-df25bbdc26f2"]
   },
   {
     "id": "f03279e2-8dbe-56c7-baa7-471f2211e9f6",
@@ -23500,7 +24479,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2900"
       }
     ],
     "description": [
@@ -23636,7 +24617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2917"
       }
     ],
     "description": [
@@ -23707,7 +24690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2756"
       }
     ],
     "description": [
@@ -23906,7 +24891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2757"
       }
     ],
     "description": [
@@ -23993,7 +24980,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2901"
       }
     ],
     "description": [
@@ -24109,7 +25098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2758"
       }
     ],
     "description": [
@@ -24310,7 +25301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2759"
       }
     ],
     "description": [
@@ -24445,7 +25438,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2760"
       }
     ],
     "description": [
@@ -24561,7 +25556,8 @@
       },
       "traditions": ["occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["b26d4093-686d-5a4a-b80c-597f3d306aeb"]
   },
   {
     "id": "02bc8f91-9b85-55a6-a335-3bd6a12556ec",
@@ -24575,7 +25571,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2761"
       }
     ],
     "description": [
@@ -24632,7 +25630,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["533d514e-3e0c-5a4b-8776-dfaaf264c835"]
   },
   {
     "id": "b3bcd79d-bd15-5006-95aa-d8acf436ea3f",
@@ -24646,7 +25645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2762"
       }
     ],
     "description": [
@@ -24689,7 +25690,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["3a8ca04f-52ad-54ae-bf69-9e4b46e7a565"]
   },
   {
     "id": "770406e9-0352-579c-8e2f-57e5d9fb86ab",
@@ -24703,7 +25705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2763"
       }
     ],
     "description": [
@@ -24775,7 +25779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2764"
       }
     ],
     "description": [
@@ -24898,7 +25904,8 @@
       },
       "traditions": ["arcane", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["37be182e-553b-5ffc-b4d2-7ddef4e7100e"]
   },
   {
     "id": "1dcd2d20-0268-546c-b11e-d81febed8845",
@@ -24912,7 +25919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2765"
       }
     ],
     "description": [
@@ -25044,7 +26053,8 @@
       },
       "traditions": ["arcane", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["32def2ca-32d9-55f8-a7d2-ef5c3abfc89a"]
   },
   {
     "id": "df03171c-e1ee-592d-8f61-0f3b165842ca",
@@ -25058,7 +26068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2766"
       }
     ],
     "description": [
@@ -25120,7 +26132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2767"
       }
     ],
     "description": [
@@ -25199,6 +26213,144 @@
     }
   },
   {
+    "id": "98b4febf-d6f4-5184-9d76-a6d73ae8da39",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:metallic-meteorite-glyph",
+    "name": "Metallic Meteorite Glyph",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["concentrate", "manipulate", "metal"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2768"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You mark a creature with a temporary rune that calls a devastating meteor to spawn and seek them out. The meteor collides with the target, dealing "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "8d12",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage with a basic Reflex save. The number of actions you spend when Casting this Spell determines other parameters."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " The rune appears on 1 creature in range, and the meteor targets that creature. The rune fades away after the meteor falls."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": " Runes appear on up to 3 different creatures within range, and a meteor targets each of these creatures. The rune fades away after the meteor falls."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds If you spend 3 actions casting the spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. The spell acts as the 3-action version, but the glyphs remain on the targets for 1 minute. A creature that has a glyph on it at the end of its turn is targeted by another smaller meteor that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "6d12",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage (basic Reflex save)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.moTWtlU84IScjnCh"
+    },
+    "data": {
+      "rank": 8,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "range": {
+        "type": "feet",
+        "feet": 120
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature"
+          }
+        ]
+      },
+      "defense": {
+        "save": {
+          "statistic": "save:reflex",
+          "basic": true
+        }
+      },
+      "traditions": ["arcane", "primal"],
+      "damage": [
+        {
+          "key": "zshvno2zgzqdbkzs",
+          "formula": "8d12",
+          "damageType": "bludgeoning",
+          "kinds": ["damage"]
+        }
+      ]
+    }
+  },
+  {
     "id": "42a5bea2-feb5-5ca0-a88a-7c72349e16fd",
     "pack": "impossible-magic",
     "kind": "spell",
@@ -25210,7 +26362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2769"
       }
     ],
     "description": [
@@ -25265,7 +26419,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["b7f66045-b832-5925-991d-1a179d9cd963"]
   },
   {
     "id": "c3b4fb80-f742-510b-897b-35a6f5c09a35",
@@ -25279,7 +26434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2770"
       }
     ],
     "description": [
@@ -25390,7 +26547,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f5dd38e8-2ceb-55ed-8d1f-d5da7459e736"]
   },
   {
     "id": "9a5b068a-0f39-56a9-a583-860130dd7c5e",
@@ -25404,7 +26562,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2771"
       }
     ],
     "description": [
@@ -25487,7 +26647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2772"
       }
     ],
     "description": [
@@ -25589,7 +26751,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2773"
       }
     ],
     "description": [
@@ -25709,7 +26873,8 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -25724,7 +26889,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2902"
       }
     ],
     "description": [
@@ -25799,7 +26966,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2774"
       }
     ],
     "description": [
@@ -25855,7 +27024,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -25870,7 +27040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2775"
       }
     ],
     "description": [
@@ -25948,7 +27120,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["698afd42-e202-5903-8efc-249ab1d1fe6c"]
   },
   {
     "id": "a2f1cc8d-17d8-53bb-9105-a5b4b13a48b4",
@@ -25962,7 +27135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2903"
       }
     ],
     "description": [
@@ -26050,7 +27225,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 154,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2776"
       }
     ],
     "description": [
@@ -26297,7 +27474,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["39a5dec9-44ff-511b-89bb-3ab83213f2e8"]
   },
   {
     "id": "0c5d2f4c-4097-5b70-a281-f24c681867d1",
@@ -26311,7 +27489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 155,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2777"
       }
     ],
     "description": [
@@ -26401,7 +27581,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["71cedc70-6426-5d38-9d00-6266aca45d5f"]
   },
   {
     "id": "029e2a01-81a6-563e-a366-cef45e5670ea",
@@ -26415,7 +27596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 155,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2778"
       }
     ],
     "description": [
@@ -26462,7 +27645,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["de93e7fe-0fae-5a52-9d91-7b40b891e7bc"]
   },
   {
     "id": "bdbe4426-d4c2-559b-bf93-5171ac2d5f4d",
@@ -26476,7 +27660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 155,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2779"
       }
     ],
     "description": [
@@ -26616,8 +27802,10 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["7600ca3a-c1bd-5c7e-a51c-ca235e7154d7"]
   },
   {
     "id": "8ab85424-b7dc-5d58-bb61-36bdd4f51bfb",
@@ -26631,7 +27819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 155,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2780"
       }
     ],
     "description": [
@@ -26742,7 +27932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2781"
       }
     ],
     "description": [
@@ -26906,7 +28098,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ca56658d-bcfd-56a0-986c-2c6a448935f6"]
   },
   {
     "id": "eaef42b7-a655-5699-aebd-a3e1393f066e",
@@ -26920,7 +28113,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2782"
       }
     ],
     "description": [
@@ -27003,7 +28198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2783"
       }
     ],
     "description": [
@@ -27160,7 +28357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2904"
       }
     ],
     "description": [
@@ -27235,7 +28434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2784"
       }
     ],
     "description": [
@@ -27389,7 +28590,8 @@
       },
       "traditions": ["divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["6c89ffd2-5ecf-5b67-abb1-10cb4391a72e"]
   },
   {
     "id": "2bb3b9f6-23a9-5a6e-93b4-08703156d03c",
@@ -27403,7 +28605,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2785"
       }
     ],
     "description": [
@@ -27460,7 +28664,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["29d61ddd-dc81-5d59-b5a3-ef1d6630fb52"]
   },
   {
     "id": "7e67a7f6-1a53-5197-9d95-dca6c71afa8d",
@@ -27474,7 +28679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 156,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2786"
       }
     ],
     "description": [
@@ -27567,7 +28774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 157,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2787"
       }
     ],
     "description": [
@@ -27642,7 +28851,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["e31dbd44-552e-5961-a9f4-31c91a782a58"]
   },
   {
     "id": "febe6c1a-73a3-5897-9a31-ee2ba7bc05d9",
@@ -27656,7 +28866,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 157,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2788"
       }
     ],
     "description": [
@@ -27738,7 +28950,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3f32dbb4-f590-5bb0-82be-32c6768d33c1"]
   },
   {
     "id": "9d9ec8d7-8122-5c1c-8820-871a938e1c91",
@@ -27752,7 +28965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 157,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2789"
       }
     ],
     "description": [
@@ -27903,7 +29118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 157,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2790"
       }
     ],
     "description": [
@@ -28190,7 +29407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 157,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2791"
       }
     ],
     "description": [
@@ -28419,7 +29638,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2792"
       }
     ],
     "description": [
@@ -28518,7 +29739,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2793"
       }
     ],
     "description": [
@@ -28586,7 +29809,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["165832d9-7dc5-502a-8385-a25f8c8bf4e2"]
   },
   {
     "id": "e574206e-e423-5b59-b338-f53a818773eb",
@@ -28600,7 +29824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2794"
       }
     ],
     "description": [
@@ -28685,6 +29911,221 @@
     }
   },
   {
+    "id": "0e81ab82-7562-5167-8b43-be359e9849b8",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:psychic-outburst",
+    "name": "Psychic Outburst",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["concentrate", "manipulate", "mental"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2795"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Psychic energy filters through your mind and explodes outward, dealing mental damage to creatures in the area with a basic Will save. The number of actions you spend when Casting this Spell determines the damage and other parameters."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " The spell deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "6d10",
+                "damageType": "mental"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": "The spell deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "6d10",
+                "damageType": "mental"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage. Creatures that fail their save are pushed 10 feet away from you (or 20 feet on a critical failure)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " If you spend 3 actions Casting the Spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. The area increases to a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 40
+          },
+          {
+            "type": "text",
+            "text": ", deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "8d10",
+                "damageType": "mental"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage, and targets only enemies. Creatures that fail their save are pushed 10 feet away from you (20 feet on a critical failure)."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+1)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The damage increases by 1d10."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.Y1glh4WNHAlpTwH3"
+    },
+    "data": {
+      "rank": 5,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "area": {
+        "shape": "emanation",
+        "size": 20
+      },
+      "defense": {
+        "save": {
+          "statistic": "save:will",
+          "basic": true
+        }
+      },
+      "traditions": ["occult"],
+      "damage": [],
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two",
+            "upTo": "three"
+          },
+          "damage": [
+            {
+              "key": "ri7kl4zmfycgdymg",
+              "formula": "6d10",
+              "damageType": "mental",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "ri7kl4zmfycgdymg",
+                "formula": "1d10"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Psychic Outburst (Two-Round)",
+          "damage": [
+            {
+              "key": "gvyv5cfxc6wqw5mf",
+              "formula": "8d10",
+              "damageType": "mental",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "gvyv5cfxc6wqw5mf",
+                "formula": "1d10"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
     "id": "67353085-e1b8-51b9-a2f6-2e9c12e0f111",
     "pack": "impossible-magic",
     "kind": "spell",
@@ -28696,7 +30137,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2796"
       }
     ],
     "description": [
@@ -28846,7 +30289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2872"
       }
     ],
     "description": [
@@ -28996,7 +30441,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2927"
       }
     ],
     "description": [
@@ -29075,7 +30522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2797"
       }
     ],
     "description": [
@@ -29128,7 +30577,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["00d11a31-aeed-5efe-ab46-ce1ba5c819c1"]
   },
   {
     "id": "c273ca98-143e-5c76-a806-4b7a99fd855a",
@@ -29142,7 +30592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2798"
       }
     ],
     "description": [
@@ -29208,7 +30660,8 @@
       },
       "traditions": ["divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["787fadc6-8d42-5d79-b3c8-b2607d1e01c1"]
   },
   {
     "id": "0bf37236-8a69-5d29-b0d6-dbadcc773e52",
@@ -29222,7 +30675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2905"
       }
     ],
     "description": [
@@ -29316,7 +30771,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2799"
       }
     ],
     "description": [
@@ -29499,7 +30956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2906"
       }
     ],
     "description": [
@@ -29624,7 +31083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2918"
       }
     ],
     "description": [
@@ -29724,7 +31185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2800"
       }
     ],
     "description": [
@@ -29956,7 +31419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2801"
       }
     ],
     "description": [
@@ -30047,7 +31512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2802"
       }
     ],
     "description": [
@@ -30173,7 +31640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2803"
       }
     ],
     "description": [
@@ -30206,7 +31675,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["02eaf3ac-4dbe-5b8b-ab4c-d9cfdfefee4f"]
   },
   {
     "id": "bfdc6258-6dc3-51d1-a64c-489aa5b9fa0a",
@@ -30220,7 +31690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2804"
       }
     ],
     "description": [
@@ -30354,7 +31826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2805"
       }
     ],
     "description": [
@@ -30426,7 +31900,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["38c35ba4-e5a7-5343-b4f6-1909666faaf7"]
   },
   {
     "id": "491cbbe4-022b-597b-bbd7-8f93e4c9acf8",
@@ -30440,7 +31915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2806"
       }
     ],
     "description": [
@@ -30641,7 +32118,8 @@
           }
         }
       ]
-    }
+    },
+    "supersedes": ["9292d0c2-befa-5795-af31-9f7ffd5e64a3"]
   },
   {
     "id": "68f04a14-989b-50d7-b62e-1945489208c9",
@@ -30655,7 +32133,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2807"
       }
     ],
     "description": [
@@ -30814,7 +32294,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f2c14981-86bb-5fd5-b45f-6543d0ae1091"]
   },
   {
     "id": "5926c84e-aa5e-5594-b943-d600115880f0",
@@ -30828,7 +32309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2881"
       }
     ],
     "description": [
@@ -31029,7 +32512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 160,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2808"
       }
     ],
     "description": [
@@ -31125,7 +32610,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 161,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2809"
       }
     ],
     "description": [
@@ -31235,7 +32722,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4574f11c-19be-599c-906d-15f10dab18bc"]
   },
   {
     "id": "bfad8468-0f03-5304-b817-dd6074367c1d",
@@ -31249,7 +32737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2907"
       }
     ],
     "description": [
@@ -31302,7 +32792,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 161,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2810"
       }
     ],
     "description": [
@@ -31368,7 +32860,8 @@
       },
       "traditions": ["arcane", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["c8b8baad-6fda-5251-a93d-fe6b6efed294"]
   },
   {
     "id": "8ea090dc-04b4-5309-a60d-a975b2e47e73",
@@ -31382,7 +32875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 161,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2811"
       }
     ],
     "description": [
@@ -31534,7 +33029,8 @@
           "kinds": ["damage"]
         }
       ]
-    }
+    },
+    "supersedes": ["bcfe9d73-5562-5c78-a2e4-9a3d66c8982c"]
   },
   {
     "id": "dc0e85c5-c36f-5515-badd-9e98f18bbc19",
@@ -31548,7 +33044,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 161,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2812"
       }
     ],
     "description": [
@@ -31707,7 +33205,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["297db768-cf51-589f-9413-9796844445ca"]
   },
   {
     "id": "cdcfa307-acce-5bca-bc84-76881f04a8a1",
@@ -31721,7 +33220,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 161,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2813"
       }
     ],
     "description": [
@@ -31858,7 +33359,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2b954f4f-d1b7-5743-a06b-4200efa78b43"]
   },
   {
     "id": "d015b30d-98d0-5c71-9cb5-211341e737d2",
@@ -31872,7 +33374,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2814"
       }
     ],
     "description": [
@@ -31971,7 +33475,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2882"
       }
     ],
     "description": [
@@ -32013,7 +33519,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["a4f76a4e-adf8-5b6a-9656-886a52fe8389"]
   },
   {
     "id": "dd86fe7c-b651-5ad4-b347-f3d2df089c86",
@@ -32027,7 +33534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2815"
       }
     ],
     "description": [
@@ -32061,7 +33570,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -32076,7 +33586,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2883"
       }
     ],
     "description": [
@@ -32139,7 +33651,8 @@
       ],
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["8e5bcea4-897a-549e-9180-18bd021dc630"]
   },
   {
     "id": "b964a29f-6da0-5bba-a2fb-bdf9e00f1681",
@@ -32153,7 +33666,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2908"
       }
     ],
     "description": [
@@ -32258,7 +33773,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2816"
       }
     ],
     "description": [
@@ -32303,7 +33820,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2817"
       }
     ],
     "description": [
@@ -32460,7 +33979,8 @@
             "formula": "1d4"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -32475,7 +33995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2818"
       }
     ],
     "description": [
@@ -32508,7 +34030,8 @@
       },
       "traditions": ["occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["b6296c90-e6a4-51b4-8df5-fe718a748288"]
   },
   {
     "id": "4fb2b994-3278-544d-ab95-6844826f0b0a",
@@ -32522,7 +34045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2909"
       }
     ],
     "description": [
@@ -32613,7 +34138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2819"
       }
     ],
     "description": [
@@ -32684,7 +34211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 162,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2820"
       }
     ],
     "description": [
@@ -32771,7 +34300,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e15783b8-8257-5367-a7af-a9297bf67248"]
   },
   {
     "id": "5c85d0c5-c0fe-5876-9aa4-907ae53dcf3b",
@@ -32785,7 +34315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 163,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2821"
       }
     ],
     "description": [
@@ -32973,7 +34505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 163,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2822"
       }
     ],
     "description": [
@@ -33053,7 +34587,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 163,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2823"
       }
     ],
     "description": [
@@ -33129,7 +34665,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 163,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2824"
       }
     ],
     "description": [
@@ -33191,7 +34729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 163,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2825"
       }
     ],
     "description": [
@@ -33270,7 +34810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2826"
       }
     ],
     "description": [
@@ -33380,7 +34922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2884"
       }
     ],
     "description": [
@@ -33442,7 +34986,8 @@
       ],
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["9fe2c312-86ce-5849-bff7-13d89d504fa6"]
   },
   {
     "id": "feb1426e-918e-5dda-ab1d-8600d51a2be1",
@@ -33456,7 +35001,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2827"
       }
     ],
     "description": [
@@ -33517,7 +35064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2828"
       }
     ],
     "description": [
@@ -33653,7 +35202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2829"
       }
     ],
     "description": [
@@ -33717,7 +35268,8 @@
         }
       ],
       "traditions": ["arcane", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -33732,7 +35284,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2830"
       }
     ],
     "description": [
@@ -33910,7 +35464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 164,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2831"
       }
     ],
     "description": [
@@ -34096,7 +35652,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 165,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2832"
       }
     ],
     "description": [
@@ -34146,7 +35704,8 @@
       ],
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["b0892232-5560-5843-b40f-fd359f40995e"]
   },
   {
     "id": "6335af36-ef80-5615-997a-6476393b591a",
@@ -34160,7 +35719,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 165,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2833"
       }
     ],
     "description": [
@@ -34245,8 +35806,10 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
-    }
+      "damage": [],
+      "dismiss": true
+    },
+    "supersedes": ["9b628142-627f-535d-819b-663d0a52a96c"]
   },
   {
     "id": "455f5d43-b55e-511f-8ba9-b99ca16490a8",
@@ -34260,7 +35823,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2834"
       }
     ],
     "description": [
@@ -34349,7 +35914,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["fa6b34cd-c1ab-5c8a-861f-e1074a5c9a97"]
   },
   {
     "id": "9e061c3c-2fcb-536c-a3a9-e1337434f6ae",
@@ -34363,7 +35929,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2835"
       }
     ],
     "description": [
@@ -34441,7 +36009,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2836"
       }
     ],
     "description": [
@@ -34522,7 +36092,8 @@
       },
       "traditions": ["occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["35c89346-717c-5eb1-90c2-4ea0f0f41bff"]
   },
   {
     "id": "e6d4b1f5-0bef-5980-845f-25cd1cf37da1",
@@ -34536,7 +36107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2837"
       }
     ],
     "description": [
@@ -34730,7 +36303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2910"
       }
     ],
     "description": [
@@ -34856,7 +36431,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2838"
       }
     ],
     "description": [
@@ -34943,7 +36520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2871"
       }
     ],
     "description": [
@@ -35182,7 +36761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2839"
       }
     ],
     "description": [
@@ -35257,7 +36838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2840"
       }
     ],
     "description": [
@@ -35297,7 +36880,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["10cadd92-b413-5f88-b881-a1a706e13e94"]
   },
   {
     "id": "3ef497cd-331d-568e-abb0-be6cdfe46375",
@@ -35311,7 +36895,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2911"
       }
     ],
     "description": [
@@ -35409,7 +36995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2841"
       }
     ],
     "description": [
@@ -35458,7 +37046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2842"
       }
     ],
     "description": [
@@ -35527,7 +37117,8 @@
       },
       "traditions": ["occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["cbe66b86-4ec9-503b-959a-eb4cebc1c790"]
   },
   {
     "id": "b01e3f7f-0deb-5c44-8e54-aea1370a0991",
@@ -35541,7 +37132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2885"
       }
     ],
     "description": [
@@ -35647,7 +37240,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["90ec9d96-ec22-5a4b-97de-13a41738f11b"]
   },
   {
     "id": "94cedcb9-7178-5cd9-a215-4579bd82142f",
@@ -35661,7 +37255,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2843"
       }
     ],
     "description": [
@@ -35746,7 +37342,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["f426f927-abd3-5381-b15a-c705003b5a4c"]
   },
   {
     "id": "1190a6bc-fce4-523d-817f-5820098dfb34",
@@ -35760,7 +37357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2844"
       }
     ],
     "description": [
@@ -35807,7 +37406,8 @@
         "unit": "year"
       },
       "traditions": ["arcane", "divine", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -35822,7 +37422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2845"
       }
     ],
     "description": [
@@ -35874,7 +37476,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["11019b40-9d55-5fde-b63d-acc5beaacc67"]
   },
   {
     "id": "82651aa8-c293-5b83-8738-afaec8fc5897",
@@ -35888,7 +37491,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2846"
       }
     ],
     "description": [
@@ -35953,7 +37558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2847"
       }
     ],
     "description": [
@@ -36104,7 +37711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2848"
       }
     ],
     "description": [
@@ -36216,7 +37825,8 @@
       },
       "traditions": ["occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["f1a119de-1d52-524d-a0de-6f1a52ac3f03"]
   },
   {
     "id": "75a20116-8d86-528d-8206-c5c8ed1dcbf5",
@@ -36230,7 +37840,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2849"
       }
     ],
     "description": [
@@ -36289,7 +37901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2850"
       }
     ],
     "description": [
@@ -36353,7 +37967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2851"
       }
     ],
     "description": [
@@ -36489,7 +38105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2925"
       }
     ],
     "description": [
@@ -36608,7 +38226,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2852"
       }
     ],
     "description": [
@@ -36657,7 +38277,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2873"
       }
     ],
     "description": [
@@ -36761,7 +38383,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2853"
       }
     ],
     "description": [
@@ -36823,7 +38447,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["05c4a00d-de14-5750-b358-d376e2af6842"]
   },
   {
     "id": "a11e1831-d1e8-5db7-bed0-aaf2edf3b863",
@@ -36837,7 +38462,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2919"
       }
     ],
     "description": [
@@ -36919,7 +38546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2854"
       }
     ],
     "description": [
@@ -37021,7 +38650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2855"
       }
     ],
     "description": [
@@ -37176,7 +38807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2923"
       }
     ],
     "description": [
@@ -37316,6 +38949,200 @@
     }
   },
   {
+    "id": "b4e4a2ca-a26c-5685-91e2-8786673327b7",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:vampiric-revelry",
+    "name": "Vampiric Revelry",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["concentrate", "death", "manipulate", "void"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2856"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You steal the blood and life force of other creatures around you and sometimes share their energies with your allies. You deal "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "12d6",
+                "damageType": "void"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage to living enemies in the area with a basic Fortitude save. The number of actions you spend when Casting this Spell determines the area and other parameters."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain temporary Hit Points equal to half the damage a single creature takes from this spell; calculate these temporary Hit Points using the creature that took the most damage. Any temporary Hit Points gained through this spell are lost after 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " The spell is a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 20
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": " The spell is a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 20
+          },
+          {
+            "type": "text",
+            "text": ". In addition to granting temporary Hit Points to yourself, you grant the same number of temporary Hit Points to all allies in the emanation."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " If you spend 3 actions casting the spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. The spell's area increases to a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 30
+          },
+          {
+            "type": "text",
+            "text": ", and the temporary Hit Points gained equal the highest damage a single creature took from the spell. After dealing damage, you can then teleport up to 60 feet to a location you can see. You can then grant all allies in a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 30
+          },
+          {
+            "type": "text",
+            "text": " the same number of temporary Hit Points you gained."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.sbhjhvWaqyXJKvpH"
+    },
+    "data": {
+      "rank": 9,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "defense": {
+        "save": {
+          "statistic": "save:fortitude",
+          "basic": true
+        }
+      },
+      "traditions": ["arcane", "divine", "occult"],
+      "damage": [
+        {
+          "key": "soehh7ersi07tjwc",
+          "formula": "12d6",
+          "damageType": "void",
+          "kinds": ["damage"]
+        }
+      ],
+      "variants": [
+        {
+          "area": {
+            "shape": "emanation",
+            "size": 20
+          },
+          "damage": [
+            {
+              "key": "soehh7ersi07tjwc",
+              "formula": "12d6",
+              "damageType": "void",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Vampiric Revelry (Two Round)",
+          "area": {
+            "shape": "emanation",
+            "size": 30
+          },
+          "damage": [
+            {
+              "key": "soehh7ersi07tjwc",
+              "formula": "12d6",
+              "damageType": "void",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "767bad4e-a9b9-5862-8cf0-f727a3b46957",
     "pack": "impossible-magic",
     "kind": "spell",
@@ -37327,7 +39154,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2857"
       }
     ],
     "description": [
@@ -37394,7 +39223,8 @@
         "against": "save:reflex"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -37409,7 +39239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 177,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2874"
       }
     ],
     "description": [
@@ -37610,7 +39442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2858"
       }
     ],
     "description": [
@@ -37727,7 +39561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2859"
       }
     ],
     "description": [
@@ -37831,7 +39667,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["7365b23f-2645-55c6-9b8c-b09e16557aac"]
   },
   {
     "id": "911683ea-3527-5131-a2c5-a11c802d5acf",
@@ -37845,7 +39682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2860"
       }
     ],
     "description": [
@@ -37954,7 +39793,8 @@
       },
       "traditions": ["arcane", "divine", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["f1128904-7b44-50af-9d44-36c9a08a6156"]
   },
   {
     "id": "346f239a-1db9-59e1-92f3-30c2c84ac10d",
@@ -37968,7 +39808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2861"
       }
     ],
     "description": [
@@ -38103,7 +39945,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["58e8fbff-b06a-529b-9867-a8ff4a331d36"]
   },
   {
     "id": "bb3cb06a-5c64-54f3-b14a-d780c99446eb",
@@ -38117,7 +39960,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2862"
       }
     ],
     "description": [
@@ -38281,7 +40126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2863"
       }
     ],
     "description": [
@@ -38339,7 +40186,8 @@
       },
       "traditions": ["divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["ac54c1dd-cd82-538d-abb2-50b533d84607"]
   },
   {
     "id": "35143a56-7cd1-5ee7-8166-1fb4c2d951eb",
@@ -38353,7 +40201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2864"
       }
     ],
     "description": [
@@ -38396,7 +40246,218 @@
         "upTo": true
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
+    }
+  },
+  {
+    "id": "08d39459-1fe7-58af-ac38-b7ba3605f8ad",
+    "pack": "impossible-magic",
+    "kind": "spell",
+    "slug": "spell:weapon-tide",
+    "name": "Weapon Tide",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["concentrate", "manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2865"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You conjure a wave of weapons that travel along the ground. Choose bludgeoning, piercing, or slashing. The wave deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "4d6"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage of the chosen type to creatures in the area with a basic Reflex save. The number of actions you spend when Casting this Spell determines the area and other parameters."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " The spell is a "
+          },
+          {
+            "type": "template",
+            "shape": "cone",
+            "size": 30
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "action-cost",
+            "cost": "three"
+          },
+          {
+            "type": "text",
+            "text": "The spell is a "
+          },
+          {
+            "type": "template",
+            "shape": "cone",
+            "size": 30
+          },
+          {
+            "type": "text",
+            "text": ", and the area becomes difficult terrain for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Two Rounds",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " If you spend 3 actions casting the spell, you can avoid finishing the spell and spend another 2 actions on your next turn to empower the spell even further. You can take other actions before finishing this spell, but the spell is lost if you Cast another Spell in between. The spell is a "
+          },
+          {
+            "type": "template",
+            "shape": "cone",
+            "size": 60
+          },
+          {
+            "type": "text",
+            "text": " that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "6d6"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage. The area also becomes difficult terrain and hazardous terrain for 1 minute as weapons continue to sporadically shoot from the ground. Any creature that moves into or ends its turn in one of these squares takes "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "2d6"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage (of the same damage type chosen when you Cast the Spell). A creature can take this damage only once per turn."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+2)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The initial damage increases by 4d6, and the damage of the hazardous terrain increases by 1d6."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.IV76q50T2pZemxAl"
+    },
+    "data": {
+      "rank": 3,
+      "time": {
+        "type": "either",
+        "options": [
+          {
+            "type": "actions",
+            "cost": "two"
+          },
+          {
+            "type": "time",
+            "count": 2,
+            "unit": "round"
+          }
+        ]
+      },
+      "area": {
+        "shape": "cone",
+        "size": 30
+      },
+      "defense": {
+        "save": {
+          "statistic": "save:reflex",
+          "basic": true
+        }
+      },
+      "traditions": ["arcane", "divine"],
+      "damage": [
+        {
+          "key": "fzo5orcyaqq1epcn",
+          "formula": "4d6",
+          "kinds": ["damage"]
+        }
+      ],
+      "heightening": {
+        "type": "interval",
+        "interval": 2,
+        "damage": [
+          {
+            "key": "fzo5orcyaqq1epcn",
+            "formula": "4d6"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "name": "Weapon Tide (two rounds)",
+          "damage": [
+            {
+              "key": "fzo5orcyaqq1epcn",
+              "formula": "6d6",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -38411,7 +40472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2866"
       }
     ],
     "description": [
@@ -38465,7 +40528,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["0bde3fb6-ffef-52ed-b673-6342d11d481f"]
   },
   {
     "id": "75970fda-cbb2-5be6-8963-b120cb02ae11",
@@ -38479,7 +40543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 173,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2867"
       }
     ],
     "description": [
@@ -38675,7 +40741,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 173,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2868"
       }
     ],
     "description": [
@@ -38780,7 +40848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 173,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2869"
       }
     ],
     "description": [
@@ -38826,7 +40896,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["945f673f-0c36-5e2f-b2a3-84554159caca"]
   },
   {
     "id": "cf2078f6-a65b-5f10-92ef-181d7db70c7f",
@@ -38840,7 +40911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2912"
       }
     ],
     "description": [
@@ -38927,7 +41000,8 @@
             "formula": "1d4"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   }
 ]

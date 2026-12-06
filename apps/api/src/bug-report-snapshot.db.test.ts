@@ -1,6 +1,7 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 
 import { Character, CharacterPatchField } from '@pioneer/character/domain';
+import type { CharacterId } from '@pioneer/character/domain';
 import { fixtureOwnerId, humanAncestryId } from '@pioneer/character/domain/testing';
 import { BugReportService, BugReportTriageService } from '@pioneer/identity/application';
 import { UserId } from '@pioneer/identity/domain';
@@ -25,6 +26,9 @@ import { PioneerCharacterSnapshots } from './pioneer-character-snapshots';
 const adminUrl = testDatabaseUrl();
 const clock = fixedClock('2026-10-16T10:00:00Z');
 const STRANGER = UserId.parse('00000000-0000-4000-8000-000000000002');
+
+/** Seeding the official content takes longer than the 5s default. */
+setDefaultTimeout(30_000);
 
 function ignore(): void {
   // Seed log lines are not under test.
@@ -55,6 +59,12 @@ const REPORT = {
   steps: 'Open the sheet',
 };
 
+/** What a test chooses about a report beyond the fixed fields: the character it cites and whether it shares it. */
+interface ReportChoice {
+  readonly characterId: CharacterId;
+  readonly shareCharacter: boolean;
+}
+
 /** What the API answers a filed report with. */
 interface Filed {
   readonly id: BugReportId;
@@ -69,23 +79,28 @@ describe.skipIf(adminUrl === undefined)('bug report character snapshot (postgres
   async function createCharacter(): Promise<Character> {
     const body = { name: 'Ezren', ancestry: humanAncestryId };
     const created = await api.handle(send({ method: 'POST', path: '/characters', body }));
+
     return Character.codec.parse(await created.json());
   }
 
-  async function report(body: object, user: UserId = fixtureOwnerId): Promise<Filed> {
+  async function report(body: ReportChoice, user: UserId = fixtureOwnerId): Promise<Filed> {
     const call = {
       method: 'POST',
       path: '/me/bug-reports',
       body: { ...REPORT, ...body },
       user,
     };
+
     const response = await api.handle(send(call));
     expect(response.status).toBe(200);
+
+    // SAFETY: the filing route answers with the `Filed` JSON body this test describes; the status is asserted above.
     return (await response.json()) as Filed;
   }
 
   async function storedSnapshot(id: BugReportId): Promise<CharacterSnapshot | undefined> {
     const stored = await repository.findById(id);
+
     return stored?.snapshot;
   }
 
@@ -119,10 +134,12 @@ describe.skipIf(adminUrl === undefined)('bug report character snapshot (postgres
 
   test('later edits to the character do not change the stored snapshot', async () => {
     const ezren = await createCharacter();
+
     const filed = await report({
       characterId: ezren.id,
       shareCharacter: true,
     });
+
     expect(filed.snapshotTaken).toBe(true);
     const before = await storedSnapshot(filed.id);
     expect(before).toMatchObject({
@@ -134,6 +151,7 @@ describe.skipIf(adminUrl === undefined)('bug report character snapshot (postgres
       field: CharacterPatchField.Name,
       value: 'Ezren, renamed',
     };
+
     const body = { expectedVersion: ezren.version, patch };
     const renamed = await api.handle(send({ method: 'PATCH', path: `/characters/${ezren.id}`, body }));
     expect(renamed.status).toBe(200);
@@ -153,10 +171,12 @@ describe.skipIf(adminUrl === undefined)('bug report character snapshot (postgres
 
   test('an unticked share stores no snapshot', async () => {
     const ezren = await createCharacter();
+
     const filed = await report({
       characterId: ezren.id,
       shareCharacter: false,
     });
+
     expect(filed.snapshotTaken).toBe(false);
     expect(await storedSnapshot(filed.id)).toBeUndefined();
   });

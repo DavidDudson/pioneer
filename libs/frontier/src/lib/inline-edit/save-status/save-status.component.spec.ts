@@ -21,18 +21,24 @@ interface Rendered {
 async function render(gate?: Promise<unknown>, fail = false): Promise<Rendered> {
   TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
   const source: WritableSignal<string | undefined> = signal('Valeros');
+
   const save = vi.fn<(value: string) => Promise<void>>(async (value) => {
     await gate;
+
     if (fail) {
       throw new Error('Offline');
     }
+
     source.set(value);
   });
+
   const edit = new InlineEdit<string>({ source, empty: '', schema: z.string().min(1), save });
   const fixture = TestBed.createComponent(SaveStatus<string>);
   fixture.componentRef.setInput('label', 'Name');
   fixture.componentRef.setInput('edit', edit);
   await settle(fixture);
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return { fixture, host: fixture.nativeElement as HTMLElement, edit, save };
 }
 
@@ -49,7 +55,7 @@ async function change(rendered: Rendered, value: string): Promise<void> {
 }
 
 function revertButton(rendered: Rendered): HTMLButtonElement | undefined {
-  return [...rendered.host.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Revert');
+  return [...rendered.host.querySelectorAll('button')].find((button) => button.getAttribute('aria-label') === 'Revert');
 }
 
 describe(SaveStatus, () => {
@@ -63,14 +69,13 @@ describe(SaveStatus, () => {
     expect(rendered.host.querySelector('button')).toBeNull();
   });
 
-  it('shows a spinner labelled with the field while saving', async () => {
+  it('shows "Saving" labelled with the field while saving', async () => {
     const gate = Promise.withResolvers<undefined>();
     const rendered = await render(gate.promise);
     const saving = change(rendered, 'Seelah');
     await settle(rendered.fixture);
-    const spinner = rendered.host.querySelector('fr-spinner');
-    expect(spinner?.getAttribute('role')).toBe('status');
-    expect(spinner?.getAttribute('aria-label')).toBe('Saving Name');
+    const status = rendered.host.querySelector('[role="status"]');
+    expect(status?.textContent.trim()).toBe('Saving Name');
     expect(revertButton(rendered)).toBeUndefined();
     gate.resolve(undefined);
     await saving;
@@ -80,11 +85,17 @@ describe(SaveStatus, () => {
     const rendered = await render();
     await change(rendered, 'Seelah');
     await settle(rendered.fixture);
-    expect(rendered.host.querySelector('fr-spinner')).toBeNull();
     const status = rendered.host.querySelector('[role="status"]');
     expect(status?.textContent.trim()).toBe('Saved');
     expect(status?.querySelector('svg')).not.toBeNull();
     expect(revertButton(rendered)).toBeDefined();
+  });
+
+  it('fades the Revert button in on the enter pair', async () => {
+    const rendered = await render();
+    await change(rendered, 'Seoni');
+    await settle(rendered.fixture);
+    expect(revertButton(rendered)?.closest('fr-button')?.parentElement?.classList).toContain('transition-fade');
   });
 
   it('puts the value from before the edit back from Revert', async () => {
@@ -116,7 +127,6 @@ describe(SaveStatus, () => {
     await change(rendered, 'Seelah');
     await settle(rendered.fixture);
     expect(rendered.host.querySelector('[role="status"]')).toBeNull();
-    expect(rendered.host.querySelector('fr-spinner')).toBeNull();
     expect(revertButton(rendered)).toBeUndefined();
   });
 });

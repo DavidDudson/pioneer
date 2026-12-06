@@ -4,12 +4,13 @@ import { assert, property, shuffledSubarray, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
 import type { CanonicalJson } from './content-bundle';
-import { BundleHash, contentBundles } from './content-bundle';
+import { BundleHash } from './content-bundle';
+import { contentBundles } from './content-bundle-write';
 import { contentId, EntrySlug, PackId } from './content-id';
 import { packContentsFromFiles } from './content-pack-file';
 import { REGISTERED_KINDS } from './kind-data';
 import type { RegisteredKind } from './kind-data';
-import { contentEntryJson } from './testing';
+import { contentEntryJson, EntryIdentityJson } from './testing';
 
 const PACK = PackId.parse('homebrew');
 const packFile = { id: PACK, title: 'Homebrew', publisher: 'Someone', license: 'homebrew' };
@@ -21,20 +22,22 @@ function sha256(json: CanonicalJson): BundleHash {
 }
 
 /** Valid entries of `kind` filed under one pack, with distinct slugs. */
-function packEntries(kind: RegisteredKind): Arbitrary<readonly object[]> {
+function packEntries(kind: RegisteredKind): Arbitrary<ReadonlyArray<object>> {
   const rehomed = contentEntryJson(kind).map((json) => {
-    const slug = EntrySlug.parse(Reflect.get(json, 'slug'));
+    const slug = EntrySlug.parse(EntryIdentityJson.parse(json).slug);
+
     return Object.assign(json, { pack: PACK, id: contentId(PACK, slug) });
   });
+
   return uniqueArray(rehomed, {
-    selector: (json): unknown => Reflect.get(json, 'slug'),
+    selector: (json): string => EntryIdentityJson.parse(json).slug,
     minLength: 1,
     maxLength: ENTRIES_MAX,
   });
 }
 
 /** Entries of `kind` and the same entries in another order. */
-function reordered(kind: RegisteredKind): Arbitrary<readonly [readonly object[], readonly object[]]> {
+function reordered(kind: RegisteredKind): Arbitrary<readonly [ReadonlyArray<object>, ReadonlyArray<object>]> {
   return packEntries(kind).chain((entries) =>
     shuffledSubarray([...entries], { minLength: entries.length }).map((shuffled) => [entries, shuffled] as const),
   );

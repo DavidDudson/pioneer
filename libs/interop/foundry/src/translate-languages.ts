@@ -1,5 +1,6 @@
 import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { resolveSlug } from './entry-references';
@@ -21,12 +22,14 @@ const FoundrySubfeatureLanguages = z.looseObject({
 });
 
 /** The `language` entries the granted slugs name; one the import doesn't have (a secret language) is reported. */
-function grantedLanguages(slugs: readonly string[], { references, log }: KindInput): ContentId[] {
+function grantedLanguages(slugs: ReadonlyArray<string>, { references, log }: KindInput): Array<ContentId> {
   return slugs.flatMap((slug) => {
     const id = resolveSlug(references, ContentKind.Language, slug);
+
     if (id === undefined) {
       report(log, { reason: KindDataGapReason.UnresolvedReference, field: `${FIELD}.granted`, raw: slug });
     }
+
     return id === undefined ? [] : [id];
   });
 }
@@ -36,19 +39,25 @@ export function languageRules(raw: unknown, input: KindInput): void {
   if (raw === undefined) {
     return;
   }
+
   const languages = FoundrySubfeatureLanguages.safeParse(raw);
+
   if (!languages.success) {
     report(input.log, { reason: KindDataGapReason.InvalidData, field: FIELD, raw });
+
     return;
   }
+
   const grant = grantedLanguages(languages.data.granted, input);
   const { slots } = languages.data;
+
   if (grant.length === 0 && slots === 0) {
     return;
   }
+
   addRule(input, FIELD, {
     key: RuleElementKey.Language,
-    ...(grant.length === 0 ? {} : { grant }),
-    ...(slots === 0 ? {} : { slots }),
+    ...present({ grant: grant.length === 0 ? undefined : grant }),
+    ...present({ slots: slots === 0 ? undefined : slots }),
   });
 }

@@ -14,22 +14,24 @@ const ENTRIES_MAX = 8;
 const FLAG = 'pick';
 
 const slugOf = (index: number): string => `entry-${index}`;
-const indexes = (count: number): number[] => Array.from({ length: count }, (_value, index) => index);
+const indexes = (count: number): Array<number> => Array.from({ length: count }, (_value, index) => index);
 
 /** Entry `index`: fixed grants of some later entries, and maybe a choice of later entries at rule 0. */
-interface Shape {
-  readonly grants: readonly number[];
-  readonly offers: readonly number[] | undefined;
+interface EntryPlan {
+  readonly grants: ReadonlyArray<number>;
+  readonly offers: ReadonlyArray<number> | undefined;
 }
 
-function shapeAt(index: number, count: number): Arbitrary<Shape> {
+function planAt(index: number, count: number): Arbitrary<EntryPlan> {
   const later = indexes(count).slice(index + 1);
+
   const offers =
     later.length === 0 ? constantFrom(undefined) : option(subarray(later, { minLength: 1 }), { nil: undefined });
+
   return tuple(subarray(later), offers).map(([grants, offered]) => ({ grants, offers: offered }));
 }
 
-function entryOf(index: number, { grants, offers }: Shape): GrantEntry {
+function entryOf(index: number, { grants, offers }: EntryPlan): GrantEntry {
   const choice =
     offers === undefined
       ? []
@@ -41,23 +43,25 @@ function entryOf(index: number, { grants, offers }: Shape): GrantEntry {
           },
           { key: 'GrantItem', item: { choice: FLAG } },
         ];
+
   return entry(slugOf(index), [...choice, ...grants.map((target) => grantOf(slugOf(target)))]);
 }
 
 /** Acyclic content with choices, some roots, and a pick (its first offer) for every slot that has one. */
 interface Drawn {
-  readonly content: readonly GrantEntry[];
-  readonly roots: readonly number[];
-  readonly picks: readonly (readonly [SlotKey, string])[];
+  readonly content: ReadonlyArray<GrantEntry>;
+  readonly roots: ReadonlyArray<number>;
+  readonly picks: ReadonlyArray<readonly [SlotKey, string]>;
 }
 
 const drawn: Arbitrary<Drawn> = integer({ min: 1, max: ENTRIES_MAX }).chain((count) =>
-  tuple(tuple(...indexes(count).map((index) => shapeAt(index, count))), subarray(indexes(count), { minLength: 1 })).map(
-    ([shapes, roots]) => ({
-      content: shapes.map((shape, index) => entryOf(index, shape)),
+  tuple(tuple(...indexes(count).map((index) => planAt(index, count))), subarray(indexes(count), { minLength: 1 })).map(
+    ([plans, roots]) => ({
+      content: plans.map((plan, index) => entryOf(index, plan)),
       roots,
-      picks: shapes.flatMap((shape, index): [SlotKey, string][] => {
-        const first = shape.offers?.[0];
+      picks: plans.flatMap((plan, index): Array<[SlotKey, string]> => {
+        const first = plan.offers?.[0];
+
         return first === undefined ? [] : [[slotOf(slugOf(index), 0), idOf(slugOf(first))]];
       }),
     }),
@@ -65,9 +69,9 @@ const drawn: Arbitrary<Drawn> = integer({ min: 1, max: ENTRIES_MAX }).chain((cou
 );
 
 function resolve(
-  content: readonly GrantEntry[],
-  roots: readonly number[],
-  picks: readonly (readonly [SlotKey, string])[],
+  content: ReadonlyArray<GrantEntry>,
+  roots: ReadonlyArray<number>,
+  picks: ReadonlyArray<readonly [SlotKey, string]>,
 ): GrantResolution {
   return resolveGrants(
     inputsOf({ entries: content, roots: roots.map((index) => picked(slugOf(index))), picks: picksOf(picks) }),
@@ -94,6 +98,7 @@ describe('resolveGrants choice properties', () => {
     const shuffled = drawn.chain((draw) =>
       shuffledSubarray([...draw.roots], { minLength: draw.roots.length }).map((order) => ({ draw, order })),
     );
+
     assert(
       property(shuffled, ({ draw, order }) => {
         expect(resolve(draw.content, order, draw.picks)).toEqual(resolve(draw.content, draw.roots, draw.picks));
@@ -105,15 +110,18 @@ describe('resolveGrants choice properties', () => {
     const withDrop = drawn
       .filter((draw) => draw.picks.length > 0)
       .chain((draw) => integer({ min: 0, max: draw.picks.length - 1 }).map((drop) => ({ draw, drop })));
+
     assert(
       property(withDrop, ({ draw, drop }) => {
         const before = resolve(draw.content, draw.roots, draw.picks);
         const slot = draw.picks[drop]?.[0];
         const kept = draw.picks.filter((_pick, index) => index !== drop);
         const after = resolve(draw.content, draw.roots, kept);
+
         if (slot === undefined || !before.answered.some((answered) => answered.key === slot)) {
           return;
         }
+
         expect(through(after, slot)).toBe(false);
         expect(after.open.map((open) => open.key)).toContain(slot);
       }),

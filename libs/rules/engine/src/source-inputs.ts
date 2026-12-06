@@ -1,8 +1,8 @@
 import { FormulaValue } from '@pioneer/rules/formula';
 import {
   Attribute,
-  ContentText,
   AttributeSchema,
+  ContentText,
   DamageAmount,
   FAVORED_WEAPON,
   Feet,
@@ -10,6 +10,8 @@ import {
   MagicTraditionSchema,
   Origin,
   ReferenceKind,
+  RollOptionTail,
+  RuleSlug,
   RuneGrade,
   Selector,
   Slug,
@@ -18,6 +20,7 @@ import {
   Trait,
   WeaponCategory,
   WeaponDamage,
+  WeaponGroup,
 } from '@pioneer/rules/sdk';
 import type { AttributeModifiers, MagicTradition, SourceReference } from '@pioneer/rules/sdk';
 import { issueParams, message } from '@pioneer/shared/kernel';
@@ -31,14 +34,25 @@ export interface WeaponInputs {
   /** Unique among the character's weapons; its Strike is `strike:<slug>`. */
   readonly slug: Slug;
   readonly category: WeaponCategory;
+  /** Its weapon group, whose critical specialization effect a `CriticalSpecialization` element gives its Strike. */
+  readonly group?: WeaponGroup | undefined;
+  /** Its own roll options without their namespace (`group:sword`, `picked:f`), which a `CriticalSpecialization` predicate reads as `item:`. */
+  readonly rollOptions?: ReadonlyArray<RollOptionTail> | undefined;
   /** Its traits; `finesse` lets it attack with Dexterity. */
-  readonly traits: readonly Trait[];
+  readonly traits: ReadonlyArray<Trait>;
   /** The precious materials it is made of, as its content names them and `ItemAlteration` elements add them. */
-  readonly materials?: readonly Slug[] | undefined;
+  readonly materials?: ReadonlyArray<Slug> | undefined;
+  /**
+   * The flags of the `ChoiceSet`s over owned items that picked it: its rolls also answer to `picked:<flag>-attack` and
+   * `picked:<flag>-damage` (ADR-0075).
+   */
+  readonly picked?: ReadonlyArray<RuleSlug> | undefined;
   /** The property runes (`flaming`) that `ItemAlteration` elements add to it; those etched on it work through its rules. */
-  readonly propertyRunes?: readonly Slug[] | undefined;
+  readonly propertyRunes?: ReadonlyArray<Slug> | undefined;
   /** The range increment of a ranged weapon, which attacks with Dexterity. A melee weapon, thrown ones included, has none. */
   readonly range?: Feet | undefined;
+  /** The reach a rule element gives a melee Strike with it, in feet, when longer than its wielder's own (an extending rune's); none otherwise. */
+  readonly reach?: Feet | undefined;
   /**
    * Its item bonus to attack rolls: the potency rune's grade, or the bonus it has without runes (a bomb's). It reaches
    * its Strike as an `item` modifier, so it competes with other item bonuses (`weaponPotencies`).
@@ -81,17 +95,19 @@ interface Sourced {
 }
 
 /** A list of sources whose slugs are unique, since each names its statistics; a repeat is an issue at its slug. */
-function uniqueSlugs<Source extends Sourced>(source: z.ZodType<Source>): z.ZodType<readonly Source[]> {
+function uniqueSlugs<Source extends Sourced>(source: z.ZodType<Source>): z.ZodType<ReadonlyArray<Source>> {
   return z
     .array(source)
     .readonly()
     .check((context) => {
       const seen = new Set<Slug>();
+
       for (const [index, { slug }] of context.value.entries()) {
         if (seen.has(slug)) {
           const params = { message: message(EngineMessage.DuplicateSource, { slug }) };
           context.issues.push({ code: 'custom', input: slug, path: [index, 'slug'], params });
         }
+
         seen.add(slug);
       }
     });
@@ -107,7 +123,10 @@ const WeaponInputsJson = z.strictObject({
   slug: SourceSlug,
   category: z.enum(WeaponCategory),
   traits: z.array(Trait).readonly(),
+  group: z.enum(WeaponGroup).optional(),
+  rollOptions: z.array(RollOptionTail).readonly().optional(),
   range: Feet.optional(),
+  reach: Feet.optional(),
   potency: RuneGrade.optional(),
   striking: RuneGrade.optional(),
   label: ContentText.optional(),
@@ -115,6 +134,7 @@ const WeaponInputsJson = z.strictObject({
   splash: DamageAmount.optional(),
   quantity: ItemCount.optional(),
   favored: z.boolean().optional(),
+  picked: z.array(RuleSlug).readonly().optional(),
   origin: Origin,
 });
 
@@ -137,7 +157,9 @@ function weaponAttribute(weapon: WeaponInputs, attributes: AttributeModifiers): 
   if (weapon.range !== undefined) {
     return Attribute.Dexterity;
   }
+
   const dexterityHigher = attributes.get(Attribute.Dexterity) > attributes.get(Attribute.Strength);
+
   return weapon.traits.includes(FINESSE) && dexterityHigher ? Attribute.Dexterity : Attribute.Strength;
 }
 
@@ -156,9 +178,11 @@ function isThrown(weapon: WeaponInputs): boolean {
  */
 function weaponDamageModifier(weapon: WeaponInputs, attributes: AttributeModifiers): FormulaValue {
   const strength = attributes.get(Attribute.Strength);
+
   if (weapon.traits.includes(PROPULSIVE) && weapon.range !== undefined) {
     return FormulaValue.parse(strength > 0 ? Math.floor(strength / HALF) : strength);
   }
+
   return FormulaValue.parse(weapon.range === undefined || isThrown(weapon) ? strength : 0);
 }
 
@@ -181,6 +205,7 @@ function better(left: FormulaValue | undefined, right: FormulaValue | undefined)
   if (left === undefined || right === undefined) {
     return left ?? right;
   }
+
   return right > left ? right : left;
 }
 
@@ -190,6 +215,7 @@ function better(left: FormulaValue | undefined, right: FormulaValue | undefined)
  */
 function weaponProficiencyBonus(weapon: WeaponInputs, bonus: BonusOf): FormulaValue | undefined {
   const category = bonus(Selector.parse(`attack:${weapon.category}`));
+
   return weapon.favored === true ? better(category, bonus(FAVORED_WEAPON)) : category;
 }
 
@@ -201,9 +227,11 @@ function weaponValue(
   if (kind === ReferenceKind.WeaponAttributeModifier) {
     return FormulaValue.parse(attributes.get(weaponAttribute(weapon, attributes)));
   }
+
   if (kind === ReferenceKind.WeaponDamageModifier) {
     return weaponDamageModifier(weapon, attributes);
   }
+
   return kind === ReferenceKind.WeaponProficiencyBonus ? weaponProficiencyBonus(weapon, bonus) : undefined;
 }
 
@@ -215,6 +243,7 @@ function entryValue(
   if (kind === ReferenceKind.SpellcastingAttributeModifier) {
     return FormulaValue.parse(attributes.get(entry.attribute));
   }
+
   return kind === ReferenceKind.SpellcastingProficiencyBonus ? bonus(SPELLCASTING) : undefined;
 }
 
@@ -230,6 +259,7 @@ export function sourceValue(
   if (source === undefined) {
     return undefined;
   }
+
   return source.per === StatisticPer.Weapon
     ? weaponValue(kind, source.weapon, reading)
     : entryValue(kind, source.entry, reading);

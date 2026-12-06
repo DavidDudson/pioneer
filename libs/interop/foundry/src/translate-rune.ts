@@ -24,7 +24,7 @@ interface Fundamental {
   readonly item: RunedItem;
 }
 
-function grades(slugs: readonly string[], rune: FundamentalRune, item: RunedItem): [string, Fundamental][] {
+function grades(slugs: ReadonlyArray<string>, rune: FundamentalRune, item: RunedItem): Array<[string, Fundamental]> {
   return slugs.map((slug, index) => [slug, { rune, grade: index + 1, item }]);
 }
 
@@ -75,6 +75,7 @@ const ETCHINGS: ReadonlyMap<string, EtchedOnto> = new Map([
   ['armor', { item: RunedItem.Armor }],
   ['a-shield', { item: RunedItem.Shield }],
   ['melee-weapon', { item: RunedItem.Weapon, restriction: 'melee' }],
+  ['melee-weapon-monk', { item: RunedItem.Weapon, restriction: 'monk-melee' }],
   ['thrown-weapon', { item: RunedItem.Weapon, restriction: 'thrown' }],
   ['bludgeoning-weapon', { item: RunedItem.Weapon, restriction: 'bludgeoning' }],
   ['slashing-melee-weapon', { item: RunedItem.Weapon, restriction: 'slashing-melee' }],
@@ -95,9 +96,11 @@ const ETCHINGS: ReadonlyMap<string, EtchedOnto> = new Map([
 /** What a rune is etched onto; a usage naming no item is reported. */
 function etchedOntoOf(usage: string, log: GapLog): EtchedOnto | undefined {
   const etched = ETCHINGS.get(usage.slice(ETCHED_ONTO.length));
+
   if (etched === undefined) {
     report(log, { reason: KindDataGapReason.UnmappedValue, field: 'usage', raw: usage });
   }
+
   return etched;
 }
 
@@ -105,14 +108,19 @@ function etchedOntoOf(usage: string, log: GapLog): EtchedOnto | undefined {
 export function runeData(input: KindInput): object | undefined {
   const system = systemOf(FoundryPhysicalSystem, input);
   const physical = system && physicalData(system, input);
+
   if (system === undefined || physical === undefined) {
     return undefined;
   }
+
   const etchedOnto = etchedOntoOf(system.usage?.value ?? '', input.log);
+
   if (etchedOnto === undefined) {
     return undefined;
   }
+
   const fundamental = FUNDAMENTALS.get(asciiSlug(input.document));
+
   return fundamental === undefined
     ? { ...physical, type: RuneType.Property, etchedOnto }
     : { ...physical, type: RuneType.Fundamental, rune: fundamental.rune, grade: fundamental.grade, etchedOnto };
@@ -139,17 +147,20 @@ const RENAMED_RUNES: ReadonlyMap<string, string> = new Map([['speed', 'quickstri
 export function runeSlug(key: string): string {
   const words = (key.match(WORD) ?? []).map((word) => word.toLowerCase());
   const renamed = RENAMED_RUNES.get(words.join('-'));
+
   if (renamed !== undefined) {
     return renamed;
   }
+
   const [first, ...rest] = words;
+
   return first !== undefined && GRADE_WORDS.has(first) && rest.length > 0
     ? [...rest, first].join('-')
     : words.join('-');
 }
 
 /** The energies an energy-resistant rune is made for (GM Core); Foundry's legacy keys name one (`fireResistant`). */
-const RUNE_ENERGIES: readonly DamageType[] = [
+const RUNE_ENERGIES: ReadonlyArray<DamageType> = [
   DamageType.Acid,
   DamageType.Cold,
   DamageType.Electricity,
@@ -168,6 +179,7 @@ interface LegacyEnergy {
 function legacyEnergy(key: string): LegacyEnergy | undefined {
   const { grade, energy } = LEGACY_ENERGY_KEY.exec(key)?.groups ?? {};
   const named = RUNE_ENERGIES.find((each) => each === energy?.toLowerCase());
+
   return named === undefined
     ? undefined
     : { slug: grade === undefined ? 'energy-resistant' : 'energy-resistant-greater', energy: named };
@@ -175,29 +187,33 @@ function legacyEnergy(key: string): LegacyEnergy | undefined {
 
 /** The property runes of an item: the `rune` entries Foundry's keys name, and the energy of those made for one. */
 export interface PropertyRuneKeys {
-  readonly property: ContentId[];
+  readonly property: Array<ContentId>;
   readonly energy: Record<ContentId, DamageType>;
 }
 
 /** The `rune` entries Foundry's property rune keys name; one that names no entry is reported against `field`. */
 export function propertyRunes(
-  keys: readonly string[],
+  keys: ReadonlyArray<string>,
   field: string,
   { references, log }: KindInput,
 ): PropertyRuneKeys {
-  const property: ContentId[] = [];
+  const property: Array<ContentId> = [];
   const energy: Record<ContentId, DamageType> = {};
+
   for (const key of keys) {
     const legacy = legacyEnergy(key);
     const rune = resolveSlug(references, ContentKind.Rune, legacy?.slug ?? runeSlug(key));
+
     if (rune === undefined) {
       report(log, { reason: KindDataGapReason.UnresolvedReference, field, raw: key });
     } else {
       property.push(rune);
+
       if (legacy !== undefined) {
         energy[rune] = legacy.energy;
       }
     }
   }
+
   return { property, energy };
 }

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentId, RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
 import { array, assert, boolean, constantFrom, integer, option, property, record } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
@@ -15,9 +16,11 @@ const SENSES = [
   ContentId.parse('367b9fa7-8944-5208-9949-9457984b7c59'),
   ContentId.parse('67979b6a-4b24-5be5-b7ea-94783c497bcb'),
 ] as const;
+
 const ACUITIES = ['vague', 'imprecise', 'precise'] as const;
 const RANGE_MAX = 120;
 const ELEMENTS_MAX = 12;
+
 /** Holds from 5th level, so fails for the 1st-level character these properties use. */
 const AT_FIFTH = [{ gte: ['self:level', 5] }];
 const facts = new PredicateFacts([RollOption.parse('self:level:1')], CORE_NAMESPACES);
@@ -38,15 +41,31 @@ const placed: Arbitrary<Placed> = record({
   gated: boolean(),
 });
 
-function rulesOf(elements: readonly Placed[]): RuleInPlay[] {
+/** A `Sense` element as the generator builds it, with a field set only when its placement gives it. */
+interface SenseFields extends RuleJson {
+  key: string;
+  sense: ContentId;
+  acuity?: string;
+  range?: number;
+  predicate?: ReadonlyArray<JsonValue>;
+}
+
+function rulesOf(elements: ReadonlyArray<Placed>): Array<RuleInPlay> {
   return elements.map(({ sense, acuity, range, gated }, rule) => {
-    const element = {
-      key: 'Sense',
-      sense,
-      ...(acuity === null ? {} : { acuity }),
-      ...(range === null ? {} : { range }),
-      ...(gated ? { predicate: AT_FIFTH } : {}),
-    };
+    const element: SenseFields = { key: 'Sense', sense };
+
+    if (acuity !== null) {
+      element.acuity = acuity;
+    }
+
+    if (range !== null) {
+      element.range = range;
+    }
+
+    if (gated) {
+      element.predicate = AT_FIFTH;
+    }
+
     return inPlay(element, 'feature', { rule });
   });
 }
@@ -64,16 +83,18 @@ function readingOf({ sense, acuity, range }: Placed): Reading {
 
 function beats(left: Reading, right: Reading): boolean {
   const covers = left.acuity >= right.acuity && left.reach >= right.reach;
+
   return covers && (left.acuity > right.acuity || left.reach > right.reach);
 }
 
 /** Each sense as `id acuity reach`, one line per distinct reading. */
-function linesOf(readings: readonly Reading[]): string[] {
+function linesOf(readings: ReadonlyArray<Reading>): Array<string> {
   return [...new Set(readings.map(({ sense, acuity, reach }) => `${sense} ${acuity} ${reach}`))].toSorted();
 }
 
-function sensesOf(elements: readonly Placed[]): string[] {
+function sensesOf(elements: ReadonlyArray<Placed>): Array<string> {
   const senses = sensesInPlay({ rules: rulesOf(elements), facts });
+
   return linesOf(
     senses.map(({ sense, acuity, range }) => ({
       sense,

@@ -3,7 +3,7 @@ import { message, ValidationMessage } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 
 import { formatPath } from './format-path';
-import { CheckStatus, checkRulesJson, RulesSchema, rulesExample } from './rules-check';
+import { checkRulesJson, CheckStatus, rulesExample, RulesSchema } from './rules-check';
 
 describe(checkRulesJson, () => {
   it.each(Object.values(RulesSchema))('passes the %s example and returns it unchanged', (schema) => {
@@ -47,6 +47,7 @@ describe('checkRulesJson for rule elements', () => {
   it('accepts a battle form', () => {
     const json =
       '{ "key": "BattleForm", "form": { "size": "large", "speeds": { "fly": 30 } }, "brackets": [{ "start": 4, "tempHP": 5 }] }';
+
     expect(checkRulesJson(RulesSchema.RuleElement, json).status).toBe(CheckStatus.Valid);
   });
 
@@ -88,6 +89,7 @@ describe('checkRulesJson for rule elements', () => {
   it('points into a statistic base formula that reads an item', () => {
     const json =
       '{ "slug": "statistic:sanity", "name": "Sanity", "selector": "sanity", "domains": [], "kind": "check", "base": "@item.level" }';
+
     expect(checkRulesJson(RulesSchema.Statistic, json)).toStrictEqual({
       status: CheckStatus.Invalid,
       issues: [

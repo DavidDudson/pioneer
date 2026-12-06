@@ -23,8 +23,14 @@ export function itemUuid(pack: FoundryPack, document: string): string {
   return `Compendium.pf2e.${pack.name}.Item.${document}`;
 }
 
-function uuidsOf({ pack, document }: PackDocument): readonly string[] {
+/** `Compendium.pf2e.<pack>.Actor.<document>`: how Foundry names a creature of a bestiary pack. */
+export function actorUuid(pack: FoundryPack, document: string): string {
+  return `Compendium.pf2e.${pack.name}.Actor.${document}`;
+}
+
+function uuidsOf({ pack, document }: PackDocument): ReadonlyArray<string> {
   const { _id: id, name } = document;
+
   return [itemUuid(pack, id), itemUuid(pack, name)];
 }
 
@@ -38,22 +44,25 @@ interface Keyed<Value> {
 }
 
 /** Each document's value by both its UUIDs; where two documents of one pack share a name, the first keeps it. */
-function byUuid<Value>(keyed: readonly Keyed<Value>[]): ReadonlyMap<string, Value> {
+function byUuid<Value>(keyed: ReadonlyArray<Keyed<Value>>): ReadonlyMap<string, Value> {
   const map = new Map<string, Value>();
+
   for (const { document, value } of keyed) {
     for (const uuid of uuidsOf(document)) {
       map.set(uuid, map.get(uuid) ?? value);
     }
   }
+
   return map;
 }
 
 /** Each action's value by its Foundry slug. */
-function bySlug<Value>(keyed: readonly Keyed<Value>[]): ReadonlyMap<string, Value> {
+function bySlug<Value>(keyed: ReadonlyArray<Keyed<Value>>): ReadonlyMap<string, Value> {
   return new Map(
     keyed
+      .values()
       .filter(({ document }) => isAction(document))
-      .map(({ document, value }) => [foundrySlug(document.document), value]),
+      .map(({ document, value }): [string, Value] => [foundrySlug(document.document), value]),
   );
 }
 
@@ -63,27 +72,41 @@ function bySlug<Value>(keyed: readonly Keyed<Value>[]): ReadonlyMap<string, Valu
  * imported from (`known`). An entry of this import wins a UUID both name.
  */
 export function foundryLinks(
-  documents: readonly PackDocument[],
-  entries: readonly LinkedEntry[],
+  documents: ReadonlyArray<PackDocument>,
+  entries: ReadonlyArray<LinkedEntry>,
   known: ReadonlyMap<string, ContentId> = new Map(),
 ): FoundryLinks {
   const names = documents.map((document) => ({
     document,
     value: document.document.name,
   }));
+
   const books = documents.flatMap((document) => {
     const title = document.document.system.publication?.title;
+
     return title === undefined ? [] : [{ document, value: title }];
   });
+
   const ids = entries.map(({ source, id }) => ({
     document: source,
     value: id,
   }));
+
+  // An action another pack imported answers its slug too; this import's own action wins the slug.
+  const knownActions = documents
+    .filter((document) => isAction(document))
+    .flatMap((document): Array<[string, ContentId]> => {
+      const { _id: documentId } = document.document;
+      const id = known.get(itemUuid(document.pack, documentId));
+
+      return id === undefined ? [] : [[foundrySlug(document.document), id]];
+    });
+
   return {
     entries: new Map([...known, ...byUuid(ids)]),
     names: byUuid(names),
     books: byUuid(books),
-    actions: bySlug(ids),
+    actions: new Map([...knownActions, ...bySlug(ids)]),
     actionNames: bySlug(names),
   };
 }

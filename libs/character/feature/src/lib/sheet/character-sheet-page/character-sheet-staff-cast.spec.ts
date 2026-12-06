@@ -5,13 +5,14 @@ import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId, playerCoreClassId } fro
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
 import { cutTo } from '../../testing/test-packs';
 import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'spellcasting');
 
 const PLAY_URL = `/api/characters/${id}/play`;
 
@@ -26,7 +27,7 @@ function playerCore2(slug: string): string {
 const STAFF = '55555555-5555-4555-8555-555555555555';
 
 /** A 5th-level wizard, who casts 3rd-rank spells, holding the fire staff. */
-function wizardWithStaff(): object {
+function wizardWithStaff(): JsonObject {
   return {
     ...MERISIEL,
     level: 5,
@@ -46,18 +47,21 @@ function wizardWithStaff(): object {
 }
 
 /** A 5th-level imperial sorcerer (arcane, spontaneous), who casts 3rd-rank spells, holding the fire staff. */
-function sorcererWithStaff(): object {
+function sorcererWithStaff(): JsonObject {
+  // SAFETY: wizardWithStaff() builds a character document whose build holds choices by slot.
   const wizard = wizardWithStaff() as { build: { choices: Record<string, string> } };
+
   const choices = {
     ...wizard.build.choices,
     class: playerCore2('class:sorcerer'),
     [`${playerCore2('class-feature:bloodline')}:0`]: playerCore2('class-feature:bloodline-imperial'),
   };
+
   return { ...wizardWithStaff(), build: { choices, spellAccess: [] } };
 }
 
 /** The play state with the staff prepared with 3 charges, `spent` of them spent. */
-function preparedWith(spent: number, revision = 1): object {
+function preparedWith(spent: number, revision = 1): JsonObject {
   return {
     revision,
     play: { hp: { damage: 0, temp: 0 }, resources: { staff: { [STAFF]: { max: 3, spent } } } },
@@ -65,7 +69,11 @@ function preparedWith(spent: number, revision = 1): object {
 }
 
 async function stavesOf(root: HTMLElement): Promise<HTMLElement> {
-  return vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-staff-spells')));
+  return vi.waitFor(() => {
+    present(root.querySelector('pio-spell-item-controls'));
+
+    return present(root.querySelector<HTMLElement>('pio-spell-row-list'));
+  });
 }
 
 function buttonOf(staves: HTMLElement, name: string): HTMLButtonElement {
@@ -93,7 +101,7 @@ describe('CharacterSheetPage staff casts', () => {
     const staves = await stavesOf(root);
 
     await vi.waitFor(() => {
-      expect(textOf(staves)).toContain('0 of 3 charges');
+      expect(textOf(staves)).toContain('0/3 charges');
     });
     const labels = [...staves.querySelectorAll('button')].map((button) => textOf(button));
     expect(labels).not.toContain('Cast, 1 charge');
@@ -103,13 +111,15 @@ describe('CharacterSheetPage staff casts', () => {
   const SPEND = '00000000-0000-4000-8000-000000000001';
 
   /** The play state after one cast of the staff's spell: `spent` charges gone, and the cast on the spend log. */
-  function castWith(spent: number, spell: string, revision: number): object {
+  function castWith(spent: number, spell: string, revision: number): JsonObject {
     const prepared = preparedWith(spent, revision);
+
     return {
       ...prepared,
       events: [],
       play: {
-        ...(prepared as { play: object }).play,
+        // SAFETY: prepared is the wire character, which always holds a play object.
+        ...(prepared as { play: JsonObject }).play,
         turn: { phase: 'turn', actions: 2, quickened: 0, reactionUsed: false },
         spendLog: [
           {
@@ -141,12 +151,14 @@ describe('CharacterSheetPage staff casts', () => {
         expectedRevision: 1,
         command: { field: 'spendAction', staff: { item: STAFF } },
       });
+      // SAFETY: HttpTestingController types the request body as any.
+      // The sheet sends this command, and the test reads only the fields named here.
       const { command } = request.request.body as { command: { action: string } };
       spell = command.action;
       request.flush(castWith(1, spell, 2));
     });
     await vi.waitFor(() => {
-      expect(textOf(staves)).toContain('2 of 3 charges');
+      expect(textOf(staves)).toContain('2/3 charges');
     });
   });
 
@@ -160,6 +172,8 @@ describe('CharacterSheetPage staff casts', () => {
     let spell = '';
     await vi.waitFor(() => {
       const request = TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: PLAY_URL });
+      // SAFETY: HttpTestingController types the request body as any.
+      // The sheet sends this command, and the test reads only the fields named here.
       spell = (request.request.body as { command: { action: string } }).command.action;
       request.flush(castWith(1, spell, 2));
     });
@@ -179,7 +193,7 @@ describe('CharacterSheetPage staff casts', () => {
       request.flush({ ...preparedWith(0, 3), events: [] });
     });
     await vi.waitFor(() => {
-      expect(textOf(staves)).toContain('3 of 3 charges');
+      expect(textOf(staves)).toContain('3/3 charges');
     });
   });
 
@@ -195,6 +209,8 @@ describe('CharacterSheetPage staff casts', () => {
     await vi.waitFor(() => {
       const request = TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: PLAY_URL });
       expect(request.request.body).toMatchObject({
+        // SAFETY: an asymmetric matcher stands in for a string field of the expected literal.
+        // It is only compared, never read.
         command: { field: 'spendAction', staff: { item: STAFF, slot: expect.stringContaining('sorcerer') as string } },
       });
       request.flush({ ...preparedWith(1, 2), events: [] });

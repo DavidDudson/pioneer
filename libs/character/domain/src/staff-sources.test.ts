@@ -1,45 +1,41 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Origin, Slug, SpellPreparation, STAFF_CANTRIP } from '@pioneer/rules/sdk';
+import { Attribute, Slug, SpellPreparation, STAFF_CANTRIP } from '@pioneer/rules/sdk';
 
 import { InventoryItemId, InventoryItemSchema, ItemQuantity } from './inventory';
 import type { InventoryItem } from './inventory';
 import { spellContent } from './spell-content';
 import { StaffChargesSchema } from './staff-charges';
-import { StaffSpellProblem, staffSources } from './staff-sources';
-import { ItemFixture, itemFixtureContent, itemFixtureId, itemFixtureRegistry, staffSpellId } from './testing';
+import { staffSources, StaffSpellProblem } from './staff-sources';
+import {
+  casterEntry,
+  ItemFixture,
+  itemFixtureContent,
+  itemFixtureId,
+  itemFixtureRegistry,
+  staffSpellId,
+} from './testing';
+import type { JsonObject } from './testing';
 
 const items = itemFixtureContent();
 
 const spells = spellContent(itemFixtureRegistry());
 
-const ORIGIN = Origin.parse({
-  hops: [],
-  entry: staffSpellId('ignition'),
-  sources: [{ kind: 'web', url: 'https://example.com/' }],
-});
-
 /** A prepared entry of `tradition` with slots of `ranks`, one each. */
-function entry(slug: string, tradition: 'arcane' | 'primal', ranks: readonly number[]): SpellcastingInPlay {
-  return {
+function entry(slug: string, tradition: 'arcane' | 'primal', ranks: ReadonlyArray<number>): SpellcastingInPlay {
+  return casterEntry({
     slug,
     tradition,
-    attribute: 'int',
+    attribute: Attribute.Intelligence,
     preparation: SpellPreparation.Prepared,
-    origin: ORIGIN,
-    slots: { ranks: ranks.map((rank) => ({ rank, count: 1 })) },
-    pools: [],
-    signatures: false,
-    focusSpells: [],
-    innateSpells: [],
-    deitySpells: false,
-  } as unknown as SpellcastingInPlay;
+    ranks,
+  });
 }
 
 const STAFF_ID = InventoryItemId.parse('11111111-1111-4111-8111-111111111111');
 
-function staff(carry: object): InventoryItem {
+function staff(carry: JsonObject): InventoryItem {
   return InventoryItemSchema.parse({
     id: STAFF_ID,
     item: itemFixtureId(ItemFixture.FireStaff),
@@ -60,6 +56,7 @@ describe('staffSources', () => {
       entries: [entry('wizard', 'arcane', [1, 2, 3])],
       charges: NONE,
     });
+
     expect(source?.spells.map(({ id, rank, charges, problem }) => ({ id, rank, charges, problem }))).toMatchObject([
       { id: staffSpellId('ignition'), rank: STAFF_CANTRIP, charges: 0, problem: undefined },
       { id: staffSpellId('breathe-fire'), rank: 1, charges: 1, problem: undefined },
@@ -88,6 +85,7 @@ describe('staffSources', () => {
       quantity: ItemQuantity.parse(1),
       carry: HELD,
     });
+
     expect(
       staffSources({ inventory: [rope], items, spells, entries: [entry('wizard', 'arcane', [1])], charges: NONE }),
     ).toEqual([]);
@@ -101,6 +99,7 @@ describe('staffSources', () => {
       entries: [entry('wizard', 'arcane', [1, 2])],
       charges: NONE,
     });
+
     expect(source?.spells.map(({ problem }) => problem)).toEqual([
       undefined,
       undefined,
@@ -117,6 +116,7 @@ describe('staffSources', () => {
       entries: [entry('druid', 'primal', [1, 2, 3])],
       charges: NONE,
     });
+
     expect(source?.spells.map(({ problem }) => problem)).toEqual([
       StaffSpellProblem.NotOnList,
       undefined,
@@ -133,6 +133,7 @@ describe('staffSources', () => {
       entries: [entry('wizard', 'arcane', [])],
       charges: NONE,
     });
+
     expect(source?.spells.at(0)?.problem).toBeUndefined();
   });
 

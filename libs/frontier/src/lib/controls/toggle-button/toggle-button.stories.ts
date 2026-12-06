@@ -5,7 +5,8 @@ import { Stack } from '../../layout/stack/stack.component';
 import { Size } from '../../tokens';
 import { ToggleButton } from './toggle-button.component';
 
-interface ToggleButtonStoryArgs extends ToggleButton {
+// `Omit<_, never>` drops ToggleButton's protected members: its protected `label` would clash with the story's own.
+interface ToggleButtonStoryArgs extends Omit<ToggleButton, never> {
   readonly label: string;
 }
 
@@ -25,6 +26,7 @@ const meta: Meta<ToggleButtonStoryArgs> = {
     template: `<fr-toggle-button ${argsToTemplate(args)}>${label}</fr-toggle-button>`,
   }),
 };
+
 export default meta;
 
 export const Off: ToggleButtonStory = {};

@@ -1,4 +1,4 @@
-import { isPredicateComparison } from '@pioneer/rules/sdk';
+import { isPredicateComparison, isRollOptionOperand, isRollOptionStatement } from '@pioneer/rules/sdk';
 import type {
   ComparisonOperands,
   Predicate,
@@ -30,6 +30,7 @@ export function testOption(option: RollOption, facts: PredicateFacts): Truth {
   if (facts.has(option)) {
     return Truth.True;
   }
+
   return facts.isKnown(option) ? Truth.False : Truth.Unknown;
 }
 
@@ -38,20 +39,23 @@ export function testOption(option: RollOption, facts: PredicateFacts): Truth {
  * `a:b`. Missing `a:b` is false once `a` is known or has any value, and unknown before that.
  */
 function testEquals([left, right]: ComparisonOperands, facts: PredicateFacts): Truth {
-  if (typeof right === 'string') {
+  if (isRollOptionOperand(right)) {
     return truthOf(left === right);
   }
+
   if (facts.has(`${left}:${right}`)) {
     return Truth.True;
   }
+
   return facts.isKnown(left) || facts.values(left).length > 0 ? Truth.False : Truth.Unknown;
 }
 
 /** An order test with an operand that has no value: false if a missing operand's namespace is known, else unknown. */
 function missingTruth([left, right]: ComparisonOperands, facts: PredicateFacts): Truth {
   const missing = [left, right].filter(
-    (operand): operand is RollOption => typeof operand === 'string' && facts.values(operand).length === 0,
+    (operand): operand is RollOption => isRollOptionOperand(operand) && facts.values(operand).length === 0,
   );
+
   return missing.some((option) => facts.isKnown(option)) ? Truth.False : Truth.Unknown;
 }
 
@@ -61,10 +65,12 @@ function missingTruth([left, right]: ComparisonOperands, facts: PredicateFacts):
  */
 function testOrder(order: Order, [left, right]: ComparisonOperands, facts: PredicateFacts): Truth {
   const leftValues = facts.values(left);
-  const rightValues = typeof right === 'string' ? facts.values(right) : [OptionValue.parse(right)];
+  const rightValues = isRollOptionOperand(right) ? facts.values(right) : [OptionValue.parse(right)];
+
   if (leftValues.length === 0 || rightValues.length === 0) {
     return missingTruth([left, right], facts);
   }
+
   return truthOf(leftValues.some((value) => rightValues.every((bound) => order(value, bound))));
 }
 
@@ -72,34 +78,43 @@ function testComparison(statement: PredicateComparison, facts: PredicateFacts): 
   if ('eq' in statement) {
     return testEquals(statement.eq, facts);
   }
+
   if ('gt' in statement) {
     return testOrder(greater, statement.gt, facts);
   }
+
   if ('gte' in statement) {
     return testOrder(greaterOrEqual, statement.gte, facts);
   }
+
   if ('lt' in statement) {
     return testOrder(less, statement.lt, facts);
   }
+
   return testOrder(lessOrEqual, statement.lte, facts);
 }
 
-function combineList(statement: ListCompound, children: readonly Truth[]): Truth {
+function combineList(statement: ListCompound, children: ReadonlyArray<Truth>): Truth {
   if ('and' in statement) {
     return all(children);
   }
+
   if ('or' in statement) {
     return any(children);
   }
+
   if ('xor' in statement) {
     return exactlyOne(children);
   }
+
   if ('nand' in statement) {
     return not(all(children));
   }
+
   if ('nor' in statement) {
     return not(any(children));
   }
+
   return allSame(children);
 }
 
@@ -109,61 +124,75 @@ function combineList(statement: ListCompound, children: readonly Truth[]): Truth
  */
 export function combine(
   statement: Exclude<PredicateStatement, RollOption>,
-  children: readonly Truth[],
+  children: ReadonlyArray<Truth>,
   facts: PredicateFacts,
 ): Truth {
   if (isPredicateComparison(statement)) {
     return testComparison(statement, facts);
   }
+
   if ('not' in statement) {
     return not(all(children));
   }
+
   if ('if' in statement) {
     const [condition = Truth.Unknown, consequence = Truth.Unknown] = children;
+
     return implies(condition, consequence);
   }
+
   return combineList(statement, children);
 }
 
-function listStatements(statement: ListCompound): readonly PredicateStatement[] {
+function listStatements(statement: ListCompound): ReadonlyArray<PredicateStatement> {
   if ('and' in statement) {
     return statement.and;
   }
+
   if ('or' in statement) {
     return statement.or;
   }
+
   if ('xor' in statement) {
     return statement.xor;
   }
+
   if ('nand' in statement) {
     return statement.nand;
   }
+
   if ('nor' in statement) {
     return statement.nor;
   }
+
   return statement.iff;
 }
 
 /** The statements directly inside `statement`, in order: `[if, then]` for a conditional. */
-export function childStatements(statement: PredicateStatement): readonly PredicateStatement[] {
-  if (typeof statement === 'string' || isPredicateComparison(statement)) {
+export function childStatements(statement: PredicateStatement): ReadonlyArray<PredicateStatement> {
+  if (isRollOptionStatement(statement) || isPredicateComparison(statement)) {
     return [];
   }
+
   if ('not' in statement) {
     return [statement.not];
   }
+
   if ('if' in statement) {
     return [statement.if, statement.then];
   }
+
   return listStatements(statement);
 }
 
 /** One statement's verdict. Pure and total; nesting is bounded by the schema's depth limit. */
 export function evaluateStatement(statement: PredicateStatement, facts: PredicateFacts): Truth {
-  if (typeof statement === 'string') {
+  if (isRollOptionStatement(statement)) {
     return testOption(statement, facts);
   }
+
   const children = childStatements(statement).map((child) => evaluateStatement(child, facts));
+
   return combine(statement, children, facts);
 }
 

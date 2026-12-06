@@ -56,7 +56,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=522"
       }
     ],
     "description": [
@@ -132,6 +134,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor-shield-or-weapon"
@@ -150,7 +155,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=516"
       }
     ],
     "description": [
@@ -211,6 +218,7 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "effect": "363ea1af-c0dc-5bae-a665-db1124353348",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -229,7 +237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=512"
       }
     ],
     "description": [
@@ -339,6 +349,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"

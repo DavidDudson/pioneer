@@ -6,6 +6,7 @@ import { langLabel } from './foundry-config';
 import type { EnvelopeFields } from './imported-envelope';
 import type { SelectedEntry } from './select-entries';
 import type { ImportedKindData } from './translate-kind-data';
+import { descriptionHtml, descriptionOf } from './vocabulary-descriptions';
 import {
   damageTypeItem,
   firstUses,
@@ -43,8 +44,8 @@ export interface VocabularyGap {
 }
 
 export interface Vocabulary {
-  readonly entries: readonly VocabularyEntry[];
-  readonly gaps: readonly VocabularyGap[];
+  readonly entries: ReadonlyArray<VocabularyEntry>;
+  readonly gaps: ReadonlyArray<VocabularyGap>;
 }
 
 function isGap(value: Item | Gap): value is Gap {
@@ -52,8 +53,8 @@ function isGap(value: Item | Gap): value is Gap {
 }
 
 interface Collected {
-  readonly items: Item[];
-  readonly gaps: VocabularyGap[];
+  readonly items: Array<Item>;
+  readonly gaps: Array<VocabularyGap>;
 }
 
 interface Uses {
@@ -63,34 +64,42 @@ interface Uses {
   readonly itemOf: (slug: string, book: BookId) => Item | Gap;
 }
 
-function collect({ kind, uses, itemOf }: Uses, known: readonly KnownEntry[]): Collected {
+function collect({ kind, uses, itemOf }: Uses, known: ReadonlyArray<KnownEntry>): Collected {
   const skip = knownSlugs(known, kind);
-  const items: Item[] = [];
-  const gaps: VocabularyGap[] = [];
+  const items: Array<Item> = [];
+  const gaps: Array<VocabularyGap> = [];
+
   for (const [slug, book] of uses) {
     const item = skip.has(slug) ? undefined : itemOf(slug, book);
+
     if (item !== undefined && isGap(item)) {
       gaps.push({ kind, slug, ...item });
     } else if (item !== undefined) {
       items.push(item);
     }
   }
+
   return { items, gaps };
 }
 
 function entryOf(item: Item, { pack, lang }: VocabularyContext): VocabularyEntry | VocabularyGap {
-  const { kind, slug: foundrySlug, label: itemLabel, rarity, book, kindData } = item;
+  const { kind, slug: foundrySlug, label: itemLabel, descriptionKeys, rarity, book, kindData } = item;
   const label = 'text' in itemLabel ? itemLabel.text : langLabel(lang, itemLabel.key);
+
   if (label === undefined) {
     const detail = 'key' in itemLabel ? itemLabel.key : itemLabel.text;
+
     return { kind, slug: foundrySlug, reason: VocabularyGapReason.MissingLabel, detail };
   }
+
   const slugText = `${kind}:${foundrySlug}`;
   const slug = EntrySlug.safeParse(slugText);
   const name = ContentText.safeParse(label);
+
   if (!slug.success || !name.success) {
     return { kind, slug: foundrySlug, reason: VocabularyGapReason.Invalid, detail: slug.success ? label : slugText };
   }
+
   const envelope: EnvelopeFields = {
     id: ContentId.parse(contentId(pack, slug.data)),
     pack,
@@ -99,23 +108,46 @@ function entryOf(item: Item, { pack, lang }: VocabularyContext): VocabularyEntry
     rarity,
     traits: [],
     sources: [{ kind: SourceKind.Book, book }],
-    description: [],
+    description: descriptionOf(descriptionKeys, lang),
     rules: [],
   };
+
   return { envelope, kindData };
 }
 
-function entries(items: readonly Item[], context: VocabularyContext): Vocabulary {
-  const built = items.map((item) => entryOf(item, context));
-  return {
-    entries: built.filter((each): each is VocabularyEntry => 'envelope' in each),
-    gaps: built.filter((each): each is VocabularyGap => 'reason' in each),
-  };
+/** A described kind's item that no description key has text for: its entry is kept, and the gap reported. */
+function missingDescription(item: Item, { lang }: VocabularyContext): Array<VocabularyGap> {
+  const { kind, slug, descriptionKeys } = item;
+
+  if (descriptionKeys === undefined || descriptionHtml(descriptionKeys, lang) !== undefined) {
+    return [];
+  }
+
+  return [{ kind, slug, reason: VocabularyGapReason.MissingDescription, detail: descriptionKeys.join(' ') }];
 }
 
-function otherUses(selected: readonly SelectedEntry[], { config, books }: VocabularyContext): Uses[] {
+function entries(items: ReadonlyArray<Item>, context: VocabularyContext): Vocabulary {
+  const imported: Array<VocabularyEntry> = [];
+  const gaps: Array<VocabularyGap> = [];
+
+  for (const item of items) {
+    const built = entryOf(item, context);
+
+    if ('envelope' in built) {
+      imported.push(built);
+      gaps.push(...missingDescription(item, context));
+    } else {
+      gaps.push(built);
+    }
+  }
+
+  return { entries: imported, gaps };
+}
+
+function otherUses(selected: ReadonlyArray<SelectedEntry>, { config, books }: VocabularyContext): Array<Uses> {
   const [firstBook] = books;
   const lores = loreNames(selected);
+
   return [
     {
       kind: ContentKind.Language,
@@ -145,8 +177,9 @@ function otherUses(selected: readonly SelectedEntry[], { config, books }: Vocabu
  * pack, each slug its kind and Foundry's slug (`trait:goblin`, `language:goblin`, `statistic:scribing-lore`). What another official pack already has, an
  * earlier run's vocabulary included, is left to that entry.
  */
-export function importVocabulary(selected: readonly SelectedEntry[], context: VocabularyContext): Vocabulary {
+export function importVocabulary(selected: ReadonlyArray<SelectedEntry>, context: VocabularyContext): Vocabulary {
   const others = otherUses(selected, context).map((uses) => collect(uses, context.known));
   const built = entries([...traitItems(selected, context), ...others.flatMap(({ items }) => items)], context);
+
   return { entries: built.entries, gaps: [...others.flatMap(({ gaps }) => gaps), ...built.gaps] };
 }

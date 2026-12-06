@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 287,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2537"
       }
     ],
     "description": [
@@ -167,7 +169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 308,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2541"
       }
     ],
     "description": [
@@ -316,7 +320,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 287,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2539"
       }
     ],
     "description": [
@@ -398,7 +404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 287,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2538"
       }
     ],
     "description": [
@@ -555,7 +563,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 287,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2540"
       }
     ],
     "description": [
@@ -707,7 +717,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 308,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2542"
       }
     ],
     "description": [
@@ -865,7 +877,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 309,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2543"
       }
     ],
     "description": [
@@ -970,7 +984,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 309,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2544"
       }
     ],
     "description": [
@@ -1064,7 +1080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 309,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2545"
       }
     ],
     "description": [
@@ -1242,7 +1260,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 309,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2546"
       }
     ],
     "description": [

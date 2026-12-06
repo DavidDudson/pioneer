@@ -10,15 +10,16 @@ import {
   SpellRank,
 } from '@pioneer/rules/sdk';
 
-import { ConditionInstanceId, ConditionDurationKind } from './conditions';
+import { ConditionDurationKind, ConditionInstanceId } from './conditions';
 import type { ActiveCondition } from './conditions';
 import { abilityUseKey, Boundary, slotCountKey } from './counted-resources';
 import type { CountedMaxima } from './counted-resources';
 import { Doomed, Dying, Wounded } from './death-track';
+import { NO_ENVIRONMENT_GROUPS } from './environments';
 import { InventoryItemId } from './inventory';
 import { applyPlayCommand, FRESH_PLAY, PlayCommandField } from './play-state';
 import type { PlayLimits, PlayState } from './play-state';
-import { Resource, resourceMaxima, ResourceCount } from './resources';
+import { Resource, ResourceCount, resourceMaxima } from './resources';
 import { preparedDaily, refocused, rested, sessionStarted } from './rest-actions';
 import { RestChangeKind } from './rest-types';
 import { NO_SHIELDS } from './shield-commands';
@@ -55,14 +56,15 @@ const LIMITS: PlayLimits = {
   hitPoints: hp(40),
   healing: hp(10),
   recovery: new Map([
-    [FATIGUED, ConditionEffect.Remove],
-    [DRAINED, ConditionEffect.Lower],
+    [FATIGUED, { effect: ConditionEffect.Remove }],
+    [DRAINED, { effect: ConditionEffect.Lower }],
   ]),
   resources: resourceMaxima(FocusPoints.parse(2)),
   counted: COUNTED,
   staff: NO_STAFF,
   valued: new Map(),
   effects: new Map(),
+  environmentGroups: NO_ENVIRONMENT_GROUPS,
   shields: NO_SHIELDS,
   spend: TEST_SPEND,
 };
@@ -72,12 +74,17 @@ const SECOND = ConditionInstanceId.parse('22222222-2222-4222-8222-222222222222')
 const THIRD = ConditionInstanceId.parse('33333333-3333-4333-8333-333333333333');
 
 function condition(id: ConditionInstanceId, content: ContentId, value?: number): ActiveCondition {
-  return {
+  const held: ActiveCondition = {
     id,
     condition: content,
-    ...(value === undefined ? {} : { value: ConditionValue.parse(value) }),
     duration: { kind: ConditionDurationKind.Unlimited },
   };
+
+  if (value !== undefined) {
+    held.value = ConditionValue.parse(value);
+  }
+
+  return held;
 }
 
 function played(overrides: Partial<PlayState>): PlayState {
@@ -112,6 +119,7 @@ describe('rest', () => {
     const tired = played({
       conditions: [condition(FIRST, FATIGUED), condition(SECOND, DRAINED, 2), condition(THIRD, FRIGHTENED, 1)],
     });
+
     const { play, changes } = rested(tired, LIMITS);
     expect(play.conditions.map(({ condition: id, value }) => [id, value])).toStrictEqual([
       [DRAINED, ConditionValue.parse(1)],
@@ -189,6 +197,7 @@ describe('start of session', () => {
     const spent = played({
       resources: { ...FRESH_PLAY.resources, [Resource.HeroPoints]: count(3), uses: { [SESSION_USE]: count(1) } },
     });
+
     const raised = sessionStarted(spent, LIMITS);
     expect(raised.play.resources[Resource.HeroPoints]).toBe(count(2));
     expect(raised.play.resources.uses[SESSION_USE]).toBe(count(0));
@@ -220,11 +229,13 @@ describe('daily preparations with a staff', () => {
   const STAFF = InventoryItemId.parse('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
   const OTHER = InventoryItemId.parse('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb');
   const WIZARD = Slug.parse('wizard');
+
   const STAFF_LIMITS: StaffLimits = {
     staves: new Set([STAFF, OTHER]),
     highestRank: SpellRank.parse(3),
     expendable: new Set([SLOT]),
   };
+
   const limits: PlayLimits = { ...LIMITS, staff: STAFF_LIMITS };
   const slot = { entry: WIZARD, rank: SpellRank.parse(1) };
 
@@ -280,6 +291,7 @@ describe('daily preparations with a staff', () => {
       { field: PlayCommandField.DailyPreparations, staff: STAFF, slot },
       limits,
     );
+
     expect(play.resources.staff[STAFF]?.max).toBe(count(4));
   });
 

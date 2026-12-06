@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { frontierMessages } from '@pioneer/frontier';
-import { PickerField } from '@pioneer/frontier/data';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -35,6 +35,7 @@ const playerCore = {
   visibility: 'public',
   official: true,
 };
+
 const monsterCore = {
   id: '2a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e61',
   slug: 'monster-core',
@@ -46,19 +47,20 @@ const monsterCore = {
 
 interface DependenciesJson {
   readonly editable: boolean;
-  readonly dependencies: readonly object[];
-  readonly candidates: readonly object[];
+  readonly dependencies: ReadonlyArray<object>;
+  readonly candidates: ReadonlyArray<object>;
 }
 
 function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
@@ -74,11 +76,14 @@ async function open(dependencies: DependenciesJson): Promise<RouterTestingHarnes
   const harness = await RouterTestingHarness.create(`/homebrew/${id}`);
   const http = TestBed.inject(HttpTestingController);
   http.expectOne(`/api/homebrew/packs/${id}`).flush(loadedPack);
-  await harness.fixture.whenStable();
   await vi.waitFor(() => {
     http.expectOne(`/api/homebrew/packs/${id}/dependencies`).flush(dependencies);
   });
+  await vi.waitFor(() => {
+    http.expectOne(`/api/homebrew/packs/${id}/entries?archived=false`).flush([]);
+  });
   await harness.fixture.whenStable();
+
   return harness;
 }
 
@@ -87,8 +92,15 @@ async function sent(url: string): Promise<TestRequest> {
   return vi.waitFor(() => TestBed.inject(HttpTestingController).expectOne(url));
 }
 
+/** The dependency adder's picker; the pack home holds others. */
 function pickerField(harness: RouterTestingHarness): DebugElement {
-  const [field] = harness.fixture.debugElement.queryAll((each) => each.componentInstance instanceof PickerField);
+  const [field] = harness.fixture.debugElement.queryAll(
+    (each) =>
+      each.componentInstance instanceof Picker &&
+      each.nativeElement instanceof Element &&
+      each.nativeElement.closest('pio-pack-dependency-adder') !== null,
+  );
+
   return present(field);
 }
 
@@ -120,7 +132,7 @@ describe('PackDependenciesPanel', () => {
     });
     const root = present(harness.routeNativeElement);
     expect(buttons(root, 'Remove')).toHaveLength(0);
-    expect(root.querySelector('button[type="submit"]')).toBeNull();
+    expect(root.querySelector('pio-pack-dependency-adder button[type="submit"]')).toBeNull();
   });
 
   it('removes a dependency on the first press, and the list follows', async () => {
@@ -172,9 +184,14 @@ describe('PackDependenciesPanel', () => {
       expect(pickerField(harness)).toBeDefined();
     });
 
-    (pickerField(harness).componentInstance as PickerField<string, object>).value.set(playerCore.id);
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    (pickerField(harness).componentInstance as Picker<string, object>).value.set(playerCore.id);
     await harness.fixture.whenStable();
-    present(present(harness.routeNativeElement).querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    present(
+      present(harness.routeNativeElement).querySelector<HTMLButtonElement>(
+        'pio-pack-dependency-adder button[type="submit"]',
+      ),
+    ).click();
     const request = await sent(`/api/homebrew/packs/${id}/dependencies`);
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toStrictEqual({ dependsOn: playerCore.id });
@@ -184,7 +201,8 @@ describe('PackDependenciesPanel', () => {
     await vi.waitFor(() => {
       expect(present(harness.routeNativeElement).textContent).toContain('Player Core');
     });
-    const picker = pickerField(harness).componentInstance as PickerField<string, { readonly id: string }>;
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    const picker = pickerField(harness).componentInstance as Picker<string, { readonly id: string }>;
     expect(picker.rows().map((row) => row.id)).toStrictEqual([monsterCore.id]);
   });
 
@@ -194,9 +212,14 @@ describe('PackDependenciesPanel', () => {
       expect(pickerField(harness)).toBeDefined();
     });
 
-    (pickerField(harness).componentInstance as PickerField<string, object>).value.set(playerCore.id);
+    // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+    (pickerField(harness).componentInstance as Picker<string, object>).value.set(playerCore.id);
     await harness.fixture.whenStable();
-    present(present(harness.routeNativeElement).querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    present(
+      present(harness.routeNativeElement).querySelector<HTMLButtonElement>(
+        'pio-pack-dependency-adder button[type="submit"]',
+      ),
+    ).click();
     const addition = await sent(`/api/homebrew/packs/${id}/dependencies`);
     addition.flush(
       {
@@ -235,7 +258,6 @@ describe('PackDependenciesPanel', () => {
     const harness = await RouterTestingHarness.create(`/homebrew/${id}`);
     const http = TestBed.inject(HttpTestingController);
     http.expectOne(`/api/homebrew/packs/${id}`).flush(loadedPack);
-    await harness.fixture.whenStable();
     await vi.waitFor(() => {
       http
         .expectOne(`/api/homebrew/packs/${id}/dependencies`)

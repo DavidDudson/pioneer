@@ -19,12 +19,14 @@ const gmMember = {
   role: 'gm',
   joinedAt: '2026-10-10T10:00:00.000Z',
 };
+
 const playerMember = {
   id: '0d9f7c1e-3b7a-4c55-9d1f-2a8f2b9c6e11',
   userId: playerId,
   role: 'player',
   joinedAt: '2026-10-11T10:00:00.000Z',
 };
+
 const campaign = {
   id,
   version: 1,
@@ -33,10 +35,12 @@ const campaign = {
   members: [gmMember, playerMember],
   createdAt: '2026-10-10T10:00:00.000Z',
 };
+
 const named = [
   { ...gmMember, displayName: 'Amiri' },
   { ...playerMember, displayName: 'Ezren' },
 ];
+
 /** No characters brought in yet, and none of the user's own to bring. */
 const emptyParty = { characters: [], attachable: [] };
 
@@ -44,11 +48,12 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
@@ -56,6 +61,7 @@ function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
 function button(root: HTMLElement, label: string): HTMLButtonElement {
   const [found, ...others] = buttons(root, label);
   expect(others).toHaveLength(0);
+
   return present(found);
 }
 
@@ -74,17 +80,25 @@ async function open(viewerRole: 'gm' | 'player'): Promise<RouterTestingHarness> 
   http.expectOne(`/api/campaigns/${id}/members`).flush({ viewerRole, members: named });
   http.expectOne(`/api/campaigns/${id}/party`).flush(emptyParty);
   await harness.fixture.whenStable();
+
   if (viewerRole === 'gm') {
     await vi.waitFor(() => {
       http.expectOne(`/api/campaigns/${id}/invites`).flush([]);
     });
   }
+
   const root = present(harness.routeNativeElement);
   await vi.waitFor(() => {
     expect(root.textContent).toContain('Ezren');
   });
+
   return harness;
 }
+
+function isCampaignListRequest(request: { readonly method: string; readonly urlWithParams: string }): boolean {
+  return request.method === 'GET' && request.urlWithParams.startsWith('/api/campaigns?');
+}
+
 describe('CampaignMemberList', () => {
   it('removes a player on a second press of the same button, then marks them removed with focus kept', async () => {
     const harness = await open('gm');
@@ -190,7 +204,7 @@ describe('CampaignMemberList', () => {
       http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/leave` }).flush({});
     });
     await vi.waitFor(() => {
-      http.expectOne({ method: 'GET', url: '/api/campaigns' }).flush([]);
+      http.expectOne(isCampaignListRequest).flush({ items: [], total: 0, page: 1, pageSize: 24 });
     });
     await vi.waitFor(() => {
       expect(TestBed.inject(Router).url).toBe('/campaigns');

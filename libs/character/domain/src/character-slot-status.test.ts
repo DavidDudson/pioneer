@@ -10,12 +10,12 @@ import { ANCESTRY_SLOT, BACKGROUND_SLOT, CHARACTER_ROOT_SLOTS, CLASS_SLOT, HERIT
 import type { SlotContent } from './slot-offer';
 import {
   BOOST_FIXTURES,
+  boostFixtureId,
+  CharacterBuilder,
   NO_FEATS,
   NO_LANGUAGES,
   NO_SKILLS,
   NO_SPELLS,
-  boostFixtureId,
-  CharacterBuilder,
 } from './testing';
 
 const LOW_LEVEL = [{ lte: ['self:level', 5] }];
@@ -43,6 +43,7 @@ const elf = {
   name: ContentText.parse('Elf'),
   kind: ContentKind.Ancestry,
 };
+
 const dwarf = {
   ...entry('dwarf'),
   id: boostFixtureId('ancestry:dwarf'),
@@ -54,12 +55,14 @@ const content: SlotContent = {
   lookup: lookupOf([elf, dwarf]),
   namespaces: CORE_NAMESPACES,
   rootSlots: CHARACTER_ROOT_SLOTS,
+  variantRoots: [],
   boosts: BOOST_FIXTURES,
   skills: NO_SKILLS,
   languages: NO_LANGUAGES,
   spells: NO_SPELLS,
   feats: NO_FEATS,
 };
+
 const earlySlot = slotOf('elf', 0);
 const skillSlot = slotOf('elf', 1);
 const lateSlot = slotOf('elf', 2);
@@ -72,7 +75,7 @@ function aDwarf(level = 1): CharacterBuilder {
   return new CharacterBuilder().withAncestry(AncestryId.parse(boostFixtureId('ancestry:dwarf'))).atLevel(level);
 }
 
-function slotsOf(builder: CharacterBuilder): readonly CharacterSlot[] {
+function slotsOf(builder: CharacterBuilder): ReadonlyArray<CharacterSlot> {
   return characterSlots(builder.build().document, content);
 }
 
@@ -163,18 +166,20 @@ describe('characterSlots', () => {
 
   test('a pick kept for a slot the character no longer has is hidden, never dropped', () => {
     const slots = slotsOf(anElf(10).picking(earlySlot, 'cavern').picking('feat:class:2', 'athletics'));
+
     const hidden = [
       { status: SlotStatus.Hidden, key: earlySlot, selection: 'cavern' },
       { status: SlotStatus.Hidden, key: 'feat:class:2', selection: 'athletics' },
     ].map((each) => CharacterSlot.parse(each));
-    const kept: readonly CharacterSlot[] = slots.filter((each) => each.status === SlotStatus.Hidden);
+
+    const kept: ReadonlyArray<CharacterSlot> = slots.filter((each) => each.status === SlotStatus.Hidden);
     expect(kept).toStrictEqual(hidden);
     expect(slot(anElf(5).picking(earlySlot, 'cavern'), earlySlot)?.status).toBe(SlotStatus.Filled);
   });
 
   test('lists every slot and every stored pick once', () => {
     const builder = anElf(3).picking(skillSlot, 'athletics').picking(earlySlot, 'cavern').picking('gone', 'x');
-    const keys: string[] = slotsOf(builder).map((each) => each.key);
+    const keys: Array<string> = slotsOf(builder).map((each) => each.key);
     const stored = Object.keys(builder.build().document.build.choices);
     expect(new Set(keys).size).toBe(keys.length);
     expect(stored.filter((key) => !keys.includes(key))).toStrictEqual([]);
@@ -200,6 +205,7 @@ describe('characterSlots for boosts', () => {
       .picking('boost:1:ancestry:2', 'con')
       .picking('boost:1:free:0', 'str')
       .picking('boost:1:free:1', 'str');
+
     expect(slot(builder, 'boost:1:ancestry:2')).toMatchObject({
       status: SlotStatus.Invalid,
       reason: { key: 'rules.choices.invalid.notOffered' },
@@ -222,6 +228,7 @@ describe('characterSlots for voluntary flaws', () => {
       .picking('flaw:1:ancestry:0', 'int')
       .picking('flaw:1:ancestry:1', 'cha')
       .picking('flaw:1:ancestry:2', 'int');
+
     const flaws = slotsOf(builder).filter((each) => each.key.startsWith('flaw:'));
     expect(flaws[0]).toStrictEqual(
       CharacterSlot.parse({
@@ -233,7 +240,7 @@ describe('characterSlots for voluntary flaws', () => {
     );
     expect(flaws[1]).toMatchObject({ status: SlotStatus.Invalid, reason: { key: 'rules.choices.invalid.notOffered' } });
     expect(flaws[2]).toMatchObject({ status: SlotStatus.Invalid, reason: { key: 'rules.choices.invalid.flawTaken' } });
-    const keys: string[] = slotsOf(builder).map((each) => each.key);
+    const keys: Array<string> = slotsOf(builder).map((each) => each.key);
     expect(keys.indexOf('flaw:1:ancestry:0')).toBeGreaterThan(keys.indexOf('boost:20:free:3'));
   });
 });

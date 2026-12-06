@@ -33,13 +33,16 @@ const meta: Meta<Drawer> = {
     `,
   }),
 };
+
 export default meta;
 
-/** Docked beside the content from the `lg` container size, pushing it aside, non-modal. Narrower, it is a full-screen modal. */
+/** Docked beside the content from the `lg` container size as an aside, pushing it aside, non-modal. Narrower, it is a full-screen modal. */
 export const Open: DrawerStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('dialog', { name: 'Fireball' })).toBeVisible();
+    await waitFor(async () => {
+      await expect(canvas.getByRole('complementary', { name: 'Fireball' })).toBeVisible();
+    });
     await expect(canvas.getByText('The spell list. It narrows and reflows when the drawer opens.')).toBeVisible();
   },
 };
@@ -47,7 +50,7 @@ export const Open: DrawerStory = {
 export const Closed: DrawerStory = {
   args: { open: false },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).queryByRole('dialog', { name: 'Fireball' })).toBeNull();
+    await expect(within(canvasElement).queryByRole('complementary', { name: 'Fireball' })).toBeNull();
   },
 };
 
@@ -56,7 +59,10 @@ export const Closing: DrawerStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Close Fireball' }));
-    await expect(canvas.queryByRole('dialog', { name: 'Fireball' })).toBeNull();
+    // The docked drawer fades out before it leaves the page.
+    await waitFor(async () => {
+      await expect(canvas.queryByRole('complementary', { name: 'Fireball' })).toBeNull();
+    });
   },
 };
 
@@ -82,7 +88,7 @@ export const Overlay: DrawerStory = {
   decorators: narrow,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const dialog = canvas.getByRole('dialog', { name: 'Fireball' });
+    const dialog = await canvas.findByRole('dialog', { name: 'Fireball' });
     await waitFor(async () => {
       await expect(dialog.matches(':modal')).toBe(true);
     });
@@ -96,7 +102,7 @@ export const OverlayKeyboard: DrawerStory = {
   tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const dialog = canvas.getByRole('dialog', { name: 'Fireball' });
+    const dialog = await canvas.findByRole('dialog', { name: 'Fireball' });
     await waitFor(async () => {
       await expect(dialog.matches(':modal')).toBe(true);
     });
@@ -109,25 +115,26 @@ export const OverlayKeyboard: DrawerStory = {
   },
 };
 
-/** Widening the row past `lg` while open docks the drawer in place, and narrowing it again makes it modal. */
+/** Widening the row past `lg` while open docks the drawer as an aside, and narrowing it again makes it a modal dialog. */
 export const CrossingLg: DrawerStory = {
   decorators: narrow,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const dialog = canvas.getByRole('dialog', { name: 'Fireball' });
     const frame = canvasElement.querySelector<HTMLElement>('[data-frame]');
     await waitFor(async () => {
-      await expect(dialog.matches(':modal')).toBe(true);
+      await expect(canvas.getByRole('dialog', { name: 'Fireball' }).matches(':modal')).toBe(true);
     });
     frame?.style.setProperty('width', '70rem');
     await waitFor(async () => {
-      await expect(dialog.matches(':modal')).toBe(false);
+      await expect(canvas.getByRole('complementary', { name: 'Fireball' })).toBeVisible();
     });
-    await expect(dialog.hasAttribute('open')).toBe(true);
-    await expect(canvas.getByRole('separator', { name: 'Resize Fireball' })).toBeVisible();
+    await expect(canvas.queryByRole('dialog')).toBeNull();
+    await waitFor(async () => {
+      await expect(canvas.getByRole('separator', { name: 'Resize Fireball' })).toBeVisible();
+    });
     frame?.style.setProperty('width', '40rem');
     await waitFor(async () => {
-      await expect(dialog.matches(':modal')).toBe(true);
+      await expect(canvas.getByRole('dialog', { name: 'Fireball' }).matches(':modal')).toBe(true);
     });
   },
 };

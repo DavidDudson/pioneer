@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3498"
       }
     ],
     "description": [
@@ -104,7 +106,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [],
+        "etched": true,
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 4
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.fJKwvqNEkHPChfrR"
     },
@@ -133,7 +144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3499"
       }
     ],
     "description": [
@@ -231,7 +244,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "item",
+        "value": 4
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.5PuhK1jPUkMqGShH"
     },
@@ -260,7 +280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3500"
       }
     ],
     "description": [
@@ -353,7 +375,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageAlteration",
+        "selectors": ["etched-damage"],
+        "property": "dice-number",
+        "mode": "override",
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.OIvT5kbtYWcRc1k2"
     },
@@ -382,7 +412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3501"
       }
     ],
     "description": [
@@ -475,7 +507,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [],
+        "etched": true,
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 4
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.p1oT9B3kdPGJUy3u"
     },

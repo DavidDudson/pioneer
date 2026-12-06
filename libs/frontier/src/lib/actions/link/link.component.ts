@@ -1,5 +1,14 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import type { Params } from '@angular/router';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -13,20 +22,27 @@ export const LinkAppearance = {
   Inline: 'inline',
   /** One tab of `fr-tabs`: a touch-sized label, underlined only when current. Features use `fr-tab`. */
   Tab: 'tab',
-  /** One link of `fr-section-index`: inline-link look at touch height. Features use `fr-section-link`. */
-  Index: 'index',
+  /** One tab of `fr-tabs` in its segment look: a button in a track, filled with the accent while current. Features use `fr-tab`. */
+  Segment: 'segment',
+  /** One row of a menu or dropdown panel: looks like `fr-button` variant `menu`, with the current page filled. */
+  Menu: 'menu',
+  /** A call to action that navigates: looks like a primary `fr-button`, but stays a real link. */
+  Button: 'button',
 } as const;
+
 export type LinkAppearance = ValueOf<typeof LinkAppearance>;
 
-const linkVariants = cva('focus-visible:focus-ring', {
+export const linkVariants = cva('focus-visible:focus-ring', {
   variants: {
     appearance: {
       inline: 'text-accent-fg underline underline-offset-link hover:decoration-accent-fg',
       // Touch-sized; a tab's label never wraps, the tab row scrolls instead.
-      tab: 'inline-flex h-touch items-center whitespace-nowrap px-sm text-label font-medium underline-offset-link pointer-fine:h-control-sm',
-      // Touch-sized like a tab, but reads as a link: the index wraps instead of scrolling.
-      index:
-        'inline-flex h-touch items-center text-accent-fg underline decoration-line-strong underline-offset-link hover:decoration-accent-fg pointer-fine:h-control-sm',
+      tab: 'inline-flex min-h-control-sm items-center px-sm font-ui text-label font-medium whitespace-nowrap underline-offset-link',
+      segment:
+        'inline-flex min-h-control-sm items-center justify-center px-sm font-ui text-label font-medium whitespace-nowrap no-underline',
+      menu: 'flex min-h-control-sm w-full items-center gap-xs px-sm font-ui text-label font-medium text-fg-default hover:bg-surface-sunken',
+      button:
+        'inline-flex min-h-control-md items-center justify-center bg-accent-solid px-md font-ui text-body font-medium whitespace-nowrap text-accent-on-solid no-underline hover:bg-accent-solid-hover active:bg-accent-solid-active forced-colors:border',
     } satisfies Record<LinkAppearance, string>,
     // The page being shown: the underline turns accent and thickens, so the cue is not colour alone.
     current: { true: 'decoration-accent-fg decoration-link-current', false: '' },
@@ -34,6 +50,9 @@ const linkVariants = cva('focus-visible:focus-ring', {
   compoundVariants: [
     { appearance: 'inline', current: false, class: 'decoration-line-strong' },
     { appearance: 'tab', current: true, class: 'text-fg-default underline' },
+    { appearance: 'menu', current: true, class: 'bg-accent-subtle text-accent-fg' },
+    { appearance: 'segment', current: true, class: 'bg-accent-solid text-accent-on-solid hover:bg-accent-solid-hover' },
+    { appearance: 'segment', current: false, class: 'text-fg-muted hover:bg-surface-sunken hover:text-fg-default' },
     {
       appearance: 'tab',
       current: false,
@@ -43,7 +62,10 @@ const linkVariants = cva('focus-visible:focus-ring', {
 });
 
 /** Router commands, as `routerLink` takes them. */
-export type LinkTarget = string | readonly unknown[];
+export type LinkTarget = string | ReadonlyArray<unknown>;
+
+/** History state a link's navigation carries: plain values the page it opens reads back. */
+export type LinkState = Readonly<Record<string, boolean | number | string | null>>;
 
 /**
  * Absolute URLs on another host, so a document load is expected. The `//` matters: `https:/characters` resolves
@@ -83,6 +105,13 @@ export class Link {
   public readonly to = input<LinkTarget | undefined>(undefined);
   /** Query parameters added to the `to` page's URL. */
   public readonly queryParams = input<Params | undefined>(undefined);
+  /** History state the navigation carries, for the page it opens to read (where the link was followed from). */
+  public readonly state = input<LinkState | undefined>(undefined);
+  /**
+   * Says whether this is the link to the page being shown, in place of the route match: for links to one page that
+   * differ in their query params (the saved views of a table), where the route cannot tell them apart.
+   */
+  public readonly selected = input<boolean | undefined>(undefined);
   /** Only the `to` page itself is current, not the pages under it. For a root link, which is under nothing. */
   public readonly exact = input(false, { transform: booleanAttribute });
   public readonly href = input<string | undefined>(undefined);
@@ -102,24 +131,37 @@ export class Link {
 
   private readonly document = inject(DOCUMENT);
 
-  readonly #current = signal(false);
-  /** Whether `to` is the page being shown; routerLinkActive keeps it up to date. */
-  public readonly current = this.#current.asReadonly();
+  readonly #active = signal(false);
+  /** Whether `to` is the page being shown: `selected` when given, else what routerLinkActive keeps up to date. */
+  public readonly current = computed(() => this.selected() ?? this.#active());
+  /** The link was followed in this page by a plain click; the router follows it, this is for the page to note it. */
+  public readonly followed = output();
   protected readonly activeOptions = computed(() => ({ exact: this.exact() }));
 
   protected readonly externalUrl = computed((): string | undefined => {
     const url = this.external();
+
     return url !== undefined && EXTERNAL_URL.test(url) ? url : undefined;
   });
 
   protected readonly classes = computed(() => {
     const variant = this.variant();
     const link = linkVariants({ appearance: this.appearance(), current: this.current() });
+
     return variant === undefined ? link : `${link} ${textVariants({ variant })}`;
   });
 
   protected setCurrent(current: boolean): void {
-    this.#current.set(current);
+    this.#active.set(current);
+  }
+
+  /** Says the link was followed, unless the click opens it elsewhere (a new tab or window, a download). */
+  protected follow(event: MouseEvent): void {
+    const plain = event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+
+    if (plain) {
+      this.followed.emit();
+    }
   }
 
   /** Focuses the `skipTo` element in place of following `#id`, which would load `/#id`. */

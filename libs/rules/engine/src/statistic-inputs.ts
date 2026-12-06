@@ -63,13 +63,14 @@ export interface StatisticInputs {
   /** Worn armour, whose bonus reaches AC as an `item` line (`armorBonus`). None when absent. */
   readonly armor?: ArmorInputs;
   /** The equipped weapons: a statistic derived per weapon (a Strike) is derived for each. None when absent. */
-  readonly weapons?: readonly WeaponInputs[];
+  readonly weapons?: ReadonlyArray<WeaponInputs>;
   /** The spellcasting entries: a statistic derived per entry (a spell attack, a spell DC) is derived for each. */
-  readonly spellcasting?: readonly SpellcastingInputs[];
+  readonly spellcasting?: ReadonlyArray<SpellcastingInputs>;
 }
 
 const AncestryInputsJson = z.strictObject({ hitPoints: HitPoints, speed: Feet });
 const ClassInputsJson = z.strictObject({ hitPoints: HitPoints, keyAttribute: AttributeSchema });
+
 const ArmorInputsJson = z.strictObject({
   bonus: Modifier,
   resilient: RuneGrade.optional(),
@@ -77,6 +78,39 @@ const ArmorInputsJson = z.strictObject({
   strength: AttributeModifier.optional(),
   origin: Origin,
 });
+
+/** The inputs that may be absent, set only when the JSON gives them. */
+type Optionals = {
+  -readonly [
+    Key in 'armor' | 'dexterityCap' | 'ancestry' | 'class' | 'weapons' | 'spellcasting'
+  ]?: StatisticInputs[Key];
+};
+
+/** The class, weapon and spellcasting inputs as the JSON gives them. */
+interface ClassBasedJson {
+  readonly characterClass: StatisticInputs['class'];
+  readonly weapons: StatisticInputs['weapons'];
+  readonly spellcasting: StatisticInputs['spellcasting'];
+}
+
+/** The class, weapon and spellcasting inputs the JSON gives, left out when it does not. */
+function classBased({ characterClass, weapons, spellcasting }: ClassBasedJson): Optionals {
+  const optional: Optionals = {};
+
+  if (characterClass !== undefined) {
+    optional.class = characterClass;
+  }
+
+  if (weapons !== undefined) {
+    optional.weapons = weapons;
+  }
+
+  if (spellcasting !== undefined) {
+    optional.spellcasting = spellcasting;
+  }
+
+  return optional;
+}
 
 /** The inputs as JSON, with ranks as an object keyed by selector, decoded into `StatisticInputs`. */
 export const StatisticInputsJson = z
@@ -101,20 +135,32 @@ export const StatisticInputsJson = z
       weapons,
       spellcasting,
       ...rest
-    }): StatisticInputs => ({
-      ...rest,
-      ...(armor === undefined ? {} : { armor }),
-      ranks: new Map(Object.entries(ranks).map(([selector, rank]) => [Selector.parse(selector), rank])),
-      ...(dexterityCap === undefined ? {} : { dexterityCap }),
-      ...(ancestry === undefined ? {} : { ancestry }),
-      ...(characterClass === undefined ? {} : { class: characterClass }),
-      ...(weapons === undefined ? {} : { weapons }),
-      ...(spellcasting === undefined ? {} : { spellcasting }),
-    }),
+    }): StatisticInputs => {
+      const optional: Optionals = {};
+
+      if (armor !== undefined) {
+        optional.armor = armor;
+      }
+
+      if (dexterityCap !== undefined) {
+        optional.dexterityCap = dexterityCap;
+      }
+
+      if (ancestry !== undefined) {
+        optional.ancestry = ancestry;
+      }
+
+      return {
+        ...rest,
+        ...optional,
+        ...classBased({ characterClass, weapons, spellcasting }),
+        ranks: new Map(Object.entries(ranks).map(([selector, rank]) => [Selector.parse(selector), rank])),
+      };
+    },
   );
 
 /** The order of ranks, so `@rank.<selector>` reads 0 for untrained to 4 for legendary. */
-const RANK_ORDER: readonly Proficiency[] = Object.values(Proficiency);
+const RANK_ORDER: ReadonlyArray<Proficiency> = Object.values(Proficiency);
 
 function rankOf(inputs: StatisticInputs, selector: Selector): Proficiency {
   return inputs.ranks.get(selector) ?? Proficiency.Untrained;
@@ -123,6 +169,7 @@ function rankOf(inputs: StatisticInputs, selector: Selector): Proficiency {
 function cappedDexterity(inputs: StatisticInputs): FormulaValue {
   const dexterity = inputs.attributes.get(Attribute.Dexterity);
   const cap = inputs.dexterityCap ?? dexterity;
+
   return FormulaValue.parse(Math.min(dexterity, cap));
 }
 
@@ -136,37 +183,49 @@ function inputValue(
     case ReferenceKind.Level: {
       return FormulaValue.parse(inputs.level);
     }
+
     case ReferenceKind.AttributeModifier: {
       return FormulaValue.parse(inputs.attributes.get(reference.attribute));
     }
+
     case ReferenceKind.CappedDexterity: {
       return cappedDexterity(inputs);
     }
+
     case ReferenceKind.KeyAttributeModifier: {
       return inputs.class === undefined
         ? undefined
         : FormulaValue.parse(inputs.attributes.get(inputs.class.keyAttribute));
     }
+
     case ReferenceKind.AncestryHitPoints: {
       return inputs.ancestry === undefined ? undefined : FormulaValue.parse(inputs.ancestry.hitPoints);
     }
+
     case ReferenceKind.AncestrySpeed: {
       return inputs.ancestry === undefined ? undefined : FormulaValue.parse(inputs.ancestry.speed);
     }
+
     case ReferenceKind.ClassHitPoints: {
       return inputs.class === undefined ? undefined : FormulaValue.parse(inputs.class.hitPoints);
     }
+
     case ReferenceKind.ProficiencyBonus: {
       return bonuses.get(rankOf(inputs, reference.selector));
     }
+
     case ReferenceKind.ProficiencyRank: {
       return FormulaValue.parse(RANK_ORDER.indexOf(rankOf(inputs, reference.selector)));
     }
+
     case ReferenceKind.Statistic:
     case ReferenceKind.ItemLevel:
-    case ReferenceKind.ItemValue: {
+    case ReferenceKind.ItemValue:
+    case ReferenceKind.ItemOriginLevel:
+    case ReferenceKind.Flag: {
       return undefined;
     }
+
     default: {
       return reference satisfies never;
     }
@@ -181,15 +240,18 @@ export function missingInput(reference: KnownReference, inputs: StatisticInputs)
   if (isSourceReference(reference)) {
     return undefined;
   }
+
   switch (reference.kind) {
     case ReferenceKind.AncestryHitPoints:
     case ReferenceKind.AncestrySpeed: {
       return inputs.ancestry === undefined ? EngineMessage.NoAncestry : undefined;
     }
+
     case ReferenceKind.KeyAttributeModifier:
     case ReferenceKind.ClassHitPoints: {
       return inputs.class === undefined ? EngineMessage.NoClass : undefined;
     }
+
     case ReferenceKind.Level:
     case ReferenceKind.AttributeModifier:
     case ReferenceKind.CappedDexterity:
@@ -197,9 +259,12 @@ export function missingInput(reference: KnownReference, inputs: StatisticInputs)
     case ReferenceKind.ProficiencyRank:
     case ReferenceKind.Statistic:
     case ReferenceKind.ItemLevel:
-    case ReferenceKind.ItemValue: {
+    case ReferenceKind.ItemValue:
+    case ReferenceKind.ItemOriginLevel:
+    case ReferenceKind.Flag: {
       return undefined;
     }
+
     default: {
       return reference satisfies never;
     }
@@ -236,20 +301,30 @@ export function resolverFor(
     attributes: inputs.attributes,
     bonus: (selector: Selector): FormulaValue | undefined => proficiency.bonuses.get(rankOf(inputs, selector)),
   };
+
   return (path) => {
     const reference = knownReference(path);
+
     if (reference === undefined) {
       return undefined;
     }
+
     if (reference.kind === ReferenceKind.Statistic) {
       return statistics(reference.selector);
     }
+
     if (reference.kind === ReferenceKind.ItemLevel) {
       return item.level === undefined ? undefined : FormulaValue.parse(item.level);
     }
+
     if (reference.kind === ReferenceKind.ItemValue) {
       return item.value === undefined ? undefined : FormulaValue.parse(item.value);
     }
+
+    if (reference.kind === ReferenceKind.ItemOriginLevel) {
+      return item.originLevel === undefined ? undefined : FormulaValue.parse(item.originLevel);
+    }
+
     return isSourceReference(reference)
       ? sourceValue(reference, source, reading)
       : inputValue(reference, inputs, proficiency);

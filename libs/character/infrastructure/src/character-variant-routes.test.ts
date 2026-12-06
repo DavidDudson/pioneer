@@ -50,15 +50,16 @@ const content: ContentSource = {
   registry: async (): Promise<ContentRegistry> => {
     const registry = new ContentRegistry();
     registry.register(official);
+
     return registry;
   },
 };
 
 /** No homebrew packs: the official variant rules are all there is. */
 class OfficialOnly extends EffectivePacks {
-  readonly #none: readonly ContentPackId[] = [];
+  readonly #none: ReadonlyArray<ContentPackId> = [];
 
-  public override async of(): Promise<readonly ContentPackId[]> {
+  public override async of(): Promise<ReadonlyArray<ContentPackId>> {
     return this.#none;
   }
 }
@@ -75,11 +76,14 @@ async function setUp(): Promise<SetUp> {
   const clock = fixedClock('2026-10-14T10:00:00Z');
   const repository = new InMemoryCharacterRepository();
   const characters = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
+
   const kyra = await new CharacterService(repository, characters, clock).create(amiri, {
     name: CharacterName.parse('Kyra'),
     ancestry: humanAncestryId,
   });
+
   const campaigns = new InMemoryAttachedCampaignPacks();
+
   const service = new CharacterVariantService(
     {
       characters: repository,
@@ -90,7 +94,9 @@ async function setUp(): Promise<SetUp> {
     },
     clock,
   );
+
   const api = new Elysia().use(problemHandler).use(characterVariantRoutes(service, new FakeAuthenticator()));
+
   return { api, campaigns, path: `/characters/${kyra.id}/variant-rules`, characterId: kyra.id };
 }
 
@@ -101,19 +107,27 @@ interface Sent {
 }
 
 function request(method: string, path: string, { as, body }: Sent): Request {
-  return new Request(`http://localhost${path}`, {
+  const headers = new Headers(as === undefined ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
+  const init: RequestInit = {
     method,
-    headers: { 'content-type': 'application/json', ...(as === undefined ? {} : actingAs(as)) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+    headers,
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface VariantRulesJson {
   readonly decidedBy: string;
   readonly campaign?: string;
   readonly manageable: boolean;
-  readonly enabled: readonly { readonly name: string; readonly packTitle: string }[];
-  readonly available: readonly { readonly name: string }[];
+  readonly enabled: ReadonlyArray<{ readonly name: string; readonly packTitle: string }>;
+  readonly available: ReadonlyArray<{ readonly name: string }>;
 }
 
 interface ProblemJson {
@@ -121,6 +135,7 @@ interface ProblemJson {
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: Response.json() is typed any; the caller names the body type its route returns.
   return (await response.json()) as TBody;
 }
 

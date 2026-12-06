@@ -15,6 +15,7 @@ import {
 } from './testing/equipment-fixtures';
 import { idOf, translate } from './testing/import-fixtures';
 import { contentEntry, gapsOf } from './testing/kind-fixtures';
+import type { ImportTranslation } from './translate-import';
 
 const translation = translate(EQUIPMENT);
 
@@ -88,6 +89,7 @@ describe('translateKindData: weapons', () => {
       runes: { potency: 3, striking: 3, property: [] },
       specific: undefined,
     };
+
     const below = translate([weapon('sKyHaMmEr0000001', 'Sky Hammer', { ...skyHammer, bonus: { value: 1 } })]);
     const above = translate([weapon('sKyHaMmEr0000001', 'Sky Hammer', { ...skyHammer, bonus: { value: 4 } })]);
 
@@ -113,6 +115,7 @@ describe('translateKindData: weapons', () => {
       reload: { value: 'varies' },
       bonusDamage: { value: 2 },
     });
+
     const lone = translate([blowgun]);
 
     expect(dataIn(lone, 'blowgun')).toMatchObject({ damage: { dice: 1, damageType: 'piercing' } });
@@ -166,6 +169,7 @@ describe('translateKindData: armour and shields', () => {
       { id: 'bRoKeNsHiElD0001', name: 'Broken Shield', type: 'shield' },
       { ...STEEL_SHIELD.system, hp: { max: 0 } },
     );
+
     const lone = translate([broken]);
 
     expect(dataIn(lone, 'broken-shield')).toBeUndefined();
@@ -192,6 +196,7 @@ describe('translateKindData: equipment and treasure', () => {
         stowing: false,
       },
     );
+
     const lone = translate([sack]);
 
     expect(dataIn(lone, 'sack')).not.toHaveProperty('container');
@@ -220,6 +225,7 @@ describe('translateKindData: equipment and treasure', () => {
       { id: 'mIrRoR0000000001', name: 'Mirror', type: 'equipment' },
       { usage: { value: 'touched' }, size: 'lg' },
     );
+
     const lone = translate([mirror]);
 
     expect(dataIn(lone, 'mirror')).toEqual({ bulk: 'negligible', size: 'large' });
@@ -232,5 +238,29 @@ describe('translateKindData: equipment and treasure', () => {
     expect(gapsOf(translate([odd]))).toEqual([
       { reason: KindDataGapReason.UnmappedValue, field: 'bulk.value', raw: 0.5 },
     ]);
+  });
+});
+
+const taggedBlade = (otherTags: ReadonlyArray<string>): ImportTranslation =>
+  translate([
+    weapon('sTaRlItB1ade0000', 'Starlit Blade', {
+      ...LONGSWORD.system,
+      traits: { value: [], rarity: 'common', otherTags },
+    }),
+  ]);
+
+describe('translateKindData: weapon tags', () => {
+  test("Foundry's otherTags are the weapon's tags, once each", () => {
+    const tags = ['starlit-sentinel-weapon', 'verdant-weapon', 'verdant-weapon'];
+
+    expect(dataIn(taggedBlade(tags), 'starlit-blade')).toMatchObject({
+      tags: ['starlit-sentinel-weapon', 'verdant-weapon'],
+    });
+  });
+
+  test('a weapon without tags has none, and a tag that is no slug is reported and left off', () => {
+    expect(dataIn(taggedBlade([]), 'starlit-blade')).not.toHaveProperty('tags');
+    expect(dataIn(taggedBlade(['Not A Slug']), 'starlit-blade')).not.toHaveProperty('tags');
+    expect(gapKeys(taggedBlade(['Not A Slug']))).not.toEqual([]);
   });
 });

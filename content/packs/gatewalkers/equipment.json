@@ -204,7 +204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4023"
       }
     ],
     "description": [
@@ -285,7 +287,57 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 30
+            "dc": 30,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2d6",
+                      "damageType": "piercing"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "4d6",
+                      "damageType": "piercing"
+                    },
+                    {
+                      "formula": "3",
+                      "damageType": "bleed"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -405,7 +457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4023"
       }
     ],
     "description": [
@@ -486,7 +540,57 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 17
+            "dc": 17,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "1d4",
+                      "damageType": "piercing"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2d4",
+                      "damageType": "piercing"
+                    },
+                    {
+                      "formula": "1",
+                      "damageType": "bleed"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -606,7 +710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4023"
       }
     ],
     "description": [
@@ -687,7 +793,57 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 23
+            "dc": 23,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "1d6",
+                      "damageType": "piercing"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2d6",
+                      "damageType": "piercing"
+                    },
+                    {
+                      "formula": "2",
+                      "damageType": "bleed"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -807,7 +963,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4037"
       }
     ],
     "description": [
@@ -1064,7 +1222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4027"
       }
     ],
     "description": [
@@ -1141,7 +1301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 235,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4036"
       }
     ],
     "description": [
@@ -1361,7 +1523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4030"
       }
     ],
     "description": [
@@ -1521,7 +1685,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4030"
       }
     ],
     "description": [
@@ -1754,7 +1920,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4030"
       }
     ],
     "description": [
@@ -2040,7 +2208,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4031"
       }
     ],
     "description": [
@@ -2197,7 +2367,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4031"
       }
     ],
     "description": [
@@ -2426,7 +2598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 233,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4031"
       }
     ],
     "description": [
@@ -2780,7 +2954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4039"
       }
     ],
     "description": [
@@ -2879,7 +3055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 229,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4021"
       }
     ],
     "description": [
@@ -3032,7 +3210,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 231,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4024"
       }
     ],
     "description": [
@@ -3147,7 +3327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 231,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4024"
       }
     ],
     "description": [
@@ -3262,7 +3444,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 231,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4024"
       }
     ],
     "description": [
@@ -3377,7 +3561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4027"
       }
     ],
     "description": [
@@ -3445,7 +3631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gatewalkers"
+        "book": "gatewalkers",
+        "page": 235,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4033"
       }
     ],
     "description": [

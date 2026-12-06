@@ -1,9 +1,12 @@
 import type { CopperValue } from '@pioneer/rules/sdk';
+import type { UserId } from '@pioneer/shared/kernel';
 
 import { CharacterPatchField } from './character-patch';
 import type { CharacterPatch, KitPatch } from './character-patch';
+import type { CustomEffectId } from './custom-effect-schema';
 import { addItem } from './inventory';
 import type { Inventory, InventoryItemId, NewItem } from './inventory';
+import type { OverrideId, OverrideRole } from './override-schema';
 import { payCost } from './purse';
 import type { RuleLimits } from './rule-limits';
 
@@ -13,10 +16,18 @@ import type { RuleLimits } from './rule-limits';
  */
 export interface EditInputs {
   readonly newItemId?: InventoryItemId | undefined;
-  readonly kitItems?: readonly NewItem[] | undefined;
+  readonly kitItems?: ReadonlyArray<NewItem> | undefined;
   readonly cost?: CopperValue | undefined;
   /** The slot edit is the level's repertoire swap, which it records (#594). */
   readonly countsAsSwap?: boolean | undefined;
+  /** The user making an override edit, which it records as its author (#1127). */
+  readonly actor?: UserId | undefined;
+  /** What that user is to the character (#1131); absent reads as its player. */
+  readonly actorRole?: OverrideRole | undefined;
+  /** The id an added override takes. */
+  readonly newOverrideId?: OverrideId | undefined;
+  /** The id an added custom effect takes. */
+  readonly newCustomEffectId?: CustomEffectId | undefined;
   /** The limits the table holds the inventory to; absent means the core rules' (ADR-0064). */
   readonly limits?: RuleLimits | undefined;
 }
@@ -30,9 +41,11 @@ export type AddPatch = Extract<
 /** `inventory` with `cost` paid from its coins. A missing cost, or one the coins don't cover, is a caller's bug. */
 function paid(inventory: Inventory, cost: CopperValue | undefined): Inventory {
   const coins = cost === undefined ? undefined : payCost(inventory.coins, cost);
+
   if (coins === undefined) {
     throw new TypeError('A purchase needs the cost its caller works out, and coins that cover it');
   }
+
   return { ...inventory, coins };
 }
 
@@ -44,8 +57,10 @@ export function withAddedItem(inventory: Inventory, patch: AddPatch, { newItemId
   if (newItemId === undefined) {
     throw new TypeError('An added item needs the id its caller gives it');
   }
+
   const { item, quantity, container } = patch;
   const added = addItem(inventory, { id: newItemId, item, quantity, container });
+
   return patch.field === CharacterPatchField.GiftItem ? added : paid(added, cost);
 }
 
@@ -57,9 +72,12 @@ export function withAddedKit(inventory: Inventory, patch: KitPatch, { kitItems, 
   if (kitItems === undefined) {
     throw new TypeError('An added kit needs the lines its caller expands it into');
   }
+
   let added = inventory;
+
   for (const line of kitItems) {
     added = addItem(added, line);
   }
+
   return patch.field === CharacterPatchField.GiftKit ? added : paid(added, cost);
 }

@@ -1,4 +1,4 @@
-import { ContentId, ContentKind, ContentLicense, ContentPack, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind, ContentLicense, ContentPack, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import entries from './player-core-classes.json';
 
@@ -16,7 +16,8 @@ export const PLAYER_CORE_CLASS_PACK = PackId.parse('player-core');
 
 /** Bard, cleric, druid, fighter, ranger, rogue, witch and wizard. */
 export type PlayerCoreClass = 'bard' | 'cleric' | 'druid' | 'fighter' | 'ranger' | 'rogue' | 'witch' | 'wizard';
-export const PLAYER_CORE_CLASSES: readonly PlayerCoreClass[] = [
+
+export const PLAYER_CORE_CLASSES: ReadonlyArray<PlayerCoreClass> = [
   'bard',
   'cleric',
   'druid',

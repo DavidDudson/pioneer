@@ -11,12 +11,14 @@ function valid(result: FiltersCheck): ValidFilters {
   if (result.status !== FiltersStatus.Valid) {
     throw new Error('Expected the entries to read');
   }
+
   return result;
 }
 
 /** A facet's counts as `value:count`, in the order the result lists them. */
-function counts(result: FiltersCheck, id: string): string[] {
+function counts(result: FiltersCheck, id: string): Array<string> {
   const facet = valid(result).counts.find((each) => each.facet.id === id);
+
   return (facet?.values ?? []).map(({ value, count }) => `${value}:${count}`);
 }
 
@@ -24,7 +26,7 @@ describe(checkFilters, () => {
   it('keeps the example entries the example query asks for', () => {
     const result = valid(checkFilters(EXAMPLE_FILTER_ENTRIES, EXAMPLE_FILTER_QUERY));
 
-    expect(result.total).toBe(30);
+    expect(result.total).toBe(32);
     expect(result.kept.map((entry) => entry.name)).toContain('Longsword');
     expect(result.kept.map((entry) => entry.name)).not.toContain('Fireball');
     expect(result.query).toBe(EXAMPLE_FILTER_QUERY);
@@ -46,16 +48,16 @@ describe(checkFilters, () => {
   });
 
   it('offers the spell facets when the list holds a spell', () => {
-    const result = checkFilters(EXAMPLE_FILTER_ENTRIES, 'f.tradition=primal');
+    const result = checkFilters(EXAMPLE_FILTER_ENTRIES, 'tradition:primal');
 
     expect(valid(result).kept.map((entry) => entry.name)).toStrictEqual(['Fireball']);
     expect(counts(result, 'tradition')).toStrictEqual(['arcane:1', 'primal:1']);
   });
 
   it('writes the query back canonically, dropping what does not read', () => {
-    const result = valid(checkFilters(EXAMPLE_FILTER_ENTRIES, '?f.traits=!fire,magical,Bad&f.level=x..&page=2'));
+    const result = valid(checkFilters(EXAMPLE_FILTER_ENTRIES, 'traits:!fire,magical,Bad~level:x..~nope:1'));
 
-    expect(result.query).toBe('f.traits=magical,!fire');
+    expect(result.query).toBe('traits:magical~traits:!fire');
   });
 
   it('reports entries that do not read', () => {

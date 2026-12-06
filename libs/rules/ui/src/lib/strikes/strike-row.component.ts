@@ -13,6 +13,7 @@ import { NO_ORIGIN_NAMES } from '../origin-chain/origin-names';
 import type { OriginNames } from '../origin-chain/origin-names';
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { ChipList } from '../picker-cells/chip-list/chip-list.component';
+import { EntryNameCell } from '../picker-cells/entry-name-cell/entry-name-cell.component';
 import { StatisticConditions } from '../statistics/statistic-conditions/statistic-conditions.component';
 import type {
   ConditionChange,
@@ -50,33 +51,37 @@ interface AttackLine {
 export interface ShownStrike {
   readonly key: string;
   readonly name: string;
+  /** The entry of the weapon held, which the name previews; undefined for a Strike no item gives. */
+  readonly entry: ContentId | undefined;
   /** What the Use button spends, when the page can spend. */
   readonly use: UsableLine | undefined;
   readonly attack: ShownAttack;
-  /** Its traits by name. */
-  readonly traits: readonly Chip[];
+  /** Its traits as chips: each names the trait and carries its slug, which opens its card. */
+  readonly traits: ReadonlyArray<Chip>;
   /** "Attack +9 / +4 / -1": the attack at each step of the multiple attack penalty; undefined when it has none. */
   readonly attacks: string | undefined;
   /** "Next attack: +4": the step of the multiple attack penalty the next attack takes; undefined when no turn is counting. */
   readonly next: string | undefined;
   /** "+2 circumstance when your shield is raised (Steel Shield)": the attack's lines that apply only in some situations. */
-  readonly attackConditions: readonly string[];
+  readonly attackConditions: ReadonlyArray<string>;
   /** The attack's lines whose situation can be claimed for its next roll, as toggles. */
-  readonly attackToggles: readonly ConditionToggle[];
+  readonly attackToggles: ReadonlyArray<ConditionToggle>;
   /** The same for the flat damage bonus. */
-  readonly damageConditions: readonly string[];
+  readonly damageConditions: ReadonlyArray<string>;
+  /** The rule elements that would change the damage, as toggles to claim for its next roll. */
+  readonly damageToggles: ReadonlyArray<ConditionToggle>;
   /** "1d8+4 slashing"; the none message for a weapon that rolls no damage. */
   readonly damage: string;
   /** "Plus 1d6 fire precision": the dice rule elements add to the damage, each as a line. */
-  readonly extras: readonly string[];
+  readonly extras: ReadonlyArray<string>;
   /** The notes on the attack roll. */
-  readonly attackNotes: readonly ShownNote[];
+  readonly attackNotes: ReadonlyArray<ShownNote>;
   /** The notes on the damage roll. */
-  readonly damageNotes: readonly ShownNote[];
+  readonly damageNotes: ReadonlyArray<ShownNote>;
   /** The flat damage statistic's breakdown, when it derived. */
   readonly bonus: StatisticValue | undefined;
   /** "Range increment 20 ft", "1d6 persistent fire", "1 fire splash", "3 in stack": what a thrown Strike adds. */
-  readonly thrown: readonly string[];
+  readonly thrown: ReadonlyArray<string>;
   /** "Multiple attack penalty -5 / -10". */
   readonly penalty: string;
 }
@@ -93,6 +98,7 @@ export interface ShownStrike {
     BreakdownView,
     ChipList,
     Disclosure,
+    EntryNameCell,
     StrikeNotes,
     Stack,
     StatisticConditions,
@@ -119,24 +125,27 @@ export class StrikeRow {
 
   /** The attack when the engine derived it. */
   /** The lines under the damage: its extra lines, then those of the thrown attack. */
-  protected readonly lines = computed((): readonly string[] => [...this.row().extras, ...this.row().thrown]);
+  protected readonly lines = computed((): ReadonlyArray<string> => [...this.row().extras, ...this.row().thrown]);
 
   protected readonly derived = computed((): DerivedAttack | undefined => {
     const { attack } = this.row();
+
     return attack.ok ? attack : undefined;
   });
 
   /** Claims the situation of an attack line for the Strike's next roll, or lets it go. */
   protected claim({ id, on }: ConditionChange): void {
     const attack = this.derived();
+
     if (attack !== undefined) {
       this.#roller?.claim?.(attack.statistic.selector, RuleId.parse(id), on);
     }
   }
 
   /** The lines about its attacks: the modifier at each step, then the step the next attack takes, when a turn counts them. */
-  protected readonly attackLines = computed((): readonly AttackLine[] => {
+  protected readonly attackLines = computed((): ReadonlyArray<AttackLine> => {
     const { attacks, next } = this.row();
+
     return [
       ...(attacks === undefined ? [] : [{ text: attacks, weight: undefined }]),
       ...(next === undefined ? [] : [{ text: next, weight: 'semibold' as const }]),
@@ -146,6 +155,7 @@ export class StrikeRow {
   /** Why it has no attack, when it has none. */
   protected readonly failure = computed((): string | undefined => {
     const { attack } = this.row();
+
     return attack.ok ? undefined : attack.error;
   });
 }

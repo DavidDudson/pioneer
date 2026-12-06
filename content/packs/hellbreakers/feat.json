@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8541",
+        "page": 217
       }
     ],
     "description": [
@@ -63,7 +65,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8542",
+        "page": 217
       }
     ],
     "description": [
@@ -141,7 +145,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8535"
       }
     ],
     "description": [
@@ -190,6 +196,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellbreaker Dedication",
+          "predicate": ["feat:hellbreaker-dedication"]
+        },
+        {
+          "text": "expert in Devil Lore or Hellknight Lore",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:lore:devil:rank", 2]
+                },
+                {
+                  "gte": ["skill:lore:hellknight:rank", 2]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "eee4c7b6-a02f-541b-bb80-56ef169abfe7"
     }
   },
@@ -205,7 +232,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8534",
+        "page": 216
       }
     ],
     "description": [
@@ -307,7 +336,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8536",
+        "page": 216
       }
     ],
     "description": [
@@ -386,7 +417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8539",
+        "page": 217
       }
     ],
     "description": [
@@ -441,7 +474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8537",
+        "page": 216
       }
     ],
     "description": [
@@ -543,7 +578,43 @@
           },
           {
             "type": "check",
-            "statistic": "skill:deception"
+            "statistic": "skill:deception",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " (including against the triggering attack) until the end of your ally's turn."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is off-guard against the triggering attack."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "You lose your balance in your attempt to assist your ally and fall "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -663,6 +734,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellbreaker Dedication",
+          "predicate": ["feat:hellbreaker-dedication"]
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -703,7 +788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8540",
+        "page": 217
       }
     ],
     "description": [
@@ -789,7 +876,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8543",
+        "page": 217
       }
     ],
     "description": [
@@ -852,7 +941,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8544",
+        "page": 217
       }
     ],
     "description": [

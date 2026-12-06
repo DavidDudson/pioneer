@@ -7,6 +7,7 @@ import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
 import { campaignRoutes } from '../../campaign.routes';
+import type { JsonObject } from '../../testing/json-fixture';
 import { provideServerStateTesting } from '../../testing/provide-server-state-testing';
 
 const id = '6b1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e6f';
@@ -21,6 +22,7 @@ const gmMember = {
   role: 'gm',
   joinedAt: '2026-10-10T10:00:00.000Z',
 };
+
 const campaign = {
   id,
   version: 1,
@@ -40,7 +42,7 @@ const flagged = {
 };
 
 /** The view while Caliburn needs review (the GM's), or with it approved. */
-function review(state: 'open' | 'approved', manageable = true): object {
+function review(state: 'open' | 'approved', manageable = true): JsonObject {
   return {
     manageable,
     needsReview: state === 'open' && manageable ? [flagged] : [],
@@ -52,16 +54,22 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
+/** Every button whose text contains `text`; a button asking to confirm holds its label as well as its own text. */
+function buttonsWith(root: HTMLElement, text: string): Array<HTMLButtonElement> {
+  return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.includes(text));
+}
+
 /** Opens the campaign home as its GM or as a player, answering the review load with `items`. */
-async function open(items: object, gm: boolean): Promise<HTMLElement> {
+async function open(items: JsonObject, gm: boolean): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'campaigns', children: campaignRoutes }], withComponentInputBinding()),
@@ -83,6 +91,7 @@ async function open(items: object, gm: boolean): Promise<HTMLElement> {
   await vi.waitFor(() => {
     expect(root.textContent).toContain('Rule-breaking items');
   });
+
   return root;
 }
 
@@ -115,6 +124,52 @@ describe('CampaignItemReviewPanel', () => {
       expect(buttons(root, 'Revoke')).toHaveLength(1);
       expect(buttons(root, 'Approve')).toHaveLength(0);
     });
+  });
+
+  it('makes an item a key item after a confirmation naming it and its holder, and it leaves the list', async () => {
+    const root = await open(review('open'), true);
+    const http = TestBed.inject(HttpTestingController);
+    await vi.waitFor(() => {
+      expect(buttons(root, 'Make key item')).toHaveLength(1);
+    });
+
+    present(buttons(root, 'Make key item')[0]).click();
+    await vi.waitFor(() => {
+      expect(buttonsWith(root, 'Make Caliburn a key item held by Kyra?')).toHaveLength(1);
+    });
+    http.expectNone(`/api/campaigns/${id}/key-items/promote`);
+    present(buttonsWith(root, 'Make Caliburn a key item held by Kyra?')[0]).click();
+    await vi.waitFor(() => {
+      const call = http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/key-items/promote` });
+      expect(call.request.body).toMatchObject({ character: kyra, item: caliburn, rule: 'propertyRunes' });
+      call.flush({ manageable: true, keyItems: [] });
+    });
+    await vi.waitFor(() => {
+      http.expectOne({ method: 'GET', url: `/api/campaigns/${id}/item-approvals` }).flush(review('open', true));
+    });
+  });
+
+  it('says so when the item changed since the list loaded, and keeps it listed', async () => {
+    const root = await open(review('open'), true);
+    const http = TestBed.inject(HttpTestingController);
+    await vi.waitFor(() => {
+      expect(buttons(root, 'Make key item')).toHaveLength(1);
+    });
+
+    present(buttons(root, 'Make key item')[0]).click();
+    await vi.waitFor(() => {
+      expect(buttonsWith(root, 'Make Caliburn a key item held by Kyra?')).toHaveLength(1);
+    });
+    present(buttonsWith(root, 'Make Caliburn a key item held by Kyra?')[0]).click();
+    await vi.waitFor(() => {
+      http
+        .expectOne({ method: 'POST', url: `/api/campaigns/${id}/key-items/promote` })
+        .flush({ title: 'Not found' }, { status: 404, statusText: 'Not Found' });
+    });
+    await vi.waitFor(() => {
+      expect(root.textContent).toContain('Could not make it a key item.');
+    });
+    expect(root.textContent).toContain('Caliburn, Kyra');
   });
 
   it('shows a player the approved items and no controls, and not what needs review', async () => {

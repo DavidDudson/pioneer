@@ -13,6 +13,12 @@ export const DISTANCE_UNIT = new InjectionToken<Signal<DistanceUnit>>('DISTANCE_
 /** At most one decimal for metres (1.5 m squares); feet are always whole. */
 const METRES_FRACTION_DIGITS = 1;
 
+/** One part of a formatted list: an item, or the words and punctuation between items. */
+export interface ListPart {
+  readonly type: 'element' | 'literal';
+  readonly value: string;
+}
+
 /**
  * `Intl` formatting in the active UI locale (ADR-0009): numbers, lists,
  * distances and sorting. Every call reads the locale signal, so format inside
@@ -33,8 +39,16 @@ export class LocaleFormat {
   }
 
   /** "Elf, Human and Orc", joined the locale's way. */
-  public list(items: readonly string[], type: Intl.ListFormatType = 'conjunction'): string {
+  public list(items: ReadonlyArray<string>, type: Intl.ListFormatType = 'conjunction'): string {
     return new Intl.ListFormat(this.locale(), { type, style: 'long' }).format(items);
+  }
+
+  /**
+   * The parts of `list`, in order: each item as `element` and the words and punctuation between them as `literal`, so
+   * a caller that renders the items itself (as chips) keeps the locale's separators.
+   */
+  public listParts(items: ReadonlyArray<string>, type: Intl.ListFormatType = 'conjunction'): ReadonlyArray<ListPart> {
+    return new Intl.ListFormat(this.locale(), { type, style: 'long' }).formatToParts(items);
   }
 
   /** A distance given in feet (as the rules write it), shown in the viewer's unit: "30 ft" or "9 m". */
@@ -46,6 +60,7 @@ export class LocaleFormat {
         maximumFractionDigits: METRES_FRACTION_DIGITS,
       });
     }
+
     return this.number(feet, { style: 'unit', unit: 'foot' });
   }
 
@@ -56,17 +71,30 @@ export class LocaleFormat {
    */
   public initials(name: string): string {
     const locale = this.locale();
+
     const words = [...new Intl.Segmenter(locale, { granularity: 'word' }).segment(name)]
+      .values()
       .filter((segment) => segment.isWordLike === true)
-      .map((segment) => segment.segment);
+      .map((segment) => segment.segment)
+      .toArray();
+
     const graphemes = new Intl.Segmenter(locale, { granularity: 'grapheme' });
     const first = (word: string | undefined): string => [...graphemes.segment(word ?? '')][0]?.segment ?? '';
     const last = words.length > 1 ? first(words.at(-1)) : '';
+
     return `${first(words[0])}${last}`.toLocaleUpperCase(locale);
   }
 
   /** Built once per locale: a sort compares thousands of pairs (a shop's items). */
   readonly #collator = computed(() => new Intl.Collator(this.locale()));
+
+  /** Built once per locale; base sensitivity makes case and accents no difference to the order. */
+  readonly #nameCollator = computed(() => new Intl.Collator(this.locale(), { sensitivity: 'base' }));
+
+  /** Locale-aware ordering for sorting names, ignoring case and accents ("Éclair" sorts with "Eclair" and "eclair"). */
+  public compareNames(left: string, right: string): number {
+    return this.#nameCollator().compare(left, right);
+  }
 
   /** Locale-aware ordering for sorting labels. */
   public compare(left: string, right: string): number {

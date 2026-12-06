@@ -1,22 +1,27 @@
-<header [class]="headerClasses">
-  <span [class]="skipLinkClasses"
-    ><fr-link [skipTo]="mainId">{{ 'frontier.shell.skipToContent' | transloco }}</fr-link></span
-  >
-  <fr-box width="page" padding="sm" gutter>
-    <fr-stack direction="horizontal" align="center" justify="between" wrap>
-      <span [class]="brandClasses"
-        ><fr-text variant="brand">{{ brand() }}</fr-text></span
-      >
-      <nav [attr.aria-label]="'frontier.shell.mainNav' | transloco" [class]="navClasses">
-        <ng-content select="[frShellNav]" />
-      </nav>
-      <div [class]="actionsClasses"><ng-content select="[frShellActions]" /></div>
-    </fr-stack>
-  </fr-box>
+<header
+  fr-shell-header
+  [brand]="brand()"
+  [badge]="badge()"
+  [mainId]="mainId"
+  [searchAvailable]="searchAvailable()"
+  [panelAvailable]="panelAvailable()"
+  [panelLabel]="panelLabel()"
+  [(searchOpen)]="searchOpen"
+  (heightChange)="onHeaderHeightChange($event)"
+>
+  <ng-content select="[frShellSearch]" ngProjectAs="[frShellSearch]" />
+  <ng-content select="[frShellActions]" ngProjectAs="[frShellActions]" />
 </header>
-<main tabindex="-1" [id]="mainId" [class]="contentClasses"><ng-content /></main>
+<div [class]="bodyClasses">
+  <div [class]="bodyRowClasses">
+    <main tabindex="-1" [id]="mainId" [class]="contentClasses"><ng-content /></main>
+    <aside fr-shell-panel [available]="panelAvailable()" [label]="panelLabel()">
+      <ng-content select="[frShellPanel]" />
+    </aside>
+  </div>
+</div>
 <footer [class]="footerClasses">
-  <fr-box width="page" padding="md" gutter>
+  <fr-box paddingBlock="md" paddingInline="gutter" [width]="width()">
     <ng-content select="[frShellFooter]" />
   </fr-box>
 </footer>

@@ -8,7 +8,7 @@ type Ancestry = 'dwarf' | 'elf' | 'gnome' | 'goblin' | 'halfling' | 'human';
 
 type SelectStory = StoryObj<Select<Ancestry>>;
 
-const ANCESTRIES: readonly SelectOption<Ancestry>[] = [
+const ANCESTRIES: ReadonlyArray<SelectOption<Ancestry>> = [
   { value: 'dwarf', label: 'Dwarf' },
   { value: 'elf', label: 'Elf' },
   { value: 'gnome', label: 'Gnome' },
@@ -32,6 +32,7 @@ const meta: Meta<Select<Ancestry>> = {
     template: `<fr-select ${argsToTemplate(args)} />`,
   }),
 };
+
 export default meta;
 
 export const Empty: SelectStory = {};

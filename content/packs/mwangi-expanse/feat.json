@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2810"
       }
     ],
     "description": [
@@ -53,7 +55,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2762"
       }
     ],
     "description": [
@@ -77,6 +81,11 @@
         "key": "Proficiency",
         "selector": "skill:survival",
         "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:anadi",
+        "rank": "trained"
       }
     ],
     "externalIds": {
@@ -98,7 +107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2814"
       }
     ],
     "description": [
@@ -151,7 +162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2835"
       }
     ],
     "description": [
@@ -222,7 +235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2805"
       }
     ],
     "description": [
@@ -241,6 +256,10 @@
         "key": "Proficiency",
         "selector": "skill:society",
         "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "2fa66be9-a3d7-5278-8983-c082d3d340ca"
       }
     ],
     "externalIds": {
@@ -262,7 +281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2783"
       }
     ],
     "description": [
@@ -292,7 +313,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:augury", "item:slug:calm"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:augury", "item:slug:calm"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:conrasu",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nYSSdczKdRj7pdW6"
     },
@@ -312,7 +360,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2784"
       }
     ],
     "description": [
@@ -342,7 +392,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:resist-energy", "item:slug:share-life"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:resist-energy", "item:slug:share-life"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:conrasu",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qAdlJvAHkWBisDJ0"
     },
@@ -362,7 +439,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2785"
       }
     ],
     "description": [
@@ -415,7 +494,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2788"
       }
     ],
     "description": [
@@ -454,6 +535,15 @@
         "type": "status",
         "value": 2,
         "predicate": ["option:ceremony-of-growth"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": ["option:ceremony-of-growth"]
       }
     ],
     "externalIds": {
@@ -475,7 +565,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2780"
       }
     ],
     "description": [
@@ -522,7 +614,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2776"
       }
     ],
     "description": [
@@ -635,7 +729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2781"
       }
     ],
     "description": [
@@ -686,7 +782,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2789"
       }
     ],
     "description": [
@@ -758,7 +856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2777"
       }
     ],
     "description": [
@@ -856,7 +956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2779"
       }
     ],
     "description": [
@@ -880,6 +982,11 @@
         "key": "Proficiency",
         "selector": "skill:occultism",
         "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:conrasu",
+        "rank": "trained"
       }
     ],
     "externalIds": {
@@ -901,7 +1008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2787"
       }
     ],
     "description": [
@@ -983,7 +1092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2778"
       }
     ],
     "description": [
@@ -1090,7 +1201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2782"
       }
     ],
     "description": [
@@ -1152,7 +1265,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "or": [
+              "item:trait:conrasu",
+              "item:base:glaive",
+              "item:base:longspear",
+              "item:base:longsword",
+              "item:base:shortbow",
+              "item:base:spear"
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.NPATYCDg2cryH0Ya"
     },
@@ -1172,7 +1301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2812"
       }
     ],
     "description": [
@@ -1228,7 +1359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2813"
       }
     ],
     "description": [
@@ -1294,7 +1427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2841"
       }
     ],
     "description": [
@@ -1335,7 +1470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2760"
       }
     ],
     "description": [
@@ -1395,7 +1532,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2761"
       }
     ],
     "description": [
@@ -1511,7 +1650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2838"
       }
     ],
     "description": [
@@ -1533,7 +1674,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Zr1sspa9Q16V8uZV"
     },
@@ -1553,7 +1711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2771"
       }
     ],
     "description": [
@@ -1625,7 +1785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2831"
       }
     ],
     "description": [
@@ -1685,7 +1847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2844"
       }
     ],
     "description": [
@@ -1743,7 +1907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2768"
       }
     ],
     "description": [
@@ -1812,7 +1978,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2806"
       }
     ],
     "description": [
@@ -1871,7 +2039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2807"
       }
     ],
     "description": [
@@ -1895,6 +2065,11 @@
         "key": "Proficiency",
         "selector": "skill:stealth",
         "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:goloma",
+        "rank": "trained"
       }
     ],
     "externalIds": {
@@ -1916,7 +2091,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2769"
       }
     ],
     "description": [
@@ -1930,7 +2107,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:tag:anadi-fangs"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.PWKFdaNghx1YMKlA"
     },
@@ -1950,7 +2132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2770"
       }
     ],
     "description": [
@@ -2001,7 +2185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2836"
       }
     ],
     "description": [
@@ -2041,7 +2227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2842"
       }
     ],
     "description": [
@@ -2063,7 +2251,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:veil-of-privacy"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:veil-of-privacy"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.cpsyKarYRHiOF0Nd"
     },
@@ -2083,7 +2288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2808"
       }
     ],
     "description": [
@@ -2151,7 +2358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2839"
       }
     ],
     "description": [
@@ -2219,7 +2428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2811"
       }
     ],
     "description": [
@@ -2272,7 +2483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2840"
       }
     ],
     "description": [
@@ -2406,7 +2619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2763"
       }
     ],
     "description": [
@@ -2479,7 +2694,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2837"
       }
     ],
     "description": [
@@ -2532,7 +2749,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2843"
       }
     ],
     "description": [
@@ -2554,7 +2773,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:scouting-eye"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:scouting-eye"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:shisk",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.M8pDuRo6tO0Kok9z"
     },
@@ -2574,7 +2810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2815"
       }
     ],
     "description": [
@@ -2633,7 +2871,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2832"
       }
     ],
     "description": [
@@ -2647,7 +2887,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:shisk",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MqDLaBypDyp1VQKg"
     },
@@ -2667,7 +2913,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2764"
       }
     ],
     "description": [
@@ -2701,7 +2949,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2833"
       }
     ],
     "description": [
@@ -2812,7 +3062,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2834"
       }
     ],
     "description": [
@@ -2859,7 +3111,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2772"
       }
     ],
     "description": [
@@ -2905,7 +3159,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2773"
       }
     ],
     "description": [
@@ -2927,7 +3183,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:anadi",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.C2PmqTxQgWGTHluf"
     },
@@ -2958,7 +3241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2765"
       }
     ],
     "description": [
@@ -2992,7 +3277,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2816"
       }
     ],
     "description": [
@@ -3066,7 +3353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2809"
       }
     ],
     "description": [
@@ -3104,7 +3393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2774"
       }
     ],
     "description": [
@@ -3166,7 +3457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2766"
       }
     ],
     "description": [
@@ -3256,7 +3549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2767"
       }
     ],
     "description": [
@@ -3332,7 +3627,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2775"
       }
     ],
     "description": [

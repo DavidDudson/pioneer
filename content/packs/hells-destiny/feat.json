@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8980"
       }
     ],
     "description": [
@@ -74,7 +76,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8973"
       }
     ],
     "description": [
@@ -321,6 +325,97 @@
       {
         "key": "GrantItem",
         "item": "77ee559c-1e51-5101-8c0e-b408f1b265d3"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:charthagnion",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:trait:disarm", "item:trait:parry"]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:elliendo",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:group:brawling", "item:group:knife"]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:henderthane",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:group:hammer", "item:group:pick"]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:jeggare",
+          "item:group:sword",
+          "item:usage:hands:1",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:leroung",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:group:club", "item:type:shield"]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:narikopolus",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          "item:group:bow"
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:sarini",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          "item:group:flail"
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "chelaxian-noble-house:thrune",
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          {
+            "or": ["item:group:club", "item:group:crossbow"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -354,7 +449,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 231,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8981"
       }
     ],
     "description": [
@@ -416,7 +513,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 228,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8977"
       }
     ],
     "description": [
@@ -448,6 +547,86 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The sigil immediately vanishes, and the creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The sigil acts as a magnet for your fiery attacks, granting the creature a –1 penalty to its saves and AC against your fire impulses. The sigil lasts until the end of your next turn or until the creature spends at least 1 action obeying your command, whichever happens first."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "At the start of the creature's next turn, if it doesn't use their first action to obey the command, the sigil ignites as it vanishes, dealing "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "((@level/2)+2)d6",
+                      "damageType": "fire"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "(floor((@level -12)/2)+2)d6",
+                      "damageType": "fire",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage to the creature."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature must spend the first action of its next turn to obey your command; it can't Delay. The sigil vanishes at the end of its turn; it ignites if the creature didn't use all its remaining actions to continue to obey your command, dealing "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "((@level/2)+2)d6",
+                      "damageType": "fire"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "(floor((@level -12)/2)+2)d6",
+                      "damageType": "fire",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage to the creature."
+                }
+              ]
             }
           },
           {
@@ -610,7 +789,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 222,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8971"
       }
     ],
     "description": [
@@ -734,7 +915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 228,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8978"
       }
     ],
     "description": [
@@ -750,6 +933,50 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected and becomes temporarily immune to the effects of this impulse for 24 hours."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "Moisture seeps into the creature's lungs, making the creature "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -859,7 +1086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 231,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8982"
       }
     ],
     "description": [
@@ -872,7 +1101,67 @@
           },
           {
             "type": "check",
-            "statistic": "skill:lore:warfare"
+            "statistic": "skill:lore:warfare",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target gains one of the following conditions of your choice until the end of your next turn: "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": ", or "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": ". The target can end the effect by using either a single action with the concentrate trait to regain their bearings (if your strategy had the auditory trait) or an Interact action to rub their eyes (if your strategy had the visual trait). In addition, the target isn't temporarily immune to further uses of Improvise Strategy."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the target is temporarily immune to further uses of Improvise Strategy."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target sees through the gambit, leaving you off-guard until the beginning of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1025,7 +1314,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 229,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8979"
       }
     ],
     "description": [
@@ -1071,7 +1362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8975"
       }
     ],
     "description": [
@@ -1190,7 +1483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8983"
       }
     ],
     "description": [
@@ -1300,7 +1595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8976"
       }
     ],
     "description": [
@@ -1364,6 +1661,23 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Chelaxian Scion Dedication",
+          "predicate": ["feat:chelaxian-scion-dedication"]
+        },
+        {
+          "text": "trained in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "expert in Will"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -1397,7 +1711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8984"
       }
     ],
     "description": [

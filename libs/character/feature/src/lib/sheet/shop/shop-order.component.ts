@@ -4,12 +4,13 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, costCoins, ItemQuantity, payCost, purchaseCost } from '@pioneer/character/domain';
 import type { CharacterPatch, ItemContent, ItemEntry } from '@pioneer/character/domain';
-import { AsyncButton, AsyncForm, Grid, Heading, NumberField, SelectField, Stack } from '@pioneer/frontier';
-import { coinCounts, ShopBill } from '@pioneer/rules/ui';
+import { AsyncButton, AsyncForm, Field, FieldError, Grid, Heading, Label, NumberInput, Stack } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
+import { coinCounts, provideRulesPropertyKinds, ShopBill } from '@pioneer/rules/ui';
 import type { CoinCount } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
-import { injectPlaceOptions } from '../inventory/place-options';
+import { injectPlacePicker } from '../inventory/place-picker';
 import { LOOSE } from '../inventory/sheet-inventory';
 import { describeSaveError } from '../sheet-field';
 import { EMPTY_ORDER, ShopOrderForm } from './shop-order-form';
@@ -17,8 +18,8 @@ import type { ShopOrderModel } from './shop-order-form';
 
 /** What the bill shows: the cost of the quantity picked, the character's coins, and whether they cover it. */
 interface Bill {
-  readonly cost: readonly CoinCount[];
-  readonly coins: readonly CoinCount[];
+  readonly cost: ReadonlyArray<CoinCount>;
+  readonly coins: ReadonlyArray<CoinCount>;
   readonly affordable: boolean;
 }
 
@@ -30,8 +31,23 @@ interface Bill {
  */
 @Component({
   selector: 'pio-shop-order',
-  imports: [AsyncButton, AsyncForm, FormField, Grid, Heading, NumberField, SelectField, ShopBill, Stack, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Field,
+    FieldError,
+    FormField,
+    Grid,
+    Heading,
+    Label,
+    NumberInput,
+    Picker,
+    ShopBill,
+    Stack,
+    TranslocoPipe,
+  ],
   templateUrl: './shop-order.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShopOrder {
@@ -46,7 +62,7 @@ export class ShopOrder {
   protected readonly form = form(this.model, (path) => {
     validateStandardSchema(path, ShopOrderForm);
   });
-  protected readonly places = injectPlaceOptions(this.content, signal(undefined));
+  protected readonly places = injectPlacePicker(this.content, signal(undefined));
   protected readonly name: Signal<string> = computed(() => this.item().name);
   /** One order form shows at a time, for one item, so its id names the reason. */
   protected readonly reasonId: Signal<string> = computed(() => `pio-shop-order-reason-${this.item().id}`);
@@ -55,10 +71,13 @@ export class ShopOrder {
   protected readonly bill: Signal<Bill | undefined> = computed(() => {
     const coins = this.#store.selected()?.document.inventory.coins;
     const quantity = ItemQuantity.safeParse(this.model().quantity);
+
     if (coins === undefined || !quantity.success) {
       return undefined;
     }
+
     const cost = purchaseCost(this.item().data.price, quantity.data);
+
     return {
       cost: coinCounts(costCoins(cost)),
       coins: coinCounts(coins),
@@ -80,6 +99,7 @@ export class ShopOrder {
   /** Beside the form's submit, so it runs only while the form is valid. */
   protected readonly gift = async (): Promise<void> => {
     this.gifting.set(true);
+
     try {
       await this.#order(CharacterPatchField.GiftItem, this.model());
     } finally {
@@ -88,8 +108,9 @@ export class ShopOrder {
   };
 
   /** The server's reason (coins that no longer cover the cost, a conflict), else the sheet's own wording. */
-  protected readonly describeError = (error: unknown): string => {
+  protected readonly describeError = (error: Error): string => {
     const { key, params } = describeSaveError(error);
+
     return this.#i18n.translate(key, params);
   };
 
@@ -98,12 +119,12 @@ export class ShopOrder {
     value: ShopOrderModel,
   ): Promise<void> {
     const { quantity, container } = ShopOrderForm.parse(value);
-    const patch: CharacterPatch = {
-      field,
-      item: this.item().id,
-      quantity,
-      ...(container === LOOSE ? {} : { container }),
-    };
+
+    const item = this.item().id;
+
+    const patch: CharacterPatch =
+      container === LOOSE ? { field, item, quantity } : { field, item, quantity, container };
+
     await this.#store.patch(patch);
     this.model.set(EMPTY_ORDER);
   }

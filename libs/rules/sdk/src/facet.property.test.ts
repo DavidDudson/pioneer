@@ -3,15 +3,14 @@ import { describe, expect, test } from 'bun:test';
 import { array, assert, constantFrom, integer, option, property, record, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
 import { ContentKind } from './content-kind';
 import { Rarity } from './entry-fields';
-import { COMMON_FACETS, FacetType, facetValues, FacetValue, RangeBound } from './facet';
+import { COMMON_FACETS, FacetType, FacetValue, facetValues, RangeBound } from './facet';
 import type { FacetDefinition, FacetId } from './facet';
 import { facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
 import type { FacetSelection, FilterState } from './facet-filter';
-import { filterFromQuery, filterToQuery } from './filter-query';
+import { ContentEntry } from './typed-content-entry';
 
 /** Small pools, so generated lists share values and filters have something to do. */
 const TRAITS = ['fire', 'cold', 'evil', 'magical', 'rare-trait'];
@@ -21,15 +20,15 @@ const LEVEL_TOP = 6;
 const ENTRIES_MAX = 12;
 const description = [{ type: 'paragraph', content: [{ type: 'text', text: 'A trait.' }] }];
 
-interface EntryShape {
+interface EntryFields {
   readonly level: number | undefined;
   readonly rarity: string;
-  readonly traits: readonly string[];
-  readonly books: readonly string[];
+  readonly traits: ReadonlyArray<string>;
+  readonly books: ReadonlyArray<string>;
   readonly pack: string;
 }
 
-const shape: Arbitrary<EntryShape> = record({
+const draft: Arbitrary<EntryFields> = record({
   level: option(integer({ min: 0, max: LEVEL_TOP }), { nil: undefined }),
   rarity: constantFrom(...Object.values(Rarity)),
   traits: subarray(TRAITS),
@@ -37,48 +36,54 @@ const shape: Arbitrary<EntryShape> = record({
   pack: constantFrom(...PACKS),
 });
 
-const entries: Arbitrary<readonly ContentEntry[]> = array(shape, { maxLength: ENTRIES_MAX }).map((shapes) =>
-  shapes.map(({ level, rarity, traits, books, pack }, index) =>
-    ContentEntry.parse({
+const entries: Arbitrary<ReadonlyArray<ContentEntry>> = array(draft, { maxLength: ENTRIES_MAX }).map((drafts) =>
+  drafts.map(({ level, rarity, traits, books, pack }, index) => {
+    const fields = {
       id: contentId(PackId.parse(pack), EntrySlug.parse(`trait:entry-${index}`)),
       pack,
       kind: ContentKind.Trait,
       slug: `trait:entry-${index}`,
       name: `Entry ${index}`,
-      ...(level === undefined ? {} : { level }),
       rarity,
       traits,
       sources: books.map((book) => ({ kind: 'book', book, page: 1 })),
       description,
       rules: [],
       data: { appliesTo: [] },
-    }),
-  ),
+    };
+
+    return ContentEntry.parse(level === undefined ? fields : { ...fields, level });
+  }),
 );
 
-const POOLS: Readonly<Record<string, readonly string[]>> = {
+const POOLS = {
   rarity: Object.values(Rarity),
   traits: [...TRAITS, '_unknown'],
   book: BOOKS,
   pack: PACKS,
 };
 
+const POOLS_BY_FACET: ReadonlyMap<string, ReadonlyArray<string>> = new Map(Object.entries(POOLS));
+
 const bound: Arbitrary<RangeBound | undefined> = option(
   integer({ min: 0, max: LEVEL_TOP }).map((value) => RangeBound.parse(value)),
   { nil: undefined },
 );
 
-/** A selection as `filterFromQuery` would give it back: sorted, disjoint, and narrowing. */
+/** A selection as a link would give it back: sorted, disjoint, and narrowing. */
 function selection(facet: FacetDefinition): Arbitrary<FacetSelection | undefined> {
   if (facet.type === FacetType.Range) {
     return tuple(bound, bound).map(([min, max]) =>
       min === undefined && max === undefined ? undefined : { kind: SelectionKind.Range, min, max },
     );
   }
-  const pool = (POOLS[facet.id] ?? []).map((value) => FacetValue.parse(value));
+
+  const pool = (POOLS_BY_FACET.get(facet.id) ?? []).map((value) => FacetValue.parse(value));
+
   return tuple(subarray(pool), subarray(pool)).map(([picked, dropped]) => {
     const exclude = dropped.toSorted();
     const include = picked.filter((value) => !exclude.includes(value)).toSorted();
+
     return include.length === 0 && exclude.length === 0 ? undefined : { kind: SelectionKind.Values, include, exclude };
   });
 }
@@ -86,8 +91,9 @@ function selection(facet: FacetDefinition): Arbitrary<FacetSelection | undefined
 const filterState: Arbitrary<FilterState> = tuple(...COMMON_FACETS.map((facet) => selection(facet))).map(
   (selections) =>
     new Map(
-      selections.flatMap((picked, index): (readonly [FacetId, FacetSelection])[] => {
+      selections.flatMap((picked, index): Array<readonly [FacetId, FacetSelection]> => {
         const facet = COMMON_FACETS[index];
+
         return facet === undefined || picked === undefined ? [] : [[facet.id, picked]];
       }),
     ),
@@ -112,12 +118,15 @@ describe('facet filters (properties)', () => {
     assert(
       property(entries, filterState, facetIndex, (list, state, index) => {
         const facet = COMMON_FACETS[index];
+
         if (facet === undefined || facet.type === FacetType.Range) {
           return;
         }
+
         const others = new Map(state);
         others.delete(facet.id);
         const base = filterEntries(list, COMMON_FACETS, others);
+
         for (const value of new Set(base.flatMap((each) => facetValues(each, facet)))) {
           const kept = filterEntries(list, COMMON_FACETS, new Map([...others, [facet.id, only(value)]]));
           const dropped = filterEntries(list, COMMON_FACETS, new Map([...others, [facet.id, without(value)]]));
@@ -125,14 +134,6 @@ describe('facet filters (properties)', () => {
             base.map((each) => each.id).toSorted(),
           );
         }
-      }),
-    );
-  });
-
-  test('filter state survives the URL', () => {
-    assert(
-      property(filterState, (state) => {
-        expect(filterFromQuery(filterToQuery(state, COMMON_FACETS), COMMON_FACETS)).toStrictEqual(state);
       }),
     );
   });

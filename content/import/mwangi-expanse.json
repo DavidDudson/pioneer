@@ -3,6 +3,10 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
     {
       "type": "entry",
@@ -101,22 +105,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "predicate": ["item:slug:change-shape"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.ChangeShape.Anadi"
-              }
-            ]
           }
         },
         {
@@ -345,50 +333,6 @@
         },
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "not": "parent:granter:slug:crossblooded-evolution"
-              },
-              {
-                "or": [
-                  {
-                    "and": ["item:trait:focus", "item:trait:sorcerer"]
-                  },
-                  {
-                    "and": [
-                      "item:spell-slot",
-                      "spellcasting:category:spontaneous",
-                      "spellcasting:tradition:divine",
-                      {
-                        "or": [
-                          "item:slug:mystic-armor",
-                          "item:slug:resist-energy",
-                          "item:slug:haste",
-                          "item:slug:reflective-scales",
-                          "item:slug:cloak-of-colors",
-                          "item:slug:repulsion",
-                          "item:slug:mask-of-terrors",
-                          "item:slug:divine-inspiration",
-                          "item:slug:overwhelming-presence"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "priority": 121,
-            "property": "other-tags",
-            "value": "blood-magic-spell"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -505,32 +449,619 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "effect:effect-oath-of-the-devoted",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.zY7cemRcFD2zAVbC",
+      "slug": "creature:anadi-elder",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.bo3BDHT7P1IK7oLp",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ChoiceSet",
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
           "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "effectOathOfTheDevoted",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
           }
         },
         {
-          "type": "rule",
-          "key": "DamageDice",
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Hypnotic Pattern"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Invisibility Sphere"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Mirror Image"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Color Spray"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Ghost Sound"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Mage Hand"
+        },
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "good"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:anadi-hunter",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.aXXvrcggR8EQJOdm",
+      "gaps": [
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "good"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:anadi-sage",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.IWk8dWUf4Q4D8iww",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
           "raw": {
-            "damageType": "fire",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.effectOathOfTheDevoted}-damage"
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
           }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Color Spray"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Ghost Sound"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Mage Hand"
+        },
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "good"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:asanbosam",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.As0M3PvmrR2055pk",
+      "gaps": [
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:biloko-veteran",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.rrJqsVeBKizuyqRY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:biloko-warrior",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.rayMMWNm61ivtxuU",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(18 with shield raised)"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:charau-ka-acolyte-of-angazhan",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.BxChohV8FBiyAnEc",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Entangle"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Sound Burst"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Ray of Enfeeblement"
+        },
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:charau-ka-butcher",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.QUyqY6JiZNkEyTnd",
+      "gaps": [
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:charau-ka-warrior",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.TfEGDGqUk3LpokZZ",
+      "gaps": [
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:crystal-xorn",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.AaUp9pQgUvInrapp",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:eloko",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.rVnJUXPgAPCeW1tS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Blowgun.damage",
+          "raw": {
+            "damage": "2d4",
+            "damageType": "poison",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Blowgun Darts (Poisoned)"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:grootslang",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.NvyAvzxxfb8XEQr2",
+      "gaps": [
+        {
+          "type": "trait",
+          "trait": "chaotic"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:kaava-stalker",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.rMby02NQRHNrDcTj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Obsidian Sickle"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:karina",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.hbvxQn0T0m4WoAmZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:knonna",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.XSWDwaLEyshEKSZE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "see half-speaker"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:maliadi",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.x2udXsqiLZachJHY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "definition": ["item:damage:category:physical", "item:ranged"],
+            "key": "Resistance",
+            "label": "PF2E.IWR.Custom.PhysicalRangedAttacks",
+            "type": "custom",
+            "value": 20
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Freedom of Movement (Constant)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "True Seeing (Constant)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Air Walk"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Gaseous Form"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Produce Flame"
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        },
+        {
+          "type": "trait",
+          "trait": "lawful"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:mamlambo",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.j0t62tXPYhBzCLUO",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["aquatic-ambush"],
+            "selectors": ["strike-attack-roll", "strike-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        },
+        {
+          "type": "trait",
+          "trait": "evil"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:pygmy-kaava",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.EyGpKm5MkHepWuNM",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Obsidian Sickle"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:sie-goluo",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.ld3hMGWfeUT7enNf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "rejuvenation"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Pass Without Trace (Constant)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        },
+        {
+          "type": "trait",
+          "trait": "good"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:solar-ibis",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.RVVSRRYAhQ3dVK2h",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "reflex",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "trait",
+          "trait": "good"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "mwangi-expanse",
+      "slug": "creature:zinba",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.rBlu1EsygXwCkOvd",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "(can't speak any language)"
         }
       ]
     },
@@ -613,121 +1144,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.9eDA2RLnrBBlCvce",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.feats-srd.Item.Eye for Numbers"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-aeons-guidance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nYSSdczKdRj7pdW6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:augury", "item:slug:calm"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:augury", "item:slug:calm"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:conrasu"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-aeons-shield",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qAdlJvAHkWBisDJ0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:resist-energy", "item:slug:share-life"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:resist-energy", "item:slug:share-life"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:conrasu"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:ceremony-of-growth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JAl4t2KINE8nI8KY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["ceremony-of-growth"],
-            "reach": {
-              "override": "10"
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
         }
       ]
     },
@@ -882,25 +1300,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.NPATYCDg2cryH0Ya",
       "gaps": [
         {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": [
-              {
-                "or": [
-                  "item:trait:conrasu",
-                  "item:base:glaive",
-                  "item:base:longspear",
-                  "item:base:longsword",
-                  "item:base:shortbow",
-                  "item:base:spear"
-                ]
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Ancestry Guide"
         }
@@ -946,38 +1345,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:dig-up-secrets",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Zr1sspa9Q16V8uZV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hypercognition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hypercognition", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:disorienting-venom",
       "foundry": "Compendium.pf2e.feats-srd.Item.DLE2rr5I1TBAk0I3",
       "gaps": [
@@ -995,22 +1362,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:hunters-fangs",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PWKFdaNghx1YMKlA",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:tag:anadi-fangs"]
-          }
         }
       ]
     },
@@ -1043,38 +1394,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:none-shall-know",
-      "foundry": "Compendium.pf2e.feats-srd.Item.cpsyKarYRHiOF0Nd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:veil-of-privacy", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:veil-of-privacy", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:quill-spray",
       "foundry": "Compendium.pf2e.feats-srd.Item.ux6kbsqRMsu9VHtn",
       "gaps": [
@@ -1085,38 +1404,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:secret-eyes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.M8pDuRo6tO0Kok9z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:scouting-eye", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:scouting-eye", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:shisk"
-          }
         }
       ]
     },
@@ -1155,58 +1442,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.C2PmqTxQgWGTHluf",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:anadi"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "heritage:rite-of-reinforcement",
-      "foundry": "Compendium.pf2e.heritages.Item.q2omqJ9t0skGTYki",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Rite of Reinforcement Exoskeleton"
-          }
         }
       ]
     },
@@ -1227,38 +1464,6 @@
             "priority": 119,
             "property": "other-tags",
             "value": "vicious-goloma-claw"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "heritage:vigilant-goloma",
-      "foundry": "Compendium.pf2e.heritages.Item.sGzhnQpgWErX1bmx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:detect-magic", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:detect-magic", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:goloma"
           }
         }
       ]

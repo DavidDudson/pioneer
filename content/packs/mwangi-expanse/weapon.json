@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=168"
       }
     ],
     "description": [

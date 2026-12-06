@@ -4,6 +4,7 @@ import type { Arbitrary } from 'fast-check';
 import { InventorySchema } from '../inventory';
 import type { Inventory } from '../inventory';
 import { CarryState, HANDS_MAX, INVESTED_MAX } from '../item-carry';
+import type { JsonObject } from './json-fixture';
 
 /** Past the investment limit, so the cap is reached. */
 const ITEMS_MAX = 12;
@@ -39,10 +40,11 @@ const coins = record({
 });
 
 /** How a line is carried: stowed inside a container, else as generated, while hands are left to hold it. */
-function carryOf({ carry, hands }: Line, contained: boolean, handsFree: number): object {
+function carryOf({ carry, hands }: Line, contained: boolean, handsFree: number): JsonObject {
   if (contained || (carry === CarryState.Held && hands > handsFree)) {
     return { state: CarryState.Stowed };
   }
+
   return carry === CarryState.Held ? { state: carry, hands } : { state: carry };
 }
 
@@ -57,26 +59,28 @@ export const inventoryJson: Arbitrary<unknown> = record({
 }).map(({ lines, coins: purse }) => {
   let handsFree: number = HANDS_MAX;
   let investable: number = INVESTED_MAX;
+
   const items = lines.map((each, index) => {
     const { id, item, quantity, holder } = each;
     const invested = each.invested && investable > 0;
+
     if (invested) {
       investable -= 1;
     }
+
     const container = holder === undefined || index === 0 ? undefined : lines[holder % index]?.id;
     const carry = carryOf(each, container !== undefined, handsFree);
-    if ('hands' in carry && typeof carry.hands === 'number') {
-      handsFree -= carry.hands;
+
+    if (carry['state'] === CarryState.Held) {
+      handsFree -= each.hands;
     }
-    return {
-      id,
-      item,
-      quantity,
-      ...(container === undefined ? {} : { container }),
-      carry,
-      ...(invested ? { invested } : {}),
-    };
+
+    const placed = container === undefined ? undefined : { container };
+    const worn = invested ? { invested } : undefined;
+
+    return { id, item, quantity, ...placed, carry, ...worn };
   });
+
   return { items, coins: purse };
 });
 

@@ -1,8 +1,8 @@
 import type { PreparedPick } from '@pioneer/character/domain';
 import { ChoiceValue, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentId, MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
+import type { ContentId, ContentRegistry, MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
 import type { SpellPickerRow } from '@pioneer/rules/ui';
-import type { MessageDescriptor } from '@pioneer/shared/kernel';
+import type { MessageDescriptor, MessageParams } from '@pioneer/shared/kernel';
 
 import type { SheetPreparedEntry } from './sheet-prepared-spells';
 import type { RestLine } from './sheet-rest';
@@ -13,7 +13,7 @@ interface RestPreparedSlot {
   readonly key: SlotKey;
   readonly label: MessageDescriptor;
   /** The spells it offers, as the picker's rows. */
-  readonly rows: readonly SpellPickerRow[];
+  readonly rows: ReadonlyArray<SpellPickerRow>;
   /** The spell the build prepares in the slot; undefined while it is empty. */
   readonly current: ContentId | undefined;
 }
@@ -23,14 +23,14 @@ interface RestPreparedRank {
   /** Unique across the character: the entry and the rank's key within it. */
   readonly key: string;
   readonly heading: MessageDescriptor;
-  readonly slots: readonly RestPreparedSlot[];
+  readonly slots: ReadonlyArray<RestPreparedSlot>;
 }
 
 /** A prepared entry's ranks. */
 export interface RestPreparedEntry {
   readonly key: Slug;
   readonly tradition: MagicTradition;
-  readonly ranks: readonly RestPreparedRank[];
+  readonly ranks: ReadonlyArray<RestPreparedRank>;
 }
 
 /**
@@ -39,10 +39,12 @@ export interface RestPreparedEntry {
  * with no slot.
  */
 export function restPreparedEntries(
-  entries: readonly SheetPreparedEntry[],
+  entries: ReadonlyArray<SheetPreparedEntry>,
   translate: (key: string) => string,
-): readonly RestPreparedEntry[] {
+  registry: ContentRegistry,
+): ReadonlyArray<RestPreparedEntry> {
   return entries
+    .values()
     .filter(({ preparation }) => preparation === SpellPreparation.Prepared)
     .map(({ key, tradition, ranks }) => ({
       key,
@@ -56,41 +58,45 @@ export function restPreparedEntries(
             .map(({ key: slotKey, label, spells, castRank, spell }) => ({
               key: slotKey,
               label,
-              rows: spellRows(spells, { translate, castRank, taken: new Set() }),
+              rows: spellRows(spells, { translate, castRank, taken: new Set(), registry }),
               current: spell?.id,
             })),
         }))
         .filter(({ slots }) => slots.length > 0),
     }))
-    .filter(({ ranks }) => ranks.length > 0);
+    .filter(({ ranks }) => ranks.length > 0)
+    .toArray();
 }
 
 /** The slots of `entries`, in order. */
-function slotsOf(entries: readonly RestPreparedEntry[]): readonly RestPreparedSlot[] {
+function slotsOf(entries: ReadonlyArray<RestPreparedEntry>): ReadonlyArray<RestPreparedSlot> {
   return entries.flatMap(({ ranks }) => ranks.flatMap(({ slots }) => slots));
 }
 
 /** The spells staged in other slots than the ones that already hold them, as the command carries them. */
 export function preparedPicks(
-  entries: readonly RestPreparedEntry[],
+  entries: ReadonlyArray<RestPreparedEntry>,
   staged: Readonly<Record<string, string>>,
-): PreparedPick[] {
+): Array<PreparedPick> {
   return slotsOf(entries).flatMap(({ key, current }) => {
     const spell = staged[key];
     const selection = spell === undefined ? undefined : ChoiceValue.safeParse(spell);
+
     return selection?.success === true && spell !== current ? [{ slot: key, selection: selection.data }] : [];
   });
 }
 
 /** What each pick would do, worded: the spell prepared in the slot. */
 export function preparedLines(
-  entries: readonly RestPreparedEntry[],
-  picks: readonly PreparedPick[],
+  entries: ReadonlyArray<RestPreparedEntry>,
+  picks: ReadonlyArray<PreparedPick>,
   names: PreparedNames,
-): readonly RestLine[] {
+): ReadonlyArray<RestLine> {
   const slots = slotsOf(entries);
+
   return picks.flatMap(({ slot, selection }) => {
     const label = slots.find(({ key }) => key === slot)?.label;
+
     return label === undefined
       ? []
       : [
@@ -104,6 +110,6 @@ export function preparedLines(
 
 /** What names the slots and spells a pick mentions. */
 export interface PreparedNames {
-  readonly translate: (key: string, params?: Record<string, unknown>) => string;
+  readonly translate: (key: string, params?: MessageParams) => string;
   readonly spell: (id: ChoiceValue) => string | undefined;
 }

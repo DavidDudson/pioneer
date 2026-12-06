@@ -22,17 +22,18 @@ transient description, which the rule forbids.
 3. **Toasts stay banned.** Feedback is inline, next to what caused it.
 4. **Modals stay banned** wherever a page or a drawer fits, with one named exception: `fr-drawer` below the `lg`
    container size (measured on the row the drawer sits in, not the viewport) is a native `<dialog>` shown with
-   `showModal()`: full screen, with a backdrop, focus trapped, Escape closing it and the page behind inert. Above `lg` it
-   is the docked, non-modal panel; crossing `lg` while open switches mode without closing. Any other modal needs its own ADR.
+   `showModal()`: full screen, with a backdrop, focus trapped, Escape closing it and the page behind inert. Above
+   `lg` it is the docked, non-modal panel; crossing `lg` while open switches mode without closing. Any other modal
+   needs its own ADR.
 
 `pioneer/no-interruptions` follows: `popover` is no longer reported; `<dialog>`, `role="dialog|alertdialog"` and
 internal `href` still are, and the drawer template disables the rule on its one `<dialog>` with that reason beside it.
-`pioneer/no-native-elements` makes `fr-drawer` the sole owner of `<dialog>`. Toasts have no lint of their own (they are a library or a floating `role="status"`), so
-rule 1 of the interaction rules stays a review point.
+`pioneer/no-native-elements` makes `fr-drawer` the sole owner of `<dialog>`. Toasts have no lint of their own (they
+are a library or a floating `role="status"`), so rule 1 of the interaction rules stays a review point.
 
 ## Consequences
 
 - Detail views can open beside their list without a route change per row.
 - A popover is a description, never a control surface; reviewers hold features to that.
-- `fr-drawer` is the second component (after `fr-page-aside`) allowed container-query classes, since its width beside
-  the page body is its whole job.
+- `fr-drawer` is allowed container-query classes, like `fr-rail`,
+  since its width beside the page body is its whole job.

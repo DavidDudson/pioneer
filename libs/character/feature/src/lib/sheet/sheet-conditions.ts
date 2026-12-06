@@ -1,17 +1,17 @@
-import type { ActiveCondition, ConditionInstanceId } from '@pioneer/character/domain';
-import { ContentKind } from '@pioneer/rules/sdk';
+import type { ActiveCondition, ConditionInstanceId, PlayState } from '@pioneer/character/domain';
+import { ContentKind, slugName } from '@pioneer/rules/sdk';
 import type { ConditionValue, ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 
 /** Whether two reads of the conditions hold the same ones, so a play edit that leaves them alone derives nothing again. */
 export function sameConditions(
-  left: readonly ActiveCondition[] | undefined,
-  right: readonly ActiveCondition[] | undefined,
+  left: ReadonlyArray<ActiveCondition> | undefined,
+  right: ReadonlyArray<ActiveCondition> | undefined,
 ): boolean {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
 /** The registry kind the conditions picker and the header read. */
-export const CONDITION_CONTENT_KINDS: readonly ContentKind[] = [ContentKind.Condition];
+export const CONDITION_CONTENT_KINDS: ReadonlyArray<ContentKind> = [ContentKind.Condition];
 
 /** The highest value the sheet raises a valued condition to; the content sets no limit of its own. */
 export const CONDITION_VALUE_MAX = 9;
@@ -37,7 +37,7 @@ export interface ConditionView {
   readonly name: string;
   readonly valued: boolean;
   readonly value: ConditionValue | undefined;
-  readonly implied: readonly ImpliedView[];
+  readonly implied: ReadonlyArray<ImpliedView>;
   /** The name of the active condition that overrides this one, if one does: it is suppressed while that lasts. */
   readonly overriddenBy: string | undefined;
 }
@@ -45,6 +45,7 @@ export interface ConditionView {
 /** The conditions of the registry's packs by id; the last pack's entry wins, as in the registry. */
 function conditionEntries(registry: ContentRegistry): ReadonlyMap<ContentId, ConditionEntry> {
   const entries = registry.packs.flatMap((pack) => pack.otherEntries);
+
   return new Map(entries.flatMap((entry) => (isCondition(entry) ? [[entry.id, entry] as const] : [])));
 }
 
@@ -60,7 +61,7 @@ export function conditionName(registry: ContentRegistry, id: ContentId): string 
 }
 
 /** Every condition the content has, by name, for the add picker. */
-export function conditionOptions(registry: ContentRegistry): readonly ConditionOption[] {
+export function conditionOptions(registry: ContentRegistry): ReadonlyArray<ConditionOption> {
   return [...conditionEntries(registry).values()]
     .map((entry) => ({ id: entry.id, name: entry.name, valued: entry.data.valued }))
     .toSorted((left, right) => left.name.localeCompare(right.name));
@@ -72,22 +73,29 @@ export function conditionOptions(registry: ContentRegistry): readonly ConditionO
  */
 export function conditionViews(
   registry: ContentRegistry,
-  active: readonly ActiveCondition[],
-): readonly ConditionView[] {
+  active: ReadonlyArray<ActiveCondition>,
+): ReadonlyArray<ConditionView> {
   const entries = conditionEntries(registry);
+
   const overriders = active.flatMap(({ condition }) => {
     const entry = entries.get(condition);
+
     return entry === undefined ? [] : entry.data.overrides.map((overridden) => ({ overridden, by: entry.name }));
   });
-  return active.flatMap((each): ConditionView[] => {
+
+  return active.flatMap((each): Array<ConditionView> => {
     const entry = entries.get(each.condition);
+
     if (entry === undefined) {
       return [];
     }
-    const implied = entry.data.implies.flatMap((id): ImpliedView[] => {
+
+    const implied = entry.data.implies.flatMap((id): Array<ImpliedView> => {
       const named = entries.get(id);
+
       return named === undefined ? [] : [{ id, name: named.name }];
     });
+
     return [
       {
         id: each.id,
@@ -100,4 +108,29 @@ export function conditionViews(
       },
     ];
   });
+}
+
+/**
+ * The name parts of the slugs of the conditions on the character, the death track's first (`dying`, `wounded`,
+ * `doomed`), each once, as a party avatar takes them. A condition the content lacks is left out.
+ */
+export function conditionSlugs(
+  registry: ContentRegistry,
+  play: Pick<PlayState, 'conditions' | 'dying' | 'wounded' | 'doomed' | 'dead'>,
+): ReadonlyArray<string> {
+  const slugs = new Map(registry.packs.flatMap((pack) => pack.otherEntries.map((entry) => [entry.id, entry.slug])));
+
+  const track = [
+    play.dying > 0 || play.dead ? 'dying' : undefined,
+    play.wounded > 0 ? 'wounded' : undefined,
+    play.doomed > 0 ? 'doomed' : undefined,
+  ];
+
+  const named = play.conditions.map(({ condition }) => {
+    const slug = slugs.get(condition);
+
+    return slug === undefined ? undefined : slugName(slug);
+  });
+
+  return [...new Set([...track, ...named].filter((name) => name !== undefined))];
 }

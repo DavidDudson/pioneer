@@ -1,0 +1,211 @@
+{
+  "check": [
+    {
+      "name": "lint",
+      "id": "lint",
+      "script": "ci:lint",
+      "args": "",
+      "always": true
+    },
+    {
+      "name": "lint workspace",
+      "id": "lint-workspace",
+      "script": "ci:lint-workspace",
+      "args": "",
+      "always": true
+    },
+    {
+      "name": "lint tools",
+      "id": "lint-tools",
+      "script": "ci:lint-tools",
+      "args": "",
+      "always": true
+    },
+    {
+      "name": "typecheck and build",
+      "id": "build",
+      "script": "ci:build",
+      "args": ""
+    },
+    {
+      "name": "storybook rules 1",
+      "id": "storybook-rules-1",
+      "script": "ci:storybook",
+      "args": "--projects=rules-ui --configuration=shard-1"
+    },
+    {
+      "name": "storybook rules 2",
+      "id": "storybook-rules-2",
+      "script": "ci:storybook",
+      "args": "--projects=rules-ui --configuration=shard-2"
+    },
+    {
+      "name": "storybook rules 3",
+      "id": "storybook-rules-3",
+      "script": "ci:storybook",
+      "args": "--projects=rules-ui --configuration=shard-3"
+    },
+    {
+      "name": "storybook rest",
+      "id": "storybook-rest",
+      "script": "ci:storybook",
+      "args": "--exclude=rules-ui"
+    }
+  ],
+  "test": [
+    {
+      "name": "character sheet page a-c",
+      "id": "character-page-a",
+      "args": "--projects=character-feature --configuration=page-a"
+    },
+    {
+      "name": "character sheet page d-e",
+      "id": "character-page-b",
+      "args": "--projects=character-feature --configuration=page-b"
+    },
+    {
+      "name": "character sheet page f",
+      "id": "character-page-c",
+      "args": "--projects=character-feature --configuration=page-c"
+    },
+    {
+      "name": "character sheet page h-l",
+      "id": "character-page-d",
+      "args": "--projects=character-feature --configuration=page-d"
+    },
+    {
+      "name": "character sheet page m-p",
+      "id": "character-page-h",
+      "args": "--projects=character-feature --configuration=page-h"
+    },
+    {
+      "name": "character sheet page r, t-z",
+      "id": "character-page-e",
+      "args": "--projects=character-feature --configuration=page-e"
+    },
+    {
+      "name": "character sheet page sc-sk",
+      "id": "character-page-f",
+      "args": "--projects=character-feature --configuration=page-f"
+    },
+    {
+      "name": "character sheet page sp-sz",
+      "id": "character-page-g",
+      "args": "--projects=character-feature --configuration=page-g"
+    },
+    {
+      "name": "character rest a",
+      "id": "character-rest-a",
+      "args": "--projects=character-feature --configuration=rest-a"
+    },
+    {
+      "name": "character rest b",
+      "id": "character-rest-b",
+      "args": "--projects=character-feature --configuration=rest-b"
+    },
+    {
+      "name": "character rest",
+      "id": "character-rest",
+      "args": "--projects=character-feature --configuration=rest"
+    },
+    {
+      "name": "character flows",
+      "id": "character-flows",
+      "args": "--projects=character-flows"
+    },
+    {
+      "name": "web rules ui",
+      "id": "web-rules-ui",
+      "args": "--projects=rules-ui"
+    },
+    {
+      "name": "web ui",
+      "id": "web-ui",
+      "args": "--projects=content-ui,play-ui,frontier,rules-data-access --parallel=2"
+    },
+    {
+      "name": "web accounts and tables",
+      "id": "web-tables",
+      "args": "--projects=identity-data-access,identity-dev-sign-in,identity-feature,campaign-feature,homebrew-feature --parallel=2"
+    },
+    {
+      "name": "web rest",
+      "id": "web",
+      "args": "--projects=tag:platform:web --exclude=character-feature,character-flows,rules-ui,content-ui,play-ui,frontier,rules-data-access,identity-data-access,identity-dev-sign-in,identity-feature,campaign-feature,homebrew-feature --parallel=2"
+    },
+    {
+      "name": "server api",
+      "id": "server-api",
+      "args": "--projects=api --configuration=rest",
+      "db": true
+    },
+    {
+      "name": "server api generation",
+      "id": "server-api-generation",
+      "args": "--projects=api --configuration=generation"
+    },
+    {
+      "name": "server api themes",
+      "id": "server-api-themes",
+      "args": "--projects=api --configuration=generate-themes"
+    },
+    {
+      "name": "server api spells 1",
+      "id": "server-api-spells-1",
+      "args": "--projects=api --configuration=generate-spells-1"
+    },
+    {
+      "name": "server api spells 2",
+      "id": "server-api-spells-2",
+      "args": "--projects=api --configuration=generate-spells-2"
+    },
+    {
+      "name": "server api spells 3",
+      "id": "server-api-spells-3",
+      "args": "--projects=api --configuration=generate-spells-3"
+    },
+    {
+      "name": "server api spells 4",
+      "id": "server-api-spells-4",
+      "args": "--projects=api --configuration=generate-spells-4"
+    },
+    {
+      "name": "server api binary",
+      "id": "server-api-binary",
+      "args": "--projects=api --configuration=binary",
+      "db": true
+    },
+    {
+      "name": "server api characters 1",
+      "id": "server-api-generate-1",
+      "args": "--projects=api --configuration=generate-1"
+    },
+    {
+      "name": "server api characters 2",
+      "id": "server-api-generate-2",
+      "args": "--projects=api --configuration=generate-2"
+    },
+    {
+      "name": "server api characters 3",
+      "id": "server-api-generate-3",
+      "args": "--projects=api --configuration=generate-3"
+    },
+    {
+      "name": "server api characters 4",
+      "id": "server-api-generate-4",
+      "args": "--projects=api --configuration=generate-4"
+    },
+    {
+      "name": "server rules",
+      "id": "server-rules",
+      "args": "--projects=rules-*,shared-* --exclude=tag:platform:web,api",
+      "db": true
+    },
+    {
+      "name": "server contexts",
+      "id": "server",
+      "args": "--exclude=tag:platform:web,api,rules-*,shared-*",
+      "db": true
+    }
+  ]
+}

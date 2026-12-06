@@ -6,21 +6,25 @@ import type { KitLine } from '../shop-offer';
 import { KitContents } from './kit-contents.component';
 import { kitLine } from './kit-contents.fixtures';
 
-async function render(lines: readonly KitLine[]): Promise<HTMLElement> {
+async function render(lines: ReadonlyArray<KitLine>): Promise<HTMLElement> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture = TestBed.createComponent(KitContents);
   fixture.componentRef.setInput('lines', lines);
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** Each line's own text, indented by how deep its list is. */
-const shown = (host: HTMLElement): string[] =>
-  [...host.querySelectorAll('pio-entry-hover > fr-text')].map((text) => {
+const shown = (host: HTMLElement): Array<string> =>
+  [...host.querySelectorAll('pio-content-preview > fr-text')].map((text) => {
     let depth = 0;
+
     for (let at = text.parentElement; at !== null && at !== host; at = at.parentElement) {
       depth += at.tagName === 'FR-LIST' ? 1 : 0;
     }
+
     return `${'  '.repeat(depth - 1)}${text.textContent.trim()}`;
   });
 
@@ -30,6 +34,7 @@ describe(KitContents, () => {
       kitLine('Backpack', 1, [kitLine('Rope', 1), kitLine('Torch', 5)]),
       kitLine('Longsword', 2),
     ]);
+
     expect(shown(host)).toStrictEqual(['Backpack', '  Rope', '  5 × Torch', '2 × Longsword']);
   });
 });

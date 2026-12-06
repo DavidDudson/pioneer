@@ -1,11 +1,16 @@
+import type { ActiveSpell } from './active-spells';
 import { heldCount } from './counted-resources';
 import type { SlotCountKey, UseCountKey } from './counted-resources';
+import type { ActiveEffect, EffectContent } from './effects';
 import { applyResourceCommand, ResourceCommandField } from './resource-commands';
 import type { ResourceLimits, ResourcePlay } from './resource-commands';
 import { ResourceCount } from './resource-count';
 import { heldIn, Resource } from './resources';
-import { SpendCommandField, SpendKind, SpendProblem, spendLogged, spendUndone } from './spend-log';
+import { SpendCommandField, SpendKind, spendLogged, SpendProblem, spendUndone } from './spend-log';
 import type { SpendCommand, SpendCost, SpendCount, SpendEntry, SpendLog, SpendRequest, SpendTime } from './spend-log';
+import { formApplied, shiftRefusal, shiftSpent, shiftUndone, shiftUndoRefusal } from './spend-shift';
+import type { ShiftPlay } from './spend-shift';
+import { spellRefusal, spellSpent, spellUndone, spellUndoRefusal } from './spend-spells';
 import { StaffCommandField } from './staff-commands';
 import type { StaffCast, StaffCommand } from './staff-commands';
 import { ActionCount, attacksMoved, QuickenedAction, TURN_ACTIONS, TurnPhase } from './turn-state';
@@ -21,8 +26,17 @@ export interface SpendLimits {
   readonly now: SpendTime;
 }
 
+/** What a spend reads to be applied: the resource limits, the time, and the effects the content has, for a form it puts on the character. */
+export type SpendEffects = ResourceLimits & SpendLimits & { readonly effects: EffectContent };
+
 /** The part of a play state a spend reads and writes: the turn it takes from, the log, and the uses a frequency touches. */
-export type SpendPlay = ResourcePlay & { readonly turn: TurnState; readonly spendLog: SpendLog };
+export type SpendPlay = ResourcePlay & {
+  readonly turn: TurnState;
+  readonly spendLog: SpendLog;
+  readonly activeSpells: ReadonlyArray<ActiveSpell>;
+  readonly effects: ReadonlyArray<ActiveEffect>;
+  readonly hp: ShiftPlay['hp'];
+};
 
 /** Whether `command` spends from the turn or takes a spend back. */
 export function isSpendCommand<Command extends { readonly field: unknown }>(
@@ -44,10 +58,13 @@ interface Draw {
 function drawn(turn: TurnState, count: SpendCount): Draw | undefined {
   const ordinary = ActionCount.parse(Math.min(count, turn.actions));
   const short = count - ordinary;
+
   if (short === 0) {
     return { ordinary, quickened: NO_QUICKENED };
   }
+
   const usable = turn.quickened === ONE_QUICKENED && turn.quickenedFor === undefined;
+
   return usable && short === ONE_QUICKENED ? { ordinary, quickened: ONE_QUICKENED } : undefined;
 }
 
@@ -61,12 +78,15 @@ function costProblem(turn: TurnState, cost: SpendCost): SpendProblem | undefined
   if (cost.kind === SpendKind.Reaction) {
     return tracked(turn) && turn.reactionUsed ? SpendProblem.ReactionSpent : undefined;
   }
+
   if (cost.kind !== SpendKind.Actions || !tracked(turn)) {
     return undefined;
   }
+
   if (turn.phase === TurnPhase.OffTurn) {
     return SpendProblem.OffTurn;
   }
+
   return drawn(turn, cost.count) === undefined ? SpendProblem.TooFewActions : undefined;
 }
 
@@ -76,19 +96,31 @@ export function turnAllows(turn: TurnState, cost: SpendCost): boolean {
 }
 
 /** Why `request` can't be spent from `play`'s turn, or undefined when it can. */
-function requestProblem({ turn, spendLog }: SpendPlay, request: SpendRequest): SpendProblem | undefined {
+function requestProblem(play: SpendPlay, request: SpendRequest): SpendProblem | undefined {
+  const { turn, spendLog } = play;
+
   if (spendLog.some(({ id }) => id === request.id)) {
     return SpendProblem.AlreadySpent;
   }
+
+  if (request.apply !== undefined && request.shift !== undefined) {
+    return SpendProblem.ShiftNotAllowed;
+  }
+
   if (paysTwice(request)) {
     return SpendProblem.PaymentConflict;
   }
-  return costProblem(turn, request.cost);
+
+  return spellRefusal(play, request) ?? shiftRefusal(play, request) ?? costProblem(turn, request.cost);
 }
 
-/** Why the spend `entry` can't be taken back: its actions came out of a turn that is over. */
-function entryProblem({ turn }: SpendPlay, { cost }: SpendEntry): SpendProblem | undefined {
-  return cost.kind === SpendKind.Actions && turn.phase === TurnPhase.OffTurn ? SpendProblem.OffTurn : undefined;
+/** Why the spend `entry` can't be taken back: its actions came out of a turn that is over, or its dismissed spell has no room to return, or the effect it shifted is gone. */
+function entryProblem(play: SpendPlay, entry: SpendEntry): SpendProblem | undefined {
+  if (entry.cost.kind === SpendKind.Actions && play.turn.phase === TurnPhase.OffTurn) {
+    return SpendProblem.OffTurn;
+  }
+
+  return spellUndoRefusal(play, entry) ?? shiftUndoRefusal(play, entry);
 }
 
 /** Whether a spend that records a staff cast also expends a slot or a Focus Point, which the staff already pays for. */
@@ -104,18 +136,24 @@ export function spendRefusal(
 ): SpendProblem | undefined {
   if (command.field === SpendCommandField.UndoSpend) {
     const entry = play.spendLog.find(({ id }) => id === command.id);
+
     return entry === undefined ? SpendProblem.NotSpent : entryProblem(play, entry);
   }
+
   const { use, slot, focus } = command;
+
   if (use !== undefined && heldCount({ spent: play.resources.uses, maxima: counted.uses, key: use }) === NONE) {
     return SpendProblem.NoUseLeft;
   }
+
   if (slot !== undefined && heldCount({ spent: play.resources.slots, maxima: counted.slots, key: slot }) === NONE) {
     return SpendProblem.NoSlotLeft;
   }
+
   if (focus === true && heldIn({ spent: play.resources, maxima: points }, Resource.FocusPoints) === NONE) {
     return SpendProblem.NoFocusLeft;
   }
+
   return requestProblem(play, command);
 }
 
@@ -150,6 +188,7 @@ interface FocusChange {
 /** `play` after the Focus Point of `change` is spent or regained, when there is one. */
 function withFocus(play: SpendPlay, { focus, field }: FocusChange, limits: ResourceLimits): SpendPlay {
   const command = { field, resource: Resource.FocusPoints, amount: ONE_POINT };
+
   return focus === true ? { ...play, ...applyResourceCommand(play, command, limits) } : play;
 }
 
@@ -172,7 +211,9 @@ export function spentStaffOf(play: Pick<SpendPlay, 'spendLog'>, command: SpendCo
   if (command.field === SpendCommandField.SpendAction) {
     return command.staff === undefined ? undefined : { field: StaffCommandField.CastStaff, ...command.staff };
   }
+
   const { staff } = play.spendLog.find(({ id }) => id === command.id) ?? {};
+
   return staff === undefined ? undefined : { field: StaffCommandField.UncastStaff, ...staff };
 }
 
@@ -185,18 +226,24 @@ interface Taken {
 /** `turn` after `request` took its cost. */
 function spentFrom(turn: TurnState, { cost }: SpendRequest): Taken {
   const untouched: Taken = { turn, quickened: NO_QUICKENED };
+
   if (!tracked(turn)) {
     return untouched;
   }
+
   if (cost.kind === SpendKind.Reaction) {
     return { turn: { ...turn, reactionUsed: true }, quickened: NO_QUICKENED };
   }
+
   const draw = cost.kind === SpendKind.Actions ? drawn(turn, cost.count) : undefined;
+
   if (draw === undefined) {
     return untouched;
   }
+
   const actions = ActionCount.parse(turn.actions - draw.ordinary);
   const quickened = QuickenedAction.parse(turn.quickened - draw.quickened);
+
   return { turn: { ...turn, actions, quickened }, quickened: draw.quickened };
 }
 
@@ -205,10 +252,13 @@ function refundedTo(turn: TurnState, { cost, quickened }: SpendEntry): TurnState
   if (!tracked(turn) || cost.kind === SpendKind.Free) {
     return turn;
   }
+
   if (cost.kind === SpendKind.Reaction) {
     return { ...turn, reactionUsed: false };
   }
+
   const actions = ActionCount.parse(Math.min(turn.actions + cost.count - quickened, TURN_ACTIONS));
+
   return { ...turn, actions, quickened: QuickenedAction.parse(Math.min(turn.quickened + quickened, ONE_QUICKENED)) };
 }
 
@@ -223,22 +273,49 @@ function undone(play: SpendPlay, entry: SpendEntry, limits: ResourceLimits): Spe
   const slotted = withSlot(given, { slot: entry.slot, field: ResourceCommandField.RefundSlot }, limits);
   const focused = withFocus(slotted, { focus: entry.focus, field: ResourceCommandField.RegainResource }, limits);
   const refunded = withUse(focused, { use: entry.use, field: ResourceCommandField.RefundUse }, limits);
+  const { effects, temp } = shiftUndone(play, entry);
+
   return {
     ...refunded,
     turn: withAttack(refundedTo(play.turn, entry), entry, -1),
     spendLog: spendUndone(play.spendLog, entry.id),
+    activeSpells: spellUndone(play, entry),
+    effects,
+    hp: { ...play.hp, temp },
   };
 }
 
 /** `play` after `request` is taken from the turn and logged, with its frequency use spent. */
-function spent(play: SpendPlay, request: SpendRequest, limits: ResourceLimits & SpendLimits): SpendPlay {
+function spent(play: SpendPlay, request: SpendRequest, limits: SpendEffects): SpendPlay {
   const taken = spentFrom(play.turn, request);
   const paid = withStaff(play, { staff: request.staff, field: StaffCommandField.CastStaff }, limits);
   const slotted = withSlot(paid, { slot: request.slot, field: ResourceCommandField.SpendSlot }, limits);
   const focused = withFocus(slotted, { focus: request.focus, field: ResourceCommandField.SpendResource }, limits);
   const used = withUse(focused, { use: request.use, field: ResourceCommandField.SpendUse }, limits);
-  const entry: SpendEntry = { ...request, at: limits.now, quickened: taken.quickened };
-  return { ...used, turn: withAttack(taken.turn, request, 1), spendLog: spendLogged(play.spendLog, entry) };
+  const { activeSpells, dismissed } = spellSpent(play, request);
+  const { effects, temp, shifted } = shiftSpent(play, request);
+
+  const undoDismissed = dismissed === undefined ? undefined : { dismissed };
+  const undoShifted = shifted === undefined ? undefined : { shifted };
+
+  const entry: SpendEntry = {
+    ...request,
+    at: limits.now,
+    quickened: taken.quickened,
+    ...undoDismissed,
+    ...undoShifted,
+  };
+
+  const logged: SpendPlay = {
+    ...used,
+    turn: withAttack(taken.turn, request, 1),
+    spendLog: spendLogged(play.spendLog, entry),
+    activeSpells,
+    effects,
+    hp: { ...play.hp, temp },
+  };
+
+  return formApplied(logged, request, limits.effects);
 }
 
 /**
@@ -246,18 +323,18 @@ function spent(play: SpendPlay, request: SpendRequest, limits: ResourceLimits & 
  * with what it took, and the use, given back. A command the turn refuses leaves `play` as it was, so the edit is never
  * partly applied. Out of an encounter nothing is counted, so a spend only logs.
  */
-export function applySpendCommand(
-  play: SpendPlay,
-  command: SpendCommand,
-  limits: ResourceLimits & SpendLimits,
-): SpendPlay {
+export function applySpendCommand(play: SpendPlay, command: SpendCommand, limits: SpendEffects): SpendPlay {
   if (spendRefusal(play, command, limits) !== undefined) {
     return play;
   }
+
   if (command.field === SpendCommandField.SpendAction) {
     const { field: _field, ...request } = command;
+
     return spent(play, request, limits);
   }
+
   const entry = play.spendLog.find(({ id }) => id === command.id);
+
   return entry === undefined ? play : undone(play, entry, limits);
 }

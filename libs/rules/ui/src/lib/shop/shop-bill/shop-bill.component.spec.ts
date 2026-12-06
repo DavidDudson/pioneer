@@ -8,8 +8,8 @@ import type { CoinCount } from '../shop-offer';
 import { ShopBill } from './shop-bill.component';
 
 interface BillInputs {
-  readonly cost: readonly CoinCount[];
-  readonly coins: readonly CoinCount[];
+  readonly cost: ReadonlyArray<CoinCount>;
+  readonly coins: ReadonlyArray<CoinCount>;
   readonly affordable: boolean;
   readonly subject?: ShopBillFor;
 }
@@ -21,17 +21,22 @@ async function render({ cost, coins, affordable, subject }: BillInputs): Promise
   fixture.componentRef.setInput('coins', coins);
   fixture.componentRef.setInput('affordable', affordable);
   fixture.componentRef.setInput('reasonId', 'why');
+
   if (subject !== undefined) {
     fixture.componentRef.setInput('subject', subject);
   }
+
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** Each row's value, after its term. */
-const lines = (host: HTMLElement): string[] =>
+const lines = (host: HTMLElement): Array<string> =>
   [...host.querySelectorAll('fr-description-item')].map((item) => {
     const value = item.querySelector('fr-text')?.textContent.trim() ?? '';
+
     return `${item.textContent.replace(value, '').trim()}: ${value}`;
   });
 
@@ -48,6 +53,7 @@ describe(ShopBill, () => {
       ],
       affordable: true,
     });
+
     expect(lines(host)).toStrictEqual(['Cost: 1 gp 5 sp', 'Your coins: 1 pp 7 cp']);
     expect(host.querySelector('#why')).toBeNull();
   });
@@ -69,6 +75,7 @@ describe(ShopBill, () => {
       affordable: false,
       subject: ShopBillFor.Kit,
     });
+
     expect(host.querySelector('#why')?.textContent).toContain("Your coins don't cover the kit's price.");
   });
 });

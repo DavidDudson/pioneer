@@ -1,20 +1,24 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucidePackage } from '@lucide/angular';
 import {
   AsyncData,
   AsyncPending,
   AsyncRegion,
+  Card,
+  CardContent,
+  CardFooter,
   EmptyState,
-  Heading,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  ItemActions,
+  ItemContent,
   List,
   ListItem,
   Skeleton,
   Stack,
-  Surface,
-  Text,
 } from '@pioneer/frontier';
 import type { ContentPackId } from '@pioneer/rules/sdk';
+import { Package } from 'lucide';
 
 import { HomebrewStore } from '../../data/homebrew-store';
 import { PackDependencyActions } from './pack-dependency-actions.component';
@@ -33,16 +37,20 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncData,
     AsyncPending,
     AsyncRegion,
+    Card,
+    CardContent,
+    CardFooter,
     EmptyState,
-    Heading,
+    EmptyStateMedia,
+    EmptyStateTitle,
+    ItemActions,
+    ItemContent,
     List,
     ListItem,
     PackDependencyActions,
     PackDependencyAdder,
     Skeleton,
     Stack,
-    Surface,
-    Text,
     TranslocoPipe,
   ],
   templateUrl: './pack-dependencies.component.html',
@@ -54,5 +62,12 @@ export class PackDependenciesPanel {
 
   protected readonly store = inject(HomebrewStore);
   protected readonly placeholders = PLACEHOLDERS;
-  protected readonly emptyIcon = LucidePackage;
+  protected readonly emptyIcon = Package;
+
+  /** The loaded result, only when the viewer can edit: the adder reads its offers. */
+  protected readonly adding = computed(() => {
+    const result = this.store.dependencies.data();
+
+    return result?.editable === true ? result : undefined;
+  });
 }

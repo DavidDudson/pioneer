@@ -6,9 +6,10 @@ import type * as z from 'zod';
 import type { FoundryLinks } from './enricher-context';
 import type { EntryReferences } from './entry-references';
 import type { FoundryDocument } from './foundry-document';
-import type { FoundryPack } from './foundry-release';
+import type { FoundryLang, FoundryPack } from './foundry-release';
 import type { ImportedEnvelope } from './imported-envelope';
 import type { ArchetypeLink } from './translate-archetype';
+import type { Fields } from './translate-choice-reads';
 import type { FoundrySenses } from './translate-senses';
 
 /** What a kind translator could not carry over from a document, reported against its entry. */
@@ -22,9 +23,18 @@ export const KindDataGapReason = {
   NeedsRichText: 'needs-rich-text',
   /** A UUID or slug naming none of the selected documents (references to other packs do not resolve yet). */
   UnresolvedReference: 'unresolved-reference',
+  /** A scroll, wand or rune-etched weapon a creature carries by name: built from a base and a spell, so no entry has it. */
+  GeneratedItem: 'generated-item',
+  /** An item or spell copied from a book whose pack is not registered (a legacy or unimported book): the gap names it. */
+  UnregisteredBook: 'unregistered-book',
+  /** An item the creature's own stat block made, with no compendium source, or copied from another creature: no entry exists for it. */
+  CustomItem: 'custom-item',
+  /** A dedication feat no archetype entry names as its own, so the dedication lock (#467) never applies to it. */
+  MissingArchetype: 'missing-archetype',
   /** The data as translated fails the kind's schema; the entry has no data. */
   InvalidData: 'invalid-data',
 } as const;
+
 export type KindDataGapReason = ValueOf<typeof KindDataGapReason>;
 
 export interface GapFields {
@@ -41,7 +51,7 @@ export interface KindDataGap extends GapFields {
 /** One entry's gaps, collected while its data is built. */
 export interface GapLog {
   readonly entry: ContentId;
-  readonly gaps: KindDataGap[];
+  readonly gaps: Array<KindDataGap>;
 }
 
 /**
@@ -55,11 +65,13 @@ export interface KindInput {
   readonly envelope: ImportedEnvelope;
   readonly references: EntryReferences;
   readonly log: GapLog;
-  readonly rules: RuleElement[];
+  readonly rules: Array<RuleElement>;
   /** The archetypes whose journal pages link each feat (`importArchetypes`). */
-  readonly archetypes: ReadonlyMap<ContentId, readonly ArchetypeLink[]>;
+  readonly archetypes: ReadonlyMap<ContentId, ReadonlyArray<ArchetypeLink>>;
   /** What each Foundry sense fixes; without it a feat's senses keep the acuity and range they give. */
   readonly senses?: FoundrySenses;
+  /** Foundry's English lang table, for the `@Localize` text of an embedded item; without it keys stay unresolved. */
+  readonly lang?: FoundryLang;
   /** What links in rich text fields resolve against (`foundryLinks`); without them every link stays text. */
   readonly links?: FoundryLinks;
 }
@@ -72,7 +84,7 @@ export function report(log: GapLog, gap: GapFields): void {
  * `system` fields every kind reads elsewhere: the envelope's, Foundry's migration stamp, and the description, which
  * the rich text stories translate.
  */
-export const ENVELOPE_FIELDS: readonly string[] = [
+export const ENVELOPE_FIELDS: ReadonlyArray<string> = [
   'description',
   'publication',
   'rules',
@@ -87,9 +99,11 @@ export function isSet(value: unknown): boolean {
   if (Array.isArray(value)) {
     return value.length > 0;
   }
+
   if (typeof value === 'object' && value !== null) {
     return Object.values(value).some((each) => isSet(each));
   }
+
   return value !== null && value !== undefined && value !== false && value !== '';
 }
 
@@ -106,8 +120,14 @@ function reportUnmapped(system: Readonly<Record<string, unknown>>, handled: Read
  * Adds a rule element a kind's field stands for (a class's starting proficiency), once it parses; one that does
  * not is reported against `field`, so a mapping bug never drops it silently.
  */
-export function addRule({ rules, log }: KindInput, field: string, raw: object): void {
+/** A rule element as a translator builds it, before it parses: only the key is named, so a draft of any kind fits. */
+export interface RuleDraft {
+  readonly key?: unknown;
+}
+
+export function addRule({ rules, log }: KindInput, field: string, raw: Fields | RuleDraft): void {
   const element = RuleElement.safeParse(raw);
+
   if (element.success) {
     rules.push(element.data);
   } else {
@@ -132,8 +152,10 @@ export function parsedWith<Data>({ schema, fields, build }: KindBuilder<Data>, i
   reportUnmapped(input.document.system, fields, input.log);
   const data = build(input);
   const parsed = data === undefined ? undefined : schema.safeParse(data);
+
   if (parsed?.success === false) {
     report(input.log, { reason: KindDataGapReason.InvalidData, field: issuePath(parsed.error), raw: data });
   }
+
   return parsed?.success === true ? parsed.data : undefined;
 }

@@ -12,7 +12,7 @@ import { TranslocoService } from '@jsverse/transloco';
 
 import { injectAsyncAction } from '../../async/async-action';
 import { AsyncIndicator } from '../../async/async-indicator/async-indicator.component';
-import { Message } from '../../feedback/message/message.component';
+import { Alert } from '../../feedback/alert/alert.component';
 import { AsyncForm } from '../../forms/async-form/async-form.component';
 import { uniqueId } from '../../ids';
 import { Stack } from '../../layout/stack/stack.component';
@@ -21,7 +21,7 @@ import { Button, ButtonType, ButtonVariant } from '../button/button.component';
 
 /**
  * A button that runs an async action and shows its state in place:
- * spinner while pending (presses ignored), a tick on success, then back to
+ * a turning border while pending (presses ignored), a green flash on success, a red one on failure, then back to
  * rest; a failure shows its message inline under the button.
  *
  * Standalone, pass `[action]`. As `type="submit"` inside `fr-async-form`, it
@@ -40,13 +40,13 @@ import { Button, ButtonType, ButtonVariant } from '../button/button.component';
  */
 @Component({
   selector: 'fr-async-button',
-  imports: [AsyncIndicator, Button, Message, Stack],
+  imports: [AsyncIndicator, Button, Alert, Stack],
   templateUrl: './async-button.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block', '(focusout)': 'standDown()', '(keydown.escape)': 'standDown()' },
 })
-export class AsyncButton {
-  public readonly action = input<() => Promise<unknown>>(async () => undefined);
+export class AsyncButton<TResult = void> {
+  public readonly action = input<(() => Promise<TResult>) | undefined>(undefined);
   public readonly variant = input<ButtonVariant>(ButtonVariant.Secondary);
   public readonly size = input<Size>(Size.Md);
   public readonly type = input<ButtonType>(ButtonType.Button);
@@ -61,17 +61,22 @@ export class AsyncButton {
   /** Ask before acting: the label shown after the first press, which a second press confirms. */
   public readonly confirmLabel = input<string | undefined>(undefined);
   /** Defaults to a generic "Something went wrong" in the viewer's locale. */
-  public readonly describeError = input<((error: unknown) => string) | undefined>(undefined);
+  public readonly describeError = input<((error: Error) => string) | undefined>(undefined);
   public readonly succeeded = output();
 
   readonly #i18n = inject(TranslocoService);
   readonly #form = inject(AsyncForm, { optional: true }) ?? undefined;
-  readonly #own = injectAsyncAction(() => this.action(), {
-    describeError: (error) => this.describeError()?.(error) ?? this.#i18n.translate('frontier.async.actionFailed'),
-    onSuccess: () => {
-      this.succeeded.emit();
+  readonly #own = injectAsyncAction(
+    () => async (): Promise<void> => {
+      await this.action()?.();
     },
-  });
+    {
+      describeError: (error) => this.describeError()?.(error) ?? this.#i18n.translate('frontier.async.actionFailed'),
+      onSuccess: () => {
+        this.succeeded.emit();
+      },
+    },
+  );
 
   /** A submit button reflects its form; anything else runs its own action. */
   protected readonly state = computed(() =>
@@ -83,6 +88,7 @@ export class AsyncButton {
     const ids = [this.describedBy(), this.state().isError() ? this.errorId : undefined].filter(
       (id) => id !== undefined,
     );
+
     return ids.length === 0 ? undefined : ids.join(' ');
   });
   /** Pressed once with a `confirmLabel`, waiting for the press that confirms. */
@@ -93,10 +99,13 @@ export class AsyncButton {
     if (this.type() === ButtonType.Submit) {
       return;
     }
+
     if (this.confirmLabel() !== undefined && !this.asking()) {
       this.asking.set(true);
+
       return;
     }
+
     this.asking.set(false);
     this.#own.run();
   }

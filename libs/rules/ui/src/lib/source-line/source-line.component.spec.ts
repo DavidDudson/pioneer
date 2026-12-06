@@ -15,11 +15,11 @@ const AON_HUMAN = 'https://2e.aonprd.com/Ancestries.aspx?ID=64';
 
 interface Rendered {
   readonly line: HTMLElement;
-  readonly links: readonly HTMLAnchorElement[];
+  readonly links: ReadonlyArray<HTMLAnchorElement>;
 }
 
 async function render(
-  sources: readonly unknown[],
+  sources: ReadonlyArray<unknown>,
   names: { readonly authors?: ReadonlyMap<UserIdType, string>; readonly packs?: ReadonlyMap<PackId, string> } = {},
 ): Promise<Rendered> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
@@ -28,18 +28,24 @@ async function render(
     'sources',
     sources.map((source) => SourceRef.parse(source)),
   );
+
   if (names.authors !== undefined) {
     fixture.componentRef.setInput('authorNames', names.authors);
   }
+
   if (names.packs !== undefined) {
     fixture.componentRef.setInput('packNames', names.packs);
   }
+
   await fixture.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = fixture.nativeElement as HTMLElement;
   const line = host.querySelector('p');
+
   if (line === null) {
     throw new Error('pio-source-line rendered no <p>');
   }
+
   return { line, links: [...line.querySelectorAll('a')] };
 }
 
@@ -120,6 +126,7 @@ describe(SourceLineView, () => {
 
     it('links the pack name when the source has a URL', async () => {
       const url = 'https://example.com/lost-lands';
+
       const { line, links } = await render([{ kind: 'homebrew', pack: PACK, author: AUTHOR, url }], {
         packs: new Map([[PACK, 'The Lost Lands']]),
       });
@@ -150,6 +157,7 @@ describe(SourceLineView, () => {
       fixture.componentRef.setInput('sources', [SourceRef.parse({ kind: 'homebrew', pack: PACK, author: AUTHOR })]);
       await fixture.whenStable();
 
+      // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
       expect((fixture.nativeElement as HTMLElement).textContent.trim()).toBe('The Lost Lands by Ezren');
     });
   });

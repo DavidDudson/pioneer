@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   chooseSchema,
-  secondTextArea,
   openPlayground,
   pageText,
   present,
+  secondTextArea,
   typeInto,
   typeJson,
 } from './playground-harness';
@@ -41,8 +41,12 @@ describe('RulesPlaygroundPage', () => {
 
     const textarea = present(harness.routeNativeElement?.querySelector('textarea'));
     const describedBy = present(textarea.getAttribute('aria-describedby'));
-    const description = present(document.querySelector(`#${CSS.escape(describedBy)}`));
-    expect(description.textContent).toContain('2 problems, listed under Result.');
+    const descriptions = describedBy.split(' ').map((id) => present(document.querySelector(`#${CSS.escape(id)}`)));
+
+    expect(descriptions.map((description) => description.textContent).join(' ')).toContain(
+      '2 problems, listed under Result.',
+    );
+
     expect(textarea.getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -102,9 +106,11 @@ describe('RulesPlaygroundPage', () => {
     const harness = await openPlayground();
     await chooseSchema(harness, 'Formula');
     const formula = present(harness.routeNativeElement?.querySelector<HTMLInputElement>('input:not([type="number"])'));
+
     const proficiency = present(
       [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')][1],
     );
+
     await typeInto(harness, proficiency, '');
 
     await typeInto(harness, formula, '10 + @attr.dex.capped + @prof.ac *');

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { assert, integer, property } from 'fast-check';
 
-import { InvestedCount, Hands } from './item-carry';
+import { Hands, InvestedCount } from './item-carry';
 import { CORE_RULE_LIMITS, RuleLimitsSchema } from './rule-limits';
 import { inventoryViolations, RuleBreak } from './rule-violations';
 import { inventory, itemFixtureContent, runeFixtureContent } from './testing';
@@ -49,14 +49,18 @@ describe('inventoryViolations (properties)', () => {
     assert(
       property(inventory, investedMax, handsMax, (stock, invested, hands) => {
         const tight = RuleLimitsSchema.parse({ ...CORE_RULE_LIMITS, investedMax: invested, handsMax: hands });
+
         const loose = RuleLimitsSchema.parse({
           ...tight,
           investedMax: invested + SPARE,
           handsMax: hands + SPARE,
         });
+
         const keys = (limits: typeof tight): Set<string> =>
           new Set(inventoryViolations(stock, content, limits).map((each) => `${each.rule}:${each.item}`));
+
         const before = keys(tight);
+
         for (const key of keys(loose)) {
           expect(before.has(key)).toBe(true);
         }

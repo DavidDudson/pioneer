@@ -331,7 +331,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": "@item.value * 5",
+        "type": "regeneration"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-effects.Item.QigGoOYUG7BHuvE4"
     },
@@ -380,6 +386,11 @@
         "type": "circumstance",
         "value": -2,
         "predicate": ["option:asmodeus-follower"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["unholy"],
+        "value": 15
       }
     ],
     "externalIds": {

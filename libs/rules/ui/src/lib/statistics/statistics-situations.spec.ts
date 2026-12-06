@@ -4,7 +4,7 @@ import type { Selector } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { ENTRY_NAMES } from '../testing/breakdown-fixtures';
-import { CLAIMABLE_STATISTICS, claimable, FOOTING_RULE } from '../testing/conditional-fixtures';
+import { claimable, CLAIMABLE_STATISTICS, FOOTING_RULE } from '../testing/conditional-fixtures';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
 import { STATISTIC_ROLLER } from './statistic-roller';
 import type { StatisticRoller } from './statistic-roller';
@@ -15,6 +15,7 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -28,7 +29,7 @@ interface Claim {
   readonly on: boolean;
 }
 
-function claimingRoller(claims: Claim[]): StatisticRoller {
+function claimingRoller(claims: Array<Claim>): StatisticRoller {
   return {
     roll: () => undefined,
     claim: (selector, rule, on) => {
@@ -38,7 +39,7 @@ function claimingRoller(claims: Claim[]): StatisticRoller {
 }
 
 async function renderClaiming(
-  statistics: readonly NamedStatistic[],
+  statistics: ReadonlyArray<NamedStatistic>,
   roller: StatisticRoller | undefined,
 ): Promise<HTMLElement> {
   const rolling = roller === undefined ? [] : [{ provide: STATISTIC_ROLLER, useValue: roller }];
@@ -47,6 +48,8 @@ async function renderClaiming(
   fixture.componentRef.setInput('statistics', statistics);
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
@@ -56,7 +59,7 @@ function toggleIn(host: HTMLElement): HTMLElement {
 
 describe('StatisticsView situations', () => {
   it('offers a conditional line as a toggle that claims its situation for that statistic', async () => {
-    const claims: Claim[] = [];
+    const claims: Array<Claim> = [];
     const host = await renderClaiming(claimable(false), claimingRoller(claims));
 
     const toggle = toggleIn(host);
@@ -69,7 +72,7 @@ describe('StatisticsView situations', () => {
   });
 
   it('shows a claimed situation pressed, and lets go of it when flipped back', async () => {
-    const claims: Claim[] = [];
+    const claims: Array<Claim> = [];
     const host = await renderClaiming(claimable(true), claimingRoller(claims));
 
     const toggle = toggleIn(host);

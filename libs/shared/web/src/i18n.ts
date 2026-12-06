@@ -7,12 +7,14 @@ import {
   provideAppInitializer,
 } from '@angular/core';
 import type { EnvironmentProviders } from '@angular/core';
-import { provideTransloco } from '@jsverse/transloco';
+import { provideTransloco, TRANSLOCO_TRANSPILER, TranslocoService } from '@jsverse/transloco';
 import type { Translation, TranslocoLoader } from '@jsverse/transloco';
-import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat';
-import { Locale, LocaleSchema, SOURCE_LOCALE } from '@pioneer/shared/kernel';
+import { Locale, SOURCE_LOCALE } from '@pioneer/shared/kernel';
 
+import { LazyIcuTranspiler } from './lazy-icu-transpiler';
 import { LocalePreferences } from './locale-preferences';
+import { loaderFor, PSEUDO_LOCALE, pseudoLocaleActivator } from './pseudo-locale-loader';
+import { rememberLoadedLanguages } from './remember-loaded-languages';
 
 /** How to fetch each locale's root messages. Keys are ICU MessageFormat strings. */
 export type LocaleMessages = Readonly<Record<Locale, () => Promise<Translation>>>;
@@ -22,13 +24,13 @@ const LOCALE_MESSAGES = new InjectionToken<LocaleMessages>('LOCALE_MESSAGES');
 @Injectable()
 class MessageLoader implements TranslocoLoader {
   readonly #messages = inject(LOCALE_MESSAGES);
+  readonly #icu = inject(LazyIcuTranspiler);
 
   public async getTranslation(lang: string): Promise<Translation> {
-    const locale = LocaleSchema.safeParse(lang);
-    if (!locale.success) {
-      throw new Error(`No messages for locale "${lang}"`);
-    }
-    return this.#messages[locale.data]();
+    // Messages are ICU strings: none may exist before the compiler that reads them.
+    const [translation] = await Promise.all([loaderFor(this.#messages, lang)(), this.#icu.load()]);
+
+    return translation;
   }
 }
 
@@ -41,7 +43,7 @@ export function provideI18n(messages: LocaleMessages): EnvironmentProviders {
     { provide: LOCALE_MESSAGES, useValue: messages },
     provideTransloco({
       config: {
-        availableLangs: Object.values(Locale),
+        availableLangs: isDevMode() ? [...Object.values(Locale), PSEUDO_LOCALE] : Object.values(Locale),
         defaultLang: SOURCE_LOCALE,
         fallbackLang: SOURCE_LOCALE,
         reRenderOnLangChange: true,
@@ -50,9 +52,16 @@ export function provideI18n(messages: LocaleMessages): EnvironmentProviders {
       },
       loader: MessageLoader,
     }),
-    provideTranslocoMessageformat(),
+    LazyIcuTranspiler,
+    { provide: TRANSLOCO_TRANSPILER, useExisting: LazyIcuTranspiler },
+    provideAppInitializer(() => {
+      rememberLoadedLanguages(inject(TranslocoService));
+    }),
     provideAppInitializer(async () => {
-      await inject(LocalePreferences).apply();
+      const preferences = inject(LocalePreferences);
+      const activatePseudoLocale = pseudoLocaleActivator();
+      await preferences.apply();
+      await activatePseudoLocale();
     }),
   ]);
 }

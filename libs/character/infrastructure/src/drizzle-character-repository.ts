@@ -1,39 +1,36 @@
 import { CharacterRepository } from '@pioneer/character/application';
 import type { CharacterAudit, PlayWrite } from '@pioneer/character/application';
-import { Character, decodeCharacterDocument, PlayStateId, PlayStateSchema } from '@pioneer/character/domain';
+import { CHARACTER_PAGE_SIZE, CharacterCount, PlayStateId } from '@pioneer/character/domain';
 import type {
+  Character,
+  CharacterFacetQuery,
   CharacterId,
   CharacterListQuery,
+  CharacterPage,
+  CharacterPageQuery,
   CharacterPlay,
   CharacterSort,
-  PlayState,
 } from '@pioneer/character/domain';
+import { FIRST_VERSION, newId, nextVersion, otherConditions, SortDirection } from '@pioneer/shared/kernel';
+import type { FacetPage, Temporal, UserId, Version } from '@pioneer/shared/kernel';
 import {
-  FIRST_VERSION,
-  newId,
-  nextVersion,
-  SortDirection,
-  Temporal,
-  VersionConflictError,
-} from '@pioneer/shared/kernel';
-import type { UserId, Version } from '@pioneer/shared/kernel';
-import { stampAudit } from '@pioneer/shared/server';
-import { and, asc, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+  applyFilters,
+  archiveRows,
+  facetCounts,
+  RequestMemo,
+  restoreRows,
+  stampAudit,
+  updateVersioned,
+} from '@pioneer/shared/server';
+import type { FilterColumn } from '@pioneer/shared/server';
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
+import { CHARACTER_FILTER_COLUMNS } from './character-filter-columns';
+import { toCharacter, toPlay, toRow } from './character-row';
 import { characterPlay, characters } from './character.table';
-
-type Row = typeof characters.$inferSelect;
-/** What a build save writes: never `archivedAt`, which only archive and restore touch. */
-type SavedRow = Omit<Row, 'archivedAt'>;
-type PlayRow = typeof characterPlay.$inferSelect;
-
-/** A character row with its play state, as every read joins them. */
-interface JoinedRow {
-  readonly character: Row;
-  readonly play: unknown;
-}
 
 /**
  * Exhaustive: adding a CharacterSort option without a column (and an index,
@@ -42,84 +39,117 @@ interface JoinedRow {
 const SORT_COLUMNS = {
   'created-at': characters.createdAt,
   name: characters.name,
-} as const satisfies Record<CharacterSort, unknown>;
+  level: characters.level,
+  'updated-at': characters.updatedAt,
+} as const satisfies Record<CharacterSort, AnyPgColumn>;
 
-/** Stored play state, read at the current shape: a field added since it was written takes its default. */
-function decodePlay(stored: unknown): PlayState {
-  // A missing row (a left join's null) reads as fresh play state.
-  const play = PlayStateSchema.safeParse(stored ?? {});
-  if (!play.success) {
-    throw new Error('Stored play state is invalid', { cause: play.error });
-  }
-  return play.data;
-}
-
-/** A character with its play state read into `document.play`; a row with none yet reads as fresh. */
-function toCharacter({ character: row, play }: JoinedRow): Character {
-  const document = decodeCharacterDocument(row.document);
-  return new Character({
-    document: { ...document, play: decodePlay(play) },
-    version: row.version,
-    createdAt: Temporal.Instant.from(row.createdAt),
-    updatedAt: Temporal.Instant.from(row.updatedAt),
-  });
-}
-
-/**
- * The row for `character`: its document at the current schema version without its play state, which is stored apart
- * (`character_play`), with the list columns copied from it.
- */
-function toRow(character: Character): SavedRow {
-  const { play: _apart, ...document } = character.document;
-  return {
-    id: document.id,
-    version: character.version,
-    ownerId: document.ownerId,
-    name: document.name,
-    level: document.level,
-    schemaVersion: document.schemaVersion,
-    document,
-    createdAt: character.createdAt.toString(),
-    updatedAt: character.updatedAt.toString(),
-  };
-}
-
-function toPlay(row: Pick<PlayRow, 'playRevision' | 'state'>): CharacterPlay {
-  return { revision: row.playRevision, play: decodePlay(row.state) };
-}
+const FILTER_COLUMNS = new Map<string, FilterColumn>(Object.entries(CHARACTER_FILTER_COLUMNS));
 
 export class DrizzleCharacterRepository extends CharacterRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
+  readonly #found = new RequestMemo<CharacterId, Character | undefined>();
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async listForOwner(ownerId: UserId, query: CharacterListQuery): Promise<readonly Character[]> {
+  public override async listForOwner(ownerId: UserId, query: CharacterListQuery): Promise<ReadonlyArray<Character>> {
     return this.#listFor(and(eq(characters.ownerId, ownerId), isNull(characters.archivedAt)), query);
+  }
+
+  public override async pageForOwner(ownerId: UserId, query: CharacterPageQuery): Promise<CharacterPage> {
+    const where = and(
+      eq(characters.ownerId, ownerId),
+      isNull(characters.archivedAt),
+      applyFilters(query.filters, CHARACTER_FILTER_COLUMNS),
+    );
+
+    const order = query.direction === SortDirection.Asc ? asc : desc;
+
+    const [rows, [counted]] = await Promise.all([
+      this.#db
+        .select({ character: characters, play: characterPlay.state })
+        .from(characters)
+        .leftJoin(characterPlay, eq(characterPlay.characterId, characters.id))
+        .where(where)
+        .orderBy(order(SORT_COLUMNS[query.sort]), order(characters.id))
+        .limit(CHARACTER_PAGE_SIZE)
+        .offset((query.page - 1) * CHARACTER_PAGE_SIZE),
+      this.#db.select({ total: count() }).from(characters).where(where),
+    ]);
+
+    return {
+      items: rows.map((row) => toCharacter(row)),
+      total: CharacterCount.parse(counted?.total ?? 0),
+      page: query.page,
+      pageSize: CHARACTER_PAGE_SIZE,
+    };
+  }
+
+  public override async facetsForOwner(ownerId: UserId, query: CharacterFacetQuery): Promise<FacetPage> {
+    const target = FILTER_COLUMNS.get(query.property);
+
+    if (target === undefined) {
+      throw new Error(`The character list has no property ${query.property}`);
+    }
+
+    const others = otherConditions(query.filters, query.property);
+
+    const where = and(
+      eq(characters.ownerId, ownerId),
+      isNull(characters.archivedAt),
+      applyFilters(others, CHARACTER_FILTER_COLUMNS),
+    );
+
+    return facetCounts(this.#db, { table: characters, column: target.column, where }, query);
   }
 
   public override async listArchivedForOwner(
     ownerId: UserId,
     query: CharacterListQuery,
-  ): Promise<readonly Character[]> {
+  ): Promise<ReadonlyArray<Character>> {
     return this.#listFor(and(eq(characters.ownerId, ownerId), isNotNull(characters.archivedAt)), query);
   }
 
-  async #listFor(where: SQL | undefined, query: CharacterListQuery): Promise<readonly Character[]> {
+  async #listFor(where: SQL | undefined, query: CharacterListQuery): Promise<ReadonlyArray<Character>> {
     const order = query.direction === SortDirection.Asc ? asc : desc;
+
     const rows = await this.#db
       .select({ character: characters, play: characterPlay.state })
       .from(characters)
       .leftJoin(characterPlay, eq(characterPlay.characterId, characters.id))
       .where(where)
       .orderBy(order(SORT_COLUMNS[query.sort]), order(characters.id));
+
     return rows.map((row) => toCharacter(row));
   }
 
   public override async findById(id: CharacterId): Promise<Character | undefined> {
-    return this.#findOne(and(eq(characters.id, id), isNull(characters.archivedAt)));
+    return this.#found.of(id, async () => this.#findOne(and(eq(characters.id, id), isNull(characters.archivedAt))));
+  }
+
+  public override async findOwner(id: CharacterId): Promise<UserId | undefined> {
+    const [row] = await this.#db
+      .select({ ownerId: characters.ownerId })
+      .from(characters)
+      .where(and(eq(characters.id, id), isNull(characters.archivedAt)));
+
+    return row?.ownerId;
+  }
+
+  public override async findByIds(ids: ReadonlyArray<CharacterId>): Promise<ReadonlyArray<Character>> {
+    if (ids.length === 0) {
+      return [];
+    }
+
+    const rows = await this.#db
+      .select({ character: characters, play: characterPlay.state })
+      .from(characters)
+      .leftJoin(characterPlay, eq(characterPlay.characterId, characters.id))
+      .where(and(inArray(characters.id, [...ids]), isNull(characters.archivedAt)));
+
+    return rows.map((row) => toCharacter(row));
   }
 
   public override async findArchivedById(id: CharacterId): Promise<Character | undefined> {
@@ -133,27 +163,27 @@ export class DrizzleCharacterRepository extends CharacterRepository {
       .leftJoin(characterPlay, eq(characterPlay.characterId, characters.id))
       .where(where)
       .limit(1);
+
     return row === undefined ? undefined : toCharacter(row);
   }
 
   public override async archive(id: CharacterId, now: Temporal.Instant, audit: CharacterAudit): Promise<void> {
-    await this.#setArchived(and(eq(characters.id, id), isNull(characters.archivedAt)), now.toString(), audit);
+    await this.#db.transaction(async (tx) => {
+      await stampAudit(tx, audit);
+      await archiveRows(tx, characters, { where: eq(characters.id, id), now });
+    });
   }
 
   public override async restore(id: CharacterId, audit: CharacterAudit): Promise<void> {
-    await this.#setArchived(and(eq(characters.id, id), isNotNull(characters.archivedAt)), sql`null`, audit);
-  }
-
-  /** Stamps or clears `archivedAt` on the rows `where` matches, with the audit context. Version and `updatedAt` stay: nothing about the build changed. */
-  async #setArchived(where: SQL | undefined, archivedAt: SQL | string, audit: CharacterAudit): Promise<void> {
     await this.#db.transaction(async (tx) => {
       await stampAudit(tx, audit);
-      await tx.update(characters).set({ archivedAt }).where(where);
+      await restoreRows(tx, characters, { where: eq(characters.id, id) });
     });
   }
 
   public override async insert(character: Character, audit: CharacterAudit): Promise<Character> {
     const stamp = character.createdAt.toString();
+
     const [row] = await this.#db.transaction(async (tx) => {
       await stampAudit(tx, audit);
       const inserted = await tx.insert(characters).values(toRow(character)).returning();
@@ -165,11 +195,14 @@ export class DrizzleCharacterRepository extends CharacterRepository {
         createdAt: stamp,
         updatedAt: stamp,
       });
+
       return inserted;
     });
+
     if (row === undefined) {
       throw new Error(`Insert of character ${character.id} returned no row`);
     }
+
     return toCharacter({ character: row, play: character.document.play });
   }
 
@@ -179,23 +212,26 @@ export class DrizzleCharacterRepository extends CharacterRepository {
     audit: CharacterAudit,
   ): Promise<Character> {
     const next = toRow(character.withVersion(nextVersion(expectedVersion)));
+
     const saved = await this.#db.transaction(async (tx) => {
       await stampAudit(tx, audit);
-      const [row] = await tx
-        .update(characters)
-        .set(next)
-        .where(and(eq(characters.id, character.id), eq(characters.version, expectedVersion)))
-        .returning();
+
+      const row = await updateVersioned(tx, characters, {
+        set: next,
+        where: and(eq(characters.id, character.id), eq(characters.version, expectedVersion)),
+        resource: 'Character',
+        id: character.id,
+      });
+
       const [play] = await tx
         .select({ state: characterPlay.state })
         .from(characterPlay)
         .where(eq(characterPlay.characterId, character.id))
         .limit(1);
-      return row === undefined ? undefined : { character: row, play: play?.state };
+
+      return { character: row, play: play?.state };
     });
-    if (saved === undefined) {
-      throw new VersionConflictError('Character', character.id);
-    }
+
     return toCharacter(saved);
   }
 
@@ -205,21 +241,22 @@ export class DrizzleCharacterRepository extends CharacterRepository {
       .from(characterPlay)
       .where(eq(characterPlay.characterId, id))
       .limit(1);
+
     return row === undefined ? undefined : toPlay(row);
   }
 
   public override async updatePlay({ id, play, expectedRevision, audit, now }: PlayWrite): Promise<CharacterPlay> {
-    const [row] = await this.#db.transaction(async (tx) => {
+    const row = await this.#db.transaction(async (tx) => {
       await stampAudit(tx, audit);
-      return tx
-        .update(characterPlay)
-        .set({ state: play, playRevision: nextVersion(expectedRevision), updatedAt: now.toString() })
-        .where(and(eq(characterPlay.characterId, id), eq(characterPlay.playRevision, expectedRevision)))
-        .returning({ playRevision: characterPlay.playRevision, state: characterPlay.state });
+
+      return updateVersioned(tx, characterPlay, {
+        set: { state: play, playRevision: nextVersion(expectedRevision), updatedAt: now.toString() },
+        where: and(eq(characterPlay.characterId, id), eq(characterPlay.playRevision, expectedRevision)),
+        resource: 'CharacterPlay',
+        id,
+      });
     });
-    if (row === undefined) {
-      throw new VersionConflictError('CharacterPlay', id);
-    }
+
     return toPlay(row);
   }
 
@@ -229,24 +266,24 @@ export class DrizzleCharacterRepository extends CharacterRepository {
     expectedVersion: Version,
   ): Promise<CharacterPlay> {
     const next = toRow(character.withVersion(nextVersion(expectedVersion)));
+
     return this.#db.transaction(async (tx) => {
       await stampAudit(tx, audit);
-      const [built] = await tx
-        .update(characters)
-        .set(next)
-        .where(and(eq(characters.id, id), eq(characters.version, expectedVersion)))
-        .returning({ id: characters.id });
-      if (built === undefined) {
-        throw new VersionConflictError('Character', id);
-      }
-      const [row] = await tx
-        .update(characterPlay)
-        .set({ state: play, playRevision: nextVersion(expectedRevision), updatedAt: now.toString() })
-        .where(and(eq(characterPlay.characterId, id), eq(characterPlay.playRevision, expectedRevision)))
-        .returning({ playRevision: characterPlay.playRevision, state: characterPlay.state });
-      if (row === undefined) {
-        throw new VersionConflictError('CharacterPlay', id);
-      }
+
+      await updateVersioned(tx, characters, {
+        set: next,
+        where: and(eq(characters.id, id), eq(characters.version, expectedVersion)),
+        resource: 'Character',
+        id,
+      });
+
+      const row = await updateVersioned(tx, characterPlay, {
+        set: { state: play, playRevision: nextVersion(expectedRevision), updatedAt: now.toString() },
+        where: and(eq(characterPlay.characterId, id), eq(characterPlay.playRevision, expectedRevision)),
+        resource: 'CharacterPlay',
+        id,
+      });
+
       return toPlay(row);
     });
   }

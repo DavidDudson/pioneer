@@ -1,18 +1,23 @@
-import { AncestryId, ChoiceValue } from '@pioneer/rules/sdk';
+import { AncestryId, ChoiceValue, ContentId } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, InstantCodec, Version } from '@pioneer/shared/kernel';
 import type { Temporal, UserId } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { CharacterDocumentSchema } from './character-document';
-import type { Build, CharacterDocument } from './character-document';
+import type { CharacterDocument } from './character-document';
 import { CURRENT_SCHEMA_VERSION } from './character-document-upgrades';
 import { CHARACTER_LEVEL_MIN, CharacterLevel } from './character-fields';
 import type { CharacterId, CharacterName } from './character-fields';
-import { CharacterPatchField, isInventoryPatch } from './character-patch';
-import type { CharacterPatch, InventoryPatch, SpellAccessPatch } from './character-patch';
-import { withProse } from './character-prose';
-import { ANCESTRY_SLOT } from './character-slots';
+import { CharacterPatchField, isDocumentPatch, isInventoryPatch } from './character-patch';
+import type { CharacterPatch, InventoryPatch } from './character-patch';
+import { ANCESTRY_SLOT, CLASS_SLOT } from './character-slots';
+import { withCoinEdit } from './coin-gifts';
+import { LedgerReason } from './coin-ledger';
+import { noteFor, reasonFor, withCoinLedger, withCoins, withOpeningEntry } from './coin-ledger-edits';
+import { withLoreEdit } from './custom-lore';
+import { withDocumentEdit } from './document-edits';
+import { withEarnedIncome } from './earn-income';
 import { equipmentChange } from './equipment-change';
 import { inventoryRefusal, moveItem, removeItem, renameItem, setItemQuantity } from './inventory';
 import type { Inventory, InventoryEdit } from './inventory';
@@ -20,7 +25,8 @@ import { withAddedItem, withAddedKit } from './item-purchase';
 import type { EditInputs } from './item-purchase';
 import { storableLimits } from './rule-limits';
 import type { RuleLimits } from './rule-limits';
-import { signatureKeyOf } from './signature-spells';
+import { withoutSelection, withSelection } from './slot-selection';
+import type { UnplacedPicks } from './unplaced-picks';
 
 /**
  * JSON shape of a character on the wire: its document at the current schema version, plus the row's version and
@@ -45,6 +51,14 @@ interface CharacterProps {
 /** The ancestry picked in the ancestry slot, or `undefined` while the slot is empty. */
 function ancestryOf(document: CharacterDocument): AncestryId | undefined {
   const picked = AncestryId.safeParse(document.build.choices[ANCESTRY_SLOT]);
+
+  return picked.success ? picked.data : undefined;
+}
+
+/** The class picked in the class slot, or `undefined` while the slot is empty. */
+function classOf(document: CharacterDocument): ContentId | undefined {
+  const picked = ContentId.safeParse(document.build.choices[CLASS_SLOT]);
+
   return picked.success ? picked.data : undefined;
 }
 
@@ -66,6 +80,7 @@ export class Character {
       }),
     encode: (character) => {
       const { schemaVersion: _current, ...document } = character.document;
+
       return {
         ...document,
         version: character.version,
@@ -82,6 +97,8 @@ export class Character {
   public readonly ownerId: UserId;
   public readonly name: CharacterName;
   public readonly ancestry: AncestryId | undefined;
+  /** The class picked in the class slot; copied to the row, as the ancestry is, so the list can filter by it. */
+  public readonly classId: ContentId | undefined;
   public readonly level: CharacterLevel;
   public readonly createdAt: Temporal.Instant;
   public readonly updatedAt: Temporal.Instant;
@@ -93,6 +110,7 @@ export class Character {
     this.ownerId = props.document.ownerId;
     this.name = props.document.name;
     this.ancestry = ancestryOf(props.document);
+    this.classId = classOf(props.document);
     this.level = props.document.level;
     this.createdAt = props.createdAt;
     this.updatedAt = props.updatedAt;
@@ -106,6 +124,8 @@ export class Character {
     readonly level?: CharacterLevel;
     readonly choices?: Readonly<Record<SlotKey, ChoiceValue>>;
     readonly inventory?: Inventory;
+    readonly unplaced?: UnplacedPicks | undefined;
+    readonly boons?: ReadonlyArray<ContentId> | undefined;
     readonly now: Temporal.Instant;
   }): Character {
     return new Character({
@@ -115,8 +135,12 @@ export class Character {
         ownerId: input.ownerId,
         name: input.name,
         level: input.level ?? CharacterLevel.parse(CHARACTER_LEVEL_MIN),
-        build: { choices: { ...input.choices, [ANCESTRY_SLOT]: ChoiceValue.parse(input.ancestry) } },
-        inventory: input.inventory,
+        build: {
+          choices: { ...input.choices, [ANCESTRY_SLOT]: ChoiceValue.parse(input.ancestry) },
+          boons: input.boons,
+          ...input.unplaced,
+        },
+        inventory: input.inventory === undefined ? undefined : withOpeningEntry(input.inventory),
       }),
       version: FIRST_VERSION,
       createdAt: input.now,
@@ -132,47 +156,75 @@ export class Character {
    * checks edits first.
    */
   public apply(patch: CharacterPatch, now: Temporal.Instant, inputs: EditInputs = {}): Character {
-    const { document } = { ...this.toProps(), ...this.#changes(patch, inputs) };
+    const { document } = { ...this.toProps(), ...this.#changes(patch, inputs, now) };
     const checked = CharacterDocumentSchema.safeParse(document);
+
     if (!checked.success) {
       throw new TypeError(`Edit ${patch.field} leaves the document invalid: ${z.prettifyError(checked.error)}`);
     }
-    return new Character({ ...this.toProps(), document, updatedAt: now });
+
+    return new Character({
+      ...this.toProps(),
+      document: withCoinLedger({
+        before: this.document,
+        after: document,
+        reason: reasonFor(patch),
+        note: noteFor(patch),
+        now,
+      }),
+      updatedAt: now,
+    });
   }
 
-  #changes(patch: CharacterPatch, inputs: EditInputs): Partial<CharacterProps> {
+  #changes(patch: CharacterPatch, inputs: EditInputs, now: Temporal.Instant): Partial<CharacterProps> {
     if (isInventoryPatch(patch)) {
       return this.#stockChanges(patch, inputs);
     }
+
+    if (isDocumentPatch(patch)) {
+      return { document: withDocumentEdit(this.document, patch, { inputs, now }) };
+    }
+
     switch (patch.field) {
       case CharacterPatchField.Name: {
         return { document: { ...this.document, name: patch.value } };
       }
+
       case CharacterPatchField.Level: {
         return { document: { ...this.document, level: patch.value } };
       }
+
       case CharacterPatchField.SelectSlot: {
-        return { document: this.#choose(patch.slot, patch.selection, inputs) };
+        return {
+          document: withLoreEdit(
+            withSelection(this.document, {
+              slot: patch.slot,
+              value: patch.selection,
+              countsAsSwap: inputs.countsAsSwap === true,
+            }),
+            patch,
+          ),
+        };
       }
+
       case CharacterPatchField.ClearSlot: {
-        return { document: this.#clear(patch.slot, inputs) };
+        return {
+          document: withLoreEdit(
+            withoutSelection(this.document, { slot: patch.slot, countsAsSwap: inputs.countsAsSwap === true }),
+          ),
+        };
       }
+
       case CharacterPatchField.CarryItem:
       case CharacterPatchField.InvestItem:
       case CharacterPatchField.SetItemBroken:
+      case CharacterPatchField.SetItemState:
       case CharacterPatchField.EtchRune:
       case CharacterPatchField.EraseRune:
       case CharacterPatchField.TransferRune: {
         return this.#stock(patch, (inventory) => equipmentChange(inventory, patch), inputs.limits);
       }
-      case CharacterPatchField.GrantSpellAccess:
-      case CharacterPatchField.RevokeSpellAccess: {
-        return this.#accessChanges(patch);
-      }
-      case CharacterPatchField.SetAppearance:
-      case CharacterPatchField.SetPersonality: {
-        return { document: withProse(this.document, patch) };
-      }
+
       default: {
         const unreachable: never = patch;
         throw new TypeError(`Unhandled character patch: ${JSON.stringify(unreachable)}`);
@@ -187,30 +239,42 @@ export class Character {
       case CharacterPatchField.BuyItem: {
         return this.#stock(patch, (inventory) => withAddedItem(inventory, patch, inputs), inputs.limits);
       }
+
       case CharacterPatchField.GiftKit:
       case CharacterPatchField.BuyKit: {
         return this.#stock(patch, (inventory) => withAddedKit(inventory, patch, inputs), inputs.limits);
       }
+
       case CharacterPatchField.RemoveItem: {
         return this.#stock(patch, (inventory) => removeItem(inventory, patch.id), inputs.limits);
       }
+
       case CharacterPatchField.SetItemQuantity: {
         return this.#stock(patch, (inventory) => setItemQuantity(inventory, patch.id, patch.quantity), inputs.limits);
       }
+
       case CharacterPatchField.MoveItem: {
         return this.#stock(patch, (inventory) => moveItem(inventory, patch.id, patch.container), inputs.limits);
       }
+
       case CharacterPatchField.RenameItem: {
         return this.#stock(patch, (inventory) => renameItem(inventory, patch.id, patch.name), inputs.limits);
       }
+
       case CharacterPatchField.SetCoins: {
-        return {
-          document: {
-            ...this.document,
-            inventory: { ...this.document.inventory, coins: patch.coins },
-          },
-        };
+        return { document: withCoins(this.document, patch.coins) };
       }
+
+      case CharacterPatchField.EarnIncome: {
+        return { document: withEarnedIncome(this.document, patch) };
+      }
+
+      case CharacterPatchField.GiftCoins:
+      case CharacterPatchField.TakeCoins:
+      case CharacterPatchField.SimplifyCoins: {
+        return { document: withCoinEdit(this.document, patch) };
+      }
+
       default: {
         const unreachable: never = patch;
         throw new TypeError(`Unhandled character patch: ${JSON.stringify(unreachable)}`);
@@ -225,9 +289,11 @@ export class Character {
     limits: RuleLimits | undefined,
   ): Partial<CharacterProps> {
     const refusal = inventoryRefusal(this.document.inventory, edit, storableLimits(limits));
+
     if (refusal !== undefined) {
       throw new TypeError(`Refused inventory edit: ${refusal.message.key}`);
     }
+
     return {
       document: {
         ...this.document,
@@ -236,55 +302,27 @@ export class Character {
     };
   }
 
-  /** The build's spell access with `patch.spell` added at the end unless listed, or taken out; a pick of a spell taken out stays (#478). */
-  #accessChanges(patch: SpellAccessPatch): Partial<CharacterProps> {
-    const { build } = this.document;
-    const listed = build.spellAccess.includes(patch.spell);
-    const granted = listed ? build.spellAccess : [...build.spellAccess, patch.spell];
-    const spellAccess =
-      patch.field === CharacterPatchField.GrantSpellAccess
-        ? granted
-        : build.spellAccess.filter((spell) => spell !== patch.spell);
-    return { document: { ...this.document, build: { ...build, spellAccess } } };
-  }
-
-  #choose(slot: SlotKey, value: ChoiceValue, inputs: EditInputs): CharacterDocument {
-    const { build } = this.document;
-    const choices: Record<SlotKey, ChoiceValue> = { ...build.choices, [slot]: value };
-    const old = build.choices[slot];
-    if (inputs.countsAsSwap !== true || old === undefined) {
-      return { ...this.document, build: { ...build, choices } };
-    }
-    const signature = signatureKeyOf(slot);
-    if (signature !== undefined && choices[signature] === old) {
-      choices[signature] = value;
-    }
-    return { ...this.document, build: { ...build, choices, repertoireSwaps: this.#swapped(slot) } };
-  }
-
-  /** The swaps with `slot` recorded at the character's level. */
-  #swapped(slot: SlotKey): Build['repertoireSwaps'] {
-    const { level, build } = this.document;
-    return [...build.repertoireSwaps.filter((each) => each.level !== level), { level, slot }];
-  }
-
-  /** The document without a selection for `slot`; every other pick, shown or hidden, stays. */
-  #clear(slot: SlotKey, inputs: EditInputs = {}): CharacterDocument {
-    const { build } = this.document;
-    const { [slot]: _cleared, ...choices } = build.choices;
-    const repertoireSwaps = inputs.countsAsSwap === true ? this.#swapped(slot) : build.repertoireSwaps;
-    return { ...this.document, build: { ...build, choices, repertoireSwaps } };
-  }
-
   public withVersion(version: Version): Character {
     return new Character({ ...this.toProps(), version });
   }
 
-  /** This character with `inventory` in place of its own, as a play edit that breaks or destroys an item leaves it. */
-  public withInventory(inventory: Inventory, now: Temporal.Instant): Character {
+  /**
+   * This character with `inventory` in place of its own, as a play edit that breaks or destroys an item leaves it. Any
+   * coins it moves are entered as a transfer between purses unless `reason` says otherwise.
+   */
+  public withInventory(
+    inventory: Inventory,
+    now: Temporal.Instant,
+    reason: LedgerReason = LedgerReason.Transfer,
+  ): Character {
     return new Character({
       ...this.toProps(),
-      document: { ...this.document, inventory },
+      document: withCoinLedger({
+        before: this.document,
+        after: { ...this.document, inventory },
+        reason,
+        now,
+      }),
       updatedAt: now,
     });
   }

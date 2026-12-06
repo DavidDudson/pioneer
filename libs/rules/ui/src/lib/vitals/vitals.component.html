@@ -1,25 +1,29 @@
-<fr-grid minItem="sm" gap="sm">
-  @if (tiles(); as shown) {
-    @for (tile of shown; track tile.key) {
-      <fr-surface padding="sm">
-        <fr-stack gap="3xs">
-          <pio-statistics [statistics]="tile.list" [entryNames]="entryNames()" />
-          <fr-stack direction="horizontal" gap="xs" align="center" wrap>
-            @if (tile.rank; as rank) {
-              <pio-proficiency-rank [rank]="rank" />
-            }
-            @if (tile.armor; as armor) {
-              <fr-text variant="caption" tone="muted">{{ armor }}</fr-text>
-            } @else if (tile.unarmored) {
-              <fr-text variant="caption" tone="muted">{{ Message.Unarmored | transloco }}</fr-text>
-            }
-          </fr-stack>
-        </fr-stack>
+<ng-template #cards>
+  @if (blocks(); as shown) {
+    @for (block of shown; track block.key) {
+      <fr-surface padding="xs">
+        @if (block.tile; as tile) {
+          <pio-statistics [statistics]="tile.list" [entryNames]="entryNames()" [originNames]="originNames()" />
+        } @else {
+          <pio-statistics
+            skillRows
+            [statistics]="block.rows"
+            [entryNames]="entryNames()"
+            [originNames]="originNames()"
+          />
+        }
       </fr-surface>
     }
   } @else {
     @for (tile of loadingTiles; track tile) {
-      <fr-surface padding="sm"><fr-skeleton width="md" /></fr-surface>
+      <fr-surface padding="xs"><fr-skeleton width="md" /></fr-surface>
     }
   }
-</fr-grid>
+</ng-template>
+@if (bare()) {
+  <ng-container [ngTemplateOutlet]="cards" />
+} @else {
+  <fr-grid minItem="md" gap="sm">
+    <ng-container [ngTemplateOutlet]="cards" />
+  </fr-grid>
+}

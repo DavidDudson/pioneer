@@ -1,0 +1,64 @@
+<fr-stack gap="none">
+  @if (regions().search) {
+    <pio-browser-toolbar
+      [kindOptions]="kindOptions()"
+      [fields]="fields()"
+      [list]="listShown()"
+      [columns]="columns()"
+      [viewOptions]="regions().table"
+      [(visible)]="visible"
+      [(state)]="state"
+      (fieldSearched)="fieldSearched.emit($event)"
+      (fieldMoreRequested)="fieldMoreRequested.emit($event)"
+    />
+  }
+  @if (showEntry()) {
+    <fr-stack>
+      @if (regions().list) {
+        <fr-stack direction="horizontal">
+          <fr-button (pressed)="back()">{{ Message.Back | transloco }}</fr-button>
+        </fr-stack>
+      }
+      <fr-async-region [errorMessage]="Message.EntryError | transloco">
+        <ng-template frAsyncPending>
+          <fr-stack gap="xs">
+            @for (row of loadingRows; track row) {
+              <fr-skeleton width="lg" />
+            }
+          </fr-stack>
+        </ng-template>
+        <ng-template let-shown [frAsyncData]="entry()">
+          <pio-content-entry-view
+            [card]="shown.card"
+            [stores]="shown.stores"
+            [untranslated]="shown.untranslated"
+            [full]="full()"
+            [headingLevel]="headingLevel()"
+          />
+        </ng-template>
+      </fr-async-region>
+    </fr-stack>
+  } @else if (regions().list) {
+    <fr-async-region [errorMessage]="listError() | transloco">
+      <ng-template frAsyncPending>
+        <fr-stack gap="xs">
+          @for (row of loadingRows; track row) {
+            <fr-skeleton width="lg" />
+          }
+        </fr-stack>
+      </ng-template>
+      <ng-template let-shown [frAsyncData]="list()">
+        <pio-browser-rows
+          [list]="shown"
+          [columns]="columns()"
+          [table]="regions().table"
+          [(sorting)]="sorting"
+          [(visible)]="visible"
+          [(density)]="density"
+          (more)="more.emit()"
+          (picked)="pick($event)"
+        />
+      </ng-template>
+    </fr-async-region>
+  }
+</fr-stack>

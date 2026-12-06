@@ -27,12 +27,20 @@ export interface UntranslatedEnricher {
   readonly enricher: string;
 }
 
+/** An enricher, part of one, or markup left out of a description on purpose, and why (`@Check[traits]`, `no-node`). */
+export interface DroppedEnricher {
+  readonly entry: ContentId;
+  /** `<what> <reason>`. */
+  readonly dropped: string;
+}
+
 export interface EntryDescriptions {
   readonly descriptions: ReadonlyMap<ContentId, RichText>;
-  readonly unknownMarkup: readonly UnknownMarkup[];
-  readonly untranslatedEnrichers: readonly UntranslatedEnricher[];
+  readonly unknownMarkup: ReadonlyArray<UnknownMarkup>;
+  readonly untranslatedEnrichers: ReadonlyArray<UntranslatedEnricher>;
+  readonly droppedEnrichers: ReadonlyArray<DroppedEnricher>;
   /** `@Localize` keys with no English text. */
-  readonly unresolvedText: readonly UnresolvedText[];
+  readonly unresolvedText: ReadonlyArray<UnresolvedText>;
 }
 
 /** What descriptions are translated with: the `lang` for `@Localize`, and the `known` entries of other packs by UUID. */
@@ -46,15 +54,18 @@ export interface DescriptionContext {
  * entries, the release's `documents` and the `known` entries of the other official packs by UUID.
  */
 export function describeEntries(
-  entries: readonly LinkedEntry[],
-  documents: readonly PackDocument[],
+  entries: ReadonlyArray<LinkedEntry>,
+  documents: ReadonlyArray<PackDocument>,
   { lang, known }: DescriptionContext,
 ): EntryDescriptions {
   const links = foundryLinks(documents, entries, known);
+
   const described = entries.map(({ source: { document }, id }) => {
     const html = expandLocalize(document.system.description?.value ?? '', lang, { item: document.name });
+
     return { id, translation: htmlToRichText(html.text, links), unresolved: html.unresolved };
   });
+
   return {
     descriptions: new Map(described.map(({ id, translation }) => [id, translation.richText])),
     unknownMarkup: described.flatMap(({ id, translation }) =>
@@ -62,6 +73,9 @@ export function describeEntries(
     ),
     untranslatedEnrichers: described.flatMap(({ id, translation }) =>
       translation.untranslatedEnrichers.map((enricher) => ({ entry: id, enricher })),
+    ),
+    droppedEnrichers: described.flatMap(({ id, translation }) =>
+      translation.dropped.map((dropped) => ({ entry: id, dropped })),
     ),
     unresolvedText: described.flatMap(({ id, unresolved }) => unresolved.map((each) => ({ entry: id, ...each }))),
   };

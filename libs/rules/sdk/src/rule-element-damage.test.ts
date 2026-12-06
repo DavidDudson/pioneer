@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { RuleElement } from './rule-element';
 
-const valid: object[] = [
+const valid: Array<object> = [
   {
     key: 'DamageDice',
     selectors: ['strike-damage'],
@@ -30,6 +30,7 @@ describe('DamageDice and DamageAlteration', () => {
 
   test('a damage type alteration can only override, and to a damage type', () => {
     const add = { key: 'DamageAlteration', selectors: ['x'], property: 'damage-type', mode: 'add', value: 'fire' };
+
     const unknown = {
       key: 'DamageAlteration',
       selectors: ['x'],

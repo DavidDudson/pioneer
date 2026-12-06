@@ -2,15 +2,32 @@ import { describe, expect, test } from 'bun:test';
 
 import { fieldIssues, ValidationMessage } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import type { JsonObject } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';
 const SLUG = 'spell:command';
 
+/** A spell as JSON. */
+interface SpellFixture {
+  readonly id: string;
+  readonly pack: string;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+  readonly data: JsonObject;
+}
+
 /** Command, a Player Core spell, with `targets` in place of its own. */
-function targeting(targets: object): object {
+function targeting(targets: JsonObject): SpellFixture {
   return {
     id: contentId(PackId.parse(PACK), EntrySlug.parse(SLUG)),
     pack: PACK,
@@ -34,8 +51,9 @@ function targeting(targets: object): object {
 }
 
 /** Each issue as `<path> <message key>`, sorted. */
-function found(value: unknown): readonly string[] {
+function found(value: JsonValue): ReadonlyArray<string> {
   const result = ContentEntry.safeParse(value);
+
   return result.success
     ? []
     : fieldIssues(result.error.issues)

@@ -26,13 +26,12 @@ export interface ModifierSource {
 
 /** What an `AdjustModifier` does to each modifier it finds. */
 type AdjustmentChange =
-  | { readonly suppress: true }
-  | { readonly suppress: false; readonly mode: AdjustMode; readonly value: RuleValue };
+  { readonly suppress: true } | { readonly suppress: false; readonly mode: AdjustMode; readonly value: RuleValue };
 
 /** An `AdjustModifier` in play. */
 export interface Adjustment {
   readonly id: RuleId;
-  readonly targets: readonly ModifierTarget[];
+  readonly targets: ReadonlyArray<ModifierTarget>;
   /** Only modifiers with this slug; all of them on the statistic when undefined. */
   readonly slug: RuleSlug | undefined;
   readonly predicate: Predicate | undefined;
@@ -43,8 +42,8 @@ export interface Adjustment {
 
 /** The rule elements in play that bear on statistics' modifiers. */
 export interface ModifierRules {
-  readonly modifiers: readonly ModifierSource[];
-  readonly adjustments: readonly Adjustment[];
+  readonly modifiers: ReadonlyArray<ModifierSource>;
+  readonly adjustments: ReadonlyArray<Adjustment>;
 }
 
 /** Foundry's default rule element priority, for an element that sets none. */
@@ -52,6 +51,7 @@ export const DEFAULT_PRIORITY = RulePriority.parse(100);
 
 export function labelOf(rule: RuleInPlay): ModifierLabel {
   const text = rule.element.display?.label;
+
   return text === undefined ? { entry: rule.origin.entry } : { text };
 }
 
@@ -74,6 +74,7 @@ function modifierSource(rule: RuleInPlay, element: FlatModifierElement): Modifie
 
 function changeOf(element: AdjustModifierElement): AdjustmentChange {
   const { mode, value } = element;
+
   return mode === undefined || value === undefined ? { suppress: true } : { suppress: false, mode, value };
 }
 
@@ -90,16 +91,19 @@ function adjustment(rule: RuleInPlay, element: AdjustModifierElement): Adjustmen
 }
 
 /** The modifiers (`FlatModifier`) and adjustments (`AdjustModifier`) among the rules; other elements are ignored. */
-export function modifierRules(rules: readonly RuleInPlay[]): ModifierRules {
-  const modifiers: ModifierSource[] = [];
-  const adjustments: Adjustment[] = [];
+export function modifierRules(rules: ReadonlyArray<RuleInPlay>): ModifierRules {
+  const modifiers: Array<ModifierSource> = [];
+  const adjustments: Array<Adjustment> = [];
+
   for (const rule of rules) {
     const { element } = rule;
+
     if (element.key === RuleElementKey.FlatModifier) {
       modifiers.push(modifierSource(rule, element));
     } else if (element.key === RuleElementKey.AdjustModifier) {
       adjustments.push(adjustment(rule, element));
     }
   }
+
   return { modifiers, adjustments };
 }

@@ -25,15 +25,16 @@ function toCampaignRuleLimit(row: CampaignRuleLimitRow): CampaignRuleLimit {
 }
 
 export class DrizzleCampaignRuleLimitRepository extends CampaignRuleLimitRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async listForCampaign(campaignId: CampaignId): Promise<readonly CampaignRuleLimit[]> {
+  public override async listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignRuleLimit>> {
     const rows = await this.#db.select().from(campaignRuleLimits).where(eq(campaignRuleLimits.campaignId, campaignId));
+
     return rows.map((row) => toCampaignRuleLimit(row));
   }
 

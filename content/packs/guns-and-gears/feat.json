@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3280"
       }
     ],
     "description": [
@@ -97,7 +99,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3115"
       }
     ],
     "description": [
@@ -161,7 +165,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3055"
       }
     ],
     "description": [
@@ -206,7 +212,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3221"
       }
     ],
     "description": [
@@ -247,6 +255,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Gunslinger Dedication",
+          "predicate": ["feat:gunslinger-dedication"]
+        },
+        {
+          "text": "expert in any kind of weapon or unarmed attack"
+        }
+      ],
       "archetype": "3b44eb15-3493-51a0-97a9-dafbaf690b05"
     }
   },
@@ -262,7 +279,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3169"
       }
     ],
     "description": [
@@ -296,7 +315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3217"
       }
     ],
     "description": [
@@ -360,7 +381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3165"
       }
     ],
     "description": [
@@ -434,7 +457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3099"
       }
     ],
     "description": [
@@ -478,7 +503,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blur", "item:slug:invisiblity"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blur", "item:slug:invisiblity"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.N8Ci3w5gQ68rj6a6"
     },
@@ -509,7 +561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3091"
       }
     ],
     "description": [
@@ -557,7 +611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3092"
       }
     ],
     "description": [
@@ -605,6 +661,22 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
       }
     ],
     "externalIds": {
@@ -637,7 +709,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3105"
       }
     ],
     "description": [
@@ -730,7 +804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3100"
       }
     ],
     "description": [
@@ -811,7 +887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3096"
       }
     ],
     "description": [
@@ -872,7 +950,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3101"
       }
     ],
     "description": [
@@ -1069,7 +1149,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3222"
       }
     ],
     "description": [
@@ -1124,7 +1206,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3106"
       }
     ],
     "description": [
@@ -1160,7 +1244,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:translocate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:translocate"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.BTQj2N5erpJDWNFA"
     },
@@ -1180,7 +1281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3090"
       }
     ],
     "description": [
@@ -1277,7 +1380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3093"
       }
     ],
     "description": [
@@ -1368,7 +1473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3109"
       }
     ],
     "description": [
@@ -1390,7 +1497,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:automaton",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.h9b5CId7S7gV7j2t"
     },
@@ -1410,7 +1534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8533"
       }
     ],
     "description": [
@@ -1469,7 +1595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3230"
       }
     ],
     "description": [
@@ -1515,7 +1643,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3113"
       }
     ],
     "description": [
@@ -1583,7 +1713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3117"
       }
     ],
     "description": [
@@ -1629,7 +1761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3216"
       }
     ],
     "description": [
@@ -1697,7 +1831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3131"
       }
     ],
     "description": [
@@ -1768,7 +1904,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3229"
       }
     ],
     "description": [
@@ -1871,6 +2009,29 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert with at least one type of firearm"
+        },
+        {
+          "text": "trained in Arcana or Crafting",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:arcana:rank", 1]
+                },
+                {
+                  "gte": ["skill:crafting:rank", 1]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "you own a beast gun and have slain the type of creature associated with your beast gun in a fair hunt"
+        }
+      ],
       "archetype": "a01f29b8-1c5c-5046-bbd6-b5c0400c7ff2"
     }
   },
@@ -1886,7 +2047,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3237"
       }
     ],
     "description": [
@@ -1967,6 +2130,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Bullet Dancer Dedication",
+          "predicate": ["feat:bullet-dancer-dedication"]
+        },
+        {
+          "text": "Black Powder Boost",
+          "predicate": ["feat:black-powder-boost"]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -1996,7 +2169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3166"
       }
     ],
     "description": [
@@ -2110,7 +2285,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3271"
       }
     ],
     "description": [
@@ -2158,6 +2335,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spellshot Dedication",
+          "predicate": ["feat:spellshot-dedication"]
+        },
+        {
+          "text": "master in Arcana",
+          "predicate": [
+            {
+              "gte": ["skill:arcana:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -2186,7 +2377,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3154"
       }
     ],
     "description": [
@@ -2315,7 +2508,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3285"
       }
     ],
     "description": [
@@ -2409,7 +2604,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3197"
       }
     ],
     "description": [
@@ -2533,7 +2730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3190"
       }
     ],
     "description": [
@@ -2614,7 +2813,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3073"
       }
     ],
     "description": [
@@ -2844,7 +3045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3114"
       }
     ],
     "description": [
@@ -2890,7 +3093,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3044"
       }
     ],
     "description": [
@@ -2924,7 +3129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3236"
       }
     ],
     "description": [
@@ -3017,7 +3224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3235"
       }
     ],
     "description": [
@@ -3119,7 +3328,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3238"
       }
     ],
     "description": [
@@ -3212,7 +3423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3177"
       }
     ],
     "description": [
@@ -3295,7 +3508,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3269"
       }
     ],
     "description": [
@@ -3354,7 +3569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3182"
       }
     ],
     "description": [
@@ -3506,7 +3723,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3225"
       }
     ],
     "description": [
@@ -3588,7 +3807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3170"
       }
     ],
     "description": [
@@ -3642,6 +3863,97 @@
     }
   },
   {
+    "id": "79552010-1e79-5aa5-bc8c-a6a1ac7307ff",
+    "pack": "guns-and-gears",
+    "kind": "feat",
+    "slug": "feat:chain-reaction",
+    "name": "Chain Reaction",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3279"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per 10 minutes"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You fire your gun once, creating a devastating and unpredictable chain of events; perhaps your bullet strikes exactly the right spot on a water tower, causing it to flood and incite a stampede of horses which knock over a lantern that sets a city on fire. Whatever the exact chain reaction, and no matter how improbable, the indiscriminate catastrophe creates significant challenges for your enemies across a wide area while leaving everyone else alone."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Make a Strike with a ranged weapon, and if you hit, you can make another Strike at a target within 30 feet of the first target. If you hit the second target, attempt to Strike a third target within 30 feet of the second target, and so on, continuing until you miss a target. You can cease the chain at any point; otherwise, it ends when you first miss an attack. However, you can't target the same creature more than once; each time you move to a new target, it must be a target you haven't made a Strike against yet during this particular use of Chain Reaction."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This damage is caused by some improbable set of events that injures one target after another, rather than from actually making several shots. Perhaps you shot at a tree branch that then fell on the targets, or one target's scream caused another to accidentally set off their gun and shoot themselves in the foot. This means that only the first target suffers any special effects tied to the bullet (if it was magical ammunition, for example), but each target you hit still takes the same damage dealt by your Strike. Normally, all damage is of the same damage type as the initial bullet. However, the GM might choose to change the damage type based on their description of the chain reaction. For example, if one target was burned by fire, that target might take fire damage instead of physical damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.nPwzElPvV29eM5as"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Unexpected Sharpshooter Dedication"
+            }
+          ]
+        }
+      ],
+      "action": {
+        "cost": "three",
+        "frequency": {
+          "max": 1,
+          "per": "ten-minutes"
+        }
+      },
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
+    }
+  },
+  {
     "id": "c9a0c454-3a45-501f-99a6-d928e3edcb27",
     "pack": "guns-and-gears",
     "kind": "feat",
@@ -3653,7 +3965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3281"
       }
     ],
     "description": [
@@ -3712,6 +4026,10 @@
             "or": ["action:gather-information", "action:make-an-impression"]
           }
         ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "8292164a-fa08-5902-baba-e1a1c7ee4718"
       }
     ],
     "externalIds": {
@@ -3733,7 +4051,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3060"
       }
     ],
     "description": [
@@ -3855,7 +4175,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       }
     }
   },
@@ -3871,7 +4194,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3051"
       }
     ],
     "description": [
@@ -3947,7 +4272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3052"
       }
     ],
     "description": [
@@ -4004,7 +4331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3244"
       }
     ],
     "description": [
@@ -4122,7 +4451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3198"
       }
     ],
     "description": [
@@ -4176,7 +4507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3266"
       }
     ],
     "description": [
@@ -4300,7 +4633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3061"
       }
     ],
     "description": [
@@ -4354,7 +4689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3074"
       }
     ],
     "description": [
@@ -4408,7 +4745,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3125"
       }
     ],
     "description": [
@@ -4473,6 +4812,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Overwatch Dedication",
+          "predicate": ["feat:overwatch-dedication"]
+        },
+        {
+          "text": "master in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "70daaec0-6aac-536e-8d63-d82c616b9ef1"
     }
   },
@@ -4488,7 +4841,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3243"
       }
     ],
     "description": [
@@ -4552,6 +4907,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Demolitionist Dedication",
+          "predicate": ["feat:demolitionist-dedication"]
+        },
+        {
+          "text": "Bomber's field discovery, Directional Bombs, or Expanded Splash"
+        }
+      ],
       "archetype": "44778bea-c23c-51af-acf2-3f7a77c984f3"
     }
   },
@@ -4567,7 +4931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3233"
       }
     ],
     "description": [
@@ -4655,7 +5021,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3126"
       }
     ],
     "description": [
@@ -4703,6 +5071,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Overwatch Dedication",
+          "predicate": ["feat:overwatch-dedication"]
+        },
+        {
+          "text": "master in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -4732,7 +5114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3102"
       }
     ],
     "description": [
@@ -4791,7 +5175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3110"
       }
     ],
     "description": [
@@ -4875,7 +5261,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3107"
       }
     ],
     "description": [
@@ -4988,7 +5376,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8529"
       }
     ],
     "description": [
@@ -5056,7 +5446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3155"
       }
     ],
     "description": [
@@ -5139,7 +5531,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3289"
       }
     ],
     "description": [
@@ -5247,7 +5641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3156"
       }
     ],
     "description": [
@@ -5310,7 +5706,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3199"
       }
     ],
     "description": [
@@ -5410,7 +5808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3253"
       }
     ],
     "description": [
@@ -5475,7 +5875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3191"
       }
     ],
     "description": [
@@ -5537,7 +5939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3075"
       }
     ],
     "description": [
@@ -5567,6 +5971,41 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes half damage and takes a –5-foot status penalty to its Speeds for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target takes full damage and takes a –10-foot status penalty to its Speeds for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target takes double damage, is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, and takes a –15-foot status penalty to its Speeds for 1 round."
+                }
+              ]
             }
           },
           {
@@ -5766,7 +6205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3160"
       }
     ],
     "description": [
@@ -5833,7 +6274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3183"
       }
     ],
     "description": [
@@ -5923,7 +6366,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3287"
       }
     ],
     "description": [
@@ -5974,7 +6419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3240"
       }
     ],
     "description": [
@@ -6053,7 +6500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3085"
       }
     ],
     "description": [
@@ -6101,7 +6550,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3200"
       }
     ],
     "description": [
@@ -6146,7 +6597,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3069"
       }
     ],
     "description": [
@@ -6262,7 +6715,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3056"
       }
     ],
     "description": [
@@ -6307,7 +6762,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3282"
       }
     ],
     "description": [
@@ -6358,7 +6815,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3231"
       }
     ],
     "description": [
@@ -6453,7 +6912,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3171"
       }
     ],
     "description": [
@@ -6529,7 +6990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3146"
       }
     ],
     "description": [
@@ -6614,7 +7077,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3057"
       }
     ],
     "description": [
@@ -6652,6 +7117,14 @@
               "text": "expert overdrive; weapon innovation"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert overdrive"
+        },
+        {
+          "text": "weapon innovation"
         }
       ]
     }
@@ -6713,7 +7186,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3262"
       }
     ],
     "description": [
@@ -6799,7 +7274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3220"
       }
     ],
     "description": [
@@ -6836,6 +7313,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Gunslinger Dedication",
+          "predicate": ["feat:gunslinger-dedication"]
+        },
+        {
+          "text": "expert in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "3b44eb15-3493-51a0-97a9-dafbaf690b05"
     }
   },
@@ -6851,7 +7342,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3265"
       }
     ],
     "description": [
@@ -6921,7 +7414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3151"
       }
     ],
     "description": [
@@ -6952,6 +7447,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Vehicle Mechanic Dedication",
+          "predicate": ["feat:vehicle-mechanic-dedication"]
+        },
+        {
+          "text": "master in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
     }
   },
@@ -6967,7 +7476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3070"
       }
     ],
     "description": [
@@ -7088,7 +7599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3094"
       }
     ],
     "description": [
@@ -7116,7 +7629,20 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "energy-beam",
+        "category": "unarmed",
+        "traits": ["unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "fire"
+        },
+        "range": 20
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AMbYEv9rUt2fcR7F"
     },
@@ -7136,7 +7662,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3148"
       }
     ],
     "description": [
@@ -7181,6 +7709,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Vehicle Mechanic Dedication",
+          "predicate": ["feat:vehicle-mechanic-dedication"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
     }
   },
@@ -7196,7 +7738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3086"
       }
     ],
     "description": [
@@ -7253,7 +7797,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3108"
       }
     ],
     "description": [
@@ -7337,7 +7883,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3232"
       }
     ],
     "description": [
@@ -7389,7 +7937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8530"
       }
     ],
     "description": [
@@ -7420,6 +7970,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Firework Technician Dedication",
+          "predicate": ["feat:firework-technician-dedication"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "cf944833-f86c-5dc8-bd0d-f7ff890517a4"
     }
   },
@@ -7435,7 +7999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3260"
       }
     ],
     "description": [
@@ -7512,7 +8078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3116"
       }
     ],
     "description": [
@@ -7526,7 +8094,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "02245549-3e32-5749-8d4b-9d23596f3d40"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nluD4gFLWePrBK5f"
     },
@@ -7558,7 +8131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3242"
       }
     ],
     "description": [
@@ -7597,6 +8172,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Demolitionist Dedication",
+          "predicate": ["feat:demolitionist-dedication"]
+        },
+        {
+          "text": "master in Engineering Lore",
+          "predicate": [
+            {
+              "gte": ["skill:lore:engineering:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "44778bea-c23c-51af-acf2-3f7a77c984f3"
     }
   },
@@ -7612,7 +8201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3290"
       }
     ],
     "description": [
@@ -7674,7 +8265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3045"
       }
     ],
     "description": [
@@ -7728,7 +8321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3078"
       }
     ],
     "description": [
@@ -7804,7 +8399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3283"
       }
     ],
     "description": [
@@ -7883,7 +8480,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3141"
       }
     ],
     "description": [
@@ -7929,7 +8528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3161"
       }
     ],
     "description": [
@@ -8027,7 +8628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3204"
       }
     ],
     "description": [
@@ -8069,7 +8672,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3226"
       }
     ],
     "description": [
@@ -8100,6 +8705,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Artillerist Dedication",
+          "predicate": ["feat:artillerist-dedication"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "a87c6206-e6ed-54b9-92aa-64e0f2972495"
     }
   },
@@ -8115,7 +8734,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3208"
       }
     ],
     "description": [
@@ -8235,7 +8856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3139"
       }
     ],
     "description": [
@@ -8281,7 +8904,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3284"
       }
     ],
     "description": [
@@ -8332,7 +8957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8528"
       }
     ],
     "description": [
@@ -8489,7 +9116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3192"
       }
     ],
     "description": [
@@ -8582,7 +9211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3123"
       }
     ],
     "description": [
@@ -8652,6 +9283,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Overwatch Dedication",
+          "predicate": ["feat:overwatch-dedication"]
+        },
+        {
+          "text": "master in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -8685,7 +9330,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3292"
       }
     ],
     "description": [
@@ -8831,7 +9478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3088"
       }
     ],
     "description": [
@@ -8943,7 +9592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3268"
       }
     ],
     "description": [
@@ -9013,7 +9664,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3058"
       }
     ],
     "description": [
@@ -9067,7 +9720,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3135"
       }
     ],
     "description": [
@@ -9098,6 +9753,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Trapsmith Dedication",
+          "predicate": ["feat:trapsmith-dedication"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "243457d9-0399-5368-aae2-72a83b865b45"
     }
   },
@@ -9113,7 +9782,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3064"
       }
     ],
     "description": [
@@ -9129,6 +9800,32 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 5 feet."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 10 feet."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 20 feet."
+                }
+              ]
             }
           },
           {
@@ -9245,7 +9942,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3076"
       }
     ],
     "description": [
@@ -9290,7 +9989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8532"
       }
     ],
     "description": [
@@ -9349,7 +10050,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3111"
       }
     ],
     "description": [
@@ -9455,6 +10158,253 @@
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:arcane-locomotion",
         "predicate": ["enhancement:arcane-locomotion"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-locomotion",
+            "label": "Arcane Locomotion",
+            "predicate": ["feat:arcane-locomotion"]
+          },
+          {
+            "value": "astral-blink",
+            "label": "Astral Blink",
+            "predicate": ["feat:astral-blink"]
+          },
+          {
+            "value": "core-rejuvenation",
+            "label": "Core Rejuvenation",
+            "predicate": ["feat:core-rejuvenation"]
+          },
+          {
+            "value": "enlarged-chassis",
+            "label": "Enlarged Chassis",
+            "predicate": ["feat:enlarged-chassis"]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          },
+          {
+            "value": "arcane-camouflage",
+            "label": "Arcane Camouflage",
+            "predicate": ["feat:arcane-camouflage"]
+          },
+          {
+            "value": "arcane-propulsion",
+            "label": "Arcane Propulsion",
+            "predicate": ["feat:arcane-propulsion"]
+          },
+          {
+            "value": "arcane-slam",
+            "label": "Arcane Slam",
+            "predicate": ["feat:arcane-slam"]
+          },
+          {
+            "value": "core-attunement",
+            "label": "Core Attunement",
+            "predicate": ["feat:core-attunement"]
+          },
+          {
+            "value": "lesser-augmentation",
+            "label": "Lesser Augmentation",
+            "predicate": ["feat:lesser-augmentation"]
+          },
+          {
+            "value": "rain-of-bolts",
+            "label": "Rain of Bolts",
+            "predicate": ["feat:rain-of-bolts"]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement",
+        "predicate": ["enhancement:lesser-augmentation"]
       }
     ],
     "externalIds": {
@@ -9476,7 +10426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3178"
       }
     ],
     "description": [
@@ -9573,7 +10525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3252"
       }
     ],
     "description": [
@@ -9603,7 +10557,21 @@
           },
           {
             "type": "check",
-            "statistic": "skill:performance"
+            "statistic": "skill:performance",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes a –2 status penalty to attack rolls against creatures other than you until the beginning of your next turn."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes a –1 status penalty to attack rolls against creatures other than you until the beginning of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -9698,7 +10666,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3215"
       }
     ],
     "description": [
@@ -9758,6 +10728,26 @@
         "key": "Proficiency",
         "selector": "class-dc",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "way",
+        "choices": {
+          "kind": "class-feature",
+          "filter": [
+            "item:tag:gunslinger-way",
+            {
+              "not": "item:tag:class-archetype"
+            }
+          ]
+        },
+        "prompt": "Select a way."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "way"
+        }
       }
     ],
     "externalIds": {
@@ -9791,7 +10781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3205"
       }
     ],
     "description": [
@@ -9861,7 +10853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3046"
       }
     ],
     "description": [
@@ -9906,7 +10900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3201"
       }
     ],
     "description": [
@@ -9993,7 +10989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3071"
       }
     ],
     "description": [
@@ -10023,7 +11021,15 @@
           },
           {
             "type": "check",
-            "statistic": "skill:crafting"
+            "statistic": "skill:crafting",
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "For 1 minute, the chosen ally's Strikes with the chosen weapon gain the same offensive boost your innovation has."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10110,7 +11116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3157"
       }
     ],
     "description": [
@@ -10205,7 +11213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3254"
       }
     ],
     "description": [
@@ -10330,7 +11340,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3278"
       }
     ],
     "description": [
@@ -10416,6 +11428,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Unexpected Sharpshooter Dedication",
+          "predicate": ["feat:unexpected-sharpshooter-dedication"]
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -10433,7 +11459,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
     }
   },
   {
@@ -10448,7 +11475,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3152"
       }
     ],
     "description": [
@@ -10494,7 +11523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3065"
       }
     ],
     "description": [
@@ -10539,7 +11570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3167"
       }
     ],
     "description": [
@@ -10604,7 +11637,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3206"
       }
     ],
     "description": [
@@ -10702,7 +11737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3097"
       }
     ],
     "description": [
@@ -10767,7 +11804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3112"
       }
     ],
     "description": [
@@ -10873,6 +11912,92 @@
         "key": "Proficiency",
         "selector": "class-dc",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "innovation",
+        "choices": {
+          "kind": "class-feature",
+          "filter": [
+            "item:tag:inventor-innovation",
+            {
+              "not": "item:tag:class-archetype"
+            }
+          ]
+        },
+        "prompt": "Select an innovation."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "innovation"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:unstable"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you take an unstable action, attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": " immediately after applying its effects."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:unstable-check-failure"
+          }
+        ],
+        "display": {
+          "label": "Unstable"
+        }
       }
     ],
     "externalIds": {
@@ -10906,7 +12031,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8531"
       }
     ],
     "description": [
@@ -10965,7 +12092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3082"
       }
     ],
     "description": [
@@ -11022,7 +12151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3179"
       }
     ],
     "description": [
@@ -11044,7 +12175,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:hit-the-dirt"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8YLCu791osZNFKN2"
     },
@@ -11075,7 +12224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3103"
       }
     ],
     "description": [
@@ -11149,6 +12300,104 @@
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:magical-resistance",
         "predicate": ["enhancement:magical-resistance"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "lesser-augmentation",
+        "choices": [
+          {
+            "value": "arcane-communication",
+            "label": "Arcane Communication",
+            "predicate": [
+              "feat:arcane-communication",
+              {
+                "not": "enhancement:arcane-communication"
+              }
+            ]
+          },
+          {
+            "value": "arcane-eye",
+            "label": "Arcane Eye",
+            "predicate": [
+              "feat:arcane-eye",
+              {
+                "not": "enhancement:arcane-eye"
+              }
+            ]
+          },
+          {
+            "value": "automaton-armament",
+            "label": "Automaton Armament",
+            "predicate": [
+              "feat:automaton-armament",
+              {
+                "not": "enhancement:automaton-armament"
+              }
+            ]
+          },
+          {
+            "value": "automaton-lore",
+            "label": "Automaton Lore",
+            "predicate": [
+              "feat:automaton-lore",
+              {
+                "not": "enhancement:automaton-lore"
+              }
+            ]
+          },
+          {
+            "value": "energy-beam",
+            "label": "Energy Beam",
+            "predicate": [
+              "feat:energy-beam",
+              {
+                "not": "enhancement:energy-beam"
+              }
+            ]
+          },
+          {
+            "value": "reinforced-chassis",
+            "label": "Reinforced Chassis",
+            "predicate": [
+              "feat:reinforced-chassis",
+              {
+                "not": "enhancement:reinforced-chassis"
+              }
+            ]
+          },
+          {
+            "value": "arcane-safeguards",
+            "label": "Arcane Safeguards",
+            "predicate": [
+              "feat:arcane-safeguards",
+              {
+                "not": "enhancement:arcane-safeguards"
+              }
+            ]
+          },
+          {
+            "value": "integrated-armament",
+            "label": "Integrated Armament",
+            "predicate": [
+              "feat:integrated-armament",
+              {
+                "not": "enhancement:integrated-armament"
+              }
+            ]
+          },
+          {
+            "value": "magical-resistance",
+            "label": "Magical Resistance",
+            "predicate": [
+              "feat:magical-resistance",
+              {
+                "not": "enhancement:magical-resistance"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a feat to augment.",
+        "rollOption": "enhancement"
       }
     ],
     "externalIds": {
@@ -11170,7 +12419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3227"
       }
     ],
     "description": [
@@ -11232,7 +12483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3072"
       }
     ],
     "description": [
@@ -11289,7 +12542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3273"
       }
     ],
     "description": [
@@ -11368,7 +12623,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
     }
   },
   {
@@ -11383,7 +12639,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3098"
       }
     ],
     "description": [
@@ -11482,7 +12740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3066"
       }
     ],
     "description": [
@@ -11527,7 +12787,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3234"
       }
     ],
     "description": [
@@ -11579,7 +12841,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3228"
       }
     ],
     "description": [
@@ -11638,7 +12902,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3124"
       }
     ],
     "description": [
@@ -11675,6 +12941,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Overwatch Dedication",
+          "predicate": ["feat:overwatch-dedication"]
+        },
+        {
+          "text": "expert in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "70daaec0-6aac-536e-8d63-d82c616b9ef1"
     }
   },
@@ -11690,7 +12970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3059"
       }
     ],
     "description": [
@@ -11858,7 +13140,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3062"
       }
     ],
     "description": [
@@ -11996,7 +13280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3153"
       }
     ],
     "description": [
@@ -12042,7 +13328,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3128"
       }
     ],
     "description": [
@@ -12114,7 +13402,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3158"
       }
     ],
     "description": [
@@ -12176,7 +13466,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3172"
       }
     ],
     "description": [
@@ -12219,6 +13511,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Munitions Crafter",
+          "predicate": ["feat:munitions-crafter"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
       ]
     }
   },
@@ -12234,7 +13540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3223"
       }
     ],
     "description": [
@@ -12274,6 +13582,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Artillerist Dedication",
+          "predicate": ["feat:artillerist-dedication"]
+        },
+        {
+          "text": "Trained in crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "a87c6206-e6ed-54b9-92aa-64e0f2972495"
     }
   },
@@ -12289,7 +13611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3087"
       }
     ],
     "description": [
@@ -12388,7 +13712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3274"
       }
     ],
     "description": [
@@ -12418,7 +13744,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
     }
   },
   {
@@ -12433,7 +13760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3047"
       }
     ],
     "description": [
@@ -12543,7 +13872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3067"
       }
     ],
     "description": [
@@ -12628,7 +13959,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3118"
       }
     ],
     "description": [
@@ -12715,7 +14048,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3168"
       }
     ],
     "description": [
@@ -12789,7 +14124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3079"
       }
     ],
     "description": [
@@ -12834,7 +14171,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3149"
       }
     ],
     "description": [
@@ -12893,7 +14232,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3184"
       }
     ],
     "description": [
@@ -12958,7 +14299,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3212"
       }
     ],
     "description": [
@@ -13005,7 +14348,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3083"
       }
     ],
     "description": [
@@ -13019,7 +14364,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:offensive-boost"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "persistent-boost"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.LbMPCAyUrLRHykGA"
     },
@@ -13050,7 +14403,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3173"
       }
     ],
     "description": [
@@ -13126,7 +14481,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3270"
       }
     ],
     "description": [
@@ -13211,7 +14568,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3255"
       }
     ],
     "description": [
@@ -13274,7 +14633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3209"
       }
     ],
     "description": [
@@ -13323,7 +14684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3251"
       }
     ],
     "description": [
@@ -13392,6 +14755,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in at least one type of one-handed firearm"
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "trained in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "6cad1855-9ee7-5f3e-88f9-f1bc5f6bd145"
     }
   },
@@ -13407,7 +14791,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3162"
       }
     ],
     "description": [
@@ -13499,7 +14885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3174"
       }
     ],
     "description": [
@@ -13520,7 +14908,15 @@
           },
           {
             "type": "check",
-            "statistic": "skill:intimidation"
+            "statistic": "skill:intimidation",
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Both you and the opponent gain a +2 status bonus to damage rolls with Strikes made against each other. If you're a master in the skill you used for the check, the status bonus to damage rolls increases to +3, and if you're legendary, it increases to +4."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -13618,7 +15014,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3129"
       }
     ],
     "description": [
@@ -13667,7 +15065,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3143"
       }
     ],
     "description": [
@@ -13744,7 +15144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3219"
       }
     ],
     "description": [
@@ -13798,7 +15200,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3185"
       }
     ],
     "description": [
@@ -13843,7 +15247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3136"
       }
     ],
     "description": [
@@ -13874,6 +15280,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Trapsmith Dedication",
+          "predicate": ["feat:trapsmith-dedication"]
+        },
+        {
+          "text": "master in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "243457d9-0399-5368-aae2-72a83b865b45"
     }
   },
@@ -13889,7 +15309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3048"
       }
     ],
     "description": [
@@ -13923,7 +15345,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3144"
       }
     ],
     "description": [
@@ -13969,7 +15393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3104"
       }
     ],
     "description": [
@@ -14095,7 +15521,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3239"
       }
     ],
     "description": [
@@ -14151,6 +15579,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Bullet Dancer Dedication",
+          "predicate": ["feat:bullet-dancer-dedication"]
+        },
+        {
+          "text": "Trick Shot",
+          "predicate": ["feat:trick-shot"]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -14180,7 +15618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3256"
       }
     ],
     "description": [
@@ -14265,7 +15705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3211"
       }
     ],
     "description": [
@@ -14335,7 +15777,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3186"
       }
     ],
     "description": [
@@ -14464,7 +15908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3187"
       }
     ],
     "description": [
@@ -14562,7 +16008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3095"
       }
     ],
     "description": [
@@ -14612,6 +16060,23 @@
         "item": "a1bc064b-3ed6-5ff9-9865-f96c187cf442",
         "allowDuplicate": false,
         "predicate": ["enhancement:reinforced-chassis"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:slug:reinforced-chassis"],
+        "property": "ac-bonus",
+        "mode": "add",
+        "value": "ternary(gte(@level, 10), 2, 1)",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "dc843e52-cb8a-5410-964f-046c15f06e74",
+        "flag": "reinforced-chassis"
       }
     ],
     "externalIds": {
@@ -14633,7 +16098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3138"
       }
     ],
     "description": [
@@ -14679,7 +16146,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3053"
       }
     ],
     "description": [
@@ -14741,7 +16210,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3213"
       }
     ],
     "description": [
@@ -14823,7 +16294,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3207"
       }
     ],
     "description": [
@@ -14884,7 +16357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3193"
       }
     ],
     "description": [
@@ -14921,7 +16396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3163"
       }
     ],
     "description": [
@@ -14986,7 +16463,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3145"
       }
     ],
     "description": [
@@ -15070,7 +16549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4875"
       }
     ],
     "description": [
@@ -15115,7 +16596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3241"
       }
     ],
     "description": [
@@ -15161,7 +16644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3175"
       }
     ],
     "description": [
@@ -15263,7 +16748,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3291"
       }
     ],
     "description": [
@@ -15383,7 +16870,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3054"
       }
     ],
     "description": [
@@ -15459,7 +16948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3077"
       }
     ],
     "description": [
@@ -15513,7 +17004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3194"
       }
     ],
     "description": [
@@ -15599,7 +17092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3195"
       }
     ],
     "description": [
@@ -15668,7 +17163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3224"
       }
     ],
     "description": [
@@ -15714,7 +17211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3202"
       }
     ],
     "description": [
@@ -15760,6 +17259,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Pistol Twirl",
+          "predicate": ["feat:pistol-twirl"]
+        },
+        {
+          "text": "master in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 3]
+            }
+          ]
+        }
       ]
     }
   },
@@ -15775,7 +17288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3218"
       }
     ],
     "description": [
@@ -15829,7 +17344,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3214"
       }
     ],
     "description": [
@@ -15863,7 +17380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3180"
       }
     ],
     "description": [
@@ -15945,7 +17464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3288"
       }
     ],
     "description": [
@@ -16021,7 +17542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3176"
       }
     ],
     "description": [
@@ -16106,7 +17629,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3258"
       }
     ],
     "description": [
@@ -16155,6 +17680,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in at least one type of weapon in the bow or firearm groups"
+        },
+        {
+          "text": "trained in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "12012357-b1f5-53aa-a5b6-9a07be6e4482"
     }
   },
@@ -16170,7 +17708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3080"
       }
     ],
     "description": [
@@ -16215,7 +17755,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3133"
       }
     ],
     "description": [
@@ -16274,7 +17816,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3286"
       }
     ],
     "description": [
@@ -16358,7 +17902,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7437"
       }
     ],
     "description": [
@@ -16416,7 +17962,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3267"
       }
     ],
     "description": [
@@ -16513,7 +18061,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3119"
       }
     ],
     "description": [
@@ -16559,7 +18109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3181"
       }
     ],
     "description": [
@@ -16637,7 +18189,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3130"
       }
     ],
     "description": [
@@ -16805,7 +18359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3127"
       }
     ],
     "description": [
@@ -16950,7 +18506,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3150"
       }
     ],
     "description": [
@@ -17102,7 +18660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3120"
       }
     ],
     "description": [
@@ -17236,7 +18796,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3159"
       }
     ],
     "description": [
@@ -17338,7 +18900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3264"
       }
     ],
     "description": [
@@ -17415,7 +18979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3142"
       }
     ],
     "description": [
@@ -17492,7 +19058,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3049"
       }
     ],
     "description": [
@@ -17505,7 +19073,73 @@
           },
           {
             "type": "check",
-            "statistic": "skill:crafting"
+            "statistic": "skill:crafting",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "Your tampering is incredibly effective. If you tampered with a weapon, the enemy takes a -2 circumstance penalty to attack rolls and damage rolls with that weapon. If you tampered with armor, the armor hampers the enemy's movement, making the enemy "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " and inflicting a –10-foot penalty to its Speeds. The effect lasts until the enemy Interacts to remove it, regardless of which one you used. "
+                },
+                {
+                  "type": "ref",
+                  "id": "826d2fe1-c05e-586c-9778-f3b73bcc3bb9"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "eab7a738-0f82-51e2-97f8-a6348e1fd0eb"
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Your tampering is temporarily effective. As critical success, but the effect ends at the start of your next turn, even if the enemy doesn't Interact to end it. "
+                },
+                {
+                  "type": "ref",
+                  "id": "3a0ad382-3296-578a-a96f-e84440b9dda2"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "2aac968e-5104-5468-8e45-942e09cb9a5f"
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Your tampering backfires dramatically, creating a small explosion from your own tools or gear. You take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "@level",
+                      "damageType": "fire"
+                    }
+                  ],
+                  "label": "fire damage equal to your level"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -17628,7 +19262,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3261"
       }
     ],
     "description": [
@@ -17677,7 +19313,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3275"
       }
     ],
     "description": [
@@ -17747,6 +19385,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Unexpected Sharpshooter Dedication",
+          "predicate": ["feat:unexpected-sharpshooter-dedication"]
+        },
+        {
+          "text": "master in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -17764,7 +19416,8 @@
           "max": 1,
           "per": "round"
         }
-      }
+      },
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
     }
   },
   {
@@ -17779,7 +19432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3121"
       }
     ],
     "description": [
@@ -17867,7 +19522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3134"
       }
     ],
     "description": [
@@ -17938,7 +19595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3259"
       }
     ],
     "description": [
@@ -18008,7 +19667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3140"
       }
     ],
     "description": [
@@ -18063,7 +19724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3188"
       }
     ],
     "description": [
@@ -18199,7 +19862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3189"
       }
     ],
     "description": [
@@ -18272,7 +19937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3203"
       }
     ],
     "description": [
@@ -18337,7 +20004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3068"
       }
     ],
     "description": [
@@ -18400,7 +20069,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3089"
       }
     ],
     "description": [
@@ -18445,7 +20116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3277"
       }
     ],
     "description": [
@@ -18483,7 +20156,65 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
+    }
+  },
+  {
+    "id": "f9aea34c-d79d-5482-8074-063f74e91222",
+    "pack": "guns-and-gears",
+    "kind": "feat",
+    "slug": "feat:unbelievable-luck",
+    "name": "Unbelievable Luck",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3276"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "While no one, not even you, might appear to understand why, you demonstrate a greater ability to hit your targets regardless of the obstacles in your way. You can use the "
+          },
+          {
+            "type": "ref",
+            "id": "9dd41f49-da29-5f87-87dd-16e2f526d0d7"
+          },
+          {
+            "type": "text",
+            "text": " activity granted to you by the Unexpected Sharpshooter Dedication once per hour instead of once per day."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.QQCxSQaX8UEZHfUz"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Unexpected Sharpshooter Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
     }
   },
   {
@@ -18498,7 +20229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3210"
       }
     ],
     "description": [
@@ -18531,6 +20264,89 @@
     }
   },
   {
+    "id": "2961e791-e52f-5a87-9392-d011e29152ad",
+    "pack": "guns-and-gears",
+    "kind": "feat",
+    "slug": "feat:unexpected-sharpshooter-dedication",
+    "name": "Unexpected Sharpshooter Dedication",
+    "level": 2,
+    "rarity": "uncommon",
+    "traits": ["archetype", "dedication"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3272"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Who needs skill when you've got dumb luck? Sometimes your shots hit miraculously, regardless of the fact that you seemed to slip when you pulled the trigger or that you weren't aiming at your foe when you fired. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "9dd41f49-da29-5f87-87dd-16e2f526d0d7"
+          },
+          {
+            "type": "text",
+            "text": " activity."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Unexpected Sharpshooter"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "9dd41f49-da29-5f87-87dd-16e2f526d0d7"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.lotpVdFhxNsNP0Ru"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "class",
+      "action": {
+        "frequency": {
+          "max": 1,
+          "per": "day"
+        }
+      },
+      "archetype": "15951b0c-10d0-52ba-9cb3-5f365dcd8693"
+    }
+  },
+  {
     "id": "1318439b-24a9-5bd1-b4a3-4323aa3306e2",
     "pack": "guns-and-gears",
     "kind": "feat",
@@ -18542,7 +20358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3196"
       }
     ],
     "description": [
@@ -18614,7 +20432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3081"
       }
     ],
     "description": [
@@ -18688,7 +20508,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3263"
       }
     ],
     "description": [
@@ -18742,7 +20564,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3050"
       }
     ],
     "description": [
@@ -18785,7 +20609,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3147"
       }
     ],
     "description": [
@@ -18825,6 +20651,24 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Intelligence +2",
+          "predicate": [
+            {
+              "gte": ["attribute:int:mod", 2]
+            }
+          ]
+        },
+        {
+          "text": "trained in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
     }
   },
@@ -18840,7 +20684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3063"
       }
     ],
     "description": [
@@ -18916,7 +20762,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3164"
       }
     ],
     "description": [
@@ -19000,7 +20848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3257"
       }
     ],
     "description": [
@@ -19030,7 +20880,48 @@
           },
           {
             "type": "check",
-            "statistic": "skill:performance"
+            "statistic": "skill:performance",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target falls and lands "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": ". It takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage from the fall."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target falls and lands prone."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Your plans backfired on you, and you're forced to drop your melee weapon in your space."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -19151,7 +21042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3122"
       }
     ],
     "description": [
@@ -19192,6 +21085,20 @@
             {
               "type": "text",
               "text": "Overwatch Dedication; master in Perception"
+            }
+          ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Overwatch Dedication",
+          "predicate": ["feat:overwatch-dedication"]
+        },
+        {
+          "text": "master in Perception",
+          "predicate": [
+            {
+              "gte": ["perception:rank", 3]
             }
           ]
         }

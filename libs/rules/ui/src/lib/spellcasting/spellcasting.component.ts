@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Badge, EmptyState, Heading, List, ListItem, Skeleton, Stack, Text } from '@pioneer/frontier';
+import { Badge, EmptyState, EmptyStateTitle, Heading, List, ListItem, Skeleton, Stack, Text } from '@pioneer/frontier';
 import type { SpellSlots } from '@pioneer/rules/engine';
 import { SpellPreparation } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
@@ -26,15 +26,17 @@ interface SlotBlock {
 /** An entry with the blocks of slots it shows. */
 interface EntryRow {
   readonly entry: SpellcastingEntryLine;
-  readonly slots: readonly SlotBlock[];
+  readonly slots: ReadonlyArray<SlotBlock>;
 }
 
 /** The own slots and pools an entry shows; none for a focus entry, which casts with Focus Points. */
-function slotBlocks(entry: SpellcastingEntryLine): readonly SlotBlock[] {
+function slotBlocks(entry: SpellcastingEntryLine): ReadonlyArray<SlotBlock> {
   if (entry.preparation === SpellPreparation.Focus) {
     return [];
   }
+
   const own: SlotBlock = { key: '', title: message(SpellcastingMessage.Slots), slots: entry.slots };
+
   return [
     own,
     ...entry.pools.map((pool): SlotBlock => ({
@@ -64,6 +66,7 @@ function slotBlocks(entry: SpellcastingEntryLine): readonly SlotBlock[] {
   imports: [
     Badge,
     EmptyState,
+    EmptyStateTitle,
     Heading,
     List,
     ListItem,
@@ -79,7 +82,7 @@ function slotBlocks(entry: SpellcastingEntryLine): readonly SlotBlock[] {
 })
 export class SpellcastingView {
   /** The entries in slug order, or undefined while they load. */
-  public readonly entries = input<readonly SpellcastingEntryLine[] | undefined>();
+  public readonly entries = input<ReadonlyArray<SpellcastingEntryLine> | undefined>();
   /** Display names of the entries the breakdown lines come from. */
   public readonly entryNames = input<ReadonlyMap<ContentId, string>>(new Map());
   /** Names for what the breakdown lines' origin chains refer to beyond entries. */
@@ -88,7 +91,7 @@ export class SpellcastingView {
   protected readonly Message = SpellcastingMessage;
   protected readonly traditions = TRADITION_MESSAGES;
   protected readonly preparations = PREPARATION_MESSAGES;
-  protected readonly rows = computed((): readonly EntryRow[] | undefined =>
+  protected readonly rows = computed((): ReadonlyArray<EntryRow> | undefined =>
     this.entries()?.map((entry) => ({ entry, slots: slotBlocks(entry) })),
   );
   protected readonly loadingRows = Array.from({ length: LOADING_ROWS }, (_unused, index) => index);

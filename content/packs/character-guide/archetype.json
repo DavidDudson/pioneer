@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=24"
       }
     ],
     "description": [
@@ -60,7 +62,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=30"
       }
     ],
     "description": [
@@ -110,7 +114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=28"
       }
     ],
     "description": [
@@ -160,7 +166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=27"
       }
     ],
     "description": [
@@ -196,7 +204,17 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.57rElfZ9sWKFQ8Ep"
     },
     "data": {
-      "dedication": "59e4158d-d252-50fc-8d39-e4dc425cc194"
+      "dedication": "59e4158d-d252-50fc-8d39-e4dc425cc194",
+      "additionalFeats": [
+        {
+          "feat": "be7de1bc-ac66-55d9-b822-68ccc2b6529f",
+          "level": 8
+        },
+        {
+          "feat": "7a588dec-92f4-5f1a-bb6c-b6fad3a1f6a2",
+          "level": 12
+        }
+      ]
     }
   },
   {
@@ -210,7 +228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=29"
       }
     ],
     "description": [
@@ -260,7 +280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=31"
       }
     ],
     "description": [
@@ -310,7 +332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=32"
       }
     ],
     "description": [
@@ -360,7 +384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=33"
       }
     ],
     "description": [

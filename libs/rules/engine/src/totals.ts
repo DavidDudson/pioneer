@@ -9,8 +9,8 @@ import type { StatisticResult } from './statistic-result';
 
 /** What the modifier phase found for one statistic: its lines, and the set overrides on it. */
 export interface Finishing {
-  readonly lines: readonly BreakdownLine[];
-  readonly sets: readonly ChangeSource[];
+  readonly lines: ReadonlyArray<BreakdownLine>;
+  readonly sets: ReadonlyArray<ChangeSource>;
   readonly context: RuleContext;
 }
 
@@ -23,17 +23,23 @@ export function finished(result: StatisticResult, { lines, sets, context }: Fini
   if (!result.ok) {
     return result;
   }
+
   let sum = 0;
+
   for (const { status, value } of lines) {
     if (status.kind === LineStatusKind.Applied && value !== undefined) {
       sum += value;
     }
   }
+
   const computed = whole(result.baseValue + sum);
+
   if (computed === undefined) {
     return totalOutOfRange(result.selector);
   }
+
   const pinned = pinTotal(computed, sets, context);
+
   return {
     ...result,
     lines,

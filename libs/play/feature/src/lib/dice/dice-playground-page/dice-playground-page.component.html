@@ -3,30 +3,29 @@
   <fr-page-body>
     <fr-stack gap="xl">
       <fr-surface>
-        <fr-stack gap="md">
-          <fr-field [invalid]="error() !== undefined">
+        <fr-stack>
+          <fr-field>
             <fr-label>{{ 'play.dice.expressionLabel' | transloco }}</fr-label>
             <fr-text-input [(value)]="text" (committed)="roll()" />
+            <fr-field-hint>{{ 'play.dice.expressionHint' | transloco }}</fr-field-hint>
             @if (error(); as error) {
               <fr-field-error>{{ error.key | transloco: error.params }}</fr-field-error>
-            } @else {
-              <fr-field-hint>{{ 'play.dice.expressionHint' | transloco }}</fr-field-hint>
             }
           </fr-field>
           @if (againstDc()) {
-            <fr-field [invalid]="dcInvalid()">
+            <fr-field>
               <fr-label>{{ 'play.dice.dcLabel' | transloco }}</fr-label>
               <fr-number-input
                 [min]="dcMin"
                 [max]="dcMax"
-                [(value)]="dcValue"
+                [value]="dcValue()"
                 [(complete)]="dcComplete"
+                (entered)="dcValue.set($event)"
                 (committed)="roll()"
               />
+              <fr-field-hint>{{ 'play.dice.dcHint' | transloco }}</fr-field-hint>
               @if (dcInvalid()) {
                 <fr-field-error>{{ 'play.dice.dcInvalid' | transloco: dcRange() }}</fr-field-error>
-              } @else {
-                <fr-field-hint>{{ 'play.dice.dcHint' | transloco }}</fr-field-hint>
               }
             </fr-field>
           }
@@ -38,6 +37,12 @@
               <fr-toggle-button [(value)]="againstTarget">{{ 'play.dice.againstTarget' | transloco }}</fr-toggle-button>
               <fr-toggle-button [disabled]="!againstTarget()" [(value)]="critical">{{
                 'play.dice.critical' | transloco
+              }}</fr-toggle-button>
+              <fr-toggle-button [disabled]="!againstTarget()" [(value)]="area">{{
+                'play.dice.area' | transloco
+              }}</fr-toggle-button>
+              <fr-toggle-button [disabled]="!againstTarget()" [(value)]="spell">{{
+                'play.dice.spell' | transloco
               }}</fr-toggle-button>
             </fr-stack>
             <fr-button variant="primary" [disabled]="!canRoll()" (pressed)="roll()">{{
@@ -51,16 +56,19 @@
         <pio-damage-target-editor [(target)]="target" />
       }
 
-      <fr-stack gap="md">
+      <fr-stack>
         <fr-heading variant="subheading" [level]="2">{{ 'play.dice.historyHeading' | transloco }}</fr-heading>
         @for (entry of rolls(); track entry.id) {
           <pio-roll-card [roll]="entry" />
         } @empty {
           <fr-empty-state
-            [icon]="emptyIcon"
-            [title]="'play.dice.empty' | transloco"
-            [description]="'play.dice.emptyHint' | transloco"
-          />
+            ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-header
+              ><fr-empty-state-title>{{ 'play.dice.empty' | transloco }}</fr-empty-state-title
+              ><fr-empty-state-description>{{
+                'play.dice.emptyHint' | transloco
+              }}</fr-empty-state-description></fr-empty-state-header
+            ></fr-empty-state
+          >
         }
       </fr-stack>
     </fr-stack>

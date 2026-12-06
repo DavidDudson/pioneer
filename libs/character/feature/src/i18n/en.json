@@ -1,4 +1,8 @@
 {
+  "rollTable": {
+    "open": "Open the table: {title}",
+    "names": "Character names"
+  },
   "attribute": {
     "str": "Strength",
     "dex": "Dexterity",
@@ -10,42 +14,214 @@
   "list": {
     "title": "Characters",
     "description": "Your Pathfinder heroes.",
-    "newHeading": "New character",
     "nameLabel": "Name",
     "namePlaceholder": "Valeros",
-    "ancestryLabel": "Ancestry",
     "ancestryPlaceholder": "Search ancestries by name",
-    "create": "Create character",
-    "loadError": "Could not load characters.",
-    "summary": "{ancestry} · Level {level}",
-    "updated": "Updated",
-    "empty": "No characters yet.",
-    "emptyHint": "Create one above to get started.",
+    "seedLabel": "Seed",
+    "seedPlaceholder": "Random",
+    "seedHint": "Leave empty for a random seed. The same seed, level and packs give the same character.",
+    "generateFailed": "Could not generate a character. Try again.",
+    "generatedResult": "{name} was generated from seed {seed}. Note the seed to make the same character again.",
+    "openSheet": "Open the sheet",
+    "theme": {
+      "attributesLabel": "Favoured attributes",
+      "attributesHint": "Favour attributes to make the picks that raise or use them likelier. Nothing is ruled out.",
+      "weaponLabel": "Weapon",
+      "weaponHint": "Pick a category and a group or a base to equip that weapon and favour the classes and feats that train it.",
+      "categoryLabel": "Weapon category",
+      "baseLabel": "Weapon base",
+      "groupLabel": "Weapon group",
+      "weaponNone": "No choice",
+      "used": "Made under the theme you chose. The theme is not kept on the character.",
+      "category": {
+        "unarmed": "Unarmed",
+        "simple": "Simple",
+        "martial": "Martial",
+        "advanced": "Advanced"
+      },
+      "group": {
+        "axe": "Axe",
+        "bomb": "Bomb",
+        "bow": "Bow",
+        "brawling": "Brawling",
+        "club": "Club",
+        "crossbow": "Crossbow",
+        "dart": "Dart",
+        "firearm": "Firearm",
+        "flail": "Flail",
+        "hammer": "Hammer",
+        "knife": "Knife",
+        "pick": "Pick",
+        "polearm": "Polearm",
+        "shield": "Shield",
+        "sling": "Sling",
+        "spear": "Spear",
+        "sword": "Sword"
+      }
+    },
     "creating": "Creating",
     "created": "Created",
-    "createFailed": "Could not create the character. Try again.",
-    "import": "Import from Pathbuilder",
-    "importPioneer": "Import from Pioneer JSON"
+    "importMordred": "Import Mordred",
+    "importBriarRose": "Import Briar Rose",
+    "importSampleFailed": "Could not import the sample character. Try again.",
+    "createCharacter": "Create character",
+    "columns": {
+      "name": "Name",
+      "ancestry": "Ancestry",
+      "class": "Class",
+      "level": "Level",
+      "updated": "Updated"
+    }
+  },
+  "generate": {
+    "title": "Generate a character",
+    "description": "Answer a few questions and get a level 1 character. Level it up in the planner.",
+    "steps": {
+      "archetype": "Archetype",
+      "class": "Class",
+      "ancestry": "Ancestry",
+      "background": "Background",
+      "style": "Style",
+      "details": "Details"
+    },
+    "archetypeHint": "What do you want to play?",
+    "classHint": "Pick a class that plays it, or leave it to chance.",
+    "anyClass": "Any class",
+    "ancestryHint": "Pick an ancestry, or leave it to chance.",
+    "anyAncestry": "Any ancestry",
+    "backgroundHint": "Pick a background, or leave it to chance.",
+    "anyBackground": "Any background",
+    "noStyle": "No preference",
+    "role": {
+      "spellcaster": "Spellcaster",
+      "melee": "Melee",
+      "ranged": "Ranged",
+      "tank": "Tank",
+      "healer": "Healer"
+    }
   },
   "sheet": {
+    "override": {
+      "title": "Override",
+      "titleAdjust": "Adjust {name}",
+      "titleSet": "Set {name}",
+      "amountAdjust": "Amount to add",
+      "amountSet": "Value to pin",
+      "current": "Currently {total}",
+      "type": "Modifier type",
+      "reason": "Reason",
+      "reasonHint": "Required. Everyone who can see this character can read it.",
+      "submit": "Add override",
+      "submitEdit": "Save override",
+      "pending": "Adding…",
+      "done": "Added"
+    },
+    "sidePanel": {
+      "title": "Content"
+    },
+    "customEffectsHeading": "Custom effects",
+    "customEffects": {
+      "empty": "No custom effects",
+      "emptyHint": "A custom effect is a named bundle of modifiers with one reason, such as a blessing or a curse. Switch it off and every line goes; switch it on and they all come back.",
+      "on": "On",
+      "off": "Off",
+      "line": "{statistic}: {effect}",
+      "addedBy": "Added by {user}",
+      "gmLocked": "Your GM set this, so only your GM can remove it. You can still switch it on and off.",
+      "switchOff": "Switch off",
+      "switchOffLabel": "Switch off {name}",
+      "switchOn": "Switch on",
+      "switchOnLabel": "Switch on {name}",
+      "switching": "Switching…",
+      "history": "Switches",
+      "switched": "Switched {state} by {user}",
+      "remove": "Remove",
+      "removeLabel": "Remove {name}",
+      "removeConfirm": "Press again to remove {name}",
+      "removing": "Removing…",
+      "removeReason": "Why remove {name}",
+      "removeReasonHint": "Required. The effect stays on the record, marked removed.",
+      "form": {
+        "name": "Name",
+        "reason": "Reason",
+        "reasonHint": "Required. Everyone who can see this character can read it.",
+        "lines": "Lines",
+        "statistic": "Statistic",
+        "amount": "Amount",
+        "type": "Type",
+        "mode": "What the line does",
+        "modeAdjust": "Adjust",
+        "modeSet": "Set",
+        "addLine": "Add line",
+        "removeLine": "Remove",
+        "removeLineLabel": "Remove the line {line}",
+        "submit": "Add effect",
+        "pending": "Adding…",
+        "done": "Added"
+      }
+    },
+    "overridesHeading": "Overrides",
+    "overrides": {
+      "effectAdjust": "{value} {type}",
+      "effectSet": "Pinned to {value}",
+      "empty": "No overrides",
+      "emptyHint": "An override is a change made by hand to a statistic: a modifier added to it, or a value pinned over it, always with a reason. To make one for a boon or a curse, add a custom effect with an adjust or set line.",
+      "setBy": "Set by {user}",
+      "gmTag": "GM",
+      "gmLocked": "Your GM set this, so only your GM can remove it.",
+      "unknownUser": "a user",
+      "history": "Earlier states",
+      "earlier": "{effect}, set by {user}, “{reason}”",
+      "edit": "Edit",
+      "editLabel": "Edit the override on {name}",
+      "remove": "Remove",
+      "removeLabel": "Remove the override on {name}",
+      "removeConfirm": "Press again to remove the override on {name}",
+      "removing": "Removing…",
+      "removeReason": "Why remove the override on {name}",
+      "removeReasonHint": "Required. The override stays on the record, marked removed."
+    },
     "identityHeading": "Identity",
+    "identityGroup": {
+      "character": "Character",
+      "origin": "Origin",
+      "class": "Class"
+    },
     "attributesHeading": "Attributes",
-    "defencesHeading": "Defences",
     "strikesHeading": "Strikes",
+    "formLimits": {
+      "cantCast": "{form}: you can't cast spells."
+    },
     "actionsHeading": "Actions",
     "choicesHeading": "Choices",
     "timelineHeading": "Level timeline",
     "spellcastingHeading": "Spellcasting",
     "sections": "Sheet sections",
+    "levels": {
+      "label": "Levels",
+      "base": "Base character",
+      "level": "Level {level}",
+      "unresolved": "To do"
+    },
+    "panels": {
+      "label": "Sheet panels"
+    },
     "name": "Name",
     "ancestry": "Ancestry",
     "level": "Level",
+    "levelBadge": "Lv {level}",
+    "portrait": {
+      "upload": "Upload portrait",
+      "remove": "Remove portrait",
+      "notPng": "That file is not a PNG. Choose a square PNG.",
+      "notSquare": "That image is not square. Crop it to a square and try again.",
+      "tooLarge": "That image is over 256 KiB. Shrink it and try again."
+    },
     "created": "Created",
     "updated": "· updated",
     "version": "· version {version}",
     "conflict": "Someone else changed this character. Showing their latest version.",
     "saveFailed": "Could not save. Try again.",
-    "buildHeading": "Build",
     "heritage": "Heritage",
     "ancestryPlaceholder": "Search ancestries by name",
     "heritagePlaceholder": "Search heritages by name",
@@ -63,17 +239,62 @@
     "secondSubclass": "Second subclass",
     "secondKeyAttribute": "Second key attribute",
     "featsHeading": "Feats",
-    "featuresHeading": "Class features",
     "cleared": {
       "heading": "Cleared by your last change",
       "heritage": "{name} doesn’t belong to the new ancestry, so your heritage was cleared. Pick another.",
       "dismiss": "Dismiss"
     },
     "notChosen": "Not chosen",
-    "skillTrainedFrom": "Already trained in {skill} (from {source})",
     "optionTrained": "Already trained in {skills}",
     "skillTrainedTwice": "Trained by {first} and {second}; the second training is lost",
     "trainedSource": "{name}",
+    "coating": {
+      "heading": "Space linked to {name}: poisons and oils up to 1 Bulk, {bulk} tenths used",
+      "empty": "Nothing is stored in the space",
+      "choose": "Poison or oil to stow in {name}",
+      "stow": "Stow in {name}",
+      "stowing": "Stowing…",
+      "retrieve": "Retrieve {item} from {name}",
+      "retrieving": "Retrieving…"
+    },
+    "authorized": {
+      "ownerOf": "Owner of {name}",
+      "ownerPlaceholder": "Whose blood is etched",
+      "othersOf": "Others allowed to wield {name}",
+      "othersPlaceholder": "Names, separated by commas",
+      "warning": "Holding {name}, you are not named: needles drive into you for {piercing} piercing damage and {bleed} persistent bleed damage, and the bleed can't end while you hold it"
+    },
+    "reservoir": {
+      "stored": "{name} holds {spell}, a spell of rank {rank}",
+      "empty": "No spell is stored. Casting one into {name} takes 1 minute",
+      "choose": "Spell to store in {name}",
+      "store": "Store in {name}",
+      "storing": "Storing…",
+      "channeled": "Channeled Release of {name}",
+      "channeledNote": "Make the Strike yourself: the spell is expended with it, and its effects are not applied here",
+      "safe": "Safe Release of {name}",
+      "expending": "Expending…"
+    },
+    "donning": {
+      "one": "{name} can be donned as a single action",
+      "two": "{name} can be donned as a 2-action activity"
+    },
+    "release": {
+      "set": "Set {name} free",
+      "setting": "Setting free…",
+      "current": "{name} is fighting on its own: its Strikes use an attack modifier of +{attack}. Each round it ends on a failed DC 6 flat check, and it can't be set free again for 10 minutes",
+      "recall": "Recall {name}",
+      "recalling": "Recalling…"
+    },
+    "shape": {
+      "shiftTo": "Shape to shift {name} into",
+      "shift": "Shift {name}",
+      "shifting": "Shifting…",
+      "current": "{name} has the shape of {shape}",
+      "reset": "Return {name} to its own shape",
+      "resetting": "Returning…",
+      "columnName": "Weapon"
+    },
     "runes": {
       "heading": "Runes on {name}",
       "potencyOf": "Potency rune on {name}",
@@ -83,6 +304,7 @@
       "none": "None",
       "asMade": "{grade} (as made)",
       "propertyOf": "Property rune to etch onto {name}",
+      "choice": "Made for",
       "etch": "Etch onto {name}",
       "etching": "Etching…",
       "erase": "Erase {rune} from {name}",
@@ -93,7 +315,30 @@
       "move": "Move rune off {name}",
       "moving": "Moving…",
       "unknownRune": "A rune no loaded content has",
-      "failed": "The rune couldn't be changed. Try again."
+      "failed": "The rune couldn't be changed. Try again.",
+      "kind": {
+        "fundamental": "Fundamental",
+        "property": "Property"
+      },
+      "columns": {
+        "name": "Rune",
+        "kind": "Kind",
+        "effect": "Effect",
+        "price": "Price",
+        "slots": "Property slot",
+        "slotsUsed": "Property slots used"
+      },
+      "targetColumns": {
+        "name": "Item",
+        "kind": "Kind",
+        "slots": "Property slots",
+        "slotsUsed": "Property slots used"
+      },
+      "itemKind": {
+        "weapon": "Weapon",
+        "armor": "Armour",
+        "shield": "Shield"
+      }
     },
     "inventory": {
       "heading": "Inventory",
@@ -104,6 +349,11 @@
       "placeOf": "Where {name} is",
       "namePlaceholder": "The item's own name",
       "place": "Where",
+      "placeEffect": {
+        "addsAll": "Everything inside counts",
+        "ignores": "Ignores some of what it holds",
+        "addsNone": "Adds no Bulk"
+      },
       "loose": "Not in a container",
       "carryOf": "How {name} is carried",
       "carry": {
@@ -119,6 +369,7 @@
       "notInvested": "Not invested",
       "bulkHeading": "Bulk",
       "investmentsHeading": "Investments",
+      "automaticBonusProgression": "Automatic Bonus Progression is on: potency and resilient runes add nothing, and striking runes give way to the devastating attack dice of your level. Those bonuses come with your level instead.",
       "break": {
         "invested": "{actual} items invested, over the limit of {limit}",
         "hands": "Held in {actual} hands, over the {limit} you have",
@@ -127,14 +378,83 @@
         "unknownRune": "A property rune that cannot be etched on this item"
       },
       "remove": "Remove {name}",
+      "acknowledge": "Acknowledge the warnings on {name}",
+      "acknowledging": "Acknowledging…",
+      "acknowledgementRevoke": "Take back the acknowledgement on {name}",
+      "acknowledgementRevoking": "Taking back…",
       "removeConfirm": "Remove {name}? Press again",
+      "customHeading": "Items with no content",
+      "customExplain": "The import kept these by the name Pathbuilder gave them because no loaded content has them. They weigh nothing. Remove one once you have added the real item.",
+      "customLine": "{name} × {count}",
+      "customBadge": "Imported",
       "removing": "Removing…",
       "coinsHeading": "Coins",
+      "simplify": {
+        "label": "Simplify",
+        "pending": "Simplifying…",
+        "done": "Simplified",
+        "nothing": "No coin can be traded up: every coin below platinum holds fewer than ten."
+      },
+      "loot": {
+        "heading": "Add or take coins",
+        "reasonLabel": "Reason",
+        "reason": { "gift": "Gift", "loot": "Loot" },
+        "note": "Note (optional)",
+        "cannotTake": "The coins are worth less than that, so they can't be taken.",
+        "add": "Add coins",
+        "adding": "Adding…",
+        "added": "Added",
+        "take": "Take coins",
+        "taking": "Taking…",
+        "taken": "Taken"
+      },
+      "ledger": {
+        "heading": "Wealth",
+        "total": "{total} gp in all",
+        "empty": "No changes to the coins yet.",
+        "showAll": "Show every change",
+        "amount": "{amount} {coin}",
+        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
+        "reason": {
+          "opening": "Starting coins",
+          "purchase": "Shop purchase",
+          "adjustment": "Set by hand",
+          "income": "Earned income",
+          "transfer": "Moved to or from another purse",
+          "gift": "Gift",
+          "loot": "Loot",
+          "simplify": "Traded up for larger coins",
+          "giftNoted": "Gift: {note}",
+          "lootNoted": "Loot: {note}"
+        }
+      },
       "coin": {
         "pp": "Platinum (pp)",
         "gp": "Gold (gp)",
         "sp": "Silver (sp)",
         "cp": "Copper (cp)"
+      },
+      "placeColumns": {
+        "name": "Place",
+        "bulk": "Holds",
+        "items": "Items"
+      },
+      "placeBulk": "{held} of {capacity} Bulk",
+      "placeBulkUnlimited": "{held} Bulk, no limit",
+      "placeItems": "{count, plural, =0 {Empty} one {# item} other {# items}}",
+      "carryColumns": {
+        "name": "Carried",
+        "hands": "Hands",
+        "effect": "Effect",
+        "bulk": "Bulk counted",
+        "handsUsed": "Hands used"
+      },
+      "carryEffect": {
+        "worn": "On the body, so it takes no hand",
+        "oneHand": "Ready to use, in one hand",
+        "twoHands": "Ready to use, in both hands",
+        "stowed": "Put away, in a pack or on the belt",
+        "dropped": "Left behind, so it adds no Bulk"
       }
     },
     "skillsHeading": "Skills",
@@ -147,13 +467,78 @@
         "hint": "What the character is doing while exploring. It suggests the skill of the initiative roll."
       }
     },
+    "environments": {
+      "heading": "Environments",
+      "hint": "Situations the character is in, such as underwater or in the dark. Each can forbid things, and says why.",
+      "none": "No environments in the content yet",
+      "lifted": "{reason} Lifted by {source}.",
+      "blocked": "{reason}",
+      "passTime": {
+        "label": "Time passes:",
+        "tenMinutes": "10 minutes",
+        "oneHour": "1 hour"
+      }
+    },
+    "skills": {
+      "formTraits": "Your form gives you the traits {traits} on this roll."
+    },
+    "breath": {
+      "hold": "Hold breath ({rounds, plural, one {# round} other {# rounds}})",
+      "air": "Air left: {rounds, plural, one {# round} other {# rounds}}",
+      "suffocating": "Out of air: you are unconscious and suffocating. Saves made: {checks}. The next is a Fortitude save against DC {dc}.",
+      "loseRound": "Lose a round",
+      "loseAll": "Speak or cast: lose all air",
+      "breatheAgain": "Breathe again",
+      "undo": "Undo"
+    },
     "roleplay": {
       "heading": "Appearance and personality",
       "appearance": "Appearance",
       "personality": "Personality",
-      "empty": "Not written yet"
+      "empty": "Not written yet",
+      "inForm": "In form: {name}. The appearance below is your own.",
+      "formAppearance": "As {name} you look like a creature with the traits {traits}."
     },
     "downtimeHeading": "Downtime",
+    "retraining": {
+      "heading": "Retraining",
+      "explain": "Swap a feat, skill increase, spell or class choice for another. A feat, skill increase or spell takes a week of days, a class choice a month; the pick changes on the last day.",
+      "nothing": "Nothing the character holds can be retrained yet.",
+      "slot": "Pick to retrain",
+      "target": "Retrain to",
+      "start": "Start retraining",
+      "starting": "Starting",
+      "started": "Started",
+      "project": "Retraining {slot}: {from} to {to}, {done} of {needed} days.",
+      "days": "Days worked",
+      "work": "Work the days",
+      "working": "Working",
+      "worked": "Worked",
+      "cancel": "Cancel retraining",
+      "cancelConfirm": "Cancel? Press again"
+    },
+    "income": {
+      "heading": "Earn Income",
+      "explain": "Work a task for pay: roll the skill against the task's DC, and each day is paid by how well it went.",
+      "noSkills": "Earn Income needs a skill you are trained in.",
+      "skill": "Skill",
+      "level": "Task level",
+      "days": "Days",
+      "result": "Result",
+      "dc": "DC {dc}",
+      "payout": "Earns {payout}",
+      "nothing": "Nothing",
+      "roll": "Roll",
+      "collect": "Collect",
+      "collecting": "Collecting…",
+      "collected": "Collected",
+      "degree": {
+        "criticalSuccess": "Critical success",
+        "success": "Success",
+        "failure": "Failure",
+        "criticalFailure": "Critical failure"
+      }
+    },
     "shop": {
       "heading": "Shop",
       "loadError": "The shop could not be loaded. Try again.",
@@ -170,39 +555,50 @@
       "kitsHint": "A kit adds every item in it at once, what its backpack holds packed inside.",
       "kitsLoadError": "The kits could not be loaded. Try again."
     },
+    "rituals": {
+      "heading": "Rituals",
+      "unknown": "Unknown content"
+    },
+    "unplacedPicks": {
+      "heritageHeading": "Heritage the ancestry does not offer",
+      "heritageExplain": "The import named this heritage but the ancestry does not offer it, so it was kept as imported and breaks a rule. Pick a heritage, or dismiss it.",
+      "languageHeading": "Languages with no slot",
+      "spellHeading": "Spells with no slot",
+      "spellExplain": "The import found these spells but no prepared or repertoire slot took them, so they were kept as imported and break a rule. Pick one in a spell slot, or dismiss it.",
+      "languageExplain": "The import found these languages but no language slot has room for them, so they were kept as imported and break a rule. Pick one in a language slot, or dismiss it.",
+      "unknown": "Unknown content",
+      "dismiss": "Dismiss",
+      "dismissNamed": "Dismiss {name}"
+    },
+    "customLanguages": {
+      "heading": "Custom languages",
+      "explain": "The import named these languages but no loaded content defines them, so they are kept by name. They use no language slot.",
+      "imported": "Imported",
+      "remove": "Remove",
+      "removeNamed": "Remove {name}"
+    },
     "feats": {
       "slot": "{prompt}, level {level}",
       "slotFrom": "Feat from {entry}, level {level}",
-      "placeholder": "Search feats by name",
       "unknownFeat": "Unknown feat",
       "unmet": "Prerequisites not met: {prerequisites}",
-      "locked": "Locked until you have {needed, plural, one {# more feat} other {# more feats}} from {archetype}",
-      "level": "Level {level}",
-      "group": {
-        "ancestry": "Ancestry feats",
-        "class": "Class feats",
-        "skill": "Skill feats",
-        "general": "General feats",
-        "bonus": "Bonus feats"
-      },
-      "display": {
-        "active": "Active",
-        "modifier": "Modifier",
-        "grantOnly": "Grants only",
-        "narrative": "Narrative"
-      },
-      "showGrantOnly": "Show feats that only grant something else",
-      "from": "From {entry}",
-      "none": "No feat slots yet. Pick a class and ancestry first."
+      "locked": "Locked until you have {needed, plural, one {# more feat} other {# more feats}} from {archetype}"
+    },
+    "spellItems": {
+      "wand": "{name} ({left}/{max} casts)",
+      "staff": "{name} ({left}/{max} charges)"
     },
     "spellTargets": {
-      "label": "Show spells by targets",
-      "all": "All",
       "single": "Single target",
       "multiple": "Multiple targets"
     },
+    "spellFilter": {
+      "source": "Source"
+    },
     "prepared": {
       "heading": "Prepared spells: {tradition}",
+      "everything": "Show every spell",
+      "available": "Available to you: spells this slot can take, no unique spells or artifacts.",
       "cantrips": "Cantrips, cast at {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank",
       "cantripSlot": "Cantrip {number}",
       "rankSlot": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank slot {number}",
@@ -224,12 +620,41 @@
       "signatureCastAt": "{spell}, the signature spell, is cast at {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank.",
       "signatureCastFrom": "{spell}, the signature spell, is cast at any rank from {low, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} to {high, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}."
     },
-    "spellAccess": {
-      "heading": "Uncommon, rare and unique spells",
-      "spell": "Spell",
-      "add": "Add access",
-      "adding": "Adding…",
-      "added": "Added"
+    "familiar": {
+      "heading": "Familiar",
+      "amount": "Hit Points for the familiar",
+      "command": "Command",
+      "commanded": "Commanded: 2 actions this turn",
+      "noConditions": "No conditions on the familiar",
+      "replaceNote": "{name} is dead. Your patron replaces your familiar at your next daily preparations, and the new one knows the same spells.",
+      "replace": "Have the patron replace it"
+    },
+    "companion": {
+      "heading": "Companion",
+      "amount": "Hit Points for {name}",
+      "command": "Command {name}",
+      "commanded": "Commanded: 2 actions this turn",
+      "support": "Support {name}",
+      "noConditions": "No conditions on the companion"
+    },
+    "companions": {
+      "heading": "Companions",
+      "none": "No animal companion yet. An Animal Companion feat gives you one to choose.",
+      "source": "Animal Companion",
+      "species": "Species: {species}",
+      "size": "Size: {size}",
+      "hitPoints": "Hit Points {value}",
+      "armorClass": "AC {value}",
+      "speed": "Speed {value} feet",
+      "movement": "Also moves: {list}",
+      "attributes": "{list}",
+      "saves": "Fortitude {fortitude}, Reflex {reflex}, Will {will}, Perception {perception}",
+      "skills": "Skills: {list}",
+      "senses": "Senses: {list}",
+      "special": "Special: {line}",
+      "strike": "Strike {attack}, {dice}{die} {bonus} {type}",
+      "replace": "Replace",
+      "release": "Release"
     },
     "deity": {
       "heading": "Deity",
@@ -253,21 +678,34 @@
     "hp": {
       "label": "Hit Points",
       "temp": "+{temp} temporary",
+      "total": "of {max}",
+      "state": {
+        "bloodied": "Bloodied",
+        "critical": "Near death",
+        "down": "Down"
+      },
       "amount": "Amount",
       "damage": "Damage",
+      "critical": "Critical hit",
       "heal": "Heal",
+      "fromEffect": "From a spell or effect: +{amount} from {source}",
+      "unnamedHealingSource": "an effect",
       "set": "Set HP",
       "setTemp": "Set temp HP",
       "fastHealing": "Fast healing {amount}.",
       "regeneration": "Regeneration {amount}.",
       "stoppedBy": "Stopped by {types} damage.",
       "grantedTemp": "{amount} temporary Hit Points from effects.",
+      "unrecoverable": "{amount} Hit Points can't be healed while these effects last.",
       "size": "Size {size}, reach {reach} feet.",
+      "sizeFromForm": "Size {size}, reach {reach} feet, from {form}; your own size is {own}.",
+      "unnamedForm": "a battle form",
       "noMax": "Hit Points show once the character has an ancestry and a class."
     },
     "consumables": {
       "use": "Use",
       "summary": "{name} ×{quantity} ({cost})",
+      "unresolved": "Cannot roll: {reference} has no value for this character.",
       "costOne": "1 action",
       "costTwo": "2 actions",
       "costThree": "3 actions",
@@ -278,9 +716,18 @@
       "amount": "Damage coming in",
       "block": "Shield Block",
       "summary": "{name} ({state}): {left}/{hitPoints} HP, Hardness {hardness}",
+      "layers": "Layers to break",
+      "shards": "The shards deal {damage} {type} damage to the creature that broke the shield, if it is within 5 feet (basic Reflex save).",
+      "summaryUndamageable": "{name}: Hardness {hardness}, can't be damaged",
       "whole": "whole",
       "broken": "broken",
       "destroyed": "destroyed"
+    },
+    "trigger": {
+      "title": "{count, plural, one {A triggered ability needs your answer} other {# triggered abilities need your answer}}",
+      "uses": "{current}/{max} uses left",
+      "decline": "Decline",
+      "declineNamed": "Decline {name}"
     },
     "turn": {
       "label": "Turn",
@@ -291,6 +738,8 @@
       "pipSpent": "Spent",
       "pipQuickened": "Quickened action",
       "pipQuickenedFor": "Quickened action: {restriction}",
+      "pipQuickenedStrike": "Quickened action: only to Strike with a quickstrike weapon",
+      "pipQuickenedStrikeWith": "Quickened action: only to Strike with {weapon}",
       "reactionReady": "Reaction ready",
       "reactionSpent": "Reaction spent",
       "attacksMade": "{count, plural, one {# attack made} other {# attacks made}}",
@@ -319,17 +768,9 @@
       "costReaction": "Reaction",
       "costFree": "Free action"
     },
-    "death": {
-      "label": "Death",
-      "dead": "Dead",
-      "dying": "Dying {value}",
-      "wounded": "Wounded {value}",
-      "doomed": "Doomed {value}",
-      "recovery": "Recovery check (DC {dc})",
-      "value": "Condition value",
-      "setDying": "Set dying",
-      "setWounded": "Set wounded",
-      "setDoomed": "Set doomed"
+    "uses": {
+      "roundsLeft": "{count, plural, one {# round left} other {# rounds left}}",
+      "reset": "Reset"
     },
     "resources": {
       "heroPoints": "Hero Points",
@@ -349,6 +790,23 @@
       "implied": "Also: {name}",
       "overridden": "Replaced by {name}"
     },
+    "active": {
+      "label": "Active",
+      "count": "Active ({count})",
+      "none": "Nothing is active.",
+      "sourceSelf": "Cast by you",
+      "sourceAlly": "From {name}",
+      "sourceGm": "A boon from the GM",
+      "sustained": "Sustained",
+      "atMost": "{count, plural, one {# round} other {# rounds}} at most",
+      "sustain": "Sustain",
+      "dismiss": "Dismiss",
+      "longer": "Add a round",
+      "shorter": "Take a round off",
+      "lapsing": "These spells end if you end your turn without sustaining them: {names}.",
+      "endAnyway": "End turn",
+      "keepGoing": "Keep going"
+    },
     "effects": {
       "label": "Effects",
       "none": "No effects",
@@ -363,16 +821,43 @@
       "add": "Apply",
       "raise": "Raise",
       "lower": "Lower",
-      "remove": "Remove",
+      "formPick": "Which form",
+      "rankPick": "Cast at rank",
+      "traditionPick": "Cast with tradition",
+      "spellPick": "Cast from spell",
+      "rankOption": "Rank {rank}",
+      "form": "{name} form",
+      "rank": "Rank {rank}",
+      "remove": "Dismiss",
+      "spellSave": "{source}: at the start of each of your turns, attempt a new save against one hostile spell. If you succeed it ends; if you fail it goes on unchanged.",
+      "unnamedSaveSource": "An effect",
+      "endBySave": "New save succeeded: end it",
       "fromAlly": "From {name}",
       "fromGm": "From the GM",
-      "remaining": "{count, plural, one {# round left} other {# rounds left}}"
+      "remaining": "{count, plural, one {# round left} other {# rounds left}}",
+      "usesLeft": "{count, plural, one {# use left} other {# uses left}}",
+      "spendUse": "Use"
+    },
+    "formPreview": {
+      "feet": "{value} feet",
+      "tempHp": "Temporary Hit Points",
+      "size": "Size",
+      "strikes": "Strikes",
+      "senses": "Senses",
+      "casting": "Casting spells",
+      "speech": "Speaking",
+      "hands": "Using your hands",
+      "can": "You can",
+      "cannot": "You can't"
     },
     "counted": {
       "slot": "{source} rank {rank} slots",
       "poolSlot": "{source} {pool} rank {rank} slots",
       "refund": "Refund",
       "overcharge": "Overcharge"
+    },
+    "spellResources": {
+      "label": "Spell resources"
     },
     "saveState": {
       "saving": "Saving",
@@ -427,24 +912,58 @@
       "setupHeading": "{name} check: choose what applies",
       "modifier": "Modifier {modifier}",
       "go": "Roll",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "history": {
+        "title": "Roll history",
+        "empty": "No rolls yet",
+        "clear": "Clear history",
+        "last": "{name}: {total}",
+        "lastWithDegree": "{name}: {total}, {degree}"
+      }
     },
-    "reportBug": "Report a bug"
+    "reportBug": "Report a bug",
+    "actionsMenu": "Sheet actions",
+    "configuration": {
+      "title": "Character configuration"
+    },
+    "itemActions": {
+      "stowed": "Hold or wear it to use it",
+      "notInvested": "Invest it to use it",
+      "noUses": "No uses left",
+      "usedThisMinute": "Used this minute, {rounds, plural, one {# round} other {# rounds}} left",
+      "usedThisTenMinutes": "Used in the last 10 minutes, {rounds, plural, one {# round} other {# rounds}} left",
+      "usedThisHour": "Used this hour, {rounds, plural, one {# round} other {# rounds}} left",
+      "noCharges": "Not enough charges",
+      "notPrepared": "Not the staff you prepared for the day"
+    }
   },
   "validation": {
     "unknownAncestry": "That ancestry is not available. Choose another.",
     "exportUnnamedContent": "{count, plural, one {# thing this character uses is} other {# things this character uses are}} not in any loaded content pack, so the file would lose {count, plural, one {it} other {them}}.",
     "slotNotOpen": "This character has no such choice at any level, so nothing can be picked for it.",
     "selectionNotOffered": "That option is not available for this choice at any level. Choose another.",
+    "exportUrl": {
+      "notUrl": "That isn't a link. Paste a Pathbuilder JSON link, or the JSON itself.",
+      "foreignHost": "Only links to pathbuilder2e.com can be fetched. Paste the JSON itself instead.",
+      "badId": "This link has no character id. Copy the whole link from Pathbuilder's Export JSON menu.",
+      "timedOut": "Pathbuilder did not answer in time. Try again, or paste the JSON instead.",
+      "tooLarge": "Pathbuilder sent more than an export can be. Paste the JSON itself instead.",
+      "notJson": "Pathbuilder did not answer with an export. Check the link, or paste the JSON instead.",
+      "unavailable": "Pathbuilder could not be reached for that link. Try again, or paste the JSON instead."
+    },
     "unmatchedAncestry": "No loaded content has the ancestry {ancestry}, so this character can't be imported yet.",
     "boostTaken": "A boost given with this one already raises that attribute. Choose another.",
     "flawTaken": "Another voluntary flaw already lowers that attribute. Choose another.",
     "itemNotFound": "This character no longer has that item. Reload to see their inventory as it is.",
+    "keyItemLocked": "This is a key item the GM gave this character. Only the GM can take it back.",
     "containerNotFound": "This character no longer has that container. Reload to see their inventory as it is.",
     "containerInsideItself": "A container can't go inside itself or inside something it holds. Choose another place.",
     "unknownItem": "That item is not available. Choose another.",
     "cannotAfford": "This character can't afford that: its coins are worth less than the cost. Buy fewer, or add it without paying.",
     "cannotAffordKit": "This character can't afford that kit: its coins are worth less than its price. Add it without paying instead.",
+    "cannotHoldCoins": "This character's purse can't hold that many more coins.",
+    "cannotTakeCoins": "This character's coins are worth less than that, so they can't be taken.",
+    "nothingToSimplify": "No coin can be traded up: every coin below platinum holds fewer than ten.",
     "unknownKit": "That kit is not available. Choose another.",
     "unknownKitItem": "That kit holds an item no loaded content has, so it can't be added. Choose another kit.",
     "kitNotAContainer": "That kit packs items inside one that can't hold anything, so it can't be added. Choose another kit.",
@@ -461,9 +980,14 @@
     "takesNoRunes": "Runes go on weapons, armor and shields only.",
     "runeNotForItem": "That rune doesn't go on this item.",
     "runeNotHigher": "This item comes with that rune at grade {grade}. Etch a higher grade.",
+    "lockNotKept": "That pick can't be kept: its slot only opens under a pick that is not locked. Lock the picks it depends on, or unlock it.",
+    "roleHasNoClass": "No class plays that role.",
     "unknownRune": "No loaded pack has that property rune.",
     "specificRunes": "A specific magic item's property runes are part of it. They can't be etched, erased or moved, and runes can't be moved onto or off it.",
     "runeEtched": "This item already has that rune.",
+    "runeNeedsChoice": "Choose what this rune is made for: acid, cold, electricity or fire.",
+    "runeTakesNoChoice": "This rune isn't made for anything in particular, so it takes no choice.",
+    "runeChoiceTaken": "This item already has an energy-resistant rune for that damage type. Each must resist a different one.",
     "propertyRunesFull": "This item's potency rune leaves room for {maximum, plural, =0 {no property runes} one {# property rune} other {# property runes}}. Etch a higher potency rune first.",
     "runeNotEtched": "That rune isn't etched onto this item.",
     "transferSameItem": "Choose another item to move the rune onto.",
@@ -476,6 +1000,22 @@
     "unknownSpell": "That spell is not available to prepare. Choose another.",
     "spellAccessCommon": "That spell is common, so every caster of its tradition has access to it already.",
     "spellAccessFull": "This character has access to {maximum} uncommon, rare and unique spells already, the most a build lists. Remove one first.",
+    "overrideReasonRequired": "Say why this statistic differs from what the rules give. An override needs a reason.",
+    "overrideUnknown": "That override is no longer on the character. Reload the sheet and try again.",
+    "overrideFull": "This character has as many overrides as it can hold. Remove one first.",
+    "overrideRevisionsFull": "That override has been edited as many times as it keeps. Remove it and add a new one.",
+    "customEffectNameRequired": "Name this effect. A custom effect needs a name.",
+    "customEffectLinesRequired": "Add at least one line. A custom effect with no lines changes nothing.",
+    "customEffectSetUntyped": "A line that sets a statistic has no type. Only a line that adjusts one does.",
+    "customEffectUnknown": "That custom effect is no longer on the character. Reload the sheet and try again.",
+    "customEffectFull": "This character has as many custom effects as it can hold. Remove one first.",
+    "customEffectGmOwned": "Your GM set this effect, so only your GM can remove it. Ask them if it should go.",
+    "overrideGmOwned": "Your GM set this override, so only your GM can remove it. Ask them if it should go.",
+    "retrainingSlotBusy": "This pick is being retrained. Cancel the retraining or finish it first.",
+    "retrainingBusy": "This character is retraining already. Finish or cancel it first.",
+    "retrainingNone": "This character is not retraining anything.",
+    "retrainingNotAllowed": "This pick can't be retrained.",
+    "retrainingSame": "Retrain to a different pick than the one held.",
     "repertoireSwapUsed": "This character has swapped a repertoire spell at level {level} already. Only one spell can be swapped each time they level up; the rest take retraining.",
     "noMaxHitPoints": "This character's maximum Hit Points can't be worked out until it has an ancestry and a class. Choose them first.",
     "conditionUnknown": "That condition isn't in the loaded content. Choose another.",
@@ -487,11 +1027,19 @@
     "staffSlotNotExpendable": "Only a spell slot of a prepared spellcasting entry can be expended for charges. Choose another.",
     "preparedSlotNotPrepared": "Daily preparations only change prepared spells. Choose a slot of a prepared spellcasting entry.",
     "preparedSlotRepeated": "A slot can be changed once in one daily preparations. Remove the repeat.",
+    "environmentUnknown": "That is not an environment in the content this character uses.",
     "explorationUnknown": "That is not an exploration activity in the content this character uses.",
+    "shapeNotShifting": "That item has no shifting rune, so it cannot take another shape.",
+    "shapeUnavailable": "That weapon cannot take that shape: it must be another melee weapon that takes the same number of hands.",
     "effectUnknown": "That effect is not in the content this character uses.",
     "effectMissing": "That effect is no longer on the character. Reload the sheet and try again.",
     "effectFull": "This character has as many effects as it can hold. Remove one first.",
     "effectBadge": "The badge does not fit that effect: a rolled effect needs its roll, and a counter stays within its range.",
+    "effectRank": "Only a polymorph effect is cast at a rank.",
+    "effectNoUses": "This effect has no uses to spend.",
+    "companionUnknown": "That companion is not one this character has. Reload the sheet and try again.",
+    "companionInactive": "Only a companion that is with its master can be commanded.",
+    "companionIllegal": "A companion can't move to that status from where it is. A dead companion can only be raised.",
     "consumableNotHeld": "That item is not a consumable you hold.",
     "consumableWrongAction": "That spend is not this consumable's activation.",
     "consumableWrongEffect": "That effect is not the one this consumable gives.",
@@ -523,24 +1071,60 @@
     "spendAttackNotAllowed": "This action is not an attack.",
     "spendPaymentNotAllowed": "This spell can't be cast with that slot or Focus Point.",
     "spendAlreadySpent": "That use is already in the log.",
-    "spendNotSpent": "That use is not in the log, so there is nothing to take back."
+    "spendNotSpent": "That use is not in the log, so there is nothing to take back.",
+    "spendNoSuchSpell": "That spell is not active.",
+    "spendNotSustained": "That spell is not sustained, or not for that long.",
+    "spendDismissNotAllowed": "That spell can be dismissed at will, without the Dismiss action.",
+    "spendAlreadySustained": "That spell was already sustained this turn.",
+    "spendSustainLimit": "That spell has run to the longest it can be sustained.",
+    "spendTooManySpells": "There are too many active spells to add another.",
+    "spendNoSuchEffect": "That form is no longer on the character.",
+    "spendShiftNotAllowed": "That spell cannot change the character into that form."
   },
   "turn": {
     "started": "Your turn begins.",
     "fastHealing": "Fast healing restores {amount} Hit Points.",
     "regeneration": "Regeneration restores {amount} Hit Points.",
+    "tempHitPoints": "You have {amount} temporary Hit Points.",
     "effectExpired": "An effect ended.",
+    "triggeredAbility": "A triggered ability applied.",
+    "triggerPrompt": "{count, plural, one {A triggered ability is waiting for you.} other {# triggered abilities are waiting for you.}}",
+    "spellEnded": "A sustained spell ended.",
     "conditionEnded": "A condition ended.",
     "conditionLowered": "A condition went down to {value}.",
     "persistentDamage": "Persistent damage: you take {amount}.",
     "flatCheckPassed": "Flat check {die} against DC {dc}: the persistent damage ends.",
-    "flatCheckFailed": "Flat check {die} against DC {dc}: the persistent damage continues."
+    "flatCheckFailed": "Flat check {die} against DC {dc}: the persistent damage continues.",
+    "airLost": "You have {air, plural, one {# round} other {# rounds}} of air left.",
+    "fellUnconscious": "You run out of air and fall unconscious.",
+    "suffocationSaved": "Suffocation: Fortitude save {total} against DC {dc} holds.",
+    "suffocationFailed": "Suffocation: Fortitude save {total} against DC {dc} fails; you take {amount} damage.",
+    "suffocationDied": "Suffocation: Fortitude save {total} against DC {dc} critically fails; you die.",
+    "environmentDamage": "The environment hurts you: you take {amount}.",
+    "environmentCondition": "Time in the environment takes its toll: you gain a condition."
   },
   "import": {
     "title": "Import from Pathbuilder",
-    "description": "Paste a Pathbuilder 2e JSON export to see what Pioneer can read from it, then create a character from it.",
-    "exportLabel": "Pathbuilder export (JSON)",
-    "exportPlaceholder": "Paste the text from Pathbuilder's Export JSON menu",
+    "hub": {
+      "title": "Import a character",
+      "description": "Choose where the character comes from.",
+      "back": "Back to the creation choices",
+      "pathbuilder": {
+        "title": "Import from Pathbuilder",
+        "description": "Bring in a character exported from Pathbuilder 2e."
+      },
+      "backup": {
+        "title": "Import from a Pioneer backup",
+        "description": "Restore a character from a Pioneer JSON backup file."
+      }
+    },
+    "description": "Paste a Pathbuilder 2e JSON export, or its link, to see what Pioneer can read from it, then create a character from it.",
+    "exportLabel": "Pathbuilder export (JSON or link)",
+    "exportPlaceholder": "Paste the text from Pathbuilder's Export JSON menu, or a link like https://pathbuilder2e.com/json.php?id=123456",
+    "fetch": "Fetch export",
+    "fetching": "Fetching",
+    "fetched": "Fetched",
+    "fetchFailed": "Could not fetch the export. Try again, or paste the JSON instead.",
     "problem": {
       "malformed": "This isn't a Pathbuilder export Pioneer can read. Copy the whole text from Pathbuilder's Export JSON and paste it again.",
       "exportFailed": "Pathbuilder marked this export as failed. Export again from Pathbuilder."
@@ -574,7 +1158,8 @@
       "matched": "Matched",
       "unmatched": "Not found",
       "kindNotLoaded": "Not loaded yet",
-      "notOffered": "Not offered"
+      "notOffered": "Not offered",
+      "custom": "Kept as custom"
     },
     "result": {
       "heading": "Imported from Pathbuilder",
@@ -599,6 +1184,8 @@
       "discrepancyWhy": "Why Pioneer's value is what it is",
       "ruleBreaking": "{count, plural, one {# item was kept as imported but breaks a rule} other {# items were kept as imported but break a rule}}.",
       "ruleBreakingReview": "Review them in the inventory",
+      "ruleBreakingPicks": "{count, plural, one {# heritage, language or spell fits no slot, so it was kept as imported but breaks a rule} other {# heritages, languages or spells fit no slot, so they were kept as imported but break a rule}}. Place each in a slot or dismiss it, on the sheet.",
+      "ruleBreakingFeats": "{count, plural, one {# feat fits no slot, so it was kept as imported but breaks a rule} other {# feats fit no slot, so they were kept as imported but break a rule}}. Place each in a slot or dismiss it, on the sheet's feats.",
       "statistic": {
         "named": "{name}",
         "defenseUnarmored": "Unarmored defense",
@@ -614,7 +1201,6 @@
         "spellDc": "Spell DC ({entry})",
         "spellSlots": "Spell slots ({entry}, {rank, select, cantrip {cantrips} other {rank {rank}}})"
       },
-      "notCarried": "Characters can't hold these yet, so they weren't kept: {fields}.",
       "groupSummary": "{kind} · {count, number} not carried over",
       "allMatched": "Every name matched content you have loaded."
     },
@@ -662,12 +1248,14 @@
         "background": "Backgrounds",
         "class": "Classes",
         "classFeature": "Class features",
+        "companionSpecies": "Companion species",
         "condition": "Conditions",
         "consumable": "Consumables",
         "creature": "Creatures",
         "damageType": "Damage types",
         "deity": "Deities",
         "effect": "Effects",
+        "environment": "Environments",
         "equipment": "Equipment",
         "feat": "Feats",
         "heritage": "Heritages",
@@ -693,6 +1281,15 @@
     "packs": "Packs:",
     "items": "Items:",
     "entry": "{name} ({pack})"
+  },
+  "companions": {
+    "kindTaken": "This character already has a {kind}. Archive it before adding another.",
+    "restoreBlocked": "This character already has a {kind}. Archive it before restoring this one.",
+    "limitReached": "This character already has {limit} live {kind} companions. Archive one before adding another.",
+    "restoreLimitReached": "This character already has {limit} live {kind} companions. Archive one before restoring this one."
+  },
+  "itemApprovals": {
+    "campaignApproves": "{campaign} approves the rule-breaking items of this character. Its GM decides, not you."
   },
   "ruleLimits": {
     "loadError": "Could not load the table limits.",
@@ -750,5 +1347,46 @@
     "dependencyUnreadable": "{pack} extends {dependency}, which you cannot read, so it cannot be enabled.",
     "alwaysOnRefusal": "Official packs are always on.",
     "requiredByRefusal": "{packs} still extend this pack. Disable them first."
+  },
+  "new": {
+    "title": "Create a character",
+    "description": "Choose how to start your next hero.",
+    "back": "Back to characters",
+    "import": {
+      "title": "Import",
+      "description": "Bring in a character from Pathbuilder or a Pioneer backup."
+    },
+    "generate": {
+      "title": "Generate",
+      "description": "Pick an archetype and let Pioneer build a level 1 character."
+    },
+    "create": {
+      "title": "Create",
+      "description": "Build a level 1 character yourself, choice by choice."
+    }
+  },
+  "create": {
+    "title": "Create",
+    "description": "Build a level 1 character one choice at a time. Nothing is saved until the last step here.",
+    "steps": {
+      "details": "Name",
+      "ancestry": "Ancestry",
+      "heritage": "Heritage",
+      "background": "Background",
+      "class": "Class"
+    },
+    "detailsHint": "What is your character called?",
+    "ancestryHint": "Pick an ancestry.",
+    "heritageHint": "Pick a heritage of that ancestry.",
+    "backgroundHint": "Pick a background.",
+    "classHint": "Pick a class.",
+    "subclass": "Subclass",
+    "failed": "The character could not be made. Try again.",
+    "levelOne": {
+      "title": "Level 1 choices",
+      "description": "Place the ability boosts, skills and feats your character gets at level 1.",
+      "hint": "Equipment and spells are chosen on the sheet.",
+      "finish": "Open the sheet"
+    }
   }
 }

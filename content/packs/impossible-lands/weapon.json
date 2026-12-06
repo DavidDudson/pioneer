@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=258",
+        "page": 220
       }
     ],
     "description": [
@@ -62,7 +64,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=270",
+        "page": 220
       }
     ],
     "description": [
@@ -114,7 +118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=260",
+        "page": 220
       }
     ],
     "description": [
@@ -165,7 +171,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=261",
+        "page": 220
       }
     ],
     "description": [
@@ -216,7 +224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=262",
+        "page": 220
       }
     ],
     "description": [
@@ -267,7 +277,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1811"
       }
     ],
     "description": [
@@ -356,7 +368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1811"
       }
     ],
     "description": [
@@ -444,7 +458,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1811"
       }
     ],
     "description": [
@@ -533,7 +549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1811"
       }
     ],
     "description": [
@@ -622,7 +640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=263",
+        "page": 220
       }
     ],
     "description": [
@@ -673,7 +693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=264",
+        "page": 221
       }
     ],
     "description": [
@@ -724,7 +746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=266",
+        "page": 221
       }
     ],
     "description": [
@@ -775,7 +799,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=267",
+        "page": 221
       }
     ],
     "description": [
@@ -826,7 +852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=257",
+        "page": 108
       }
     ],
     "description": [
@@ -883,7 +911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=268",
+        "page": 221
       }
     ],
     "description": [
@@ -934,7 +964,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=269",
+        "page": 221
       }
     ],
     "description": [

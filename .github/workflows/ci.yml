@@ -14,27 +14,73 @@ env:
   NX_MAX_CACHE_SIZE: 512MB
 
 concurrency:
-  # Each push to main gets its own group: a group holds one pending run, so a shared one dropped every queued
-  # main run when the next merge landed, and main never finished a run.
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A newer push supersedes the run before it, on a pull request and on main alike. Main shares one group, so only the
+  # most recent push is ever running or waiting (a run is about 25 jobs); the commits it skips are covered by the run
+  # of the one after.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: true
 
 jobs:
-  # `bun run check` split by runtime so each job stays near 4 minutes. The ci:* scripts together cover check;
+  # Decides what the rest needs. The check and test matrices live in .github/ci-jobs.json; this keeps the entries that
+  # cover a project the change affects (tools/ci-plan-run.ts), so a docs or content-only push runs lint and little else.
+  # A pull request is measured against its base branch, main against its last passing run. Each part of the matrices
+  # keeps its reason: the character feature suite is split in parts because one worker's memory grows with every file
+  # (the sheet page specs, the heaviest, by name); the api's character generation is split in four by the generate-*
+  # configurations, which name the Player Core classes between them (a class added to that test goes in one of them
+  # too), and its spell picks in four by the generate-spells-* ones, which name the casters and non-casters (a class
+  # added to that test goes in one of them too); the rules-ui stories took over 5 minutes on a cold cache, so they run in three shards. A new project needs
+  # no entry: the "rest" entries take every project the others do not name.
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      fetch_base: ${{ steps.plan.outputs.fetch_base }}
+      check: ${{ steps.plan.outputs.check }}
+      test: ${{ steps.plan.outputs.test }}
+      run_check: ${{ steps.plan.outputs.run_check }}
+      run_test: ${{ steps.plan.outputs.run_test }}
+      workflows: ${{ steps.plan.outputs.workflows }}
+      infra: ${{ steps.plan.outputs.infra }}
+    defaults:
+      run:
+        shell: nix develop --command bash -euo pipefail {0}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+        with:
+          github_access_token: ${{ github.token }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Plan
+        id: plan
+        run: bun tools/ci-plan-run.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # `bun run check` split by runtime so each job stays under 5 minutes. The ci:* scripts together cover check;
   # a target added to check goes in one of them too.
   check:
     name: Check (${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.run_check == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { name: lint, id: lint, script: ci:lint, args: '' }
-          - { name: typecheck and build, id: build, script: ci:build, args: '' }
-          - { name: storybook, id: storybook, script: ci:storybook, args: '' }
+      matrix: ${{ fromJSON(needs.plan.outputs.check) }}
     defaults:
       run:
         # Same toolchain as local: every step runs inside the flake devshell.
@@ -46,6 +92,14 @@ jobs:
       - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
         with:
           github_access_token: ${{ github.token }}
+      # The devshell's store paths, restored instead of downloaded from cache.nixos.org by every job. Main saves it;
+      # pull requests only read it, so a branch never fills the repository's cache quota.
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          save: ${{ github.ref == 'refs/heads/main' }}
+          gc-max-store-size-linux: 3G
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
@@ -60,6 +114,17 @@ jobs:
             .nx/workspace-data/*.db
           key: nx-${{ runner.os }}-${{ matrix.id }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-${{ matrix.id }}-
+      # The devshell on its own line, so the step timings show what it costs and Base commit shows the fetch alone.
+      - name: Devshell
+        run: 'true'
+      # nx affected measures against the plan's base commit; only its tree is needed, not its history.
+      - name: Base commit
+        if: needs.plan.outputs.fetch_base == 'true'
+        # Plain bash: git needs nothing from the devshell.
+        shell: bash
+        run: git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$NX_BASE"
+        env:
+          NX_BASE: ${{ needs.plan.outputs.base }}
       - name: Install
         run: bun install --frozen-lockfile
       - name: Check
@@ -68,56 +133,57 @@ jobs:
           # shellcheck disable=SC2086
           bun run "$SCRIPT" $ARGS
         env:
+          NX_BASE: ${{ needs.plan.outputs.base }}
           SCRIPT: ${{ matrix.script }}
           ARGS: ${{ matrix.args }}
           # The Angular compiler (ngc) runs out of its default heap typechecking the web projects.
           NODE_OPTIONS: --max-old-space-size=6144
 
-  # `ci:test` split by project group so each job stays near the others: the character feature (its specs open pages
-  # over Player Core's import), the other web projects (Angular unit tests), and the Bun projects, which hold the
-  # DB tests and so need Postgres. Together the groups cover every project with a test target.
+  # `ci:test` split by project group so each job stays under 5 minutes: the character feature (its specs open pages
+  # over Player Core's import), the other web projects (Angular unit tests), the api (its DB and compiled-binary
+  # tests), and the other Bun projects, which also need Postgres. Together the groups cover every project with a test
+  # target; a project not named below falls into a "rest" group.
   test:
     name: Check (test ${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.run_test == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { name: character, id: character, args: --projects=character-feature }
-          - { name: web, id: web, args: '--projects=tag:platform:web --exclude=character-feature --parallel=2' }
-          - { name: server and domain, id: server, args: '--exclude=tag:platform:web' }
-    services:
-      postgres:
-        # Same major/minor as the devshell's postgresql_18.
-        image: postgres:18.6@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336
-        env:
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      # Admin connection: DB tests create and drop their own databases on it.
-      # Set here so the *.db.test.ts suites run instead of skipping.
-      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/pioneer
+      matrix: ${{ fromJSON(needs.plan.outputs.test) }}
     defaults:
       run:
         # Same toolchain as local: every step runs inside the flake devshell.
         shell: nix develop --command bash -euo pipefail {0}
     steps:
+      # Only the groups marked `db` in .github/ci-jobs.json run database suites; a suite in another group cannot connect.
+      - name: Start Postgres
+        if: matrix.db == true
+        shell: bash
+        run: |
+          # Same major/minor as the devshell's postgresql_18.
+          docker run --detach --name postgres --publish 5432:5432 --env POSTGRES_PASSWORD=postgres \
+            postgres:18.6@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336
+          # Admin connection: DB tests create and drop their own databases on it.
+          {
+            echo 'TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres'
+            echo 'DATABASE_URL=postgres://postgres:postgres@localhost:5432/pioneer'
+          } >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
         with:
           github_access_token: ${{ github.token }}
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          save: ${{ github.ref == 'refs/heads/main' }}
+          gc-max-store-size-linux: 3G
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
@@ -132,20 +198,50 @@ jobs:
             .nx/workspace-data/*.db
           key: nx-${{ runner.os }}-test-${{ matrix.id }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-test-${{ matrix.id }}-
+      - name: Devshell
+        run: 'true'
+      # nx affected measures against the plan's base commit; only its tree is needed, not its history.
+      - name: Base commit
+        if: needs.plan.outputs.fetch_base == 'true'
+        # Plain bash: git needs nothing from the devshell.
+        shell: bash
+        run: git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$NX_BASE"
+        env:
+          NX_BASE: ${{ needs.plan.outputs.base }}
       - name: Install
         run: bun install --frozen-lockfile
+      - name: Wait for Postgres
+        if: matrix.db == true
+        shell: bash
+        run: |
+          for _ in $(seq 1 60); do
+            if docker exec postgres pg_isready --host 127.0.0.1 --username postgres --quiet; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs postgres
+          exit 1
+      # A hung run is stopped by the step, not the job, so its log is kept: a job that times out loses its log.
       - name: Test
+        timeout-minutes: 12
         run: |
           # ARGS holds several nx flags, so it is split on spaces.
           # shellcheck disable=SC2086
           bun run ci:test $ARGS
         env:
+          NX_BASE: ${{ needs.plan.outputs.base }}
           ARGS: ${{ matrix.args }}
           # The Angular compiler worker ran out of its default heap compiling several projects at once.
           NODE_OPTIONS: --max-old-space-size=6144
+      - name: Processes after a stopped test run
+        if: failure() || cancelled()
+        run: ps -eo pid,ppid,pcpu,pmem,etime,args --sort=-pcpu | head -25 && free -m
 
   workflows:
     name: Workflow lint
+    needs: plan
+    if: needs.plan.outputs.workflows == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -170,6 +266,8 @@ jobs:
 
   infra:
     name: OpenTofu
+    needs: plan
+    if: needs.plan.outputs.infra == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

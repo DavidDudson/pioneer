@@ -1,25 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  ContentEntry,
-  contentId,
-  ContentKey,
-  ContentKind,
-  EntrySlug,
-  PackId,
-  Predicate,
-  RichText,
-  RollOption,
-} from '@pioneer/rules/sdk';
+import { ContentKey, ContentKind, ContentText, Predicate, RichText, RollOption } from '@pioneer/rules/sdk';
+import type * as z from 'zod';
 
 import { prerequisiteMatches, readPrerequisites } from './prerequisite-matcher';
-import { prerequisiteNames } from './prerequisite-names';
 import type { NamedEntry, PrerequisiteNames } from './prerequisite-names';
-
-const PACK = 'player-core';
+import { entry } from './testing/prerequisite-entries';
 
 const prose = (words: string): RichText =>
   RichText.parse([{ type: 'paragraph', content: [{ type: 'text', text: words }] }]);
+
 const named = (kind: ContentKind, option: string): NamedEntry => ({ kind, option: RollOption.parse(option) });
 
 const NAMES: PrerequisiteNames = {
@@ -37,6 +27,8 @@ const NAMES: PrerequisiteNames = {
     ['sarenrae', [named(ContentKind.Deity, 'deity:primary:sarenrae')]],
     ["warden's boon", [named(ContentKind.Feat, 'feat:wardens-boon')]],
     ['animal companion', [named(ContentKind.Feat, 'feat:animal-companion')]],
+    ['warrior muse', [named(ContentKind.ClassFeature, 'feature:warrior')]],
+    ['storm order', [named(ContentKind.ClassFeature, 'feature:storm-order')]],
   ]),
   variants: new Map([
     ['animal companion', [named(ContentKind.Feat, 'feat:animal-companion-ranger')]],
@@ -60,9 +52,23 @@ const NAMES: PrerequisiteNames = {
 };
 
 const read = (words: string): Predicate | undefined => readPrerequisites(prose(words), NAMES).predicate;
-const predicate = (statements: unknown): Predicate => Predicate.parse(statements);
+const predicate = (statements: z.core.util.JSONType): Predicate => Predicate.parse(statements);
 
 describe('prerequisite matcher', () => {
+  test.each([
+    ['a familiar', ['self:companion:familiar']],
+    ['A Familiar', ['self:companion:familiar']],
+    ['an animal companion', ['self:companion:animal-companion']],
+    ['An Animal Companion', ['self:companion:animal-companion']],
+    [
+      'trained in Athletics; an animal companion',
+      [{ gte: ['skill:athletics:rank', 1] }, 'self:companion:animal-companion'],
+    ],
+    ['trained in Athletics; a familiar', [{ gte: ['skill:athletics:rank', 1] }, 'self:companion:familiar']],
+  ])('reads a companion the character has: "%s"', (words, expected) => {
+    expect(read(words)).toStrictEqual(predicate(expected));
+  });
+
   test.each([
     ['trained in Athletics', [{ gte: ['skill:athletics:rank', 1] }]],
     ['expert in Perception', [{ gte: ['perception:rank', 2] }]],
@@ -88,14 +94,9 @@ describe('prerequisite matcher', () => {
   test.each([
     ['Strength +2', [{ gte: ['attribute:str:mod', 2] }]],
     ['Charisma +3', [{ gte: ['attribute:cha:mod', 3] }]],
-  ])('reads an attribute minimum as Foundry writes it: "%s"', (words, expected) => {
-    expect(read(words)).toStrictEqual(predicate(expected));
-  });
-
-  test.each([
     ['8th level', [{ gte: ['self:level', 8] }]],
     ['level 2', [{ gte: ['self:level', 2] }]],
-  ])('reads a level: "%s"', (words, expected) => {
+  ])('reads an attribute minimum as Foundry writes it, or a level: "%s"', (words, expected) => {
     expect(read(words)).toStrictEqual(predicate(expected));
   });
 
@@ -120,6 +121,8 @@ describe('prerequisite matcher', () => {
     ['Fighter Dedication class feat', ['feat:fighter-dedication']],
     ['Cat Fall ancestry feat', ['feat:cat-fall']],
     ['Fighter Dedication or Rogue Dedication', [{ or: ['feat:fighter-dedication', 'feat:rogue-dedication'] }]],
+    ['warrior muse', ['feature:warrior']],
+    ['Storm Order', ['feature:storm-order']],
   ])('reads a name as the option its entry sets: "%s"', (words, expected) => {
     expect(read(words)).toStrictEqual(predicate(expected));
   });
@@ -160,29 +163,34 @@ describe('prerequisite matcher', () => {
   });
 
   test.each([' ', ';', '.', ' ; . '])('gives no predicate for text with no clause: "%s"', (words) => {
-    expect(readPrerequisites(prose(words), NAMES)).toStrictEqual({ predicate: undefined, unparsed: [] });
+    expect(readPrerequisites(prose(words), NAMES)).toStrictEqual({ predicate: undefined, unparsed: [], clauses: [] });
   });
 
   test.each([
     ['an unknown name', 'Swashbuckler Dedication'],
-    ['a class feature, which an archetype gives without its option', 'warrior muse'],
+    ['a class feature no dedication offers', 'reactive strike'],
     ['an unknown skill', 'trained in Lore'],
     ['a rank in anything but a statistic', 'expert in Reflex saves'],
     ['a list that mixes "and" and "or"', 'trained in Athletics and Nature or Religion'],
     ['a list that says neither', 'Fighter Dedication, Rogue Dedication'],
-    ['free text', 'an animal companion'],
+    ['free text', 'a construct companion'],
     ['an attribute that is no attribute', 'Luck +2'],
   ])('leaves %s unparsed', (_name, words) => {
     expect(readPrerequisites(prose(words), NAMES)).toStrictEqual({
       predicate: undefined,
       unparsed: [words.toLowerCase()],
+      clauses: [{ text: ContentText.parse(words), predicate: undefined }],
     });
   });
 
   test('gives no predicate when any clause is unparsed, and names the clauses that are', () => {
-    expect(readPrerequisites(prose('Fighter Dedication; an animal companion'), NAMES)).toStrictEqual({
+    expect(readPrerequisites(prose('Fighter Dedication;  a construct companion '), NAMES)).toStrictEqual({
       predicate: undefined,
-      unparsed: ['an animal companion'],
+      unparsed: ['a construct companion'],
+      clauses: [
+        { text: ContentText.parse('Fighter Dedication'), predicate: predicate(['feat:fighter-dedication']) },
+        { text: ContentText.parse('a construct companion'), predicate: undefined },
+      ],
     });
   });
 
@@ -192,56 +200,7 @@ describe('prerequisite matcher', () => {
       { type: 'paragraph', content: [{ type: 'text', text: 'Strength +2' }] },
     ]);
 
-    expect(readPrerequisites(twoParagraphs, NAMES)).toStrictEqual({ predicate: undefined, unparsed: [] });
-  });
-});
-
-/** A Player Core entry of `kind` with `data`. */
-function entry(name: string, kind: string, data: object): ContentEntry {
-  const slug = `${kind}:${name
-    .toLowerCase()
-    .replaceAll(/[^a-z]+/gu, '-')
-    .replace(/-$/u, '')}`;
-  return ContentEntry.parse({
-    id: contentId(PackId.parse(PACK), EntrySlug.parse(slug)),
-    pack: PACK,
-    slug,
-    name,
-    rarity: 'common',
-    traits: [],
-    sources: [{ kind: 'book', book: 'player-core', page: 1 }],
-    description: [],
-    rules: [],
-    kind,
-    ...(kind === 'statistic' ? {} : { level: 1 }),
-    data,
-  });
-}
-
-const skill = (name: string, selector: string): ContentEntry =>
-  entry(name, 'statistic', { selector, domains: ['skill-check'], base: '@attr.str', kind: 'check' });
-
-describe('prerequisite names', () => {
-  test('index named kinds but class features by name, variants by their name without brackets, and ranked statistics', () => {
-    const names = prerequisiteNames([
-      entry('Shield Block', 'feat', { category: 'general' }),
-      entry('Shield Block', 'class-feature', {}),
-      entry('Leaf Order', 'class-feature', {}),
-      entry('Counterspell (Prepared)', 'feat', { category: 'class' }),
-      skill('Athletics', 'skill:athletics'),
-      skill('Perception', 'perception'),
-      skill('Fortitude', 'save:fortitude'),
-    ]);
-
-    expect(names.entries.get('shield block')).toStrictEqual([named(ContentKind.Feat, 'feat:shield-block')]);
-    expect(names.entries.has('leaf order')).toBe(false);
-    expect(names.variants.get('counterspell')).toStrictEqual([named(ContentKind.Feat, 'feat:counterspell-prepared')]);
-    expect(names.statistics).toStrictEqual(
-      new Map([
-        ['athletics', 'skill:athletics'],
-        ['perception', 'perception'],
-      ]),
-    );
+    expect(readPrerequisites(twoParagraphs, NAMES)).toStrictEqual({ predicate: undefined, unparsed: [], clauses: [] });
   });
 });
 
@@ -255,13 +214,36 @@ describe('prerequisite matches', () => {
         prerequisites: prose('Shield Block'),
         prerequisitePredicate: ['feat:other'],
       }),
-      entry('Unparsed', 'feat', { category: 'class', prerequisites: prose('an animal companion') }),
+      entry('Unparsed', 'feat', { category: 'class', prerequisites: prose('a construct companion') }),
     ];
 
     expect(prerequisiteMatches(entries)).toStrictEqual([
       {
         entry: ContentKey.parse('player-core/feat:shield-warden'),
         prerequisitePredicate: predicate(['feat:shield-block']),
+        prerequisiteClauses: undefined,
+      },
+    ]);
+  });
+
+  test('read the clauses of a feat with several, and keep a predicate it already has', () => {
+    const entries = [
+      entry('Shield Block', 'feat', { category: 'general' }),
+      entry('Corrected', 'feat', {
+        category: 'class',
+        prerequisites: prose('Shield Block; a construct companion'),
+        prerequisitePredicate: ['feat:other'],
+      }),
+    ];
+
+    expect(prerequisiteMatches(entries)).toStrictEqual([
+      {
+        entry: ContentKey.parse('player-core/feat:corrected'),
+        prerequisitePredicate: undefined,
+        prerequisiteClauses: [
+          { text: ContentText.parse('Shield Block'), predicate: predicate(['feat:shield-block']) },
+          { text: ContentText.parse('a construct companion'), predicate: undefined },
+        ],
       },
     ]);
   });

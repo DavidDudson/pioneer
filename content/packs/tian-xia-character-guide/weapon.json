@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3478"
       }
     ],
     "description": [
@@ -189,7 +191,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3461"
       }
     ],
     "description": [
@@ -339,7 +343,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3462"
       }
     ],
     "description": [
@@ -512,7 +518,8 @@
         "striking": 2,
         "property": ["1c942139-39ff-5ab6-bccc-88a68a1ec2e6"]
       }
-    }
+    },
+    "supersedes": ["31da8f46-1560-52d0-ba6c-0117f98ef7eb"]
   },
   {
     "id": "671c1b24-9512-53ea-8693-c17b56384778",
@@ -526,7 +533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3464"
       }
     ],
     "description": [
@@ -549,7 +558,41 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 24
+            "dc": 24,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected and is temporarily immune for 24 hours."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes an additional 1 persistent bleed damage, and the DC for recovering from persistent bleed damage is 17, or 12 with particularly effective assistance."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, except the target is also "
+                },
+                {
+                  "type": "ref",
+                  "id": "6f53a234-670f-5b02-a986-7cce57585fc8"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round. It gets a flat check to recover from this confusion when it critically succeeds at a Strike against another creature or reduces another living being to 0 Hit Points, but not when it takes damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, except the target is also confused for 3 rounds. It gets a flat check to recover from this confusion when it critically succeeds at a Strike against another creature or reduces another living being to 0 Hit Points, but not when it takes damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -667,7 +710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3465"
       }
     ],
     "description": [
@@ -795,7 +840,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3465"
       }
     ],
     "description": [
@@ -923,7 +970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3465"
       }
     ],
     "description": [
@@ -1051,7 +1100,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3479"
       }
     ],
     "description": [
@@ -1231,7 +1282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=334"
       }
     ],
     "description": [
@@ -1287,7 +1340,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3466"
       }
     ],
     "description": [
@@ -1499,7 +1554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3467"
       }
     ],
     "description": [
@@ -1734,7 +1791,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=491"
       }
     ],
     "description": [
@@ -1785,7 +1844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=495"
       }
     ],
     "description": [
@@ -1822,7 +1883,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["bed220e4-035c-564d-beb9-8c506041bda1"]
   },
   {
     "id": "625e3fcd-9a58-5861-a7c9-b9444a5f0f48",
@@ -1836,7 +1898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=492"
       }
     ],
     "description": [
@@ -1887,7 +1951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3481"
       }
     ],
     "description": [
@@ -2167,7 +2233,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=493"
       }
     ],
     "description": [
@@ -2218,7 +2286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=540"
       }
     ],
     "description": [
@@ -2269,7 +2339,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3475"
       }
     ],
     "description": [
@@ -2421,7 +2493,7 @@
       "runes": {
         "potency": 2,
         "striking": 2,
-        "property": []
+        "property": ["8a83a07a-a165-50a5-a061-a1669493db9b"]
       }
     }
   },
@@ -2437,7 +2509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3477"
       }
     ],
     "description": [
@@ -2599,7 +2673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3477"
       }
     ],
     "description": [
@@ -2761,7 +2837,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=494"
       }
     ],
     "description": [

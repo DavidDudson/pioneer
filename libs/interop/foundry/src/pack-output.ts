@@ -1,5 +1,6 @@
 import { ContentEntry, contentKey } from '@pioneer/rules/sdk';
 import type { ContentId, ContentKind, ExternalId, PackId } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 
 import type { KnownEntry } from './entry-references';
 import type { FoundryDocument } from './foundry-document';
@@ -8,6 +9,7 @@ import type { BacklogGap } from './import-backlog';
 import type { EnvelopeFields } from './imported-envelope';
 import { firstIssue, resolveReferences } from './pack-references';
 import type { CheckedOutput, EntryGap, LeftOut } from './pack-references';
+import type { Fields } from './translate-choice-reads';
 import { compendiumUuid } from './translate-envelope';
 import type { ImportTranslation } from './translate-import';
 import type { ImportedKindData } from './translate-kind-data';
@@ -21,19 +23,19 @@ import type { ImportedKindData } from './translate-kind-data';
 
 export interface PackOutputContext {
   /** The entries of the other official packs, which references may land on besides the output's own. */
-  readonly known: readonly KnownEntry[];
+  readonly known: ReadonlyArray<KnownEntry>;
 }
 
 export interface PackOutput {
-  readonly entries: readonly ContentEntry[];
-  readonly backlog: readonly BacklogItem[];
+  readonly entries: ReadonlyArray<ContentEntry>;
+  readonly backlog: ReadonlyArray<BacklogItem>;
 }
 
 /** One `<kind>.json` file's entries. */
 export interface PackFile {
   readonly pack: PackId;
   readonly kind: ContentKind;
-  readonly entries: readonly ContentEntry[];
+  readonly entries: ReadonlyArray<ContentEntry>;
 }
 
 interface Candidate {
@@ -52,21 +54,22 @@ function compare(left: string, right: string): number {
   if (left < right) {
     return -1;
   }
+
   return left > right ? 1 : 0;
 }
 
 /** The entry `ContentEntry` reads: the envelope's address, the kind, the rest of the envelope, then the data. */
-function rawEntry({ id, pack, ...envelope }: EnvelopeFields, { kind, data }: ImportedKindData): object {
+function rawEntry({ id, pack, ...envelope }: EnvelopeFields, { kind, data }: ImportedKindData): Fields {
   return { id, pack, kind, ...envelope, data };
 }
 
-function candidates({ entries, archetypes, vocabulary }: ImportTranslation): readonly Candidate[] {
+function candidates({ entries, archetypes, vocabulary }: ImportTranslation): ReadonlyArray<Candidate> {
   return [
     ...entries.map(({ source, envelope, kindData }) => ({
       envelope,
       foundry: envelope.externalIds.foundry,
       document: source.document,
-      ...(kindData === undefined ? {} : { raw: rawEntry(envelope, kindData) }),
+      ...present({ raw: kindData === undefined ? undefined : rawEntry(envelope, kindData) }),
     })),
     ...archetypes.map(({ envelope, kindData }) => ({
       envelope,
@@ -77,11 +80,13 @@ function candidates({ entries, archetypes, vocabulary }: ImportTranslation): rea
   ];
 }
 
-function validate(all: readonly Candidate[]): CheckedOutput {
+function validate(all: ReadonlyArray<Candidate>): CheckedOutput {
   const entries = new Map<ContentId, ContentEntry>();
   const leftOut = new Map<ContentId, LeftOut>();
+
   for (const { envelope, raw } of all) {
     const parsed = raw === undefined ? undefined : ContentEntry.safeParse(raw);
+
     if (parsed === undefined) {
       leftOut.set(envelope.id, { reason: LeftOutReason.NoKindData, detail: '' });
     } else if (parsed.success) {
@@ -90,11 +95,12 @@ function validate(all: readonly Candidate[]): CheckedOutput {
       leftOut.set(envelope.id, { reason: LeftOutReason.InvalidEntry, detail: firstIssue(parsed.error) });
     }
   }
+
   return { entries, leftOut, dropped: [] };
 }
 
 /** Every gap the translation reported against an entry, rule elements first, raw JSON art stripped. */
-function reportedGaps({ envelopes, kindDataGaps }: ImportTranslation): readonly EntryGap[] {
+function reportedGaps({ envelopes, kindDataGaps }: ImportTranslation): ReadonlyArray<EntryGap> {
   return [
     ...envelopes.untranslatedRules.map(({ entry, key, raw }) => ({
       entry,
@@ -117,48 +123,52 @@ function reportedGaps({ envelopes, kindDataGaps }: ImportTranslation): readonly 
   ];
 }
 
-function gapsByEntry(all: readonly EntryGap[]): ReadonlyMap<ContentId, readonly BacklogGap[]> {
-  const gaps = new Map<ContentId, BacklogGap[]>();
+function gapsByEntry(all: ReadonlyArray<EntryGap>): ReadonlyMap<ContentId, ReadonlyArray<BacklogGap>> {
+  const gaps = new Map<ContentId, Array<BacklogGap>>();
+
   for (const { entry, gap } of all) {
     gaps.set(entry, [...(gaps.get(entry) ?? []), gap]);
   }
+
   return gaps;
 }
 
 function entryItems(
-  all: readonly Candidate[],
-  gaps: ReadonlyMap<ContentId, readonly BacklogGap[]>,
+  all: ReadonlyArray<Candidate>,
+  gaps: ReadonlyMap<ContentId, ReadonlyArray<BacklogGap>>,
   leftOut: ReadonlyMap<ContentId, LeftOut>,
-): BacklogItem[] {
+): Array<BacklogItem> {
   return all
     .toSorted(
       (left, right) =>
         compare(left.envelope.pack, right.envelope.pack) || compare(left.envelope.slug, right.envelope.slug),
     )
-    .flatMap(({ envelope: { id, pack, slug }, foundry, document }): BacklogItem[] => {
+    .flatMap(({ envelope: { id, pack, slug }, foundry, document }): Array<BacklogItem> => {
       const entryGaps = gaps.get(id) ?? [];
       const left = leftOut.get(id);
+
       if (entryGaps.length === 0 && left === undefined) {
         return [];
       }
+
       return [
         BacklogItem.parse({
           type: BacklogItemType.Entry,
           pack,
           slug,
-          ...(foundry === undefined ? {} : { foundry }),
-          ...(left === undefined ? {} : { leftOut: left }),
+          ...present({ foundry }),
+          ...present({ leftOut: left }),
           gaps: entryGaps,
-          ...(left === undefined || document === undefined ? {} : { document: stripArt(document) }),
+          ...present({ document: left === undefined || document === undefined ? undefined : stripArt(document) }),
         }),
       ];
     });
 }
 
-function documentItems({ envelopes }: ImportTranslation): BacklogItem[] {
+function documentItems({ envelopes }: ImportTranslation): Array<BacklogItem> {
   return envelopes.failures
     .map(({ pack, document, reason, detail }) => ({
-      foundry: compendiumUuid(pack, idOf(document)),
+      foundry: compendiumUuid(pack, idOf(document), document.type),
       document,
       reason,
       detail,
@@ -169,7 +179,7 @@ function documentItems({ envelopes }: ImportTranslation): BacklogItem[] {
     );
 }
 
-function vocabularyItems({ vocabularyGaps }: ImportTranslation): BacklogItem[] {
+function vocabularyItems({ vocabularyGaps }: ImportTranslation): Array<BacklogItem> {
   return vocabularyGaps
     .toSorted(
       (left, right) =>
@@ -188,9 +198,11 @@ export function packOutput(translation: ImportTranslation, { known }: PackOutput
     keys: new Map(all.map(({ envelope: { id, pack, slug } }) => [id, contentKey(pack, slug)])),
     names: new Map(all.map(({ envelope: { id, name } }) => [id, name])),
   });
+
   const entries = [...output.entries.values()].toSorted(
     (left, right) => compare(left.pack, right.pack) || compare(left.kind, right.kind) || compare(left.slug, right.slug),
   );
+
   return {
     entries,
     backlog: [
@@ -202,13 +214,15 @@ export function packOutput(translation: ImportTranslation, { known }: PackOutput
 }
 
 /** `entries`, sorted as `packOutput` sorts them, grouped into one file per pack and kind. */
-export function packFiles(entries: readonly ContentEntry[]): readonly PackFile[] {
-  const files = new Map<string, PackFile & { readonly entries: ContentEntry[] }>();
+export function packFiles(entries: ReadonlyArray<ContentEntry>): ReadonlyArray<PackFile> {
+  const files = new Map<string, PackFile & { readonly entries: Array<ContentEntry> }>();
+
   for (const entry of entries) {
     const key = `${entry.pack}/${entry.kind}`;
     const file = files.get(key) ?? { pack: entry.pack, kind: entry.kind, entries: [] };
     file.entries.push(entry);
     files.set(key, file);
   }
+
   return [...files.values()];
 }

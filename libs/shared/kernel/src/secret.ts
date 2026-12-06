@@ -6,7 +6,7 @@ function base64Url(bytes: Uint8Array): string {
   return btoa(String.fromCodePoint(...bytes))
     .replaceAll('+', '-')
     .replaceAll('/', '_')
-    .replace(/=+$/u, '');
+    .replace(/[=]+$/u, '');
 }
 
 function hex(bytes: Uint8Array): string {
@@ -27,5 +27,6 @@ export function randomSecret(): string {
  */
 export async function sha256Hex(secret: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+
   return hex(new Uint8Array(digest));
 }

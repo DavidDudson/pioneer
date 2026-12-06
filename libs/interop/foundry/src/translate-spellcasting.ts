@@ -1,7 +1,9 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 
 import { addRule, KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
+import type { Fields } from './translate-choice-reads';
 import { focusSpellRules } from './translate-focus-spells';
 import { innateSpellRules } from './translate-innate-spells';
 import { poolSpellRules } from './translate-pool-spells';
@@ -24,17 +26,17 @@ interface EntryFields {
 
 const RANK_SELECTOR = 'spellcasting';
 
-function entry(fields: EntryFields): object {
+function entry(fields: EntryFields): Fields {
   return { key: RuleElementKey.SpellcastingEntry, ...fields };
 }
 
 /** Raises the character's one spellcasting rank, which every entry's spell attack and DC read. */
-function raise(rank: string, predicate?: readonly unknown[]): object {
+function raise(rank: string, predicate?: ReadonlyArray<unknown>): Fields {
   return {
     key: RuleElementKey.Proficiency,
     selector: RANK_SELECTOR,
     rank,
-    ...(predicate === undefined ? {} : { predicate }),
+    ...present({ predicate }),
   };
 }
 
@@ -42,7 +44,7 @@ function raise(rank: string, predicate?: readonly unknown[]): object {
  * A class's entry, raised to expert, master and legendary by the Expert, Master and Legendary Spellcaster class
  * features, which every Player Core caster but the cleric shares and gets at 7th, 15th and 19th level.
  */
-function classEntry(fields: EntryFields): readonly object[] {
+function classEntry(fields: EntryFields): ReadonlyArray<object> {
   return [
     entry(fields),
     raise('expert', ['feature:expert-spellcaster']),
@@ -52,14 +54,14 @@ function classEntry(fields: EntryFields): readonly object[] {
 }
 
 /** A witch's entry: the patron's tradition, read with Intelligence and prepared. */
-function patron(tradition: string): readonly object[] {
+function patron(tradition: string): ReadonlyArray<object> {
   return classEntry({ slug: 'witch', tradition, attribute: 'int', preparation: 'prepared' });
 }
 
 const DIVINE = 'divine';
 
 /** Holds for a cleric of `doctrine` from `level` on. */
-function doctrineFrom(doctrine: string, level: number): object {
+function doctrineFrom(doctrine: string, level: number): Fields {
   return { and: [`feature:${doctrine}`, { gte: ['self:level', level] }] };
 }
 
@@ -75,7 +77,7 @@ const NINETEENTH = 19;
  * and 19th. The doctrine's Third to Final Doctrine features say so, but nothing grants them: Foundry's generic doctrine
  * features grant them by a lookup the importer does not translate, so the raises read the doctrine and the level.
  */
-const CLERIC: readonly object[] = [
+const CLERIC: ReadonlyArray<object> = [
   entry({ slug: 'cleric', tradition: DIVINE, attribute: 'wis', preparation: 'prepared' }),
   raise('expert', [{ or: [doctrineFrom(CLOISTERED, SEVENTH), doctrineFrom(WARPRIEST, ELEVENTH)] }]),
   raise('master', [{ or: [doctrineFrom(CLOISTERED, FIFTEENTH), doctrineFrom(WARPRIEST, NINETEENTH)] }]),
@@ -83,7 +85,7 @@ const CLERIC: readonly object[] = [
 ];
 
 /** The rule elements each entry gains, by its entry slug. */
-const SPELLCASTING: ReadonlyMap<string, readonly object[]> = new Map([
+const SPELLCASTING: ReadonlyMap<string, ReadonlyArray<object>> = new Map([
   [
     'class-feature:bard-spellcasting',
     classEntry({ slug: 'bard', tradition: 'occult', attribute: 'cha', preparation: 'spontaneous' }),
@@ -155,6 +157,7 @@ const FIELD = 'spellcasting';
  */
 export function spellcastingRules(input: KindInput): void {
   const { slug, pack } = input.envelope;
+
   const elements = [
     ...(SPELLCASTING.get(slug) ?? []),
     ...(SPELL_SLOTS.get(slug) ?? []),
@@ -163,9 +166,11 @@ export function spellcastingRules(input: KindInput): void {
     ...innateSpellRules(slug),
     ...repertoireSpellRules(input),
   ];
+
   for (const element of elements) {
     addRule(input, FIELD, element);
   }
+
   if (UNKNOWN_TRADITION.has(slug)) {
     report(input.log, { reason: KindDataGapReason.UnmappedValue, field: FIELD, raw: slug });
   }

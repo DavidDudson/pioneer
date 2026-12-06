@@ -2,6 +2,7 @@ import { SheetMode } from '@pioneer/character/domain';
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { MERISIEL, openSheet } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
@@ -12,19 +13,22 @@ const SHIELD = '66666666-6666-4666-8666-666666666666';
 const SWORD = '55555555-5555-4555-8555-555555555555';
 const PACKS = [...TEST_PACKS, ITEM_FIXTURE_FILES];
 
-function carried(id: string, fixture: ItemFixture, carry: object): object {
+function carried(id: string, fixture: ItemFixture, carry: JsonObject): JsonObject {
   return { id, item: itemFixtureId(fixture), quantity: 1, carry };
 }
 
 /** Merisiel holding a longsword and a steel shield, and wearing a charm whose alterations change them both. */
-function wearingCharm(invested: boolean): object {
+function wearingCharm(invested: boolean): JsonObject {
+  const investment = invested ? { invested } : undefined;
+  const charm = { ...carried(CHARM, ItemFixture.BulwarkCharm, { state: 'worn' }), ...investment };
+
   return {
     ...MERISIEL,
     inventory: {
       items: [
         carried(SWORD, ItemFixture.Longsword, { state: 'held', hands: 1 }),
         carried(SHIELD, ItemFixture.SteelShield, { state: 'held', hands: 1 }),
-        { ...carried(CHARM, ItemFixture.BulwarkCharm, { state: 'worn' }), ...(invested ? { invested } : {}) },
+        charm,
       ],
       coins: { pp: 0, gp: 0, sp: 0, cp: 0 },
     },
@@ -37,7 +41,11 @@ describe('CharacterSheetPage item alterations', () => {
   }, PREBUILD_TIMEOUT);
 
   it('shows the shield and the weapon as the worn charm’s alterations change them', async () => {
-    const { root } = await openSheet(wearingCharm(true), { tab: SheetMode.Encounter, packs: PACKS });
+    const { root } = await openSheet(wearingCharm(true), {
+      tab: SheetMode.Encounter,
+      section: 'strikes',
+      packs: PACKS,
+    });
 
     await vi.waitFor(() => {
       const strikes = textOf(root);
@@ -49,7 +57,11 @@ describe('CharacterSheetPage item alterations', () => {
   });
 
   it('shows them unchanged while the charm is not invested', async () => {
-    const { root } = await openSheet(wearingCharm(false), { tab: SheetMode.Encounter, packs: PACKS });
+    const { root } = await openSheet(wearingCharm(false), {
+      tab: SheetMode.Encounter,
+      section: 'strikes',
+      packs: PACKS,
+    });
 
     await vi.waitFor(() => {
       const strikes = textOf(root);

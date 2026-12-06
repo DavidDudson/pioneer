@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Origin, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { Attribute, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
 import { array, assert, constantFrom, property } from 'fast-check';
 
 import { slotCountKey, slotMaxima } from './counted-resources';
@@ -10,10 +9,17 @@ import { ResourcesSpentSchema } from './resources';
 import type { ResourcesSpent } from './resources';
 import { spellContent } from './spell-content';
 import { StaffChargesSchema } from './staff-charges';
-import { StaffCommandField, staffCastCost, staffCastProblem, staffResourcesAfter } from './staff-commands';
+import { staffCastCost, staffCastProblem, StaffCommandField, staffResourcesAfter } from './staff-commands';
 import type { StaffCommand } from './staff-commands';
 import { staffSources } from './staff-sources';
-import { ItemFixture, itemFixtureContent, itemFixtureId, itemFixtureRegistry, staffSpellId } from './testing';
+import {
+  casterEntry,
+  ItemFixture,
+  itemFixtureContent,
+  itemFixtureId,
+  itemFixtureRegistry,
+  staffSpellId,
+} from './testing';
 
 const items = itemFixtureContent();
 const spells = spellContent(itemFixtureRegistry());
@@ -21,25 +27,13 @@ const STAFF_ID = InventoryItemId.parse('11111111-1111-4111-8111-111111111111');
 const MAX_CHARGES = 4;
 const SLOTS_A_RANK = 1;
 
-const ORIGIN = Origin.parse({
-  hops: [],
-  entry: staffSpellId('ignition'),
-  sources: [{ kind: 'web', url: 'https://example.com/' }],
-});
-
-const SORCERER = {
+const SORCERER = casterEntry({
   slug: 'sorcerer',
   tradition: 'arcane',
-  attribute: 'cha',
+  attribute: Attribute.Charisma,
   preparation: SpellPreparation.Spontaneous,
-  origin: ORIGIN,
-  slots: { ranks: [1, 2, 3, 4].map((rank) => ({ rank, count: SLOTS_A_RANK })) },
-  pools: [],
-  signatures: false,
-  focusSpells: [],
-  innateSpells: [],
-  deitySpells: false,
-} as unknown as SpellcastingInPlay;
+  ranks: [1, 2, 3, 4],
+});
 
 const COUNTED = { slots: slotMaxima([SORCERER]), uses: new Map() };
 
@@ -56,6 +50,7 @@ const SLOT_RANKS = [undefined, 1, 2, 3, 4] as const;
 /** A staff cast or refund of `spell`, paid with a slot of `rank` when one is given. */
 function commandOf({ field, spell }: Pick<StaffCommand, 'field' | 'spell'>, rank: number | undefined): StaffCommand {
   const base = { field, item: STAFF_ID, spell };
+
   return rank === undefined
     ? base
     : Object.assign(base, { slot: slotCountKey(SORCERER.slug, undefined, SpellRank.parse(rank)) });
@@ -71,10 +66,11 @@ const COMMANDS = array(
 );
 
 /** `resources` after each command the staff allows. */
-function run(commands: readonly StaffCommand[]): ResourcesSpent {
+function run(commands: ReadonlyArray<StaffCommand>): ResourcesSpent {
   let resources = ResourcesSpentSchema.parse({
     staff: StaffChargesSchema.parse({ [STAFF_ID]: { max: MAX_CHARGES, spent: 0 } }),
   });
+
   for (const command of commands) {
     const [source] = staffSources({
       inventory: [INVENTORY],
@@ -83,12 +79,15 @@ function run(commands: readonly StaffCommand[]): ResourcesSpent {
       entries: [SORCERER],
       charges: resources.staff,
     });
+
     const slots = { spent: resources.slots, maxima: COUNTED.slots };
     const spell = source?.spells.find(({ id }) => id === command.spell);
+
     if (spell !== undefined && staffCastProblem(command, source, slots) === undefined) {
       resources = staffResourcesAfter({ resources, counted: COUNTED, command, cost: staffCastCost(command, spell) });
     }
   }
+
   return resources;
 }
 

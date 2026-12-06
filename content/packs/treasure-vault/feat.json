@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4090"
       }
     ],
     "description": [
@@ -118,7 +120,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4089"
       }
     ],
     "description": [
@@ -201,7 +205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4101"
       }
     ],
     "description": [
@@ -241,7 +247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4093"
       }
     ],
     "description": [
@@ -275,7 +283,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4096"
       }
     ],
     "description": [
@@ -331,7 +341,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4099"
       }
     ],
     "description": [
@@ -383,7 +395,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4091"
       }
     ],
     "description": [
@@ -465,7 +479,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4103"
       }
     ],
     "description": [
@@ -499,7 +515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4105"
       }
     ],
     "description": [
@@ -551,7 +569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4095"
       }
     ],
     "description": [
@@ -603,7 +623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4083"
       }
     ],
     "description": [
@@ -639,6 +661,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Tattoo Artist",
+          "predicate": ["feat:tattoo-artist"]
+        },
+        {
+          "text": "master in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ]
+        }
       ]
     }
   },
@@ -654,7 +690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4104"
       }
     ],
     "description": [
@@ -697,7 +735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4094"
       }
     ],
     "description": [
@@ -750,7 +790,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 159,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4085"
       }
     ],
     "description": [
@@ -795,7 +837,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4087"
       }
     ],
     "description": [
@@ -847,7 +891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4098"
       }
     ],
     "description": [
@@ -881,7 +927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4097"
       }
     ],
     "description": [
@@ -915,7 +963,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4092"
       }
     ],
     "description": [
@@ -968,7 +1018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4086"
       }
     ],
     "description": [
@@ -1015,7 +1067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4100"
       }
     ],
     "description": [
@@ -1074,7 +1128,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4102"
       }
     ],
     "description": [

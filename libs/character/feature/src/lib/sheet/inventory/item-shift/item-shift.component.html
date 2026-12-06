@@ -1,0 +1,35 @@
+@if (shifts()) {
+  <fr-stack gap="xs">
+    @if (taken(); as taken) {
+      <fr-text>{{ 'character.sheet.shape.current' | transloco: { name: name(), shape: taken } }}</fr-text>
+      <fr-async-button
+        size="sm"
+        [action]="reset"
+        [pendingLabel]="'character.sheet.shape.resetting' | transloco"
+        [describeError]="describeError"
+      >
+        {{ 'character.sheet.shape.reset' | transloco: { name: name() } }}
+      </fr-async-button>
+    }
+    <fr-async-form [form]="form" [action]="shift" [describeError]="describeError">
+      <fr-stack direction="horizontal" gap="sm" align="end" wrap>
+        <fr-field>
+          <fr-label>{{ 'character.sheet.shape.shiftTo' | transloco: { name: name() } }}</fr-label>
+          <fr-picker
+            [rows]="weapons.shown()"
+            [columns]="weaponColumns"
+            [rowValue]="weaponValue"
+            [rowLabel]="weaponLabel"
+            [formField]="form.weapon"
+            (searched)="weapons.query.set($event)"
+            (sorted)="weapons.ordering.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
+        <fr-async-button type="submit" size="sm" [pendingLabel]="'character.sheet.shape.shifting' | transloco">
+          {{ 'character.sheet.shape.shift' | transloco: { name: name() } }}
+        </fr-async-button>
+      </fr-stack>
+    </fr-async-form>
+  </fr-stack>
+}

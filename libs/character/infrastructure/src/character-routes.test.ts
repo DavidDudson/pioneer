@@ -4,12 +4,14 @@ import {
   CharacterService,
   InMemoryCharacterRepository,
   InMemoryCharacterVariantRepository,
+  InMemoryPathbuilderExportFetcher,
+  PathbuilderExportService,
   PathbuilderImportService,
 } from '@pioneer/character/application';
 import { CharacterSheet, ClearedPick, PatchedCharacterSheet } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { ContentKind, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { FIRST_VERSION, fixedClock, newId, UserId, Version } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
@@ -32,16 +34,19 @@ function app(): AnyElysia {
       .withItem(ContentKind.Equipment, 'rope', { bulk: 'light', price: { coins: { sp: 5 } } })
       .build(),
   );
+
   const clock = fixedClock('2026-10-07T10:00:00Z');
   const repository = new InMemoryCharacterRepository();
   const service = new CharacterService(repository, content, clock);
   const variants = new InMemoryCharacterVariantRepository();
   const importer = new PathbuilderImportService({ characters: repository, content, variants }, clock);
+  const exports = new PathbuilderExportService(new InMemoryPathbuilderExportFetcher());
   const auth = new FakeAuthenticator();
+
   return new Elysia()
     .use(problemHandler)
     .use(characterRoutes(service, auth))
-    .use(pathbuilderImportRoutes(importer, auth));
+    .use(pathbuilderImportRoutes({ importer, exports }, auth));
 }
 
 /** No signed-in user. */
@@ -54,11 +59,19 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
-  return new Request(`http://localhost${path}`, {
+  const headers = new Headers(as === anonymous ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
+  const init: RequestInit = {
     method,
-    headers: { 'content-type': 'application/json', ...(as === anonymous ? {} : actingAs(as)) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+    headers,
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 /** The part of a created character these tests need. */
@@ -68,16 +81,23 @@ interface Created {
 
 async function create(api: AnyElysia, as: UserId, name: string): Promise<Created> {
   const response = await api.handle(request('POST', '/characters', { as, body: { name, ancestry: humanAncestryId } }));
+
+  // SAFETY: Response.json() is typed any.
+  // This route's body has the shape its contract gives, and the test reads only the fields named here.
   return (await response.json()) as Created;
 }
 
 describe('character routes', () => {
   test('create, patch, conflict', async () => {
     const api = app();
+
     const created = await api.handle(
       request('POST', '/characters', { body: { name: 'Ezren', ancestry: humanAncestryId } }),
     );
+
     expect(created.status).toBe(200);
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
     const character = (await created.json()) as { id: string; version: number; ownerId: string; createdAt: string };
     expect(character.version).toBe(1);
     expect(character.ownerId).toBe(amiri);
@@ -91,6 +111,7 @@ describe('character routes', () => {
     const stale = await api.handle(request('PATCH', `/characters/${character.id}`, { body: patch }));
     expect(stale.status).toBe(409);
     expect(stale.headers.get('content-type')).toContain('application/problem+json');
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     expect(((await stale.json()) as Problem).message).toStrictEqual({ key: 'problem.versionConflict' });
   });
 
@@ -101,7 +122,7 @@ describe('character routes', () => {
     expect(got.status).toBe(200);
     const { character, slots } = CharacterSheet.parse(await got.json());
     const name: string = character.name;
-    const read: string[][] = slots.slice(0, 4).map(({ key, status }) => [key, status]);
+    const read: Array<Array<string>> = slots.slice(0, 4).map(({ key, status }) => [key, status]);
     expect(name).toBe('Kyra');
     expect(read).toStrictEqual([
       ['ancestry', 'filled'],
@@ -117,18 +138,23 @@ describe('character routes', () => {
       .withAncestry('human')
       .withAncestry('elf')
       .withHeritage('skilled-human', 'human');
+
     const content = fixedContent(pack.build());
+
     const service = new CharacterService(
       new InMemoryCharacterRepository(),
       content,
       fixedClock('2026-10-07T10:00:00Z'),
     );
+
     const api = new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
     const { id } = await create(api, amiri, 'Kyra');
+
     const select = (version: number, slot: string, selection: string): Request =>
       request('PATCH', `/characters/${id}`, {
         body: { expectedVersion: version, patch: { field: 'selectSlot', slot, selection } },
       });
+
     const skilledHuman = pack.idOf(ContentKind.Heritage, 'skilled-human');
 
     const heritagePicked = await api.handle(select(1, 'heritage', skilledHuman));
@@ -150,6 +176,7 @@ describe('character routes', () => {
   test('invalid body is 422', async () => {
     const response = await app().handle(request('POST', '/characters', { body: { name: '' } }));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.message).toStrictEqual({ key: 'problem.validation' });
     expect(problem.issues).toContainEqual({
@@ -164,6 +191,7 @@ describe('character routes', () => {
     const body = { expectedVersion: 1, patch: { field: 'giftItem', item: newId(), quantity: 1 } };
     const response = await api.handle(request('PATCH', `/characters/${id}`, { body }));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     expect(((await response.json()) as Problem).issues).toStrictEqual([
       { path: ['patch', 'item'], message: { key: 'character.validation.unknownItem' } },
     ]);
@@ -178,6 +206,7 @@ describe('character routes', () => {
     const body = { expectedVersion: 1, patch: { field: 'carryItem', id: newId(), carry } };
     const response = await api.handle(request('PATCH', `/characters/${id}`, { body }));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const { issues } = (await response.json()) as Problem;
     expect(issues?.map(({ path }) => path)).toContainEqual(['patch', 'carry', 'hands']);
   });
@@ -186,7 +215,8 @@ describe('character routes', () => {
 describe('character routes without a signed-in user', () => {
   const api = app();
   const id = newId();
-  const cases: readonly (readonly [string, Request])[] = [
+
+  const cases: ReadonlyArray<readonly [string, Request]> = [
     ['list', request('GET', '/characters', { as: anonymous })],
     ['get', request('GET', `/characters/${id}`, { as: anonymous })],
     ['create', request('POST', '/characters', { as: anonymous, body: { name: 'Kyra', ancestry: humanAncestryId } })],
@@ -208,6 +238,7 @@ describe('character routes without a signed-in user', () => {
     const response = await api.handle(unsigned);
     expect(response.status).toBe(401);
     expect(response.headers.get('content-type')).toContain('application/problem+json');
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.type).toBe('unauthorized');
     expect(problem.message).toStrictEqual({ key: 'problem.unauthorized' });
@@ -222,6 +253,7 @@ describe('character routes across users', () => {
 
     const got = await api.handle(request('GET', `/characters/${theirs.id}`));
     expect(got.status).toBe(404);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     expect(((await got.json()) as Problem).message).toStrictEqual({ key: 'problem.notFound' });
 
     const patch = { expectedVersion: 1, patch: { field: 'level', value: 5 } };
@@ -233,7 +265,13 @@ describe('character routes across users', () => {
     expect(gifted.status).toBe(404);
 
     const listed = await api.handle(request('GET', '/characters'));
-    const names = ((await listed.json()) as { name: string }[]).map((character) => character.name);
+
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
+    const names = ((await listed.json()) as { items: Array<{ name: string }> }).items.map(
+      (character) => character.name,
+    );
+
     expect(names).toStrictEqual(['Kyra']);
   });
 });
@@ -257,13 +295,16 @@ describe('Pathbuilder import route', () => {
     const api = app();
     const response = await api.handle(request('POST', path, { body: mordredExport }));
     expect(response.status).toBe(200);
+
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
     const { character, report } = (await response.json()) as {
       character: { id: string; name: string; level: number; ownerId: string; version: number };
-      report: { unmatched: { kind: string }[]; notCarried: string[] };
+      report: { unmatched: Array<{ kind: string }> };
     };
+
     expect(character).toMatchObject({ name: 'Mordred (Dual Class)', level: 12, ownerId: amiri, version: 1 });
     expect(report.unmatched.map((group) => group.kind)).toContain('heritage');
-    expect(report.notCarried).toContain('spell');
 
     const got = await api.handle(request('GET', `/characters/${character.id}`));
     expect(CharacterSheet.parse(await got.json()).character.ancestry).toBe(humanAncestryId);
@@ -273,6 +314,7 @@ describe('Pathbuilder import route', () => {
     const api = app();
     const response = await api.handle(request('POST', path, { body: briarRoseExport }));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.issues).toStrictEqual([
       {
@@ -281,7 +323,9 @@ describe('Pathbuilder import route', () => {
       },
     ]);
     const listed = await api.handle(request('GET', '/characters'));
-    expect(await listed.json()).toStrictEqual([]);
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
+    expect(((await listed.json()) as { items: Array<unknown> }).items).toStrictEqual([]);
   });
 
   test.each([
@@ -290,6 +334,7 @@ describe('Pathbuilder import route', () => {
   ])('%s is a 422 with the problem first', async (_name, body, key) => {
     const response = await app().handle(request('POST', path, { body }));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.issues?.[0]).toStrictEqual({ path: [], message: { key } });
   });

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9383"
       }
     ],
     "description": [
@@ -114,7 +116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9298"
       }
     ],
     "description": [
@@ -178,7 +182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9289"
       }
     ],
     "description": [
@@ -227,7 +233,8 @@
         }
       ],
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["4ff14c61-4859-5f32-ab6f-87cabc369b09"]
   },
   {
     "id": "addc166f-dd07-574d-bd0c-6ada1f00e978",
@@ -241,7 +248,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9303"
       }
     ],
     "description": [
@@ -305,7 +314,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9311"
       }
     ],
     "description": [
@@ -355,7 +366,8 @@
       ],
       "maxTakable": "unlimited",
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["c0807dc1-2c45-5b6b-ba1c-78dcc9806a3a"]
   },
   {
     "id": "b431051c-9f2f-5a92-8e1d-7f0478d05834",
@@ -369,7 +381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9221"
       }
     ],
     "description": [
@@ -398,7 +412,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["51a846f9-5f34-5c07-bd8f-563e1394710b"]
   },
   {
     "id": "0b924e1d-04e1-5adc-8463-fad037139714",
@@ -412,7 +427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9373"
       }
     ],
     "description": [
@@ -461,7 +478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9345"
       }
     ],
     "description": [
@@ -572,7 +591,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9340"
       }
     ],
     "description": [
@@ -674,7 +695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9374"
       }
     ],
     "description": [
@@ -751,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9265"
       }
     ],
     "description": [
@@ -782,7 +807,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["17d12213-07d3-5d24-a014-f34ff8af6452"]
   },
   {
     "id": "c8768e89-9817-587e-81be-dfe9eccc4223",
@@ -796,7 +822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9229"
       }
     ],
     "description": [
@@ -816,7 +844,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["239e852b-8ab9-5c39-a414-db42b3315667"]
   },
   {
     "id": "7af9e593-85df-5a79-b55e-b9a6c12565fb",
@@ -830,7 +859,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9379"
       }
     ],
     "description": [
@@ -863,6 +894,35 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature can't use reactions for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the creature is also "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -969,7 +1029,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9144"
       }
     ],
     "description": [
@@ -1006,7 +1068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9230"
       }
     ],
     "description": [
@@ -1026,7 +1090,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["f8828a40-eb54-5d12-9c44-ea6cbcc94ea9"]
   },
   {
     "id": "5e05fa6e-6e29-5a6b-bc88-b9dc3ff8cf85",
@@ -1040,7 +1105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9356"
       }
     ],
     "description": [
@@ -1128,7 +1195,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9151"
       }
     ],
     "description": [
@@ -1165,7 +1234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9214"
       }
     ],
     "description": [
@@ -1227,7 +1298,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 16,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9044"
       }
     ],
     "description": [
@@ -1252,6 +1325,15 @@
         "property": "traits",
         "mode": "add",
         "value": "arcane"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "item:group:brawling",
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1259,7 +1341,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["aebe39f7-e6ee-5daa-87d9-e0684478cd78"]
   },
   {
     "id": "cf0ef75e-9a7c-5c54-99d6-fa3e606f78ef",
@@ -1273,7 +1356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9083"
       }
     ],
     "description": [
@@ -1413,7 +1498,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["88690870-2120-5787-a6dc-3cb570cd7ac0"]
   },
   {
     "id": "45d2993e-391f-5ac0-ace2-7603fb823cf5",
@@ -1427,7 +1513,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9181"
       }
     ],
     "description": [
@@ -1473,7 +1561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9202"
       }
     ],
     "description": [
@@ -1508,7 +1598,60 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:stupefied"]
+            "options": ["inflicts:stupefied"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected by the compound invocation."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 3"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1626,7 +1769,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9386"
       }
     ],
     "description": [
@@ -1659,6 +1804,68 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": " and stunned 1."
+                }
+              ]
             }
           },
           {
@@ -1809,7 +2016,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9168"
       }
     ],
     "description": [
@@ -1878,7 +2087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9316"
       }
     ],
     "description": [
@@ -1924,7 +2135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9293"
       }
     ],
     "description": [
@@ -1992,7 +2205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9327"
       }
     ],
     "description": [
@@ -2038,7 +2253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9285"
       }
     ],
     "description": [
@@ -2069,7 +2286,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["17131255-53e1-5501-bdb9-bc8c7d3aaf61"]
   },
   {
     "id": "4c0c221f-4032-57df-9ff4-6d689ccc7bf5",
@@ -2083,7 +2301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9286"
       }
     ],
     "description": [
@@ -2136,7 +2356,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["d3fc3afc-d1a2-5051-bd23-4e9248909b7e"]
   },
   {
     "id": "3640ec36-8bd1-5161-ada5-04e911c3ca60",
@@ -2150,7 +2371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9294"
       }
     ],
     "description": [
@@ -2196,7 +2419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9302"
       }
     ],
     "description": [
@@ -2264,7 +2489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9308"
       }
     ],
     "description": [
@@ -2302,7 +2529,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["44e80d9f-0df5-5d28-97dd-c074263df870"]
   },
   {
     "id": "c9b6257e-618f-5878-8992-f5166689ba26",
@@ -2316,7 +2544,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9309"
       }
     ],
     "description": [
@@ -2373,7 +2603,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["ecc1c9d6-5815-541f-82ac-0d15880c69c2"]
   },
   {
     "id": "65245890-28d3-5392-8913-0db82155bf1a",
@@ -2387,7 +2618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9152"
       }
     ],
     "description": [
@@ -2456,7 +2689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9137"
       }
     ],
     "description": [
@@ -2526,7 +2761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9322"
       }
     ],
     "description": [
@@ -2596,7 +2833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9114"
       }
     ],
     "description": [
@@ -2649,7 +2888,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9244"
       }
     ],
     "description": [
@@ -2727,7 +2968,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["5050dcc0-0269-5b0b-8e37-40ace98527e1"]
   },
   {
     "id": "efe20779-5bfe-5bcb-8eff-bf90051d917c",
@@ -2741,7 +2983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9145"
       }
     ],
     "description": [
@@ -2820,7 +3064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9235"
       }
     ],
     "description": [
@@ -2854,7 +3100,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["fdb247d7-ec59-5e39-8b7b-1c9d3759b598"]
   },
   {
     "id": "3d9cfed5-2112-5595-81ed-b6ebdea17902",
@@ -2868,7 +3115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9115"
       }
     ],
     "description": [
@@ -2910,7 +3159,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9130"
       }
     ],
     "description": [
@@ -2952,7 +3203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9404"
       }
     ],
     "description": [
@@ -3045,7 +3298,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9106"
       }
     ],
     "description": [
@@ -3154,7 +3409,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9116"
       }
     ],
     "description": [
@@ -3253,7 +3510,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9098"
       }
     ],
     "description": [
@@ -3304,7 +3563,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9107"
       }
     ],
     "description": [
@@ -3346,7 +3607,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9251"
       }
     ],
     "description": [
@@ -3374,7 +3637,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["747d6a47-3fb1-5fdf-812a-1ef3877c497f"]
   },
   {
     "id": "712a67d9-a355-5e78-9587-06e2706ebcc7",
@@ -3388,7 +3652,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9138"
       }
     ],
     "description": [
@@ -3430,7 +3696,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9051"
       }
     ],
     "description": [
@@ -3492,7 +3760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9258"
       }
     ],
     "description": [
@@ -3512,7 +3782,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1f6b7478-0c5b-55ac-82cd-975541d8109b"]
   },
   {
     "id": "b01137c6-5468-5a4c-a962-e7d43e62a8b0",
@@ -3526,7 +3797,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9210"
       }
     ],
     "description": [
@@ -3570,7 +3843,21 @@
           },
           {
             "type": "check",
-            "statistic": "skill:crafting"
+            "statistic": "skill:crafting",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You understand the target's runic name and temporarily learn how to write their name as a special diacritic rune. This diacritic rune magnifies the effects of the base rune when targeting the named creature. When the rune is invoked, the target takes a –2 circumstance penalty to their saving throw against the effects of the base rune, and if the base rune deals damage, it gains a status bonus to its damage equal to half your level. The inspiration used to understand this diacritic rune fades quickly, and you forget how to use the diacritic rune after 1 minute."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the rune doesn't grant a bonus to damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3648,7 +3935,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9157"
       }
     ],
     "description": [
@@ -3690,7 +3979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9332"
       }
     ],
     "description": [
@@ -3736,7 +4027,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9318"
       }
     ],
     "description": [
@@ -3782,7 +4075,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9315"
       }
     ],
     "description": [
@@ -3901,6 +4196,31 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Charisma +2",
+          "predicate": [
+            {
+              "gte": ["attribute:cha:mod", 2]
+            }
+          ]
+        },
+        {
+          "text": "trained in Deception or Diplomacy",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:deception:rank", 1]
+                },
+                {
+                  "gte": ["skill:diplomacy:rank", 1]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "8f1daf21-1b81-5145-a01e-3a5a30e53959"
     }
   },
@@ -3916,7 +4236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9066"
       }
     ],
     "description": [
@@ -3987,7 +4309,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["77076f96-d226-5f53-a6e7-db143a0cd4a2"]
   },
   {
     "id": "da74f7a6-42a0-520e-9e4f-79ebd350b64f",
@@ -4001,7 +4324,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9071"
       }
     ],
     "description": [
@@ -4063,7 +4388,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4aec501f-cecb-5f7e-8748-5b9d0ccce7e6"]
   },
   {
     "id": "6d1367ec-e83d-5344-94ec-28a2ad258bde",
@@ -4077,7 +4403,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9197"
       }
     ],
     "description": [
@@ -4178,7 +4506,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9198"
       }
     ],
     "description": [
@@ -4204,7 +4534,45 @@
             "dc": {
               "against": "class-dc"
             },
-            "options": ["inflicts:sickened"]
+            "options": ["inflicts:sickened"],
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": ", but if it spends a single action attempting to recover, it automatically succeeds."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is sickened 1."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4296,7 +4664,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9117"
       }
     ],
     "description": [
@@ -4333,7 +4703,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9384"
       }
     ],
     "description": [
@@ -4449,7 +4821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9336"
       }
     ],
     "description": [
@@ -4495,7 +4869,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9080"
       }
     ],
     "description": [
@@ -4534,7 +4910,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["845f5064-b983-52d3-8ea4-3c67b4e886cc"]
   },
   {
     "id": "d540493e-d9b2-5ef1-ad36-43d23bc8961f",
@@ -4548,7 +4925,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9123"
       }
     ],
     "description": [
@@ -4590,7 +4969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9118"
       }
     ],
     "description": [
@@ -4652,7 +5033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9061"
       }
     ],
     "description": [
@@ -4705,7 +5088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9252"
       }
     ],
     "description": [
@@ -4784,7 +5169,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f23df338-4f46-5528-be1b-929d08c939f9"]
   },
   {
     "id": "23d11e1e-1fdc-57a2-a7ab-64ec150d6c5e",
@@ -4798,7 +5184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9364"
       }
     ],
     "description": [
@@ -4875,7 +5263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9119"
       }
     ],
     "description": [
@@ -4949,7 +5339,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9319"
       }
     ],
     "description": [
@@ -5051,7 +5443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9206"
       }
     ],
     "description": [
@@ -5134,7 +5528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9369"
       }
     ],
     "description": [
@@ -5204,7 +5600,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9072"
       }
     ],
     "description": [
@@ -5254,6 +5652,48 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round and dazzled for 1 minute. The creature can spend an Interact action rubbing its eyes to end this blinded condition."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is blinded for 1 round and dazzled for 1 hour."
+                }
+              ]
             }
           },
           {
@@ -5369,7 +5809,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["814e43bd-531f-5bef-aaea-a147c308c69a"]
   },
   {
     "id": "055a9cf2-92fe-51d1-853a-035a72306d13",
@@ -5383,7 +5824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9092"
       }
     ],
     "description": [
@@ -5430,7 +5873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9099"
       }
     ],
     "description": [
@@ -5472,7 +5917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9236"
       }
     ],
     "description": [
@@ -5495,7 +5942,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["3b64e4cb-37dc-54a9-987c-5c69c5c1e543"]
   },
   {
     "id": "a615ff39-e3a7-53ae-b0c6-b418efd01df6",
@@ -5509,7 +5957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9207"
       }
     ],
     "description": [
@@ -5585,7 +6035,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9153"
       }
     ],
     "description": [
@@ -5641,6 +6093,32 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes void damage equal to half its level."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target takes void damage equal to its level."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target takes void damage equal to double its level."
+                }
+              ]
             }
           },
           {
@@ -5747,7 +6225,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9131"
       }
     ],
     "description": [
@@ -5814,7 +6294,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9354"
       }
     ],
     "description": [
@@ -5891,7 +6373,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9052"
       }
     ],
     "description": [
@@ -5957,6 +6441,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "inexorable iron hybrid study"
+        },
+        {
+          "text": "Spellstrike"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -5971,7 +6463,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8983d740-4159-5bde-9556-79e2d07f386d"]
   },
   {
     "id": "b7cdbad5-4e4a-584c-8e46-65710451e464",
@@ -5985,7 +6478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9187"
       }
     ],
     "description": [
@@ -6063,7 +6558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9073"
       }
     ],
     "description": [
@@ -6145,8 +6642,17 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "dimensional assault focus spell"
+        },
+        {
+          "text": "laughing shadow hybrid study"
+        }
       ]
-    }
+    },
+    "supersedes": ["e3e83ccf-7615-575a-b32c-b3dc85333c6d"]
   },
   {
     "id": "0d4fc8e2-4252-5181-83c8-34fb41714e23",
@@ -6160,7 +6666,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9365"
       }
     ],
     "description": [
@@ -6191,6 +6699,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Veil Dancer Dedication",
+          "predicate": ["feat:veil-dancer-dedication"]
+        },
+        {
+          "text": "expert in Thievery",
+          "predicate": [
+            {
+              "gte": ["skill:thievery:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -6209,7 +6731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9359"
       }
     ],
     "description": [
@@ -6297,7 +6821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9086"
       }
     ],
     "description": [
@@ -6368,7 +6894,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ac01d866-b063-59c8-a9d5-f3660523a300"]
   },
   {
     "id": "95625e83-f0f5-56b7-9b03-5fc53f9ce371",
@@ -6382,7 +6909,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9203"
       }
     ],
     "description": [
@@ -6416,7 +6945,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9053"
       }
     ],
     "description": [
@@ -6473,6 +7004,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "laughing shadow hybrid study"
+        },
+        {
+          "text": "Spellstrike"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -6487,7 +7026,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e23956ae-f198-50ca-b8b6-7f22d36e4e91"]
   },
   {
     "id": "c6685fea-0c39-55bb-a5c4-cc9fcff06dcf",
@@ -6501,7 +7041,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9387"
       }
     ],
     "description": [
@@ -6556,7 +7098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9100"
       }
     ],
     "description": [
@@ -6653,7 +7197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9193"
       }
     ],
     "description": [
@@ -6727,7 +7273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9158"
       }
     ],
     "description": [
@@ -6769,7 +7317,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9237"
       }
     ],
     "description": [
@@ -6800,7 +7350,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["820afde8-ec11-5be2-9641-d6b7df003614"]
   },
   {
     "id": "e2d126a4-2b23-55e6-b5f9-fe61b7d72cbd",
@@ -6814,7 +7365,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9222"
       }
     ],
     "description": [
@@ -6852,7 +7405,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d4475444-1ba5-5c26-abe2-3b72d1e36c38"]
   },
   {
     "id": "6f4cf52d-4d69-54a6-99e9-1d3372feece3",
@@ -6866,7 +7420,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9381"
       }
     ],
     "description": [
@@ -6978,7 +7534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9159"
       }
     ],
     "description": [
@@ -7027,7 +7585,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9194"
       }
     ],
     "description": [
@@ -7090,7 +7650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9323"
       }
     ],
     "description": [
@@ -7150,7 +7712,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       },
       "archetype": "8f1daf21-1b81-5145-a01e-3a5a30e53959"
     }
@@ -7167,7 +7732,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9245"
       }
     ],
     "description": [
@@ -7218,7 +7785,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4f6a5a35-659e-50f5-9232-d0ba6d8ff159"]
   },
   {
     "id": "7ae2e6e7-ca80-59af-ba32-699273d15543",
@@ -7232,7 +7800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9276"
       }
     ],
     "description": [
@@ -7290,7 +7860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9246"
       }
     ],
     "description": [
@@ -7332,7 +7904,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9388"
       }
     ],
     "description": [
@@ -7369,7 +7943,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9195"
       }
     ],
     "description": [
@@ -7552,7 +8128,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9054"
       }
     ],
     "description": [
@@ -7656,7 +8234,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2ece786e-0506-5a1d-a98c-044264826fb6"]
   },
   {
     "id": "8eb31e41-078a-5323-adc9-36f322a52c11",
@@ -7670,7 +8249,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9139"
       }
     ],
     "description": [
@@ -7723,7 +8304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9223"
       }
     ],
     "description": [
@@ -7752,7 +8335,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["80a67c6b-492f-512a-9e38-b0208d1a3241"]
   },
   {
     "id": "f133d6f9-3ba0-5c7d-80f9-abf280698e4d",
@@ -7766,7 +8350,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9253"
       }
     ],
     "description": [
@@ -7813,7 +8399,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["705c1381-62b6-5acf-b39a-bc14f229a1f0"]
   },
   {
     "id": "9856a293-4afc-5c30-8712-3d69d8b8dd2e",
@@ -7827,7 +8414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9188"
       }
     ],
     "description": [
@@ -7901,7 +8490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9169"
       }
     ],
     "description": [
@@ -7975,7 +8566,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9361"
       }
     ],
     "description": [
@@ -8024,7 +8617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9176"
       }
     ],
     "description": [
@@ -8069,7 +8664,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9101"
       }
     ],
     "description": [
@@ -8114,7 +8711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9281"
       }
     ],
     "description": [
@@ -8190,7 +8789,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["e7876346-ef0b-559b-aa98-5d0ab79ab62e"]
   },
   {
     "id": "1bdc9afa-a1d9-5fd6-9cdc-73f07eab1dce",
@@ -8204,7 +8804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9277"
       }
     ],
     "description": [
@@ -8258,7 +8860,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d3cd6019-a986-54ee-b9bd-15642e7a1ed1"]
   },
   {
     "id": "2c61c17c-1631-58c9-8db9-fff6bde22db6",
@@ -8272,7 +8875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9204"
       }
     ],
     "description": [
@@ -8306,7 +8911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9132"
       }
     ],
     "description": [
@@ -8423,7 +9030,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9305"
       }
     ],
     "description": [
@@ -8469,7 +9078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9224"
       }
     ],
     "description": [
@@ -8498,7 +9109,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1ce22ddb-81e1-5050-aac3-22a318a887f1"]
   },
   {
     "id": "9a5a574c-203b-5fcc-9b9c-5a585c38738f",
@@ -8512,7 +9124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 17,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9047"
       }
     ],
     "description": [
@@ -8543,7 +9157,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["a70ea3d1-b0e4-561a-8096-412e7445aec2"]
   },
   {
     "id": "a472346b-27b7-5b89-bedf-50aa27ae0f93",
@@ -8557,7 +9172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9320"
       }
     ],
     "description": [
@@ -8609,7 +9226,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9312"
       }
     ],
     "description": [
@@ -8641,7 +9260,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["c5d57c85-69d8-5015-ad00-a11965cb5424"]
   },
   {
     "id": "c0552375-8c66-55c8-b465-1ee9c860b112",
@@ -8655,7 +9275,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9335"
       }
     ],
     "description": [
@@ -8707,7 +9329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9290"
       }
     ],
     "description": [
@@ -8743,8 +9367,23 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Magus Spellcasting",
+          "predicate": ["feat:basic-magus-spellcasting"]
+        },
+        {
+          "text": "master in Arcana",
+          "predicate": [
+            {
+              "gte": ["skill:arcana:rank", 3]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["576df1b4-82f6-53bb-a9ba-078b7f382020"]
   },
   {
     "id": "509e3c55-fe0c-5ac2-83ba-fe72e1afce4d",
@@ -8758,7 +9397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9299"
       }
     ],
     "description": [
@@ -8789,6 +9430,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Necromancer Spellcasting",
+          "predicate": ["feat:basic-necromancer-spellcasting"]
+        },
+        {
+          "text": "master in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "e4e042c6-63d4-542c-b180-90c5d79df898"
     }
   },
@@ -8804,7 +9459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9313"
       }
     ],
     "description": [
@@ -8841,8 +9498,18 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Summoner Spellcasting",
+          "predicate": ["feat:basic-summoner-spellcasting"]
+        },
+        {
+          "text": "master in the skill associated with your eidolon's tradition"
+        }
+      ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["5455f0ce-4eee-508a-8c94-edc332776919"]
   },
   {
     "id": "e21e850f-7501-53dd-b193-104a18fb8473",
@@ -8856,7 +9523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9055"
       }
     ],
     "description": [
@@ -8967,7 +9636,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9396"
       }
     ],
     "description": [
@@ -9025,7 +9696,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9225"
       }
     ],
     "description": [
@@ -9067,7 +9740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9367"
       }
     ],
     "description": [
@@ -9129,7 +9804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9124"
       }
     ],
     "description": [
@@ -9246,7 +9923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9162"
       }
     ],
     "description": [
@@ -9428,7 +10107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9155"
       }
     ],
     "description": [
@@ -9470,7 +10151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9342"
       }
     ],
     "description": [
@@ -9552,7 +10235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9266"
       }
     ],
     "description": [
@@ -9572,7 +10257,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["922bb916-5ed7-5c11-adee-7ffcc85f0d9e"]
   },
   {
     "id": "24bdaaa0-947c-53b3-97b8-3e6a73116775",
@@ -9586,7 +10272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9048"
       }
     ],
     "description": [
@@ -9639,7 +10327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9217"
       }
     ],
     "description": [
@@ -9690,7 +10380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9177"
       }
     ],
     "description": [
@@ -9773,7 +10465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9067"
       }
     ],
     "description": [
@@ -9820,7 +10514,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5814dcc0-50c2-5566-bc04-866295bad5b7"]
   },
   {
     "id": "57acd3c9-b91b-5cf6-9dd8-b706b36ebc0c",
@@ -9834,7 +10529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9218"
       }
     ],
     "description": [
@@ -9873,6 +10570,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Prodigal Rune-Singer",
+          "predicate": ["feat:prodigal-rune-singer"]
+        },
+        {
+          "text": "legendary in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 4]
+            }
+          ]
+        }
       ]
     }
   },
@@ -9888,7 +10599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9182"
       }
     ],
     "description": [
@@ -9930,7 +10643,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9108"
       }
     ],
     "description": [
@@ -9967,7 +10682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9226"
       }
     ],
     "description": [
@@ -10008,7 +10725,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["ffdd87cc-3b4d-5203-8b6e-f4fae3182402"]
   },
   {
     "id": "8871fff5-9db9-52f6-baca-52e5d35ca61e",
@@ -10022,7 +10740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9170"
       }
     ],
     "description": [
@@ -10056,7 +10776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9366"
       }
     ],
     "description": [
@@ -10157,7 +10879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9267"
       }
     ],
     "description": [
@@ -10166,7 +10890,15 @@
         "content": [
           {
             "type": "text",
-            "text": "Your eidolon grabs enemies. Choose one of the eidolon's unarmed attacks with the grapple trait. Your eidolon gains the Grab action on that unarmed attack."
+            "text": "Your eidolon grabs enemies. Choose one of the eidolon's unarmed attacks with the grapple trait. Your eidolon gains the "
+          },
+          {
+            "type": "ref",
+            "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+          },
+          {
+            "type": "text",
+            "text": " action on that unarmed attack."
           }
         ]
       }
@@ -10177,7 +10909,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["31b8685d-4266-5fb4-aa6b-0d3a56e47e29"]
   },
   {
     "id": "e55a3b36-5c1a-5310-bd09-6362f104eb8a",
@@ -10191,7 +10924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9140"
       }
     ],
     "description": [
@@ -10236,7 +10971,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9306"
       }
     ],
     "description": [
@@ -10282,7 +11019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9271"
       }
     ],
     "description": [
@@ -10327,7 +11066,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9120"
       }
     ],
     "description": [
@@ -10401,7 +11142,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9400"
       }
     ],
     "description": [
@@ -10429,7 +11172,46 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning"
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "prompt": "Select a damage type.",
+        "rollOption": "hardened-chassis-damage-type"
+      },
+      {
+        "key": "Resistance",
+        "type": ["bludgeoning"],
+        "value": "3",
+        "predicate": ["hardened-chassis-damage-type:bludgeoning"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["piercing"],
+        "value": "3",
+        "predicate": ["hardened-chassis-damage-type:piercing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["slashing"],
+        "value": "3",
+        "predicate": ["hardened-chassis-damage-type:slashing"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MKVwxBdeUicZ7daZ"
     },
@@ -10449,7 +11231,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9343"
       }
     ],
     "description": [
@@ -10524,6 +11308,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "ten-minutes"
@@ -10545,7 +11332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9084"
       }
     ],
     "description": [
@@ -10598,7 +11387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9346"
       }
     ],
     "description": [
@@ -10706,7 +11497,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9326"
       }
     ],
     "description": [
@@ -10785,7 +11578,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9317"
       }
     ],
     "description": [
@@ -10856,7 +11651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9208"
       }
     ],
     "description": [
@@ -10914,7 +11711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9278"
       }
     ],
     "description": [
@@ -10931,7 +11730,51 @@
             "dc": {
               "against": "spell-dc"
             },
-            "options": ["inflicts:slowed"]
+            "options": ["inflicts:slowed"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes no additional effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes a –10-foot circumstance penalty to its Speeds for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and takes a –10-foot circumstance penalty to its Speeds for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and takes a –15-foot circumstance penalty to its Speeds for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -11037,7 +11880,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9254"
       }
     ],
     "description": [
@@ -11057,7 +11902,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["f1257c7a-7102-5f56-93f8-a8031419ddc3"]
   },
   {
     "id": "b7020dd4-cdc1-5e1b-a996-e0b9d6152f0c",
@@ -11071,7 +11917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9330"
       }
     ],
     "description": [
@@ -11120,7 +11968,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9375"
       }
     ],
     "description": [
@@ -11153,6 +12003,51 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is otherwise unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "10d6",
+                      "damageType": "force"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage, and the target is affected by a 2nd-rank silence spell for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "15d6"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage, and the target is affected by a 2nd-rank silence spell for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -11275,7 +12170,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9287"
       }
     ],
     "description": [
@@ -11306,7 +12203,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["dd0a80f5-9da7-5e68-a1b8-e1b6fe224b32"]
   },
   {
     "id": "2d895544-35f0-5207-840d-737d7a85a53b",
@@ -11320,7 +12218,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9389"
       }
     ],
     "description": [
@@ -11357,7 +12257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9297"
       }
     ],
     "description": [
@@ -11509,7 +12411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9310"
       }
     ],
     "description": [
@@ -11541,7 +12445,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["12c0b8f2-a5d2-542e-86ac-b6472c6751c1"]
   },
   {
     "id": "864946ae-d004-59bb-a357-66ce49223a89",
@@ -11555,7 +12460,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9402"
       }
     ],
     "description": [
@@ -11672,7 +12579,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9339"
       }
     ],
     "description": [
@@ -11747,7 +12656,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9163"
       }
     ],
     "description": [
@@ -11805,7 +12716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9146"
       }
     ],
     "description": [
@@ -11854,7 +12767,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       }
     }
   },
@@ -11870,7 +12786,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9372"
       }
     ],
     "description": [
@@ -11973,7 +12891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9102"
       }
     ],
     "description": [
@@ -12026,7 +12946,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9178"
       }
     ],
     "description": [
@@ -12068,7 +12990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9334"
       }
     ],
     "description": [
@@ -12107,6 +13031,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hedge Mage Dedication",
+          "predicate": ["feat:hedge-mage-dedication"]
+        },
+        {
+          "text": "master in either Arcana, Nature, Occultism, or Religion"
+        }
+      ],
       "archetype": "9a694367-a341-5e4f-822a-96f446d30a83"
     }
   },
@@ -12122,7 +13055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9074"
       }
     ],
     "description": [
@@ -12177,6 +13112,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike"
+        },
+        {
+          "text": "volatile spark hybrid study"
+        }
       ]
     }
   },
@@ -12192,7 +13135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9390"
       }
     ],
     "description": [
@@ -12280,7 +13225,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9282"
       }
     ],
     "description": [
@@ -12320,7 +13267,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e666d32e-61d6-5711-b488-ef3b4e870eeb"]
   },
   {
     "id": "74f63f1f-2f2d-5ab5-827d-ae8a02b211d8",
@@ -12334,7 +13282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9238"
       }
     ],
     "description": [
@@ -12376,7 +13326,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9268"
       }
     ],
     "description": [
@@ -12415,7 +13367,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ccf7f58a-2d3c-542a-9539-a723e5085a55"]
   },
   {
     "id": "c8c1de74-0b5a-5c96-be8f-6e174494fee7",
@@ -12429,7 +13382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9164"
       }
     ],
     "description": [
@@ -12471,7 +13426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9215"
       }
     ],
     "description": [
@@ -12505,7 +13462,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9338"
       }
     ],
     "description": [
@@ -12561,6 +13520,32 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in martial weapons"
+        },
+        {
+          "text": "trained in Arcana, Nature, Occultism, or Religion",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:arcana:rank", 1]
+                },
+                {
+                  "gte": ["skill:nature:rank", 1]
+                },
+                {
+                  "gte": ["skill:occultism:rank", 1]
+                },
+                {
+                  "gte": ["skill:religion:rank", 1]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "07c214b2-2abb-5825-a7b8-ef919ebf88ac"
     }
   },
@@ -12576,7 +13561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9325"
       }
     ],
     "description": [
@@ -12625,7 +13612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9075"
       }
     ],
     "description": [
@@ -12682,6 +13671,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike"
+        },
+        {
+          "text": "twisting tree hybrid study"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -12696,7 +13693,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["966439ce-c368-50d3-b593-aaa061f7b0ef"]
   },
   {
     "id": "cb48f682-646c-542c-af6f-533f109db257",
@@ -12710,7 +13708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5044"
       }
     ],
     "description": [
@@ -12761,7 +13761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9255"
       }
     ],
     "description": [
@@ -12792,7 +13794,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["dde448f8-6eae-557d-8319-1b8ae14998ca"]
   },
   {
     "id": "c166f9b4-9bd7-53e4-8d72-97623440e07e",
@@ -12806,7 +13809,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9279"
       }
     ],
     "description": [
@@ -12846,7 +13851,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e0400946-2f70-5c7e-8edf-cef51f56a48a"]
   },
   {
     "id": "474368de-4b63-5ef2-8653-a620259c67e6",
@@ -12860,7 +13866,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9259"
       }
     ],
     "description": [
@@ -12905,7 +13913,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9231"
       }
     ],
     "description": [
@@ -12925,7 +13935,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3f0c6e17-b4f2-522a-9a77-06e53d5a050a"]
   },
   {
     "id": "1740364e-3eb8-5838-afc8-fd4f793a965b",
@@ -12939,7 +13950,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 17,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9045"
       }
     ],
     "description": [
@@ -12989,7 +14002,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["5467f507-e8f2-51f2-a7b0-3e9c2742b212"]
   },
   {
     "id": "dfece32a-2227-58a1-ada2-04675b256789",
@@ -13003,7 +14017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9126"
       }
     ],
     "description": [
@@ -13099,7 +14115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9324"
       }
     ],
     "description": [
@@ -13151,7 +14169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9337"
       }
     ],
     "description": [
@@ -13203,7 +14223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9291"
       }
     ],
     "description": [
@@ -13239,8 +14261,23 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Magus Spellcasting",
+          "predicate": ["feat:expert-magus-spellcasting"]
+        },
+        {
+          "text": "legendary in Arcana",
+          "predicate": [
+            {
+              "gte": ["skill:arcana:rank", 4]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["bbf2d0f6-e674-5297-b711-4928c9d90a51"]
   },
   {
     "id": "2cf2dc4e-4c63-5390-ae15-913c7823b282",
@@ -13254,7 +14291,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9300"
       }
     ],
     "description": [
@@ -13285,6 +14324,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Necromancer Spellcasting",
+          "predicate": ["feat:expert-necromancer-spellcasting"]
+        },
+        {
+          "text": "legendary in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 4]
+            }
+          ]
+        }
+      ],
       "archetype": "e4e042c6-63d4-542c-b180-90c5d79df898"
     }
   },
@@ -13300,7 +14353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9247"
       }
     ],
     "description": [
@@ -13320,7 +14375,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["21e77fb8-5f58-5375-a399-67ded858ea8a"]
   },
   {
     "id": "3f5c1814-5ffc-58ba-b300-3a022c5707ff",
@@ -13334,7 +14390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9314"
       }
     ],
     "description": [
@@ -13371,6 +14429,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Summoner Spellcasting",
+          "predicate": ["feat:expert-summoner-spellcasting"]
+        },
+        {
+          "text": "legendary in the skill associated with your eidolon's tradition"
+        }
+      ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
     }
   },
@@ -13386,7 +14453,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9211"
       }
     ],
     "description": [
@@ -13456,7 +14525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9227"
       }
     ],
     "description": [
@@ -13531,7 +14602,8 @@
       "action": {
         "cost": "three"
       }
-    }
+    },
+    "supersedes": ["d87cae22-054e-563c-a04a-3ec62dd042cb"]
   },
   {
     "id": "813cfb8e-c28f-50cc-993c-2d85ff1fd04b",
@@ -13545,7 +14617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9260"
       }
     ],
     "description": [
@@ -13596,7 +14670,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["beea26d3-8784-56f4-86fd-7de691555ec6"]
   },
   {
     "id": "30fbe536-5605-56c4-b7ea-2ebdfb1a84c3",
@@ -13610,7 +14685,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9397"
       }
     ],
     "description": [
@@ -13658,7 +14735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9076"
       }
     ],
     "description": [
@@ -13706,6 +14785,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike"
+        },
+        {
+          "text": "starlit span hybrid study"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -13720,7 +14807,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2a0c8ecb-c04c-5426-9b4c-eebe8ed7b521"]
   },
   {
     "id": "6f648509-a2df-5b8e-a0bd-a7a7e8244663",
@@ -13734,7 +14822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9256"
       }
     ],
     "description": [
@@ -13773,7 +14863,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["478afce0-0f2d-542a-913d-4a8e10766e1f"]
   },
   {
     "id": "f19ec85d-b140-5946-bb11-2218e0f9f3f1",
@@ -13787,7 +14878,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9109"
       }
     ],
     "description": [
@@ -13830,7 +14923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9165"
       }
     ],
     "description": [
@@ -13875,7 +14970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9103"
       }
     ],
     "description": [
@@ -13917,7 +15014,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9377"
       }
     ],
     "description": [
@@ -13994,7 +15093,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9292"
       }
     ],
     "description": [
@@ -14068,7 +15169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9133"
       }
     ],
     "description": [
@@ -14118,7 +15221,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9295"
       }
     ],
     "description": [
@@ -14172,7 +15277,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9261"
       }
     ],
     "description": [
@@ -14206,7 +15313,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9347"
       }
     ],
     "description": [
@@ -14284,7 +15393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9147"
       }
     ],
     "description": [
@@ -14348,7 +15459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9205"
       }
     ],
     "description": [
@@ -14412,7 +15525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9248"
       }
     ],
     "description": [
@@ -14524,6 +15639,60 @@
         "display": {
           "label": "Ostentatious Arrival: Creature Trait."
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All creatures in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " around the creature you summoned or manifested take (@item.level)d4[@actor.flags.system.spellshape.arrivalDamage] damage. If the creature you summoned or manifested has the acid, cold, electricity, fire, sonic, or water trait, the damage is that type instead (or cold damage for the water trait). If the creature has more than one of these traits, you choose which damage type to deal."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:ostentatious-arrival"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:manifest-eidolon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All creatures except you in a "
+              },
+              {
+                "type": "template",
+                "shape": "emanation",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": " around the creature you summoned or manifested take (@actor.level)d4[@actor.flags.system.spellshape.arrivalDamage]. If the creature you summoned or manifested has the acid, cold, electricity, fire, sonic, or water trait, the damage is that type instead (or cold damage for the water trait). If the creature has more than one of these traits, you choose which damage type to deal."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:ostentatious-arrival"]
       }
     ],
     "externalIds": {
@@ -14534,7 +15703,8 @@
       "action": {
         "cost": "free"
       }
-    }
+    },
+    "supersedes": ["79ce3055-fa55-5d64-be08-d4f26cf9c9a1"]
   },
   {
     "id": "6706d3eb-7828-568e-81ab-a92fc1c48521",
@@ -14548,7 +15718,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9110"
       }
     ],
     "description": [
@@ -14676,7 +15848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9134"
       }
     ],
     "description": [
@@ -14699,7 +15873,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell that targets a single creature, unless the target is unaffected by the spell, the target takes a –15-foot status penalty to its Speeds for 1 round (this penalty is doubled for climb, fly, and swim Speeds). Effect: Overburdening Spell"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:overburdening-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.dqzpn2ApipUI6cOl"
     },
@@ -14722,7 +15915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9405"
       }
     ],
     "description": [
@@ -14770,7 +15965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9199"
       }
     ],
     "description": [
@@ -14839,7 +16036,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9111"
       }
     ],
     "description": [
@@ -14875,6 +16074,14 @@
         "key": "RollOption",
         "option": "option:overwhelming-harm",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:cast:actions:3", "item:slug:harm"],
+        "property": "area-size",
+        "mode": "upgrade",
+        "value": 60,
+        "predicate": ["option:overwhelming-harm"]
       }
     ],
     "externalIds": {
@@ -14907,7 +16114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9081"
       }
     ],
     "description": [
@@ -14977,7 +16186,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["7a7d0211-a68f-5198-8f24-7dbde0eea04e"]
   },
   {
     "id": "a1ef5e4f-92dd-5594-9a48-cc4437305b20",
@@ -14991,7 +16201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9179"
       }
     ],
     "description": [
@@ -15037,7 +16249,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9328"
       }
     ],
     "description": [
@@ -15099,7 +16313,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9166"
       }
     ],
     "description": [
@@ -15141,7 +16357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9249"
       }
     ],
     "description": [
@@ -15184,7 +16402,8 @@
       "action": {
         "cost": "three"
       }
-    }
+    },
+    "supersedes": ["6b7ec54c-9551-51de-bb2b-3411b6fda7c8"]
   },
   {
     "id": "250544cf-1c6f-5130-a0e1-83ce34dc2d64",
@@ -15198,7 +16417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9272"
       }
     ],
     "description": [
@@ -15271,7 +16492,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9127"
       }
     ],
     "description": [
@@ -15355,7 +16578,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9160"
       }
     ],
     "description": [
@@ -15377,7 +16602,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:reclaim-power"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.J5HRgWdM6IfhQ0hY"
     },
@@ -15408,7 +16651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9398"
       }
     ],
     "description": [
@@ -15485,7 +16730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9331"
       }
     ],
     "description": [
@@ -15540,7 +16787,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9085"
       }
     ],
     "description": [
@@ -15627,7 +16876,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["db499d08-7941-59d2-81b5-e6be7747aa72"]
   },
   {
     "id": "60b33014-53f5-5e73-a4e1-5bace11c2633",
@@ -15641,7 +16891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9200"
       }
     ],
     "description": [
@@ -15680,6 +16932,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Rune-Singer",
+          "predicate": ["feat:rune-singer"]
+        },
+        {
+          "text": "expert in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 2]
+            }
+          ]
+        }
       ]
     }
   },
@@ -15695,7 +16961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9262"
       }
     ],
     "description": [
@@ -15763,7 +17031,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["40a71d62-d6d0-5c8b-94e0-f7dd87eab35e"]
   },
   {
     "id": "6613e7e1-2e35-53c2-adbd-d9cd002bdfb3",
@@ -15777,7 +17046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9406"
       }
     ],
     "description": [
@@ -15828,7 +17099,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9349"
       }
     ],
     "description": [
@@ -15874,7 +17147,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 17,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9046"
       }
     ],
     "description": [
@@ -15937,7 +17212,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["19062915-26ef-53d0-9a2d-7dd457d047d9"]
   },
   {
     "id": "9eac413d-f49a-540f-b652-8b85d42547f7",
@@ -15951,7 +17227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9232"
       }
     ],
     "description": [
@@ -15980,7 +17258,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["536eca64-5a09-54f5-ae1e-48eec5cfd585"]
   },
   {
     "id": "e24b597c-fccc-5f2f-951e-c7c87b1b6f41",
@@ -15994,7 +17273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9352"
       }
     ],
     "description": [
@@ -16057,7 +17338,8 @@
         ]
       },
       "archetype": "9bb3359e-fed7-57c2-90d3-44d828c0174c"
-    }
+    },
+    "supersedes": ["67f06468-170b-58b6-828f-63dc7860694a"]
   },
   {
     "id": "cb7399d4-0b18-5c09-9418-84e619fd5d2b",
@@ -16071,7 +17353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9077"
       }
     ],
     "description": [
@@ -16126,7 +17410,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["da094151-93ed-5ec5-9058-46fa2af5ec3b"]
   },
   {
     "id": "1d45bc19-750e-572a-af5e-a8311e9a8f59",
@@ -16140,7 +17425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9094"
       }
     ],
     "description": [
@@ -16154,7 +17441,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You cast that spell from one of your thralls within 60 feet. That thrall becomes the point of origin for your spell; calculate range and cover from its space instead of yours. The thrall is then destroyed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:reach-of-the-dead"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Vc3TsH5y2vsCawLy"
     },
@@ -16177,7 +17483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9321"
       }
     ],
     "description": [
@@ -16272,7 +17580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9239"
       }
     ],
     "description": [
@@ -16323,7 +17633,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["cfcd13be-06ed-5513-8d4a-2ee7b034448f"]
   },
   {
     "id": "759cd1f4-1579-5771-ac9b-f87b0e696a25",
@@ -16337,7 +17648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9360"
       }
     ],
     "description": [
@@ -16439,7 +17752,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9161"
       }
     ],
     "description": [
@@ -16481,7 +17796,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9056"
       }
     ],
     "description": [
@@ -16517,6 +17834,30 @@
         "key": "RollOption",
         "option": "option:recharging-flurry-reduced-map",
         "toggleable": true,
+        "display": {
+          "label": "Recharging Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": ["option:recharging-flurry-reduced-map", "item:melee", "item:trait:agile"],
+        "display": {
+          "label": "Recharging Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -4,
+        "predicate": [
+          "option:recharging-flurry-reduced-map",
+          "item:melee",
+          {
+            "not": "item:trait:agile"
+          }
+        ],
         "display": {
           "label": "Recharging Flurry"
         }
@@ -16566,7 +17907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9121"
       }
     ],
     "description": [
@@ -16678,7 +18021,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9148"
       }
     ],
     "description": [
@@ -16720,7 +18065,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9362"
       }
     ],
     "description": [
@@ -16808,7 +18155,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9391"
       }
     ],
     "description": [
@@ -16873,7 +18222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9233"
       }
     ],
     "description": [
@@ -16915,7 +18266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9141"
       }
     ],
     "description": [
@@ -16945,6 +18298,78 @@
         "type": "status",
         "value": 5,
         "slug": "reinforced-skeleton"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "resistance-one",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ],
+        "prompt": "Select a resistance.",
+        "rollOption": "reinforced-skeleton-resistance-one"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "resistance-two",
+        "choices": [
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "prompt": "Select a resistance.",
+        "rollOption": "reinforced-skeleton-resistance-two"
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold", "piercing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:piercing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold", "slashing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:slashing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity", "piercing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:piercing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity", "slashing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:slashing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "piercing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:piercing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire", "slashing"],
+        "value": "floor(@level / 2)",
+        "predicate": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:slashing"]
       }
     ],
     "externalIds": {
@@ -16977,7 +18402,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9171"
       }
     ],
     "description": [
@@ -17023,7 +18450,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9403"
       }
     ],
     "description": [
@@ -17132,7 +18561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9273"
       }
     ],
     "description": [
@@ -17152,7 +18583,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5e9b1fb9-5d72-514a-8c60-c4e0c5b82bbd"]
   },
   {
     "id": "f7f3abf7-9ff3-5a58-b264-2d19ee77f7f6",
@@ -17166,7 +18598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9087"
       }
     ],
     "description": [
@@ -17218,7 +18652,8 @@
       "action": {
         "selfEffect": "3b2cba56-38cb-579e-a1f9-5e37e0f2cbcf"
       }
-    }
+    },
+    "supersedes": ["d95b432e-0037-5682-b9cb-8f3f67634ba9"]
   },
   {
     "id": "890fcdba-b3e3-5997-91fb-0d8f4d7b30b5",
@@ -17232,7 +18667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9212"
       }
     ],
     "description": [
@@ -17324,7 +18761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9173"
       }
     ],
     "description": [
@@ -17387,7 +18826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9172"
       }
     ],
     "description": [
@@ -17529,7 +18970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9213"
       }
     ],
     "description": [
@@ -17563,7 +19006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9301"
       }
     ],
     "description": [
@@ -17641,7 +19086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9201"
       }
     ],
     "description": [
@@ -17713,7 +19160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9418"
       }
     ],
     "description": [
@@ -17765,7 +19214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9068"
       }
     ],
     "description": [
@@ -17818,7 +19269,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9189"
       }
     ],
     "description": [
@@ -17897,7 +19350,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9180"
       }
     ],
     "description": [
@@ -17940,7 +19395,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9057"
       }
     ],
     "description": [
@@ -17977,7 +19434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9142"
       }
     ],
     "description": [
@@ -18073,7 +19532,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9128"
       }
     ],
     "description": [
@@ -18115,7 +19576,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9174"
       }
     ],
     "description": [
@@ -18193,7 +19656,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9219"
       }
     ],
     "description": [
@@ -18247,7 +19712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9274"
       }
     ],
     "description": [
@@ -18278,7 +19745,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ef10cd57-474e-5721-baeb-73fdbe88b612"]
   },
   {
     "id": "ecc7e422-095a-567d-8a90-2a8afd5792bb",
@@ -18292,7 +19760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9392"
       }
     ],
     "description": [
@@ -18340,7 +19810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9380"
       }
     ],
     "description": [
@@ -18434,7 +19906,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9063"
       }
     ],
     "description": [
@@ -18508,7 +19982,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["fb43ae69-ec1b-5e16-9db2-b0bfb4cf3356"]
   },
   {
     "id": "4681df2c-90ca-57d9-b0fa-8897c1adc005",
@@ -18522,7 +19997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9240"
       }
     ],
     "description": [
@@ -18545,7 +20022,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["052a9bef-b5f3-5df9-bf98-6f4e4838f723"]
   },
   {
     "id": "54dd95c1-4d50-5df0-b263-b0adbc301c5a",
@@ -18559,7 +20037,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9393"
       }
     ],
     "description": [
@@ -18604,7 +20084,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9333"
       }
     ],
     "description": [
@@ -18674,7 +20156,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9135"
       }
     ],
     "description": [
@@ -18697,7 +20181,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:focus", "item:trait:necromancer"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you take is to cast a grave spell that destroys a thrall, until the end of the turn your reach increases by 10 feet, and you can move 15 feet whenever you Step. Effect: Skeletal Extension"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:skeletal-extension"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KMbCpuGO6dvdSaBD"
     },
@@ -18720,7 +20223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9149"
       }
     ],
     "description": [
@@ -18762,7 +20267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9241"
       }
     ],
     "description": [
@@ -18782,7 +20289,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3a7cdf3c-3861-5b30-a38a-da82777453b5"]
   },
   {
     "id": "d1cb0801-03f1-51f2-a429-c40d8475d248",
@@ -18796,7 +20304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9175"
       }
     ],
     "description": [
@@ -18861,7 +20371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9183"
       }
     ],
     "description": [
@@ -18948,7 +20460,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9104"
       }
     ],
     "description": [
@@ -18990,7 +20504,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9353"
       }
     ],
     "description": [
@@ -19067,7 +20583,8 @@
       ],
       "maxTakable": 2,
       "archetype": "9bb3359e-fed7-57c2-90d3-44d828c0174c"
-    }
+    },
+    "supersedes": ["da475c9f-ca33-50da-b81f-ece2d36fe73b"]
   },
   {
     "id": "e2ede907-d770-5cf1-a153-d9f106d2ff8d",
@@ -19081,7 +20598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9351"
       }
     ],
     "description": [
@@ -19178,7 +20697,8 @@
         ]
       },
       "archetype": "9bb3359e-fed7-57c2-90d3-44d828c0174c"
-    }
+    },
+    "supersedes": ["697047b9-82ef-5c50-bdc1-42f2d2de916b"]
   },
   {
     "id": "e1e47df6-ef74-5607-99b6-315d9f8bb869",
@@ -19192,7 +20712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9167"
       }
     ],
     "description": [
@@ -19295,7 +20817,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9350"
       }
     ],
     "description": [
@@ -19601,7 +21125,8 @@
         }
       ],
       "archetype": "9bb3359e-fed7-57c2-90d3-44d828c0174c"
-    }
+    },
+    "supersedes": ["4cf92cb3-6b87-5645-ad4f-7210a75ef204"]
   },
   {
     "id": "6d8c6339-096f-506a-8d85-e2743875bc47",
@@ -19615,7 +21140,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9394"
       }
     ],
     "description": [
@@ -19658,7 +21185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9136"
       }
     ],
     "description": [
@@ -19701,7 +21230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9064"
       }
     ],
     "description": [
@@ -19835,7 +21366,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9275"
       }
     ],
     "description": [
@@ -19863,7 +21396,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["0a69ebfa-5217-5625-8e56-7d8b7209de89"]
   },
   {
     "id": "b54d2113-4a01-5c01-9df3-2a1294206d62",
@@ -19877,7 +21411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9065"
       }
     ],
     "description": [
@@ -19967,7 +21503,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9069"
       }
     ],
     "description": [
@@ -20055,7 +21593,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["86aab0ef-b1c1-5b5a-8c5b-0443eff83f08"]
   },
   {
     "id": "3c0bf335-bd06-5e8a-94d0-9e12e387fa39",
@@ -20069,7 +21608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9395"
       }
     ],
     "description": [
@@ -20117,7 +21658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9355"
       }
     ],
     "description": [
@@ -20227,7 +21770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 88,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9288"
       }
     ],
     "description": [
@@ -20271,7 +21816,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ccdf2f99-73bb-5d62-8fbc-a53c673fc5c8"]
   },
   {
     "id": "fd9195c6-30a1-5462-bd06-85a1ea602f01",
@@ -20285,7 +21831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9050"
       }
     ],
     "description": [
@@ -20339,7 +21887,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["7fd75252-5183-57f9-890a-be95f44ffba4"]
   },
   {
     "id": "1dd4cc05-d944-596f-b4f1-d9c66c1f06de",
@@ -20353,7 +21902,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9078"
       }
     ],
     "description": [
@@ -20401,6 +21952,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spellstrike"
+        },
+        {
+          "text": "twofold tine hybrid study"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -20429,7 +21988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9082"
       }
     ],
     "description": [
@@ -20529,7 +22090,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9070"
       }
     ],
     "description": [
@@ -20549,7 +22112,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["6a688415-8e99-5af4-9072-3bf1c02e0fb1"]
   },
   {
     "id": "6f60d887-1df8-5e4a-93d5-20f9c20fe4bb",
@@ -20563,7 +22127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9058"
       }
     ],
     "description": [
@@ -20676,7 +22242,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["d8fff4a4-8bdd-58a8-9442-ab7850a15bb2"]
   },
   {
     "id": "8351ef9b-b7c6-5649-9799-e635c582a444",
@@ -20690,7 +22257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4602"
       }
     ],
     "description": [
@@ -20742,7 +22311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9348"
       }
     ],
     "description": [
@@ -20883,7 +22454,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9234"
       }
     ],
     "description": [
@@ -20903,7 +22476,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["91e3f1dc-aba3-5099-8333-8549038aab68"]
   },
   {
     "id": "6da94956-872a-506f-a622-169574696d7a",
@@ -20917,7 +22491,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9088"
       }
     ],
     "description": [
@@ -20994,7 +22570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9220"
       }
     ],
     "description": [
@@ -21061,7 +22639,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9059"
       }
     ],
     "description": [
@@ -21117,7 +22697,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["d76c6ba0-0c30-5c6f-9e17-e991016a8a03"]
   },
   {
     "id": "4bd7298e-6592-535d-9047-e0fe5a76a0a6",
@@ -21131,7 +22712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9060"
       }
     ],
     "description": [
@@ -21196,6 +22779,10 @@
         "mode": "add",
         "value": "deadly-d6",
         "predicate": ["self:effect:arcane-cascade"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:base:staff"]
       }
     ],
     "externalIds": {
@@ -21213,8 +22800,17 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Arcane Cascade"
+        },
+        {
+          "text": "twisting tree hybrid study"
+        }
       ]
-    }
+    },
+    "supersedes": ["d0c9877b-907c-5f64-92d4-5e520d193631"]
   },
   {
     "id": "a34ab545-2e0b-5685-a550-e4aa50688964",
@@ -21228,7 +22824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9358"
       }
     ],
     "description": [
@@ -21274,7 +22872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9307"
       }
     ],
     "description": [
@@ -21354,7 +22954,8 @@
         }
       ],
       "archetype": "a673db34-6cee-5470-b66e-f5600d3dd430"
-    }
+    },
+    "supersedes": ["3da6aa68-ac34-5549-aa38-7fc4feea1454"]
   },
   {
     "id": "44605e57-65a9-50e1-8319-b4862f3486c2",
@@ -21368,7 +22969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9269"
       }
     ],
     "description": [
@@ -21461,7 +23064,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["dcf38ce9-72e5-5def-8329-cc1ddc3ac6d1"]
   },
   {
     "id": "4fed3c79-a02d-582e-820b-158982c94ff8",
@@ -21475,7 +23079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9090"
       }
     ],
     "description": [
@@ -21527,7 +23133,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["440bca18-21ad-5391-93a3-91956ef1e82c"]
   },
   {
     "id": "00ee006a-b8a8-5974-88a6-09d4fe3923f5",
@@ -21541,7 +23148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9344"
       }
     ],
     "description": [
@@ -21660,7 +23269,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9257"
       }
     ],
     "description": [
@@ -21706,7 +23317,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9079"
       }
     ],
     "description": [
@@ -21777,7 +23390,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["9cd934c2-f456-5f49-8735-c4b4b766613a"]
   },
   {
     "id": "79ef6a2c-053c-56c2-9204-af3247d15467",
@@ -21791,7 +23405,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9196"
       }
     ],
     "description": [
@@ -21846,7 +23462,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9407"
       }
     ],
     "description": [
@@ -21889,7 +23507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9242"
       }
     ],
     "description": [
@@ -21912,7 +23532,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["b677d41a-bb2f-5085-9593-b3021a737d28"]
   },
   {
     "id": "6fe0e63a-11db-5945-abfd-b3b05f91fefb",
@@ -21926,7 +23547,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9250"
       }
     ],
     "description": [
@@ -21977,7 +23600,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4bb4d1d0-f0b1-543f-a774-5886b816a265"]
   },
   {
     "id": "f1e6ae66-8628-5269-85a1-27eb4f1fc0b7",
@@ -21991,7 +23615,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 241,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2962"
       }
     ],
     "description": [
@@ -22045,7 +23671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9156"
       }
     ],
     "description": [
@@ -22087,7 +23715,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9329"
       }
     ],
     "description": [
@@ -22152,7 +23782,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9184"
       }
     ],
     "description": [
@@ -22198,7 +23830,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9093"
       }
     ],
     "description": [
@@ -22248,7 +23882,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9341"
       }
     ],
     "description": [
@@ -22294,7 +23930,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9096"
       }
     ],
     "description": [
@@ -22344,7 +23982,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9385"
       }
     ],
     "description": [
@@ -22377,6 +24017,93 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "3d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and is grabbed by the earth. The creature can attempt to Escape against your world rouser DC."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pulled into the earth, which closes above it. It takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage immediately and is devoured. While devoured, it becomes grabbed and "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": ", and takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6d6",
+                      "damageType": "bludgeoning"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage at the end of each of its turns, and cannot be targeted by any effect. A creature can attempt to Escape against your world rouser DC; in addition to the normal checks to Escape, it can attempt a Nature check. If it Escapes, it is returned to the area where it was when grabbed. A creature with a burrow Speed can Escape automatically and move up to its burrow Speed as part of that action."
+                }
+              ]
             }
           },
           {
@@ -22578,7 +24305,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9378"
       }
     ],
     "description": [
@@ -22655,7 +24384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9143"
       }
     ],
     "description": [
@@ -22728,7 +24459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9296"
       }
     ],
     "description": [
@@ -22782,7 +24515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9270"
       }
     ],
     "description": [
@@ -22813,7 +24548,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["17e32f80-44ef-59d0-a10b-884188370c03"]
   },
   {
     "id": "c5533f17-e990-5f34-8aa3-24adbdcff448",
@@ -22827,7 +24563,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9304"
       }
     ],
     "description": [
@@ -22886,7 +24624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9190"
       }
     ],
     "description": [
@@ -22953,6 +24693,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "selfEffect": "8af0cf43-8cfc-51c5-b4df-fb3148428ce4"
       }
     }
@@ -22969,7 +24712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9371"
       }
     ],
     "description": [
@@ -23015,7 +24760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9263"
       }
     ],
     "description": [
@@ -23055,7 +24802,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["3d623a04-45d2-5d61-8e64-efce5a6f5e98"]
   },
   {
     "id": "74eaefb3-e41e-5d7f-b597-606152e2e186",
@@ -23069,7 +24817,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9185"
       }
     ],
     "description": [
@@ -23106,7 +24856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9280"
       }
     ],
     "description": [
@@ -23126,7 +24878,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c4ac67f8-871c-5664-b2d8-6c87a6049769"]
   },
   {
     "id": "d2a19021-1836-541d-8384-0f721acf9f3e",
@@ -23140,7 +24893,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9283"
       }
     ],
     "description": [
@@ -23195,7 +24950,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["804c546c-0200-5173-b4a7-22e3a5134b5a"]
   },
   {
     "id": "f468d9fc-a260-5d04-a9b3-62421a618d40",
@@ -23209,7 +24965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9216"
       }
     ],
     "description": [
@@ -23252,7 +25010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9105"
       }
     ],
     "description": [
@@ -23310,7 +25070,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9095"
       }
     ],
     "description": [
@@ -23344,7 +25106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9399"
       }
     ],
     "description": [
@@ -23419,7 +25183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9209"
       }
     ],
     "description": [
@@ -23464,7 +25230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9228"
       }
     ],
     "description": [
@@ -23506,7 +25274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9150"
       }
     ],
     "description": [
@@ -23576,7 +25346,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9112"
       }
     ],
     "description": [
@@ -23590,7 +25362,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain temporary Hit Points equal to half the initial damage a single creature takes from this spell; calculate these temporary Hit Points using the creature that took the most damage from the spell. These temporary Hit Points last for 1 minute."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:reach-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.YhTYFymFFVceP7ti"
     },
@@ -23613,7 +25404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9363"
       }
     ],
     "description": [
@@ -23681,7 +25474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 105,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9370"
       }
     ],
     "description": [
@@ -23727,7 +25522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9089"
       }
     ],
     "description": [
@@ -23776,7 +25573,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e7b9620c-cb00-5a67-b6ed-da3ddf56e3ba"]
   },
   {
     "id": "0939fefe-1e19-5e32-b1f4-b6c6e74715a7",
@@ -23790,7 +25588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9243"
       }
     ],
     "description": [
@@ -23799,7 +25599,23 @@
         "content": [
           {
             "type": "text",
-            "text": "Your eidolon gains Tremorsense as an imprecise sense with a range of 30 feet. If aquatic, it gains Wavesense as an imprecise sense with a range of 30 feet instead. If amphibious, it gains both."
+            "text": "Your eidolon gains "
+          },
+          {
+            "type": "ref",
+            "id": "23b5dc49-5fb7-5959-b7d1-d1a9d57e6a10"
+          },
+          {
+            "type": "text",
+            "text": " as an imprecise sense with a range of 30 feet. If aquatic, it gains "
+          },
+          {
+            "type": "ref",
+            "id": "83e2894e-36fd-51ce-8b00-eb65515f3926"
+          },
+          {
+            "type": "text",
+            "text": " as an imprecise sense with a range of 30 feet instead. If amphibious, it gains both."
           }
         ]
       }
@@ -23810,7 +25626,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["93d3a72e-a2e2-55b6-b38f-5395d2f2082b"]
   },
   {
     "id": "7b2b5020-f12b-5cb8-8b63-abb582ee0b6b",
@@ -23824,7 +25641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9191"
       }
     ],
     "description": [
@@ -23883,7 +25702,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9113"
       }
     ],
     "description": [
@@ -23986,7 +25807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9382"
       }
     ],
     "description": [
@@ -24019,6 +25842,43 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature falls and lands "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the creature also becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -24133,7 +25993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9368"
       }
     ],
     "description": [
@@ -24210,7 +26072,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9264"
       }
     ],
     "description": [
@@ -24219,7 +26083,23 @@
         "content": [
           {
             "type": "text",
-            "text": "Your eidolon hurls enemies to the ground or across the battlefield. Choose one of the eidolon's unarmed attacks that has the shove or trip trait. The attack gains the other trait as well, and your eidolon gains the Knockdown and Push actions for that attack."
+            "text": "Your eidolon hurls enemies to the ground or across the battlefield. Choose one of the eidolon's unarmed attacks that has the shove or trip trait. The attack gains the other trait as well, and your eidolon gains the "
+          },
+          {
+            "type": "ref",
+            "id": "3a2e5f05-7be1-5d4c-bb61-6bd53970fefe"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "5e41a046-b596-58c3-9259-0d67db5e73e1"
+          },
+          {
+            "type": "text",
+            "text": " actions for that attack."
           }
         ]
       }
@@ -24241,7 +26121,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ab8da61a-11bd-59d8-bccc-aefadc60106d", "3380a6b5-eb15-54a4-9d34-4aa3a9e053e4"]
   },
   {
     "id": "01ffd670-bcbe-5a0a-9c92-dad59441038d",
@@ -24255,7 +26136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9091"
       }
     ],
     "description": [
@@ -24343,7 +26226,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["96a83129-6020-5b5b-81f1-c8767361879e"]
   },
   {
     "id": "71ac12ac-5b8a-591e-8696-867e1c436b0b",
@@ -24357,7 +26241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9097"
       }
     ],
     "description": [
@@ -24417,7 +26303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9129"
       }
     ],
     "description": [
@@ -24495,7 +26383,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9192"
       }
     ],
     "description": [
@@ -24580,7 +26470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9376"
       }
     ],
     "description": [
@@ -24657,7 +26549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9186"
       }
     ],
     "description": [
@@ -24737,7 +26631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9122"
       }
     ],
     "description": [

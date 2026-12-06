@@ -31,7 +31,7 @@ const fighter: StatisticInputs = StatisticInputsJson.parse({
   dexterityCap: 1,
 });
 
-function derive(...definitions: readonly StatisticDefinition[]): ReadonlyMap<Selector, StatisticResult> {
+function derive(...definitions: ReadonlyArray<StatisticDefinition>): ReadonlyMap<Selector, StatisticResult> {
   return deriveStatistics({ definitions, proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS }, fighter);
 }
 
@@ -47,7 +47,8 @@ function alone(selector: string, base: string): StatisticResult | undefined {
 describe('deriveStatistics', () => {
   test('evaluates the base with one term per top-level term of the formula', () => {
     const ac = alone('ac', '10 + @attr.dex.capped + @prof.ac');
-    expect(ac).toStrictEqual({
+    const actual: unknown = ac;
+    expect(actual).toStrictEqual({
       ok: true,
       selector: 'ac',
       formulaValue: 16,
@@ -76,7 +77,7 @@ describe('deriveStatistics', () => {
           origin: undefined,
         },
       ],
-    } as unknown as StatisticResult);
+    });
   });
 
   test('reads inputs: attributes, ranks, proficiency bonus and an untrained selector', () => {
@@ -85,6 +86,7 @@ describe('deriveStatistics', () => {
       statistic('skill:arcana', '@attr.int + @prof.skill.arcana + @rank.skill.arcana'),
       statistic('rank-check', '@rank.save.fortitude * 10 + @level'),
     );
+
     expect(resultOf(results, 'save:fortitude')).toMatchObject({ ok: true, total: 9 });
     expect(resultOf(results, 'skill:arcana')).toMatchObject({ ok: true, total: 0 });
     expect(resultOf(results, 'rank-check')).toMatchObject({ ok: true, total: 23 });
@@ -116,6 +118,7 @@ describe('deriveStatistics', () => {
       statistic('spell-dc:arcane', '10 + @stat.spell-attack.arcane'),
       statistic('spell-attack:arcane', '@attr.int + @prof.spell-attack.arcane'),
     );
+
     expect(resultOf(results, 'spell-attack:arcane')).toMatchObject({ ok: true, total: 5 });
     expect(resultOf(results, 'spell-dc:arcane')).toMatchObject({ ok: true, total: 15 });
   });
@@ -133,13 +136,15 @@ describe('deriveStatistics', () => {
       statistic('d', '@stat.a'),
       statistic('e', '@level'),
     );
+
     const statistics = 'a, b, c';
-    expect(resultOf(results, 'a')).toStrictEqual({
+    const cycled: unknown = resultOf(results, 'a');
+    expect(cycled).toStrictEqual({
       ok: false,
       selector: 'a',
       error: message(EngineMessage.StatisticCycle, { found: '@stat.b', position: 1, statistics, count: 3 }),
       position: 1,
-    } as unknown as StatisticResult);
+    });
     expect(resultOf(results, 'b')).toMatchObject({ error: { params: { found: '@stat.c', position: 5, statistics } } });
     expect(resultOf(results, 'c')).toMatchObject({ error: { params: { found: '@stat.a', position: 10, statistics } } });
     expect(resultOf(results, 'd')).toMatchObject({
@@ -197,6 +202,7 @@ describe('deriveStatistics', () => {
   });
 
   test('an item reference has no value here', () => {
+    // SAFETY: the literal is a statistic definition whose base is overridden with a formula string.
     const definition = { ...statistic('item', '@level'), base: '@item.level' } as StatisticDefinition;
     expect(resultOf(derive(definition), 'item')).toMatchObject({
       ok: false,
@@ -211,10 +217,12 @@ describe('deriveStatistics', () => {
 
   test('without a Dexterity cap, capped Dexterity is the modifier', () => {
     const uncapped: StatisticInputs = { level: fighter.level, attributes: fighter.attributes, ranks: fighter.ranks };
+
     const results = deriveStatistics(
       { definitions: [statistic('ac', '@attr.dex.capped')], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS },
       uncapped,
     );
+
     expect(resultOf(results, 'ac')).toMatchObject({ ok: true, total: 2 });
   });
 });

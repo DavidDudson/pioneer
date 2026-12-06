@@ -1,24 +1,27 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, ContentEntry, ContentKind, EntrySlug, PackId, SourceKind } from '@pioneer/rules/sdk';
+import { ContentEntry, contentId, ContentKind, EntrySlug, PackId, SourceKind } from '@pioneer/rules/sdk';
 
 import { carrySources } from './carried-sources';
 import { packOutput } from './pack-output';
 import { known, translate } from './testing/import-fixtures';
 import { AID } from './testing/kind-fixtures';
+import type { Fields } from './translate-choice-reads';
 
 const AON = 'https://2e.aonprd.com/Actions.aspx?ID=1';
 const OTHER_AON = 'https://2e.aonprd.com/Actions.aspx?ID=2';
 const OTHER_SLUG = EntrySlug.parse('action:other');
 const OTHER_PACK = PackId.parse('player-core-2');
 const action = packOutput(translate([AID]), { known }).entries.find(({ kind }) => kind === ContentKind.Action);
+
 if (action === undefined) {
   throw new Error('The Aid fixture imports no action');
 }
+
 const imported = action;
 
 /** `entry` with `fields` replaced, parsed, so literals come out branded. */
-function changed(entry: ContentEntry, fields: object): ContentEntry {
+function changed(entry: ContentEntry, fields: Fields): ContentEntry {
   return ContentEntry.parse({ ...entry, ...fields });
 }
 
@@ -39,16 +42,19 @@ describe('carrySources', () => {
 
   test('takes nothing from another book, slug or pack', () => {
     const otherBook = changed(imported, { sources: [{ kind: SourceKind.Book, book: 'gm-core', page: 12, aon: AON }] });
+
     const otherSlug = citing(
       changed(imported, { slug: OTHER_SLUG, id: contentId(imported.pack, OTHER_SLUG) }),
       12,
       AON,
     );
+
     const otherPack = citing(
       changed(imported, { pack: OTHER_PACK, id: contentId(OTHER_PACK, imported.slug) }),
       12,
       AON,
     );
+
     expect(carrySources([imported], [otherBook, otherSlug, otherPack])).toEqual([imported]);
   });
 

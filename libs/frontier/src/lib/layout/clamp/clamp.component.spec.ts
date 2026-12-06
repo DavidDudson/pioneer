@@ -10,6 +10,7 @@ async function render(lines: ClampLines): Promise<HTMLElement> {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [[document.createTextNode('A long summary.')]],
   });
+
   onTestFinished(() => {
     clamp.destroy();
   });
@@ -17,10 +18,13 @@ async function render(lines: ClampLines): Promise<HTMLElement> {
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(clamp.hostView);
   await appRef.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const clamped = (clamp.location.nativeElement as HTMLElement).firstElementChild;
+
   if (!(clamped instanceof HTMLElement)) {
-    throw new Error('fr-clamp rendered no wrapper');
+    throw new TypeError('fr-clamp rendered no wrapper');
   }
+
   return clamped;
 }
 

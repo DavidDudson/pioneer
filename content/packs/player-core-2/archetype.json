@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=236"
       }
     ],
     "description": [
@@ -39,7 +41,8 @@
     },
     "data": {
       "dedication": "6abeecde-b4d0-5f5d-9695-b479d1fafa94"
-    }
+    },
+    "supersedes": ["3d636a3b-a194-5840-b72d-79be84539363"]
   },
   {
     "id": "6403db06-91cd-522f-94a3-5cb6a0cc5565",
@@ -52,7 +55,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=228"
       }
     ],
     "description": [
@@ -86,7 +91,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=237"
       }
     ],
     "description": [
@@ -137,8 +144,19 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.O79hOcsaQyj3aQC5"
     },
     "data": {
-      "dedication": "62bd72ea-57fc-5e86-b3ed-e02d2b3e777d"
-    }
+      "dedication": "62bd72ea-57fc-5e86-b3ed-e02d2b3e777d",
+      "additionalFeats": [
+        {
+          "feat": "cd857ea8-3a2a-5799-beea-5147e0de4bf3",
+          "level": 4
+        },
+        {
+          "feat": "d6e831f1-84f1-59e9-bac2-15475fc42540",
+          "level": 10
+        }
+      ]
+    },
+    "supersedes": ["0a852632-c6d9-5f83-8aaf-37a375f9a935"]
   },
   {
     "id": "73ace9ba-4710-50a1-913b-5437bf4be3a8",
@@ -151,7 +169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=238"
       }
     ],
     "description": [
@@ -238,8 +258,51 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.o71hqcfzhCKXcSml"
     },
     "data": {
-      "dedication": "650125d5-2b7b-5d93-b021-18623e635353"
-    }
+      "dedication": "650125d5-2b7b-5d93-b021-18623e635353",
+      "additionalFeats": [
+        {
+          "feat": "c2873029-b18c-5c30-a2b1-a205b7d18c85",
+          "level": 4
+        },
+        {
+          "feat": "aef515b3-1134-55a1-ad8e-9ba19f593145",
+          "level": 4
+        },
+        {
+          "feat": "9ca7c58b-ebf6-53e5-9414-4f585d38417d",
+          "level": 4
+        },
+        {
+          "feat": "43cc8300-15d4-5748-9e4b-7c0ec3b5cd14",
+          "level": 6
+        },
+        {
+          "feat": "ab8d7a95-168e-5632-aca6-2420added1e7",
+          "level": 6
+        },
+        {
+          "feat": "35922dfe-3f81-543b-9894-5b74ad78fdad",
+          "level": 6
+        },
+        {
+          "feat": "6c94f750-08e8-5e06-81a4-8c093d78bbba",
+          "level": 8
+        },
+        {
+          "feat": "b35237fb-7c37-50fa-bd34-5bdf3afd0c14",
+          "level": 10
+        },
+        {
+          "feat": "20174c34-8798-5dbd-8999-392bb65b93d8",
+          "level": 18
+        },
+        {
+          "feat": "e2838356-4e33-5eab-8e08-0ff2b441187c",
+          "level": 20
+        }
+      ]
+    },
+    "supersedes": ["f371a87d-cd7b-55a6-b9a1-68cd233da022"]
   },
   {
     "id": "4a529bba-fa11-59f2-933f-af235acca028",
@@ -252,7 +315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=239"
       }
     ],
     "description": [
@@ -312,8 +377,27 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.0e2o62hyCxbIkVoC"
     },
     "data": {
-      "dedication": "81c347a3-4db5-55ed-812c-dc386c180282"
-    }
+      "dedication": "81c347a3-4db5-55ed-812c-dc386c180282",
+      "additionalFeats": [
+        {
+          "feat": "9679d5e8-4213-579e-b41a-436092d30e74",
+          "level": 4
+        },
+        {
+          "feat": "b7f80480-6a22-5b06-b549-e2565a7daacf",
+          "level": 6
+        },
+        {
+          "feat": "79fdf8d8-9759-5629-8570-6f7fbbc4d035",
+          "level": 6
+        },
+        {
+          "feat": "5bcc37e4-2771-5c60-bee8-2871df541de0",
+          "level": 10
+        }
+      ]
+    },
+    "supersedes": ["c0e5ae56-68b3-5de7-8f82-3730b5f99a22"]
   },
   {
     "id": "67cad214-881e-5cf1-bf26-6c3a74a35698",
@@ -326,7 +410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=229"
       }
     ],
     "description": [
@@ -360,7 +446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=240"
       }
     ],
     "description": [
@@ -429,8 +517,35 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.C3P0TycdFCN02p9u"
     },
     "data": {
-      "dedication": "29cf89d3-d1ed-5418-8e21-13a4f5e26c56"
-    }
+      "dedication": "29cf89d3-d1ed-5418-8e21-13a4f5e26c56",
+      "additionalFeats": [
+        {
+          "feat": "f43d7522-e385-5441-8b14-c6676c287fe3",
+          "level": 6
+        },
+        {
+          "feat": "67e34112-5e40-5943-b292-5584dffe6eb5",
+          "level": 8
+        },
+        {
+          "feat": "be7de1bc-ac66-55d9-b822-68ccc2b6529f",
+          "level": 8
+        },
+        {
+          "feat": "f46e6e2f-9ba5-5845-aa36-6ab64381ebd6",
+          "level": 10
+        },
+        {
+          "feat": "7a588dec-92f4-5f1a-bb6c-b6fad3a1f6a2",
+          "level": 12
+        },
+        {
+          "feat": "60f86ad2-03ee-5a06-8819-a88201545487",
+          "level": 12
+        }
+      ]
+    },
+    "supersedes": ["e2ad95c8-0738-5e2d-98f8-e8bd76a25772"]
   },
   {
     "id": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4",
@@ -443,7 +558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 188,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=241"
       }
     ],
     "description": [
@@ -544,8 +661,35 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.4VMzG36Pm1oivS6Y"
     },
     "data": {
-      "dedication": "881bf709-8166-5473-85e0-d62822dbd07e"
-    }
+      "dedication": "881bf709-8166-5473-85e0-d62822dbd07e",
+      "additionalFeats": [
+        {
+          "feat": "3db48709-2677-516b-9959-27df285691e4",
+          "level": 4
+        },
+        {
+          "feat": "20f8545a-18c5-5e72-b29b-e54bcf3cbd7e",
+          "level": 4
+        },
+        {
+          "feat": "d734903b-c1e4-5772-8f1c-59f7e5fb13e0",
+          "level": 6
+        },
+        {
+          "feat": "6cd1d49b-a8f2-5a55-aeaa-3f74aaf1f903",
+          "level": 6
+        },
+        {
+          "feat": "0bc6f8fb-7ed6-57d1-9edb-4c67b6a837a3",
+          "level": 14
+        },
+        {
+          "feat": "1c7232a1-aa28-5add-91d8-c1eaf783df27",
+          "level": 14
+        }
+      ]
+    },
+    "supersedes": ["9260347c-5165-50ff-996f-ba246240707d"]
   },
   {
     "id": "26b433e3-736d-59dd-b251-440b441f770a",
@@ -558,7 +702,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 190,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=242"
       }
     ],
     "description": [
@@ -663,8 +809,31 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.SUDV5hFZ9WocxWqv"
     },
     "data": {
-      "dedication": "becb3368-7b40-5f8a-9607-a49504385a05"
-    }
+      "dedication": "becb3368-7b40-5f8a-9607-a49504385a05",
+      "additionalFeats": [
+        {
+          "feat": "c8d1beb1-8285-5eae-9283-5fc6c0ed6cc0",
+          "level": 6
+        },
+        {
+          "feat": "a22ecef5-64d0-56f5-8906-b86afb1e913e",
+          "level": 10
+        },
+        {
+          "feat": "8ca96c57-861b-50f1-9d3b-6ba2a7bf9969",
+          "level": 14
+        },
+        {
+          "feat": "d8932bf3-5d9b-5849-b0eb-0dba8052c95b",
+          "level": 20
+        },
+        {
+          "feat": "7d3d7575-8c0f-56fc-bf4d-8e672a5a3d0f",
+          "level": 20
+        }
+      ]
+    },
+    "supersedes": ["627250c1-29c7-5440-9756-9d1eadb250aa"]
   },
   {
     "id": "8fb27988-e5ed-554a-8dc5-580e2ce53693",
@@ -677,7 +846,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 191,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=243"
       }
     ],
     "description": [
@@ -728,8 +899,19 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.Fea8ZereQhNolDoP"
     },
     "data": {
-      "dedication": "777bb4ae-1fb0-56e7-bf49-be9f4ddebba8"
-    }
+      "dedication": "777bb4ae-1fb0-56e7-bf49-be9f4ddebba8",
+      "additionalFeats": [
+        {
+          "feat": "3574ce4b-6a9a-56da-a633-d64e774d9a96",
+          "level": 4
+        },
+        {
+          "feat": "3622970e-6f64-5d58-b74b-0dde0c336355",
+          "level": 14
+        }
+      ]
+    },
+    "supersedes": ["962f8434-8dae-53cb-b175-c9f393d91319"]
   },
   {
     "id": "5542e673-68bf-595f-a16c-da7d741bf0d2",
@@ -742,7 +924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 192,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=244"
       }
     ],
     "description": [
@@ -792,7 +976,8 @@
     },
     "data": {
       "dedication": "706dede8-e73f-5d4a-b251-064525e314e1"
-    }
+    },
+    "supersedes": ["410d49be-1670-5e01-962f-57138f33a06d"]
   },
   {
     "id": "c7a38a7b-0425-5769-a53e-49a80e9dcee7",
@@ -805,7 +990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 194,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=245"
       }
     ],
     "description": [
@@ -825,7 +1012,8 @@
     },
     "data": {
       "dedication": "bbf74d16-a050-5520-a8b2-da7171836dad"
-    }
+    },
+    "supersedes": ["e29cf69c-b56c-5a8b-9c7d-a5d90762d75e"]
   },
   {
     "id": "acf91371-6323-58d9-8e50-79fdf5d83746",
@@ -838,7 +1026,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 177,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=230"
       }
     ],
     "description": [
@@ -872,7 +1062,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 195,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=246"
       }
     ],
     "description": [
@@ -909,7 +1101,8 @@
     },
     "data": {
       "dedication": "bd39d0d0-20f3-5467-b974-1827614cdbb7"
-    }
+    },
+    "supersedes": ["e0ed8782-586f-54bf-bd6e-47732c13f929"]
   },
   {
     "id": "471ac296-b5ba-568a-9e04-abb73906e415",
@@ -922,7 +1115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 196,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=247"
       }
     ],
     "description": [
@@ -1000,8 +1195,43 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.sAFWD8D0RKH4m25n"
     },
     "data": {
-      "dedication": "530bf885-c5f2-5563-9f8e-e0d792b7f575"
-    }
+      "dedication": "530bf885-c5f2-5563-9f8e-e0d792b7f575",
+      "additionalFeats": [
+        {
+          "feat": "89bf9d93-93b0-5e2d-a6e5-db2627b74b44",
+          "level": 4
+        },
+        {
+          "feat": "17080b02-fed5-56d1-bdb0-2171bbcba374",
+          "level": 4
+        },
+        {
+          "feat": "54d7d08d-1a3f-5d66-8bc3-63261d89f5d4",
+          "level": 6
+        },
+        {
+          "feat": "8998aed1-1911-542f-9cbb-6ba807bad1a7",
+          "level": 12
+        },
+        {
+          "feat": "670ba10b-5e84-5cc9-aca3-85ebabe7ef51",
+          "level": 16
+        },
+        {
+          "feat": "7637e9df-a38d-5725-838d-883d4b46e7ec",
+          "level": 16
+        },
+        {
+          "feat": "624675fa-a552-5360-8026-2fb1184aa351",
+          "level": 16
+        },
+        {
+          "feat": "68f45a79-57a9-5fb4-9092-0b51f342da2f",
+          "level": 18
+        }
+      ]
+    },
+    "supersedes": ["6edf52d0-d3b3-55b7-bf26-ec47501233ae"]
   },
   {
     "id": "b7e693ad-d65d-54d9-95f7-5da4f43a8fd4",
@@ -1014,7 +1244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 197,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=248"
       }
     ],
     "description": [
@@ -1101,8 +1333,39 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.BwPUY2X7TSmlJj5c"
     },
     "data": {
-      "dedication": "5f0f0fdd-3ea2-5230-bcc9-64e5c848f123"
-    }
+      "dedication": "5f0f0fdd-3ea2-5230-bcc9-64e5c848f123",
+      "additionalFeats": [
+        {
+          "feat": "5a9b2284-f42c-5f2c-9166-3cafad81bffa",
+          "level": 4
+        },
+        {
+          "feat": "3cd1e369-6ddb-522a-9f08-a27468b67eed",
+          "level": 8
+        },
+        {
+          "feat": "6fe39b72-690e-50b4-ae8e-b30991f50ff4",
+          "level": 10
+        },
+        {
+          "feat": "bf231e83-2b69-5de2-adc9-5fb9d809484f",
+          "level": 12
+        },
+        {
+          "feat": "125b264c-681c-5728-8b13-3b2378bf6245",
+          "level": 14
+        },
+        {
+          "feat": "6a268260-250d-5ec3-bfa8-d2032944e44c",
+          "level": 14
+        },
+        {
+          "feat": "0dc26fbb-5d3b-5320-99fa-c1eef887f99b",
+          "level": 16
+        }
+      ]
+    },
+    "supersedes": ["96aaac3a-4cf9-5757-8a57-c54540c9db58"]
   },
   {
     "id": "75124d6a-ae30-596c-9f83-1161ac22fbe0",
@@ -1115,7 +1378,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=249"
       }
     ],
     "description": [
@@ -1175,8 +1440,19 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.6A9zBmTyt8cn6ioa"
     },
     "data": {
-      "dedication": "5e186f9b-1169-59a2-8027-71ca5e000dca"
-    }
+      "dedication": "5e186f9b-1169-59a2-8027-71ca5e000dca",
+      "additionalFeats": [
+        {
+          "feat": "35922dfe-3f81-543b-9894-5b74ad78fdad",
+          "level": 8
+        },
+        {
+          "feat": "e2838356-4e33-5eab-8e08-0ff2b441187c",
+          "level": 20
+        }
+      ]
+    },
+    "supersedes": ["39da8ea4-6153-53e2-80ba-3924ae09742a"]
   },
   {
     "id": "fa98b6a9-1034-56ee-a5f1-772da6ddefed",
@@ -1189,7 +1465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=250"
       }
     ],
     "description": [
@@ -1240,8 +1518,15 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.yaR8E2drX6pFUFCK"
     },
     "data": {
-      "dedication": "4895f5ed-5768-5ff2-86cb-72d15aac750f"
-    }
+      "dedication": "4895f5ed-5768-5ff2-86cb-72d15aac750f",
+      "additionalFeats": [
+        {
+          "feat": "f71d7de3-e812-5b9b-a5b8-873248b692de",
+          "level": 4
+        }
+      ]
+    },
+    "supersedes": ["2c78ba73-c517-5708-b668-7ba7d0174b82"]
   },
   {
     "id": "2d1b989a-80e7-597a-b25f-7441f7417e45",
@@ -1254,7 +1539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=251"
       }
     ],
     "description": [
@@ -1274,7 +1561,8 @@
     },
     "data": {
       "dedication": "584b2b67-0208-5eb8-9067-08189007c891"
-    }
+    },
+    "supersedes": ["a7afdb56-cfe3-58a8-82d2-8c6384c74155"]
   },
   {
     "id": "84f19ee4-4097-575f-8190-7303b391945e",
@@ -1287,7 +1575,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=252"
       }
     ],
     "description": [
@@ -1307,7 +1597,8 @@
     },
     "data": {
       "dedication": "4c89e867-c984-5c91-ae38-2338c09f13fd"
-    }
+    },
+    "supersedes": ["b6db30bb-587e-57ad-9a1e-8f757a05774f"]
   },
   {
     "id": "d87a14e2-e058-5916-9254-02f234c905bf",
@@ -1320,7 +1611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=231"
       }
     ],
     "description": [
@@ -1354,7 +1647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=253"
       }
     ],
     "description": [
@@ -1374,7 +1669,8 @@
     },
     "data": {
       "dedication": "0e1eb693-2d68-58e6-bf13-ec407d5890e2"
-    }
+    },
+    "supersedes": ["6948c999-5bfb-58c0-833b-50ddd03eedaa"]
   },
   {
     "id": "4aa35a7a-409d-517f-8c02-5c195f911ff1",
@@ -1387,7 +1683,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=254"
       }
     ],
     "description": [
@@ -1442,8 +1740,15 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.1F84oh5hoG86mZIw"
     },
     "data": {
-      "dedication": "e0951420-29a9-5169-a3b7-1cad4a83e8e5"
-    }
+      "dedication": "e0951420-29a9-5169-a3b7-1cad4a83e8e5",
+      "additionalFeats": [
+        {
+          "feat": "2e75c400-24d4-5ae6-8568-e291a063a13d",
+          "level": 8
+        }
+      ]
+    },
+    "supersedes": ["75e1bc45-641b-5048-86cf-9534939ed0d7"]
   },
   {
     "id": "58dbf486-cd2f-5622-833b-142bcf68a0f5",
@@ -1456,7 +1761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=255"
       }
     ],
     "description": [
@@ -1643,8 +1950,103 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.N01RLMQPaSeoHEuL"
     },
     "data": {
-      "dedication": "e397ae96-b5e2-58a9-912a-de9d6dcc1db1"
-    }
+      "dedication": "e397ae96-b5e2-58a9-912a-de9d6dcc1db1",
+      "additionalFeats": [
+        {
+          "feat": "b9aa2cd8-1a4b-5729-85ec-d6655686096f",
+          "level": 4
+        },
+        {
+          "feat": "72a215e0-48e2-5bda-aa68-f5fc4f785966",
+          "level": 4
+        },
+        {
+          "feat": "0b01caf9-ac6b-50b3-9206-979e04c06557",
+          "level": 4
+        },
+        {
+          "feat": "2067205a-eae1-5564-beac-b7cb28503875",
+          "level": 4
+        },
+        {
+          "feat": "09fd5419-28f8-5774-a1ce-6bbe2414d9bb",
+          "level": 4
+        },
+        {
+          "feat": "8bdbccb0-2601-5f17-993a-47fe33860573",
+          "level": 4
+        },
+        {
+          "feat": "0fdd5629-e1d7-50fb-b0ef-fd18752e936d",
+          "level": 4
+        },
+        {
+          "feat": "16bacd46-84c7-554b-8908-4f0a86e68925",
+          "level": 4
+        },
+        {
+          "feat": "95edd115-7943-59ec-b219-f42fd075164b",
+          "level": 4
+        },
+        {
+          "feat": "32bf9431-3a83-5808-ac8c-8fd6e96de85c",
+          "level": 4
+        },
+        {
+          "feat": "d937197f-2c85-5ed8-80df-df6302c7fcf5",
+          "level": 8
+        },
+        {
+          "feat": "4b7e7f64-0bdb-581d-bb4e-f4bf65a3b06f",
+          "level": 8
+        },
+        {
+          "feat": "ea63b0ee-3985-5b5c-98df-e0713dd4d515",
+          "level": 8
+        },
+        {
+          "feat": "c9ed1b9a-991a-5ff3-acab-f84da550f504",
+          "level": 8
+        },
+        {
+          "feat": "47563f58-329d-531f-a962-25eeda711544",
+          "level": 8
+        },
+        {
+          "feat": "f56a81bf-ee54-5374-9af2-9f1ca3703054",
+          "level": 8
+        },
+        {
+          "feat": "861bd3c5-3c42-5631-b53d-64c883c81a8a",
+          "level": 8
+        },
+        {
+          "feat": "6ec5ca74-cd8d-5386-93a6-bf0993cabf15",
+          "level": 8
+        },
+        {
+          "feat": "9cc255e0-5810-5b81-99e8-f77adb6ed94e",
+          "level": 8
+        },
+        {
+          "feat": "89e5afba-d0a9-55cb-b2a5-7ae8f5ab7a00",
+          "level": 10
+        },
+        {
+          "feat": "6d43c0fa-202f-5da9-a9ee-74c61ecc23be",
+          "level": 14
+        },
+        {
+          "feat": "bf84b93a-f115-56b2-b841-b6cc5f9f6b5a",
+          "level": 14
+        },
+        {
+          "feat": "f6926fee-aa2a-588b-9363-feb5774369fa",
+          "level": 16
+        }
+      ]
+    },
+    "supersedes": ["ca9395e6-9369-5cdb-9912-cdb6b32cc764"]
   },
   {
     "id": "1a884fe0-07c5-5faa-9a1c-a44e9fc0b409",
@@ -1657,7 +2059,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=256"
       }
     ],
     "description": [
@@ -1721,8 +2125,31 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.RoF5NOFBefXAPftS"
     },
     "data": {
-      "dedication": "6967d87d-f226-5062-bd41-5aab65b6887d"
-    }
+      "dedication": "6967d87d-f226-5062-bd41-5aab65b6887d",
+      "additionalFeats": [
+        {
+          "feat": "dc55f74b-1fe3-5829-a5e9-d9416d93df6e",
+          "level": 4
+        },
+        {
+          "feat": "6968a407-ee71-51ef-b1c5-c4bbbd0aa6b3",
+          "level": 4
+        },
+        {
+          "feat": "e84ccda9-d348-570f-873a-cd1f5eb1430d",
+          "level": 12
+        },
+        {
+          "feat": "71a1cacb-3bc2-5865-8afd-0499481f8fe1",
+          "level": 14
+        },
+        {
+          "feat": "d223dfec-d5d9-50e6-acff-c99e94dbd0e7",
+          "level": 14
+        }
+      ]
+    },
+    "supersedes": ["c3a0131e-8d19-5949-92dc-08bd1e96b76f"]
   },
   {
     "id": "baf7c850-c756-5b18-9981-926bd4746899",
@@ -1735,7 +2162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 208,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=257"
       }
     ],
     "description": [
@@ -1755,7 +2184,8 @@
     },
     "data": {
       "dedication": "6c12f591-bf8d-5c31-a198-846cf371b9b2"
-    }
+    },
+    "supersedes": ["192f6e54-09a1-5617-9625-a153383d0ca9"]
   },
   {
     "id": "771efbb5-6178-5912-a950-b2f944577f7a",
@@ -1768,7 +2198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=232"
       }
     ],
     "description": [
@@ -1802,7 +2234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 180,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=233"
       }
     ],
     "description": [
@@ -1836,7 +2270,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 209,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=258"
       }
     ],
     "description": [
@@ -1895,8 +2331,19 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.O9P1YgtiCgHlPNp5"
     },
     "data": {
-      "dedication": "860e124a-b497-5b12-b5b9-49ca58c0713e"
-    }
+      "dedication": "860e124a-b497-5b12-b5b9-49ca58c0713e",
+      "additionalFeats": [
+        {
+          "feat": "13aff585-5254-516c-b9d5-48daf8311d3f",
+          "level": 4
+        },
+        {
+          "feat": "74cbb687-c231-5ea4-9956-a3b7bff87da8",
+          "level": 4
+        }
+      ]
+    },
+    "supersedes": ["69d07caa-c7a7-54fa-a210-6a52f4bdaf42"]
   },
   {
     "id": "e3e242c9-483e-52e4-8f29-50a4a6b30bbc",
@@ -1909,7 +2356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=259"
       }
     ],
     "description": [
@@ -2006,8 +2455,39 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.HvbDEgCsLbzuMRiR"
     },
     "data": {
-      "dedication": "10cdf6bf-85e7-51dd-82d5-fe7740134a07"
-    }
+      "dedication": "10cdf6bf-85e7-51dd-82d5-fe7740134a07",
+      "additionalFeats": [
+        {
+          "feat": "38168c6c-4aea-5f19-9a2c-47326c7c03c8",
+          "level": 4
+        },
+        {
+          "feat": "9679d5e8-4213-579e-b41a-436092d30e74",
+          "level": 4
+        },
+        {
+          "feat": "b7f80480-6a22-5b06-b549-e2565a7daacf",
+          "level": 6
+        },
+        {
+          "feat": "ed33ec53-25f5-57ab-8443-1845764547f2",
+          "level": 6
+        },
+        {
+          "feat": "bbaae5e5-7cb8-5de0-a10f-3d0ca8b878bd",
+          "level": 8
+        },
+        {
+          "feat": "5bcc37e4-2771-5c60-bee8-2871df541de0",
+          "level": 10
+        },
+        {
+          "feat": "7551c206-c9b7-58f7-b2c0-edbb75794e8f",
+          "level": 10
+        }
+      ]
+    },
+    "supersedes": ["beb4a740-5e14-54b0-a252-ed7193bd0dee"]
   },
   {
     "id": "a61f8565-53bc-5e5f-9b04-d4e683c7d314",
@@ -2020,7 +2500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 211,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=260"
       }
     ],
     "description": [
@@ -2057,7 +2539,8 @@
     },
     "data": {
       "dedication": "9d9a5125-cddc-5df6-b039-a794f98bc7a5"
-    }
+    },
+    "supersedes": ["fe2b37d7-1217-5f01-a981-c2e34edf6608"]
   },
   {
     "id": "20d1fe67-a0f1-5ff8-b832-f51ba6497d05",
@@ -2070,7 +2553,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=261"
       }
     ],
     "description": [
@@ -2112,8 +2597,15 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.bApp2BZEMuYQCTDM"
     },
     "data": {
-      "dedication": "ed5ac4cc-a50a-5656-8aed-bbb778727fd6"
-    }
+      "dedication": "ed5ac4cc-a50a-5656-8aed-bbb778727fd6",
+      "additionalFeats": [
+        {
+          "feat": "2a820d41-f61c-501f-83a5-bcd44a7f8669",
+          "level": 12
+        }
+      ]
+    },
+    "supersedes": ["1b526a71-0632-5014-8b76-c472ca100788"]
   },
   {
     "id": "7fbd26fe-81e6-5f44-bc9f-9e886fd5a7bf",
@@ -2126,7 +2618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=262"
       }
     ],
     "description": [
@@ -2146,7 +2640,8 @@
     },
     "data": {
       "dedication": "bcd1de9d-bddd-526f-bb75-012e902a182b"
-    }
+    },
+    "supersedes": ["19236265-b0b2-58b4-a869-c9462fa681ca"]
   },
   {
     "id": "71254bb9-a4d2-5a81-8323-a33c23ffdd75",
@@ -2159,7 +2654,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 214,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=263"
       }
     ],
     "description": [
@@ -2196,7 +2693,8 @@
     },
     "data": {
       "dedication": "84418d44-14f4-5746-bf75-1cf3052b5dc8"
-    }
+    },
+    "supersedes": ["8559daa6-3cbb-5953-902c-589f4ab99a8e"]
   },
   {
     "id": "9e4cd20e-597f-5342-a688-b837d8866c57",
@@ -2209,7 +2707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=264"
       }
     ],
     "description": [
@@ -2251,8 +2751,15 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.TnD2hTWTyjGKlw9b"
     },
     "data": {
-      "dedication": "b7b576d5-11de-5407-892f-6477b4857914"
-    }
+      "dedication": "b7b576d5-11de-5407-892f-6477b4857914",
+      "additionalFeats": [
+        {
+          "feat": "99a55d37-7ecf-5c2c-8c10-0e4206fe246d",
+          "level": 10
+        }
+      ]
+    },
+    "supersedes": ["277eb7f1-dd79-51b2-b365-d092e7bed452"]
   },
   {
     "id": "32d933a4-445d-57a0-b355-b929992bd6ff",
@@ -2265,7 +2772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=265"
       }
     ],
     "description": [
@@ -2285,7 +2794,8 @@
     },
     "data": {
       "dedication": "35045961-39a7-5c67-9f6f-da23a06a0922"
-    }
+    },
+    "supersedes": ["30031040-1417-5cd4-849d-d0e9d7e3b720"]
   },
   {
     "id": "f12e1bb8-1bb4-5b0b-8b32-04b635a56d49",
@@ -2298,7 +2808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 181,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=234"
       }
     ],
     "description": [
@@ -2332,7 +2844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 182,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=235"
       }
     ],
     "description": [
@@ -2366,7 +2880,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=266"
       }
     ],
     "description": [
@@ -2386,7 +2902,8 @@
     },
     "data": {
       "dedication": "e42a2018-8d9a-5ed4-a17b-d766ae49ebf2"
-    }
+    },
+    "supersedes": ["613e2c90-393a-5434-9af3-5ca54bfe2930"]
   },
   {
     "id": "7b072a8c-631e-5bfe-91ce-8ebfb17e39ee",
@@ -2399,7 +2916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 218,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=267"
       }
     ],
     "description": [
@@ -2458,8 +2977,15 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.rtAFOZOjWHC2zRNO"
     },
     "data": {
-      "dedication": "dba2c820-f3d6-5a70-9959-66292122767c"
-    }
+      "dedication": "dba2c820-f3d6-5a70-9959-66292122767c",
+      "additionalFeats": [
+        {
+          "feat": "89bf9d93-93b0-5e2d-a6e5-db2627b74b44",
+          "level": 4
+        }
+      ]
+    },
+    "supersedes": ["9c536162-6a5e-5772-a30a-2e8916d41785"]
   },
   {
     "id": "bd55b8a9-3835-53fb-972f-0d501b3725de",
@@ -2472,7 +2998,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=268"
       }
     ],
     "description": [
@@ -2532,8 +3060,23 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.2CbiV0VtDKZfQNte"
     },
     "data": {
-      "dedication": "7f4dd8f8-c9c5-58d4-8d8b-fb1cba49ebe5"
-    }
+      "dedication": "7f4dd8f8-c9c5-58d4-8d8b-fb1cba49ebe5",
+      "additionalFeats": [
+        {
+          "feat": "4594d502-05e5-5f9c-a62e-0f5c908e00cd",
+          "level": 4
+        },
+        {
+          "feat": "f43d7522-e385-5441-8b14-c6676c287fe3",
+          "level": 6
+        },
+        {
+          "feat": "f46e6e2f-9ba5-5845-aa36-6ab64381ebd6",
+          "level": 10
+        }
+      ]
+    },
+    "supersedes": ["9ba58280-864c-5b4a-8999-055a3077f8fc"]
   },
   {
     "id": "b35c742a-0338-5aa2-9bae-2cd16feb508e",
@@ -2546,7 +3089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 221,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=269"
       }
     ],
     "description": [
@@ -2657,7 +3202,8 @@
     },
     "data": {
       "dedication": "f4efeacd-497e-5d9b-9ee7-395f04ec17dc"
-    }
+    },
+    "supersedes": ["9312600c-d70e-5b55-80e9-b771b53468b5"]
   },
   {
     "id": "df9d5a5b-e387-558a-8b2f-56944a00f069",
@@ -2670,7 +3216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 222,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=270"
       }
     ],
     "description": [
@@ -2777,7 +3325,29 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.drgCQcXZbIJU0Zhw"
     },
     "data": {
-      "dedication": "7ab175af-3cb6-57ad-b98a-7175edca471a"
+      "dedication": "7ab175af-3cb6-57ad-b98a-7175edca471a",
+      "additionalFeats": [
+        {
+          "feat": "cd8056c6-a2e6-5fd9-87dd-5df6f1d72d84",
+          "level": 4
+        },
+        {
+          "feat": "86747f72-13f7-5c80-af76-858fdefa4882",
+          "level": 4
+        },
+        {
+          "feat": "71a0c96b-3d80-5d36-8849-486e0bce8d61",
+          "level": 4
+        },
+        {
+          "feat": "ae982954-1df8-5086-8c16-7d358163a25f",
+          "level": 8
+        },
+        {
+          "feat": "8a18469e-9f80-59e7-8dde-58a130a9bbf1",
+          "level": 20
+        }
+      ]
     }
   }
 ]

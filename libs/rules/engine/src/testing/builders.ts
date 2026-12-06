@@ -8,10 +8,12 @@ import {
   StatisticDefinition,
   StatisticKind,
 } from '@pioneer/rules/sdk';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { RuleInPlay } from '../rule-in-play';
 
 const TEST_PACK = PackId.parse('engine-test');
+
 /** The user and time every test override is set by. */
 const OVERRIDE_HOP = {
   kind: 'override',
@@ -20,7 +22,7 @@ const OVERRIDE_HOP = {
 } as const;
 
 /** A check statistic with no domains unless given. */
-export function statistic(selector: string, base: string, domains: readonly string[] = []): StatisticDefinition {
+export function statistic(selector: string, base: string, domains: ReadonlyArray<string> = []): StatisticDefinition {
   return StatisticDefinition.parse({
     slug: `statistic:${selector.replaceAll(':', '-')}`,
     name: selector,
@@ -41,19 +43,36 @@ interface Placement {
   readonly conditionValue?: number;
   /** An override: its origin gets an `override` hop. */
   readonly override?: boolean;
+  /** The inventory item it comes from: its origin starts at a hop for it. */
+  readonly item?: string;
+}
+
+/** The hop of an inventory item, held. */
+function inventoryHop(item: string): JsonObject {
+  return { kind: 'inventory', item, state: 'held' };
+}
+
+/** The origin hops of a placement: the override hop, the inventory item it comes from, or none. */
+function hopsOf(override: boolean | undefined, item: string | undefined): ReadonlyArray<object> {
+  if (override === true) {
+    return [OVERRIDE_HOP];
+  }
+
+  return item === undefined ? [] : [inventoryHop(item)];
 }
 
 /** A rule element on the test pack's entry named `entry`; ids are opaque to the engine, so every one is an effect. */
 export function inPlay(
-  element: unknown,
+  element: RuleJson,
   entry: string,
-  { rule = 0, itemLevel, conditionValue, override }: Placement = {},
+  { rule = 0, itemLevel, conditionValue, override, item }: Placement = {},
 ): RuleInPlay {
   const slug = entrySlug(ContentKind.Effect, Slug.parse(entry));
+
   return RuleInPlay.parse({
     element,
     origin: {
-      hops: override === true ? [OVERRIDE_HOP] : [],
+      hops: hopsOf(override, item),
       entry: contentId(TEST_PACK, slug),
       sources: [{ kind: 'book', book: 'player-core', page: 1 }],
     },
@@ -64,24 +83,24 @@ export function inPlay(
 }
 
 /** A `FlatModifier` as JSON: `value` of `type` on `selectors`. Spread it to add fields. */
-export function flatModifier(type: string, value: number | string, selectors: readonly string[]): object {
+export function flatModifier(type: string, value: number | string, selectors: ReadonlyArray<string>): RuleJson {
   return { key: 'FlatModifier', type, value, selectors };
 }
 
 /** A `Change` as JSON: `mode` with `value` on `selector`. Spread it to add fields. */
-export function change(selector: string, mode: string, value: number | string): object {
+export function change(selector: string, mode: string, value: number | string): RuleJson {
   return { key: 'Change', selector, mode, value };
 }
 
 /** A weapon's inputs as JSON, with its origin. */
-type Wielded<Weapon> = Weapon & { readonly origin: object };
+type Wielded<Weapon> = Weapon & { readonly origin: JsonObject };
 
 /** A weapon's inputs as JSON: `weapon` with an origin on the test pack's entry of the same slug. */
-export function wielded<Weapon extends { readonly slug: string }>(weapon: Weapon): Wielded<Weapon> {
+export function wielded<Weapon extends { readonly slug: string }>(weapon: Weapon, item?: string): Wielded<Weapon> {
   return {
     ...weapon,
     origin: {
-      hops: [],
+      hops: item === undefined ? [] : [inventoryHop(item)],
       entry: contentId(TEST_PACK, EntrySlug.parse(`weapon:${weapon.slug}`)),
       sources: [{ kind: 'book', book: 'player-core', page: 1 }],
     },

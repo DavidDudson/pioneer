@@ -8,14 +8,15 @@ import { contentEntries, seedContentPacks } from '@pioneer/rules/infrastructure'
 import {
   ContentId,
   contentId,
-  ContentText,
   contentPackId,
+  ContentText,
   EntrySlug,
-  PackId,
   packContentsFromFiles,
+  PackId,
   PackVisibility,
 } from '@pioneer/rules/sdk';
 import type { ContentPackId, PackContents, PackContentsLoader, PackDependencyEdge } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { ConflictError, fixedClock, newId } from '@pioneer/shared/kernel';
 import type { UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
@@ -55,25 +56,30 @@ async function insertUser(database: TestDatabase, id: UserId): Promise<void> {
 /** Whether another transaction is refused the row's lock right now, as it is while a change holds it. */
 async function lockedAgainstOthers(database: TestDatabase, id: ContentPackId): Promise<boolean> {
   const probe = sql`select id from content_packs where id = ${id} for update nowait`;
-  return database.db
-    .transaction(async (tx) => tx.execute(probe))
-    .then(
-      () => false,
-      () => true,
-    );
+
+  try {
+    await database.db.transaction(async (tx) => tx.execute(probe));
+  } catch {
+    return true;
+  }
+
+  return false;
 }
 
 /** The reasons of the settled promises that were rejected. */
-function reasons(outcomes: readonly PromiseSettledResult<unknown>[]): readonly unknown[] {
+function reasons(outcomes: ReadonlyArray<PromiseSettledResult<unknown>>): ReadonlyArray<Error> {
   const rejected = outcomes.filter((outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected');
-  return rejected.map((outcome): unknown => outcome.reason);
+
+  return rejected.map((outcome): Error =>
+    outcome.reason instanceof Error ? outcome.reason : new Error(String(outcome.reason)),
+  );
 }
 
 interface EntryInput {
   readonly pack: ContentPackId;
   readonly slug: EntrySlug;
   readonly name: string;
-  readonly data: object;
+  readonly data: JsonObject;
 }
 
 /** A trait entry row, written directly: only its `data` matters to what is tested. */
@@ -86,6 +92,7 @@ function entryRow({ pack, slug, name, data }: EntryInput): typeof contentEntries
     name: ContentText.parse(name),
     rarity: 'common',
     traits: [],
+    // SAFETY: `data` is an object of trait data written as the entry's JSON column; the column type is only narrower than the `object` the helper takes.
     data: data as typeof contentEntries.$inferInsert.data,
     updatedAt: clock.now().toString(),
   };
@@ -105,12 +112,14 @@ describe.skipIf(adminUrl === undefined)('pack dependencies (postgres)', () => {
   async function pack(slug: string): Promise<ContentPackId> {
     const built = new HomebrewPackBuilder().slug(slug).build();
     await packs.insert(built);
+
     return built.id;
   }
 
   /** The dependencies stored for one pack. */
-  async function edgesOf(id: ContentPackId): Promise<readonly PackDependencyEdge[]> {
+  async function edgesOf(id: ContentPackId): Promise<ReadonlyArray<PackDependencyEdge>> {
     const edges = await dependencies.edges();
+
     return edges.filter((edge) => edge.pack === id);
   }
 
@@ -170,9 +179,11 @@ describe.skipIf(adminUrl === undefined)('pack dependencies (postgres)', () => {
     await connect({ pack: extension, dependsOn: base });
     const blocked = await rejection(database.db.execute(sql`delete from content_packs where id = ${base}`));
     expect(blocked).toBeInstanceOf(Error);
+
     const extensionDeleted = await rejection(
       database.db.execute(sql`delete from content_packs where id = ${extension}`),
     );
+
     expect(extensionDeleted).toBeInstanceOf(Error);
     await database.db.execute(sql`update content_packs set archived_at = now() where id = ${extension}`);
     expect(await edgesOf(extension)).toStrictEqual([{ pack: extension, dependsOn: base }]);
@@ -181,11 +192,13 @@ describe.skipIf(adminUrl === undefined)('pack dependencies (postgres)', () => {
   test('add holds both packs locked while it checks, and stores nothing if the check throws', async () => {
     const mine = await pack('dep-lock');
     const refusal = new Error('refused');
-    const locked: boolean[] = [];
+    const locked: Array<boolean> = [];
+
     const outcome = dependencies.add(fixtureOwnerId, { pack: mine, dependsOn: official }, async () => {
       locked.push(...(await Promise.all([mine, official].map(async (id) => lockedAgainstOthers(database, id)))));
       throw refusal;
     });
+
     expect(await rejection(outcome)).toBe(refusal);
     expect(locked).toStrictEqual([true, true]);
     expect(await edgesOf(mine)).toStrictEqual([]);
@@ -194,14 +207,16 @@ describe.skipIf(adminUrl === undefined)('pack dependencies (postgres)', () => {
   test('two additions that would close a cycle together: one wins, the other is a 409', async () => {
     const first = await pack('dep-cycle-first');
     const second = await pack('dep-cycle-second');
+
     const outcomes = await Promise.allSettled([
       service.add(fixtureOwnerId, first, { dependsOn: second }),
       service.add(fixtureOwnerId, second, { dependsOn: first }),
     ]);
+
     const refused = reasons(outcomes);
     const stored = [...(await edgesOf(first)), ...(await edgesOf(second))];
     expect(refused).toHaveLength(1);
-    expect(refused).toSatisfy((all: readonly unknown[]) => all.every((reason) => reason instanceof ConflictError));
+    expect(refused).toSatisfy((all: ReadonlyArray<unknown>) => all.every((reason) => reason instanceof ConflictError));
     expect(stored).toHaveLength(1);
   });
 
@@ -210,13 +225,15 @@ describe.skipIf(adminUrl === undefined)('pack dependencies (postgres)', () => {
     const extension = new HomebrewPackBuilder().slug('dep-race-extension').visibleTo(PackVisibility.Public).build();
     await packs.insert(base);
     await packs.insert(extension);
+
     const outcomes = await Promise.allSettled([
       homebrew.setVisibility(fixtureOwnerId, base.id, PackVisibility.Private),
       service.add(fixtureOwnerId, extension.id, { dependsOn: base.id }),
     ]);
+
     const refused = reasons(outcomes);
     expect(refused).toHaveLength(1);
-    expect(refused).toSatisfy((all: readonly unknown[]) => all.every((reason) => reason instanceof ConflictError));
+    expect(refused).toSatisfy((all: ReadonlyArray<unknown>) => all.every((reason) => reason instanceof ConflictError));
   });
 
   test('the directory finds official and homebrew packs, and lists all of them by title', async () => {

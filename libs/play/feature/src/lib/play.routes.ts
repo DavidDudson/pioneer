@@ -4,8 +4,8 @@ import { diceMessages } from '@pioneer/rules/dice';
 import { engineMessages } from '@pioneer/rules/engine';
 import { formulaMessages } from '@pioneer/rules/formula';
 import { grantsMessages } from '@pioneer/rules/grants';
+import { rulesMessages } from '@pioneer/rules/messages';
 import { predicateMessages } from '@pioneer/rules/predicate';
-import { rulesMessages } from '@pioneer/rules/sdk';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
 
@@ -33,6 +33,7 @@ export const playRoutes: Routes = [
         path: 'dice',
         loadComponent: loadWithMessages(async () => {
           const { DicePlaygroundPage } = await import('./dice/dice-playground-page/dice-playground-page.component');
+
           return DicePlaygroundPage;
         }),
       },
@@ -40,6 +41,7 @@ export const playRoutes: Routes = [
         path: 'rules',
         loadComponent: loadWithMessages(async () => {
           const { RulesPlaygroundPage } = await import('./rules/rules-playground-page/rules-playground-page.component');
+
           return RulesPlaygroundPage;
         }),
       },

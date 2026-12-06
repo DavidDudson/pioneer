@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object, item = 'Bands of Imprisonment'): RuleTranslation {
+function translated(raw: Fields, item = 'Bands of Imprisonment'): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: { PF2E: { Label: 'Divine Spark' } }, values: { item } });
 }
 
@@ -21,7 +22,9 @@ describe('RollOption from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.RollOption,
         display: { label: 'Divine Spark' },
@@ -40,7 +43,9 @@ describe('RollOption from Foundry', () => {
       value: true,
     });
 
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.RollOption,
         option: 'target:condition:off-guard',
@@ -59,7 +64,9 @@ describe('RollOption from Foundry', () => {
       toggleable: true,
     });
 
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       { key: RuleElementKey.RollOption, domain: 'skill:performance', option: 'option:playing', toggleable: true },
     ]);
   });
@@ -80,7 +87,9 @@ describe('RollOption from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.RollOption,
         domain: 'damage',

@@ -1,0 +1,11 @@
+@if (sidePanel.panel(); as panel) {
+  <fr-drawer [title]="'character.sheet.sidePanel.title' | transloco">
+    <ng-container [ngComponentOutlet]="panel" />
+  </fr-drawer>
+}
+@defer (on idle) {
+  <pio-sheet-breakdown />
+  <pio-sheet-override-drawer />
+  <pio-sheet-roll-history-drawer />
+  <pio-sheet-configuration-drawer />
+}

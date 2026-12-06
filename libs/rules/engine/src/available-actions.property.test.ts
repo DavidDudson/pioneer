@@ -9,14 +9,26 @@ import { ActionOriginKind, ActionStatus, availableActions } from './available-ac
 import type { ActionCandidate, AvailableAction } from './available-actions';
 
 const SKILLS = ['athletics', 'thievery', 'arcana'].map((skill) => Selector.parse(`skill:${skill}`));
+
 const OPTIONS = ['self:effect:shield-raised', 'self:effect:rage', 'target:trait:undead'].map((option) =>
   RollOption.parse(option),
 );
+
 const RANKS = Object.values(Proficiency);
 const MAX_ACTIONS = 8;
 const ID_DIGITS = 12;
 const SELF = 'self:';
 const WORDING = [{ type: 'paragraph', content: [{ type: 'text', text: 'Wording.' }] }];
+
+/** The action data as the generator builds it, with a field set only when its spec gives it. */
+interface ActionFields {
+  cost: string;
+  skills: ReadonlyArray<Selector>;
+  requirements?: ReadonlyArray<RollOption>;
+  requirementsText?: ReadonlyArray<object>;
+  minimumProficiency?: Proficiency;
+  frequency?: { max: number; per: string };
+}
 
 interface Spec {
   readonly requirement: RollOption | undefined;
@@ -48,23 +60,39 @@ const world = record({
 });
 
 function candidateOf({ requirement, wording, minimum, frequency }: Spec, index: number): ActionCandidate {
+  const data: ActionFields = { cost: 'one', skills: SKILLS };
+
+  if (requirement !== undefined) {
+    data.requirements = [requirement];
+  }
+
+  if (wording) {
+    data.requirementsText = WORDING;
+  }
+
+  if (minimum !== undefined) {
+    data.minimumProficiency = minimum;
+  }
+
+  if (frequency) {
+    data.frequency = { max: 1, per: 'round' };
+  }
+
   return {
     id: ContentId.parse(`00000000-0000-4000-8000-${String(index).padStart(ID_DIGITS, '0')}`),
     origin: { kind: ActionOriginKind.Basic },
-    action: ActionData.parse({
-      cost: 'one',
-      skills: SKILLS,
-      ...(requirement === undefined ? {} : { requirements: [requirement] }),
-      ...(wording ? { requirementsText: WORDING } : {}),
-      ...(minimum === undefined ? {} : { minimumProficiency: minimum }),
-      ...(frequency ? { frequency: { max: 1, per: 'round' } } : {}),
-    }),
+    action: ActionData.parse(data),
   };
 }
 
-function run(specs: readonly Spec[], held: readonly RollOption[], ranks: readonly Rank[]): readonly AvailableAction[] {
+function run(
+  specs: ReadonlyArray<Spec>,
+  held: ReadonlyArray<RollOption>,
+  ranks: ReadonlyArray<Rank>,
+): ReadonlyArray<AvailableAction> {
   const candidates = specs.map((one, index) => candidateOf(one, index));
   const spent = candidates.filter((_candidate, index) => specs[index]?.spent === true);
+
   return availableActions({
     candidates,
     facts: new PredicateFacts(held, CORE_NAMESPACES),
@@ -75,7 +103,7 @@ function run(specs: readonly Spec[], held: readonly RollOption[], ranks: readonl
 }
 
 /** The positions of the actions whose requirement is a self option, which holding more options can only satisfy. */
-function selfGated(specs: readonly Spec[]): readonly number[] {
+function selfGated(specs: ReadonlyArray<Spec>): ReadonlyArray<number> {
   return specs.flatMap((one, index) => (one.requirement?.startsWith(SELF) === true ? [index] : []));
 }
 
@@ -103,9 +131,11 @@ describe('availableActions properties', () => {
       property(world, integer({ min: 0, max: OPTIONS.length }), ({ specs, held, ranks }, extra) => {
         const base = run(specs, held, ranks);
         const more = run(specs, [...new Set([...held, ...OPTIONS.slice(0, extra)])], ranks);
+
         for (const index of selfGated(specs)) {
           const lost =
             base[index]?.status === ActionStatus.Available && more[index]?.status === ActionStatus.Unavailable;
+
           expect(lost).toBe(false);
         }
       }),

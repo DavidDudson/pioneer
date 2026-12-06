@@ -1,0 +1,73 @@
+<fr-async-form [form]="form" [action]="save" [describeError]="describeError">
+  <fr-stack gap="sm">
+    <fr-field>
+      <fr-label>{{ Message.Name | transloco }}</fr-label>
+      <fr-text-input [formField]="form.name" />
+      <fr-field-error />
+    </fr-field>
+    <fr-field>
+      <fr-label>{{ Message.Reason | transloco }}</fr-label>
+      <fr-text-area [rows]="3" [formField]="form.reason" />
+      <fr-field-hint>{{ Message.ReasonHint | transloco }}</fr-field-hint>
+      <fr-field-error />
+    </fr-field>
+    <fr-stack gap="xs">
+      <fr-text weight="semibold">{{ Message.Lines | transloco }}</fr-text>
+      @for (shown of shownLines(); track $index) {
+        <fr-stack direction="horizontal" gap="xs" align="center" wrap>
+          <fr-text>{{ shown.words }}</fr-text>
+          <fr-button
+            size="sm"
+            variant="ghost"
+            [ariaLabel]="Message.RemoveLineLabel | transloco: { line: shown.words }"
+            (pressed)="removeLine($index)"
+          >
+            {{ Message.RemoveLine | transloco }}
+          </fr-button>
+        </fr-stack>
+      } @empty {
+        <fr-text tone="muted">{{ Message.LinesRequired | transloco }}</fr-text>
+      }
+    </fr-stack>
+    <pio-option-picker
+      [ariaLabel]="Message.Statistic | transloco"
+      [placeholder]="Message.Statistic | transloco"
+      [options]="statistics()"
+      [value]="target()"
+      (valueChange)="pickTarget($event)"
+    />
+    <fr-field>
+      <fr-label>{{ Message.Mode | transloco }}</fr-label>
+      <fr-segmented [options]="modes" [formField]="form.mode" />
+      <fr-field-error />
+    </fr-field>
+    <fr-field>
+      <fr-label>{{ Message.Amount | transloco }}</fr-label>
+      <fr-number-input [formField]="form.value" />
+      <fr-field-error />
+    </fr-field>
+    @if (isAdjust()) {
+      <fr-field>
+        <fr-label>{{ Message.Type | transloco }}</fr-label>
+        <fr-segmented [options]="types" [formField]="form.type" />
+        <fr-field-error />
+      </fr-field>
+    }
+    <fr-stack direction="horizontal" justify="start">
+      <fr-button [disabled]="!canAddLine()" (pressed)="addLine()">
+        {{ Message.AddLine | transloco }}
+      </fr-button>
+    </fr-stack>
+    <fr-stack direction="horizontal" justify="start">
+      <fr-async-button
+        type="submit"
+        variant="primary"
+        [disabled]="form().invalid() || lines().length === 0"
+        [pendingLabel]="Message.Pending | transloco"
+        [successLabel]="Message.Done | transloco"
+      >
+        {{ Message.Submit | transloco }}
+      </fr-async-button>
+    </fr-stack>
+  </fr-stack>
+</fr-async-form>

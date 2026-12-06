@@ -2,10 +2,10 @@ import type { Origin } from '@pioneer/rules/sdk';
 
 import type { MarkedLineStatus, MarkedOverrideStatus } from './breakdown-messages';
 
-/** A base term as shown: as written with its sign, or rounding, what it gives, and the variant setting it. */
+/** A base term as shown: its name with its sign, or rounding, what it gives, and the variant setting it. */
 export interface ShownTerm {
-  /** The term as written (`+ @prof.ac`), the first without its plus; undefined for a rounding line. */
-  readonly code: string | undefined;
+  /** The term by the names of what it reads (`+ Armor Class Proficiency`), the first without its plus; undefined for a rounding line. */
+  readonly name: string | undefined;
   readonly value: string;
   /** "Set by the variant rule …", on a `@prof` term while a variant rule sets the bonus. */
   readonly variant: string | undefined;
@@ -21,6 +21,8 @@ export interface ShownLine {
   readonly value: string;
   readonly status: MarkedLineStatus | undefined;
   readonly detail: string | undefined;
+  /** "Adjusted by Golem Form.": the entries whose `AdjustModifier` changed the line's value; undefined when none did. */
+  readonly adjustedByText: string | undefined;
   /** Where the line comes from, which the line shows as its origin chain and sources. */
   readonly origin: Origin;
 }
@@ -47,8 +49,10 @@ export interface ShownBreakdown {
   readonly pinned: string | undefined;
   /** "22 from Plant Form (arboreal); yours 19"; undefined when no battle form replaces the statistic. */
   readonly form: string | undefined;
+  /** "Difficult Terrain: a Stride covers 10 feet, not 25; each square costs 5 feet more"; undefined when no terrain lowers it. */
+  readonly movementCost: string | undefined;
   readonly base: string;
-  readonly terms: readonly ShownTerm[];
-  readonly lines: readonly ShownLine[];
-  readonly overrides: readonly ShownOverride[];
+  readonly terms: ReadonlyArray<ShownTerm>;
+  readonly lines: ReadonlyArray<ShownLine>;
+  readonly overrides: ReadonlyArray<ShownOverride>;
 }

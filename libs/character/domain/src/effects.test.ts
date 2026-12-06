@@ -14,6 +14,7 @@ import {
 import { newId } from '@pioneer/shared/kernel';
 
 import { CharacterId } from './character-fields';
+import { steppedBadge } from './effect-badges';
 import { applyEffectCommand, EffectCommandField, EffectProblem, effectProblem } from './effect-commands';
 import type { EffectCommand } from './effect-commands';
 import {
@@ -22,17 +23,17 @@ import {
   EffectAllyName,
   EffectBadgeValue,
   EffectInstanceId,
-  EffectRounds,
   effectRoots,
+  EffectRounds,
+  EFFECTS_MAX,
   EffectSourceKind,
   effectTerms,
-  EFFECTS_MAX,
   SELF,
-  steppedBadge,
 } from './effects';
 import type { ActiveEffect, EffectBadgeTerms, EffectContent, EffectTerms } from './effects';
 import { applyPlayCommand, FRESH_PLAY } from './play-state';
 import { within } from './testing';
+import type { JsonObject } from './testing';
 
 const HEROISM = ContentId.parse('00000000-0000-4000-8000-0000000000a1');
 const STANCE = ContentId.parse('00000000-0000-4000-8000-0000000000a2');
@@ -70,15 +71,18 @@ const CONTENT: EffectContent = new Map<ContentId, EffectTerms>([
   ],
   [BLESSING, { remaining: undefined, expiry: undefined, sustained: false, badge: undefined }],
 ]);
+
 const LIMITS = { ...within(HitPoints.parse(10)), effects: CONTENT };
 
-const apply = (id: EffectInstanceId, effect: ContentId, rolled?: number): EffectCommand => ({
-  field: EffectCommandField.ApplyEffect,
-  id,
-  effect,
-  source: SELF,
-  ...(rolled === undefined ? {} : { rolled: badge(rolled) }),
-});
+const apply = (id: EffectInstanceId, effect: ContentId, rolled?: number): EffectCommand => {
+  const command: EffectCommand = { field: EffectCommandField.ApplyEffect, id, effect, source: SELF };
+
+  if (rolled === undefined) {
+    return command;
+  }
+
+  return { ...command, rolled: badge(rolled) };
+};
 
 describe('duration conversion', () => {
   test('a minute is 10 rounds, an hour 600 and a day 14,400', () => {
@@ -95,6 +99,7 @@ describe('duration conversion', () => {
         duration: { type: 'time', count: 1, unit: DurationUnit.Minute },
       }),
     );
+
     expect(timed).toMatchObject({ remaining: 10, expiry: EffectExpiry.TurnStart, sustained: false });
   });
 
@@ -105,6 +110,7 @@ describe('duration conversion', () => {
         duration: { type: 'turn', expiry: EffectExpiry.TurnEnd },
       }),
     );
+
     expect(turn).toMatchObject({ remaining: undefined, expiry: EffectExpiry.TurnEnd });
     const unlimited = effectTerms(EffectData.parse({ category: 'other', duration: { type: 'unlimited' } }));
     expect(unlimited).toMatchObject({ remaining: undefined, expiry: undefined });
@@ -126,6 +132,7 @@ describe('effect commands', () => {
       effect: BLESSING,
       source: { kind: EffectSourceKind.Ally, name: EffectAllyName.parse('Seoni') },
     };
+
     expect(applyPlayCommand(FRESH_PLAY, command, LIMITS).effects[0]?.source).toEqual({
       kind: 'ally',
       name: EffectAllyName.parse('Seoni'),
@@ -157,32 +164,38 @@ describe('effect commands', () => {
       apply(SECOND, BLESSING),
       LIMITS,
     );
+
     const left = applyPlayCommand(both, { field: EffectCommandField.RemoveEffect, id: FIRST }, LIMITS);
     expect(left.effects.map(({ id }) => id)).toEqual([SECOND]);
   });
 
   test('setEffectRemaining and setEffectBadge change that instance', () => {
     const start = applyPlayCommand(FRESH_PLAY, apply(FIRST, HEROISM), LIMITS);
+
     const timed = applyPlayCommand(
       start,
       { field: EffectCommandField.SetEffectRemaining, id: FIRST, remaining: EffectRounds.parse(4) },
       LIMITS,
     );
+
     const stepped = applyPlayCommand(
       timed,
       { field: EffectCommandField.SetEffectBadge, id: FIRST, value: badge(2) },
       LIMITS,
     );
+
     expect(stepped.effects[0]).toMatchObject({ remaining: 4, badge: 2 });
   });
 
   test('setEffectRemaining leaves an effect that has no clock alone', () => {
     const start = applyPlayCommand(FRESH_PLAY, apply(FIRST, STANCE), LIMITS);
+
     const after = applyPlayCommand(
       start,
       { field: EffectCommandField.SetEffectRemaining, id: FIRST, remaining: EffectRounds.parse(4) },
       LIMITS,
     );
+
     expect(after.effects[0]?.remaining).toBeUndefined();
   });
 });
@@ -193,12 +206,12 @@ function setBadge(value: number): EffectCommand {
 }
 
 /** The badge terms of an unlimited effect with `counter` as its badge. */
-function counterOf(counter: object): EffectBadgeTerms | undefined {
+function counterOf(counter: JsonObject): EffectBadgeTerms | undefined {
   return effectTerms(EffectData.parse({ category: 'spell', duration: { type: 'unlimited' }, badge: counter })).badge;
 }
 
 describe('effect problems', () => {
-  const held: readonly ActiveEffect[] = [ActiveEffectSchema.parse({ id: FIRST, effect: STANCE, badge: 1 })];
+  const held: ReadonlyArray<ActiveEffect> = [ActiveEffectSchema.parse({ id: FIRST, effect: STANCE, badge: 1 })];
 
   test('an effect the content lacks is unknown', () => {
     expect(effectProblem([], apply(FIRST, MISSING), CONTENT)).toBe(EffectProblem.Unknown);
@@ -228,6 +241,7 @@ describe('effect problems', () => {
       effect: BLESSING,
       source: SELF,
     }));
+
     expect(effectProblem(full, apply(FIRST, BLESSING), CONTENT)).toBe(EffectProblem.Full);
     expect(applyEffectCommand(full, apply(FIRST, BLESSING), CONTENT)).toHaveLength(EFFECTS_MAX + 1);
   });

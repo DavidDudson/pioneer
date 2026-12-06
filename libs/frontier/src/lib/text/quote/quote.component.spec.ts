@@ -2,32 +2,36 @@ import { ApplicationRef, createComponent, EnvironmentInjector } from '@angular/c
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, onTestFinished } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { Quote } from './quote.component';
 
 /** Renders a quote with `passage` projected and returns its host element. */
-async function render(
-  inputs: Readonly<Record<string, unknown>>,
-  passage = 'You are gripped by fear.',
-): Promise<HTMLElement> {
+async function render(inputs: ComponentInputs<Quote>, passage = 'You are gripped by fear.'): Promise<HTMLElement> {
   const text = document.createTextNode(passage);
+
   const quote = createComponent(Quote, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [[text]],
   });
+
   onTestFinished(() => {
     quote.destroy();
   });
+
   for (const [name, value] of Object.entries(inputs)) {
     quote.setInput(name, value);
   }
+
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(quote.hostView);
   await appRef.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return quote.location.nativeElement as HTMLElement;
 }
 
 /** The element's classes, or none when it was not rendered. */
-function classesOf(element: Element | null | undefined): readonly string[] {
+function classesOf(element: Element | null | undefined): ReadonlyArray<string> {
   return element ? [...element.classList] : [];
 }
 

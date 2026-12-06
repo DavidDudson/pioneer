@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   ConditionEffect,
+  ConditionTrigger,
   ConditionValue,
   ContentId,
   ContentKind,
@@ -11,7 +12,7 @@ import {
   Slug,
   SpellRank,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { automaticEnding, ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { assert, boolean, constantFrom, integer, property, record } from 'fast-check';
 
 import { ConditionDurationKind, ConditionInstanceId } from './conditions';
@@ -109,6 +110,7 @@ describe('restoring actions', () => {
     assert(
       property(plays, constantFrom(...ACTIONS), (play, action: Action) => {
         const after = action(play, LIMITS).play;
+
         for (const key of [DAILY, SESSION]) {
           expect(after.resources.uses[key] ?? 0).toBeLessThanOrEqual(play.resources.uses[key] ?? 0);
         }
@@ -133,15 +135,18 @@ describe('restoring actions', () => {
     assert(
       property(plays, ranks, ranks, (play, highest, slotRank) => {
         const key = slotCountKey(Slug.parse('wizard'), undefined, slotRank);
+
         const limits: RestLimits = {
           ...LIMITS,
           counted: { ...COUNTED, slots: new Map([[key, { max: ResourceCount.parse(MAX), boundary: Boundary.Day }]]) },
           staff: { staves: new Set([staff]), highestRank: highest, expendable: new Set([key]) },
         };
+
         const { play: after } = preparedDaily(play, limits, {
           staff,
           slot: { entry: Slug.parse('wizard'), rank: slotRank },
         });
+
         const charges = after.resources.staff[staff]?.max ?? 0;
         expect(charges).toBeLessThanOrEqual(highest + slotRank);
         expect(charges).toBeGreaterThanOrEqual(highest);
@@ -152,10 +157,18 @@ describe('restoring actions', () => {
 });
 
 const CONDITIONS = new ContentPackBuilder()
-  .withCondition('fatigued', [], { recovery: { rest: ConditionEffect.Remove } })
-  .withCondition('drained', [], { valued: true, recovery: { rest: ConditionEffect.Lower } });
+  .withCondition('fatigued', [], {
+    recovery: [automaticEnding(ConditionTrigger.Rest, { effect: ConditionEffect.Remove })],
+  })
+  .withCondition('drained', [], {
+    valued: true,
+    recovery: [automaticEnding(ConditionTrigger.Rest, { effect: ConditionEffect.Lower })],
+  });
+
 const REGISTRY = new ContentRegistry();
+
 REGISTRY.register(CONDITIONS.build());
+
 const FATIGUED = ContentId.parse(CONDITIONS.idOf(ContentKind.Condition, 'fatigued'));
 const DRAINED = ContentId.parse(CONDITIONS.idOf(ContentKind.Condition, 'drained'));
 const EASING: RestLimits = { ...LIMITS, recovery: restRecovery(REGISTRY) };
@@ -166,12 +179,17 @@ const FATIGUED_ID = ConditionInstanceId.parse('11111111-1111-4111-8111-111111111
 const DRAINED_ID = ConditionInstanceId.parse('22222222-2222-4222-8222-222222222222');
 
 function activeCondition(id: ConditionInstanceId, content: ContentId, value?: number): ActiveCondition {
-  return {
+  const held: ActiveCondition = {
     id,
     condition: content,
-    ...(value === undefined ? {} : { value: ConditionValue.parse(value) }),
     duration: { kind: ConditionDurationKind.Unlimited },
   };
+
+  if (value !== undefined) {
+    held.value = ConditionValue.parse(value);
+  }
+
+  return held;
 }
 
 /** A play state that is doomed and drained, and fatigued when `fatigued`. */
@@ -226,6 +244,7 @@ describe('rest easing conditions', () => {
       daily: ResourceCount.parse(0),
       session: ResourceCount.parse(0),
     });
+
     const once = refocused(spentOut, EASING);
     const twice = refocused(once.play, EASING);
     expect(twice.play.resources[Resource.FocusPoints]).toBe(

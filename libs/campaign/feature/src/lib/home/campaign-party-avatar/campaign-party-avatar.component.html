@@ -1,0 +1,24 @@
+<fr-hover-card [focusLabel]="'campaign.party.conditionsOf' | transloco: { name: name() }">
+  <pio-vitals-avatar
+    size="sm"
+    [name]="name()"
+    [current]="hp()?.current"
+    [max]="hp()?.max"
+    [temp]="hp()?.temp ?? 0"
+    [failedSaves]="failedSaves()"
+  >
+    <pio-condition-badge frCharacterAvatarStart [conditions]="slugs()" />
+    @if (offers().length > 0) {
+      <fr-gift-badge
+        frCharacterAvatarEnd
+        [count]="offers().length"
+        [expanded]="expanded()"
+        [label]="'campaign.gift.label' | transloco: { count: offers().length }"
+        (opened)="toggle()"
+      />
+    }
+  </pio-vitals-avatar>
+  <ng-template frHoverCardContent>
+    <pio-condition-list [conditions]="lines()" [bloodied]="bloodied()" />
+  </ng-template>
+</fr-hover-card>

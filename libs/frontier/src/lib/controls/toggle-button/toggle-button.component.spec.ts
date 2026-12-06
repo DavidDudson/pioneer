@@ -3,17 +3,19 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { Field } from '../../forms/field/field.component';
+import { FieldContext } from '../../forms/field/field-context';
 import { ToggleButton } from './toggle-button.component';
 
 function render(value: boolean): ComponentFixture<ToggleButton> {
   const fixture = TestBed.createComponent(ToggleButton);
   fixture.componentRef.setInput('value', value);
   fixture.detectChanges();
+
   return fixture;
 }
 
 function button(fixture: ComponentFixture<ToggleButton>): HTMLButtonElement | null {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return (fixture.nativeElement as HTMLElement).querySelector('button');
 }
 
@@ -51,6 +53,7 @@ describe(ToggleButton, () => {
 
   it('shows no icon: the fill is the state', () => {
     const fixture = render(true);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((fixture.nativeElement as HTMLElement).querySelector('svg')).toBeNull();
   });
 
@@ -60,9 +63,13 @@ describe(ToggleButton, () => {
       controlId: 'grip-control',
       labelId: 'grip-label',
       describedBy: signal('grip-error'),
-      invalid: signal(true),
+      isInvalid: signal(true),
+      isRequired: signal(false),
+      labelText: signal<string | undefined>(undefined),
+      registerControl: (): (() => void) => (): void => undefined,
     };
-    TestBed.configureTestingModule({ providers: [{ provide: Field, useValue: field }] });
+
+    TestBed.configureTestingModule({ providers: [{ provide: FieldContext, useValue: field }] });
     const native = button(render(false));
     expect(native?.id).toBe('grip-control');
     expect(native?.getAttribute('aria-invalid')).toBe('true');

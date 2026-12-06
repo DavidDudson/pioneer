@@ -11,7 +11,9 @@ import { CharacterBuilder, playerCoreClasses, playerCoreClassId, playerCoreId } 
 import type { PlayerCoreClass } from './testing';
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 const classes = classContent(registry);
 
@@ -29,6 +31,7 @@ function caster(name: PlayerCoreClass, level: number): CharacterBuilder {
 function subclassed(name: PlayerCoreClass, level: number, option: string): CharacterBuilder {
   const builder = caster(name, level);
   const slot = subclassSlot(characterGrants(builder.build().document, content), content.lookup, classes);
+
   return builder.picking(String(slot?.key), playerCoreId(ContentKind.ClassFeature, option));
 }
 
@@ -39,17 +42,19 @@ function written({ cantrips, ranks }: SpellSlots): string {
 
 function entryOf(builder: CharacterBuilder): SpellcastingInPlay | undefined {
   const [entry] = characterSpellcasting(characterGrants(builder.build().document, content));
+
   return entry;
 }
 
 /** The first entry's own slots as written. */
 function slotsOf(builder: CharacterBuilder): string | undefined {
   const entry = entryOf(builder);
+
   return entry === undefined ? undefined : written(entry.slots);
 }
 
 /** The first entry's pools, each as its slug and its slots as written. */
-function poolsOf(builder: CharacterBuilder): string[][] {
+function poolsOf(builder: CharacterBuilder): Array<Array<string>> {
   return (entryOf(builder)?.pools ?? []).map((pool) => [pool.pool, written(pool)]);
 }
 
@@ -57,7 +62,7 @@ function poolsOf(builder: CharacterBuilder): string[][] {
  * Player Core's spells per day, which the bard, cleric, druid, witch and wizard tables share, by level: cantrips, then
  * slots of each rank.
  */
-const SPELLS_PER_DAY: readonly (readonly [number, string])[] = [
+const SPELLS_PER_DAY: ReadonlyArray<readonly [number, string]> = [
   [1, '5 | 1:2'],
   [2, '5 | 1:3'],
   [3, '5 | 1:3 2:2'],

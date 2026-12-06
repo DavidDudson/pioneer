@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8996",
+        "page": 20
       }
     ],
     "description": [
@@ -66,7 +68,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8991",
+        "page": 19
       }
     ],
     "description": [
@@ -154,6 +158,24 @@
         "display": {
           "label": "Aquatic Elf Weapons"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": [
+              "item:base:crossbow",
+              "item:base:heavy-crossbow",
+              "item:base:dagger",
+              "item:base:longspear",
+              "item:base:spear",
+              "item:base:trident"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -175,7 +197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9036",
+        "page": 106
       }
     ],
     "description": [
@@ -221,7 +245,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9031",
+        "page": 106
       }
     ],
     "description": [
@@ -336,7 +362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9016",
+        "page": 92
       }
     ],
     "description": [
@@ -394,7 +422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9001",
+        "page": 21
       }
     ],
     "description": [
@@ -495,7 +525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9021",
+        "page": 92
       }
     ],
     "description": [
@@ -577,7 +609,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9004",
+        "page": 21
       }
     ],
     "description": [
@@ -618,7 +652,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9026",
+        "page": 93
       }
     ],
     "description": [
@@ -634,6 +670,41 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes no damage."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes bludgeoning damage equal to one-quarter the falling damage you took."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes bludgeoning damage equal to half the falling damage you took and is knocked prone."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes the same amount of bludgeoning damage you took from the fall, is knocked prone, and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -753,7 +824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9023",
+        "page": 92
       }
     ],
     "description": [
@@ -806,7 +879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8988",
+        "page": 18
       }
     ],
     "description": [
@@ -848,6 +923,40 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed or pulled 5 feet in the direction of your choice. All creatures must be moved in the same direction."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the creature is pushed or pulled 10 feet."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the creature is pushed or pulled 10 feet, and the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ]
             }
           },
           {
@@ -958,7 +1067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9037",
+        "page": 106
       }
     ],
     "description": [
@@ -1012,7 +1123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9013",
+        "page": 65
       }
     ],
     "description": [
@@ -1120,7 +1233,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9008",
+        "page": 65
       }
     ],
     "description": [
@@ -1174,7 +1289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8985",
+        "page": 18
       }
     ],
     "description": [
@@ -1219,7 +1336,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9014",
+        "page": 65
       }
     ],
     "description": [
@@ -1272,7 +1391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8995",
+        "page": 19
       }
     ],
     "description": [
@@ -1330,7 +1451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9024",
+        "page": 93
       }
     ],
     "description": [
@@ -1409,7 +1532,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9009",
+        "page": 65
       }
     ],
     "description": [
@@ -1451,7 +1576,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9012",
+        "page": 65
       }
     ],
     "description": [
@@ -1504,7 +1631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8990",
+        "page": 18
       }
     ],
     "description": [
@@ -1546,7 +1675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8992",
+        "page": 19
       }
     ],
     "description": [
@@ -1593,7 +1724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9003",
+        "page": 21
       }
     ],
     "description": [
@@ -1635,6 +1768,40 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 5 feet."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 10 feet."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed back 10 feet and knocked "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -1745,7 +1912,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8999",
+        "page": 20
       }
     ],
     "description": [
@@ -1819,7 +1988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9028",
+        "page": 93
       }
     ],
     "description": [
@@ -1928,7 +2099,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9011",
+        "page": 65
       }
     ],
     "description": [
@@ -2009,7 +2182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9017"
       }
     ],
     "description": [
@@ -2047,6 +2222,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Pirate Dedication",
+          "predicate": ["feat:pirate-dedication"]
+        },
+        {
+          "text": "expert in Sailing Lore",
+          "predicate": [
+            {
+              "gte": ["skill:lore:sailing:rank", 2]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2062,7 +2251,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9018",
+        "page": 92
       }
     ],
     "description": [
@@ -2115,7 +2306,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9032",
+        "page": 106
       }
     ],
     "description": [
@@ -2174,7 +2367,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9033",
+        "page": 106
       }
     ],
     "description": [
@@ -2228,6 +2423,17 @@
         "display": {
           "label": "Marine Combat"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": ["item:base:harpoon", "item:base:trident"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2261,7 +2467,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9041"
       }
     ],
     "description": [
@@ -2309,6 +2517,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Marine Marauder Dedication",
+          "predicate": ["feat:marine-marauder-dedication"]
+        },
+        {
+          "text": "you have a swim Speed"
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -2327,7 +2544,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9030",
+        "page": 106
       }
     ],
     "description": [
@@ -2394,7 +2613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9007",
+        "page": 65
       }
     ],
     "description": [
@@ -2439,7 +2660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9019",
+        "page": 92
       }
     ],
     "description": [
@@ -2506,7 +2729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9039",
+        "page": 107
       }
     ],
     "description": [
@@ -2555,6 +2780,44 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -2670,7 +2933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8986",
+        "page": 18
       }
     ],
     "description": [
@@ -2720,7 +2985,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9034",
+        "page": 106
       }
     ],
     "description": [
@@ -2822,7 +3089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9042",
+        "page": 107
       }
     ],
     "description": [
@@ -2907,7 +3176,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9027",
+        "page": 93
       }
     ],
     "description": [
@@ -3005,7 +3276,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9015",
+        "page": 65
       }
     ],
     "description": [
@@ -3105,7 +3378,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9010",
+        "page": 65
       }
     ],
     "description": [
@@ -3181,7 +3456,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8989",
+        "page": 18
       }
     ],
     "description": [
@@ -3223,7 +3500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9025",
+        "page": 93
       }
     ],
     "description": [
@@ -3315,7 +3594,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9038",
+        "page": 107
       }
     ],
     "description": [
@@ -3364,7 +3645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9020",
+        "page": 92
       }
     ],
     "description": [
@@ -3454,7 +3737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9000",
+        "page": 20
       }
     ],
     "description": [
@@ -3504,7 +3789,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8997",
+        "page": 20
       }
     ],
     "description": [
@@ -3606,7 +3893,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9040",
+        "page": 107
       }
     ],
     "description": [
@@ -3655,7 +3944,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8998",
+        "page": 20
       }
     ],
     "description": [
@@ -3728,7 +4019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8994",
+        "page": 19
       }
     ],
     "description": [
@@ -3794,7 +4087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9035",
+        "page": 106
       }
     ],
     "description": [
@@ -3842,7 +4137,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9022",
+        "page": 92
       }
     ],
     "description": [
@@ -3889,7 +4186,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8987",
+        "page": 18
       }
     ],
     "description": [
@@ -3919,7 +4218,74 @@
           },
           {
             "type": "check",
-            "statistic": "skill:athletics"
+            "statistic": "skill:athletics",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes bludgeoning damage equal to your "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "@level +(2*@attr.str)",
+                      "damageType": "bludgeoning"
+                    }
+                  ],
+                  "label": "level plus twice your Strength modifier"
+                },
+                {
+                  "type": "text",
+                  "text": " and must move into the empty space directly behind it; you move into the space it vacated. The target must move even if doing so places it in harm's way."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the damage is equal to your "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "@level + @attr.str",
+                      "damageType": "bludgeoning"
+                    }
+                  ],
+                  "label": "level plus your Strength modifier"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target takes bludgeoning damage equal to your "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "@attr.str"
+                    }
+                  ],
+                  "label": "Strength modifier"
+                },
+                {
+                  "type": "text",
+                  "text": " and you end your movement before entering its space."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected and you end your movement before entering its space."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4062,7 +4428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9043",
+        "page": 107
       }
     ],
     "description": [
@@ -4147,7 +4515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9029",
+        "page": 93
       }
     ],
     "description": [
@@ -4261,7 +4631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8993",
+        "page": 19
       }
     ],
     "description": [
@@ -4311,7 +4683,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9002",
+        "page": 21
       }
     ],
     "description": [

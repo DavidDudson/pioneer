@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { CampaignCommand } from '@pioneer/campaign/domain';
+import { CampaignCommand, CampaignPageQuery } from '@pioneer/campaign/domain';
 import { CampaignBuilder, fixtureGmId } from '@pioneer/campaign/domain/testing';
 import { fixedClock, newId, UserId, VersionConflictError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
@@ -39,8 +39,8 @@ describe.skipIf(adminUrl === undefined)('archived campaigns (postgres)', () => {
     const tomb = await repository.insert(new CampaignBuilder().named('Sky King’s Tomb').build());
     await repository.archive(tomb.id, NOW, archiving);
     expect(await repository.findById(tomb.id)).toBeUndefined();
-    const live = await repository.listForMember(fixtureGmId);
-    expect(live.map((campaign) => campaign.id)).not.toContain(tomb.id);
+    const live = await repository.pageForMember(fixtureGmId, CampaignPageQuery.parse({}));
+    expect(live.items.map((campaign) => campaign.id)).not.toContain(tomb.id);
     const archived = await repository.listArchivedForGm(fixtureGmId);
     expect(archived.map((campaign) => campaign.id)).toContain(tomb.id);
     const found = await repository.findArchivedById(tomb.id);
@@ -68,9 +68,11 @@ describe.skipIf(adminUrl === undefined)('archived campaigns (postgres)', () => {
     const rust = await repository.insert(new CampaignBuilder().named('Rusthenge').build());
     await repository.archive(rust.id, NOW, archiving);
     await repository.restore(rust.id, restoring);
+
     const rows = await database.db.execute(
       sql`select command from audit.log where table_name = 'campaigns' and row_id = ${rust.id} and action = 'update' order by changed_at`,
     );
+
     expect(rows.map((row) => String(row['command']))).toStrictEqual([
       CampaignCommand.ArchiveCampaign,
       CampaignCommand.RestoreCampaign,
@@ -80,10 +82,12 @@ describe.skipIf(adminUrl === undefined)('archived campaigns (postgres)', () => {
   test('archiving stamps archived_at', async () => {
     const crown = await repository.insert(new CampaignBuilder().named('Crown of Fangs').build());
     await repository.archive(crown.id, NOW, archiving);
+
     const [row] = await database.db
       .select({ archivedAt: campaigns.archivedAt })
       .from(campaigns)
       .where(eq(campaigns.id, crown.id));
+
     expect(row?.archivedAt).not.toBeNull();
   });
 

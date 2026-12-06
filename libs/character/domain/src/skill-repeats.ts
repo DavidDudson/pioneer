@@ -2,22 +2,26 @@ import { Level } from '@pioneer/rules/sdk';
 import type { ChoiceValue, ContentId, Selector, SlotKey } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
+import { documentSkills } from './custom-lore';
 import { withoutPick } from './feat-slots';
 import type { SkillOption } from './skill-content';
 import { trainingEntries } from './skill-raises';
 import { SkillSlotKind, skillSlots } from './skill-training';
-import { picksOf, resolveSlotsAt, skillReads } from './slot-reads';
+import { picksOf, resolveSlotsAt, skillReads, slotContextOf } from './slot-reads';
 import type { SlotContent } from './slot-reads';
 
 /** The selectors of the skills the character's own trained skill slots name, up to its level. */
 function pickedTrainings(document: CharacterDocument, content: SlotContent): ReadonlySet<Selector> {
   const level = Level.parse(document.level);
   const slots = skillSlots(document, skillReads(document, content));
+  const skills = documentSkills(document, content.skills);
+
   return new Set(
     slots
       .filter((slot) => slot.kind === SkillSlotKind.Training && slot.level <= level)
       .flatMap((slot) => {
-        const named = slot.stored === undefined ? undefined : content.skills.skill(slot.stored);
+        const named = slot.stored === undefined ? undefined : skills.skill(slot.stored);
+
         return named === undefined ? [] : [named.selector];
       }),
   );
@@ -26,14 +30,16 @@ function pickedTrainings(document: CharacterDocument, content: SlotContent): Rea
 /** The slot a pick would go in, and the values asked about. */
 export interface RepeatQuery {
   readonly slot: SlotKey;
-  readonly values: readonly ChoiceValue[];
+  readonly values: ReadonlyArray<ChoiceValue>;
 }
 
 /** What is trained without the slot (the document with it empty): by the other entries, and by the skill slots' picks. */
 interface Trained {
   readonly without: CharacterDocument;
-  readonly entries: ReadonlyMap<Selector, readonly ContentId[]>;
+  readonly entries: ReadonlyMap<Selector, ReadonlyArray<ContentId>>;
   readonly picked: ReadonlySet<Selector>;
+  /** The skills and custom Lores the character has, by selector. */
+  readonly named: ReadonlyMap<Selector, SkillOption>;
 }
 
 /** The skills `value` in `slot` trains again over `trained`: those it adds a trainer of that are trained already. */
@@ -41,14 +47,18 @@ function repeatsOf(
   content: SlotContent,
   { slot, value }: { readonly slot: SlotKey; readonly value: ChoiceValue },
   trained: Trained,
-): readonly SkillOption[] {
+): ReadonlyArray<SkillOption> {
   const picks = new Map([...picksOf(trained.without), [slot, value]]);
-  const trainers = trainingEntries(resolveSlotsAt(Level.parse(trained.without.level), { ...content, picks }));
-  const named = new Map(content.skills.skills.map((skill) => [skill.selector, skill]));
+
+  const trainers = trainingEntries(
+    resolveSlotsAt(Level.parse(trained.without.level), slotContextOf(trained.without, content, picks)),
+  );
+
   return [...trainers].flatMap(([selector, entries]) => {
     const before = trained.entries.get(selector) ?? [];
     const adds = entries.some((entry) => !before.includes(entry));
-    const skill = named.get(selector);
+    const skill = trained.named.get(selector);
+
     return adds && (before.length > 0 || trained.picked.has(selector)) && skill !== undefined ? [skill] : [];
   });
 }
@@ -63,16 +73,20 @@ export function repeatedTrainings(
   document: CharacterDocument,
   content: SlotContent,
   { slot, values }: RepeatQuery,
-): ReadonlyMap<ChoiceValue, readonly SkillOption[]> {
+): ReadonlyMap<ChoiceValue, ReadonlyArray<SkillOption>> {
   const without = withoutPick(document, slot);
+
   const trained: Trained = {
     without,
     entries: trainingEntries(skillReads(without, content).grantsAt(Level.parse(document.level))),
     picked: pickedTrainings(document, content),
+    named: new Map(documentSkills(document, content.skills).skills.map((skill) => [skill.selector, skill])),
   };
-  const repeats = values.map((value): [ChoiceValue, readonly SkillOption[]] => [
+
+  const repeats = values.map((value): [ChoiceValue, ReadonlyArray<SkillOption>] => [
     value,
     repeatsOf(content, { slot, value }, trained),
   ]);
+
   return new Map(repeats.filter(([, skills]) => skills.length > 0));
 }

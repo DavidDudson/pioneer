@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3059"
       }
     ],
     "description": [
@@ -114,7 +116,16 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.YptMhsztTS9dYGAY"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "feature",
+            "feature": "hex-cantrips"
+          }
+        ]
+      }
     }
   },
   {
@@ -128,7 +139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3060"
       }
     ],
     "description": [
@@ -188,7 +201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3061"
       }
     ],
     "description": [
@@ -306,7 +321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3058"
       }
     ],
     "description": [

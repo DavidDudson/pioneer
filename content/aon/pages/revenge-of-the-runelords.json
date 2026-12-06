@@ -1,0 +1,277 @@
+{
+  "pages": {
+    "https://2e.aonprd.com/Actions.aspx?ID=3512": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3513": 69,
+    "https://2e.aonprd.com/Actions.aspx?ID=3514": 69,
+    "https://2e.aonprd.com/Actions.aspx?ID=3515": 69,
+    "https://2e.aonprd.com/Actions.aspx?ID=3521": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3522": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3523": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3524": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3525": 70,
+    "https://2e.aonprd.com/Actions.aspx?ID=3526": 73,
+    "https://2e.aonprd.com/Actions.aspx?ID=3527": 74,
+    "https://2e.aonprd.com/Actions.aspx?ID=3528": 74,
+    "https://2e.aonprd.com/Actions.aspx?ID=3529": 77,
+    "https://2e.aonprd.com/Actions.aspx?ID=3530": 78,
+    "https://2e.aonprd.com/Actions.aspx?ID=3531": 81,
+    "https://2e.aonprd.com/Actions.aspx?ID=3532": 82,
+    "https://2e.aonprd.com/Actions.aspx?ID=3533": 83,
+    "https://2e.aonprd.com/Actions.aspx?ID=3534": 85,
+    "https://2e.aonprd.com/Actions.aspx?ID=3535": 85,
+    "https://2e.aonprd.com/Actions.aspx?ID=3536": 87,
+    "https://2e.aonprd.com/Actions.aspx?ID=3537": 28,
+    "https://2e.aonprd.com/Archetypes.aspx?ID=338": 72,
+    "https://2e.aonprd.com/Archetypes.aspx?ID=339": 76,
+    "https://2e.aonprd.com/Archetypes.aspx?ID=340": 80,
+    "https://2e.aonprd.com/Archetypes.aspx?ID=341": 84,
+    "https://2e.aonprd.com/Deities.aspx?ID=724": 67,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4041": 70,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4042": 69,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4043": 69,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4044": 70,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4045": 70,
+    "https://2e.aonprd.com/Equipment.aspx?ID=4046": 70,
+    "https://2e.aonprd.com/Feats.aspx?ID=8139": 72,
+    "https://2e.aonprd.com/Feats.aspx?ID=8140": 73,
+    "https://2e.aonprd.com/Feats.aspx?ID=8141": 73,
+    "https://2e.aonprd.com/Feats.aspx?ID=8142": 73,
+    "https://2e.aonprd.com/Feats.aspx?ID=8143": 73,
+    "https://2e.aonprd.com/Feats.aspx?ID=8144": 74,
+    "https://2e.aonprd.com/Feats.aspx?ID=8145": 74,
+    "https://2e.aonprd.com/Feats.aspx?ID=8146": 74,
+    "https://2e.aonprd.com/Feats.aspx?ID=8147": 75,
+    "https://2e.aonprd.com/Feats.aspx?ID=8148": 75,
+    "https://2e.aonprd.com/Feats.aspx?ID=8149": 75,
+    "https://2e.aonprd.com/Feats.aspx?ID=8150": 75,
+    "https://2e.aonprd.com/Feats.aspx?ID=8151": 77,
+    "https://2e.aonprd.com/Feats.aspx?ID=8152": 77,
+    "https://2e.aonprd.com/Feats.aspx?ID=8153": 77,
+    "https://2e.aonprd.com/Feats.aspx?ID=8154": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8155": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8156": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8157": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8158": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8159": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8160": 78,
+    "https://2e.aonprd.com/Feats.aspx?ID=8161": 79,
+    "https://2e.aonprd.com/Feats.aspx?ID=8162": 79,
+    "https://2e.aonprd.com/Feats.aspx?ID=8163": 79,
+    "https://2e.aonprd.com/Feats.aspx?ID=8164": 79,
+    "https://2e.aonprd.com/Feats.aspx?ID=8165": 79,
+    "https://2e.aonprd.com/Feats.aspx?ID=8166": 80,
+    "https://2e.aonprd.com/Feats.aspx?ID=8167": 81,
+    "https://2e.aonprd.com/Feats.aspx?ID=8168": 81,
+    "https://2e.aonprd.com/Feats.aspx?ID=8169": 81,
+    "https://2e.aonprd.com/Feats.aspx?ID=8170": 82,
+    "https://2e.aonprd.com/Feats.aspx?ID=8171": 82,
+    "https://2e.aonprd.com/Feats.aspx?ID=8172": 82,
+    "https://2e.aonprd.com/Feats.aspx?ID=8173": 82,
+    "https://2e.aonprd.com/Feats.aspx?ID=8174": 82,
+    "https://2e.aonprd.com/Feats.aspx?ID=8175": 83,
+    "https://2e.aonprd.com/Feats.aspx?ID=8176": 83,
+    "https://2e.aonprd.com/Feats.aspx?ID=8177": 83,
+    "https://2e.aonprd.com/Feats.aspx?ID=8178": 84,
+    "https://2e.aonprd.com/Feats.aspx?ID=8179": 85,
+    "https://2e.aonprd.com/Feats.aspx?ID=8180": 85,
+    "https://2e.aonprd.com/Feats.aspx?ID=8181": 85,
+    "https://2e.aonprd.com/Feats.aspx?ID=8182": 86,
+    "https://2e.aonprd.com/Feats.aspx?ID=8183": 86,
+    "https://2e.aonprd.com/Feats.aspx?ID=8184": 86,
+    "https://2e.aonprd.com/Feats.aspx?ID=8185": 86,
+    "https://2e.aonprd.com/Feats.aspx?ID=8186": 87,
+    "https://2e.aonprd.com/Feats.aspx?ID=8187": 87,
+    "https://2e.aonprd.com/Feats.aspx?ID=8188": 87,
+    "https://2e.aonprd.com/Feats.aspx?ID=8189": 87,
+    "https://2e.aonprd.com/Hazards.aspx?ID=620": 20,
+    "https://2e.aonprd.com/Hazards.aspx?ID=621": 20,
+    "https://2e.aonprd.com/Hazards.aspx?ID=622": 50,
+    "https://2e.aonprd.com/Hazards.aspx?ID=623": 57,
+    "https://2e.aonprd.com/Hazards.aspx?ID=624": 60,
+    "https://2e.aonprd.com/MonsterFamilies.aspx?ID=668": 90,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4264": 88,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4265": 89,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4266": 17,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4267": 19,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4268": 35,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4269": 42,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4270": 56,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4273": 49,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4274": 22,
+    "https://2e.aonprd.com/Monsters.aspx?ID=4275": 90,
+    "https://2e.aonprd.com/MythicRituals.aspx?ID=221": 71,
+    "https://2e.aonprd.com/NPCs.aspx?ID=4272": 93
+  },
+  "entries": [
+    {
+      "type": "Action",
+      "name": "(manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3512"
+    },
+    {
+      "type": "Action",
+      "name": "(manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3513"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate, manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3514"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3515"
+    },
+    {
+      "type": "Action",
+      "name": "Cast a Spell",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3521"
+    },
+    {
+      "type": "Action",
+      "name": "(concentration)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3523"
+    },
+    {
+      "type": "Action",
+      "name": "(concentration)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3524"
+    },
+    {
+      "type": "Action",
+      "name": "(spellshape)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3525"
+    },
+    {
+      "type": "Action",
+      "name": "Runelord's Response",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3526"
+    },
+    {
+      "type": "Action",
+      "name": "Draw From the Pages",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3527"
+    },
+    {
+      "type": "Action",
+      "name": "Call to Hand",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3528"
+    },
+    {
+      "type": "Action",
+      "name": "Flash of Memory",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3529"
+    },
+    {
+      "type": "Action",
+      "name": "Share Death's Promises",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3530"
+    },
+    {
+      "type": "Action",
+      "name": "Sidestep Through Time",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3531"
+    },
+    {
+      "type": "Action",
+      "name": "Instant Recovery",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3532"
+    },
+    {
+      "type": "Action",
+      "name": "Restore the Moment",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3533"
+    },
+    {
+      "type": "Action",
+      "name": "Call Warshard Weapon",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3534"
+    },
+    {
+      "type": "Action",
+      "name": "Weaponsight",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3535"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate, mythic, prediction)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3536"
+    },
+    {
+      "type": "Creature Family",
+      "name": "Risen Runelord",
+      "url": "https://2e.aonprd.com/MonsterFamilies.aspx?ID=668"
+    },
+    {
+      "type": "Creature",
+      "name": "Eron Of Jandelay",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4264"
+    },
+    {
+      "type": "Creature",
+      "name": "Natbakh",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4265"
+    },
+    {
+      "type": "Creature",
+      "name": "Greedspawn Soldier",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4266"
+    },
+    {
+      "type": "Creature",
+      "name": "Trinity Initiate",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4267"
+    },
+    {
+      "type": "Creature",
+      "name": "Pyroclastic Mukradi",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4268"
+    },
+    {
+      "type": "Creature",
+      "name": "Kandirvek",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4269"
+    },
+    {
+      "type": "Creature",
+      "name": "Pridespawn Sentinel",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4270"
+    },
+    {
+      "type": "Creature",
+      "name": "Risen Runelord",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4271"
+    },
+    {
+      "type": "Creature",
+      "name": "Gavergash",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4273"
+    },
+    {
+      "type": "Creature",
+      "name": "Vesinra",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4274"
+    },
+    {
+      "type": "Creature",
+      "name": "Risen Runelord",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=4275"
+    },
+    {
+      "type": "Ritual",
+      "name": "Raise Runelord",
+      "url": "https://2e.aonprd.com/MythicRituals.aspx?ID=221"
+    },
+    {
+      "type": "Creature",
+      "name": "Ayavah",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=4272"
+    },
+    {
+      "type": "Source",
+      "name": "Pathfinder #219: Lord of the Trinity Star",
+      "url": "https://2e.aonprd.com/Sources.aspx?ID=283"
+    }
+  ]
+}

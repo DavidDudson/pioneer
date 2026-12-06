@@ -1,11 +1,13 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Select } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { id, openSheet, present } from '../../testing/sheet-page-harness';
 import type { OpenSheet } from '../../testing/sheet-page-harness';
+import { openConfiguration } from '../../testing/sheet-tabs-testing';
 
 const core = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e01',
@@ -15,6 +17,7 @@ const core = {
   requiredBy: [],
   removable: false,
 };
+
 const feats = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e02',
   title: 'Amiri’s Feats',
@@ -23,6 +26,7 @@ const feats = {
   requiredBy: [],
   removable: true,
 };
+
 const spells = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e03',
   title: 'Amiri’s Spells',
@@ -31,6 +35,7 @@ const spells = {
   requiredBy: ['Amiri’s Feats'],
   removable: false,
 };
+
 const items = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e04',
   title: 'Amiri’s Items',
@@ -38,6 +43,7 @@ const items = {
   official: false,
   private: false,
 };
+
 const secret = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e05',
   title: 'Amiri’s Secrets',
@@ -46,35 +52,47 @@ const secret = {
   private: true,
 };
 
-interface PacksJson {
+interface PacksJson extends JsonObject {
   readonly decidedBy: 'character' | 'campaign';
   readonly campaign?: string;
   readonly manageable: boolean;
-  readonly enabled: readonly object[];
-  readonly candidates: readonly object[];
+  readonly enabled: ReadonlyArray<JsonObject>;
+  readonly candidates: ReadonlyArray<JsonObject>;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
-/** Opens the Plan tab, answering the character's packs with `packs`. */
+/** Opens the configuration drawer, answering the character's packs with `packs`. */
 async function open(packs: PacksJson): Promise<OpenSheet> {
   const sheet = await openSheet(undefined, { characterPacks: packs });
+  await openConfiguration(sheet.root);
   await vi.waitFor(() => {
     expect(sheet.root.textContent).toContain('Player Core');
   });
+
   return sheet;
 }
 
 /** The pack picker's control. */
-function picker({ harness }: OpenSheet): Select<string> {
+function picker({ harness }: OpenSheet): Picker<string, object> {
   const host = harness.fixture.debugElement.query(By.css('pio-sheet-pack-picker'));
-  return host.query(By.directive(Select)).componentInstance as Select<string>;
+
+  // SAFETY: the matched directive is the Picker the pack picker renders; componentInstance is typed any.
+  return host.query(By.directive(Picker)).componentInstance as Picker<string, object>;
 }
 
-/** Picks `packId` in the picker, the way choosing it from the overlay listbox would. */
+/** The label of the first pack the picker offers. */
+function labelOf(sheet: OpenSheet): string | undefined {
+  const control = picker(sheet);
+  const [first] = control.rows();
+
+  return first === undefined ? undefined : control.rowLabel()(first);
+}
+
+/** Picks `packId` in the picker, as pressing its row would. */
 function pick(sheet: OpenSheet, packId: string): void {
   picker(sheet).value.set(packId);
   sheet.harness.detectChanges();
@@ -88,6 +106,7 @@ describe('SheetPacks', () => {
       enabled: [core, feats, spells],
       candidates: [],
     });
+
     expect(root.textContent).toContain('Always on');
     expect(root.textContent).toContain('Needed by Amiri’s Feats');
     expect(buttons(root, 'Disable')).toHaveLength(1);
@@ -101,6 +120,7 @@ describe('SheetPacks', () => {
       enabled: [core, { ...feats, removable: false }],
       candidates: [],
     });
+
     expect(root.textContent).toContain('Abomination Vaults decides which packs this character uses.');
     expect(buttons(root, 'Disable')).toHaveLength(0);
     expect(buttons(root, 'Enable pack')).toHaveLength(0);
@@ -113,6 +133,7 @@ describe('SheetPacks', () => {
       enabled: [core],
       candidates: [items, secret],
     });
+
     const http = TestBed.inject(HttpTestingController);
     const { root } = sheet;
 
@@ -134,15 +155,15 @@ describe('SheetPacks', () => {
     });
     expect(
       picker(sheet)
-        .options()
-        .map((option) => option.value),
+        .rows()
+        .map((row) => picker(sheet).rowValue()(row)),
     ).toStrictEqual([secret.packId]);
     expect(picker(sheet).value()).toBe('');
   });
 
   it('marks a private pack in the picker', async () => {
     const sheet = await open({ decidedBy: 'character', manageable: true, enabled: [core], candidates: [secret] });
-    expect(picker(sheet).options()[0]?.label).toBe('Amiri’s Secrets (private)');
+    expect(labelOf(sheet)).toBe('Amiri’s Secrets (private)');
   });
 
   it('says why a pack that cannot be used was refused', async () => {
@@ -195,8 +216,8 @@ describe('SheetPacks', () => {
     expect(root.ownerDocument.activeElement).toBe(button);
     expect(
       picker(sheet)
-        .options()
-        .map((option) => option.value),
+        .rows()
+        .map((row) => picker(sheet).rowValue()(row)),
     ).toStrictEqual([feats.packId]);
   });
 
@@ -207,6 +228,7 @@ describe('SheetPacks', () => {
       enabled: [core, { ...spells, removable: true }],
       candidates: [],
     });
+
     const http = TestBed.inject(HttpTestingController);
 
     present(buttons(sheet.root, 'Disable')[0]).click();

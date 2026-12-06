@@ -260,6 +260,111 @@
       "when": 1792236168986,
       "tag": "0036_campaign_item_approvals",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1792238140485,
+      "tag": "0037_campaign_key_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1792324118889,
+      "tag": "0038_campaign_item_approvals_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1793053072965,
+      "tag": "0039_campaign_item_transfers",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1793083786948,
+      "tag": "0040_campaign_coin_transfers",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1793435512551,
+      "tag": "0041_user_preference_fonts",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1793490989065,
+      "tag": "0042_campaign_party_stashes",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1793969469129,
+      "tag": "0043_character_item_acknowledgements",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1794643965547,
+      "tag": "0044_character_list_filters",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1794749943704,
+      "tag": "0045_character_companions",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1795653034853,
+      "tag": "0046_companion_live_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1795834488030,
+      "tag": "0047_user_table_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1795867075730,
+      "tag": "0048_archive_content_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1795900000000,
+      "tag": "0049_content_entry_texts_locales",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1795925253081,
+      "tag": "0050_content_entry_facets",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1795958188280,
+      "tag": "0051_character_list_sort_indexes",
+      "breakpoints": true
     }
   ]
 }

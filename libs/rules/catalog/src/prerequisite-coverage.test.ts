@@ -1,15 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentEntry, contentId, ContentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import type { JsonObject, JsonValue } from '@pioneer/rules/sdk/testing';
 
 import { prerequisiteCoverage } from './prerequisite-coverage';
 
 const PACK = 'player-core';
-const prose = (words: string): unknown[] => [{ type: 'paragraph', content: [{ type: 'text', text: words }] }];
+const prose = (words: string): Array<JsonValue> => [{ type: 'paragraph', content: [{ type: 'text', text: words }] }];
 
 /** A Player Core feat with `data` beyond its category. */
-function feat(name: string, data: object = {}): ContentEntry {
+function feat(name: string, data: JsonObject = {}): ContentEntry {
   const slug = `feat:${name}`;
+
   return ContentEntry.parse({
     id: contentId(PackId.parse(PACK), EntrySlug.parse(slug)),
     pack: PACK,
@@ -30,16 +32,18 @@ describe('prerequisite coverage', () => {
   test('counts feats with prerequisites and lists those without a predicate', () => {
     const entries = [
       feat('shield-warden', { prerequisites: prose('Shield Block'), prerequisitePredicate: ['feat:shield-block'] }),
-      feat('mature-companion', { prerequisites: prose('an animal companion') }),
-      feat('acrobat', { prerequisites: prose('a familiar') }),
+      feat('mature-companion', {
+        prerequisites: prose('an animal companion'),
+        prerequisitePredicate: ['self:companion:animal-companion'],
+      }),
+      feat('follower', { prerequisites: prose('a construct companion') }),
+      feat('acrobat', { prerequisites: prose('a familiar'), prerequisitePredicate: ['self:companion:familiar'] }),
       feat('toughness'),
     ];
 
     expect(prerequisiteCoverage(entries)).toStrictEqual({
-      withPrerequisites: 3,
-      withoutPredicate: ['player-core/feat:acrobat', 'player-core/feat:mature-companion'].map((key) =>
-        ContentKey.parse(key),
-      ),
+      withPrerequisites: 4,
+      withoutPredicate: [ContentKey.parse('player-core/feat:follower')],
     });
   });
 

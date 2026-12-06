@@ -1,19 +1,53 @@
 <fr-stack gap="lg">
-  <fr-section-index [label]="'character.sheet.sections' | transloco">
-    @for (section of sectionOrder; track section.anchor) {
-      <fr-section-link [anchor]="section.anchor">{{ section.headingKey | transloco }}</fr-section-link>
-    }
-  </fr-section-index>
+  <pio-sheet-section-tabs [sections]="sectionOrder" />
 
-  <fr-section [anchor]="sections.rest.anchor" [heading]="sections.rest.headingKey | transloco">
-    <pio-sheet-rest />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.rest.anchor"
+    [anchor]="sections.rest.anchor"
+    [heading]="sections.rest.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-rest />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.actions.anchor" [heading]="sections.actions.headingKey | transloco">
-    <pio-sheet-actions [mode]="Mode" />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.actions.anchor"
+    [anchor]="sections.actions.anchor"
+    [heading]="sections.actions.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-actions [mode]="Mode" />
+    </ng-template>
   </fr-section>
 
-  <fr-section [anchor]="sections.downtime.anchor" [heading]="sections.downtime.headingKey | transloco">
-    <pio-shop />
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.income.anchor"
+    [anchor]="sections.income.anchor"
+    [heading]="sections.income.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-earn-income />
+    </ng-template>
+  </fr-section>
+
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.retraining.anchor"
+    [anchor]="sections.retraining.anchor"
+    [heading]="sections.retraining.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-retraining />
+    </ng-template>
+  </fr-section>
+
+  <fr-section
+    [concealed]="shown()?.anchor !== sections.downtime.anchor"
+    [anchor]="sections.downtime.anchor"
+    [heading]="sections.downtime.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-shop />
+    </ng-template>
   </fr-section>
 </fr-stack>

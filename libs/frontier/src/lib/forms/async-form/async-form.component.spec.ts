@@ -15,21 +15,24 @@ interface Model {
 
 async function render(
   name: string,
-  action: (value: Model) => Promise<unknown>,
-): Promise<ComponentFixture<AsyncForm<Model>>> {
+  action: (value: Model) => Promise<undefined>,
+): Promise<ComponentFixture<AsyncForm<Model, undefined>>> {
   TestBed.configureTestingModule({
     providers: [provideTanStackQuery(new QueryClient()), ...provideFrontierI18nTesting()],
   });
+
   const tree = TestBed.runInInjectionContext(() =>
     form(signal<Model>({ name }), (path) => {
       required(path.name);
     }),
   );
-  const fixture = TestBed.createComponent<AsyncForm<Model>>(AsyncForm);
+
+  const fixture = TestBed.createComponent<AsyncForm<Model, undefined>>(AsyncForm);
   fixture.componentRef.setInput('form', tree);
   fixture.componentRef.setInput('action', action);
   fixture.componentRef.setInput('describeError', () => 'Could not create');
   TestBed.tick();
+
   return fixture;
 }
 
@@ -74,6 +77,7 @@ describe(AsyncForm, () => {
   ])('Mod+Enter submits through the submit button, unless it is disabled ($disabled)', async ({ disabled, runs }) => {
     const action = vi.fn<(value: Model) => Promise<undefined>>(async () => undefined);
     const fixture = await render('Valeros', action);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     const element = (fixture.nativeElement as HTMLElement).querySelector('form');
     const submit = document.createElement('button');
     submit.type = 'submit';
@@ -83,6 +87,7 @@ describe(AsyncForm, () => {
     for (const modifier of [{ ctrlKey: true }, { metaKey: true }]) {
       submit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, ...modifier }));
     }
+
     await settle();
 
     expect(action).toHaveBeenCalledTimes(runs);

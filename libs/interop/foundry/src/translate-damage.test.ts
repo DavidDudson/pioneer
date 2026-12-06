@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: 'Hunter’s Edge' } });
 }
 
@@ -24,7 +25,9 @@ describe('DamageDice from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         category: 'precision',
         diceNumber: 1,
@@ -44,7 +47,9 @@ describe('DamageDice from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         diceNumber: 'ternary(gte(@level, 18), 2, 1)',
         key: RuleElementKey.DamageDice,
@@ -60,6 +65,7 @@ describe('DamageDice from Foundry', () => {
       predicate: ['dazing-blow'],
       selector: 'strike-damage',
     });
+
     const critical = translated({
       critical: true,
       damageType: 'bleed',
@@ -71,7 +77,9 @@ describe('DamageDice from Foundry', () => {
     });
 
     expect(override.untranslated).toEqual([]);
-    expect(critical.rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(critical.rules as ReadonlyArray<unknown>).toEqual([
       {
         critical: true,
         damageType: 'bleed',
@@ -91,6 +99,7 @@ describe('DamageDice from Foundry', () => {
       key: RuleElementKey.DamageDice,
       selector: '{item|id}-damage',
     });
+
     const picked = translated({
       damageType: '{item|flags.system.rulesSelections.element}',
       diceNumber: 1,
@@ -114,6 +123,7 @@ describe('DamageAlteration from Foundry', () => {
       slug: 'strategic-strike',
       value: 2,
     });
+
     const type = translated({
       key: RuleElementKey.DamageAlteration,
       mode: 'override',
@@ -123,7 +133,9 @@ describe('DamageAlteration from Foundry', () => {
     });
 
     expect([number, type].map(({ untranslated }) => untranslated)).toEqual([[], []]);
-    expect(number.rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(number.rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.DamageAlteration,
         mode: 'add',

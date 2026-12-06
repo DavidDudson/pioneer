@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentEntryFile, ContentKind, ContentRegistry, spellEffectId } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';
@@ -9,7 +9,7 @@ import { contentCatalog } from './index';
  * Every id the TypeScript packs had when they moved to `content/packs` (#323), as kind-prefixed slugs (ADR-0034)
  * renamed them. Ids are stored on characters, so a pack edit that changes one is a data migration, not a JSON change.
  */
-const PINNED_IDS: Readonly<Record<string, string>> = {
+const PINNED_IDS = {
   'core-rules/statistic:acrobatics': 'a6e7e63b-84e0-54eb-90db-dad5349cc11a',
   'core-rules/statistic:arcana': 'a696ec98-9f99-54e7-b01f-8492aeda31e3',
   'core-rules/statistic:armor-class': '7737d8ba-61d5-58d1-9215-46987c2bb483',
@@ -27,7 +27,13 @@ const PINNED_IDS: Readonly<Record<string, string>> = {
   'core-rules/statistic:occultism': 'be4749d6-c4e0-5f2d-8282-5966cc2cbc94',
   'core-rules/statistic:perception': 'd7d3a54b-f54a-5756-8341-4ad40b1444ba',
   'core-rules/statistic:performance': '23d62123-d33e-5440-be8b-c957a6f06f37',
+  'core-rules/variant-rule:ancestry-paragon': 'b30267e7-46ef-5fcf-a2b9-852dea283b88',
+  'core-rules/variant-rule:automatic-bonus-progression': '177bfa5d-9553-593c-9264-f4fddf67ca0c',
   'core-rules/variant-rule:dual-class': 'c46b73e0-50a1-523c-a265-c4037861c84e',
+  'core-rules/variant-rule:free-archetype': 'e3987b2d-66c3-5fc9-a208-c77d07fbe9ef',
+  'core-rules/variant-rule:gradual-attribute-boosts': 'f9a5a07d-df42-57fc-bbd1-601eed4d325c',
+  'core-rules/variant-rule:no-dedication-lock': '740e30fe-b997-5430-9a5b-6eab94136a61',
+  'core-rules/variant-rule:no-encumbrance': 'b2da3134-7585-5535-b150-e2fbfad7c68a',
   'core-rules/variant-rule:proficiency-without-level': 'a8e09e01-8dbe-5055-920b-453ebd93493d',
   'core-rules/statistic:reflex': '1e0faae5-d668-5df4-ae46-9612aa44a84d',
   'core-rules/statistic:religion': '958254ce-39e2-5550-93b4-751248304054',
@@ -51,48 +57,82 @@ const PINNED_IDS: Readonly<Record<string, string>> = {
 async function registryIds(): Promise<Record<string, string>> {
   const registry = new ContentRegistry();
   await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
+
   const entries = [
     ...registry.ancestries(),
     ...registry.creatures(),
     ...registry.statistics(),
     ...registry.variantRules(),
   ];
+
   return Object.fromEntries(entries.map((entry) => [entry.key, entry.id]));
 }
 
 /** The ancestries and the language and sense entries they name, read from their JSON files. */
-async function ancestryAndReferenceEntries(): Promise<readonly ContentEntry[]> {
+async function ancestryAndReferenceEntries(): Promise<ReadonlyArray<ContentEntry>> {
   const files = await Promise.all([
     import('@pioneer/content/packs/player-core/ancestry.json'),
     import('@pioneer/content/packs/core-rules/language.json'),
     import('@pioneer/content/packs/core-rules/sense.json'),
   ]);
+
   return files.flatMap((file) => ContentEntryFile.parse(file.default));
 }
 
-function idsOf(entries: readonly ContentEntry[], kind: ContentKind): readonly ContentId[] {
-  return entries.filter((entry) => entry.kind === kind).map((entry) => entry.id);
+function idsOf(entries: ReadonlyArray<ContentEntry>, kind: ContentKind): ReadonlyArray<ContentId> {
+  return entries
+    .values()
+    .filter((entry) => entry.kind === kind)
+    .map((entry) => entry.id)
+    .toArray();
 }
 
 interface AncestryReferences {
-  readonly languages: readonly ContentId[];
-  readonly senses: readonly ContentId[];
+  readonly languages: ReadonlyArray<ContentId>;
+  readonly senses: ReadonlyArray<ContentId>;
 }
 
 /** The language and sense entries the pack's ancestries name. */
-function ancestryReferences(entries: readonly ContentEntry[]): AncestryReferences {
+function ancestryReferences(entries: ReadonlyArray<ContentEntry>): AncestryReferences {
   const ancestries = entries.flatMap((entry) => (entry.kind === ContentKind.Ancestry ? [entry.data] : []));
+
   return {
     languages: ancestries.flatMap((data) => [...data.languages, ...data.additionalLanguages.options]),
     senses: ancestries.flatMap((data) => (data.vision === undefined ? [] : [data.vision])),
   };
 }
 
+/** The spells and effects of the player-core pack, read from their JSON files. */
+async function spellAndEffectEntries(): Promise<ReadonlyArray<ContentEntry>> {
+  const files = await Promise.all([
+    import('@pioneer/content/packs/player-core/spell.json'),
+    import('@pioneer/content/packs/player-core/effect.json'),
+  ]);
+
+  return files.flatMap((file) => ContentEntryFile.parse(file.default));
+}
+
+/** The effect ids the pack's spells list. */
+function spellEffects(entries: ReadonlyArray<ContentEntry>): ReadonlyArray<ContentId> {
+  return entries.flatMap((entry) =>
+    entry.kind === ContentKind.Spell ? (entry.data.effects ?? []).map((listed) => spellEffectId(listed)) : [],
+  );
+}
+
 describe('content packs', () => {
+  test('every effect a spell lists is an effect entry of the pack', async () => {
+    const entries = await spellAndEffectEntries();
+    const effects = new Set(idsOf(entries, ContentKind.Effect));
+    const listed = spellEffects(entries);
+    expect(listed.length).toBeGreaterThan(0);
+    expect(listed.filter((id) => !effects.has(id))).toStrictEqual([]);
+  });
+
+  // Loading every pack takes about 7 s on a busy CI runner, past bun's 5 s default.
   test('every pinned id is unchanged', async () => {
     const ids = await registryIds();
     expect(ids).toMatchObject(PINNED_IDS);
-  });
+  }, 30_000);
 
   test('every language and vision an ancestry names is a core rules entry of that kind', async () => {
     const entries = await ancestryAndReferenceEntries();

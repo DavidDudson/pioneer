@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=556"
       }
     ],
     "description": [
@@ -70,7 +72,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=557"
       }
     ],
     "description": [

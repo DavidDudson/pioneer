@@ -6,7 +6,9 @@ import type { FormulaNumber, ReferencePath, TextPosition } from './units';
 
 /** The four arithmetic operators, all left-associative; `*` and `/` bind tighter than `+` and `-`. */
 export const BinaryOperator = { Add: '+', Subtract: '-', Multiply: '*', Divide: '/' } as const;
+
 export type BinaryOperator = ValueOf<typeof BinaryOperator>;
+
 export const BinaryOperatorSchema = z.enum(BinaryOperator);
 
 export const NodeKind = {
@@ -16,6 +18,7 @@ export const NodeKind = {
   Binary: 'binary',
   Call: 'call',
 } as const;
+
 export type NodeKind = ValueOf<typeof NodeKind>;
 
 /** Every node knows where it starts in the text, so later errors (unknown reference, divide by zero) can point at it. */
@@ -52,7 +55,7 @@ export interface BinaryNode extends NodeBase {
 export interface CallNode extends NodeBase {
   readonly kind: typeof NodeKind.Call;
   readonly name: FormulaFunction;
-  readonly args: readonly FormulaNode[];
+  readonly args: ReadonlyArray<FormulaNode>;
 }
 
 /** A parsed formula. Parentheses are not kept: the tree's shape is the grouping. */

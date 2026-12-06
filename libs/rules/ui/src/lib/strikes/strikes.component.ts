@@ -1,54 +1,40 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { EmptyState, List, ListItem, LocaleFormat, Skeleton, Text } from '@pioneer/frontier';
+import {
+  EmptyState,
+  EmptyStateTitle,
+  injectTranslate,
+  List,
+  ListItem,
+  LocaleFormat,
+  Skeleton,
+  Text,
+} from '@pioneer/frontier';
 import { NoteRoll } from '@pioneer/rules/engine';
-import type { ExtraDice, Strike, StrikeDamage, StatisticResult, WeaponInputs } from '@pioneer/rules/engine';
-import { StatisticKind } from '@pioneer/rules/sdk';
+import type { CriticalWeakness, StatisticResult, Strike, StrikeDamage, WeaponInputs } from '@pioneer/rules/engine';
+import { OriginHopKind, StatisticKind } from '@pioneer/rules/sdk';
 import type { ContentId, Slug } from '@pioneer/rules/sdk';
-import { filter, merge } from 'rxjs';
 
-import type { UsableLine } from '../actions/action-user';
-import { SIGNED, numberStyle } from '../breakdown/number-style';
+import { numberStyle, SIGNED } from '../breakdown/number-style';
 import { NO_ORIGIN_NAMES } from '../origin-chain/origin-names';
 import type { OriginNames } from '../origin-chain/origin-names';
-import type { Chip } from '../picker-cells/chip-list/chip-list.component';
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';
-import { conditionalLineText, conditionalLines } from '../statistics/conditional-lines';
+import { conditionalLines, conditionalLineText } from '../statistics/conditional-lines';
 import type { ConditionToggle } from '../statistics/statistic-conditions/statistic-conditions.component';
 import { STATISTIC_ROLLER } from '../statistics/statistic-roller';
 import { StatisticsMessage } from '../statistics/statistics-messages';
-import type { StatisticSituations } from '../statistics/statistics.component';
+import type { NamedStrike, StrikeSituations, StrikesShield } from './named-strike';
+import { criticalEffectText, criticalRangeText, extraDiceText, reachText } from './strike-extras';
 import type { ShownNote } from './strike-notes.component';
 import { StrikeRow } from './strike-row.component';
 import type { ShownAttack, ShownStrike } from './strike-row.component';
-import { DAMAGE_CATEGORY_MESSAGES, NOTE_DEGREE_MESSAGES, StrikesMessage } from './strikes-messages';
+import { NOTE_DEGREE_MESSAGES, StrikesMessage } from './strikes-messages';
+
+export type { NamedStrike, StrikeOffer, StrikeSituations, StrikesShield } from './named-strike';
 
 /** Slugs as words: `cold-iron` as "cold iron", joined by commas. */
-function wordsOf(slugs: readonly Slug[]): string {
+function wordsOf(slugs: ReadonlyArray<Slug>): string {
   return slugs.map((slug) => slug.replaceAll('-', ' ')).join(', ');
-}
-
-/** A Strike to list: what to call it, and what the engine derived for it. */
-export interface NamedStrike {
-  readonly name: string;
-  /** A message key naming it instead, for one no content names (a fist's Strike). */
-  readonly nameKey?: string | undefined;
-  /** Its traits by name. */
-  readonly traits: readonly string[];
-  readonly strike: Strike;
-  /** The situations a roll of its attack can claim, when the page lets the player claim them. */
-  readonly situations?: StatisticSituations | undefined;
-  /** What using the Strike spends, when the page lets it be used: its weapon, one action, and what the turn can pay. */
-  readonly use?: UsableLine | undefined;
-}
-
-/** A shield held beside the Strikes: its name and the numbers that matter when it blocks. */
-export interface StrikesShield {
-  readonly name: string;
-  readonly hardness: number;
-  readonly hitPoints: number;
-  readonly brokenThreshold: number;
 }
 
 /** Rows of placeholders while the Strikes load. */
@@ -69,19 +55,21 @@ const LOADING_ROWS = 2;
  */
 @Component({
   selector: 'pio-strikes',
-  imports: [EmptyState, List, ListItem, Skeleton, StrikeRow, Text, TranslocoPipe],
+  imports: [EmptyState, EmptyStateTitle, List, ListItem, Skeleton, StrikeRow, Text, TranslocoPipe],
   templateUrl: './strikes.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StrikesView {
   /** Undefined while loading: the list then shows placeholder rows. */
-  public readonly strikes = input.required<readonly NamedStrike[] | undefined>();
+  public readonly strikes = input.required<ReadonlyArray<NamedStrike> | undefined>();
   /** Display names of the entries the breakdown lines come from. */
   public readonly entryNames = input<ReadonlyMap<ContentId, string>>(new Map());
   /** Names for what the breakdown lines' origin chains refer to beyond entries. */
   public readonly originNames = input<OriginNames>(NO_ORIGIN_NAMES);
   /** The shields held, each listed with its Hardness, Hit Points and Broken Threshold. */
-  public readonly shields = input<readonly StrikesShield[]>([]);
+  public readonly shields = input<ReadonlyArray<StrikesShield>>([]);
+  /** The names of the weapon Strikes a form replaces, said beneath the list; none out of form. */
+  public readonly suppressed = input<ReadonlyArray<string>>([]);
   /** The attacks made this turn, which mark the step of the multiple attack penalty the next one takes; undefined when no turn counts them. */
   public readonly attacksMade = input<number | undefined>(undefined);
 
@@ -92,26 +80,30 @@ export class StrikesView {
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
   /** Ticks when the locale changes or a message scope finishes loading. */
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
-  protected readonly shown = computed((): readonly ShownStrike[] | undefined => {
+  protected readonly shown = computed((): ReadonlyArray<ShownStrike> | undefined => {
     this.#messages();
     this.#format.locale();
+
     const words = {
       i18n: this.#i18n,
       format: this.#format,
       names: { entries: this.entryNames(), items: this.originNames().items },
     };
+
     const claims = this.#roller?.claim !== undefined;
-    return this.strikes()?.map(({ name, nameKey, traits, strike, situations, use }): ShownStrike => {
+
+    return this.strikes()?.map(({ name, nameKey, traits, strike, situations, damageSituations, use }): ShownStrike => {
       const bonus = strike.damage?.bonus;
       const offered = claims ? (situations?.offered ?? []) : [];
+
       return {
         key: strike.weapon.slug,
+        entry: strike.weapon.origin.hops[0]?.kind === OriginHopKind.Inventory ? strike.weapon.origin.entry : undefined,
         use,
         name: nameKey === undefined ? name : this.#i18n.translate(nameKey),
-        traits: traits.map((label): Chip => ({ label })),
+        traits,
         attack: this.#attack(strike.attack),
         attacks: this.#attacks(strike),
         next: this.#next(strike),
@@ -131,6 +123,7 @@ export class StrikesView {
           on: situations?.claimed.has(line.modifier.id) === true,
         })),
         damageConditions: bonus?.ok === true ? conditionalLines(bonus, words) : [],
+        damageToggles: claims ? this.#damageToggles(damageSituations) : [],
         penalty: this.#i18n.translate(StrikesMessage.MultipleAttackPenalty, {
           second: this.#format.number(strike.map.second, SIGNED),
           third: this.#format.number(strike.map.third, SIGNED),
@@ -139,12 +132,23 @@ export class StrikesView {
     });
   });
 
+  /** The rule elements that would change a Strike's damage, worded as toggles to claim for its next roll. */
+  #damageToggles(situations: StrikeSituations | undefined): ReadonlyArray<ConditionToggle> {
+    return (situations?.offered ?? []).map(({ id, entry }): ConditionToggle => ({
+      id,
+      text: this.#i18n.translate(StrikesMessage.DamageCondition, { name: this.entryNames().get(entry) ?? entry }),
+      on: situations?.claimed.has(id) === true,
+    }));
+  }
+
   /** "Attack +9 / +4 / -1": the attack modifier at each step of the multiple attack penalty; none without a total. */
   #attacks({ attack, map }: Strike): string | undefined {
     if (attack?.ok !== true) {
       return undefined;
     }
+
     const style = numberStyle(StatisticKind.Check);
+
     return this.#i18n.translate(StrikesMessage.Attacks, {
       first: this.#format.number(attack.total, style),
       second: this.#format.number(attack.total + map.second, style),
@@ -155,49 +159,70 @@ export class StrikesView {
   /** "Next attack: +4": the modifier at the step after the attacks made, the third step for any later one. */
   #next({ attack, map }: Strike): string | undefined {
     const made = this.attacksMade();
+
     if (attack?.ok !== true || made === undefined) {
       return undefined;
     }
+
     const penalty = [0, map.second, map.third][Math.min(made, 2)] ?? 0;
+
     return this.#i18n.translate(StrikesMessage.NextAttack, {
       modifier: this.#format.number(attack.total + penalty, numberStyle(StatisticKind.Check)),
     });
   }
 
-  /** "Steel Shield: Hardness 5, HP 20, Broken Threshold 10". */
-  protected readonly shownShields = computed((): readonly string[] =>
-    this.shields().map((shield) =>
-      this.#i18n.translate(StrikesMessage.Shield, {
+  /**
+   * The captions beneath the list: "Replaced by your form: Longsword, Dagger. The base sheet lists them." when a form
+   * replaces weapon Strikes, then "Steel Shield: Hardness 5, HP 20, Broken Threshold 10" for each shield.
+   */
+  protected readonly captions = computed((): ReadonlyArray<string> => {
+    this.#messages();
+    const names = this.suppressed();
+
+    const replaced =
+      names.length === 0 ? [] : [this.#i18n.translate(StrikesMessage.Suppressed, { names: names.join(', ') })];
+
+    const shields = this.shields().map((shield) =>
+      this.#i18n.translate(shield.undamageable === true ? StrikesMessage.ShieldUndamageable : StrikesMessage.Shield, {
         name: shield.name,
         hardness: this.#format.number(shield.hardness),
         hitPoints: this.#format.number(shield.hitPoints),
         brokenThreshold: this.#format.number(shield.brokenThreshold),
       }),
-    ),
-  );
+    );
+
+    return [...replaced, ...shields];
+  });
 
   #attack(result: StatisticResult | undefined): ShownAttack {
     if (result === undefined) {
       return { ok: false, error: this.#i18n.translate(StatisticsMessage.None) };
     }
+
     if (!result.ok) {
       return { ok: false, error: this.#i18n.translate(result.error.key, result.error.params) };
     }
+
     const style = numberStyle(StatisticKind.Check);
+
     const unpinned =
       result.pinnedBy === undefined
         ? undefined
         : this.#i18n.translate(StatisticsMessage.Computed, { computed: this.#format.number(result.computed, style) });
+
     return { ok: true, total: this.#format.number(result.total, style), computed: unpinned, statistic: result };
   }
 
   /** "1d6 persistent fire"; undefined without persistent damage. */
   #persistent(damage: StrikeDamage | undefined): string | undefined {
     const persistent = damage?.persistent;
+
     if (persistent === undefined) {
       return undefined;
     }
+
     const type = this.#i18n.translate(DAMAGE_TYPE_MESSAGES[persistent.damageType]);
+
     return this.#i18n.translate(StrikesMessage.Persistent, { formula: persistent.formula, type });
   }
 
@@ -206,12 +231,14 @@ export class StrikesView {
     if (damage?.splash === undefined) {
       return undefined;
     }
+
     const type = this.#i18n.translate(DAMAGE_TYPE_MESSAGES[damage.damageType]);
+
     return this.#i18n.translate(StrikesMessage.Splash, { amount: this.#format.number(damage.splash), type });
   }
 
   /** "Made of cold iron" and "Property runes: flaming": what item alterations give the weapon; none when they give nothing. */
-  #made({ materials = [], propertyRunes = [] }: WeaponInputs): readonly (string | undefined)[] {
+  #made({ materials = [], propertyRunes = [] }: WeaponInputs): ReadonlyArray<string | undefined> {
     return [
       materials.length === 0
         ? undefined
@@ -223,8 +250,9 @@ export class StrikesView {
   }
 
   /** What a bomb or thrown consumable adds to its Strike: range increment, persistent and splash damage, stack size. */
-  #thrown({ weapon, damage }: Strike): readonly string[] {
+  #thrown({ weapon, damage }: Strike): ReadonlyArray<string> {
     const { range, quantity } = weapon;
+
     const lines = [
       ...this.#made(weapon),
       range === undefined
@@ -236,30 +264,46 @@ export class StrikesView {
         ? undefined
         : this.#i18n.translate(StrikesMessage.Quantity, { count: this.#format.number(quantity) }),
     ];
+
     return lines.filter((line): line is string => line !== undefined);
   }
 
-  /** "Plus 1d6 fire precision": one line per die a rule element adds to the damage. */
-  #extras({ damage }: Strike): readonly string[] {
-    return (damage?.extra ?? []).map((extra) => this.#extra(extra));
+  /** "Plus 1d6 fire precision" for each die a rule element adds to the damage, and "3 bludgeoning splash" for splash it adds. */
+  #extras({ damage, weaknesses, criticalEffects, criticalRange, weapon }: Strike): ReadonlyArray<string> {
+    const dice = (damage?.extra ?? []).map((extra) => extraDiceText(this.#i18n, extra));
+    const splash = (damage?.ruleSplash ?? []).map((each) => this.#amountOfType(StrikesMessage.Splash, each));
+    const weakness = weaknesses.map((each) => this.#amountOfType(StrikesMessage.CriticalWeakness, each));
+
+    const effects = criticalEffects.map((each) =>
+      criticalEffectText(this.#i18n, this.#nameOf(each.origin.entry), each),
+    );
+
+    const range =
+      criticalRange === undefined
+        ? []
+        : [criticalRangeText(this.#i18n, this.#nameOf(criticalRange.origin.entry), criticalRange)];
+
+    const reach = weapon.reach === undefined ? [] : [reachText(this.#i18n, this.#format.number(weapon.reach))];
+
+    return [...dice, ...splash, ...weakness, ...effects, ...range, ...reach];
+  }
+
+  /** The display name of an entry, or its id while the names load. */
+  #nameOf(entry: ContentId): string {
+    return this.entryNames().get(entry) ?? entry;
+  }
+
+  /** A message of an amount of one damage type, such as a splash or a weakness: "1 fire splash". */
+  #amountOfType(key: string, { amount, damageType }: CriticalWeakness): string {
+    return this.#say(key, { amount: this.#format.number(amount), type: this.#say(DAMAGE_TYPE_MESSAGES[damageType]) });
   }
 
   #say(key: string, params?: Readonly<Record<string, string | number>>): string {
     return this.#i18n.translate(key, params);
   }
 
-  #extra({ count, die, damageType, category, critical }: ExtraDice): string {
-    return this.#say(StrikesMessage.ExtraDice, {
-      dice: `${count}${die}`,
-      type: this.#say(DAMAGE_TYPE_MESSAGES[damageType]),
-      hasCategory: category === undefined ? 'no' : 'yes',
-      category: category === undefined ? '' : this.#say(DAMAGE_CATEGORY_MESSAGES[category]),
-      critical: critical ? 'yes' : 'no',
-    });
-  }
-
   /** The notes on one of the Strike's rolls, each with the degrees of success it shows on. */
-  #notes({ notes }: Strike, roll: NoteRoll): readonly ShownNote[] {
+  #notes({ notes }: Strike, roll: NoteRoll): ReadonlyArray<ShownNote> {
     return notes
       .filter((note) => note.roll === roll)
       .map(({ title, text, outcome }): ShownNote => ({
@@ -279,10 +323,12 @@ export class StrikesView {
     if (damage === undefined) {
       return this.#i18n.translate(StrikesMessage.NoDamage);
     }
+
     const dice = damage.die === undefined ? `${damage.dice}` : `${damage.dice}${damage.die}`;
     const flat = damage.bonus?.ok === true && damage.bonus.total !== 0 ? damage.bonus.total : undefined;
     const bonus = flat === undefined ? '' : this.#format.number(flat, SIGNED);
     const type = this.#i18n.translate(DAMAGE_TYPE_MESSAGES[damage.damageType]);
+
     return this.#i18n.translate(StrikesMessage.Damage, { roll: `${dice}${bonus}`, type });
   }
 }

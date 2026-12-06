@@ -1,6 +1,15 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { DescriptionItem, DescriptionList, EmptyState, HeadingLevel, Skeleton, Stack, Text } from '@pioneer/frontier';
+import {
+  DescriptionItem,
+  DescriptionList,
+  EmptyState,
+  EmptyStateTitle,
+  HeadingLevel,
+  Skeleton,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 
 import { ATTRIBUTE_MESSAGES } from '../attributes/attributes-messages';
 import { RichTextView } from '../rich-text/rich-text.component';
@@ -10,7 +19,7 @@ import { DEITY_DOMAIN_MESSAGES, DeityMessage, DIVINE_FONT_MESSAGES, sanctificati
 /** One term of the block and its values, each a message key or a name; none reads as "None". */
 interface DeityTerm {
   readonly term: string;
-  readonly values: readonly DeityValue[];
+  readonly values: ReadonlyArray<DeityValue>;
 }
 
 /** A value as a message key to translate, or a name to show as it is. */
@@ -33,7 +42,7 @@ const TERMS = [
 const keyed = (key: string): DeityValue => ({ key });
 const named = (name: string): DeityValue => ({ name });
 
-function termsOf(deity: DeityLine): readonly DeityTerm[] {
+function termsOf(deity: DeityLine): ReadonlyArray<DeityTerm> {
   return [
     { term: DeityMessage.Font, values: deity.fonts.map((font) => keyed(DIVINE_FONT_MESSAGES[font])) },
     {
@@ -68,7 +77,17 @@ function termsOf(deity: DeityLine): readonly DeityTerm[] {
  */
 @Component({
   selector: 'pio-deity',
-  imports: [DescriptionItem, DescriptionList, EmptyState, RichTextView, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [
+    DescriptionItem,
+    DescriptionList,
+    EmptyState,
+    EmptyStateTitle,
+    RichTextView,
+    Skeleton,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './deity.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -80,6 +99,7 @@ export class DeityView {
 
   protected readonly terms = computed(() => {
     const deity = this.deity();
+
     return deity === undefined ? [] : termsOf(deity);
   });
   protected readonly Message = DeityMessage;

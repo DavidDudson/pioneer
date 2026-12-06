@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentId, ContentKind, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { SkillTrainingSourceKind } from './skill-trained';
@@ -11,17 +12,23 @@ import { CharacterBuilder, playerCoreClasses, playerCoreClassId, skillFixtureId,
 import type { PlayerCoreClass, SkillFixture } from './testing';
 
 const ALL = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+
 const backgrounds = new ContentPackBuilder()
   .withId('skill-backgrounds')
   .withBackground('acolyte', [ALL], [{ key: 'Proficiency', selector: 'skill:religion', rank: 'trained' }])
   .withBackground('scribe', [ALL], [{ key: 'Proficiency', selector: 'skill:lore:scribing', rank: 'trained' }])
   .build();
+
 const acolyte = new ContentPackBuilder().withId('skill-backgrounds').idOf(ContentKind.Background, 'acolyte');
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 registry.register(skillFixtures());
+
 registry.register(backgrounds);
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 const KEY_ATTRIBUTE = 'boost:1:class:0';
@@ -36,13 +43,14 @@ function skill(name: SkillFixture): ContentId {
 
 /** A skill a trained skill slot can't offer, by id, with its sources. */
 interface TrainedRead {
-  readonly skill: ContentId;
-  readonly sources: readonly SkillTrainingSource[];
+  readonly skill: ChoiceValue;
+  readonly sources: ReadonlyArray<SkillTrainingSource>;
 }
 
-function trainedAt(builder: CharacterBuilder, slot: string): readonly TrainedRead[] {
+function trainedAt(builder: CharacterBuilder, slot: string): ReadonlyArray<TrainedRead> {
   const { document } = builder.build();
   const found = skillSlots(document, skillReads(document, content)).find((each) => each.key === slot);
+
   return (found?.trained ?? []).map(({ skill: each, sources }) => ({
     skill: each.id,
     sources,

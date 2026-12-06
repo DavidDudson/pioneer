@@ -3,15 +3,19 @@ import { describe, expect, test } from 'bun:test';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
 import {
   ActivationName,
+  Attribute,
   ContentId,
   FrequencyPeriod,
   HitPoints,
+  MagicTradition,
   RuleSlug,
-  Slug,
   SlotCount,
+  Slug,
+  SpellPreparation,
   SpellRank,
+  Uses,
 } from '@pioneer/rules/sdk';
-import type { Activation, Frequency, Uses } from '@pioneer/rules/sdk';
+import type { Activation, Frequency } from '@pioneer/rules/sdk';
 
 import {
   abilityUseKey,
@@ -24,15 +28,16 @@ import {
   overchargeUseKey,
   slotCountKey,
   slotMaxima,
+  UseCountdown,
   useMaxima,
 } from './counted-resources';
 import type { CountedMaxima } from './counted-resources';
 import { InventoryItemId, InventoryItemSchema } from './inventory';
 import type { InventoryItem } from './inventory';
-import { FRESH_PLAY, PlayCommandField, applyPlayCommand } from './play-state';
+import { applyPlayCommand, FRESH_PLAY, PlayCommandField } from './play-state';
 import type { PlayCommand, PlayState } from './play-state';
 import { ResourceCount } from './resource-count';
-import { within } from './testing';
+import { casterEntry, within } from './testing';
 
 function count(value: number): ResourceCount {
   return ResourceCount.parse(value);
@@ -49,25 +54,36 @@ const BLAST_USE = abilityUseKey(BLAST);
 const OTHER_USE = abilityUseKey(OTHER);
 
 function frequency(max: number, per: FrequencyPeriod): Frequency {
-  return { max: max as Uses, per };
+  return { max: Uses.parse(max), per };
 }
 
 /** A wizard with two first-rank and one second-rank slot, and a font pool of three first-rank slots. */
 function wizard(): SpellcastingInPlay {
+  const caster = casterEntry({
+    slug: WIZARD,
+    tradition: MagicTradition.Arcane,
+    attribute: Attribute.Intelligence,
+    preparation: SpellPreparation.Prepared,
+    ranks: [],
+  });
+
   const slots = {
     ranks: [
       { rank: FIRST, count: SlotCount.parse(2) },
       { rank: SECOND, count: SlotCount.parse(1) },
     ],
   };
-  const pool = { pool: FONT, ranks: [{ rank: FIRST, count: SlotCount.parse(3) }] };
-  return { slug: WIZARD, slots, pools: [pool] } as unknown as SpellcastingInPlay;
+
+  const pool = { pool: FONT, origin: caster.origin, spells: [], ranks: [{ rank: FIRST, count: SlotCount.parse(3) }] };
+
+  return { ...caster, slots, pools: [pool] };
 }
 
 const COUNTED: CountedMaxima = {
   slots: slotMaxima([wizard()]),
   uses: useMaxima([BLAST, OTHER], (id) => (id === BLAST ? frequency(2, FrequencyPeriod.Day) : undefined)),
 };
+
 const LIMITS = within(HP, undefined, COUNTED);
 const FIRST_SLOT = slotCountKey(WIZARD, undefined, FIRST);
 
@@ -77,9 +93,11 @@ function applied(play: PlayState, command: PlayCommand): PlayState {
 
 function spendSlot(play: PlayState, times: number): PlayState {
   let next = play;
+
   for (let each = 0; each < times; each += 1) {
     next = applied(next, { field: PlayCommandField.SpendSlot, slot: FIRST_SLOT });
   }
+
   return next;
 }
 
@@ -118,8 +136,10 @@ describe('use maxima', () => {
 describe('spending slots and uses', () => {
   test('a slot spent is held one less, and a refund gives it back', () => {
     const spent = spendSlot(FRESH_PLAY, 1);
+
     const held = (play: PlayState): number =>
       heldCount({ spent: play.resources.slots, maxima: COUNTED.slots, key: FIRST_SLOT });
+
     expect(held(FRESH_PLAY)).toBe(count(2));
     expect(held(spent)).toBe(count(1));
     const refunded = applied(spent, { field: PlayCommandField.RefundSlot, slot: FIRST_SLOT });
@@ -153,6 +173,7 @@ describe('spending slots and uses', () => {
       { field: PlayCommandField.SpendSlot, slot: FIRST_SLOT },
       within(HP, undefined, NO_COUNTED),
     );
+
     expect(next).toStrictEqual(FRESH_PLAY);
   });
 });
@@ -167,7 +188,8 @@ describe('activation maxima', () => {
   const SKIES = Slug.parse('take-to-the-skies');
   const FIRST_WINGED = InventoryItemId.parse('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
   const SECOND_WINGED = InventoryItemId.parse('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb');
-  const activations = (id: ContentId): readonly Activation[] =>
+
+  const activations = ({ item: id }: InventoryItem): ReadonlyArray<Activation> =>
     id === WINGED
       ? [
           {
@@ -177,6 +199,7 @@ describe('activation maxima', () => {
           },
         ]
       : [];
+
   const maxima = activationMaxima(
     [
       line(FIRST_WINGED, WINGED, 1),
@@ -197,14 +220,17 @@ describe('activation maxima', () => {
     expect(maxima.get(activationUseKey(SECOND_WINGED, SKIES))).toStrictEqual({
       max: count(2),
       boundary: Boundary.Rest,
+      countdown: UseCountdown.parse(600),
     });
   });
 
   test('uses are spent and refunded within the maximum', () => {
     const limits = within(HP, undefined, { slots: new Map(), uses: maxima });
     const use = activationUseKey(FIRST_WINGED, SKIES);
+
     const spent = (play: PlayState): PlayState =>
       applyPlayCommand(play, { field: PlayCommandField.SpendUse, use }, limits);
+
     expect(spent(spent(FRESH_PLAY)).resources.uses[use]).toBe(count(1));
     const back = applyPlayCommand(spent(FRESH_PLAY), { field: PlayCommandField.RefundUse, use }, limits);
     expect(back.resources.uses[use]).toBe(count(0));
@@ -215,7 +241,8 @@ describe('overcharge', () => {
   const CHARGED = ContentId.parse('00000000-0000-4000-8000-000000000005');
   const SPARK = Slug.parse('spark');
   const STAFF = InventoryItemId.parse('dddddddd-dddd-4ddd-8ddd-dddddddddddd');
-  const activations = (id: ContentId): readonly Activation[] =>
+
+  const activations = ({ item: id }: InventoryItem): ReadonlyArray<Activation> =>
     id === CHARGED
       ? [
           {
@@ -226,6 +253,7 @@ describe('overcharge', () => {
           },
         ]
       : [];
+
   const maxima = activationMaxima([line(STAFF, CHARGED, 2)], activations);
 
   test('an overcharge activation has one overcharged use per item, apart from its daily uses, on the same boundary', () => {

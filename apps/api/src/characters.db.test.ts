@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { Character } from '@pioneer/character/domain';
 import { fixtureOwnerId, humanAncestryId } from '@pioneer/character/domain/testing';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fixedClock } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
@@ -15,8 +16,8 @@ import type { AnyElysia } from 'elysia';
 import { characters } from './characters';
 import { seedOfficialContent } from './content';
 
-/** Time to seed every official pack, which the default five seconds of a test is too little for on a shared runner. */
-const SEED_TIMEOUT_MS = 30_000;
+/** Time to seed every official pack, which the default five seconds of a test is too little for on a shared runner, where it has taken over 30 s. */
+const SEED_TIMEOUT_MS = 90_000;
 
 /**
  * The character routes as the composition root wires them, against content seeded into a throwaway Postgres database
@@ -25,7 +26,7 @@ const SEED_TIMEOUT_MS = 30_000;
 const adminUrl = testDatabaseUrl();
 const clock = fixedClock('2026-10-11T10:00:00Z');
 
-function request(path: string, body: unknown): Request {
+function request(path: string, body: JsonObject): Request {
   return new Request(`http://localhost${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...actingAs(fixtureOwnerId) },
@@ -59,6 +60,7 @@ describe.skipIf(adminUrl === undefined)('character routes on seeded content (pos
     async () => {
       const unseeded = await api.handle(request('/characters', { name: 'Ezren', ancestry: humanAncestryId }));
       expect(unseeded.status).toBe(422);
+      // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
       const problem = (await unseeded.json()) as Problem;
       expect(problem.message).toStrictEqual({ key: 'problem.validation' });
 
@@ -79,6 +81,7 @@ describe.skipIf(adminUrl === undefined)('character routes on seeded content (pos
       const response = await api.handle(request('/characters/import/pathbuilder', mordredExport));
 
       expect(response.status).toBe(200);
+      // SAFETY: the create route answers with `{ character }`, and the next line parses `character` with `Character.codec` before using it; the status is asserted above.
       const { character } = (await response.json()) as { character: unknown };
       expect(Character.codec.parse(character).ancestry).toBe(humanAncestryId);
     },

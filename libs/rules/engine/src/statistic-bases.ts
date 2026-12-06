@@ -19,7 +19,7 @@ import type { StatisticFailure, StatisticResult } from './statistic-result';
 
 /** The base phase's `Change`s by selector, and the roll options their predicates read. */
 export interface BaseChanges {
-  readonly changes: ReadonlyMap<Selector, readonly ChangeSource[]>;
+  readonly changes: ReadonlyMap<Selector, ReadonlyArray<ChangeSource>>;
   readonly facts: PredicateFacts;
 }
 
@@ -40,7 +40,7 @@ export interface StatisticBase {
 export class StatisticBases {
   readonly #graph: ReadonlyMap<Selector, StatisticNode>;
   readonly #values: CharacterValues;
-  readonly #changes: ReadonlyMap<Selector, readonly ChangeSource[]>;
+  readonly #changes: ReadonlyMap<Selector, ReadonlyArray<ChangeSource>>;
   readonly #context: RuleContext;
   readonly #results = new Map<Selector, StatisticResult>();
 
@@ -49,7 +49,7 @@ export class StatisticBases {
    * level of the item they are on, not other statistics, so they add no edges to the graph.
    */
   public constructor(
-    definitions: readonly StatisticDefinition[],
+    definitions: ReadonlyArray<StatisticDefinition>,
     values: CharacterValues,
     { changes, facts }: BaseChanges,
   ) {
@@ -60,15 +60,17 @@ export class StatisticBases {
       facts,
       resolve: (item): ResolveReference => resolverFor(values, (): undefined => undefined, { item }),
     };
+
     for (const component of new Components(this.#graph).inOrder) {
       this.#evaluateComponent(component);
     }
   }
 
   /** Each statistic's definition and base result, in selector order. */
-  public get bases(): readonly StatisticBase[] {
+  public get bases(): ReadonlyArray<StatisticBase> {
     return [...this.#graph].flatMap(([selector, { definition }]) => {
       const result = this.#results.get(selector);
+
       return result === undefined ? [] : [{ definition, result }];
     });
   }
@@ -76,6 +78,7 @@ export class StatisticBases {
   /** What `@stat.<selector>` reads: the statistic's base, so modifiers never depend on other modifiers. */
   public baseValue(selector: Selector): FormulaValue | undefined {
     const result = this.#results.get(selector);
+
     return result?.ok === true ? result.baseValue : undefined;
   }
 
@@ -83,11 +86,13 @@ export class StatisticBases {
    * A component that reads itself is a cycle: each member fails at its first reference into the cycle, which for
    * the last statistic reached is the one that closes it. Otherwise it is one statistic, evaluated.
    */
-  #evaluateComponent(members: readonly Selector[]): void {
+  #evaluateComponent(members: ReadonlyArray<Selector>): void {
     const inCycle = new Set(members);
+
     for (const selector of members) {
       const node = this.#graph.get(selector);
       const closing = node?.edges.find((edge) => inCycle.has(edge.selector));
+
       if (closing !== undefined) {
         this.#results.set(selector, cycle(selector, closing, members));
       } else if (node !== undefined) {
@@ -97,15 +102,17 @@ export class StatisticBases {
   }
 
   /** Why a statistic this one reads leaves it without a value, checked in the order the references are written. */
-  #dependencyFailure(selector: Selector, edges: readonly StatisticEdge[]): StatisticFailure | undefined {
+  #dependencyFailure(selector: Selector, edges: ReadonlyArray<StatisticEdge>): StatisticFailure | undefined {
     for (const edge of edges) {
       if (!this.#graph.has(edge.selector)) {
         return unreadable(selector, edge, EngineMessage.MissingStatistic);
       }
+
       if (this.#results.get(edge.selector)?.ok !== true) {
         return unreadable(selector, edge, EngineMessage.FailedDependency);
       }
     }
+
     return undefined;
   }
 
@@ -115,9 +122,12 @@ export class StatisticBases {
    */
   #evaluationFailure(selector: Selector, formula: FormulaNode, { error, position }: EvaluateFailure): StatisticFailure {
     const written = references(formula).find((reference) => reference.position === position);
+
     const reference =
       error.key === FormulaMessage.UnknownReference && written !== undefined ? knownReference(written.path) : undefined;
+
     const missing = reference === undefined ? undefined : missingInput(reference, this.#values.inputs);
+
     return missing === undefined || written === undefined
       ? failure(selector, error, position)
       : unchosen(selector, written, missing);
@@ -127,16 +137,22 @@ export class StatisticBases {
     if ('ok' in formula) {
       return failure(selector, formula.error, formula.position);
     }
+
     const blocked = this.#dependencyFailure(selector, edges);
+
     if (blocked !== undefined) {
       return blocked;
     }
+
     const resolve = resolverFor(this.#values, (read) => this.baseValue(reads(read)), { source });
     const outcome = evaluate(formula, resolve);
+
     if (!outcome.ok) {
       return this.#evaluationFailure(selector, formula, outcome);
     }
+
     const changed = applyChanges(outcome.value, this.#changes.get(selector) ?? [], this.#context);
+
     return {
       ok: true,
       selector,

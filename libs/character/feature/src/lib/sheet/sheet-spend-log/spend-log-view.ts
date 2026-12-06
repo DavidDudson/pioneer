@@ -23,12 +23,15 @@ export function costMessage(cost: SpendCost): MessageDescriptor {
         ? message('character.sheet.spend.costOne')
         : message('character.sheet.spend.costMany', { count: cost.count });
     }
+
     case SpendKind.Reaction: {
       return message('character.sheet.spend.costReaction');
     }
+
     case SpendKind.Free: {
       return message('character.sheet.spend.costFree');
     }
+
     default: {
       return cost satisfies never;
     }
@@ -36,7 +39,7 @@ export function costMessage(cost: SpendCost): MessageDescriptor {
 }
 
 /** The rows of `log`, newest first, with each action's name when `names` has it. */
-export function spendRows(log: SpendLog, names: ReadonlyMap<ContentId, string>): readonly SpendRow[] {
+export function spendRows(log: SpendLog, names: ReadonlyMap<ContentId, string>): ReadonlyArray<SpendRow> {
   return log
     .map((entry): SpendRow => ({
       id: entry.id,

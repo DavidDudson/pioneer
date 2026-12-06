@@ -1,5 +1,7 @@
 import { ContentKind, SenseAcuity } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
+import { present } from '@pioneer/shared/kernel';
+import { capitalise } from '@pioneer/shared/utils';
 import * as z from 'zod';
 
 import type { FoundryLang } from './foundry-release';
@@ -16,6 +18,7 @@ export const CONFIG_MODULES = {
   creature: 'src/module/actor/creature/values.ts',
   damage: 'src/module/system/damage/values.ts',
 } as const;
+
 export type ConfigModule = keyof typeof CONFIG_MODULES;
 
 /** Each config module's exports, as the CLI imported them. */
@@ -35,6 +38,7 @@ export const TraitList = {
   Spell: 'spellTraits',
   Weapon: 'weaponTraits',
 } as const;
+
 export type TraitList = ValueOf<typeof TraitList>;
 
 /**
@@ -43,7 +47,7 @@ export type TraitList = ValueOf<typeof TraitList>;
  * Treasure validates against none.
  * A trait's `appliesTo` is the union over the lists it sits in.
  */
-export const TRAIT_LIST_KINDS: Readonly<Record<TraitList, readonly ContentKind[]>> = {
+export const TRAIT_LIST_KINDS: Readonly<Record<TraitList, ReadonlyArray<ContentKind>>> = {
   [TraitList.Action]: [ContentKind.Action],
   [TraitList.Armor]: [ContentKind.Armor],
   [TraitList.Class]: [ContentKind.Kit],
@@ -64,6 +68,7 @@ export const FoundryLanguageRarity = {
   Rare: 'rare',
   Secret: 'secret',
 } as const;
+
 export type FoundryLanguageRarity = ValueOf<typeof FoundryLanguageRarity>;
 
 /** Foundry's one language outside its rarity table: everyone's shared tongue. */
@@ -73,6 +78,7 @@ const LABEL_MAX = 200;
 const VOCABULARY_MAX = 2000;
 
 const Key = z.string().min(1).max(SLUG_MAX);
+
 /** Slug to the lang key of its label (`manipulate: "PF2E.TraitManipulate"`). */
 const LabelTable = z.record(Key, z.string().max(LABEL_MAX));
 const Keys = z.array(Key).max(VOCABULARY_MAX).readonly();
@@ -90,6 +96,8 @@ const TraitsModule = z.looseObject({
   [TraitList.Shield]: LabelTable,
   [TraitList.Spell]: LabelTable,
   [TraitList.Weapon]: LabelTable,
+  /** Slug to the lang key of the trait's rules text; Foundry maps no more than most of its traits. */
+  traitDescriptions: LabelTable,
 });
 
 const CreatureModule = z.looseObject({
@@ -111,20 +119,24 @@ export interface FoundrySense {
 export interface FoundryConfig {
   /** Each trait list, slug to label key. */
   readonly traitLists: ReadonlyMap<TraitList, ReadonlyMap<string, string>>;
+  /** Trait slug to the lang key of its description (`manipulate: "PF2E.TraitDescriptionManipulate"`). */
+  readonly traitDescriptions: ReadonlyMap<string, string>;
   readonly languages: ReadonlyMap<string, FoundryLanguageRarity>;
   readonly senses: ReadonlyMap<string, FoundrySense>;
-  readonly damageTypes: readonly string[];
+  readonly damageTypes: ReadonlyArray<string>;
 }
 
 function languagesOf(
-  byRarity: Readonly<Record<FoundryLanguageRarity, readonly string[]>>,
+  byRarity: Readonly<Record<FoundryLanguageRarity, ReadonlyArray<string>>>,
 ): Map<string, FoundryLanguageRarity> {
   const languages = new Map<string, FoundryLanguageRarity>([[COMMON_LANGUAGE, FoundryLanguageRarity.Common]]);
+
   for (const rarity of Object.values(FoundryLanguageRarity)) {
     for (const language of byRarity[rarity]) {
       languages.set(language, rarity);
     }
   }
+
   return languages;
 }
 
@@ -135,13 +147,16 @@ export function foundryConfig(modules: ConfigModules): FoundryConfig {
   const damage = DamageModule.parse(modules.damage);
   const unlimited = new Set(creature.SENSES_WITH_UNLIMITED_RANGE);
   const acuities = creature.SENSES_WITH_MANDATORY_ACUITIES;
+
   return {
     traitLists: new Map(Object.values(TraitList).map((list) => [list, new Map(Object.entries(traits[list]))])),
+    traitDescriptions: new Map(Object.entries(traits.traitDescriptions)),
     languages: languagesOf(creature.LANGUAGES_BY_RARITY.pf2e),
     senses: new Map(
       [...creature.SENSE_TYPES].map((sense) => {
         const acuity = acuities[sense];
-        return [sense, { ...(acuity === undefined ? {} : { acuity }), unlimitedRange: unlimited.has(sense) }];
+
+        return [sense, { ...present({ acuity }), unlimitedRange: unlimited.has(sense) }];
       }),
     ),
     damageTypes: [...damage.DAMAGE_TYPES],
@@ -151,12 +166,15 @@ export function foundryConfig(modules: ConfigModules): FoundryConfig {
 /** The text of a lang key (`PF2E.TraitManipulate`), or undefined when the table has no string there. */
 export function langLabel(lang: FoundryLang, key: string): string | undefined {
   let node: unknown = lang;
+
   for (const part of key.split('.')) {
     if (typeof node !== 'object' || node === null || !Object.hasOwn(node, part)) {
       return undefined;
     }
+
     node = Object.getOwnPropertyDescriptor(node, part)?.value;
   }
+
   return typeof node === 'string' ? node : undefined;
 }
 
@@ -164,6 +182,6 @@ export function langLabel(lang: FoundryLang, key: string): string | undefined {
 export function bactrian(slug: string): string {
   return slug
     .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .map((part) => capitalise(part))
     .join('');
 }

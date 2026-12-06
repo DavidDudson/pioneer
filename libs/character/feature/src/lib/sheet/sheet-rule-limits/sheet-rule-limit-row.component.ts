@@ -2,7 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { RuleLimitSettingValue, RuleLimitSource } from '@pioneer/character/domain';
 import type { CharacterRuleLimitSetting, RuleLimitField } from '@pioneer/character/domain';
-import { AsyncButton, Badge, InlineEdit, InlineField, ListItem, NumberInput, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  Badge,
+  InlineEdit,
+  InlineEditor,
+  InlineField,
+  ItemActions,
+  ItemContent,
+  ListItem,
+  NumberInput,
+  Text,
+} from '@pioneer/frontier';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { ApiError } from '@pioneer/shared/web';
 
@@ -34,7 +45,18 @@ const NO_LIMIT = RuleLimitSettingValue.parse(1);
  */
 @Component({
   selector: 'pio-sheet-rule-limit-row',
-  imports: [AsyncButton, Badge, InlineField, ListItem, NumberInput, Stack, Text, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    Badge,
+    InlineField,
+    ItemActions,
+    ItemContent,
+    ListItem,
+    NumberInput,
+    Text,
+    TranslocoPipe,
+    InlineEditor,
+  ],
   templateUrl: './sheet-rule-limit-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -55,8 +77,8 @@ export class SheetRuleLimitRow {
     schema: RuleLimitSettingValue,
     save: async (value: number): Promise<void> =>
       this.#store.set(this.setting().limit, RuleLimitSettingValue.parse(value)),
-    isConflict: (error: unknown): boolean => ApiError.isConflict(error),
-    describeError: (error: unknown): MessageDescriptor => ApiError.describe(error),
+    isConflict: (error: Error): boolean => ApiError.isConflict(error),
+    describeError: (error: Error): MessageDescriptor => ApiError.describe(error),
   });
 
   protected readonly reset = async (): Promise<void> => this.#store.reset(this.setting().limit);

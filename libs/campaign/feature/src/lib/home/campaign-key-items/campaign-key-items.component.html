@@ -1,0 +1,38 @@
+<fr-card [heading]="'campaign.keyItems.heading' | transloco">
+  <fr-card-content>
+    <fr-async-region [errorMessage]="'campaign.keyItems.loadError' | transloco">
+      <ng-template frAsyncPending>
+        <fr-stack gap="sm">
+          @for (placeholder of placeholders; track placeholder) {
+            <fr-skeleton width="md" />
+          }
+        </fr-stack>
+      </ng-template>
+      <ng-template let-key [frAsyncData]="store.keyItems">
+        <fr-stack>
+          @let filtered = filters().length > 0;
+          @if (key.keyItems.length > 0 || filtered) {
+            <fr-filter-bar [fields]="fields()" [value]="filters()" (valueChange)="view.setFilters($event)" />
+          }
+          @if (key.keyItems.length === 0) {
+            <fr-empty-state
+              ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
+                (filtered ? 'campaign.keyItems.noneMatch' : 'campaign.keyItems.none') | transloco
+              }}</fr-empty-state-title></fr-empty-state
+            >
+          }
+          <fr-list>
+            @for (keyItem of key.keyItems; track keyItem.id) {
+              <pio-campaign-key-item-row [keyItem]="keyItem" [manageable]="key.manageable" />
+            }
+          </fr-list>
+          @if (key.manageable) {
+            <pio-campaign-key-item-form />
+          } @else {
+            <fr-text variant="caption" tone="subtle">{{ 'campaign.keyItems.gmOnly' | transloco }}</fr-text>
+          }
+        </fr-stack>
+      </ng-template>
+    </fr-async-region>
+  </fr-card-content>
+</fr-card>

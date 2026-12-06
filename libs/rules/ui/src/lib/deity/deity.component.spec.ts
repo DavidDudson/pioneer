@@ -16,15 +16,17 @@ async function render(deity: DeityLine | undefined, loading = false): Promise<Co
   fixture.componentRef.setInput('deity', deity);
   fixture.componentRef.setInput('loading', loading);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function host(fixture: ComponentFixture<DeityView>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** Each term with its values, as read. */
-function terms(fixture: ComponentFixture<DeityView>): string[][] {
+function terms(fixture: ComponentFixture<DeityView>): Array<Array<string>> {
   return [...host(fixture).querySelectorAll('fr-description-item')].map((item) =>
     [...item.querySelectorAll('fr-text')].map((text) => text.textContent.trim()),
   );

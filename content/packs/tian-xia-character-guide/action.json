@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2914"
       }
     ],
     "description": [
@@ -119,7 +121,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2945"
       }
     ],
     "description": [
@@ -220,7 +224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2908"
       }
     ],
     "description": [
@@ -356,8 +362,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.m8wjlYnTAAfddWyA"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "minute"
@@ -375,7 +384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2944"
       }
     ],
     "description": [
@@ -488,7 +499,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2935"
       }
     ],
     "description": [
@@ -592,7 +605,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.6cwswBPHm1GWdx5j"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -702,7 +718,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.gVPtUSEPZYGRIRyQ"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -716,7 +735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2913"
       }
     ],
     "description": [
@@ -749,8 +770,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.zwWgHjcU0iZ6gUDY"
     },
     "data": {
-      "cost": "one",
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one"
     }
   },
   {
@@ -764,7 +788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2912"
       }
     ],
     "description": [
@@ -845,8 +871,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.0R18Nd0CotPo9KD7"
     },
     "data": {
-      "cost": "one",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one",
       "requirementsText": [
         {
           "type": "paragraph",
@@ -890,7 +919,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.1fRkeUkPJFiBJ5u6"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -904,7 +936,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2936"
       }
     ],
     "description": [
@@ -1029,7 +1063,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=384"
       }
     ],
     "description": [
@@ -1094,7 +1130,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7020"
       }
     ],
     "description": [
@@ -1168,7 +1206,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2911"
       }
     ],
     "description": [
@@ -1226,8 +1266,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.O0XJIvMGK36yg9TJ"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "ten-minutes"
@@ -1264,7 +1307,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.pX73zPGaazVJ0lKO"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1375,7 +1421,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.u4Sp4K4WOi461xo1"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1408,7 +1457,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.2GMAPffXVayRFsLM"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1441,8 +1493,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.yiIE9iWx6OLd61Qs"
     },
     "data": {
-      "cost": "one",
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one"
     }
   },
   {
@@ -1475,7 +1530,10 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.MGcVYSWZvaoEAISV"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -1489,7 +1547,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7033"
       }
     ],
     "description": [
@@ -1652,8 +1712,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.oOpppkBhLcfaKZN4"
     },
     "data": {
-      "cost": "one",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "one",
       "frequency": {
         "max": 1,
         "per": "ten-minutes"
@@ -1671,7 +1734,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=398"
       }
     ],
     "description": [
@@ -1764,7 +1829,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=389"
       }
     ],
     "description": [
@@ -1869,7 +1936,21 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.0rq3ufpxB9iHlIkd"
     },
     "data": {
-      "category": "familiar"
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "construct"
+          },
+          {
+            "type": "skill-rank",
+            "skill": "skill:crafting",
+            "rank": "trained"
+          }
+        ]
+      }
     }
   },
   {
@@ -1941,8 +2022,11 @@
       "foundry": "Compendium.pf2e.familiar-abilities.Item.nLrXleY20sESisoW"
     },
     "data": {
-      "cost": "two",
       "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      },
+      "cost": "two",
       "frequency": {
         "max": 1,
         "per": "hour"

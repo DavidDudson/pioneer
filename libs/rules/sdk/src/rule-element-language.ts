@@ -4,20 +4,19 @@ import * as z from 'zod';
 import { ContentId } from './content-id';
 import { Rarity } from './entry-fields';
 import { RulesMessage } from './messages';
-import { RuleElementKey, ruleElementBase } from './rule-element-base';
+import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { uniqueItems } from './unique-items';
 
-const GRANTED_MAX = 16;
+export { LanguageCount } from './language-count';
 
-/** How many languages a character picks from one source. */
-export const LanguageCount = Pg.smallint().nonnegative().brand<'LanguageCount'>();
-export type LanguageCount = z.infer<typeof LanguageCount>;
+const GRANTED_MAX = 16;
 
 /** The slots a `Language` element opens: at least one. */
 const LanguageSlots = Pg.smallint().positive().brand<'LanguageCount'>();
 
 /** The rarest a language slot may offer; unique languages are only ever granted. */
 export const LanguageAccess = z.enum({ Common: Rarity.Common, Uncommon: Rarity.Uncommon, Rare: Rarity.Rare });
+
 export type LanguageAccess = z.infer<typeof LanguageAccess>;
 
 /**
@@ -38,4 +37,5 @@ export const LanguageElement = z
     ({ grant, slots }) => grant !== undefined || slots !== undefined,
     issueParams(message(RulesMessage.LanguageGrantOrSlots)),
   );
+
 export type LanguageElement = z.infer<typeof LanguageElement>;

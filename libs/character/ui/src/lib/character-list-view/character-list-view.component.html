@@ -1,0 +1,99 @@
+<fr-stack gap="sm">
+  <fr-view-tabs
+    editable
+    [views]="views()"
+    [current]="currentView()"
+    [savedNames]="savedNames()"
+    (used)="viewUsed.emit($event)"
+    (saved)="viewSaved.emit($event)"
+    (removed)="viewRemoved.emit($event)"
+  />
+  <fr-stack gap="none">
+    <fr-table-toolbar [label]="Message.Label | transloco">
+      <fr-search-input
+        frToolbarSearch
+        [ariaLabel]="Message.Search | transloco"
+        [placeholder]="Message.Search | transloco"
+        [value]="search()"
+        (searched)="searched.emit($event)"
+      />
+      <fr-filter-bar
+        frToolbarFilters
+        [fields]="fields()"
+        [value]="filters()"
+        (valueChange)="filtersChange.emit($event)"
+        (searched)="fieldSearched.emit($event)"
+        (moreRequested)="fieldMoreRequested.emit($event)"
+      />
+      <fr-view-options
+        frToolbarView
+        showDensity
+        presetsEditable
+        [columns]="columns()"
+        [visible]="visible()"
+        [density]="density()"
+        [presets]="presets()"
+        [savedNames]="savedNames()"
+        (visibleChange)="visibleChange.emit($event)"
+        (densityChange)="densityChange.emit($event)"
+        (presetSaved)="presetSaved.emit($event)"
+        (presetRemoved)="presetRemoved.emit($event)"
+      />
+      @if (list().data(); as shown) {
+        <fr-text frToolbarCount element="p" variant="caption" tone="muted">{{
+          Message.Count | transloco: { count: shown.total }
+        }}</fr-text>
+      }
+    </fr-table-toolbar>
+
+    <fr-async-region [errorMessage]="Message.LoadError | transloco">
+      <ng-template frAsyncPending>
+        <fr-table
+          hideCaption
+          loading
+          manualSorting
+          [caption]="Message.Caption | transloco"
+          [data]="[]"
+          [columns]="columns()"
+          [sorting]="sorting()"
+          [visibleColumns]="visible()"
+          (sortingChange)="sortingChange.emit($event)"
+        />
+      </ng-template>
+      <ng-template let-shown [frAsyncData]="list()">
+        @if (shown.total === 0) {
+          <fr-empty-state
+            ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-header
+              ><fr-empty-state-title>{{
+                (shown.filtered ? Message.NoMatches : Message.Empty) | transloco
+              }}</fr-empty-state-title
+              ><fr-empty-state-description>{{
+                (shown.filtered ? Message.NoMatchesHint : Message.EmptyHint) | transloco
+              }}</fr-empty-state-description></fr-empty-state-header
+            >
+            @if (shown.filtered) {
+              <fr-button (pressed)="cleared.emit()">{{ Message.Clear | transloco }}</fr-button>
+            }
+          </fr-empty-state>
+        } @else {
+          <fr-table
+            hideCaption
+            manualSorting
+            [caption]="Message.Caption | transloco"
+            [data]="shown.rows"
+            [columns]="columns()"
+            [rowId]="characterKey"
+            [sorting]="sorting()"
+            [visibleColumns]="visible()"
+            [density]="density()"
+            [hasMore]="pages().hasNextPage()"
+            [loadingMore]="pages().isFetchingNextPage()"
+            (loadMore)="pages().fetchNextPage()"
+            (sortingChange)="sortingChange.emit($event)"
+            (visibleColumnsChange)="visibleChange.emit($event)"
+          />
+        }
+      </ng-template>
+    </fr-async-region>
+  </fr-stack>
+</fr-stack>

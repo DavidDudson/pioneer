@@ -1,0 +1,17 @@
+<fr-dropdown align="end" [label]="'shell.appearance.theme' | transloco" [caption]="current() | transloco">
+  <fr-stack gap="sm">
+    @for (group of groups; track group.family) {
+      <fr-dropdown-group [label]="group.headingKey === undefined ? undefined : (group.headingKey | transloco)">
+        @for (option of group.options; track option.choice) {
+          <fr-button
+            variant="menu"
+            size="sm"
+            [toggled]="option.choice === appearance.choice()"
+            (pressed)="choose(option.choice)"
+            >{{ option.labelKey | transloco }}</fr-button
+          >
+        }
+      </fr-dropdown-group>
+    }
+  </fr-stack>
+</fr-dropdown>

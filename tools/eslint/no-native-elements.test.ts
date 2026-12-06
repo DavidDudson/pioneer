@@ -6,6 +6,7 @@ import { RuleTester } from 'eslint';
 import { noNativeElements } from './no-native-elements';
 
 RuleTester.describe = describe;
+
 RuleTester.it = it;
 // No itOnly: Bun throws on reading `it.only` when CI is set, and no case uses `only`.
 
@@ -21,6 +22,7 @@ tester.run('no-native-elements', noNativeElements, {
     { filename: frontier('layout/box/box.component.html'), code: `<div><span><ng-content /></span></div>` },
     { filename: frontier('media/image/image.component.html'), code: `<img />` },
     { filename: frontier('layout/drawer/drawer.component.html'), code: `<dialog></dialog>` },
+    { filename: frontier('layout/modal/modal.component.html'), code: `<dialog></dialog>` },
     { filename: frontier('feedback/meter/meter.component.html'), code: `<meter></meter>` },
     {
       filename: frontier('shell/shell.component.html'),
@@ -35,12 +37,20 @@ tester.run('no-native-elements', noNativeElements, {
     { filename: frontier('data/table/table.component.html'), code: `<table><colgroup><col /></colgroup></table>` },
     { filename: frontier('data/chart/chart.component.html'), code: `<tanstack-chart />` },
     { filename: frontier('icon/icon.component.html'), code: `<svg><path d="M0 0" /></svg>` },
+    {
+      filename: frontier('media/character-avatar/character-avatar.component.html'),
+      code: `<svg><path d="M0 0" /></svg>`,
+    },
     { filename: frontier('layout/stack/stack.component.html'), code: `<fr-text><fr-icon /></fr-text>` },
     {
       filename: frontier('text/text/text.component.html'),
       code: `<pre></pre><code></code><kbd></kbd><abbr></abbr><q></q>`,
     },
     { filename: frontier('text/quote/quote.component.html'), code: `<blockquote><fr-text /></blockquote>` },
+    {
+      filename: frontier('forms/field-set/field-set.component.html'),
+      code: `<fieldset><legend></legend><fr-field-group /></fieldset>`,
+    },
   ],
   invalid: [
     { filename: FEATURE, code: `<div></div>`, errors: [{ messageId: 'outside' }] },
@@ -55,18 +65,16 @@ tester.run('no-native-elements', noNativeElements, {
       code: `<tanstack-chart />`,
       errors: [{ messageId: 'owned' }],
     },
-    ...['pre', 'code', 'kbd', 'abbr', 'q', 'blockquote', 'meter'].map((name) => ({
+    ...['pre', 'code', 'kbd', 'abbr', 'q', 'blockquote', 'meter', 'fieldset', 'legend'].map((name) => ({
       filename: frontier('layout/card/card.component.html'),
       code: `<${name}></${name}>`,
       errors: [{ messageId: 'owned' }],
     })),
-    ...['cite', 'fieldset', 'legend', 'progress', 'output', 'picture', 'video', 'audio', 'canvas', 'h5'].map(
-      (name) => ({
-        filename: frontier('layout/card/card.component.html'),
-        code: `<${name}></${name}>`,
-        errors: [{ messageId: 'unowned' }],
-      }),
-    ),
+    ...['cite', 'progress', 'output', 'picture', 'video', 'audio', 'canvas', 'h5'].map((name) => ({
+      filename: frontier('layout/card/card.component.html'),
+      code: `<${name}></${name}>`,
+      errors: [{ messageId: 'unowned' }],
+    })),
     {
       filename: frontier('layout/card/card.component.html'),
       code: `<dialog></dialog>`,
@@ -77,12 +85,14 @@ tester.run('no-native-elements', noNativeElements, {
       code: `<${name}></${name}>`,
       errors: [{ messageId: 'banned' }],
     })),
-    ...[
-      ['list/list-item/list-item.component.html', 'li'],
-      ['list/description-list/description-list.component.html', 'dl'],
-      ['list/description-item/description-item.component.html', 'dt'],
-      ['list/description-item/description-item.component.html', 'dd'],
-    ].map(([path, name]) => ({
+    ...(
+      [
+        ['list/list-item/list-item.component.html', 'li'],
+        ['list/description-list/description-list.component.html', 'dl'],
+        ['list/description-item/description-item.component.html', 'dt'],
+        ['list/description-item/description-item.component.html', 'dd'],
+      ] as const
+    ).map(([path, name]) => ({
       filename: frontier(path),
       code: `<${name}></${name}>`,
       errors: [{ messageId: 'banned' }],

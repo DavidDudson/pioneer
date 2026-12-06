@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { BookId, ContentKey, EntrySlug, PackId, SourceKind, SourceRef } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { bookRegistry } from './book-registry';
 import type { SourcedEntry } from './source-check';
@@ -8,7 +9,7 @@ import { sourceCoverage } from './source-coverage';
 
 const AON = 'https://2e.aonprd.com/Feats.aspx?ID=1';
 
-function entry(slug: string, ...sources: readonly Record<string, unknown>[]): SourcedEntry {
+function entry(slug: string, ...sources: ReadonlyArray<JsonObject>): SourcedEntry {
   return {
     pack: PackId.parse('player-core'),
     slug: EntrySlug.parse(`feat:${slug}`),
@@ -24,6 +25,7 @@ describe('source coverage', () => {
       entry('fleet', { kind: SourceKind.Book, book: 'player-core' }),
       entry('blast', { kind: SourceKind.Book, book: 'gm-core', page: 2, aon: AON }),
     ];
+
     const coverage = sourceCoverage(entries, bookRegistry);
 
     expect(coverage.map((book) => book.book)).toStrictEqual(bookRegistry.books.map((book) => book.id));

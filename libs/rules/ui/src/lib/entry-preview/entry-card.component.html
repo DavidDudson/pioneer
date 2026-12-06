@@ -1,0 +1,28 @@
+<fr-stack gap="xs">
+  <fr-stack gap="xs" direction="horizontal" align="center">
+    <fr-heading [level]="headingLevel()">{{ preview().name }}</fr-heading>
+    @if (preview().value; as value) {
+      <fr-badge>{{ value }}</fr-badge>
+    }
+  </fr-stack>
+  @if (preview().level; as level) {
+    <fr-text element="p" variant="caption" tone="muted">{{ Message.Level | transloco: { level } }}</fr-text>
+  }
+  @if (preview().traits.length > 0) {
+    <fr-stack gap="2xs" direction="horizontal" wrap>
+      @for (trait of preview().traits; track trait) {
+        <pio-trait-chip [trait]="trait" />
+      }
+    </fr-stack>
+  }
+  <pio-rich-text [text]="summary()" [headingLevel]="headingLevel()" />
+  @if (preview().ranks; as ranks) {
+    <pio-entry-ranks [ranks]="ranks" [name]="preview().name" />
+  } @else if (preview().effects; as effects) {
+    <pio-entry-effects [effects]="effects" />
+  }
+  <pio-entry-values [values]="preview().values" [current]="preview().value" />
+  <pio-entry-endings [endings]="preview().endings" />
+  <pio-entry-ease-options [options]="preview().easeOptions" />
+  <pio-source-line [sources]="preview().sources" />
+</fr-stack>

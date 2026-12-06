@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4021",
+        "page": 60
       }
     ],
     "description": [
@@ -65,7 +67,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4029",
+        "page": 62
       }
     ],
     "description": [
@@ -95,7 +99,49 @@
           },
           {
             "type": "check",
-            "statistic": "skill:performance"
+            "statistic": "skill:performance",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "88ca1b7b-d5de-5978-9ff4-258c9aadef1a"
+                },
+                {
+                  "type": "text",
+                  "text": " with you for as long as you perform (unless it breaks from the fascination, as normal for the condition) and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round or as long as it's fascinated, whichever is longer."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is fascinated for 1 round and is dazzled for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is dazzled for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -226,7 +272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3944",
+        "page": 37
       }
     ],
     "description": [
@@ -260,7 +308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3940",
+        "page": 33
       }
     ],
     "description": [
@@ -282,7 +332,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.gOv0OGTzKUhMoI8d"
     },
@@ -319,7 +396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3980",
+        "page": 45
       }
     ],
     "description": [
@@ -341,7 +420,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.715iDDXFPguSO9Or"
     },
@@ -372,7 +468,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3998",
+        "page": 51
       }
     ],
     "description": [
@@ -410,7 +508,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:chain-lightning"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:chain-lightning"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nagaji",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.rq0lnwZ51AtJ0aux"
     },
@@ -426,11 +541,13 @@
     "name": "Cannibalize Magic",
     "level": 13,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4049",
+        "page": 127
       }
     ],
     "description": [
@@ -539,7 +656,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4000",
+        "page": 54
       }
     ],
     "description": [
@@ -578,7 +697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3981",
+        "page": 45
       }
     ],
     "description": [
@@ -653,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4001",
+        "page": 55
       }
     ],
     "description": [
@@ -715,7 +838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3982",
+        "page": 48
       }
     ],
     "description": [
@@ -757,7 +882,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3962",
+        "page": 42
       }
     ],
     "description": [
@@ -854,7 +981,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4041",
+        "page": 109
       }
     ],
     "description": [
@@ -908,7 +1037,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4043",
+        "page": 109
       }
     ],
     "description": [
@@ -1013,7 +1144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2205",
+        "page": 225
       }
     ],
     "description": [
@@ -1121,7 +1254,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3963",
+        "page": 43
       }
     ],
     "description": [
@@ -1223,7 +1358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4012",
+        "page": 56
       }
     ],
     "description": [
@@ -1271,7 +1408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4006",
+        "page": 55
       }
     ],
     "description": [
@@ -1313,7 +1452,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4026",
+        "page": 61
       }
     ],
     "description": [
@@ -1499,7 +1640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4054",
+        "page": 129
       }
     ],
     "description": [
@@ -1544,7 +1687,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3995",
+        "page": 51
       }
     ],
     "description": [
@@ -1577,6 +1722,20 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The triggering spell takes a –2 status penalty to its spell attack rolls and DCs."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The triggering spell is disrupted."
+                }
+              ]
             }
           },
           {
@@ -1660,7 +1819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3943",
+        "page": 33
       }
     ],
     "description": [
@@ -1786,11 +1947,13 @@
     "name": "Drain Emotion",
     "level": 9,
     "rarity": "rare",
-    "traits": ["mental"],
+    "traits": ["mental", "universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4047",
+        "page": 127
       }
     ],
     "description": [
@@ -1855,11 +2018,13 @@
     "name": "Eldritch Calm",
     "level": 13,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4051",
+        "page": 128
       }
     ],
     "description": [
@@ -1924,7 +2089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3929",
+        "page": 29
       }
     ],
     "description": [
@@ -2003,7 +2170,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3927",
+        "page": 29
       }
     ],
     "description": [
@@ -2070,7 +2239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3926",
+        "page": 29
       }
     ],
     "description": [
@@ -2143,7 +2314,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3964",
+        "page": 43
       }
     ],
     "description": [
@@ -2203,7 +2376,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3970",
+        "page": 44
       }
     ],
     "description": [
@@ -2233,7 +2408,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:calm", "item:slug:sanctuary"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:calm", "item:slug:sanctuary"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.llWKddRiyUHouaZx"
     },
@@ -2253,7 +2455,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3953",
+        "page": 38
       }
     ],
     "description": [
@@ -2306,7 +2510,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3991",
+        "page": 50
       }
     ],
     "description": [
@@ -2371,7 +2577,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4042",
+        "page": 109
       }
     ],
     "description": [
@@ -2428,6 +2636,12 @@
         "display": {
           "label": "Equitable Defense — Critical Hit Resistance"
         }
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits"],
+        "value": "floor(@level / 2)",
+        "predicate": ["option:equitable-defense"]
       }
     ],
     "externalIds": {
@@ -2479,7 +2693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3957",
+        "page": 39
       }
     ],
     "description": [
@@ -2544,11 +2760,13 @@
     "name": "Fey Ascension",
     "level": 9,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4048",
+        "page": 127
       }
     ],
     "description": [
@@ -2872,6 +3090,45 @@
           }
         ],
         "predicate": ["fey-influence:gremlin"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "and": ["item:slug:slow", "fey-influence:anteater"]
+                      },
+                      {
+                        "and": [
+                          {
+                            "or": ["item:slug:charm", "item:slug:sleep"]
+                          },
+                          "fey-influence:faun"
+                        ]
+                      },
+                      {
+                        "and": ["item:slug:mad-monkeys", "fey-influence:gremlin"]
+                      }
+                    ]
+                  },
+                  "spellcasting:innate"
+                ]
+              },
+              {
+                "and": ["item:slug:triple-time", "fey-influence:faun"]
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2900,11 +3157,13 @@
     "name": "Fey Influence",
     "level": 5,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1239",
+        "page": 126
       }
     ],
     "description": [
@@ -3295,7 +3554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4055",
+        "page": 129
       }
     ],
     "description": [
@@ -3387,11 +3648,13 @@
     "name": "Fey Transcendence",
     "level": 17,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4052",
+        "page": 128
       }
     ],
     "description": [
@@ -3450,6 +3713,11 @@
             "or": ["item:trait:emotion", "item:trait:illusion"]
           }
         ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold-iron"],
+        "value": "max(1, floor(@level / 2))"
       }
     ],
     "externalIds": {
@@ -3482,7 +3750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3971",
+        "page": 44
       }
     ],
     "description": [
@@ -3631,7 +3901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3945",
+        "page": 37
       }
     ],
     "description": [
@@ -3682,7 +3954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3954",
+        "page": 38
       }
     ],
     "description": [
@@ -3712,7 +3986,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.oGPX29AOsyHj18mK"
     },
@@ -3732,7 +4033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3975",
+        "page": 44
       }
     ],
     "description": [
@@ -3783,7 +4086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3946",
+        "page": 37
       }
     ],
     "description": [
@@ -3828,7 +4133,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3958",
+        "page": 39
       }
     ],
     "description": [
@@ -3873,7 +4180,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3947",
+        "page": 37
       }
     ],
     "description": [
@@ -3932,7 +4241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3949",
+        "page": 38
       }
     ],
     "description": [
@@ -3946,7 +4257,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "or": [
+              "item:trait:ghoran",
+              "item:base:glaive",
+              "item:base:greatclub",
+              "item:base:hatchet",
+              "item:base:scythe",
+              "item:base:sickle"
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8NnYg8RUY4DQ8Wkf"
     },
@@ -3977,7 +4304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3961",
+        "page": 39
       }
     ],
     "description": [
@@ -3999,7 +4328,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:natures-reprisal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:natures-reprisal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.4TndDyCjnF7pc1GC"
     },
@@ -4015,11 +4361,13 @@
     "name": "Glamour",
     "level": 13,
     "rarity": "rare",
-    "traits": [],
+    "traits": ["universal-ancestry"],
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4050",
+        "page": 128
       }
     ],
     "description": [
@@ -4065,6 +4413,13 @@
         "property": "traits",
         "mode": "remove",
         "value": "sorcerer"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fey-glamour"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell"
       }
     ],
     "externalIds": {
@@ -4097,7 +4452,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4046",
+        "page": 126
       }
     ],
     "description": [
@@ -4173,7 +4530,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4036",
+        "page": 63
       }
     ],
     "description": [
@@ -4370,7 +4729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4053",
+        "page": 129
       }
     ],
     "description": [
@@ -4446,7 +4807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4056",
+        "page": 129
       }
     ],
     "description": [
@@ -4528,7 +4891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4058",
+        "page": 129
       }
     ],
     "description": [
@@ -4607,7 +4972,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3992",
+        "page": 50
       }
     ],
     "description": [
@@ -4641,7 +5008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2199",
+        "page": 224
       }
     ],
     "description": [
@@ -4727,7 +5096,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3948",
+        "page": 37
       }
     ],
     "description": [
@@ -4777,7 +5148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3987",
+        "page": 49
       }
     ],
     "description": [
@@ -4810,6 +5183,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "On its turn, the target must spend its first action to approach you. It can't Delay or take reactions until it has done so."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target must use all its actions on its next turn to approach you. It can't Delay or take any reactions until it has reached a space that's adjacent to you (or as close to you as possible if it reaches an impassable barrier)."
+                }
+              ]
             }
           },
           {
@@ -4891,7 +5284,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3942",
+        "page": 33
       }
     ],
     "description": [
@@ -5005,7 +5400,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2198",
+        "page": 224
       }
     ],
     "description": [
@@ -5112,7 +5509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3941",
+        "page": 33
       }
     ],
     "description": [
@@ -5142,7 +5541,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.fYkAlUeIryOw7Ht8"
     },
@@ -5179,7 +5605,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4007",
+        "page": 55
       }
     ],
     "description": [
@@ -5221,7 +5649,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3978",
+        "page": 45
       }
     ],
     "description": [
@@ -5312,7 +5742,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4013",
+        "page": 56
       }
     ],
     "description": [
@@ -5342,7 +5774,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:enlarge", "item:slug:shrink"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:enlarge", "item:slug:shrink"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.IlzUi1viWgeRolU8"
     },
@@ -5362,7 +5821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4022",
+        "page": 61
       }
     ],
     "description": [
@@ -5541,7 +6002,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3959",
+        "page": 39
       }
     ],
     "description": [
@@ -5612,7 +6075,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4044",
+        "page": 126
       }
     ],
     "description": [
@@ -5661,7 +6126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3965",
+        "page": 43
       }
     ],
     "description": [
@@ -5695,7 +6162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3935",
+        "page": 31
       }
     ],
     "description": [
@@ -5736,7 +6205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4030",
+        "page": 62
       }
     ],
     "description": [
@@ -5939,7 +6410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3930",
+        "page": 30
       }
     ],
     "description": [
@@ -6005,6 +6478,29 @@
             "or": ["molten-wit:deception", "molten-wit:diplomacy"]
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "feat",
+        "choices": [
+          {
+            "value": "d1ff4227-7dc1-57d9-a3d8-1f16ad627b61",
+            "label": "Charming Liar",
+            "predicate": ["molten-wit:deception"]
+          },
+          {
+            "value": "8e689441-f2b0-591d-93f7-18070fbb7d67",
+            "label": "Group Impression",
+            "predicate": ["molten-wit:diplomacy"]
+          }
+        ],
+        "prompt": "Select a skill feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "feat"
+        }
       }
     ],
     "externalIds": {
@@ -6026,7 +6522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4016",
+        "page": 57
       }
     ],
     "description": [
@@ -6053,6 +6551,22 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mad-monkeys"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mad-monkeys"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6074,7 +6588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3950",
+        "page": 38
       }
     ],
     "description": [
@@ -6136,7 +6652,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3983",
+        "page": 49
       }
     ],
     "description": [
@@ -6181,7 +6699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3996",
+        "page": 51
       }
     ],
     "description": [
@@ -6256,7 +6776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3984",
+        "page": 49
       }
     ],
     "description": [
@@ -6314,7 +6836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3988",
+        "page": 49
       }
     ],
     "description": [
@@ -6383,7 +6907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3931",
+        "page": 31
       }
     ],
     "description": [
@@ -6447,7 +6973,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3934",
+        "page": 31
       }
     ],
     "description": [
@@ -6489,7 +7017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3966",
+        "page": 43
       }
     ],
     "description": [
@@ -6523,7 +7053,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4062",
+        "page": 222
       }
     ],
     "description": [
@@ -6606,7 +7138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4061",
+        "page": 222
       }
     ],
     "description": [
@@ -6689,7 +7223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4063",
+        "page": 222
       }
     ],
     "description": [
@@ -6772,7 +7308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4060",
+        "page": 222
       }
     ],
     "description": [
@@ -6826,7 +7364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4059",
+        "page": 222
       }
     ],
     "description": [
@@ -6884,7 +7424,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3955",
+        "page": 38
       }
     ],
     "description": [
@@ -6926,6 +7468,48 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "No effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is dazzled and can see only 10 feet away for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
             }
           },
           {
@@ -7037,7 +7621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4045",
+        "page": 126
       }
     ],
     "description": [
@@ -7153,7 +7739,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3997",
+        "page": 51
       }
     ],
     "description": [
@@ -7265,7 +7853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3936",
+        "page": 31
       }
     ],
     "description": [
@@ -7360,7 +7950,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3999",
+        "page": 51
       }
     ],
     "description": [
@@ -7382,7 +7974,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:prismatic-armor"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:prismatic-armor"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nagaji",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.SFnKHPrd65RORTgN"
     },
@@ -7402,7 +8011,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3967",
+        "page": 43
       }
     ],
     "description": [
@@ -7466,7 +8077,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4014",
+        "page": 56
       }
     ],
     "description": [
@@ -7559,7 +8172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4008",
+        "page": 56
       }
     ],
     "description": [
@@ -7650,7 +8265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4015",
+        "page": 57
       }
     ],
     "description": [
@@ -7703,7 +8320,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3979",
+        "page": 45
       }
     ],
     "description": [
@@ -7725,7 +8344,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dreaming-potential"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dreaming-potential"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.b5j3boj1iEcXSB9f"
     },
@@ -7756,7 +8392,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4027",
+        "page": 61
       }
     ],
     "description": [
@@ -7823,7 +8461,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3938",
+        "page": 32
       }
     ],
     "description": [
@@ -7930,7 +8570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3968",
+        "page": 43
       }
     ],
     "description": [
@@ -7982,7 +8624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3993",
+        "page": 50
       }
     ],
     "description": [
@@ -8040,7 +8684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3994",
+        "page": 50
       }
     ],
     "description": [
@@ -8092,7 +8738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3985",
+        "page": 49
       }
     ],
     "description": [
@@ -8133,7 +8781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4040",
+        "page": 109
       }
     ],
     "description": [
@@ -8212,7 +8862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3932",
+        "page": 31
       }
     ],
     "description": [
@@ -8256,7 +8908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3972",
+        "page": 44
       }
     ],
     "description": [
@@ -8324,7 +8978,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4009",
+        "page": 56
       }
     ],
     "description": [
@@ -8365,7 +9021,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3989",
+        "page": 49
       }
     ],
     "description": [
@@ -8423,7 +9081,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2200",
+        "page": 224
       }
     ],
     "description": [
@@ -8501,7 +9161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2201",
+        "page": 225
       }
     ],
     "description": [
@@ -8586,7 +9248,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4023",
+        "page": 61
       }
     ],
     "description": [
@@ -8628,7 +9292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3951",
+        "page": 38
       }
     ],
     "description": [
@@ -8662,7 +9328,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2204",
+        "page": 225
       }
     ],
     "description": [
@@ -8716,7 +9384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=2202",
+        "page": 225
       }
     ],
     "description": [
@@ -8770,7 +9440,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4033"
       }
     ],
     "description": [
@@ -9093,6 +9765,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Debilitating Venom",
+          "predicate": ["feat:debilitating-venom"]
+        },
+        {
+          "text": "Moderate Enhance Venom",
+          "predicate": ["feat:moderate-enhance-venom"]
+        }
+      ],
       "maxTakable": 4
     }
   },
@@ -9108,7 +9790,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4002",
+        "page": 55
       }
     ],
     "description": [
@@ -9197,7 +9881,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4031",
+        "page": 62
       }
     ],
     "description": [
@@ -9250,7 +9936,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4010",
+        "page": 56
       }
     ],
     "description": [
@@ -9295,7 +9983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3976",
+        "page": 45
       }
     ],
     "description": [
@@ -9423,7 +10113,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3969",
+        "page": 44
       }
     ],
     "description": [
@@ -9460,7 +10152,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "75765097-0ccd-5015-9990-2f99a62914c6"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TcUpt0KaDnoYheX8"
     },
@@ -9492,7 +10189,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3977",
+        "page": 45
       }
     ],
     "description": [
@@ -9537,7 +10236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3928",
+        "page": 29
       }
     ],
     "description": [
@@ -9602,7 +10303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3952",
+        "page": 38
       }
     ],
     "description": [
@@ -9624,7 +10327,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.KeE8Ky38dCX8XaTg"
     },
@@ -9644,7 +10364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4039",
+        "page": 108
       }
     ],
     "description": [
@@ -9755,7 +10477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4038",
+        "page": 108
       }
     ],
     "description": [
@@ -9844,7 +10568,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4017",
+        "page": 57
       }
     ],
     "description": [
@@ -9887,7 +10613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4020",
+        "page": 57
       }
     ],
     "description": [
@@ -9909,7 +10637,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:unfettered-pack"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:unfettered-pack"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.IyFz7kVF8wzPdrfJ"
     },
@@ -9929,7 +10674,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3973",
+        "page": 44
       }
     ],
     "description": [
@@ -9974,7 +10721,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4057",
+        "page": 129
       }
     ],
     "description": [
@@ -10039,7 +10788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4018",
+        "page": 57
       }
     ],
     "description": [
@@ -10089,7 +10840,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4003",
+        "page": 55
       }
     ],
     "description": [
@@ -10134,7 +10887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4019",
+        "page": 57
       }
     ],
     "description": [
@@ -10179,7 +10934,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4004",
+        "page": 55
       }
     ],
     "description": [
@@ -10238,7 +10995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4011",
+        "page": 56
       }
     ],
     "description": [
@@ -10252,7 +11011,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "or": [
+              "item:trait:vanara",
+              "item:base:bo-staff",
+              "item:base:chakram",
+              "item:base:katar",
+              "item:base:panabas",
+              "item:base:urumi"
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.v0ovKn4ZKmtXfXnu"
     },
@@ -10283,7 +11058,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4034",
+        "page": 63
       }
     ],
     "description": [
@@ -10352,7 +11129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3990",
+        "page": 50
       }
     ],
     "description": [
@@ -10424,7 +11203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4037",
+        "page": 63
       }
     ],
     "description": [
@@ -10469,7 +11250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3960",
+        "page": 39
       }
     ],
     "description": [
@@ -10483,7 +11266,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:murderous-vine"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:murderous-vine"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.vWUPSvEBHr5AAPUU"
     },
@@ -10503,7 +11303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4032",
+        "page": 62
       }
     ],
     "description": [
@@ -10561,7 +11363,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4024",
+        "page": 61
       }
     ],
     "description": [
@@ -10606,7 +11410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4028",
+        "page": 62
       }
     ],
     "description": [
@@ -10620,7 +11426,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "or": [
+              "item:trait:vishkanya",
+              "item:base:blowgun",
+              "item:base:fighting-fan",
+              "item:base:kris",
+              "item:base:kukri",
+              "item:base:shuriken"
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.OCANjuCQ1wcCRBsn"
     },
@@ -10651,7 +11473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4035",
+        "page": 63
       }
     ],
     "description": [
@@ -10696,7 +11520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4025",
+        "page": 61
       }
     ],
     "description": [
@@ -10755,7 +11581,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3986",
+        "page": 49
       }
     ],
     "description": [
@@ -10808,7 +11636,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3974"
       }
     ],
     "description": [
@@ -10856,6 +11686,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "focus pool"
+        },
+        {
+          "text": "at least one innate spell from a kashrishi heritage or ancestry feat that shares a tradition with at least one of your focus spells"
+        }
+      ],
       "action": {
         "cost": "one",
         "frequency": {
@@ -10877,7 +11715,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=4005",
+        "page": 55
       }
     ],
     "description": [
@@ -10939,7 +11779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3933",
+        "page": 31
       }
     ],
     "description": [

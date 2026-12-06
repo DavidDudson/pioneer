@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8076"
       }
     ],
     "description": [
@@ -81,7 +83,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8089"
       }
     ],
     "description": [
@@ -103,7 +107,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dragonblood",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TafPYNuDBD2GEAxQ"
     },
@@ -140,7 +161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8053"
       }
     ],
     "description": [
@@ -185,7 +208,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 214,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8064"
       }
     ],
     "description": [
@@ -217,6 +242,117 @@
           {
             "not": "feature:draconic-benefactor"
           }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "non-physical-resistance",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "rollOption": "benefactor-s-resistance-non-physical-resistance",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          },
+          "benefactor-s-resistance-non-physical-resistance:acid"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          },
+          "benefactor-s-resistance-non-physical-resistance:cold"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          },
+          "benefactor-s-resistance-non-physical-resistance:fire"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          },
+          "benefactor-s-resistance-non-physical-resistance:electricity"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "or": [
+              "draconic-benefactor:breath-damage:bludgeoning",
+              "draconic-benefactor:breath-damage:piercing",
+              "draconic-benefactor:breath-damage:slashing"
+            ]
+          },
+          "benefactor-s-resistance-non-physical-resistance:sonic"
         ]
       }
     ],
@@ -250,7 +386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8069"
       }
     ],
     "description": [
@@ -315,7 +453,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8095"
       }
     ],
     "description": [
@@ -360,6 +500,20 @@
         "key": "RollOption",
         "option": "option:benefactors-wings",
         "toggleable": true
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 20,
+        "predicate": ["option:benefactors-wings"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 30,
+        "predicate": ["option:benefactors-wings", "option:spectral-dragon-space"]
       }
     ],
     "externalIds": {
@@ -416,7 +570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8079"
       }
     ],
     "description": [
@@ -508,7 +664,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8057"
       }
     ],
     "description": [
@@ -555,7 +713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8072"
       }
     ],
     "description": [
@@ -600,6 +760,24 @@
         "key": "RollOption",
         "option": "option:breath-unleashed",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:breath-unleashed"]
       }
     ],
     "externalIds": {
@@ -632,7 +810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8100"
       }
     ],
     "description": [
@@ -695,7 +875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8046"
       }
     ],
     "description": [
@@ -776,7 +958,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8062"
       }
     ],
     "description": [
@@ -861,7 +1045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8109"
       }
     ],
     "description": [
@@ -917,6 +1103,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Flair Rider Stance",
+          "predicate": ["feat:flair-rider-stance"]
+        },
+        {
+          "text": "Wing Rider",
+          "predicate": ["feat:wing-rider"]
+        }
+      ],
       "action": {
         "cost": "three",
         "requirementsText": [
@@ -946,7 +1142,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8087"
       }
     ],
     "description": [
@@ -996,7 +1194,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:breath-of-the-dragon-dragonblood"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6VvvcS067uytDv76"
     },
@@ -1027,7 +1243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8097"
       }
     ],
     "description": [
@@ -1091,7 +1309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8073"
       }
     ],
     "description": [
@@ -1144,7 +1364,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["56725385-9bef-5347-8a86-415fc3e88ab3"]
   },
   {
     "id": "0c12b1a2-c8b3-5523-b4bf-6b2497846171",
@@ -1158,7 +1379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 218,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8090"
       }
     ],
     "description": [
@@ -1278,7 +1501,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8093"
       }
     ],
     "description": [
@@ -1300,12 +1525,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9fTmP4NuLwSoNl8f"
     },
@@ -1337,7 +1557,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 218,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8091"
       }
     ],
     "description": [
@@ -1471,7 +1693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8074"
       }
     ],
     "description": [
@@ -1552,6 +1776,23 @@
         "mode": "add",
         "value": "deadly-d6",
         "predicate": ["feat:benefactors-strike"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Creatures that critically fail their save against your Kobold Breath take 3d4[persistent,damage]."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1584,7 +1825,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8092"
       }
     ],
     "description": [
@@ -1689,7 +1932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 214,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8065"
       }
     ],
     "description": [
@@ -1738,7 +1983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 211,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8047"
       }
     ],
     "description": [
@@ -2027,7 +2274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8063"
       }
     ],
     "description": [
@@ -2085,7 +2334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 211,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8048"
       }
     ],
     "description": [
@@ -2139,7 +2390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 214,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8066"
       }
     ],
     "description": [
@@ -2233,7 +2486,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8102"
       }
     ],
     "description": [
@@ -2287,7 +2542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8080"
       }
     ],
     "description": [
@@ -2360,7 +2617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8075"
       }
     ],
     "description": [
@@ -2407,7 +2666,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["15fb928d-05a9-58b1-8ba9-a1084a941cb0"]
   },
   {
     "id": "4c70cd39-cb1e-5900-a7a4-228eed953254",
@@ -2421,7 +2681,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8083"
       }
     ],
     "description": [
@@ -2478,6 +2740,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Breath of the Dragon",
+          "predicate": ["feat:breath-of-the-dragon-dragonblood"]
+        },
+        {
+          "text": "jaws unarmed attack"
+        }
+      ],
       "action": {
         "cost": "free",
         "requirementsText": [
@@ -2507,7 +2778,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8094"
       }
     ],
     "description": [
@@ -2626,7 +2899,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8058"
       }
     ],
     "description": [
@@ -2744,7 +3019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8105"
       }
     ],
     "description": [
@@ -2775,6 +3052,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Drake Rider Dedication",
+          "predicate": ["feat:drake-rider-dedication"]
+        },
+        {
+          "text": "trained in Acrobatics",
+          "predicate": [
+            {
+              "gte": ["skill:acrobatics:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -2793,7 +3084,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8060"
       }
     ],
     "description": [
@@ -2861,7 +3154,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8099"
       }
     ],
     "description": [
@@ -3051,7 +3346,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 221,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8111"
       }
     ],
     "description": [
@@ -3153,7 +3450,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8088"
       }
     ],
     "description": [
@@ -3220,7 +3519,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8101"
       }
     ],
     "description": [
@@ -3293,7 +3594,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 214,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8067"
       }
     ],
     "description": [
@@ -3355,7 +3658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8084"
       }
     ],
     "description": [
@@ -3411,7 +3716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8107"
       }
     ],
     "description": [
@@ -3457,7 +3764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8054"
       }
     ],
     "description": [
@@ -3525,7 +3834,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 213,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8059"
       }
     ],
     "description": [
@@ -3539,7 +3850,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 25
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.fhpCUQUKRNtJMnf6"
     },
@@ -3570,7 +3888,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8055"
       }
     ],
     "description": [
@@ -3651,7 +3971,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8068"
       }
     ],
     "description": [
@@ -3772,7 +4094,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["169a6728-39e4-561f-b5d4-a699db8e6587"]
   },
   {
     "id": "6d30268d-7fe1-53ff-a9c1-d84b697b9f14",
@@ -3786,7 +4109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8070"
       }
     ],
     "description": [
@@ -3888,7 +4213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8103"
       }
     ],
     "description": [
@@ -3959,7 +4286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 211,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8049"
       }
     ],
     "description": [
@@ -4015,7 +4344,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8085"
       }
     ],
     "description": [
@@ -4068,7 +4399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 211,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8050"
       }
     ],
     "description": [
@@ -4122,6 +4455,17 @@
         "property": "materials",
         "mode": "add",
         "value": "silver"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": ["item:base:claw", "item:base:jaws"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -4143,7 +4487,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8096"
       }
     ],
     "description": [
@@ -4294,7 +4640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8098"
       }
     ],
     "description": [
@@ -4354,7 +4702,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       },
       "archetype": "308cb730-bcfd-5583-bc5d-ff071ff54986"
     }
@@ -4371,7 +4722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8051"
       }
     ],
     "description": [
@@ -4442,7 +4795,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8086"
       }
     ],
     "description": [
@@ -4499,7 +4854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 221,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8110"
       }
     ],
     "description": [
@@ -4597,7 +4954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8077"
       }
     ],
     "description": [
@@ -4675,7 +5034,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8052"
       }
     ],
     "description": [
@@ -4751,7 +5112,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8081"
       }
     ],
     "description": [
@@ -4814,6 +5177,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Draconic Aspect",
+          "predicate": ["feat:draconic-aspect"]
+        },
+        {
+          "text": "jaws unarmed attack"
+        }
       ]
     }
   },
@@ -4829,7 +5201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8078"
       }
     ],
     "description": [
@@ -4870,7 +5244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 215,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8071"
       }
     ],
     "description": [
@@ -4920,7 +5296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8082"
       }
     ],
     "description": [
@@ -4973,7 +5351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8106"
       }
     ],
     "description": [
@@ -5013,6 +5393,18 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Drake Rider Dedication",
+          "predicate": ["feat:drake-rider-dedication"]
+        },
+        {
+          "text": "expert in martial weapons"
+        },
+        {
+          "text": "dragon companion with a support benefit that includes damage"
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -5031,7 +5423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8108"
       }
     ],
     "description": [
@@ -5077,7 +5471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8104"
       }
     ],
     "description": [
@@ -5116,6 +5512,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Drake Rider Dedication",
+          "predicate": ["feat:drake-rider-dedication"]
+        },
+        {
+          "text": "dragon companion with the mount special ability"
+        }
+      ],
       "archetype": "49c896eb-e753-5044-a615-989e56bfd12f"
     }
   },
@@ -5131,7 +5536,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8056"
       }
     ],
     "description": [

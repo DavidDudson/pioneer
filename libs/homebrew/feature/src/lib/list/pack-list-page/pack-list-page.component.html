@@ -4,20 +4,20 @@
     <fr-stack gap="xl">
       <fr-surface>
         <fr-async-form [form]="form" [action]="create" [describeError]="describeCreateError">
-          <fr-stack gap="md">
+          <fr-stack>
             <fr-heading variant="subheading" [level]="2">{{ 'homebrew.list.newHeading' | transloco }}</fr-heading>
-            <fr-text-field
-              [label]="'homebrew.list.titleLabel' | transloco"
-              [placeholder]="'homebrew.list.titlePlaceholder' | transloco"
-              [hint]="'homebrew.list.titleHint' | transloco"
-              [formField]="form.title"
-            />
-            <fr-text-field
-              [label]="'homebrew.list.slugLabel' | transloco"
-              [placeholder]="'homebrew.list.slugPlaceholder' | transloco"
-              [hint]="'homebrew.list.slugHint' | transloco"
-              [formField]="form.slug"
-            />
+            <fr-field>
+              <fr-label>{{ 'homebrew.list.titleLabel' | transloco }}</fr-label>
+              <fr-text-input [placeholder]="'homebrew.list.titlePlaceholder' | transloco" [formField]="form.title" />
+              <fr-field-hint>{{ 'homebrew.list.titleHint' | transloco }}</fr-field-hint>
+              <fr-field-error />
+            </fr-field>
+            <fr-field>
+              <fr-label>{{ 'homebrew.list.slugLabel' | transloco }}</fr-label>
+              <fr-text-input [placeholder]="'homebrew.list.slugPlaceholder' | transloco" [formField]="form.slug" />
+              <fr-field-hint>{{ 'homebrew.list.slugHint' | transloco }}</fr-field-hint>
+              <fr-field-error />
+            </fr-field>
             <fr-stack direction="horizontal" justify="end">
               <fr-async-button
                 type="submit"
@@ -34,7 +34,7 @@
 
       <fr-async-region [errorMessage]="'homebrew.list.loadError' | transloco">
         <ng-template frAsyncPending>
-          <fr-stack gap="md">
+          <fr-stack>
             @for (placeholder of placeholders; track placeholder) {
               <fr-surface><fr-skeleton width="lg" /></fr-surface>
             }

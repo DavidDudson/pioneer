@@ -4,25 +4,34 @@ import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel'
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { Predicate, PREDICATE_DEPTH_MAX, PredicateStatement } from './predicate';
 import { RollOption } from './roll-option';
 import { Domain, Selector } from './selector';
 
-function issues(schema: z.ZodType, value: unknown): readonly FieldIssue[] {
+function issues(schema: z.ZodType, value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = schema.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
-function notChain(depth: number): unknown {
-  let statement: unknown = 'self:condition:frightened';
+/** A statement negated again and again. */
+interface Negated {
+  readonly not: Negated | string;
+}
+
+function notChain(depth: number): Negated | string {
+  let statement: Negated | string = 'self:condition:frightened';
+
   for (let level = 0; level < depth; level += 1) {
     statement = { not: statement };
   }
+
   return statement;
 }
 
-function nestedNot(depth: number): unknown {
+function nestedNot(depth: number): Array<unknown> {
   return [notChain(depth)];
 }
 
@@ -78,6 +87,7 @@ describe('Predicate', () => {
       { lt: ['target:level', 'self:level'] },
       { eq: ['self:condition:frightened', 2] },
     ];
+
     const parsed: unknown = Predicate.parse(foundry);
     expect(parsed).toStrictEqual(foundry);
   });

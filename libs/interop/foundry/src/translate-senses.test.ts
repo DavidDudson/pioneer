@@ -7,13 +7,14 @@ import { rulesIn } from './testing/build-helpers';
 import { coreRulesId, translate } from './testing/import-fixtures';
 import type { DocumentFixture } from './testing/import-fixtures';
 import { FOUNDRY_NULL, gapsOf } from './testing/kind-fixtures';
+import type { Fields } from './translate-choice-reads';
 
 const { Sense } = RuleElementKey;
 const DARKVISION = coreRulesId('sense:darkvision');
 const SCENT = coreRulesId('sense:scent');
 
 /** A Player Core heritage with `rules`, shaped as `pf2e-8.6.0` has it. */
-function heritage(rules: readonly object[]): DocumentFixture {
+function heritage(rules: ReadonlyArray<object>): DocumentFixture {
   return {
     id: 'hErItAgE00000000',
     name: 'Cavern Elf',
@@ -23,7 +24,7 @@ function heritage(rules: readonly object[]): DocumentFixture {
 }
 
 /** A passive feat of `category` with `subfeatures`. */
-function feat(subfeatures: object, category = 'general'): DocumentFixture {
+function feat(subfeatures: Fields, category = 'general'): DocumentFixture {
   return {
     id: 'sEnSeFeAt0000000',
     name: 'Keen Feat',
@@ -39,8 +40,9 @@ function feat(subfeatures: object, category = 'general'): DocumentFixture {
   };
 }
 
-function heritageRules(rules: readonly object[]): unknown[] {
+function heritageRules(rules: ReadonlyArray<object>): Array<unknown> {
   const translation = translate([heritage(rules)]);
+
   return rulesIn(translation, 'cavern-elf');
 }
 
@@ -67,6 +69,12 @@ describe('translateRules: Sense', () => {
         display: { label: 'Keen nose' },
       },
     ]);
+  });
+
+  test('a range Foundry wrote as the value of the Sense is its range', () => {
+    const rule = { key: 'Sense', selector: 'scent', acuity: 'imprecise', value: 30 };
+
+    expect(heritageRules([rule])).toEqual([{ key: Sense, sense: SCENT, acuity: 'imprecise', range: 30 }]);
   });
 
   test('a sense that fixes its acuity and has no limit drops what Foundry ignores', () => {

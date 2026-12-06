@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1102"
       }
     ],
     "description": [
@@ -46,6 +48,7 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "effect": "0f961bd7-baf6-5a0d-aa9d-6f8ab3a1cdef",
       "usage": {
         "type": "affixed",
         "to": "armor-or-travelers-clothing"
@@ -64,7 +67,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1102"
       }
     ],
     "description": [
@@ -99,6 +104,7 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "effect": "a20a1e63-c3f2-5b3a-b0ed-82c18c69e6ff",
       "usage": {
         "type": "affixed",
         "to": "armor-or-travelers-clothing"
@@ -117,7 +123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1102"
       }
     ],
     "description": [
@@ -152,6 +160,7 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "effect": "a3926b32-84d4-517e-a26f-f324729c3fb1",
       "usage": {
         "type": "affixed",
         "to": "armor-or-travelers-clothing"
@@ -170,7 +179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1102"
       }
     ],
     "description": [
@@ -205,6 +216,7 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "effect": "c9abdcb3-a1a2-549e-b976-7317cc2de864",
       "usage": {
         "type": "affixed",
         "to": "armor-or-travelers-clothing"
@@ -223,7 +235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1102"
       }
     ],
     "description": [
@@ -258,6 +272,7 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "effect": "8a7b0d52-8549-5cc2-9e91-d36c03e6ed30",
       "usage": {
         "type": "affixed",
         "to": "armor-or-travelers-clothing"
@@ -276,7 +291,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1103"
       }
     ],
     "description": [
@@ -320,7 +337,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1103"
       }
     ],
     "description": [
@@ -364,7 +383,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1103"
       }
     ],
     "description": [
@@ -408,7 +429,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1103"
       }
     ],
     "description": [
@@ -452,7 +475,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1103"
       }
     ],
     "description": [
@@ -496,7 +521,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1121"
       }
     ],
     "description": [
@@ -510,7 +537,61 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 20
+            "dc": 20,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "5",
+                      "damageType": "acid",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "10",
+                      "damageType": "acid",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -654,7 +735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1225"
       }
     ],
     "description": [
@@ -733,6 +816,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "firearm"
@@ -751,7 +837,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1226"
       }
     ],
     "description": [
@@ -838,6 +926,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "affixed",
         "to": "firearm"
@@ -856,7 +947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1188"
       }
     ],
     "description": [
@@ -1277,7 +1370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1122"
       }
     ],
     "description": [
@@ -1304,7 +1399,57 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 28
+            "dc": 28,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is knocked "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "64278392-4910-5a32-b819-56f6e54952dd"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round (Escape)."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage, is knocked prone, and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "b374c4c9-d230-5167-8878-38e08932a071"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round (Escape DC 28)."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1431,7 +1576,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1190"
       }
     ],
     "description": [
@@ -1505,6 +1652,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1523,7 +1673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1190"
       }
     ],
     "description": [
@@ -1616,6 +1768,9 @@
       "bulk": 5,
       "category": "other",
       "uses": 500,
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1634,7 +1789,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1190"
       }
     ],
     "description": [
@@ -1727,6 +1884,9 @@
       "bulk": 50,
       "category": "other",
       "uses": 5000,
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1745,7 +1905,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1104"
       }
     ],
     "description": [
@@ -1829,6 +1991,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "worn",
         "slot": "shoes"
@@ -1847,7 +2012,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1104"
       }
     ],
     "description": [
@@ -1914,6 +2081,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "worn",
         "slot": "shoes"
@@ -1932,7 +2102,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1104"
       }
     ],
     "description": [
@@ -2026,6 +2198,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "worn",
         "slot": "shoes"
@@ -2044,7 +2219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1104"
       }
     ],
     "description": [
@@ -2120,6 +2297,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "worn",
         "slot": "shoes"
@@ -2138,7 +2318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 183,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1222"
       }
     ],
     "description": [
@@ -2182,7 +2364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1105"
       }
     ],
     "description": [
@@ -2233,6 +2417,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2251,7 +2438,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1106"
       }
     ],
     "description": [
@@ -2310,6 +2499,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -2328,7 +2520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1106"
       }
     ],
     "description": [
@@ -2387,6 +2581,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -2405,7 +2602,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1106"
       }
     ],
     "description": [
@@ -2464,6 +2663,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -2482,7 +2684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1123"
       }
     ],
     "description": [
@@ -2526,7 +2730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1107"
       }
     ],
     "description": [
@@ -2595,6 +2801,10 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
+      "effect": "f921863a-f111-541c-b56c-05c102d75c55",
       "usage": {
         "type": "worn",
         "slot": "eyepiece"
@@ -2613,7 +2823,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1107"
       }
     ],
     "description": [
@@ -2682,6 +2894,110 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
+      "effect": "f921863a-f111-541c-b56c-05c102d75c55",
+      "usage": {
+        "type": "worn",
+        "slot": "eyepiece"
+      }
+    }
+  },
+  {
+    "id": "68a15330-79ea-5e20-810a-27c20f1cf690",
+    "pack": "guns-and-gears",
+    "kind": "consumable",
+    "slug": "consumable:clockwork-goggles-major",
+    "name": "Clockwork Goggles (Major)",
+    "level": 8,
+    "rarity": "uncommon",
+    "traits": ["clockwork", "consumable", "gadget"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This heavy set of mechanical goggles contains a variety of different lenses for different situations, including lenses that filter light at different intensities and frequencies and even some that capture heat and other stimuli. Clockwork mechanisms can swap between the lenses rapidly as needed. However, many of these lenses can only capture a single stimulus once and then are forever etched with it, making them unsuitable for long-term use. When activated, the clockwork mechanism on the goggles rapidly switches between the different lenses, granting you the benefits of all of them for a brief period of time."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When activated, you gain low-light vision, darkvision, and the effects of "
+          },
+          {
+            "type": "text",
+            "text": "See invisibility",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " for 10 minutes."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect: Clockwork Goggles (Major)"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.MywpJQc2lVjWvAGA"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 80
+        }
+      },
+      "bulk": "light",
+      "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "eyepiece"
@@ -2700,7 +3016,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1124"
       }
     ],
     "description": [
@@ -2733,6 +3051,125 @@
     }
   },
   {
+    "id": "0fe067bf-3169-592d-a2cc-03fdfeb5c448",
+    "pack": "guns-and-gears",
+    "kind": "consumable",
+    "slug": "consumable:cryomister-greater",
+    "name": "Cryomister (Greater)",
+    "level": 11,
+    "rarity": "uncommon",
+    "traits": ["cold", "consumable", "gadget"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you Activate a cryomister, you can either place it in an adjacent square or toss it up to 20 feet away. Once you've done so, the metallic device instantly disperses a heavy mist, settling quickly on nearby flat surfaces and forming a sheet of ice. The cryomister creates a burst with a radius depending on the type, making the affected area difficult terrain for 1 minute; , at the GM's discretion, however, this duration might be reduced in unusually hot conditions or increased in unusually cold ones. If an affected square takes fire damage, the difficult terrain is removed. Though not designed as a weapon, the cryomister's rapidly cooling mist deals cold splash damage depending on the type to creatures in the area on activation. Creatures attempting to move through the affected area can attempt an Acrobatics check with a DC depending on the type to ignore the difficult terrain and move at their normal Speed. Throwing the cryomister onto the surface of a liquid creates a floating piece of ice for the same duration, capable of supporting one or more creatures of the listed size."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The area is a "
+          },
+          {
+            "type": "template",
+            "shape": "burst",
+            "size": 15
+          },
+          {
+            "type": "text",
+            "text": ", the "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:acrobatics",
+            "dc": 30
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "5",
+                "damageType": "cold",
+                "category": "splash"
+              }
+            ],
+            "label": "5 cold splash damage"
+          },
+          {
+            "type": "text",
+            "text": ". The floating ice can support one Huge creature, two Large creatures, or four Medium or smaller creatures."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.j7VThCkenoE4giZt"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 250
+        }
+      },
+      "bulk": "light",
+      "size": "small",
+      "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "089c3ca9-c91e-514e-9988-decc68e94309",
     "pack": "guns-and-gears",
     "kind": "consumable",
@@ -2744,7 +3181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1108"
       }
     ],
     "description": [
@@ -2827,6 +3266,128 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "69b23bf0-1c75-50c9-b7aa-d4cee075b008",
+    "pack": "guns-and-gears",
+    "kind": "consumable",
+    "slug": "consumable:cryomister-major",
+    "name": "Cryomister (Major)",
+    "level": 17,
+    "rarity": "uncommon",
+    "traits": ["cold", "consumable", "gadget"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "one"
+          },
+          {
+            "type": "text",
+            "text": " Interact"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you Activate a cryomister, you can either place it in an adjacent square or toss it up to 20 feet away. Once you've done so, the metallic device instantly disperses a heavy mist, settling quickly on nearby flat surfaces and forming a sheet of ice. The cryomister creates a burst with a radius depending on the type, making the affected area difficult terrain for 1 minute; , at the GM's discretion, however, this duration might be reduced in unusually hot conditions or increased in unusually cold ones. If an affected square takes fire damage, the difficult terrain is removed. Though not designed as a weapon, the cryomister's rapidly cooling mist deals cold splash damage depending on the type to creatures in the area on activation. Creatures attempting to move through the affected area can attempt an Acrobatics check with a DC depending on the type to ignore the difficult terrain and move at their normal Speed. Throwing the cryomister onto the surface of a liquid creates a floating piece of ice for the same duration, capable of supporting one or more creatures of the listed size."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The area is a "
+          },
+          {
+            "type": "template",
+            "shape": "burst",
+            "size": 20
+          },
+          {
+            "type": "text",
+            "text": ", the "
+          },
+          {
+            "type": "check",
+            "statistic": "skill:acrobatics",
+            "dc": 39
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "8",
+                "damageType": "cold",
+                "category": "splash"
+              }
+            ],
+            "label": "8 cold splash damage"
+          },
+          {
+            "type": "text",
+            "text": ". The floating ice can support one Gargantuan creature, two Huge creatures, four Large creatures, or eight Medium or smaller creatures. The ice can't support Gargantuan creatures larger than a 20-by-20-foot space, such as a mu spore."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.OkYPLMDxprdm24hH"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 2500
+        }
+      },
+      "bulk": "light",
+      "size": "small",
+      "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2845,7 +3406,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1108"
       }
     ],
     "description": [
@@ -2928,6 +3491,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2946,7 +3512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1125"
       }
     ],
     "description": [
@@ -2981,7 +3549,51 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 43
+            "dc": 43,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 4"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3102,7 +3714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1126"
       }
     ],
     "description": [
@@ -3129,7 +3743,59 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 19
+            "dc": 19,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "3",
+                      "damageType": "bleed"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6",
+                      "damageType": "bleed"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3258,7 +3924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1191"
       }
     ],
     "description": [
@@ -3320,7 +3988,67 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 30
+            "dc": 30,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected and becomes temporarily immune for 1 minute."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "5e3582c3-701c-5169-9c69-4221096722c2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature becomes fatigued and slowed 1, and must attempt another Fortitude save at the end of each of its turns. If it fails, its slowed condition increases by 1. A successful save reduces the slowed condition by 1. If the slowed condition is removed or reduced to 0, the effect and the fatigued condition end. If the target's actions are reduced to 0 by this effect, it immediately falls into a deep sleep and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+                },
+                {
+                  "type": "text",
+                  "text": ", during which it no longer attempts a save at the end of its turn. It wakes up automatically after 1 hour or if it takes damage, but not due to non-painful stimuli (such as noise or being nudged). When it wakes up, its slowed condition decreases by 1, though it must once again save at the end of each of its turns and might risk falling asleep again."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, except the target is initially "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3449,7 +4177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1109"
       }
     ],
     "description": [
@@ -3487,7 +4217,29 @@
           },
           {
             "type": "check",
-            "statistic": "skill:crafting"
+            "statistic": "skill:crafting",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You gain the "
+                },
+                {
+                  "type": "ref",
+                  "id": "6517bbf2-8085-534b-be6a-187d52739fa0"
+                },
+                {
+                  "type": "text",
+                  "text": " condition for 1 minute and can use the extra action each round only to Stride or Strike."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but you also take 3 persistent electricity damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3612,6 +4364,10 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
+      "effect": "b711bca2-043f-50ef-a3e1-6f7510c5ea64",
       "usage": {
         "type": "worn"
       }
@@ -3629,7 +4385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1227"
       }
     ],
     "description": [
@@ -3731,6 +4489,10 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
+      "effect": "5d7a6576-423e-5539-9e93-c25e4e43cc30",
       "usage": {
         "type": "affixed",
         "to": "crossbow-or-firearm"
@@ -3749,7 +4511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1192"
       }
     ],
     "description": [
@@ -3855,7 +4619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1110"
       }
     ],
     "description": [
@@ -3907,6 +4673,9 @@
       "bulk": 1,
       "size": "small",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3925,7 +4694,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1110"
       }
     ],
     "description": [
@@ -3976,6 +4747,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3994,7 +4768,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1110"
       }
     ],
     "description": [
@@ -4046,6 +4822,9 @@
       "bulk": 1,
       "size": "small",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4064,7 +4843,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1110"
       }
     ],
     "description": [
@@ -4116,6 +4897,9 @@
       "bulk": 1,
       "size": "small",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4134,7 +4918,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1111"
       }
     ],
     "description": [
@@ -4234,6 +5020,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -4252,7 +5041,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1111"
       }
     ],
     "description": [
@@ -4352,6 +5143,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -4370,7 +5164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1111"
       }
     ],
     "description": [
@@ -4470,6 +5266,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -4488,7 +5287,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1111"
       }
     ],
     "description": [
@@ -4588,6 +5389,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -4606,7 +5410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1193"
       }
     ],
     "description": [
@@ -4694,7 +5500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1193"
       }
     ],
     "description": [
@@ -4782,7 +5590,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1193"
       }
     ],
     "description": [
@@ -4870,7 +5680,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1194"
       }
     ],
     "description": [
@@ -5012,7 +5824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1128"
       }
     ],
     "description": [
@@ -5093,7 +5907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1127"
       }
     ],
     "description": [
@@ -5174,7 +5990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1112"
       }
     ],
     "description": [
@@ -5269,6 +6087,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -5287,7 +6108,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1112"
       }
     ],
     "description": [
@@ -5365,6 +6188,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -5383,7 +6209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1112"
       }
     ],
     "description": [
@@ -5478,6 +6306,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -5496,7 +6327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1112"
       }
     ],
     "description": [
@@ -5583,6 +6416,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -5601,7 +6437,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1129"
       }
     ],
     "description": [
@@ -5682,7 +6520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1113"
       }
     ],
     "description": [
@@ -5767,6 +6607,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "worn",
         "slot": "shoes"
@@ -5785,7 +6628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1136"
       }
     ],
     "description": [
@@ -5836,6 +6681,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -5854,7 +6702,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1114"
       }
     ],
     "description": [
@@ -5914,6 +6764,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "gloves"
@@ -5932,7 +6785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1114"
       }
     ],
     "description": [
@@ -5992,6 +6847,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "gloves"
@@ -6010,7 +6868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1228"
       }
     ],
     "description": [
@@ -6075,6 +6935,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "a-ranged-weapon"
@@ -6093,7 +6956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1195"
       }
     ],
     "description": [
@@ -6189,7 +7054,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1229"
       }
     ],
     "description": [
@@ -6282,6 +7149,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "weapon"
@@ -6344,7 +7214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1115"
       }
     ],
     "description": [
@@ -6439,7 +7311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1115"
       }
     ],
     "description": [
@@ -6534,7 +7408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1115"
       }
     ],
     "description": [
@@ -6629,7 +7505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1115"
       }
     ],
     "description": [
@@ -6724,7 +7602,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1230"
       }
     ],
     "description": [
@@ -6803,6 +7683,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -6821,7 +7704,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1230"
       }
     ],
     "description": [
@@ -6918,6 +7803,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -6936,7 +7824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1230"
       }
     ],
     "description": [
@@ -7033,6 +7923,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -7051,7 +7944,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1116"
       }
     ],
     "description": [
@@ -7120,6 +8015,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -7283,7 +8181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1117"
       }
     ],
     "description": [
@@ -7368,6 +8268,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -7386,7 +8289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1117"
       }
     ],
     "description": [
@@ -7480,6 +8385,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -7498,7 +8406,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1117"
       }
     ],
     "description": [
@@ -7592,6 +8502,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "worn",
         "slot": "garment"
@@ -7610,7 +8523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1118"
       }
     ],
     "description": [
@@ -7661,6 +8576,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -7679,7 +8597,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1118"
       }
     ],
     "description": [
@@ -7730,6 +8650,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -7748,7 +8671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1118"
       }
     ],
     "description": [
@@ -7799,6 +8724,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -7817,7 +8745,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1118"
       }
     ],
     "description": [
@@ -7868,6 +8798,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -7886,7 +8819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1196"
       }
     ],
     "description": [
@@ -8033,7 +8968,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1196"
       }
     ],
     "description": [
@@ -8180,7 +9117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1196"
       }
     ],
     "description": [
@@ -8327,7 +9266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1130"
       }
     ],
     "description": [
@@ -8354,7 +9295,49 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 18
+            "dc": 18,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -8468,7 +9451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1231"
       }
     ],
     "description": [
@@ -8555,6 +9540,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "affixed",
         "to": "weapon"
@@ -8573,7 +9561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1232"
       }
     ],
     "description": [
@@ -8652,6 +9642,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "firearm-with-a-reload-of-1"
@@ -8670,7 +9663,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 179,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1205"
       }
     ],
     "description": [
@@ -8715,7 +9710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1131"
       }
     ],
     "description": [
@@ -8739,7 +9736,51 @@
             "type": "check",
             "statistic": "save:fortitude",
             "dc": 25,
-            "options": ["inflicts:sickened"]
+            "options": ["inflicts:sickened"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -8854,6 +9895,76 @@
         "type": "held",
         "hands": "one"
       }
+    }
+  },
+  {
+    "id": "6146912f-0b6f-5203-9526-7de2fc7cf1ae",
+    "pack": "guns-and-gears",
+    "kind": "consumable",
+    "slug": "consumable:repeating-crossbow-magazine",
+    "name": "Repeating Crossbow Magazine",
+    "level": 0,
+    "rarity": "uncommon",
+    "traits": ["consumable"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=181"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Dlsv1n0Bk1zVJaJM"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "sp": 9
+        }
+      },
+      "bulk": "light",
+      "category": "ammunition",
+      "uses": 5,
+      "ammunition": ["repeating-crossbow-magazine"]
+    }
+  },
+  {
+    "id": "fda2b3c0-8761-5acb-a63d-fd72bb5d474c",
+    "pack": "guns-and-gears",
+    "kind": "consumable",
+    "slug": "consumable:repeating-heavy-crossbow-magazine",
+    "name": "Repeating Heavy Crossbow Magazine",
+    "level": 0,
+    "rarity": "uncommon",
+    "traits": ["consumable"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=183"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.F5JDZSMYYKYfyeEE"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "sp": 9
+        }
+      },
+      "bulk": "light",
+      "category": "ammunition",
+      "uses": 5,
+      "ammunition": ["repeating-heavy-crossbow-magazine"]
     }
   },
   {
@@ -10318,7 +11429,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1137"
       }
     ],
     "description": [
@@ -10428,6 +11541,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "a-shield"
@@ -10446,7 +11562,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1132"
       }
     ],
     "description": [
@@ -10482,7 +11600,85 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 31
+            "dc": 31,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature in unaffected,"
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage, "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2d6",
+                      "damageType": "piercing",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage, and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage, "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "4d6",
+                      "damageType": "piercing",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage, and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10637,7 +11833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1233"
       }
     ],
     "description": [
@@ -10724,6 +11922,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "affixed",
         "to": "crossbow-or-firearm"
@@ -10742,7 +11943,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1197"
       }
     ],
     "description": [
@@ -10870,7 +12073,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1235"
       }
     ],
     "description": [
@@ -10921,6 +12126,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "affixed",
         "to": "firearm-with-the-kickback-trait"
@@ -10939,7 +12147,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1119"
       }
     ],
     "description": [
@@ -10998,6 +12208,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -11016,7 +12229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1119"
       }
     ],
     "description": [
@@ -11075,6 +12290,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -11093,7 +12311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1234"
       }
     ],
     "description": [
@@ -11181,6 +12401,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "a-two-handed-firearm-or-crossbow"
@@ -11199,7 +12422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1234"
       }
     ],
     "description": [
@@ -11287,6 +12512,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "a-two-handed-firearm-or-crossbow"
@@ -11305,7 +12533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1234"
       }
     ],
     "description": [
@@ -11393,6 +12623,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "a-two-handed-firearm-or-crossbow"
@@ -11411,7 +12644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1133"
       }
     ],
     "description": [
@@ -11481,7 +12716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1198"
       }
     ],
     "description": [
@@ -11570,7 +12807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1198"
       }
     ],
     "description": [
@@ -11659,7 +12898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1134"
       }
     ],
     "description": [
@@ -11686,7 +12927,49 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 21
+            "dc": 21,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8"
+                },
+                {
+                  "type": "text",
+                  "text": " 1."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8"
+                },
+                {
+                  "type": "text",
+                  "text": " 2."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -11805,7 +13088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1199"
       }
     ],
     "description": [
@@ -11885,7 +13170,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1120"
       }
     ],
     "description": [
@@ -11936,6 +13223,9 @@
       },
       "bulk": 2,
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"

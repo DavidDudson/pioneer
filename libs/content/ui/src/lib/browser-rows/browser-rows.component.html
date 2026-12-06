@@ -1,0 +1,49 @@
+<fr-stack>
+  @if (list().total === 0) {
+    <fr-empty-state
+      ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-header
+        ><fr-empty-state-title>{{ Message.EmptyTitle | transloco }}</fr-empty-state-title
+        ><fr-empty-state-description>{{
+          (list().searching ? Message.SearchEmptyDescription : Message.EmptyDescription) | transloco
+        }}</fr-empty-state-description></fr-empty-state-header
+      ></fr-empty-state
+    >
+  } @else {
+    @if (table()) {
+      <fr-table
+        hideCaption
+        showDensity
+        manualSorting
+        [data]="list().rows"
+        [columns]="columns()"
+        [rowId]="rowId"
+        [sorting]="sorting()"
+        [density]="density()"
+        [visibleColumns]="visible()"
+        [caption]="Message.Caption | transloco"
+        [hasMore]="list().hasMore"
+        [loadingMore]="list().loadingMore"
+        (sortingChange)="sorting.set($event)"
+        (visibleColumnsChange)="visible.set($event)"
+        (densityChange)="density.set($event)"
+        (loadMore)="more.emit()"
+      />
+    } @else {
+      <fr-list>
+        @for (row of list().rows; track row.id) {
+          <fr-list-item>
+            <fr-stack direction="horizontal" gap="xs">
+              <fr-button [variant]="Variant.Inline" (pressed)="picked.emit(row.ref)">{{ row.name }}</fr-button>
+              <pio-legacy-badge [legacy]="row.legacy" [replacedBy]="row.replacedBy" />
+            </fr-stack>
+          </fr-list-item>
+        }
+      </fr-list>
+      @if (list().hasMore) {
+        <fr-stack direction="horizontal">
+          <fr-button [disabled]="list().loadingMore" (pressed)="more.emit()">{{ Message.More | transloco }}</fr-button>
+        </fr-stack>
+      }
+    }
+  }
+</fr-stack>

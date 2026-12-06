@@ -14,11 +14,21 @@ describe('castTimeOf', () => {
     ['10 minutes', { type: 'time', count: 10, unit: 'minute' }],
     ['1 day', { type: 'time', count: 1, unit: 'day' }],
     ['1 week', { type: 'time', count: 1, unit: 'week' }],
+    [
+      '2 to 2 rounds',
+      {
+        type: 'either',
+        options: [
+          { type: 'actions', cost: 'two' },
+          { type: 'time', count: 2, unit: 'round' },
+        ],
+      },
+    ],
   ])('%p', (text, expected) => {
     expect(castTimeOf(text)).toEqual(expected);
   });
 
-  test.each(['2 to 2 rounds', '4 to 5', 'varies'])('%p does not map', (text) => {
+  test.each(['4 to 5', '4 to 2 rounds', 'varies'])('%p does not map', (text) => {
     expect(castTimeOf(text)).toBeUndefined();
   });
 });
@@ -83,6 +93,22 @@ describe('durationOf', () => {
     [
       { value: 'up to 10 minutes', sustained: false },
       { type: 'time', count: 10, unit: 'minute', upTo: true },
+    ],
+    [
+      { value: '1d4 rounds', sustained: false },
+      { type: 'rolled', dice: 1, die: 'd4', unit: 'round' },
+    ],
+    [
+      { value: '2d6 hours', sustained: false },
+      { type: 'rolled', dice: 2, die: 'd6', unit: 'hour' },
+    ],
+    [
+      { value: '1d8 days', sustained: false },
+      { type: 'rolled', dice: 1, die: 'd8', unit: 'day' },
+    ],
+    [
+      { value: '1d10 minutes', sustained: false },
+      { type: 'rolled', dice: 1, die: 'd10', unit: 'minute' },
     ],
     [
       { value: '4d12 hours', sustained: false },
@@ -159,14 +185,12 @@ describe('ritual checks', () => {
     expect(primaryCheckOf(text)).toEqual(expected);
   });
 
-  test.each([
-    'Nature (proficiency)',
-    'Arcana (master) or Religion (proficiency)',
-    'Religion (expert; you must be a demon)',
-    'Perception (master)',
-  ])('primary %p does not map', (text) => {
-    expect(primaryCheckOf(text)).toBeUndefined();
-  });
+  test.each(['Nature (proficiency)', 'Arcana (master) or Religion (proficiency)', 'Perception (master)'])(
+    'primary %p does not map',
+    (text) => {
+      expect(primaryCheckOf(text)).toBeUndefined();
+    },
+  );
 
   test.each([
     ['', []],

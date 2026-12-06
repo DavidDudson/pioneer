@@ -427,6 +427,60 @@
         ],
         "prompt": "Select the degree of success.",
         "rollOption": "edict-of-mortality"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:divine"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 7
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ],
+        "predicate": ["edict-of-mortality:critical-success"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:divine"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ],
+        "predicate": ["edict-of-mortality:success"]
       }
     ],
     "externalIds": {
@@ -1808,6 +1862,12 @@
         ],
         "outcome": ["criticalSuccess"],
         "predicate": ["item:damage:type:piercing"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "f41e15cc-d4ec-52c5-8b42-6a52b685517c",
+        "flag": "puncture-flesh",
+        "predicate": ["feat:cruel-piercing"]
       }
     ],
     "externalIds": {

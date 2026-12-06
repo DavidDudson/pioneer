@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { BugReportId, BugReportStatus, BugReportSubmission, UserId } from '@pioneer/identity/domain';
 import type { BugReport } from '@pioneer/identity/domain';
-import { fixedClock, Temporal, newId, RateLimitedError } from '@pioneer/shared/kernel';
+import { fixedClock, newId, RateLimitedError, Temporal } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { BUG_REPORT_LIMIT, BugReportService } from './bug-report-service';
@@ -14,6 +14,7 @@ const NOW = '2026-10-15T08:00:00Z';
 /** A submission without the sharing flag, which is not part of what is stored. */
 function details(submission: BugReportSubmission): Omit<BugReportSubmission, 'shareCharacter'> {
   const { shareCharacter: _ignored, ...rest } = submission;
+
   return rest;
 }
 
@@ -35,6 +36,7 @@ interface Fixture {
 function fixture(): Fixture {
   const repository = new InMemoryBugReportRepository();
   const characters = new InMemoryCharacterSnapshotSource();
+
   return {
     reports: new BugReportService(repository, characters, fixedClock(NOW)),
     repository,
@@ -51,13 +53,14 @@ interface Seeding {
 }
 
 async function seed({ repository, reporter, count, at }: Seeding): Promise<void> {
-  const stored: BugReport[] = Array.from({ length: count }, () => ({
+  const stored: Array<BugReport> = Array.from({ length: count }, () => ({
     ...SUBMISSION,
     id: BugReportId.parse(newId()),
     reporter,
     createdAt: at,
     status: BugReportStatus.Open,
   }));
+
   await Promise.all(stored.map(async (report) => repository.insert(report)));
 }
 
@@ -67,6 +70,7 @@ async function storedSnapshot(
   id: BugReport['id'],
 ): Promise<BugReport['snapshot']> {
   const stored = await repository.findById(id);
+
   return stored?.snapshot;
 }
 
@@ -92,10 +96,12 @@ describe('BugReportService', () => {
 
   test('keeps the character the reporter was looking at', async () => {
     const characterId = newId();
+
     const report = await fixture().reports.submit(UserId.parse(newId()), {
       ...SUBMISSION,
       characterId,
     });
+
     expect(report.characterId).toBe(characterId);
   });
 
@@ -140,6 +146,7 @@ describe('BugReportService', () => {
 
 describe('BugReportService character snapshot', () => {
   const characterId = newId();
+
   const FILE = {
     format: 'pioneer-character',
     formatVersion: 1,

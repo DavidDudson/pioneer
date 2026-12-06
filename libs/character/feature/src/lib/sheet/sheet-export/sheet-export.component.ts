@@ -1,9 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, ButtonVariant } from '@pioneer/frontier';
+import { AsyncButton, ButtonVariant, Icon, Stack } from '@pioneer/frontier';
 import { message } from '@pioneer/shared/kernel';
 import { ApiError } from '@pioneer/shared/web';
+import { Download } from 'lucide';
 
 import { CharacterStore } from '../../data/character-store';
 import { exportFileName, saveJsonFile } from '../sheet-export-file';
@@ -14,7 +15,7 @@ import { exportFileName, saveJsonFile } from '../sheet-export-file';
  */
 @Component({
   selector: 'pio-sheet-export',
-  imports: [AsyncButton, TranslocoPipe],
+  imports: [AsyncButton, Icon, Stack, TranslocoPipe],
   templateUrl: './sheet-export.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -23,7 +24,8 @@ export class SheetExport {
   readonly #i18n = inject(TranslocoService);
   readonly #store = inject(CharacterStore);
 
-  protected readonly variant = ButtonVariant.Ghost;
+  protected readonly icon = Download;
+  protected readonly variant = ButtonVariant.Menu;
 
   protected readonly download = async (): Promise<void> => {
     const name = this.#store.selected()?.name ?? '';
@@ -32,9 +34,10 @@ export class SheetExport {
   };
 
   /** The server's reason (content not loaded), else the sheet's own wording. */
-  protected readonly describeError = (error: unknown): string => {
+  protected readonly describeError = (error: Error): string => {
     const [issue] = error instanceof ApiError ? error.issues : [];
     const { key, params } = issue?.message ?? message('character.sheet.export.failed');
+
     return this.#i18n.translate(key, params);
   };
 }

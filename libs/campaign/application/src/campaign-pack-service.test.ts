@@ -50,12 +50,12 @@ class RacingPackRepository extends InMemoryCampaignPackRepository {
 }
 
 /** The enabled packs' titles, in order, as plain strings. */
-function enabledTitles(packs: CampaignPacks): readonly string[] {
+function enabledTitles(packs: CampaignPacks): ReadonlyArray<string> {
   return packs.enabled.map((pack) => String(pack.title));
 }
 
 /** The candidates' titles, in order, as plain strings. */
-function candidateTitles(packs: CampaignPacks): readonly string[] {
+function candidateTitles(packs: CampaignPacks): ReadonlyArray<string> {
   return packs.candidates.map((pack) => String(pack.title));
 }
 
@@ -174,6 +174,7 @@ describe('CampaignPackService', () => {
         },
         fixedClock('2026-10-10T10:00:00Z'),
       );
+
       const refusal = await rejection(racing.enable(amiri, vaults.id, { packId: feats }));
       expect(refusal).toBeInstanceOf(ConflictError);
       expect(refusal).toMatchObject({ descriptor: { key: PackMessage.Changed } });

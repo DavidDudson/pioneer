@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=23"
       }
     ],
     "description": [
@@ -200,6 +202,15 @@
       {
         "key": "GrantItem",
         "item": "8985d83b-75be-538c-8d01-824287acf38d",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -1047,7 +1058,8 @@
       "keyAttribute": ["con"],
       "hitPoints": 8,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["ranged"]
     }
   }
 ]

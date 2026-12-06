@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { EnabledPack } from '@pioneer/character/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ApiError } from '@pioneer/shared/web';
 
@@ -14,7 +14,7 @@ import { CharacterPackStore } from '../../data/character-pack-store';
  */
 @Component({
   selector: 'pio-sheet-pack-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './sheet-pack-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -29,11 +29,13 @@ export class SheetPackRow {
   readonly #i18n = inject(TranslocoService);
 
   /** A pack another enabled pack still extends says so; anything else is a retry. */
-  protected readonly describeDisableError = (error: unknown): string => {
+  protected readonly describeDisableError = (error: Error): string => {
     if (ApiError.isConflict(error)) {
       const { key, params } = ApiError.describe(error);
+
       return this.#i18n.translate(key, params);
     }
+
     return this.#i18n.translate('character.packs.disableFailed');
   };
 

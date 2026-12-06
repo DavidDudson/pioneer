@@ -2,18 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, inject } from '@an
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { InviteToken } from '@pioneer/campaign/domain';
-import {
-  injectAsyncAction,
-  Link,
-  Message,
-  Page,
-  PageBody,
-  PageHeader,
-  Spinner,
-  Stack,
-  Surface,
-  Text,
-} from '@pioneer/frontier';
+import { Alert, injectAsyncAction, Link, Page, PageBody, PageHeader, Stack, Surface, Text } from '@pioneer/frontier';
 import { ApiError } from '@pioneer/shared/web';
 
 import { CampaignStore } from '../../data/campaign-store';
@@ -28,7 +17,7 @@ import { PendingInvite } from '../../data/pending-invite';
  */
 @Component({
   selector: 'pio-campaign-join-page',
-  imports: [Link, Message, Page, PageBody, PageHeader, Spinner, Stack, Surface, Text, TranslocoPipe],
+  imports: [Link, Alert, Page, PageBody, PageHeader, Stack, Surface, Text, TranslocoPipe],
   templateUrl: './campaign-join-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,25 +40,30 @@ export class CampaignJoinPage {
         if (this.#inUrl) {
           await this.#router.navigate([], { relativeTo: this.#route, replaceUrl: true });
         }
+
         if (invite === undefined) {
           this.#pending.clear();
+
           return;
         }
+
         try {
           const campaign = await this.#store.join(invite);
           this.#pending.clear();
           await this.#router.navigate(['/campaigns', campaign.id], { replaceUrl: true });
         } catch (error: unknown) {
           // Signed out: keep the token for when sign-in brings the visitor back here.
-          if (!ApiError.isUnauthorized(error)) {
+          if (!(error instanceof ApiError && error.isUnauthorized)) {
             this.#pending.clear();
           }
+
           throw error;
         }
       },
     {
       describeError: (error): string => {
         const descriptor = ApiError.describe(error);
+
         return this.#i18n.translate(descriptor.key, descriptor.params);
       },
     },
@@ -77,9 +71,11 @@ export class CampaignJoinPage {
 
   public constructor() {
     const fragment = this.#route.snapshot.fragment ?? undefined;
+
     if (fragment !== undefined) {
       this.#pending.keep(fragment);
     }
+
     this.parsed = InviteToken.safeParse(fragment ?? this.#pending.read()).data;
     this.#inUrl = fragment !== undefined;
     afterNextRender(() => {

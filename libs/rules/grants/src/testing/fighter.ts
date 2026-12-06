@@ -1,5 +1,6 @@
 import { ContentKind } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
+import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import type { GrantEntry } from '../grant-entry';
 import { entry, feat, grantOf, idOf, slotOf } from './builders';
@@ -14,10 +15,13 @@ const LEVEL_MAX = 20;
 const GREATER_SPECIALIZATION_LEVEL = 15;
 
 /** Levels with a fighter feat slot: 1st and every even level. */
-const CLASS_FEAT_LEVELS: readonly number[] = [1, ...Array.from({ length: LEVEL_MAX / 2 }, (_v, at) => (at + 1) * 2)];
+const CLASS_FEAT_LEVELS: ReadonlyArray<number> = [
+  1,
+  ...Array.from({ length: LEVEL_MAX / 2 }, (_v, at) => (at + 1) * 2),
+];
 
 /** The class features each level brings. */
-const FEATURES: Readonly<Record<string, readonly string[]>> = {
+const FEATURES = {
   '1': ['reactive-strike'],
   '3': ['bravery'],
   '5': ['fighter-weapon-mastery'],
@@ -31,19 +35,20 @@ const FEATURES: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Each feature with the level it arrives at, in level order. */
-const FEATURE_LEVELS: readonly (readonly [string, number])[] = Object.entries(FEATURES).flatMap(([level, slugs]) =>
+const FEATURE_LEVELS: ReadonlyArray<readonly [string, number]> = Object.entries(FEATURES).flatMap(([level, slugs]) =>
   slugs.map((slug): readonly [string, number] => [slug, Number(level)]),
 );
 
 /** `GrantItem` of `slug` from `level` on. */
-const atLevel = (slug: string, level: number): object => ({
+const atLevel = (slug: string, level: number): RuleJson => ({
   ...grantOf(slug),
   predicate: [{ gte: ['self:level', level] }],
 });
 
 /** A class feat slot at `level`: a fighter feat of the character's level or lower, granted once picked. */
-function classFeatSlot(level: number): readonly object[] {
+function classFeatSlot(level: number): ReadonlyArray<object> {
   const flag = `class-feat-${level}`;
+
   return [
     {
       key: 'ChoiceSet',
@@ -58,6 +63,7 @@ function classFeatSlot(level: number): readonly object[] {
 
 /** Rule index of the skill choice on the class: after Shield Block and the features. */
 const SKILL_RULE = 1 + FEATURE_LEVELS.length;
+
 /** Rule index of the first class feat slot; each slot is a `ChoiceSet` then its `GrantItem`. */
 const FIRST_FEAT_RULE = SKILL_RULE + 1;
 const RULES_PER_SLOT = 2;
@@ -87,7 +93,7 @@ const weaponSpecialization = entry('weapon-specialization', [
 ]);
 
 /** Fighter feats by level: one or more for every slot. */
-const FIGHTER_FEATS: Readonly<Record<string, readonly string[]>> = {
+const FIGHTER_FEATS = {
   '1': ['double-slice', 'sudden-charge', 'reactive-shield'],
   '2': ['aggressive-block', 'intimidating-strike', 'lunge'],
   '4': ['powerful-shove'],
@@ -102,19 +108,20 @@ const FIGHTER_FEATS: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Grants on fighter feats that read other feats: Sudden Leap needs Sudden Charge, Shield Warden the Shield Block feat. */
-const FEAT_GRANTS: Readonly<Record<string, object>> = {
-  'sudden-leap': { ...grantOf('leaping-charge'), predicate: ['feat:sudden-charge'] },
-  'shield-warden': { ...grantOf('warden-stance'), predicate: ['feat:shield-block'] },
-};
+const FEAT_GRANTS: ReadonlyMap<string, RuleJson> = new Map([
+  ['sudden-leap', { ...grantOf('leaping-charge'), predicate: ['feat:sudden-charge'] }],
+  ['shield-warden', { ...grantOf('warden-stance'), predicate: ['feat:shield-block'] }],
+]);
 
 function fighterFeat(slug: string, level: string): GrantEntry {
-  const grant = FEAT_GRANTS[slug];
+  const grant = FEAT_GRANTS.get(slug);
   const made = feat(slug, ['trait:fighter', `level:${level}`]);
+
   return grant === undefined ? made : { ...made, rules: entry(slug, [grant]).rules };
 }
 
 /** Every entry the Fighter can reach, and a rogue feat its slots never offer. */
-export const FIGHTER_CONTENT: readonly GrantEntry[] = [
+export const FIGHTER_CONTENT: ReadonlyArray<GrantEntry> = [
   fighterClass,
   feat('shield-block', ['trait:general', 'level:1']),
   ...FEATURE_LEVELS.map(([slug]) => (slug === 'weapon-specialization' ? weaponSpecialization : entry(slug))),
@@ -134,7 +141,7 @@ export function classFeatSlotAt(level: number): SlotKey {
 }
 
 /** The feat picked for each class feat slot, by level. */
-const PICKED_FEATS: Readonly<Record<string, string>> = {
+const PICKED_FEATS = {
   '1': 'sudden-charge',
   '2': 'aggressive-block',
   '4': 'powerful-shove',
@@ -149,7 +156,7 @@ const PICKED_FEATS: Readonly<Record<string, string>> = {
 };
 
 /** A pick for every class feat slot up to 20th, each a feat of the slot's level or lower, and Athletics. */
-export const LEVEL_20_PICKS: readonly (readonly [SlotKey, string])[] = [
+export const LEVEL_20_PICKS: ReadonlyArray<readonly [SlotKey, string]> = [
   [SKILL_SLOT, 'athletics'],
   ...Object.entries(PICKED_FEATS).map(([level, slug]): readonly [SlotKey, string] => [
     classFeatSlotAt(Number(level)),

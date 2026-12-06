@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { EmptyState, Heading, Stack } from '@pioneer/frontier';
-import type { ActionMode } from '@pioneer/rules/sdk';
+import { EmptyState, EmptyStateTitle, Heading, Stack } from '@pioneer/frontier';
+import type { ActionMode, ContentId } from '@pioneer/rules/sdk';
 
+import { NO_ORIGIN_NAMES } from '../origin-chain/origin-names';
+import type { OriginNames } from '../origin-chain/origin-names';
 import type { ActionLine } from './action-line';
 import { ActionList } from './action-list.component';
 import type { ShownAction } from './action-row.component';
@@ -13,7 +15,7 @@ import { ActionsMessage } from './actions-messages';
 /** A group of actions under its cost, as shown. */
 interface ShownGroup {
   readonly heading: string;
-  readonly rows: readonly ShownAction[];
+  readonly rows: ReadonlyArray<ShownAction>;
 }
 
 /**
@@ -22,26 +24,35 @@ interface ShownGroup {
  */
 @Component({
   selector: 'pio-actions-now',
-  imports: [ActionList, EmptyState, Heading, Stack, TranslocoPipe],
+  imports: [ActionList, EmptyState, EmptyStateTitle, Heading, Stack, TranslocoPipe],
   templateUrl: './actions-now.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionsNow {
   /** Undefined while loading. */
-  public readonly lines = input.required<readonly ActionLine[] | undefined>();
+  public readonly lines = input.required<ReadonlyArray<ActionLine> | undefined>();
   public readonly mode = input.required<ActionMode>();
+  /** What names the entries and items a conditional line comes from. */
+  public readonly entryNames = input<ReadonlyMap<ContentId, string>>(new Map());
+  public readonly originNames = input<OriginNames>(NO_ORIGIN_NAMES);
 
   protected readonly Message = ActionsMessage;
   readonly #words = inject(ActionWords);
 
-  protected readonly groups = computed((): readonly ShownGroup[] | undefined => {
+  readonly #names = computed(() => ({
+    entries: this.entryNames(),
+    items: this.originNames().items,
+  }));
+
+  protected readonly groups = computed((): ReadonlyArray<ShownGroup> | undefined => {
     this.#words.changed();
     const lines = this.lines();
+
     return lines === undefined
       ? undefined
       : nowGroups(lines, this.mode()).map(({ cost, lines: grouped }): ShownGroup => ({
           heading: this.#words.cost(cost),
-          rows: grouped.map((line) => this.#words.shown(line)),
+          rows: this.#words.byName(grouped).map((line) => this.#words.shown(line, this.#names())),
         }));
   });
 }

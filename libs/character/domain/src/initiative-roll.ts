@@ -12,7 +12,7 @@ export interface RollAs {
   /** The domain the roll belongs to besides the statistic's own. */
   readonly domain: Domain;
   /** The roll options the roll supplies, which predicates in the situational namespaces read. */
-  readonly options: readonly RollOption[];
+  readonly options: ReadonlyArray<RollOption>;
 }
 
 /** The last word of a selector: `stealth` for `skill:stealth`, `perception` for itself. */
@@ -26,6 +26,7 @@ function statisticName(selector: Selector): Slug {
  */
 export function initiativeRoll(statistic: Selector): RollAs {
   const name = statisticName(statistic);
+
   return {
     statistic,
     domain: INITIATIVE,
@@ -43,10 +44,12 @@ export function contentRolledAs(content: StatisticContent, as: RollAs | undefine
   if (as === undefined) {
     return content;
   }
+
   const definitions = content.definitions.map((definition) =>
     definition.selector === as.statistic && !definition.domains.includes(as.domain)
       ? { ...definition, domains: [...definition.domains, as.domain] }
       : definition,
   );
+
   return { ...content, definitions };
 }

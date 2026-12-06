@@ -10,14 +10,14 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 import { characterFeatDisplays } from './character.table';
 
 export class DrizzleFeatDisplayRepository extends FeatDisplayRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async findShown({ userId, characterId }: FeatDisplayKey): Promise<readonly FeatDisplaySection[]> {
+  public override async findShown({ userId, characterId }: FeatDisplayKey): Promise<ReadonlyArray<FeatDisplaySection>> {
     const rows = await this.#db
       .select({ section: characterFeatDisplays.section })
       .from(characterFeatDisplays)
@@ -28,6 +28,7 @@ export class DrizzleFeatDisplayRepository extends FeatDisplayRepository {
           eq(characterFeatDisplays.showGrantOnly, true),
         ),
       );
+
     return rows.map((row) => row.section);
   }
 

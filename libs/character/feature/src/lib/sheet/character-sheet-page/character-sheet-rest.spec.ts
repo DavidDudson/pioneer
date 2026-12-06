@@ -4,6 +4,8 @@ import { SheetMode } from '@pioneer/character/domain';
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
+import { pickRow } from '../../testing/option-picker-testing';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openSheet, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
@@ -21,7 +23,7 @@ const BARD = {
 };
 
 /** The play state of a hurt character with hero points `heroSpent` spent. */
-function playOf(damage: number, heroSpent: number, revision = 1): object {
+function playOf(damage: number, heroSpent: number, revision = 1): JsonObject {
   return { revision, play: { hp: { damage, temp: 0 }, resources: { 'hero-points': heroSpent } } };
 }
 
@@ -110,6 +112,7 @@ describe('CharacterSheetPage rest actions', () => {
 
   it("lists a wand's cast and overcharge among what daily preparations gives back", async () => {
     const wand = '66666666-6666-4666-8666-666666666666';
+
     const bardWithWand = {
       ...BARD,
       inventory: {
@@ -117,6 +120,7 @@ describe('CharacterSheetPage rest actions', () => {
         coins: { pp: 0, gp: 0, sp: 0, cp: 0 },
       },
     };
+
     const spent = {
       revision: 1,
       play: {
@@ -124,11 +128,13 @@ describe('CharacterSheetPage rest actions', () => {
         resources: { uses: { [`wand:${wand}`]: 1, [`wand:${wand}:overcharge`]: 1 } },
       },
     };
+
     const { root } = await openSheet(bardWithWand, {
       tab: SheetMode.Downtime,
       play: spent,
       packs: [...PACKS, ITEM_FIXTURE_FILES],
     });
+
     await vi.waitFor(() => {
       expect(restOf(root).querySelectorAll('button')).toHaveLength(4);
     });
@@ -145,6 +151,7 @@ describe('CharacterSheetPage rest actions', () => {
 
   it('prepares a staff at daily preparations, previewing its charges before they apply', async () => {
     const staff = '55555555-5555-4555-8555-555555555555';
+
     const bardWithStaff = {
       ...BARD,
       inventory: {
@@ -152,11 +159,13 @@ describe('CharacterSheetPage rest actions', () => {
         coins: { pp: 0, gp: 0, sp: 0, cp: 0 },
       },
     };
-    const { root } = await openSheet(bardWithStaff, {
+
+    const { harness, root } = await openSheet(bardWithStaff, {
       tab: SheetMode.Downtime,
       play: playOf(0, 0),
       packs: [...PACKS, ITEM_FIXTURE_FILES],
     });
+
     await vi.waitFor(() => {
       expect(restOf(root).querySelectorAll('button')).toHaveLength(4);
     });
@@ -167,13 +176,7 @@ describe('CharacterSheetPage rest actions', () => {
     });
     expect(textOf(restOf(root))).not.toMatch(/gets \d+ charges?/u);
 
-    present(restOf(root).querySelector<HTMLElement>('fr-select button')).click();
-    const option = await vi.waitFor(() =>
-      present(
-        [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((each) => textOf(each) !== 'No staff'),
-      ),
-    );
-    option.click();
+    pickRow(harness, restOf(root), { matches: (label) => label !== 'No staff' });
 
     await vi.waitFor(() => {
       expect(textOf(restOf(root))).toMatch(/gets 1 charge/u);
@@ -197,6 +200,7 @@ describe('CharacterSheetPage rest actions', () => {
       ...MERISIEL,
       build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId('wizard') }, spellAccess: [] },
     };
+
     const SPELL_PACKS = cutTo(SPELL_CONTENT_KINDS);
 
     async function openPreparations(): Promise<HTMLElement> {
@@ -208,6 +212,7 @@ describe('CharacterSheetPage rest actions', () => {
       await vi.waitFor(() => {
         expect(textOf(restOf(root))).toContain('Cantrips, cast at 1st rank');
       });
+
       return root;
     }
 
@@ -218,24 +223,25 @@ describe('CharacterSheetPage rest actions', () => {
       expect([...restOf(root).querySelectorAll('button')].filter((button) => textOf(button) === 'Change')).toHaveLength(
         2,
       );
-      expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(0);
+      expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(0);
     });
 
     it('opens a picker for each slot of the rank when its Change is pressed, and closes them on Done', async () => {
       const root = await openPreparations();
+
       const change = present(
         [...restOf(root).querySelectorAll('button')].findLast((button) => textOf(button) === 'Change'),
       );
 
       change.click();
       await vi.waitFor(() => {
-        expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(2);
+        expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(2);
       });
       expect(textOf(restOf(root))).toContain('1st rank slot 1');
 
       buttonOf(root, 'Done').click();
       await vi.waitFor(() => {
-        expect(restOf(root).querySelectorAll('pio-spell-picker')).toHaveLength(0);
+        expect(restOf(root).querySelectorAll('pio-table-picker')).toHaveLength(0);
       });
     });
 

@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideDices } from '@lucide/angular';
 import {
   Button,
   EmptyState,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStateTitle,
   Field,
   FieldError,
   FieldHint,
@@ -41,6 +44,7 @@ import type {
 import { Dc } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
+import { Dices } from 'lucide';
 
 import { DamageTargetEditor } from '../damage-target-editor/damage-target-editor.component';
 
@@ -48,6 +52,7 @@ import { DamageTargetEditor } from '../damage-target-editor/damage-target-editor
 const HISTORY_LIMIT = 10;
 const STARTING_EXPRESSION = '1d20+7';
 const STARTING_DC = 20;
+
 /** DCs the playground accepts: a generous range for trying rolls out. */
 const DC_MIN = 0;
 const DC_MAX = 99;
@@ -72,6 +77,10 @@ const PLAYGROUND_MISFORTUNE = message('play.dice.playgroundMisfortune');
     Button,
     DamageTargetEditor,
     EmptyState,
+    EmptyStateMedia,
+    EmptyStateHeader,
+    EmptyStateTitle,
+    EmptyStateDescription,
     Field,
     FieldError,
     FieldHint,
@@ -96,11 +105,12 @@ export class DicePlaygroundPage {
   readonly #format = inject(LocaleFormat);
   #rolled = 0;
 
-  protected readonly emptyIcon = LucideDices;
+  protected readonly emptyIcon = Dices;
   protected readonly text = signal(STARTING_EXPRESSION);
   readonly #outcome = computed((): ParseOutcome => parseDiceExpression(DiceExpressionText.parse(this.text())));
   protected readonly error = computed((): MessageDescriptor | undefined => {
     const outcome = this.#outcome();
+
     return outcome.ok ? undefined : outcome.error;
   });
   protected readonly fortune = signal(false);
@@ -124,47 +134,62 @@ export class DicePlaygroundPage {
   readonly #dc = computed((): Dc | undefined => {
     const parsed = Dc.safeParse(this.dcValue());
     const usable = this.againstDc() && this.dcComplete() && parsed.success && parsed.data <= DC_MAX;
+
     return usable ? parsed.data : undefined;
   });
   protected readonly dcInvalid = computed((): boolean => this.againstDc() && this.#dc() === undefined);
   protected readonly canRoll = computed((): boolean => this.error() === undefined && !this.dcInvalid());
   protected readonly againstTarget = signal(false);
   protected readonly critical = signal(false);
+  protected readonly area = signal(false);
+  protected readonly spell = signal(false);
   protected readonly target = signal<DamageTarget>(NO_DEFENCES);
-  protected readonly rolls = signal<readonly RollView[]>([]);
+  protected readonly rolls = signal<ReadonlyArray<RollView>>([]);
 
   protected roll(): void {
     const outcome = this.#outcome();
+
     if (!outcome.ok || !this.canRoll()) {
       return;
     }
+
     this.#rolled += 1;
     const roll = rollWithFortune(outcome.expression, this.#sources(), this.#random);
+
     const view = rollView(this.#rolled, {
       expression: outcome.expression,
       roll,
       degree: this.#degree(roll),
       damage: this.#damage(roll),
     });
+
     this.rolls.update((rolls) => [view, ...rolls].slice(0, HISTORY_LIMIT));
   }
 
   /** The kept roll applied to the target, when one is set up. */
   #damage(roll: FortunedRoll): DamageApplication | undefined {
     const kept = roll.rolls.find((entry) => entry.kept);
+
     if (!this.againstTarget() || kept === undefined) {
       return undefined;
     }
-    return applyDamage(kept.result, this.target(), { critical: this.critical() });
+
+    return applyDamage(kept.result, this.target(), {
+      critical: this.critical(),
+      area: this.area(),
+      spell: this.spell(),
+    });
   }
 
   /** The kept roll's degree of success, when rolling against a DC. */
   #degree(roll: FortunedRoll): DegreeResult | undefined {
     const dc = this.#dc();
     const kept = roll.rolls.find((entry) => entry.kept);
+
     if (dc === undefined || kept === undefined) {
       return undefined;
     }
+
     return degreeOfSuccess(checkOutcome(kept.result), dc);
   }
 }

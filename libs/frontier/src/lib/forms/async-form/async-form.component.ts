@@ -17,13 +17,16 @@ const formClasses = cva('block')();
  * A form whose submit calls the server. Validates through signal forms
  * (`submit()` marks every field touched and only runs the action when valid),
  * then runs `action` with the model's value as a TanStack mutation.
- * `fr-async-button type="submit"` inside shows the submission: spinner while
- * pending, a tick on success, the failure inline. Mod+Enter submits from
+ * `fr-async-button type="submit"` inside shows the submission: a turning border while
+ * pending, a green flash on success, the failure inline. Mod+Enter submits from
  * anywhere in the form, unless its submit button is disabled.
  *
  * ```html
  * <fr-async-form [form]="form" [action]="create">
- *   <fr-text-field label="Name" [formField]="form.name" />
+ *   <fr-field>
+ *     <fr-label>Name</fr-label>
+ *     <fr-text-input [formField]="form.name" />
+ *   </fr-field>
  *   <fr-async-button type="submit" variant="primary">Create</fr-async-button>
  * </fr-async-form>
  * ```
@@ -34,12 +37,12 @@ const formClasses = cva('block')();
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class AsyncForm<TModel> {
+export class AsyncForm<TModel, TResult = void> {
   readonly #i18n = inject(TranslocoService);
   public readonly form = input.required<FieldTree<TModel>>();
-  public readonly action = input.required<(value: TModel) => Promise<unknown>>();
+  public readonly action = input.required<(value: TModel) => Promise<TResult>>();
   /** Defaults to a generic "Could not save" in the viewer's locale. */
-  public readonly describeError = input<((error: unknown) => string) | undefined>(undefined);
+  public readonly describeError = input<((error: Error) => string) | undefined>(undefined);
   public readonly succeeded = output();
 
   /** The submission's state, for the submit button and anything else in the form. */
@@ -47,7 +50,7 @@ export class AsyncForm<TModel> {
     // An invalid form never ran the action: back to idle, no tick.
     accept: (submitted) => submitted,
     describeError: (error) =>
-      this.describeError()?.(error instanceof SubmitFailureError ? error.cause : error) ??
+      this.describeError()?.(error instanceof SubmitFailureError ? error.failure : error) ??
       this.#i18n.translate('frontier.async.saveFailed'),
     onSuccess: () => {
       this.succeeded.emit();
@@ -65,6 +68,7 @@ export class AsyncForm<TModel> {
       },
       (): InjectHotkeyOptions => {
         const target = this.element()?.nativeElement;
+
         return target === undefined ? { enabled: false } : { target, ignoreInputs: false };
       },
     );
@@ -77,9 +81,11 @@ export class AsyncForm<TModel> {
   #submitByKeyboard(): void {
     const element = this.element()?.nativeElement;
     const submitter = element?.querySelector<HTMLButtonElement>('button[type="submit"]') ?? undefined;
+
     if (submitter?.disabled === true) {
       return;
     }
+
     element?.requestSubmit(submitter);
   }
 
@@ -90,19 +96,24 @@ export class AsyncForm<TModel> {
 
   /** Resolves whether the form was valid and submitted; rejects with the action's failure. */
   async #submit(): Promise<boolean> {
-    const failures: SubmitFailureError[] = [];
+    const failures: Array<SubmitFailureError> = [];
+
     const submitted = await submit(this.form(), async (field) => {
       try {
         await this.action()(field().value());
       } catch (error: unknown) {
         failures.push(new SubmitFailureError(error));
       }
+
       return undefined;
     });
+
     const [failure] = failures;
+
     if (failure !== undefined) {
       throw failure;
     }
+
     return submitted;
   }
 }

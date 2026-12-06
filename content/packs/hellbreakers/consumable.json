@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4167",
+        "page": 209
       }
     ],
     "description": [
@@ -70,6 +72,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -88,7 +93,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4167",
+        "page": 209
       }
     ],
     "description": [
@@ -147,6 +154,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -165,7 +175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4172",
+        "page": 210
       }
     ],
     "description": [
@@ -263,6 +275,10 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "1515859b-0942-5670-a076-c3601999f0ba",
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -281,7 +297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4173",
+        "page": 210
       }
     ],
     "description": [
@@ -355,6 +373,10 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "free"
+      },
+      "effect": "214d0f44-9cd8-5e7f-8393-9769e842f08a",
       "usage": {
         "type": "affixed",
         "to": "a-slashing-weapon"
@@ -373,7 +395,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4174",
+        "page": 210
       }
     ],
     "description": [
@@ -447,6 +471,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
+      "effect": "8e87f75c-c8dd-598e-92ed-d2642321bdf1",
       "usage": {
         "type": "applied",
         "to": "armor"
@@ -525,6 +553,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -543,7 +574,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4175",
+        "page": 210
       }
     ],
     "description": [
@@ -603,6 +636,9 @@
       },
       "bulk": "light",
       "category": "oil",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -621,7 +657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4168",
+        "page": 209
       }
     ],
     "description": [
@@ -672,6 +710,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -690,7 +731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4176",
+        "page": 210
       }
     ],
     "description": [
@@ -769,7 +812,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4177",
+        "page": 210
       }
     ],
     "description": [
@@ -852,6 +897,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
+      "effect": "d4c0ca57-5773-5f5e-8084-8863a75d7624",
       "usage": {
         "type": "affixed",
         "to": "weapon"
@@ -870,7 +919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4177",
+        "page": 210
       }
     ],
     "description": [
@@ -944,6 +995,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
+      "effect": "d4c0ca57-5773-5f5e-8084-8863a75d7624",
       "usage": {
         "type": "affixed",
         "to": "weapon"
@@ -962,7 +1017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4178",
+        "page": 211
       }
     ],
     "description": [
@@ -1031,6 +1088,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "three"
+      },
+      "effect": "c3a4f2c0-008a-5126-8cee-805e17918394",
       "usage": {
         "type": "held",
         "hands": "two"
@@ -1049,7 +1110,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4170",
+        "page": 209
       }
     ],
     "description": [
@@ -1108,6 +1171,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1126,7 +1192,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4171",
+        "page": 210
       }
     ],
     "description": [
@@ -1186,6 +1254,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "three"
+      },
+      "effect": "b73d9b9f-9332-5708-a5c9-54b796d976a5",
       "usage": {
         "type": "held",
         "hands": "one"

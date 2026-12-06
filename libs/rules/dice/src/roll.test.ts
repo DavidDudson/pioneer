@@ -6,11 +6,13 @@ import type { RollResult } from './roll';
 import { scriptedRandom } from './testing';
 import { DiceExpressionText, DieFace, RollTotal } from './units';
 
-function roll(text: string, faces: readonly number[]): RollResult {
+function roll(text: string, faces: ReadonlyArray<number>): RollResult {
   const outcome = parseDiceExpression(DiceExpressionText.parse(text));
+
   if (!outcome.ok) {
     throw new Error(outcome.error.key);
   }
+
   return rollDice(outcome.expression, scriptedRandom(faces.map((face) => DieFace.parse(face))));
 }
 

@@ -12,21 +12,23 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
  * context may import the other.
  */
 export class CampaignVariantRuleCatalog extends VariantRuleCatalog {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
   readonly #content: ContentSource;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>, content: ContentSource) {
+  public constructor(db: BunSQLDatabase, content: ContentSource) {
     super();
     this.#db = db;
     this.#content = content;
   }
 
-  public override async of(campaignId: CampaignId): Promise<readonly VariantRuleOption[]> {
+  public override async of(campaignId: CampaignId): Promise<ReadonlyArray<VariantRuleOption>> {
     const rows = await this.#db
       .select({ packId: campaignPacks.packId })
       .from(campaignPacks)
       .where(eq(campaignPacks.campaignId, campaignId));
+
     const registry = await this.#content.registry(rows.map((row) => row.packId));
+
     return registry.variantRules().map(({ id, definition, pack }) => ({
       variantId: EnabledVariantRuleId.parse(id),
       name: VariantRuleName.parse(definition.name),

@@ -12,27 +12,36 @@ export const ARCHIVABLE_TABLES: ReadonlySet<string> = new Set([
   'characters',
   'campaigns',
   'contentPacks',
+  'contentEntries',
   'campaignItemApprovals',
+  'campaignKeyItems',
+  'characterItemAcknowledgements',
+  'characterCompanions',
 ]);
 
-interface DeleteCallShape {
-  readonly callee?: { readonly type?: string; readonly property?: { readonly name?: unknown } };
-  readonly arguments?: readonly { readonly type?: string; readonly name?: unknown }[];
+/** The syntax node of a call, as far as the rule reads it. */
+export interface DeleteCallNode {
+  readonly callee?: { readonly type?: string; readonly property?: { readonly type?: string; readonly name?: string } };
+  readonly arguments?: ReadonlyArray<{ readonly type?: string; readonly name?: string }>;
 }
 
 /** The archivable table `db.delete(table)` names, or `undefined` for any other call. */
 export function archivableDeleteTarget(
-  node: unknown,
+  node: DeleteCallNode,
   tables: ReadonlySet<string> = ARCHIVABLE_TABLES,
 ): string | undefined {
-  const { callee, arguments: args } = node as DeleteCallShape;
+  const { callee, arguments: args } = node;
+
   if (callee?.type !== 'MemberExpression' || callee.property?.name !== 'delete') {
     return undefined;
   }
+
   const [table] = args ?? [];
-  if (table?.type !== 'Identifier' || typeof table.name !== 'string') {
+
+  if (table?.type !== 'Identifier' || table.name === undefined) {
     return undefined;
   }
+
   return tables.has(table.name) ? table.name : undefined;
 }
 
@@ -47,6 +56,7 @@ export const noArchivableDelete: Rule.RuleModule = {
     return {
       CallExpression(node): void {
         const table = archivableDeleteTarget(node);
+
         if (table !== undefined) {
           context.report({ node, messageId: 'delete', data: { table } });
         }

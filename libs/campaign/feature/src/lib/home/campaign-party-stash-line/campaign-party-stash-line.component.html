@@ -1,0 +1,23 @@
+<fr-list-item>
+  <fr-item-content [heading]="'campaign.partyStash.line' | transloco: label()">
+    @if (inside() !== '') {
+      <fr-text tone="subtle" variant="caption">{{
+        'campaign.partyStash.inside' | transloco: { container: inside() }
+      }}</fr-text>
+    }
+  </fr-item-content>
+  @if (loose()) {
+    <fr-item-actions>
+      @for (character of characters(); track character.characterId) {
+        <fr-async-button
+          size="sm"
+          [action]="takeWith(character)"
+          [describeError]="describeError"
+          [pendingLabel]="'campaign.partyStash.taking' | transloco"
+          [successLabel]="'campaign.partyStash.taken' | transloco"
+          >{{ 'campaign.partyStash.takeWith' | transloco: { character: character.name } }}</fr-async-button
+        >
+      }
+    </fr-item-actions>
+  }
+</fr-list-item>

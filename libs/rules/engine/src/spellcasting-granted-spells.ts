@@ -10,19 +10,29 @@ import type {
 
 import type { RankSlots } from './spellcasting-in-play';
 
+/** The spells of `spells` that `known` lacks, each rank and spell once, in order. */
+export function freshSpells(
+  known: ReadonlyArray<GrantedSpell>,
+  spells: ReadonlyArray<GrantedSpell>,
+): ReadonlyArray<GrantedSpell> {
+  const held = new Map<GrantedSpell['rank'], Set<GrantedSpell['spell']>>();
+
+  for (const { rank, spell } of known) {
+    held.set(rank, (held.get(rank) ?? new Set()).add(spell));
+  }
+
+  return spells.filter(({ rank, spell }) => held.get(rank)?.has(spell) !== true);
+}
+
 /** Adds the spells of a `RepertoireSpells` element to those gathered for its entry, each rank and spell once. */
 export function addGrantedSpells(
-  gathered: Map<Slug, GrantedSpell[]>,
+  gathered: Map<Slug, Array<GrantedSpell>>,
   { entry, spells }: RepertoireSpellsElement,
 ): void {
   const known = gathered.get(entry) ?? [];
-  const fresh = spells.filter(
-    (spell) => !known.some(({ rank, spell: id }) => rank === spell.rank && id === spell.spell),
-  );
-  gathered.set(entry, [...known, ...fresh]);
+  gathered.set(entry, [...known, ...freshSpells(known, spells)]);
 }
 
-/** Adds the count of a `RepertoireCount` element to those gathered for its entry, added up per rank, lowest first. */
 /** The deity spells a `RepertoireDeitySpells` element lets an entry add: how many, from the deity a choice stored. */
 export interface DeityRepertoire {
   readonly choice: RuleSlug;
@@ -31,14 +41,15 @@ export interface DeityRepertoire {
 
 /** Adds a `RepertoireDeitySpells` element to those gathered for its entry. */
 export function addDeityRepertoire(
-  gathered: Map<Slug, DeityRepertoire[]>,
+  gathered: Map<Slug, Array<DeityRepertoire>>,
   { entry, choice, value }: RepertoireDeitySpellsElement,
 ): void {
   gathered.set(entry, [...(gathered.get(entry) ?? []), { choice, value }]);
 }
 
+/** Adds the count of a `RepertoireCount` element to those gathered for its entry, added up per rank, lowest first. */
 export function addRepertoireCount(
-  gathered: Map<Slug, RankSlots[]>,
+  gathered: Map<Slug, Array<RankSlots>>,
   { entry, rank, value }: RepertoireCountElement,
 ): void {
   const known = gathered.get(entry) ?? [];

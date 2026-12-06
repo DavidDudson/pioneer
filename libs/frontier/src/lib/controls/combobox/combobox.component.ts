@@ -16,32 +16,44 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { injectDebouncer } from '@tanstack/angular-pacer';
+import type { FormValueControl } from '@angular/forms/signals';
 
+import { Badge, BadgeTone } from '../../text/badge/badge.component';
 import { Control } from '../control';
-import { injectOptionVirtualizer, optionOffset } from '../option-virtualizer';
-import { SEARCH_DEBOUNCE } from '../search-input/search-input.component';
+import { injectSearchQuery } from '../search-query';
 import type { SelectOption } from '../select/select.component';
+import { VirtualRow } from '../virtual-rows/virtual-row.directive';
+import { VirtualRows } from '../virtual-rows/virtual-rows.directive';
 import { ComboboxStatus } from './combobox-status.component';
+import { samePicked, sameTextSource, textOf } from './combobox-text';
+import type { Picked, TextSource } from './combobox-text';
 import {
+  comboboxHostClasses,
   comboboxInputClasses,
   comboboxListboxClasses,
   comboboxOptionClasses,
   comboboxOptionDescriptionClasses,
+  comboboxOptionTagsClasses,
   comboboxPopupClasses,
 } from './combobox.variants';
 
+/** How many rows from the end of the loaded options `loadMore` fires. */
+const LOAD_AHEAD = 8;
+
+/** A small badge under an option's name: what kind it is, its level, a trait. */
+export interface ComboboxTag {
+  readonly label: string;
+  readonly tone?: BadgeTone;
+}
+
 /**
- * A combobox option: a select option that may say more under its label (why it can't be picked, what it needs), and
- * may be shown but not picked. A disabled option is still reached with the arrow keys, so its description is read out.
+ * A combobox option: a select option that may say more under its label (why it can't be picked, what it needs), may
+ * carry tags for what the name alone cannot say, and may be shown but not picked. A disabled option is still reached
+ * with the arrow keys, so its description is read out.
  */
 export interface ComboboxOption<TValue extends string> extends SelectOption<TValue> {
   readonly disabled?: boolean;
-}
-
-interface Picked<TValue extends string> {
-  readonly value: TValue | undefined;
-  readonly label: string | undefined;
+  readonly tags?: ReadonlyArray<ComboboxTag>;
 }
 
 /**
@@ -54,37 +66,66 @@ interface Picked<TValue extends string> {
  * matches as `options`, with `loading` while they load (skeleton rows).
  * Options are virtualised (TanStack Virtual on the listbox's own scroll), so
  * hundreds stay cheap. `committed` fires on a pick, or Enter on a closed
- * list; Escape puts the picked label back and fires `cancelled`. In a form
- * use `fr-combobox-field`.
+ * list; Escape puts the picked label back and fires `cancelled`.
+ *
+ * `multi` picks any number: `values` is the picked set, a press toggles one option and the list stays open, so
+ * a person ticks several in one visit. Picks made under an earlier query stay picked while a later query hides
+ * their options. Past the loaded options, `hasMore` and `loadingMore` let the list ask for the next page: `loadMore`
+ * fires once the end is near.
  */
 @Component({
   selector: 'fr-combobox',
-  imports: [AriaCombobox, ComboboxPopup, ComboboxStatus, ComboboxWidget, Listbox, Option],
+  imports: [
+    AriaCombobox,
+    Badge,
+    ComboboxPopup,
+    ComboboxStatus,
+    ComboboxWidget,
+    Listbox,
+    Option,
+    VirtualRow,
+    VirtualRows,
+  ],
   templateUrl: './combobox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { '[class]': 'hostClasses()' },
 })
-export class Combobox<TValue extends string> extends Control {
+export class Combobox<TValue extends string> extends Control implements FormValueControl<TValue | undefined> {
   /** The picked value; `undefined` until the user picks. */
   public readonly value = model<TValue | undefined>(undefined);
+  /** Pick any number of options: `values` is the picked set, and a press toggles one without closing the list. */
+  public readonly multi = input(false, { transform: booleanAttribute });
+  /** The picked values of a `multi` combobox; `value` is for a single pick. */
+  public readonly values = model<ReadonlyArray<TValue>>([]);
+  /** There are options past the loaded ones: scrolling near the end fires `loadMore`. */
+  public readonly hasMore = input(false, { transform: booleanAttribute });
+  /** The next page is loading: skeleton rows sit under the options. */
+  public readonly loadingMore = input(false, { transform: booleanAttribute });
   /** The matches for the last `searched` query. */
-  public readonly options = input.required<readonly ComboboxOption<TValue>[]>();
+  public readonly options = input.required<ReadonlyArray<ComboboxOption<TValue>>>();
+  /** The text the input shows while nothing is picked. Setting it again replaces whatever was typed. */
+  public readonly query = input('');
   /** Options are loading: the listbox shows skeleton rows. */
   public readonly loading = input(false, { transform: booleanAttribute });
   public readonly placeholder = input('');
+  /** The list floats over the content below the input instead of pushing it down. */
+  public readonly floating = input(false, { transform: booleanAttribute });
   /** Every keystroke, as typed: for matches that must follow the text at once. Never fired for a pick's label. */
   public readonly typed = output<string>();
   /** The typed query, debounced. Never fired for the label a pick fills in. */
   public readonly searched = output<string>();
+  /** The end of the loaded options is near and `hasMore`: append the next page. */
+  public readonly loadMore = output();
 
   protected readonly expanded = signal(false);
   /** The picked value and its label, once an option for it has loaded. */
   readonly #picked = computed<Picked<TValue>>(
     () => {
       const value = this.value();
+
       return { value, label: value === undefined ? undefined : this.#labelOf(value) };
     },
-    { equal: (left, right) => left.value === right.value && left.label === right.label },
+    { equal: samePicked },
   );
   /** The picked option's last known label, kept while a search leaves the option out. */
   readonly #pickedLabel = linkedSignal<Picked<TValue>, string | undefined>({
@@ -93,109 +134,76 @@ export class Combobox<TValue extends string> extends Control {
       if (picked.label !== undefined || previous === undefined) {
         return picked.label;
       }
+
       return previous.source.value === picked.value ? previous.value : undefined;
     },
   });
   /** The picked value with its last known label; `text` reads it, so the label is remembered from the start. */
   readonly #shown = computed<Picked<TValue>>(() => ({ value: this.value(), label: this.#pickedLabel() }), {
-    equal: (left, right) => left.value === right.value && left.label === right.label,
+    equal: samePicked,
   });
   /**
    * The input's text: the typed query, or the picked option's label. The label also fills in when
    * its option arrives after the value (an async source), but never over typing in an open list.
    */
-  protected readonly text = linkedSignal<Picked<TValue>, string>({
-    source: this.#shown,
-    computation: (picked, previous) => {
-      // Signal forms hold "nothing picked" as '', so a form reset to '' clears the text as undefined does.
-      if (picked.value === undefined || picked.value === '') {
-        return '';
-      }
-      if (previous !== undefined && untracked(this.expanded)) {
-        return previous.value;
-      }
-      return picked.label ?? previous?.value ?? '';
-    },
+  protected readonly text = linkedSignal<TextSource<TValue>, string>({
+    source: computed(() => ({ picked: this.#shown(), query: this.query() }), { equal: sameTextSource }),
+    computation: (source, previous) => textOf(source, previous?.value, untracked(this.expanded)),
   });
   /** The picked value while it is among the options; the listbox drops values it has no option for. */
-  protected readonly selected = computed<TValue[]>(() => {
+  protected readonly selected = computed<Array<TValue>>(() => {
+    if (this.multi()) {
+      // The listbox only knows the options rendered now and drops the rest, so offer it just those.
+      const rendered = new Set(this.ariaOptions().map((option) => option.value()));
+
+      return this.values().filter((value) => rendered.has(value));
+    }
+
     const value = this.value();
-    return value !== undefined && this.#pickedIndex() !== undefined ? [value] : [];
+
+    return value !== undefined && this.pickedIndex() !== undefined ? [value] : [];
   });
 
   protected readonly inputClasses = comboboxInputClasses;
-  protected readonly popupClasses = comboboxPopupClasses;
+  protected readonly popupClasses = computed(() => comboboxPopupClasses({ floating: this.floating() }));
+  protected readonly hostClasses = computed(() => comboboxHostClasses({ floating: this.floating() }));
   protected readonly listboxClasses = comboboxListboxClasses;
   protected readonly optionClasses = comboboxOptionClasses;
   protected readonly descriptionClasses = comboboxOptionDescriptionClasses;
-  protected readonly translate = optionOffset;
+  protected readonly tagsClasses = comboboxOptionTagsClasses;
+  protected readonly neutral = BadgeTone.Neutral;
 
   protected readonly field = viewChild<string, ElementRef<HTMLInputElement>>('combobox', { read: ElementRef });
-  protected readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
-  protected readonly optionElements = viewChildren<ElementRef<HTMLElement>>('optionElement');
   protected readonly ariaOptions = viewChildren<Option<TValue>>(Option);
   protected readonly listbox = viewChild<Listbox<TValue>>(Listbox);
-
+  protected readonly loadAhead = LOAD_AHEAD;
+  protected readonly keys = computed(() => this.options().map((option) => option.value));
   readonly #indexByValue = computed(
     () => new Map(this.options().map((option, index): [TValue, number] => [option.value, index])),
   );
-  readonly #pickedIndex = computed(() => {
+  protected readonly pickedIndex = computed(() => {
     const value = this.value();
+
     return value === undefined ? undefined : this.#indexByValue().get(value);
   });
   /** The keyboard-highlighted option's index. */
-  readonly #activeIndex = computed(() => {
+  protected readonly activeIndex = computed(() => {
     const active = this.ariaOptions().find((option) => option.active());
+
     return active === undefined ? undefined : this.#indexByValue().get(active.value());
   });
 
-  protected readonly virtualizer = injectOptionVirtualizer({
-    keys: computed(() => this.options().map((option) => option.value)),
-    scroller: this.scroller,
-    pinned: computed(() => {
-      const active = this.#activeIndex();
-      /*
-       * The highlight's neighbours too, so an arrow key always lands on the next option, even before
-       * the listbox has scrolled; otherwise it would skip to the next rendered one.
-       */
-      const around = active === undefined ? [] : [active - 1, active, active + 1];
-      return [...around, this.#pickedIndex()];
-    }),
-  });
-  protected readonly virtualRows = computed(() => this.virtualizer.getVirtualItems());
-  protected readonly totalSize = computed(() => this.virtualizer.getTotalSize());
-
-  /** The query `searched` last fired; undefined until it first fires. */
-  #lastSearched: string | undefined;
   /** Set while the listbox's value is put back, so that write isn't taken for a pick. */
   #syncing = false;
-  /** Cancelled on destroy, so a pending query never fires after the control is gone. */
-  readonly #debouncer = injectDebouncer(
-    (query: string) => {
-      // A pick or a new value replaced the typed query since this keystroke.
-      if (query === this.text()) {
-        this.#search(query);
-      }
+  readonly #query = injectSearchQuery({
+    current: this.text,
+    emit: (query) => {
+      this.searched.emit(query);
     },
-    { wait: SEARCH_DEBOUNCE },
-  );
+  });
 
   public constructor() {
     super();
-    afterRenderEffect(() => {
-      for (const element of this.optionElements()) {
-        this.virtualizer.measureElement(element.nativeElement);
-      }
-    });
-    // Arrow keys move the highlight; keep it in view inside the listbox, never scrolling the page.
-    afterRenderEffect(() => {
-      const index = this.#activeIndex();
-      if (index !== undefined) {
-        untracked(() => {
-          this.virtualizer.scrollToIndex(index, { align: 'auto' });
-        });
-      }
-    });
     /*
      * A listbox that opens before its options register drops the picked value as unknown, and the
      * binding never re-sends it. Put it back so the picked option shows as selected.
@@ -203,6 +211,7 @@ export class Combobox<TValue extends string> extends Control {
     afterRenderEffect(() => {
       const listbox = this.listbox();
       const selected = this.selected();
+
       if (listbox !== undefined && listbox.value().join(',') !== selected.join(',')) {
         untracked(() => {
           this.#syncing = true;
@@ -211,17 +220,23 @@ export class Combobox<TValue extends string> extends Control {
         });
       }
     });
-    // New matches start from the top.
+    // A finished load frees the end of the list to ask again, so a failed one is retried on the next scroll.
     afterRenderEffect(() => {
-      this.options();
-      untracked(() => {
-        this.virtualizer.scrollToOffset(0);
-      });
+      if (!this.loadingMore()) {
+        untracked(() => {
+          this.#loadedFor = undefined;
+        });
+      }
     });
   }
 
   protected optionAt(index: number): ComboboxOption<TValue> | undefined {
     return this.options()[index];
+  }
+
+  /** Opens the list of matches, for a link that returns to them. */
+  public open(): void {
+    this.expanded.set(true);
   }
 
   /** Puts the cursor in the input, for a shortcut that opens the box. */
@@ -232,19 +247,30 @@ export class Combobox<TValue extends string> extends Control {
   protected type(query: string): void {
     this.text.set(query);
     this.typed.emit(query);
-    this.#debouncer.maybeExecute(query);
+    this.#query.type(query);
   }
 
-  protected choose(values: readonly TValue[]): void {
+  protected choose(values: ReadonlyArray<TValue>): void {
     if (this.#syncing) {
       return;
     }
+
+    if (this.multi()) {
+      this.#chooseMany(values);
+    } else {
+      this.#chooseOne(values);
+    }
+  }
+
+  #chooseOne(values: ReadonlyArray<TValue>): void {
     // The listbox toggles: picking the picked option again empties it. That is still a pick.
-    const repicked = this.#activeIndex() !== undefined && this.#activeIndex() === this.#pickedIndex();
+    const repicked = this.activeIndex() !== undefined && this.activeIndex() === this.pickedIndex();
     const value = values[0] ?? (repicked ? this.value() : undefined);
+
     if (value === undefined) {
       return;
     }
+
     this.expanded.set(false);
     this.value.set(value);
     this.text.set(this.#labelOf(value) ?? this.text());
@@ -254,13 +280,14 @@ export class Combobox<TValue extends string> extends Control {
   /** Closing without a pick puts the picked label back over whatever was typed. */
   protected expandedChange(expanded: boolean): void {
     this.expanded.set(expanded);
+
     if (!expanded) {
       this.#restore();
     }
   }
 
   protected escape(): void {
-    this.#debouncer.cancel();
+    this.#query.cancel();
     this.#restore();
     this.cancelled.emit();
   }
@@ -272,21 +299,39 @@ export class Combobox<TValue extends string> extends Control {
     }
   }
 
+  /**
+   * The listbox reports the picks among the options rendered now; picks whose options are not rendered (a query hides
+   * them, or they are scrolled out of the window) stay as they were. The list stays open, so several can be ticked in
+   * one visit.
+   */
+  #chooseMany(shown: ReadonlyArray<TValue>): void {
+    const rendered = new Set(this.ariaOptions().map((option) => option.value()));
+    const unseen = this.values().filter((value) => !rendered.has(value));
+
+    this.values.set([...unseen, ...shown.filter((value) => rendered.has(value))]);
+    this.committed.emit();
+  }
+
+  /** The row count `loadMore` last fired for, so one end of the list asks once. */
+  #loadedFor: number | undefined;
+
+  /** The end of the options is in view: ask for the next page, once for each length the list has. */
+  protected askForMore(): void {
+    const count = this.options().length;
+    const busy = this.loading() || this.loadingMore();
+
+    if (this.hasMore() && !busy && this.#loadedFor !== count) {
+      this.#loadedFor = count;
+      this.loadMore.emit();
+    }
+  }
+
   #restore(): void {
     const value = this.value();
-    this.text.set(value === undefined ? '' : (this.#pickedLabel() ?? this.text()));
+    this.text.set(value === undefined ? this.query() : (this.#pickedLabel() ?? this.text()));
   }
 
   #labelOf(value: TValue): string | undefined {
-    const index = this.#indexByValue().get(value);
-    return index === undefined ? undefined : this.options()[index]?.label;
-  }
-
-  #search(query: string): void {
-    if (query === this.#lastSearched) {
-      return;
-    }
-    this.#lastSearched = query;
-    this.searched.emit(query);
+    return this.options()[this.#indexByValue().get(value) ?? -1]?.label;
   }
 }

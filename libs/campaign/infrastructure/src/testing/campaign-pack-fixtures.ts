@@ -1,18 +1,35 @@
 import {
-  CampaignPackService,
   CampaignItemApprovalService,
+  CampaignItemTransferService,
+  CampaignKeyItemService,
+  CampaignPackService,
+  CampaignPartyStashService,
   CampaignRuleLimitService,
   CampaignVariantService,
-  InMemoryCampaignPackRepository,
   InMemoryCampaignItemApprovalRepository,
+  InMemoryCampaignKeyItemRepository,
+  InMemoryCampaignPackRepository,
+  InMemoryCampaignPartyRepository,
   InMemoryCampaignRuleLimitRepository,
-  InMemoryFlaggedItems,
   InMemoryCampaignVariantLimits,
   InMemoryCampaignVariantRepository,
+  InMemoryCharacterDirectory,
+  InMemoryFlaggedItems,
+  InMemoryItemTransferRepository,
+  InMemoryKeyItemHolders,
   InMemoryPackCatalog,
+  InMemoryPartyStashKeeper,
+  InMemoryTransferLines,
+  InMemoryTransferSettlement,
   InMemoryVariantRuleCatalog,
 } from '@pioneer/campaign/application';
-import type { CampaignRepository } from '@pioneer/campaign/application';
+import type {
+  CampaignPartyRepository,
+  CampaignRepository,
+  CharacterDirectory,
+  PartyStashKeeper,
+  TransferLines,
+} from '@pioneer/campaign/application';
 import type { Clock } from '@pioneer/shared/kernel';
 
 /** A pack service over in-memory ports, for route tests; `catalog` says which packs exist. */
@@ -55,4 +72,74 @@ export function itemApprovalService(
     { campaigns, approvals: new InMemoryCampaignItemApprovalRepository(), flagged },
     clock,
   );
+}
+
+/** The party and characters a key items service reads, which a test shares with the party service. */
+export interface KeyItemWorld {
+  readonly party?: CampaignPartyRepository;
+  readonly characters?: CharacterDirectory;
+}
+
+/** What an item transfer test can bring of its own. */
+export interface ItemTransferWorld extends KeyItemWorld {
+  readonly lines?: TransferLines;
+}
+
+/** What a test gives the party stash service; the rest is empty. */
+export interface PartyStashWorld {
+  readonly party?: CampaignPartyRepository;
+  readonly characters?: CharacterDirectory;
+  readonly stash?: PartyStashKeeper;
+}
+
+/** The key items service over in-memory ports; no character is in the party until a test attaches one. */
+export function keyItemService(
+  campaigns: CampaignRepository,
+  clock: Clock,
+  {
+    party = new InMemoryCampaignPartyRepository(campaigns),
+    characters = new InMemoryCharacterDirectory(),
+  }: KeyItemWorld = {},
+): CampaignKeyItemService {
+  return new CampaignKeyItemService(
+    {
+      campaigns,
+      keyItems: new InMemoryCampaignKeyItemRepository(),
+      party,
+      characters,
+      holders: new InMemoryKeyItemHolders(),
+      flagged: new InMemoryFlaggedItems(),
+    },
+    clock,
+  );
+}
+
+/** The item transfer service over in-memory ports; no character is in the party and none has a line until a test says. */
+export function itemTransferService(
+  campaigns: CampaignRepository,
+  clock: Clock,
+  {
+    party = new InMemoryCampaignPartyRepository(campaigns),
+    characters = new InMemoryCharacterDirectory(),
+    lines = new InMemoryTransferLines(),
+  }: ItemTransferWorld = {},
+): CampaignItemTransferService {
+  const transfers = new InMemoryItemTransferRepository();
+
+  return new CampaignItemTransferService(
+    { campaigns, transfers, party, characters, lines, settlement: new InMemoryTransferSettlement(transfers) },
+    clock,
+  );
+}
+
+/** The party stash service over in-memory ports; no character is in the party and the stash holds nothing until a test says. */
+export function partyStashService(
+  campaigns: CampaignRepository,
+  {
+    party = new InMemoryCampaignPartyRepository(campaigns),
+    characters = new InMemoryCharacterDirectory(),
+    stash = new InMemoryPartyStashKeeper(),
+  }: PartyStashWorld = {},
+): CampaignPartyStashService {
+  return new CampaignPartyStashService({ campaigns, party, characters, stash });
 }

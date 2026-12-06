@@ -8,7 +8,7 @@ import { RichTextView } from '../../rich-text/rich-text.component';
  * A short rich-text summary cut off after a few lines, so it never grows its row.
  *
  * ```html
- * <pio-summary-cell [text]="feat.summary" />
+ * <pio-summary-cell [value]="feat.summary" />
  * ```
  */
 @Component({
@@ -18,6 +18,6 @@ import { RichTextView } from '../../rich-text/rich-text.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SummaryCell {
-  public readonly text = input.required<RichText>();
+  public readonly value = input.required<RichText>();
   public readonly lines = input<ClampLines>(ClampLines.Two);
 }

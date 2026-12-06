@@ -5,12 +5,13 @@ import * as z from 'zod';
 
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { InlineEdit } from '../../inline-edit/inline-edit';
+import { InlineEditor } from '../../inline-edit/inline-editor.directive';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { Disclosure } from '../../layout/disclosure/disclosure.component';
 import { Stack } from '../../layout/stack/stack.component';
 import { succeedSlowly } from '../../testing/story-actions';
 import { Text } from '../../text/text/text.component';
-import { Container, Space } from '../../tokens';
+import { Container, GapRole, Space } from '../../tokens';
 import { DescriptionItem } from '../description-item/description-item.component';
 import { DescriptionList } from './description-list.component';
 
@@ -20,6 +21,7 @@ const LEVEL = z.number().int().min(1).max(20);
 
 function levelEdit(initial: number): InlineEdit<number> {
   const source = signal<number | undefined>(initial);
+
   return new InlineEdit<number>({
     source,
     empty: 0,
@@ -36,12 +38,14 @@ const meta: Meta<DescriptionList> = {
   title: 'Lists/Description List',
   component: DescriptionList,
   subcomponents: { DescriptionItem },
-  decorators: [moduleMetadata({ imports: [DescriptionItem, Disclosure, InlineField, NumberInput, Stack, Text] })],
+  decorators: [
+    moduleMetadata({ imports: [DescriptionItem, Disclosure, InlineEditor, InlineField, NumberInput, Stack, Text] }),
+  ],
   argTypes: {
     gap: { control: 'select', options: Object.values(Space) },
     columnsFrom: { control: 'inline-radio', options: Object.values(Container) },
   },
-  args: { gap: Space.Xs, columnsFrom: Container.Sm },
+  args: { gap: GapRole.ListItem, columnsFrom: Container.Sm },
   render: (args) => ({
     props: args,
     template: `
@@ -56,6 +60,7 @@ const meta: Meta<DescriptionList> = {
     `,
   }),
 };
+
 export default meta;
 
 export const Plain: DescriptionListStory = {};
@@ -100,13 +105,8 @@ export const WithInlineField: DescriptionListStory = {
           <fr-inline-field label="Level" [edit]="level">
             <fr-number-input
               frInlineEditor
-              ariaLabel="Level"
               [min]="1"
               [max]="20"
-              [value]="level.draft()"
-              (valueChange)="level.change($event)"
-              (committed)="level.flushSoon()"
-              (cancelled)="level.cancel()"
             />
           </fr-inline-field>
         </fr-description-item>

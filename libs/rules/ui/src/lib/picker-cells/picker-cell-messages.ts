@@ -6,6 +6,10 @@ import type { ActionCostMessages } from '../rich-text/rich-text-messages';
 /** Message keys the picker cells render with, spelled out so the key check sees them. */
 export const PickerCellMessage = {
   Level: 'rules.pickerCell.level',
+  /** The header of every level column. */
+  LevelColumn: 'rules.column.level',
+  PriceColumn: 'rules.column.price',
+  BulkColumn: 'rules.column.bulk',
   PrerequisiteMet: 'rules.pickerCell.prerequisite.met',
   PrerequisiteUnmet: 'rules.pickerCell.prerequisite.unmet',
   PrerequisiteUnknown: 'rules.pickerCell.prerequisite.unknown',
@@ -18,6 +22,7 @@ export const PickerCellMessage = {
 
 /** The costs a rich text mark has, plus a cost that varies and none at all. */
 export const ActionKind = { ...ActionCost, Variable: 'variable', Time: 'time', Passive: 'passive' } as const;
+
 export type ActionKind = (typeof ActionKind)[keyof typeof ActionKind];
 
 /** Each cost's glyph and the words a screen reader says in its place. */
@@ -36,3 +41,15 @@ export const ACTION_KIND_MESSAGES: Readonly<Record<ActionKind, ActionCostMessage
     glyph: 'rules.pickerCell.action.passive.glyph',
   },
 };
+
+/** Cheapest first: a free action, a reaction, then one to three actions, a cost that varies, none at all. */
+export const ACTION_ORDER: ReadonlyArray<ActionKind> = [
+  ActionKind.Free,
+  ActionKind.Reaction,
+  ActionKind.One,
+  ActionKind.Two,
+  ActionKind.Three,
+  ActionKind.Variable,
+  ActionKind.Time,
+  ActionKind.Passive,
+];

@@ -15,14 +15,17 @@ async function render(attacksMade: number | undefined): Promise<HTMLElement> {
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   fixture.componentRef.setInput('attacksMade', attacksMade);
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** The three modifiers of the first Strike's "Attack +9 / +4 / -1" line. */
-function steps(page: HTMLElement): string[] {
+function steps(page: HTMLElement): Array<string> {
   const line = [...page.querySelectorAll('fr-text')]
     .map((text) => text.textContent.trim())
     .find((text) => text.startsWith('Attack ') && text.includes(' / '));
+
   return line?.replace('Attack ', '').split(' / ') ?? [];
 }
 

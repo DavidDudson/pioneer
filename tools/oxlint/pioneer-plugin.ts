@@ -3,13 +3,18 @@
  * plugin (ESLint-compatible API).
  */
 import type { Rule } from 'eslint';
+import * as z from 'zod';
 
 import { CLASS_TOKEN_MESSAGES, classTokenProblem } from '../class-tokens.ts';
 import { LAYOUT_PRIMITIVE, LAYOUT_VARIANT_MESSAGES, layoutVariantProblem } from '../layout-variants.ts';
 import { noArchivableDelete } from './archive-rules.ts';
 import { noMagicNumbers, noPrimitiveDomainTypes } from './brand-rules.ts';
+import { holdsClasses } from './class-slots.ts';
 import { noAwaitInCondition, noDerivedTypes, noInlineReturnTypes } from './code-rules.ts';
+import { noColourLiteral } from './colour-literals.ts';
 import { componentKeys } from './component-keys.ts';
+import { elevationLevels } from './elevation-levels.ts';
+import { maxPropertyRuns } from './property-rules.ts';
 
 const FRONTIER = /(?:^|\/)libs\/frontier\//u;
 const STYLE_KEYS = new Set(['styles', 'styleUrl', 'styleUrls']);
@@ -28,6 +33,7 @@ const noStylesOutsideFrontier: Rule.RuleModule = {
     if (FRONTIER.test(context.filename)) {
       return {};
     }
+
     return {
       Decorator(node: Rule.Node): void {
         for (const key of componentKeys(node).filter((name) => STYLE_KEYS.has(name))) {
@@ -75,6 +81,7 @@ const zodNamespaceImport: Rule.RuleModule = {
       ImportSpecifier(node): void {
         const declaration = node.parent;
         const imported = node.imported.type === 'Identifier' ? node.imported.name : node.imported.value;
+
         if (declaration.type === 'ImportDeclaration' && declaration.source.value === 'zod' && imported === 'z') {
           context.report({ node, messageId: 'named' });
         }
@@ -85,16 +92,18 @@ const zodNamespaceImport: Rule.RuleModule = {
 
 const RELOADS = new Set(['reload', 'assign', 'replace']);
 
+/** A node, as far as `isLocation` reads it. */
+interface LocationNode {
+  readonly type: string;
+  readonly name?: string;
+  readonly property?: { readonly type?: string; readonly name?: string };
+}
+
 /** `location` or `<anything>.location`. */
-function isLocation(node: unknown): boolean {
-  const target = node as {
-    readonly type?: unknown;
-    readonly name?: unknown;
-    readonly property?: { readonly name?: unknown };
-  };
+function isLocation(node: LocationNode): boolean {
   return (
-    (target.type === 'Identifier' && target.name === 'location') ||
-    (target.type === 'MemberExpression' && target.property?.name === 'location')
+    (node.type === 'Identifier' && node.name === 'location') ||
+    (node.type === 'MemberExpression' && node.property?.name === 'location')
   );
 }
 
@@ -110,6 +119,7 @@ const noFullPageLoad: Rule.RuleModule = {
     return {
       CallExpression(node): void {
         const { callee } = node;
+
         if (
           callee.type === 'MemberExpression' &&
           callee.property.type === 'Identifier' &&
@@ -122,6 +132,7 @@ const noFullPageLoad: Rule.RuleModule = {
       AssignmentExpression(node): void {
         const { left } = node;
         const isLocationPart = left.type === 'MemberExpression' && isLocation(left.object);
+
         if (isLocation(left) || isLocationPart) {
           context.report({ node, messageId: 'reload', data: { what: 'assigning location' } });
         }
@@ -149,6 +160,11 @@ const noRouteResolvers: Rule.RuleModule = {
   },
 };
 
+/** What a literal node holds, or a template element's cooked text. */
+type LiteralValue = string | number | bigint | boolean | RegExp | null | undefined;
+
+const STRING = z.string();
+
 /** Responsive classes live only in frontier's layout primitives; see tools/layout-variants.ts. */
 const layoutVariants: Rule.RuleModule = {
   meta: {
@@ -161,13 +177,18 @@ const layoutVariants: Rule.RuleModule = {
     if (!FRONTIER.test(context.filename)) {
       return {};
     }
+
     const inPrimitive = LAYOUT_PRIMITIVE.test(context.filename);
-    const check = (node: Rule.Node, text: unknown): void => {
-      const problem = typeof text === 'string' ? layoutVariantProblem(text, inPrimitive) : undefined;
+
+    const check = (node: Rule.Node, value: LiteralValue): void => {
+      const text = STRING.safeParse(value);
+      const problem = text.success ? layoutVariantProblem(text.data, inPrimitive) : undefined;
+
       if (problem !== undefined) {
         context.report({ node, messageId: problem.messageId, data: { variant: problem.variant } });
       }
     };
+
     return {
       Literal(node): void {
         check(node, node.value);
@@ -179,37 +200,7 @@ const layoutVariants: Rule.RuleModule = {
   },
 };
 
-const CLASS_BUILDERS = new Set(['cva', 'cx']);
 const LAYOUT_MESSAGE_IDS = new Set(Object.keys(LAYOUT_VARIANT_MESSAGES));
-
-interface AstNode {
-  readonly type?: unknown;
-  readonly value?: unknown;
-}
-
-function isString(node: AstNode): boolean {
-  return (node.type === 'Literal' && typeof node.value === 'string') || node.type === 'TemplateElement';
-}
-
-/** AST children of `node`, skipping the parent link and object keys (keys are variant names, not classes). */
-function childrenOf(node: object): unknown[] {
-  return Array.isArray(node)
-    ? (node as unknown[])
-    : Object.entries(node as Readonly<Record<string, unknown>>).flatMap(([key, child]) =>
-        key === 'parent' || key === 'key' ? [] : [child],
-      );
-}
-
-/** String literals (and template text) anywhere under `node`. */
-function stringsUnder(node: unknown): Rule.Node[] {
-  if (typeof node !== 'object' || node === null) {
-    return [];
-  }
-  if (!Array.isArray(node) && isString(node)) {
-    return [node as Rule.Node];
-  }
-  return childrenOf(node).flatMap((child) => stringsUnder(child));
-}
 
 /**
  * Frontier class strings come from semantic tokens: no arbitrary values or
@@ -230,33 +221,24 @@ const classTokens: Rule.RuleModule = {
     if (!FRONTIER.test(context.filename)) {
       return {};
     }
+
     const inPrimitive = LAYOUT_PRIMITIVE.test(context.filename);
-    const checkAll = (root: unknown): void => {
-      for (const node of stringsUnder(root)) {
-        const { type, value } = node as AstNode & { readonly value: unknown };
-        const text = type === 'TemplateElement' ? (value as { readonly cooked?: unknown }).cooked : value;
-        const problem = typeof text === 'string' ? classTokenProblem(text, inPrimitive) : undefined;
-        if (problem !== undefined && !LAYOUT_MESSAGE_IDS.has(problem.messageId)) {
-          context.report({ node, messageId: problem.messageId, data: { variant: problem.variant } });
-        }
+
+    const check = (node: Rule.Node, value: LiteralValue): void => {
+      const text = STRING.safeParse(value);
+      const problem = text.success ? classTokenProblem(text.data, inPrimitive) : undefined;
+
+      if (problem !== undefined && !LAYOUT_MESSAGE_IDS.has(problem.messageId) && holdsClasses(node)) {
+        context.report({ node, messageId: problem.messageId, data: { variant: problem.variant } });
       }
     };
+
     return {
-      CallExpression(node): void {
-        if (node.callee.type === 'Identifier' && CLASS_BUILDERS.has(node.callee.name)) {
-          checkAll(node.arguments);
-        }
+      Literal(node): void {
+        check(node, node.value);
       },
-      Property(node): void {
-        if (node.key.type === 'Identifier' && node.key.name === 'class') {
-          checkAll(node.value);
-        }
-      },
-      TSSatisfiesExpression(node: unknown): void {
-        const { expression } = node as { readonly expression?: AstNode };
-        if (expression?.type === 'ObjectExpression') {
-          checkAll(expression);
-        }
+      TemplateElement(node): void {
+        check(node, node.value.cooked);
       },
     };
   },
@@ -272,12 +254,15 @@ const plugin = {
     'no-route-resolvers': noRouteResolvers,
     'layout-variants': layoutVariants,
     'class-tokens': classTokens,
+    'elevation-levels': elevationLevels,
+    'no-colour-literal': noColourLiteral,
     'no-await-in-condition': noAwaitInCondition,
     'no-archivable-delete': noArchivableDelete,
     'no-inline-return-types': noInlineReturnTypes,
     'no-derived-types': noDerivedTypes,
     'no-magic-numbers': noMagicNumbers,
     'no-primitive-domain-types': noPrimitiveDomainTypes,
+    'max-property-runs': maxPropertyRuns,
   },
 };
 

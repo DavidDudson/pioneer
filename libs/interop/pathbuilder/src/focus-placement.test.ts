@@ -5,6 +5,7 @@ import type { CharacterDocument } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, ContentRegistry, ContentText, SlotRank } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
 import mordredFixture from './fixtures/mordred.json';
@@ -16,23 +17,29 @@ import { SpellGapReason } from './spell-listing';
 import type { SpellGap } from './spell-listing';
 
 const read = readPathbuilderExport(mordredFixture);
+
 if (!read.ok) {
   throw new Error('The Mordred fixture should be readable');
 }
+
 const mordred: PathbuilderImport = read.value;
 
 const pack = new ContentPackBuilder().withId('focus-import');
+
 pack
   .withSpell('lay-on-hands', { rank: 1, traditions: [], traits: ['focus'] })
   .withSpell('read-fate', { rank: 1, traditions: [], traits: ['focus'] })
   .withSpell('shield', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] });
+
 const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
-const knows = (spell: string, predicate: readonly string[]): object => ({
+
+const knows = (spell: string, predicate: ReadonlyArray<JsonObject | string>): JsonObject => ({
   key: 'FocusSpells',
   entry: 'champion-focus',
   spells: [spellId(spell)],
   predicate,
 });
+
 pack
   .withClassFeature('devotion', {
     rules: [
@@ -44,10 +51,11 @@ pack
         choices: [
           { value: 'hands', label: 'Lay on Hands' },
           { value: 'fate', label: 'Read Fate' },
+          { value: 'variant', label: 'Fated Variant' },
         ],
       },
       knows('lay-on-hands', ['devotion:hands']),
-      knows('read-fate', ['devotion:fate']),
+      knows('read-fate', [{ or: ['devotion:fate', 'devotion:variant'] }]),
       { key: 'FocusSpells', entry: 'champion-focus', spells: [spellId('shield')] },
     ],
   })
@@ -55,9 +63,13 @@ pack
     rules: [{ key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'devotion') }],
   })
   .withClass('wizard', ['int']);
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const slots = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
+
 const lookup = entryLookup({
   [ImportKind.Spell]: [
     ['lay-on-hands', 'Lay on Hands'],
@@ -65,6 +77,7 @@ const lookup = entryLookup({
     ['shield', 'Shield'],
   ].map(([slug, name]) => ({ id: ContentId.parse(spellId(slug ?? '')), name: ContentText.parse(name ?? '') })),
 });
+
 const content = { slots, lookup };
 
 function character(className: string): CharacterDocument {
@@ -72,7 +85,11 @@ function character(className: string): CharacterDocument {
 }
 
 /** The export, listing these focus cantrips and spells for a tradition and attribute. */
-function exporting(tradition: string, cantrips: readonly string[], spells: readonly string[]): PathbuilderImport {
+function exporting(
+  tradition: string,
+  cantrips: ReadonlyArray<string>,
+  spells: ReadonlyArray<string>,
+): PathbuilderImport {
   return {
     ...mordred,
     reported: {
@@ -92,6 +109,17 @@ describe('placeFocus', () => {
 
     expect(Object.values(choices).map(String)).toStrictEqual(['fate']);
     expect(gaps).toStrictEqual([]);
+  });
+
+  test('of two options that give the spell, picks the one the export names', () => {
+    const named = {
+      ...exporting('divine', [], ['Read Fate']),
+      names: [{ kind: ImportKind.ClassFeature, name: PathbuilderName.parse('Fated Variant') }],
+    };
+
+    const { choices } = placeFocus(character('champion'), content, named);
+
+    expect(Object.values(choices).map(String)).toStrictEqual(['variant']);
   });
 
   test('picks nothing when the focus entries already have what the export lists', () => {

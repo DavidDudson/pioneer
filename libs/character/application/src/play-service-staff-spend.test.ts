@@ -22,7 +22,7 @@ import {
   staffSpellId,
 } from '@pioneer/character/domain/testing';
 import { fixedContent } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -41,8 +41,13 @@ function wizardWithStaff(): Character {
     quantity: ItemQuantity.parse(1),
     carry: { state: 'held', hands: 1 },
   });
+
   const caster = new CharacterBuilder().named('Ezren').atLevel(5).picking('class', playerCoreClassId('wizard')).build();
-  return caster.withInventory({ items: [staff], coins: CoinsSchema.parse({}) }, clock.now());
+
+  return caster.withInventory(
+    { items: [staff], customItems: [], coins: CoinsSchema.parse({}), ledger: [] },
+    clock.now(),
+  );
 }
 
 describe('PlayService staff casts on the spend log', () => {
@@ -55,16 +60,18 @@ describe('PlayService staff casts on the spend log', () => {
   /** The spend casting `spell` from the staff. */
   function castSpend(spell: string, spendId = id): PlayCommand {
     const staff = { item: STAFF, spell: staffSpellId(spell) };
+
     return { field: PlayCommandField.SpendAction, id: spendId, action: staffSpellId(spell), cost: TWO_ACTIONS, staff };
   }
 
   async function patch(command: PlayCommand): Promise<CharacterPlay> {
     const saved = await play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command });
     ({ revision } = saved);
+
     return saved;
   }
 
-  async function refused(command: PlayCommand): Promise<unknown> {
+  async function refused(command: PlayCommand): Promise<Error> {
     return rejection(play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command }));
   }
 
@@ -95,7 +102,12 @@ describe('PlayService staff casts on the spend log', () => {
 
   test('takes the spend back after the staff is gone, since the log entry says what it spent', async () => {
     await patch(castSpend('fireball'));
-    const bare = ezren.withInventory({ items: [], coins: CoinsSchema.parse({}) }, clock.now());
+
+    const bare = ezren.withInventory(
+      { items: [], customItems: [], coins: CoinsSchema.parse({}), ledger: [] },
+      clock.now(),
+    );
+
     await repository.update(bare, ezren.version, {
       actor: bare.ownerId,
       command: CharacterCommand.CreateCharacter,

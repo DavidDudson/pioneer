@@ -1,3 +1,4 @@
+import type { Fields } from '../translate-choice-reads';
 import type { DocumentFixture } from './import-fixtures';
 import { FOUNDRY_NULL } from './kind-fixtures';
 
@@ -7,7 +8,7 @@ const SPELL_EFFECTS = { name: 'spell-effects', directory: 'spell-effects' };
 const FEAT_EFFECTS = { name: 'feat-effects', directory: 'feat-effects' };
 
 /** A part of a spell's damage as Foundry writes it. */
-export function damagePart(formula: string, type: string, kinds: readonly string[] = ['damage']): object {
+export function damagePart(formula: string, type: string, kinds: ReadonlyArray<string> = ['damage']): Fields {
   return { applyMod: false, category: FOUNDRY_NULL, formula, kinds, materials: [], type };
 }
 
@@ -24,7 +25,7 @@ const SPELL_DEFAULTS = {
   target: { value: '' },
 };
 
-export function spell(id: string, name: string, system: object): DocumentFixture {
+export function spell(id: string, name: string, system: Fields): DocumentFixture {
   return { id, name, type: 'spell', system: { ...SPELL_DEFAULTS, ...system } };
 }
 
@@ -136,7 +137,7 @@ export const RAGE_EFFECT: DocumentFixture = {
 };
 
 /** Every magic and effect fixture. */
-export const MAGIC: readonly DocumentFixture[] = [
+export const MAGIC: ReadonlyArray<DocumentFixture> = [
   FIREBALL,
   HEAL,
   COMMAND,
@@ -150,5 +151,45 @@ export const MAGIC: readonly DocumentFixture[] = [
 /** Bless with a duration of no rounds, ending as `expiry` says. */
 export function effectOfNoTime(expiry: unknown): DocumentFixture {
   const { system } = BLESS_EFFECT;
+
   return { ...BLESS_EFFECT, system: { ...system, duration: { expiry, sustained: false, unit: 'rounds', value: 0 } } };
+}
+
+export const HUMANOID_FORM = spell('UvqNp3pXlh2SYN5c', 'Humanoid Form', {
+  level: { value: 2 },
+  traits: { rarity: 'common', traditions: ['arcane', 'primal'], value: ['manipulate', 'polymorph'] },
+});
+
+/** A spell effect named for `spell`, as Foundry's `spell-effects` pack names them, with no traits. */
+export function spellEffectOf(id: string, name: string): DocumentFixture {
+  return { ...BLESS_EFFECT, id, name };
+}
+
+/** A feat that is a form, with `polymorph` among its traits. */
+export const GIANTS_STATURE = {
+  id: 'Gq3mT9xYb2LwKp7z',
+  name: "Giant's Stature",
+  type: 'feat',
+  system: {
+    level: { value: 1 },
+    traits: { rarity: 'common', value: ['polymorph'] },
+    actionType: { value: 'action' },
+    actions: { value: 1 },
+    category: 'class',
+  },
+} satisfies DocumentFixture;
+
+/** The effect of a feat, named `Effect: <feat>`, as Foundry's `feat-effects` pack names them. */
+export function featEffectOf(id: string, name: string): DocumentFixture {
+  return { ...RAGE_EFFECT, id, name };
+}
+
+/** Rage with a rolled badge of `formula`. */
+export function effectWithBadge(formula: string): DocumentFixture {
+  const { system } = RAGE_EFFECT;
+
+  return {
+    ...RAGE_EFFECT,
+    system: { ...system, badge: { evaluate: true, reevaluate: FOUNDRY_NULL, type: 'formula', value: formula } },
+  };
 }

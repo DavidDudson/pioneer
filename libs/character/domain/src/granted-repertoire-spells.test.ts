@@ -11,13 +11,16 @@ import { preparedSlots } from './prepared-spells';
 import { signatureSlots } from './signature-spells';
 import { preparedReads, slotContent, slotRefusal } from './slot-offer';
 import type { SlotContent } from './slot-offer';
+import type { SlotRefusal } from './slot-refusals';
 import { CharacterBuilder } from './testing';
+import type { JsonObject } from './testing/json-fixture';
 
 /**
  * A sorcerer as the importer gives one (ADR-0062), shrunk: a spontaneous entry with slots by level, signature spells, and
  * a bloodline whose gifts are a cantrip and a spell of each of the first two ranks.
  */
 const pack = new ContentPackBuilder().withId('sorcerer');
+
 for (const [name, rank] of [
   ['gift-cantrip', 1],
   ['other-cantrip', 1],
@@ -31,16 +34,18 @@ for (const [name, rank] of [
     traits: name.endsWith('cantrip') ? ['cantrip'] : [],
   });
 }
+
 const spell = (name: string): ContentId => ContentId.parse(pack.idOf(ContentKind.Spell, name));
-const slots = (rank: string | number, value: number, level = 1): object => ({
-  key: 'SpellSlots',
-  entry: 'sorcerer',
-  rank,
-  value,
-  ...(level > 1 ? { predicate: [{ gte: ['self:level', level] }] } : {}),
-});
+
+const slots = (rank: string | number, value: number, level = 1): JsonObject => {
+  const rule = { key: 'SpellSlots', entry: 'sorcerer', rank, value };
+
+  return level > 1 ? { ...rule, predicate: [{ gte: ['self:level', level] }] } : rule;
+};
+
 const SPELLCASTING = pack.idOf(ContentKind.ClassFeature, 'sorcerer-spellcasting');
 const BLOODLINE = pack.idOf(ContentKind.ClassFeature, 'bloodline-test');
+
 pack
   .withClassFeature('sorcerer-spellcasting', {
     rules: [
@@ -70,26 +75,32 @@ pack
       { key: 'GrantItem', item: BLOODLINE },
     ],
   });
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const content: SlotContent = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 function sorcerer(level: number, picks: Readonly<Record<string, string>> = {}): CharacterDocument {
   let builder = new CharacterBuilder().atLevel(level).picking('class', pack.idOf(ContentKind.Class, 'sorcerer'));
   builder = builder.picking('boost:1:class:0', 'cha');
+
   for (const [key, value] of Object.entries(picks)) {
     builder = builder.picking(key, spell(value));
   }
+
   return builder.build().document;
 }
 
-function slotsOf(level: number, picks?: Readonly<Record<string, string>>): PreparedSlot[] {
+function slotsOf(level: number, picks?: Readonly<Record<string, string>>): Array<PreparedSlot> {
   const document = sorcerer(level, picks);
+
   return preparedSlots(document, preparedReads(document, content));
 }
 
 /** Why the first 1st-rank repertoire slot refuses the spell `name`. */
-function refusing(name: string): unknown {
+function refusing(name: string): SlotRefusal | undefined {
   return slotRefusal(sorcerer(3), content, { slot: SlotKey.parse('repertoire:sorcerer:1:0'), selection: spell(name) });
 }
 
@@ -143,6 +154,7 @@ describe('granted repertoire spells', () => {
 
   test('a gift can be a signature spell like any other repertoire spell', () => {
     const document = sorcerer(3, { 'signature:sorcerer:1': 'gift-first' });
+
     const slot = signatureSlots(document, preparedReads(document, content)).find(
       (each) => each.key === SlotKey.parse('signature:sorcerer:1'),
     );

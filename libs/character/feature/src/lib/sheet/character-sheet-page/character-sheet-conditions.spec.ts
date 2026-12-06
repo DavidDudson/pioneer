@@ -5,6 +5,8 @@ import { ContentKind } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { CHARACTER_CONTENT_KINDS } from '../../data/content-registry-query';
+import type { JsonObject } from '../../testing/json-fixture';
+import { pickRow } from '../../testing/option-picker-testing';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, openSheet, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
@@ -26,12 +28,12 @@ const SECOND = '00000000-0000-4000-8000-000000000002';
 const UNLIMITED = { kind: 'unlimited' };
 
 /** The play state of a full-health character with `conditions` on it, at `revision`. */
-function afflictedWith(conditions: readonly object[], revision = 1): object {
+function afflictedWith(conditions: ReadonlyArray<JsonObject>, revision = 1): JsonObject {
   return { revision, play: { hp: { damage: 0, temp: 0 }, conditions } };
 }
 
-const frightened = (value: number): object => ({ id: FIRST, condition: FRIGHTENED, value, duration: UNLIMITED });
-const clumsy = (value: number): object => ({ id: FIRST, condition: CLUMSY, value, duration: UNLIMITED });
+const frightened = (value: number): JsonObject => ({ id: FIRST, condition: FRIGHTENED, value, duration: UNLIMITED });
+const clumsy = (value: number): JsonObject => ({ id: FIRST, condition: CLUMSY, value, duration: UNLIMITED });
 
 function conditionsOf(root: HTMLElement): HTMLElement {
   return present(root.querySelector<HTMLElement>('pio-sheet-conditions'));
@@ -42,7 +44,7 @@ function buttonOf(root: HTMLElement, name: string): HTMLButtonElement {
 }
 
 /** Answers the pending edit of the play state with `answer`, after checking what was sent. */
-async function answerEdit(command: object, answer: object): Promise<void> {
+async function answerEdit(command: JsonObject, answer: JsonObject): Promise<void> {
   await vi.waitFor(() => {
     const request = TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: PLAY_URL });
     expect(request.request.body).toMatchObject({ expectedRevision: 1, command });
@@ -96,9 +98,11 @@ describe('CharacterSheetPage conditions', () => {
 
   it('opens a preview of a condition with its value applied, listing the statistics it changes', async () => {
     const { root } = await openSheet(undefined, { play: afflictedWith([clumsy(2)]), packs: PACKS });
+
     const trigger = await vi.waitFor(() =>
       present(conditionsOf(root).querySelector<HTMLElement>('fr-hover-card [tabindex="0"]')),
     );
+
     trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
 
     await vi.waitFor(async () => {
@@ -149,29 +153,22 @@ describe('CharacterSheetPage conditions', () => {
   });
 
   it('adds the condition picked, with a value only when it carries one', async () => {
-    const { root } = await openSheet(undefined, { play: afflictedWith([]), packs: PACKS });
+    const { harness, root } = await openSheet(undefined, { play: afflictedWith([]), packs: PACKS });
     await vi.waitFor(() => {
       expect(textOf(conditionsOf(root))).toContain('No conditions');
     });
     expect(buttonOf(root, 'Add').disabled).toBe(true);
 
-    present(conditionsOf(root).querySelector<HTMLElement>('fr-select button')).click();
-    await TestBed.inject(ApplicationRef).whenStable();
-    const option = await vi.waitFor(() =>
-      present(
-        [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
-          (each) => each.textContent.trim() === 'Blinded',
-        ),
-      ),
-    );
-    option.click();
+    pickRow(harness, conditionsOf(root), { matches: (label) => label === 'Blinded' });
     await TestBed.inject(ApplicationRef).whenStable();
     expect(buttonOf(root, 'Add').disabled).toBe(false);
     buttonOf(root, 'Add').click();
 
     await vi.waitFor(() => {
       const request = TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: PLAY_URL });
-      const { command } = request.request.body as { command: { condition: Record<string, unknown> } };
+      // SAFETY: HttpTestingController types the request body as any.
+      // The sheet sends this command, and the test reads only the fields named here.
+      const { command } = request.request.body as { command: { condition: JsonObject } };
       expect(command).toMatchObject({ field: 'addCondition', condition: { condition: BLINDED, duration: UNLIMITED } });
       expect(command.condition).not.toHaveProperty('value');
       request.flush(afflictedWith([{ id: FIRST, condition: BLINDED, duration: UNLIMITED }], 2));

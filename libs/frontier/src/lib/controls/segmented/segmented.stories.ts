@@ -7,16 +7,17 @@ import type { SelectOption } from '../select/select.component';
 import { Segmented } from './segmented.component';
 
 type Unit = 'feet' | 'metres';
+
 type Proficiency = 'trained' | 'expert' | 'master';
 
 type SegmentedStory = StoryObj<Segmented<string>>;
 
-const UNITS: readonly SelectOption<Unit>[] = [
+const UNITS: ReadonlyArray<SelectOption<Unit>> = [
   { value: 'feet', label: 'Feet' },
   { value: 'metres', label: 'Metres' },
 ];
 
-const PROFICIENCIES: readonly SelectOption<Proficiency>[] = [
+const PROFICIENCIES: ReadonlyArray<SelectOption<Proficiency>> = [
   { value: 'trained', label: 'Trained' },
   { value: 'expert', label: 'Expert' },
   { value: 'master', label: 'Master' },
@@ -34,6 +35,7 @@ const meta: Meta<Segmented<string>> = {
     template: `<fr-segmented ${argsToTemplate(args)} />`,
   }),
 };
+
 export default meta;
 
 export const TwoOptions: SegmentedStory = {};
@@ -64,16 +66,16 @@ export const Keyboard: SegmentedStory = {
   args: { options: PROFICIENCIES, value: 'expert', ariaLabel: 'Proficiency' },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const option = (name: string): HTMLElement => canvas.getByRole('button', { name });
+    const option = (name: string): HTMLElement => canvas.getByRole('radio', { name });
     await userEvent.tab();
     await expect(option('Expert')).toHaveFocus();
     await expectFocusAfter('{ArrowRight}', option('Master'));
     await expectFocusAfter('{ArrowRight}', option('Trained'));
     await expectFocusAfter('{End}', option('Master'));
-    await expect(option('Expert')).toHaveAttribute('aria-pressed', 'true');
+    await expect(option('Expert')).toHaveAttribute('aria-checked', 'true');
     await pressKeys('{Home}{Enter}');
     await waitFor(async () => {
-      await expect(option('Trained')).toHaveAttribute('aria-pressed', 'true');
+      await expect(option('Trained')).toHaveAttribute('aria-checked', 'true');
     });
   },
 };

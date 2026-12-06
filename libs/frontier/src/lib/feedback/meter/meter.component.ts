@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { ValueOf } from '@pioneer/shared/kernel';
+import { clamp } from '@pioneer/shared/utils';
 import { cva } from 'class-variance-authority';
 
 import { LocaleFormat } from '../../locale/locale-format';
+import { figureClasses } from '../../tokens';
 import { meterTone } from './meter-tone';
 import type { MeterTone } from './meter-tone';
 
@@ -13,6 +15,7 @@ export const MeterVariant = {
   /** One block per point, for small counts: hero points, dying 0-4. */
   Segmented: 'segmented',
 } as const;
+
 export type MeterVariant = ValueOf<typeof MeterVariant>;
 
 /** Past this many points a segmented meter draws a bar: the blocks get too thin to count. */
@@ -71,7 +74,7 @@ const segmentVariants = cva('h-meter flex-1 border', {
 
 const rowClasses = cva('flex min-w-none flex-1 gap-3xs')();
 const hiddenMeterClasses = cva('sr-only')();
-const numberClasses = cva('shrink-0 text-label whitespace-nowrap tabular-nums text-fg-default')();
+const numberClasses = cva(['shrink-0 text-label whitespace-nowrap text-fg-default', figureClasses])();
 
 /**
  * A current/max amount as a bar with the number beside it: HP, focus points, dying. Owns `<meter>`, which
@@ -118,7 +121,7 @@ export class Meter {
   );
 
   /** The value as the native meter takes it: clamped into min..max, so the number never disagrees with the bar. */
-  readonly #current = computed(() => Math.min(Math.max(this.value(), this.min()), this.max()));
+  readonly #current = computed(() => clamp(this.value(), this.min(), this.max()));
 
   /**
    * One entry per point when drawn as segments, whether it is filled; undefined when drawn as a bar. Only whole
@@ -128,9 +131,11 @@ export class Meter {
     const count = this.max() - this.min();
     const filled = this.#current() - this.min();
     const segmentable = Number.isInteger(count) && Number.isInteger(filled) && count >= 1 && count <= MAX_SEGMENTS;
+
     if (this.variant() !== MeterVariant.Segmented || !segmentable) {
       return undefined;
     }
+
     return Array.from({ length: count }, (_unused, index) =>
       segmentVariants({ filled: index < filled, tone: this.tone() }),
     );

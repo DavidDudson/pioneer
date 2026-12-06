@@ -4,7 +4,7 @@ import * as z from 'zod';
 
 import { ACTION_COUNT } from './action';
 import { RulesMessage } from './messages';
-import { ActionCost, ActionCostSchema, AreaShape, AreaShapeSchema, RichText } from './rich-text';
+import { ActionCost, ActionCostSchema, AreaKind, AreaKindSchema, RichText } from './rich-text';
 import { SaveSelector, Selector } from './selector';
 import { SpellRank } from './spell-rank';
 import { SpellTargets } from './spell-targets';
@@ -21,7 +21,9 @@ export const SpellTimeUnit = {
   Month: 'month',
   Year: 'year',
 } as const;
+
 export type SpellTimeUnit = ValueOf<typeof SpellTimeUnit>;
+
 const SpellTimeUnitSchema = z.enum(SpellTimeUnit);
 
 /** How long "3 days" is: a count of a unit. */
@@ -31,7 +33,8 @@ const SpellTimeCount = Pg.smallint().positive().brand<'SpellTimeCount'>();
 const SpellTime = { count: SpellTimeCount, unit: SpellTimeUnitSchema };
 
 /** A casting time in action glyphs, or in time for longer castings and rituals. */
-export const CastTimeType = { Actions: 'actions', Time: 'time' } as const;
+export const CastTimeType = { Actions: 'actions', Time: 'time', Either: 'either' } as const;
+
 export type CastTimeType = ValueOf<typeof CastTimeType>;
 
 /** The most actions a variable casting time can take. */
@@ -41,8 +44,12 @@ const UpToCost = z.enum([ActionCost.Two, ActionCost.Three]);
 function isFewerActions(fewest: ActionCost, most: ActionCost): boolean {
   const from = ACTION_COUNT[fewest];
   const to = ACTION_COUNT[most];
+
   return from !== undefined && to !== undefined && from < to;
 }
+
+/** A casting time offers two ways at most: actions or time. */
+const CAST_OPTIONS_MAX = 2;
 
 /**
  * "[two-actions]", or with `upTo` a range the caster picks from ("[one-action] to [three-actions]", Heal); "10
@@ -58,9 +65,21 @@ const ActionsCastTime = z
   })
   .refine(({ cost, upTo }) => upTo === undefined || isFewerActions(cost, upTo), CAST_UP_TO);
 
+const TimedCastTime = z.strictObject({ type: z.literal(CastTimeType.Time), ...SpellTime });
+
+/** One way of casting: in actions or in time. */
+export const SingleCastTime = z.discriminatedUnion('type', [ActionsCastTime, TimedCastTime]);
+
+export type SingleCastTime = z.infer<typeof SingleCastTime>;
+
+/** A casting time, or one of several the caster picks from ("[two-actions] or 2 rounds", Psychic Outburst). */
 export const CastTime = z.discriminatedUnion('type', [
   ActionsCastTime,
-  z.strictObject({ type: z.literal(CastTimeType.Time), ...SpellTime }),
+  TimedCastTime,
+  z.strictObject({
+    type: z.literal(CastTimeType.Either),
+    options: z.array(SingleCastTime).min(2).max(CAST_OPTIONS_MAX).readonly(),
+  }),
 ]);
 
 export const SpellRangeType = {
@@ -73,6 +92,7 @@ export const SpellRangeType = {
   /** One of several the caster picks from ("touch or 30 feet"). */
   Either: 'either',
 } as const;
+
 export type SpellRangeType = ValueOf<typeof SpellRangeType>;
 
 /** The most ranges or durations a caster picks from. */
@@ -104,8 +124,8 @@ export const SpellRange = z.discriminatedUnion('type', [
  * area as printed ("all squares in a 20-foot-radius burst that contain plants").
  */
 export const SpellArea = z
-  .strictObject({ shape: AreaShapeSchema, size: Feet, width: Feet.optional(), details: RichText.optional() })
-  .refine((area) => area.width === undefined || area.shape === AreaShape.Line, {
+  .strictObject({ shape: AreaKindSchema, size: Feet, width: Feet.optional(), details: RichText.optional() })
+  .refine((area) => area.width === undefined || area.shape === AreaKind.Line, {
     ...issueParams(message(RulesMessage.RichTextWidthOnLine)),
     path: ['width'],
   });
@@ -122,6 +142,7 @@ export const SpellDurationType = {
   /** One of several the caster picks from ("10 minutes or 8 hours"). */
   Either: 'either',
 } as const;
+
 export type SpellDurationType = ValueOf<typeof SpellDurationType>;
 
 /** The moment an `until` duration ends: the end of this turn, the start or end of the next, or daily preparations. */
@@ -131,10 +152,12 @@ export const SpellDurationEnd = {
   NextTurnEnd: 'next-turn-end',
   DailyPreparations: 'daily-preparations',
 } as const;
+
 export type SpellDurationEnd = ValueOf<typeof SpellDurationEnd>;
 
 /** Whose turn a turn-relative `until` counts: the caster's, or the target's ("the target's next turn"). */
 export const TurnOwner = { Caster: 'caster', Target: 'target' } as const;
+
 export type TurnOwner = ValueOf<typeof TurnOwner>;
 
 const UntilDuration = z

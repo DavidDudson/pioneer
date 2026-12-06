@@ -26,6 +26,7 @@ interface CharacterDocument {
 interface Build {
   choices: Record<SlotKey, Selection>; // everything the player picked
   spellAccess: readonly ContentId[]; // uncommon, rare and unique spells it may prepare (ADR-0044)
+  lores: Record<Slug, LoreName>; // names of the custom Lores its skill picks hold, by topic (#572)
   boons: readonly ActiveEffect[]; // permanent boons; temporary ones live in play.effects
 }
 
@@ -108,6 +109,38 @@ one without, and an instance the character does not have. The engine puts each i
 Implied conditions come through the condition's own `GrantItem`; a condition another active one `overrides` is
 suppressed while that one lasts; and however many instances of a condition there are, the character has it once, at the
 highest value. Durations are stored, not counted down yet.
+
+### Feats no slot holds
+
+An import (Pathbuilder) may hold a feat that fits no slot the rules offer. The importer never forces it into one:
+`build.unplacedFeats` keeps it (schema version 11), each feat once. Whether it breaks a rule is derived on every
+read, as for the inventory (ADR-0064): `unplacedFeatBreaks` flags each listed feat no slot pick holds, with
+`rules.choices.invalid.noSlot`, and nothing flagged is stored. The list is what the flag reads from, since a feat in
+no slot is in no other place. Picking the feat in a slot takes it off the list, as does `dismissUnplacedFeat`. The
+import report counts them (`ruleBreakingFeats`), the feats tab lists them and the sheet header counts them with the
+inventory's rule breaks. A rule a published variant covers (Dual Class, Free Archetype, No Dedication Lock) is
+enabled by the import instead; the flag is for everything else.
+
+A heritage the ancestry does not offer and a language no language slot has room for are kept the same way, in
+`build.unplacedHeritage` and `build.unplacedLanguages` (schema version 12). `unplacedPickBreaks` flags the heritage
+while the heritage slot is empty and each language no slot pick holds. Picking in the slot, or `dismissUnplacedHeritage`
+and `dismissUnplacedLanguage`, takes them off. The import report counts them (`ruleBreakingPicks`), the plan tab lists
+the heritage, the exploration tab the languages, and the sheet header counts them with the rest. A second class with no
+Dual Class variant in the loaded packs is still only named in the report as not offered.
+
+A language no loaded content defines, such as Wildsong, is kept by name in `build.customLanguages` (schema version 20),
+each once whatever its case. It uses no slot and breaks no rule; the report lists it as custom, not lost, and
+`removeCustomLanguage` takes it off.
+
+The rituals a character knows are `build.rituals`, content ids listed once (schema version 17). An import fills it
+with the rituals of the export that match loaded content; one that matches none is named in the report as unmatched.
+A ritual breaks no rule, so nothing flags it.
+
+The class features and deity an import matched are `build.classFeatures` (content ids, once each) and `build.deity`
+(schema version 22). They are kept as named: nothing flags them, and the report lists only the names that matched
+nothing. A spell that matched content but fits no prepared, repertoire or innate slot is kept in
+`build.unplacedSpells`, flagged by `unplacedPickBreaks` until a slot pick is it, and `dismissUnplacedSpell` takes it
+off; the report counts it in `ruleBreakingPicks`, and the cast items on the encounter tab list it.
 
 ### Schema versions
 
@@ -207,11 +240,13 @@ the old one: the subclass and a key attribute it no longer offers read hidden, a
 `secondClass` adds a second root slot, `second-class`, beside `class` (`characterRootSlots`). It offers the same
 classes; its pick grants that class's features and opens the feat slots they ask for, each keyed by its own entry, so
 nothing collides with the first class's. A proficiency the two classes raise takes the better rank (`ranksInPlay`'s
-highest raise wins). The second class has a key attribute boost of its own, `boost:1:second-class:0`, labelled
-"Second class key attribute"; its subclass is the `ChoiceSet` tagged for that class. Skill training and increases,
-Hit Points and the class DC still read the first class. The pick is kept when the variant is off, read again when it
-comes back, and the second class is a pick like any other: schema version 7 adds it. A rogue's racket widens the key
-attribute options of both classes, since the options are not tracked per class yet.
+highest raise wins). The second class has a key attribute boost of its own, `boost:1:second-class:0`, labelled "Second
+class key attribute"; its subclass is the `ChoiceSet` tagged for that class. Skill slots follow the Dual-Class rules:
+the larger of the two classes' additional trained skills, and a skill increase at each level either class gives one.
+General and skill feat slots are had once per level, whichever class gives them. Hit Points and the class DC still
+read the first class. The pick is kept when the variant is off, read again when it comes back, and the second class is
+a pick like any other: schema version 7 adds it. A rogue's racket widens the key attribute options of both classes,
+since the options are not tracked per class yet.
 
 The engine reads the class's Hit Points and key attribute, and the ranks the effective set's `Proficiency` elements
 raise (`ranksInPlay`, the highest raise winning): the class's starting ranks, a background's skills, a feature's
@@ -265,10 +300,19 @@ after its spells and a note saying where the signature spell is cast, or that th
 A spontaneous caster swaps one repertoire spell for another each time they level up (#594). The build keeps
 `repertoireSwaps`, the slot swapped at each level; replacing or emptying a repertoire slot that opened below the
 character's level and holds another spell is that level's swap, and a second slot the same level is refused
-(`character.validation.repertoireSwapUsed`) until retraining (#515) exists. Filling an empty slot, or changing one that
-opened at the character's level, costs nothing, and the swapped slot can change again. A signature pick that held the
-spell swapped out moves to the one that replaces it, at the rank it was learned; emptying a slot leaves the signature
-pick reading invalid until it is picked again. Lowering the level and swapping there records a swap at that level too.
+(`character.validation.repertoireSwapUsed`). Retraining lifts that limit (below). Filling an empty slot, or changing
+one that opened at the character's level, costs nothing, and the swapped slot can change again. A signature pick
+that held the spell swapped out moves to the one that replaces it, at the rank it was learned; emptying a slot
+leaves the signature pick reading invalid until it is picked again. Lowering the level and swapping there records a
+swap at that level too.
+
+Retraining swaps a held feat, skill increase, repertoire spell or class choice for another over days of downtime. The
+build keeps one project, `retraining`: the slot, what it becomes, the days needed (7 for a feat, skill increase or
+repertoire spell, 30 for a class choice) and the days worked. `StartRetraining` refuses a second project, a slot that
+holds nothing or cannot be retrained, the same pick, and a pick the slot does not offer. `WorkRetraining` adds days;
+on the last one the slot's pick and the project change in one write, so a project never finishes half way, and the
+target must still be offered then. `CancelRetraining` drops the project; the days worked are lost. A finished
+retraining is not a level-up swap, so it does not count against the repertoire swap a level.
 
 A `RepertoireSpells` element ([ADR-0062](../adr/0062-repertoire-spells-are-a-rule-element.md)) fills the first
 repertoire slot of a rank with a spell the entry must know: a sorcerer's bloodline gift, an oracle's granted
@@ -334,8 +378,9 @@ per attribute the ancestry doesn't flaw already, keyed `flaw:1:ancestry:<n>`, it
 by one, as an ancestry flaw does. Each lowers a different attribute, so `selectSlot` refuses the ancestry's own flaw
 (`selectionNotOffered`) and one another voluntary flaw lowers (`character.validation.flawTaken`). A flaw is optional,
 so an empty flaw slot is never open: `characterSlots` lists only the flaws taken (subject `flaw`), filled or invalid,
-and the sheet's Choices section shows them as "Voluntary flaw". They bring no extra boost; the variant that trades two
-flaws for a free boost belongs with the variant rules ([#51](https://github.com/DavidDudson/pioneer/issues/51)).
+and the sheet's Choices section shows them as "Voluntary flaw". They bring no extra boost. Decided with
+Gradual Attribute Boosts ([#707](https://github.com/DavidDudson/pioneer/issues/707)): no variant trades two flaws for a free boost, as neither
+Player Core nor GM Core has one, so flaws stay a free choice.
 
 ### Skills
 
@@ -362,6 +407,32 @@ picked rank for each skill.
 
 The sheet's Skills section lists every skill and Lore with its total, and a picker for each trained skill and skill
 increase up to the character's level.
+
+#### Custom-named Lores
+
+A Lore no loaded content names ("Sailing Lore") is picked by typing its name in a trained skill or skill increase
+picker ([#572](https://github.com/DavidDudson/pioneer/issues/572)). Like every pick it is an input only
+([ADR-0004](../adr/0004-store-inputs-not-derived-values.md)): the slot stores `lore:<topic>` (`lore:sailing`), and the
+player's name for it goes in `build.lores`, keyed by topic (schema version 14). The topic is the name less a trailing
+"Lore", folded to a kebab-case slug, so "Sailing", "sailing lore" and "Sailing Lore" are one skill. `selectSlot` takes
+the name with the pick (`loreName`) and drops the names of Lores no pick holds any more.
+
+- **The engine derives it like a loaded Lore.** `customLoreStatistics` adds a statistic with selector
+  `skill:lore:<topic>`, base `@attr.int + @prof.skill.lore.<topic>`, key attribute Intelligence and the domains `check`,
+  `skill-check`, `int-based` and `lore`, to the definitions every derivation reads (`characterStatisticContent`). A
+  loaded statistic with the same selector wins: the pick names it, and no second one is added. The statistic is never
+  stored.
+- **Slots offer it like any skill.** `skillReads` adds the character's custom Lores to the skills a slot reads
+  (`documentSkills`), so a second training of the same topic is refused as already trained
+  (`character.validation.skillTrained`), and a later skill increase can raise it. A pick with no kept name reads by its
+  topic.
+- **The picker adds it.** With `allowLore` the skill picker shows an "Add the Lore" row for what is typed in the search
+  box when no listed skill or Lore has that name; picking it sends the typed name, which the sheet turns into the
+  `lore:<topic>` pick and its `loreName`.
+- **Pathbuilder import carries `lores`.** A Lore the loaded content has no statistic for is offered to the skill slots
+  as a custom Lore named as the export names it; `placeSkills` returns the names the picks took, and the importer keeps
+  them in `build.lores`. A Lore whose name makes no topic, or that the slots cannot raise far enough, is still a gap in
+  the report.
 
 A trained skill slot also reads the skills it cannot offer, with what trains each: the entries of the effective set that
 raise it (the class, the background) and the earlier slots whose pick took it (`SkillSlot.trained`). The sheet shows
@@ -413,18 +484,44 @@ each saves in place, and focus stays in the section.
 
 ### Archetype dedications
 
+A class feat slot offers the class's feats and every archetype feat (`item:trait:archetype`), as Player Core lets a
+character take an archetype feat in place of a class feat. A Pathbuilder import puts such a feat in the slot its
+label names ("Animist Feat 4", "Free Archetype 4") and only then in another that offers it.
+
 After a dedication feat, a character can't take another dedication until they have two other feats from that
 archetype (Player Core). The count is the `archetype` entry's `dedicationLock` (2 when absent), so a homebrew or
 variant archetype can change it. The engine adds this rule to every feat slot's offer: a dedication whose lock is
 unmet is offered as unavailable, with the reason and the archetype it waits on, never hidden.
 
 A feat slot reads the lock over the feats picked in the feat slots before it (lower level first, in the order found
-within a level); a feature's grant is not counted. Every dedication taken so far with fewer than its lock of other
+within a level) and the feats a feature grants by the slot's level (#625). A grant counts when its origin does not pass
+through a pick in a feat slot, so a pick, and what a pick grants, count by their slot. Counting is by feat: a feat
+granted by two features, or granted and also picked, counts once, where the same feat picked in two slots counts twice
+(the lock counts by pick). Every dedication taken so far with fewer than its lock of other
 archetype feats keeps another archetype's dedication out of reach, and the offer names the first such archetype with
 the feats still needed (`FeatOption.locked`). `selectSlot` refuses a locked dedication
 (`character.validation.dedicationLocked`), and a taken one reads invalid at its slot
 (`rules.choices.invalid.dedicationLocked`), so the lock holds across levels, and replacing a feat that lifted it
 flags the dedication after. The sheet's picker shows the dedication disabled, with the archetype and the count.
+
+**Free Archetype** ([#704](https://github.com/DavidDudson/pioneer/issues/704)): a variant rule whose `structure` says
+`extraSlots` and whose `rules` hold a feat `ChoiceSet` (archetype feats up to the slot's level) and its `GrantItem` at 2nd
+level and each even level above. While it is enabled it is a grant root (`variantGrantRoots`), so those slots open
+beside the character's own, keyed by the variant and the rule index of their `ChoiceSet`, and labelled "Free archetype
+feat, level 2". They offer archetype feats under the dedication lock like any other feat slot. A pick is kept when the
+variant is off, reads as hidden, and is read again when it comes back.
+
+**Gradual Attribute Boosts** ([#707](https://github.com/DavidDudson/pioneer/issues/707)): a variant rule whose
+`structure` says `gradualBoosts`. While it is in force `BoostContent.gradual` is set, and the free boosts at 5th, 10th,
+15th and 20th level become one boost a level over that level and the three before it (2nd-5th, 7th-10th, 12th-15th,
+17th-20th), keyed `boost:<level>:free:0`; the four at 1st level are unchanged. A pick in a slot the schedule no longer
+has (`boost:5:free:2`) is kept, reads as hidden, and counts again when the variant is off.
+Each group is one set of boosts, so its four boosts raise different attributes, and a boost counts from the level
+it is taken at. A Pathbuilder import always uses the usual schedule.
+
+**Ancestry Paragon** ([#706](https://github.com/DavidDudson/pioneer/issues/706)): the same `extraSlots` mechanism, with
+an ancestry feat `ChoiceSet` (`ownTrait: ancestry`, feats up to the slot's level) at 1st level and each even level, so
+it opens the same labelled slots beside the character's own and keeps a pick when it is off.
 
 The engine also reports each archetype the character has: its feats taken, the feats still needed, and the
 earliest planned level at which another dedication becomes legal. The Plan tab shows this per archetype ("Medic:
@@ -432,12 +529,40 @@ earliest planned level at which another dedication becomes legal. The Plan tab s
 that level is valid; one below it is flagged at its level like any other invalid plan. Free Archetype adds slots
 but doesn't change the lock.
 
+A planned pick that stops holding (a prerequisite retrained away, errata) reads invalid at the level it opens (#493). The
+timeline marks that level "Plan breaks here", and the slot shows the reason.
+
 ## Inventory
 
 `inventory.items` lists what the character carries (schema version 2, #471). Each item is an `InventoryItemId`, the
 content it is (`ContentId` of an armour, consumable, equipment, shield, treasure or weapon entry), a quantity, the
 item it is stowed in, if any, the player's name for it, if any, how it is carried and whether it is invested (schema
 version 3, #472). `inventory.coins` holds platinum, gold, silver and copper, each 0 or more.
+
+`inventory.ledger` records every change to `inventory.coins`, oldest first (schema version 23, #512;
+[ADR-0082](../adr/0082-the-coin-ledger-is-stored-beside-the-coins-it-explains.md)). Coins stay stored
+by coin, any mix of platinum, gold, silver and copper. An entry is a reason (`opening`, `purchase`, `income`,
+`adjustment` or `transfer`), a signed change for each coin and the time it was made (an opening entry written by the
+upgrade has none).
+`Character.apply` and `withInventory` write the entry themselves by comparing the coins before and after an edit, so no
+path can change the purse without one: `coins` always equals the sum of the entries, coin by coin. A new character's
+coins and an older character's, on upgrade, become the `opening` entry. A purchase pays with exact coins where the
+purse allows and otherwise breaks the next larger coin and gives change ([Shop](#shop)); its entry holds the net change.
+Earn Income (#513) is the `earnIncome` patch: a task level (0 to 20), the rank in the skill (trained or better: the
+Income Earned table has no untrained column), the degree of success the skill check reached and the days worked. The
+domain pays the table's amount for each day (`earn-income.json`, Player Core Table 4-2) into the purse as one `income`
+entry, so a critical failure leaves no entry. The client rolls, as for every check, and sends the degree.
+`giftCoins` adds any mix of coins without paying and `takeCoins` removes them: each carries a reason (`gift` or `loot`)
+and an optional note, which the entry keeps. A take is worth its coins' value, so it makes change where a larger coin
+must break, and is refused (`character.validation.cannotTakeCoins`) when the purse is worth less. Later stories add
+their own reasons (crafting and ritual costs). `simplifyCoins` trades small coins up (10 cp to 1 sp, 10 sp to 1 gp,
+10 gp to 1 pp), the smaller coins first so a carry can carry again, as one `simplify` entry whose changes sum to
+nothing in value; it is refused (`character.validation.nothingToSimplify`) when no coin can be traded up. The Wealth
+section shows the purse's worth in gold and the entries, newest first.
+
+`inventory.customItems` lists the items an import found no content for (schema version 19, #310): an id, the name
+Pathbuilder gave, a quantity and `origin: import`. A custom item weighs nothing, takes no container, carry state, rune
+or investment, and is never dropped by the import. `removeItem` takes it off by its id.
 
 - **Containers.** An item can go in another item whose content is equipment with a `container` (a backpack), and
   containers nest. The document refuses an item in one it hasn't and containers that hold each other.
@@ -452,6 +577,9 @@ version 3, #472). `inventory.coins` holds platinum, gold, silver and copper, eac
   (`containerNotFound`), one inside itself or something it holds (`containerInsideItself`), content no loaded pack
   has as an item (`unknownItem`) or as a kit (`unknownKit`), stowing in an item that holds nothing (`notAContainer`)
   and a purchase the coins don't cover (`cannotAfford`, `cannotAffordKit`).
+- **What a container does to Bulk.** `containerLoad` says whether a container adds all of what it holds (a sack, a
+  chest), ignores some of it (a backpack's first 2 Bulk) or adds none (a spacious pouch, a bag of holding), from its
+  `ignored` against its `capacity`. The place picker shows that as the reason beside the Bulk it holds.
 - **Removing a container** moves what it held out to where the container was, so nothing inside is lost.
 - **Carrying.** `carry` is `worn`, `held` with `hands` (1 or 2), `stowed` (the default, and a new item's) or
   `dropped`. It lives on the item, as Foundry pf2e's `system.equipped` does, but stays a play-state field whose
@@ -486,7 +614,8 @@ version 3, #472). `inventory.coins` holds platinum, gold, silver and copper, eac
   marked favoured when the deity favours its base (ADR-0048). The sheet's Strikes section lists each Strike with its
   traits, its attack at the first, second and third attack of a turn (agile weapons take -4 and -8), its damage, and
   the breakdowns of the attack and the damage bonus. A held shield's Hardness, Hit Points and Broken Threshold (half
-  its Hit Points) sit beside them (`heldShields`); a reinforcing rune does not change them yet.
+  its Hit Points) sit beside them (`heldShields`); a reinforcing rune on the shield adds to them by its grade, up to
+  the rune's maximum (`reinforced`).
   Armour's check and Speed penalties wait for skills and Speed on the sheet.
 - **Runes.** An item's `runes` are those etched onto it, over those its content comes with
   ([ADR-0042](../adr/0042-etched-runes-stored-over-content.md)). `etchRune { id, rune }` etches a fundamental rune at
@@ -565,11 +694,52 @@ with its own `play_revision`, and read into `document.play`: play-state commands
 `version`, and build saves never write play state ([ADR-0023](../adr/0022-foundry-module-and-sync-model.md)). It
 syncs with Foundry per the campaign's mode (see [play-and-campaigns.md](play-and-campaigns.md#campaigns)).
 
+## Companions
+
+A familiar, and later an animal companion or eidolon, is a `Companion`: a row of its own that the character owns, with
+statistics derived from the master ([ADR-0079](../adr/0079-a-familiar-is-a-companion-row-with-derived-statistics.md)).
+
+```text
+character_companions
+  id, character_id, kind, name, form jsonb, granted_by, created_at, archived_at, archive_reason
+```
+
+```ts
+interface Companion {
+  readonly id: CompanionId;
+  readonly kind: CompanionKind; // 'familiar' now; M23 adds 'animal-companion', 'eidolon'
+  readonly name: CompanionName;
+  readonly form: CompanionForm; // shape settles with the familiar rules spike
+  readonly grantedBy: SlotKey;
+  readonly archived?: CompanionArchive; // { at, reason: 'replaced' | 'released' }; absent while live
+}
+
+interface CompanionPlay {
+  readonly damage: HitPoints;
+  readonly temp: HitPoints;
+  readonly conditions: readonly ConditionInstance[];
+  readonly status: CompanionStatus; // active | absent | absorbed | dead
+}
+```
+
+- **Build:** the day's abilities and the spells it knows are choice slots, `companion:<id>:ability:<n>` and
+  `companion:<id>:spell:<n>`.
+- **Play:** `PlayState.companions: Record<CompanionId, CompanionPlay>`. Death is a status, not an archive.
+- **Writes:** a build write to a companion row shares the character's transaction and bumps `characters.version`.
+- **Animal companion:** same row, `kind = 'animal-companion'`, `form = { species: ContentId }`; up to four live, one
+  `active`; tier derived from feats ([ADR-0080](../adr/0080-an-animal-companion-is-a-companion-row-with-a-species.md)).
+- **Archive:** replacing or releasing sets `archived_at` and a reason; `restore` brings it back while no other active
+  companion of the kind holds the one-active-per-kind index.
+
 ## Content a campaign has not enabled
 
-A character in a campaign uses the campaign's homebrew packs and variant rules and ignores its own rows
-([ADR-0060](../adr/0060-a-character-uses-its-own-packs-until-a-campaign-decides.md),
-[ADR-0061](../adr/0061-variant-rules-are-enabled-per-campaign-and-character.md)). What the character would use on its
+A character in a campaign picks and browses from the campaign's homebrew packs and variant rules while its own rows
+wait ([ADR-0060](../adr/0060-a-character-uses-its-own-packs-until-a-campaign-decides.md),
+[ADR-0061](../adr/0061-variant-rules-are-enabled-per-campaign-and-character.md)). It does not lose what it already
+holds: its registry is the effective set plus every homebrew pack its document refers to, and the packs outside the
+effective set are flagged unsupported. Pickers use the effective set only, so nothing new comes from an unsupported
+pack, and a held pack the owner can no longer read is left out. A variant rule defined by an unsupported pack is
+dropped. What the character would use on its
 own and the campaign has not enabled is never banned, only warned about: the Plan page names it so the player can raise
 it with the GM, and the sheet derives as before. `GET /characters/:id/unenabled-content` answers it, for the owner only;
 it is empty while the character is in no campaign. What a character "uses" of each kind:
@@ -597,16 +767,57 @@ interface Override {
   type?: ModifierType; // adjust only, defaults to untyped
   predicate?: Predicate; // overrides can be conditional too
   reason: string; // required: why the statistic differs from what the rules give
-  by: UserId;
-  at: Instant;
+  by: UserId; // the latest author
+  at: Instant; // when they made it
+  revisions: OverrideRevision[]; // the states an edit replaced, each with its author and time
+  removed?: { by: UserId; at: Instant; reason: string }; // set once taken off; the override stays on record
 }
 ```
+
+`CharacterDocument.overrides` stores these as the author's inputs (schema version 14, #1127); the rule element each
+compiles to is derived on every read (`overrideRules`), an adjust as a typed `FlatModifier` and a set as a `Change`
+that overrides, so removing one restores the total without it. `addOverride`, `editOverride` and `removeOverride` are
+the patches; each runs as its own audited command. An edit keeps the state it replaces in `revisions`, and a removal
+keeps the override with `removed` set (ADR-0062), so nothing is silent. An override with no reason, or only spaces,
+is refused with `character.validation.overrideReasonRequired`.
 
 Overrides are compiled into rule elements with an `override` origin and run through the engine like anything
 else (see [rules-engine.md](rules-engine.md#overrides)). The sheet shows a marker on every overridden statistic and
 the breakdown lists who set it, when and why. Overrides are the only way to change a derived statistic: the
 sheet never edits one in place, and an override without a reason is rejected. A GM can add overrides to campaign
 characters; the player sees them.
+
+### Custom effects
+
+A custom effect is a named bundle of adjust and set lines with one reason, switched on and off as a whole (a GM's
+blessing, a homebrew curse). `CharacterDocument.customEffects` stores them beside `overrides` (schema version 18,
+story #1132); an override keeps its own shape and a custom effect is not an override with an `effectId`.
+
+```ts
+interface CustomEffect {
+  id: CustomEffectId;
+  name: string; // required; shown in the breakdown
+  reason: string; // required, one for the whole effect
+  lines: { target: Selector; mode?: 'adjust' | 'set'; value: number; type?: ModifierType; predicate?: Predicate }[]; // at least one; no mode reads as adjust; a set has no type
+  by: UserId; // who added it
+  byRole: 'player' | 'gm'; // what `by` was to the character
+  at: Instant;
+  enabled: boolean; // starts on
+  toggles: { by: UserId; byRole: 'player' | 'gm'; at: Instant; enabled: boolean }[]; // the latest 100 switches, oldest dropped first
+  removed?: { by: UserId; at: Instant; reason: string }; // set once taken off; the effect stays on record
+}
+```
+
+While `enabled`, each line compiles (`customEffectRules`) to a typed `FlatModifier` (an adjust) or a `Change` that
+overrides (a set, which pins the statistic as a standalone set override does), with the effect's name as its
+`display.label` and an `override` origin hop naming who added it and why, so the breakdown lists the lines under the
+effect's name. This is the way to adjust or set a statistic for a boon or a curse: a statistic row has no control of its
+own for it, and the Overrides section only edits and removes the overrides already made. Switching off compiles
+nothing and switching on restores every line. A toggle to the state the effect is already in records nothing; an
+effect keeps its latest 100 switches, dropping the oldest, so switching never runs out. `addCustomEffect`,
+`toggleCustomEffect` and `removeCustomEffect` are the patches, each its own audited command. A removal keeps the
+effect with `removed` set (ADR-0062). The GM of a campaign may add and switch effects on its characters; an effect a
+GM added is the GM's to remove, as for an override.
 
 ## Import and export
 
@@ -636,6 +847,9 @@ characters; the player sees them.
   `classBoosts` in its `secondClass` boost set, and the variant rule is enabled for the character (a
   `character_variant_rules` row, as the owner enabling it would write). Otherwise the report lists the second class as
   unmatched, or as not offered when the content matches but the variant isn't there, and nothing is enabled.
+  An export with feats in "Free Archetype N" slots enables the Free Archetype variant rule the same way, before the
+  feats are placed, so they fill its slots ([#309](https://github.com/DavidDudson/pioneer/issues/309)); with no pack
+  that defines the variant those feats are listed as not offered.
 - **Pioneer JSON:** the `CharacterDocument` without its id and owner, with content named by pack and slug
   ([ADR-0056](../adr/0056-pioneer-character-file-format.md)). Homebrew entries referenced by the character are
   embedded so the file is portable; an import makes them for the importer or reuses identical ones, and reports a

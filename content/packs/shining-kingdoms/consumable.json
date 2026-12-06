@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3761"
       }
     ],
     "description": [
@@ -118,6 +120,9 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -136,7 +141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3762"
       }
     ],
     "description": [
@@ -234,6 +241,10 @@
       },
       "bulk": "light",
       "category": "potion",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "c22e3ce4-515a-530e-966c-f4f97e8e7c84",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -252,7 +263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3762"
       }
     ],
     "description": [
@@ -350,6 +363,10 @@
       },
       "bulk": "light",
       "category": "potion",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "c22e3ce4-515a-530e-966c-f4f97e8e7c84",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -368,7 +385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3762"
       }
     ],
     "description": [
@@ -466,6 +485,10 @@
       },
       "bulk": "light",
       "category": "potion",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "c22e3ce4-515a-530e-966c-f4f97e8e7c84",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -484,7 +507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3763"
       }
     ],
     "description": [
@@ -511,7 +536,51 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 30
+            "dc": 30,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The foe takes the normal damage from the ammunition, instead of the 10d8 slashing damage."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The foe takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The foe takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The foe takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ". A creature reduced to 0 HP from this damage is ripped limb from limb, and it instantly dies; its gear remains."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -623,7 +692,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3763"
       }
     ],
     "description": [
@@ -650,7 +721,51 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 38
+            "dc": 38,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The foe takes the normal damage from the ammunition, instead of the 15d8 slashing damage."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The foe takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The foe takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The foe takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ". A creature reduced to 0 HP from this damage is ripped limb from limb, and it instantly dies; its gear remains."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -762,7 +877,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3768"
       }
     ],
     "description": [
@@ -844,6 +961,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "worn"
       }

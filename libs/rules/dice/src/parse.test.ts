@@ -9,17 +9,21 @@ import { DiceExpressionText, TextPosition } from './units';
 
 function parsed(text: string): DiceExpression {
   const outcome = parseDiceExpression(DiceExpressionText.parse(text));
+
   if (!outcome.ok) {
     throw new Error(`expected ${text} to parse, got ${outcome.error.key}`);
   }
+
   return outcome.expression;
 }
 
 function failure(text: string): ParseFailure {
   const outcome = parseDiceExpression(DiceExpressionText.parse(text));
+
   if (outcome.ok) {
     throw new Error(`expected ${text} to fail`);
   }
+
   return outcome;
 }
 
@@ -49,6 +53,12 @@ describe('parseDiceExpression', () => {
     const [persistent, splash] = parsed(' 1D6 [ Persistent , Bleed ] + 1 [splash,acid] ').terms;
     expect(persistent?.tags).toEqual({ category: DamageCategory.Persistent, type: 'bleed' });
     expect(splash?.tags).toEqual({ category: DamageCategory.Splash, type: 'acid' });
+  });
+
+  test('the ignore-resistance tag, in any order with the type', () => {
+    const [first, second] = parsed('1d6[ignore-resistance,fire]+1d4[fire]').terms;
+    expect(first?.tags).toEqual({ type: 'fire', ignoreResistance: true });
+    expect(second?.tags).toEqual({ type: 'fire' });
   });
 
   test('a leading minus and a bare die', () => {

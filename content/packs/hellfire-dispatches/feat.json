@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8883"
       }
     ],
     "description": [
@@ -57,7 +59,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8827"
       }
     ],
     "description": [
@@ -103,7 +107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8916"
       }
     ],
     "description": [
@@ -206,7 +212,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8813"
       }
     ],
     "description": [
@@ -273,7 +281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8839"
       }
     ],
     "description": [
@@ -304,6 +314,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Golden Legionnaire Dedication",
+          "predicate": ["feat:golden-legionnaire-dedication"]
+        },
+        {
+          "text": "trained in martial firearms"
+        }
+      ],
       "archetype": "8668c731-5908-53f8-8421-d84a3c1c1c36"
     }
   },
@@ -319,7 +338,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8814"
       }
     ],
     "description": [
@@ -474,7 +495,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8884"
       }
     ],
     "description": [
@@ -520,7 +543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8902"
       }
     ],
     "description": [
@@ -591,7 +616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8824"
       }
     ],
     "description": [
@@ -689,7 +716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8907"
       }
     ],
     "description": [
@@ -887,7 +916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8874"
       }
     ],
     "description": [
@@ -1019,7 +1050,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8922"
       }
     ],
     "description": [
@@ -1108,7 +1141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8834"
       }
     ],
     "description": [
@@ -1146,7 +1181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8901"
       }
     ],
     "description": [
@@ -1176,6 +1213,16 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Magical Crafting",
+          "predicate": ["feat:magical-crafting"]
+        },
+        {
+          "text": "Snarecrafter Dedication",
+          "predicate": ["feat:snarecrafter-dedication"]
+        }
       ]
     }
   },
@@ -1191,7 +1238,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8904"
       }
     ],
     "description": [
@@ -1245,7 +1294,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8867"
       }
     ],
     "description": [
@@ -1342,7 +1393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8881"
       }
     ],
     "description": [
@@ -1416,7 +1469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8836"
       }
     ],
     "description": [
@@ -1429,7 +1484,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:lore:warfare"
+            "statistic": "skill:lore:warfare",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The ally gains a +2 circumstance bonus to AC against the target creature's or hazard's next attack."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but the bonus is +1."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The ally takes a –1 circumstance penalty to AC against the target creature's or hazard's next attack."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1509,6 +1584,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Golden Legionnaire Dedication",
+          "predicate": ["feat:golden-legionnaire-dedication"]
+        },
+        {
+          "text": "expert in Warfare Lore",
+          "predicate": [
+            {
+              "gte": ["skill:lore:warfare:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -1527,7 +1616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8840"
       }
     ],
     "description": [
@@ -1621,7 +1712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8844"
       }
     ],
     "description": [
@@ -1670,7 +1763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8828"
       }
     ],
     "description": [
@@ -1802,7 +1897,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8841"
       }
     ],
     "description": [
@@ -1841,6 +1938,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Reactive Strike",
+          "predicate": ["feat:reactive-strike"]
+        },
+        {
+          "text": "trained in martial firearms"
+        }
+      ],
       "archetype": "8668c731-5908-53f8-8421-d84a3c1c1c36"
     }
   },
@@ -1856,7 +1962,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8934"
       }
     ],
     "description": [
@@ -1910,7 +2018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8862"
       }
     ],
     "description": [
@@ -2062,7 +2172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8946"
       }
     ],
     "description": [
@@ -2273,7 +2385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8849"
       }
     ],
     "description": [
@@ -2411,7 +2525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8815"
       }
     ],
     "description": [
@@ -2564,7 +2680,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8942"
       }
     ],
     "description": [
@@ -2654,7 +2772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8876"
       }
     ],
     "description": [
@@ -2684,7 +2804,90 @@
           },
           {
             "type": "check",
-            "statistic": "skill:intimidation"
+            "statistic": "skill:intimidation",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "12d6",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": ". It can't reduce its frightened condition below 1 if it ends its turn adjacent to you."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6d6",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected, and the embarrassment causes you to take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6d6",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2861,6 +3064,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Dandy Dedication",
+          "predicate": ["feat:dandy-dedication"]
+        },
+        {
+          "text": "master in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "frequency": {
@@ -2882,7 +3099,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8905"
       }
     ],
     "description": [
@@ -2958,7 +3177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8892"
       }
     ],
     "description": [
@@ -2971,7 +3192,57 @@
           },
           {
             "type": "check",
-            "statistic": "skill:intimidation"
+            "statistic": "skill:intimidation",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ". Until the start of your next turn, if the target attempts to Cast a Spell with the divine trait, it must succeed at a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "flat",
+                  "dc": 7
+                },
+                {
+                  "type": "text",
+                  "text": " or the action is lost."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": ", and the DC of the "
+                },
+                {
+                  "type": "check",
+                  "statistic": "flat",
+                  "dc": 5
+                },
+                {
+                  "type": "text",
+                  "text": " is 5."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3091,7 +3362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8854"
       }
     ],
     "description": [
@@ -3162,7 +3435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8931"
       }
     ],
     "description": [
@@ -3224,7 +3499,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8861"
       }
     ],
     "description": [
@@ -3264,6 +3541,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Twilight Talon Dedication",
+          "predicate": ["feat:twilight-talon-dedication"]
+        },
+        {
+          "text": "master in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
     }
   },
@@ -3279,7 +3570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8938"
       }
     ],
     "description": [
@@ -3366,7 +3659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8917"
       }
     ],
     "description": [
@@ -3402,6 +3697,15 @@
               "text": "Undersea Privateer Dedication; you have a swim Speed"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Undersea Privateer Dedication",
+          "predicate": ["feat:undersea-privateer-dedication"]
+        },
+        {
+          "text": "you have a swim Speed"
         }
       ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
@@ -3484,7 +3788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8940"
       }
     ],
     "description": [
@@ -3588,7 +3894,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8865"
       }
     ],
     "description": [
@@ -3601,7 +3909,52 @@
           },
           {
             "type": "check",
-            "statistic": "skill:deception"
+            "statistic": "skill:deception",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You and the target are considered allies until the end of your next turn or until you take a hostile action against it, whichever comes first. In order to take a hostile action against you, the target must succeed at a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": {
+                    "against": "skill:deception"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " save against your Deception DC or it loses the action."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "As critical success, but lasts until the end of your turn or until you take a hostile action against it, whichever comes first."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "No effect."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target knows you attempted to fool it and plays along. You're "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " to the target until the beginning of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3723,7 +4076,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8932"
       }
     ],
     "description": [
@@ -3830,7 +4185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8919"
       }
     ],
     "description": [
@@ -3925,7 +4282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8875"
       }
     ],
     "description": [
@@ -3938,7 +4297,60 @@
           },
           {
             "type": "check",
-            "statistic": "skill:deception"
+            "statistic": "skill:deception",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 3"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4067,7 +4479,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8878"
       }
     ],
     "description": [
@@ -4125,7 +4539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8857"
       }
     ],
     "description": [
@@ -4167,6 +4583,59 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected and becomes temporarily immune to your Frightening Indignation for 1 minute."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and can't reduce its frightened condition below 1 while it's in your aura."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -4301,7 +4770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8947"
       }
     ],
     "description": [
@@ -4347,7 +4818,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8885"
       }
     ],
     "description": [
@@ -4396,6 +4869,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Starstone Aspirant Dedication",
+          "predicate": ["feat:starstone-aspirant-dedication"]
+        },
+        {
+          "text": "master in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "641dd17e-cb81-53ab-aa9e-6a4cd5f28dd1"
     }
   },
@@ -4411,7 +4898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8825"
       }
     ],
     "description": [
@@ -4465,7 +4954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8888"
       }
     ],
     "description": [
@@ -4524,6 +5015,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Battle Medicine",
+          "predicate": ["feat:battle-medicine"]
+        },
+        {
+          "text": "can't have a patron deity"
+        }
       ]
     }
   },
@@ -4539,7 +5039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8930"
       }
     ],
     "description": [
@@ -4607,7 +5109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8835"
       }
     ],
     "description": [
@@ -4709,7 +5213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8850"
       }
     ],
     "description": [
@@ -4753,6 +5259,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Steel Falcon Dedication",
+          "predicate": ["feat:steel-falcon-dedication"]
+        },
+        {
+          "text": "trained in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "29bb5d2c-235b-5ca4-be09-46317199339d"
     }
   },
@@ -4768,7 +5288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8886"
       }
     ],
     "description": [
@@ -4814,7 +5336,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8842"
       }
     ],
     "description": [
@@ -4860,6 +5384,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Golden Legionnaire Dedication",
+          "predicate": ["feat:golden-legionnaire-dedication"]
+        },
+        {
+          "text": "trained in martial firearms"
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -4878,7 +5411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8812"
       }
     ],
     "description": [
@@ -4977,7 +5512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8817"
       }
     ],
     "description": [
@@ -5063,6 +5600,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellknight Dedication",
+          "predicate": ["feat:hellknight-dedication"]
+        },
+        {
+          "text": "you've refused to take or have failed the Hellknight Test"
+        }
+      ],
       "archetype": "f7e53697-be8f-5b31-806c-07d9c007b738"
     }
   },
@@ -5078,7 +5624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8820"
       }
     ],
     "description": [
@@ -5139,6 +5687,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellknight Dedication",
+          "predicate": ["feat:hellknight-dedication"]
+        },
+        {
+          "text": "expert in Hellknight half plate or Hellknight plate"
+        }
+      ],
       "archetype": "f7e53697-be8f-5b31-806c-07d9c007b738"
     }
   },
@@ -5154,7 +5711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8818"
       }
     ],
     "description": [
@@ -5239,6 +5798,18 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellknight Dedication",
+          "predicate": ["feat:hellknight-dedication"]
+        },
+        {
+          "text": "passed the Hellknight Test"
+        },
+        {
+          "text": "trained in Hellknight plate"
+        }
+      ],
       "archetype": "f7e53697-be8f-5b31-806c-07d9c007b738"
     }
   },
@@ -5254,7 +5825,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8819"
       }
     ],
     "description": [
@@ -5365,6 +5938,10 @@
           "prefix": "skill"
         },
         "rank": "expert"
+      },
+      {
+        "key": "GrantItem",
+        "item": "3b234ed6-780d-5b55-ad59-2dee27df4d87"
       }
     ],
     "externalIds": {
@@ -5383,6 +5960,21 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellknight Dedication",
+          "predicate": ["feat:hellknight-dedication"]
+        },
+        {
+          "text": "passed the Hellknight Test"
+        },
+        {
+          "text": "trained in Hellknight breastplate"
+        },
+        {
+          "text": "you have a spellcasting class feature"
+        }
+      ],
       "archetype": "f7e53697-be8f-5b31-806c-07d9c007b738"
     }
   },
@@ -5398,7 +5990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8829"
       }
     ],
     "description": [
@@ -5414,6 +6008,50 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes a –10-foot circumstance penalty to its Speeds until the end of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, and the target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, and the target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of your next turn."
+                }
+              ]
             }
           },
           {
@@ -5517,6 +6155,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellknight Preferment",
+          "predicate": ["feat:hellknight-preferment"]
+        },
+        {
+          "text": "expert in at least one of your order's favored weapons"
+        }
+      ],
       "archetype": "f7e53697-be8f-5b31-806c-07d9c007b738"
     }
   },
@@ -5532,7 +6179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8863"
       }
     ],
     "description": [
@@ -5596,6 +6245,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Twilight Talon Dedication",
+          "predicate": ["feat:twilight-talon-dedication"]
+        },
+        {
+          "text": "master in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
     }
   },
@@ -5611,7 +6274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8908"
       }
     ],
     "description": [
@@ -5684,7 +6349,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8913"
       }
     ],
     "description": [
@@ -5755,7 +6422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8944"
       }
     ],
     "description": [
@@ -5842,7 +6511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8833"
       }
     ],
     "description": [
@@ -5937,7 +6608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8864"
       }
     ],
     "description": [
@@ -5999,7 +6672,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8866"
       }
     ],
     "description": [
@@ -6030,6 +6705,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Fabricated Credentials",
+          "predicate": ["feat:fabricated-credentials"]
+        },
+        {
+          "text": "Talon's Mark",
+          "predicate": ["feat:talons-mark"]
+        }
+      ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
     }
   },
@@ -6045,7 +6730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8882"
       }
     ],
     "description": [
@@ -6158,7 +6845,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8868"
       }
     ],
     "description": [
@@ -6211,7 +6900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8869"
       }
     ],
     "description": [
@@ -6291,7 +6982,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8843"
       }
     ],
     "description": [
@@ -6322,7 +7015,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:commitment-to-protection"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.7JneFz4asWtotVfy"
     },
@@ -6354,7 +7065,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8837"
       }
     ],
     "description": [
@@ -6421,7 +7134,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8911"
       }
     ],
     "description": [
@@ -6504,7 +7219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8855"
       }
     ],
     "description": [
@@ -6576,7 +7293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8851"
       }
     ],
     "description": [
@@ -6641,6 +7360,20 @@
             {
               "type": "text",
               "text": "Steel Falcon Dedication; trained in Religion"
+            }
+          ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Steel Falcon Dedication",
+          "predicate": ["feat:steel-falcon-dedication"]
+        },
+        {
+          "text": "trained in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 1]
             }
           ]
         }
@@ -6714,7 +7447,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8873"
       }
     ],
     "description": [
@@ -6759,7 +7494,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8887"
       }
     ],
     "description": [
@@ -6805,7 +7542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8860"
       }
     ],
     "description": [
@@ -6882,7 +7621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8831"
       }
     ],
     "description": [
@@ -6986,7 +7727,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8821"
       }
     ],
     "description": [
@@ -7096,7 +7839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8879"
       }
     ],
     "description": [
@@ -7142,7 +7887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8889"
       }
     ],
     "description": [
@@ -7198,6 +7945,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Godless Healing",
+          "predicate": ["feat:godless-healing"]
+        },
+        {
+          "text": "You follow the Laws of Mortality"
+        }
       ]
     }
   },
@@ -7213,7 +7969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8900"
       }
     ],
     "description": [
@@ -7268,7 +8026,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8816"
       }
     ],
     "description": [
@@ -7282,7 +8042,27 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning"
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "rollOption": "mortification-damage-type"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.gqQK7dDrGPkQDfQQ"
     },
@@ -7314,7 +8094,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8937"
       }
     ],
     "description": [
@@ -7433,6 +8215,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Nature",
+          "predicate": [
+            {
+              "gte": ["skill:nature:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "horse animal companion"
+        }
+      ],
       "archetype": "849570c8-1caf-5cf8-bf51-0f40b54d837f"
     }
   },
@@ -7448,7 +8243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8894"
       }
     ],
     "description": [
@@ -7551,7 +8348,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8847"
       }
     ],
     "description": [
@@ -7636,7 +8435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8880"
       }
     ],
     "description": [
@@ -7695,7 +8496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8846"
       }
     ],
     "description": [
@@ -7725,7 +8528,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:commitment-to-protection"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ZWyJB0ykD9Mh001u"
     },
@@ -7757,7 +8578,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8830"
       }
     ],
     "description": [
@@ -7821,7 +8644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8822"
       }
     ],
     "description": [
@@ -7867,7 +8692,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8890"
       }
     ],
     "description": [
@@ -8004,6 +8831,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Battle Medicine",
+          "predicate": ["feat:battle-medicine"]
+        },
+        {
+          "text": "master in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 3]
+            }
+          ]
+        }
       ]
     }
   },
@@ -8019,7 +8860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8856"
       }
     ],
     "description": [
@@ -8033,7 +8876,53 @@
           {
             "type": "check",
             "statistic": "skill:diplomacy",
-            "options": ["inflicts:stupefied", "inflicts:confused"]
+            "options": ["inflicts:stupefied", "inflicts:confused"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 3"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "6f53a234-670f-5b02-a986-7cce57585fc8"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -8148,7 +9037,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8872"
       }
     ],
     "description": [
@@ -8201,7 +9092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8838"
       }
     ],
     "description": [
@@ -8243,6 +9136,48 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round and dazzled for 2 rounds."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is blinded for 2 rounds and dazzled for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -8373,7 +9308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8935"
       }
     ],
     "description": [
@@ -8476,7 +9413,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8925"
       }
     ],
     "description": [
@@ -8490,7 +9429,41 @@
           {
             "type": "check",
             "statistic": "skill:athletics",
-            "dc": 30
+            "dc": 30,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You Leap up to 15 feet vertically and 5 feet horizontally."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "You Leap up to 10 feet vertically and 5 feet horizontally."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "You Leap up to 5 feet vertically and 5 feet horizontally."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "You're "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -8609,7 +9582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8891"
       }
     ],
     "description": [
@@ -8730,7 +9705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8903"
       }
     ],
     "description": [
@@ -8829,7 +9806,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8939"
       }
     ],
     "description": [
@@ -8917,7 +9896,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8899"
       }
     ],
     "description": [
@@ -9122,7 +10103,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:resist-energy"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellcasting:category:innate", "spellcasting:tradition:divine"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Kz4E8heU12IGcYoi"
     },
@@ -9153,7 +10153,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8923"
       }
     ],
     "description": [
@@ -9183,7 +10185,35 @@
           },
           {
             "type": "check",
-            "statistic": "skill:athletics"
+            "statistic": "skill:athletics",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is pulled 10 feet toward you."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is pulled 5 feet toward you."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Your movements cause you to be "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the beginning of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -9291,7 +10321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8914"
       }
     ],
     "description": [
@@ -9353,7 +10385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8906"
       }
     ],
     "description": [
@@ -9459,6 +10493,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "you worship Milani"
+        }
+      ],
       "archetype": "75998c29-ae28-58f3-af36-ebc74e07d21e"
     }
   },
@@ -9474,7 +10521,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8927"
       }
     ],
     "description": [
@@ -9535,6 +10584,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Undersea Privateer Dedication",
+          "predicate": ["feat:undersea-privateer-dedication"]
+        },
+        {
+          "text": "Propelled Leap",
+          "predicate": ["feat:propelled-leap"]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -9564,7 +10623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8852"
       }
     ],
     "description": [
@@ -9703,7 +10764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8823"
       }
     ],
     "description": [
@@ -9822,7 +10885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8945"
       }
     ],
     "description": [
@@ -9922,7 +10987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8896"
       }
     ],
     "description": [
@@ -10007,7 +11074,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8924"
       }
     ],
     "description": [
@@ -10047,6 +11116,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Undersea Privateer Dedication",
+          "predicate": ["feat:undersea-privateer-dedication"]
+        },
+        {
+          "text": "expert in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
     }
   },
@@ -10062,7 +11145,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8926"
       }
     ],
     "description": [
@@ -10124,7 +11209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8826"
       }
     ],
     "description": [
@@ -10243,7 +11330,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8929"
       }
     ],
     "description": [
@@ -10385,7 +11474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8920"
       }
     ],
     "description": [
@@ -10424,6 +11515,20 @@
             {
               "type": "text",
               "text": "Undersea Privateer Dedication; trained in Acrobatics"
+            }
+          ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Undersea Privateer Dedication",
+          "predicate": ["feat:undersea-privateer-dedication"]
+        },
+        {
+          "text": "trained in Acrobatics",
+          "predicate": [
+            {
+              "gte": ["skill:acrobatics:rank", 1]
             }
           ]
         }
@@ -10514,7 +11619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8877"
       }
     ],
     "description": [
@@ -10567,7 +11674,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8921"
       }
     ],
     "description": [
@@ -10598,6 +11707,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Undersea Privateer Dedication",
+          "predicate": ["feat:undersea-privateer-dedication"]
+        },
+        {
+          "text": "expert in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
     }
   },
@@ -10613,7 +11736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8848"
       }
     ],
     "description": [
@@ -10777,7 +11902,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8870"
       }
     ],
     "description": [
@@ -10862,7 +11989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8871"
       }
     ],
     "description": [
@@ -10931,7 +12060,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8943"
       }
     ],
     "description": [
@@ -10983,7 +12114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8941"
       }
     ],
     "description": [
@@ -11038,7 +12171,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8859"
       }
     ],
     "description": [
@@ -11130,7 +12265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8897"
       }
     ],
     "description": [
@@ -11198,7 +12335,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8928"
       }
     ],
     "description": [
@@ -11255,7 +12394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8895"
       }
     ],
     "description": [
@@ -11330,7 +12471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8918"
       }
     ],
     "description": [
@@ -11344,7 +12487,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": 15
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.w7qyBwVzAAL1ORDd"
     },
@@ -11376,7 +12526,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8858"
       }
     ],
     "description": [
@@ -11487,7 +12639,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8893"
       }
     ],
     "description": [
@@ -11539,7 +12693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8909"
       }
     ],
     "description": [
@@ -11658,7 +12814,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8853"
       }
     ],
     "description": [
@@ -11790,7 +12948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8915"
       }
     ],
     "description": [
@@ -11838,6 +12998,10 @@
         "key": "Proficiency",
         "selector": "skill:athletics",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:undersea-privateer", "proficiency:expert"]
       }
     ],
     "externalIds": {
@@ -11871,7 +13035,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8832"
       }
     ],
     "description": [
@@ -11975,7 +13141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8910"
       }
     ],
     "description": [
@@ -12073,7 +13241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8933"
       }
     ],
     "description": [
@@ -12158,7 +13328,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8912"
       }
     ],
     "description": [
@@ -12212,7 +13384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8845"
       }
     ],
     "description": [
@@ -12278,7 +13452,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8898"
       }
     ],
     "description": [
@@ -12338,7 +13514,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellfire-dispatches"
+        "book": "hellfire-dispatches",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8936"
       }
     ],
     "description": [

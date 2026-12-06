@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4014"
       }
     ],
     "description": [
@@ -80,6 +82,7 @@
       },
       "bulk": "light",
       "category": "catalyst",
+      "effect": "862a6a94-1bcb-5837-b0fb-a39680bf741d",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -98,7 +101,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4015"
       }
     ],
     "description": [
@@ -241,7 +246,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4015"
       }
     ],
     "description": [
@@ -384,7 +391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "draconic-codex"
+        "book": "draconic-codex",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4015"
       }
     ],
     "description": [

@@ -21,7 +21,8 @@ const baseFeat = { general: "PF2E.TraitGeneral", skill: "PF2E.TraitSkill" };
 const featTraits = R.omit(baseFeat, ["skill"]);
 const actionTraits = { ...R.pick(baseFeat, ["skill"]), move: "PF2E.TraitMove" };
 ${EMPTY_LISTS}
-export { ${Object.values(TraitList).join(', ')} };
+const traitDescriptions = { general: "PF2E.TraitDescriptionGeneral" };
+export { ${Object.values(TraitList).join(', ')}, traitDescriptions };
 `;
 
 const CREATURE = `import * as R from "remeda";
@@ -46,6 +47,8 @@ export { DAMAGE_TYPES };
 
 function archive(overrides: Partial<Record<keyof typeof CONFIG_MODULES, string>> = {}): ReadonlyMap<string, string> {
   const texts = { traits: TRAITS, creature: CREATURE, damage: DAMAGE, ...overrides };
+
+  // SAFETY: `name` comes from the keys of `CONFIG_MODULES`, and `texts` holds a text for each of them.
   return new Map(
     Object.entries(CONFIG_MODULES).map(([name, module]) => [`${ROOT}/${module}`, texts[name as keyof typeof texts]]),
   );
@@ -53,6 +56,7 @@ function archive(overrides: Partial<Record<keyof typeof CONFIG_MODULES, string>>
 
 async function withDirectory<Result>(run: (directory: string) => Promise<Result>): Promise<Result> {
   const directory = await mkdtemp(path.join(tmpdir(), 'foundry-config-'));
+
   try {
     return await run(directory);
   } finally {
@@ -67,6 +71,7 @@ async function failureOf(promise: Promise<unknown>): Promise<string> {
   } catch (error) {
     return error instanceof Error ? error.message : String(error);
   }
+
   throw new Error('expected a failure');
 }
 
@@ -81,6 +86,7 @@ describe('loadFoundryConfig', () => {
         ['move', 'PF2E.TraitMove'],
       ]),
     );
+    expect(config.traitDescriptions).toEqual(new Map([['general', 'PF2E.TraitDescriptionGeneral']]));
     expect([...config.languages.keys()]).toEqual(['common', 'dwarven']);
     expect(config.senses.get('darkvision')).toEqual({ acuity: 'precise', unlimitedRange: true });
     expect(config.damageTypes).toEqual(['fire', 'cold']);

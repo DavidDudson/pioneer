@@ -3,8 +3,10 @@ import { HeadingLevel } from '@pioneer/frontier';
 import { contentId, ContentText, EntrySlug, PackId, RichText } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { richTextJson } from '@pioneer/rules/sdk/testing';
-import { asyncProperty, assert } from 'fast-check';
+import type { Plain } from '@pioneer/rules/sdk/testing';
+import { assert, asyncProperty } from 'fast-check';
 import { describe, expect, it } from 'vitest';
+import * as z from 'zod';
 
 import { provideRichTextTesting } from '../testing/provide-rich-text-testing';
 import { provideRichTextLinks } from './rich-text-links';
@@ -23,14 +25,27 @@ const STATISTIC_NAMES: ReadonlyMap<string, ContentText> = new Map([
 /** A page that can open Off-Guard and knows Athletics and Reflex, but not Seek or other statistics. */
 const LINKS: RichTextLinks = {
   name: (id: ContentId): ContentText | undefined => (id === OFF_GUARD ? ContentText.parse('Off-Guard') : undefined),
-  target: (id: ContentId): readonly string[] | undefined => (id === OFF_GUARD ? ['/content', 'off-guard'] : undefined),
+  target: (id: ContentId): ReadonlyArray<string> | undefined =>
+    id === OFF_GUARD ? ['/content', 'off-guard'] : undefined,
   statisticName: (selector): ContentText | undefined => STATISTIC_NAMES.get(selector),
 };
 
-const text = (value: string): unknown => ({ type: 'text', text: value });
-const paragraph = (...content: unknown[]): unknown => ({ type: 'paragraph', content });
+/** A text node as JSON. */
+interface TextNode {
+  readonly type: string;
+  readonly text: string;
+}
 
-async function render(json: unknown, headingLevel: HeadingLevel = HeadingLevel.Two): Promise<HTMLElement> {
+/** A paragraph node as JSON. */
+interface ParagraphNode {
+  readonly type: string;
+  readonly content: ReadonlyArray<unknown>;
+}
+
+const text = (value: string): TextNode => ({ type: 'text', text: value });
+const paragraph = (...content: Array<unknown>): ParagraphNode => ({ type: 'paragraph', content });
+
+async function render(json: Plain, headingLevel: HeadingLevel = HeadingLevel.Two): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [provideRichTextTesting(), provideRichTextLinks(LINKS)],
   });
@@ -40,6 +55,8 @@ async function render(json: unknown, headingLevel: HeadingLevel = HeadingLevel.T
   await fixture.whenStable();
   const deferred = await fixture.getDeferBlocks();
   await Promise.all(deferred.map(async (block) => block.render(DeferBlockState.Complete)));
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
@@ -47,7 +64,7 @@ function squash(element: Element | null): string {
   return (element?.textContent ?? '').replaceAll(/\s+/gu, ' ').trim();
 }
 
-function paragraphs(rendered: HTMLElement): readonly string[] {
+function paragraphs(rendered: HTMLElement): ReadonlyArray<string> {
   return [...rendered.querySelectorAll('p')].map((element) => squash(element));
 }
 
@@ -55,6 +72,8 @@ function paragraphs(rendered: HTMLElement): readonly string[] {
 const RENDERED_ELEMENTS: ReadonlySet<string> = new Set([
   'a',
   'br',
+  // The table's own chrome (density switch, column chooser, load more); no author text produces a button.
+  'button',
   'caption',
   'div',
   'em',
@@ -76,8 +95,9 @@ const RENDERED_ELEMENTS: ReadonlySet<string> = new Set([
 ]);
 
 /** Native elements in the rendered text that frontier's rich text components never produce. */
-function unexpectedElements(rendered: HTMLElement): readonly string[] {
+function unexpectedElements(rendered: HTMLElement): ReadonlyArray<string> {
   const tags = [...rendered.querySelectorAll('*')].map((element) => element.tagName.toLowerCase());
+
   return tags.filter((tag) => !tag.includes('-') && !RENDERED_ELEMENTS.has(tag));
 }
 
@@ -104,6 +124,7 @@ describe(RichTextView, () => {
       paragraph({ type: 'ref', id: SEEK, label: 'Seek' }),
       paragraph({ type: 'ref', id: SEEK }),
     ]);
+
     expect(rendered.querySelector('a')).toBeNull();
     expect([...rendered.querySelectorAll('p')].map((element) => squash(element))).toStrictEqual([
       'Seek',
@@ -204,7 +225,7 @@ describe(RichTextView, () => {
     await assert(
       asyncProperty(richTextJson, async (json) => {
         TestBed.resetTestingModule();
-        const rendered = await render(json);
+        const rendered = await render(z.json().parse(json));
         expect(unexpectedElements(rendered)).toStrictEqual([]);
       }),
       { numRuns: 25 },

@@ -14,7 +14,7 @@ import type { ActiveCondition, Character, PlayEdit } from '@pioneer/character/do
 import { HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
 import { ConditionValue, ContentId, ContentKind, StatisticKind } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, UserId } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterService } from './character-service';
 import { InMemoryCharacterRepository } from './in-memory-character-repository';
@@ -38,6 +38,7 @@ const builder = new ContentPackBuilder()
   .withProficiencyBonus(PLAYER_CORE_PROFICIENCY_BONUS)
   .withCondition(SLOWED, [], { valued: true })
   .withCondition(QUICKENED);
+
 const content = fixedContent(builder.build());
 
 const held = (slug: string, value?: number): ActiveCondition => ({
@@ -81,10 +82,12 @@ describe('PlayService turn cycle', () => {
       expectedRevision: FIRST_VERSION,
       command: { field: 'addCondition', condition: held(SLOWED, 1) },
     });
+
     const quickened = await play.patch(amiri, kyra.id, {
       expectedRevision: slowed.revision,
       command: { field: 'addCondition', condition: held(QUICKENED) },
     });
+
     const started = await play.patch(amiri, kyra.id, { expectedRevision: quickened.revision, command: startTurn });
     expect(started.play.turn).toMatchObject({ actions: 2, quickened: 1 });
   });

@@ -1,15 +1,21 @@
 import { describe, expect, test } from 'bun:test';
 
-import { CarryState, CoinAmount, InventoryItemName, ItemOrigin, itemContent } from '@pioneer/character/domain';
+import { CarryState, CoinAmount, InventoryItemName, itemContent, ItemOrigin } from '@pioneer/character/domain';
 import type { Inventory } from '@pioneer/character/domain';
 import {
   entryLookup,
   ImportKind,
+  PathbuilderContainerKey,
   PathbuilderName,
   readPathbuilderExport,
   registryLookup,
 } from '@pioneer/interop/pathbuilder';
-import type { ImportedItem, PathbuilderImport } from '@pioneer/interop/pathbuilder';
+import type {
+  ImportedContainer,
+  ImportedItem,
+  PathbuilderImport,
+  PathbuilderInput,
+} from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
 import { ContentKind, ContentText } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
@@ -47,6 +53,9 @@ const GEAR = new ContentPackBuilder()
     traits: ['invested', 'magical'],
   })
   .withItem(ContentKind.Equipment, 'torch', { bulk: 'light' })
+  .withItem(ContentKind.Equipment, 'backpack', { bulk: 'negligible', container: { capacity: 4, ignored: 2 } })
+  .withItem(ContentKind.Equipment, 'sack', { bulk: 'light', container: { capacity: 8 } })
+  .withItem(ContentKind.Equipment, 'spacious-pouch-type-i', { bulk: 'light', container: { capacity: 25 } })
   .build();
 
 /** Caliburn's property runes: seven, two more than an item holds. */
@@ -69,25 +78,30 @@ interface Imported {
 async function importOf(value: PathbuilderImport): Promise<Imported> {
   const registry = await fixedContent(GEAR).registry();
   const lookup = registryLookup(registry);
+
   const runes = entryLookup({
     [ImportKind.Item]: CALIBURN_RUNES.map((name) => ({ id: Uuid.parse(newId()), name: ContentText.parse(name) })),
   });
+
   return {
     inventory: importedInventory(value, { items: lookup, runes, entries: itemContent(registry) }),
     matched: value.items.filter((each) => lookup.resolve(ImportKind.Item, each.name) !== undefined).length,
   };
 }
 
-function readExport(raw: unknown): PathbuilderImport {
+function readExport(raw: PathbuilderInput): PathbuilderImport {
   const read = readPathbuilderExport(raw);
+
   if (!read.ok) {
     throw new TypeError('The export does not read');
   }
+
   return read.value;
 }
 
 async function mordredInventory(): Promise<Inventory> {
   const { inventory } = await importOf(readExport(mordredExport));
+
   return inventory;
 }
 
@@ -95,6 +109,14 @@ describe('importedInventory (Mordred)', () => {
   test('carries only the items the packs hold, never dropping a match', async () => {
     const { items } = await mordredInventory();
     expect(items).toHaveLength(7);
+  });
+
+  test('keeps every line the packs lack as a custom item under its own name, never dropping it', async () => {
+    const value = readExport(mordredExport);
+    const { inventory, matched } = await importOf(value);
+    expect(inventory.items.length + inventory.customItems.length).toBe(value.items.length);
+    expect(inventory.items).toHaveLength(matched);
+    expect(inventory.customItems.length).toBeGreaterThan(0);
   });
 
   test('wears the worn armour with its runes, invested', async () => {
@@ -151,12 +173,107 @@ describe('importedInventory (over the limits)', () => {
     worn: false,
     invested: true,
     runes: undefined,
+    container: undefined,
   };
+
   const CLOAKS = 12;
 
   test('keeps every item Pathbuilder invests invested, past the limit', async () => {
     const value = { ...readExport(mordredExport), items: Array.from({ length: CLOAKS }, () => cloak) };
     const { inventory } = await importOf(value);
     expect(inventory.items.filter((item) => item.invested === true)).toHaveLength(CLOAKS);
+  });
+});
+
+function container(
+  key: PathbuilderContainerKey,
+  name: string,
+  flags: Partial<ImportedContainer> = {},
+): ImportedContainer {
+  return { key, name: PathbuilderName.parse(name), backpack: false, bagOfHolding: false, ...flags };
+}
+
+function torch(inside: PathbuilderContainerKey | undefined): ImportedItem {
+  return {
+    name: PathbuilderName.parse('Torch'),
+    quantity: 1,
+    displayName: undefined,
+    worn: false,
+    invested: false,
+    runes: undefined,
+    container: inside,
+  };
+}
+
+async function withContainers(
+  containers: ReadonlyArray<ImportedContainer>,
+  items: ReadonlyArray<ImportedItem>,
+): Promise<Inventory> {
+  const { inventory } = await importOf({ ...readExport(mordredExport), containers, items });
+
+  return inventory;
+}
+
+describe('importedInventory (containers)', () => {
+  const PACK = PathbuilderContainerKey.parse('pack-key');
+  const FOLDER = PathbuilderContainerKey.parse('folder-key');
+  const POUCH = PathbuilderContainerKey.parse('pouch-key');
+
+  test('a container that is a core container becomes that item with its lines stowed inside', async () => {
+    const { items } = await withContainers([container(PACK, 'Backpack')], [torch(PACK), torch(PACK), torch(undefined)]);
+    const [bag, ...lines] = items;
+    expect(bag?.container).toBeUndefined();
+    expect(bag?.carry.state).toBe(CarryState.Stowed);
+    expect(bag?.origin).toBe(ItemOrigin.Import);
+    expect(lines.map((line) => line.container)).toStrictEqual([bag?.id, bag?.id, undefined]);
+  });
+
+  test('a container with no match drops its grouping and none of its lines is lost', async () => {
+    const { items, customItems } = await withContainers(
+      [container(FOLDER, 'Plot Items')],
+      [torch(FOLDER), torch(FOLDER)],
+    );
+
+    expect(items).toHaveLength(2);
+    expect(items.map((line) => line.container)).toStrictEqual([undefined, undefined]);
+    expect(customItems).toStrictEqual([]);
+  });
+
+  test('a folder named for a core item that holds nothing is not a container', async () => {
+    const { items } = await withContainers([container(FOLDER, 'Torch')], [torch(FOLDER)]);
+    expect(items).toHaveLength(1);
+    expect(items[0]?.container).toBeUndefined();
+  });
+
+  test("Pathbuilder's backpack flag stands for a backpack whatever the folder is called", async () => {
+    const { items } = await withContainers([container(PACK, 'My Stuff', { backpack: true })], [torch(PACK)]);
+    expect(items).toHaveLength(2);
+    expect(items[1]?.container).toBe(items[0]?.id);
+  });
+
+  test("Pathbuilder's bag of holding flag stands for the remaster's spacious pouch", async () => {
+    const { items } = await withContainers([container(POUCH, 'Loot', { bagOfHolding: true })], [torch(POUCH)]);
+    expect(items).toHaveLength(2);
+    expect(items[1]?.container).toBe(items[0]?.id);
+  });
+
+  test('an empty core container is still imported', async () => {
+    const { items } = await withContainers([container(PACK, 'Sack')], []);
+    expect(items).toHaveLength(1);
+  });
+
+  test('a line naming a container the export lacks stays loose', async () => {
+    const { items } = await withContainers([], [torch(PACK)]);
+    expect(items.map((line) => line.container)).toStrictEqual([undefined]);
+  });
+});
+
+describe('importedInventory (Mordred containers)', () => {
+  test("drops Mordred's two folders, which are not core containers, and keeps every line", async () => {
+    const value = readExport(mordredExport);
+    const { inventory, matched } = await importOf(value);
+    expect(value.containers).toHaveLength(2);
+    expect(inventory.items).toHaveLength(matched);
+    expect(inventory.items.filter((line) => line.container !== undefined)).toStrictEqual([]);
   });
 });

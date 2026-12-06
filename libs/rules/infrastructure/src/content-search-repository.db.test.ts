@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { contentPackId, ContentSearchQuery, ContentText } from '@pioneer/rules/sdk';
+import { ContentLicense, contentPackId, ContentSearchQuery, ContentText } from '@pioneer/rules/sdk';
 import type { PackContents } from '@pioneer/rules/sdk';
 import { fixedClock, UserId } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
@@ -12,6 +12,7 @@ import { ContentSearchRepository } from './content-search-repository';
 import type { ContentSearchCriteria } from './content-search-repository';
 import { seedContentPacks } from './content-seed';
 import { contentEntries, contentEntrySearch, contentPacks } from './content.table';
+import { creaturePack } from './testing/creature-packs';
 import { languagePack, loader } from './testing/language-packs';
 import type { Language } from './testing/language-packs';
 
@@ -32,12 +33,13 @@ const at = '2026-10-10T10:00:00Z';
 
 /** A search result as plain text and numbers, so a test compares it with what it expects. */
 interface Found {
-  readonly ids: readonly string[];
+  readonly ids: ReadonlyArray<string>;
   readonly total: number;
 }
 
 function criteria(query: string, rest: Partial<ContentSearchCriteria> = {}): ContentSearchCriteria {
   const parsed = ContentSearchQuery.parse({ query });
+
   return { ...parsed, ...rest };
 }
 
@@ -46,12 +48,14 @@ function language(slug: string, name: string, text?: string): Language {
 }
 
 /** The ids of the pack's entries at `indexes`, in that order; the tests only ask for entries they wrote. */
-function idsAt(contents: PackContents, ...indexes: readonly number[]): readonly string[] {
+function idsAt(contents: PackContents, ...indexes: ReadonlyArray<number>): ReadonlyArray<string> {
   return indexes.map((index) => {
     const entry = contents.entries[index];
+
     if (entry === undefined) {
       throw new Error(`Expected an entry at ${index}`);
     }
+
     return entry.id;
   });
 }
@@ -78,6 +82,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
 
   async function ask(query: string, rest: Partial<ContentSearchCriteria> = {}): Promise<Found> {
     const { ids, total } = await search.search(criteria(query, rest));
+
     return { ids: ids.map(String), total: Number(total) };
   }
 
@@ -88,6 +93,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
       .update(contentPacks)
       .set({ ownerId: owner, visibility: 'private' })
       .where(eq(contentPacks.id, contentPackId(pack.file.id)));
+
     return pack;
   }
 
@@ -97,6 +103,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
       language('ember', 'Ember', 'A spark.'),
       language('ash', 'Ash', 'What a hearth leaves behind.'),
     ]);
+
     await seed(pack);
 
     const byName = await ask('ember');
@@ -111,6 +118,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
       language('lantern', 'Lantern', 'Lit by a single gleam in the dark.'),
       language('gleam', 'Gleam', 'A faint light.'),
     ]);
+
     await seed(pack);
 
     const result = await ask('gleam');
@@ -123,6 +131,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
       language('quartz', 'Quartz', 'A clear crystal.'),
       language('onyx', 'Onyx', 'A dark crystal.'),
     ]);
+
     await seed(pack);
 
     const without = await ask('crystal -dark');
@@ -140,6 +149,19 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
     expect(result).toStrictEqual({ ids: [], total: 0 });
   });
 
+  test('a creature is found by its name and by its description, for anyone', async () => {
+    const pack = creaturePack('search-bestiary', 'Granarywyrm');
+    await seed(pack);
+
+    const byName = await ask('granarywyrm', { kinds: ['creature'] });
+    const byText = await ask('granarywyrm gnaws');
+    const otherKind = await ask('granarywyrm', { kinds: ['spell'] });
+
+    expect(byName).toStrictEqual({ ids: idsAt(pack, 0), total: 1 });
+    expect(byText).toStrictEqual({ ids: idsAt(pack, 0), total: 1 });
+    expect(otherKind.total).toBe(0);
+  });
+
   test('kinds narrow the search to those kinds', async () => {
     const pack = languagePack('search-kinds', [language('amber', 'Amberglass', 'Resin of ages.')]);
     await seed(pack);
@@ -151,12 +173,30 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
     expect(spells).toStrictEqual({ ids: [], total: 0 });
   });
 
+  test('legacy content is left out of a search unless it asks for it', async () => {
+    const remaster = languagePack('search-legacy-orc', [
+      language('beacon', 'Legacybeacon remaster'),
+      { ...language('lamp', 'Legacybeacon lamp'), license: ContentLicense.Ogl },
+    ]);
+
+    const oglPack = languagePack('search-legacy-ogl', [language('torch', 'Legacybeacon torch')], ContentLicense.Ogl);
+    await seed(remaster);
+    await seed(oglPack);
+
+    const off = await ask('legacybeacon');
+    const on = await ask('legacybeacon', { legacy: true });
+
+    expect(off).toStrictEqual({ ids: idsAt(remaster, 0), total: 1 });
+    expect(on.total).toBe(3);
+  });
+
   test('a page holds up to the limit from the offset, and the total counts every match', async () => {
     const pack = languagePack('search-paging', [
       language('first', 'Pagewise one'),
       language('second', 'Pagewise two'),
       language('third', 'Pagewise three'),
     ]);
+
     await seed(pack);
     const { limit, offset } = ContentSearchQuery.parse({ query: 'pagewise', limit: '1', offset: '1' });
 
@@ -179,7 +219,7 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
     expect(gone.total).toBe(0);
   });
 
-  test('an entry dropped from its pack is no longer found, and its vector goes with it', async () => {
+  test('an entry dropped from its pack is archived and no longer found, though its vector stays', async () => {
     const pack = languagePack('search-dropped', [language('keep', 'Keepsake'), language('lose', 'Losable')]);
     await seed(pack);
     const [dropped] = idsAt(pack, 1);
@@ -190,11 +230,14 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
     const kept = await ask('keepsake');
     expect(lost.total).toBe(0);
     expect(kept.ids).toStrictEqual(idsAt(pack, 0));
+
     const remaining = await database.db
       .select({ id: contentEntrySearch.id })
       .from(contentEntrySearch)
       .where(sql`${contentEntrySearch.entryId} = ${dropped}`);
-    expect(remaining).toStrictEqual([]);
+
+    // The row is archived, not deleted (ADR-0062); the search query skips it.
+    expect(remaining).toHaveLength(1);
   });
 
   describe('homebrew', () => {
@@ -236,13 +279,16 @@ describe.skipIf(adminUrl === undefined)('content search (postgres)', () => {
   });
 
   test('the words are matched through the GIN index', async () => {
-    const plan = await database.db.$client.begin(async (tx): Promise<unknown> => {
+    const plan = await database.db.$client.begin(async (tx): Promise<string> => {
       await tx.unsafe('set local enable_seqscan = off');
-      return tx.unsafe(
+
+      const rows: unknown = await tx.unsafe(
         `explain (format json) select entry_id from content_entry_search where vector @@ websearch_to_tsquery('english', 'prismatic')`,
       );
+
+      return JSON.stringify(rows);
     });
 
-    expect(JSON.stringify(plan)).toContain('content_entry_search_vector_idx');
+    expect(plan).toContain('content_entry_search_vector_idx');
   });
 });

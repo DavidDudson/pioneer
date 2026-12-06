@@ -12,12 +12,14 @@ import type {
   ReportedRoute,
   ReportText,
   SessionId,
+  TableEntity,
+  TableViewPreferences,
   TokenHash,
   UserAgent,
   UserId,
   UserRole,
 } from '@pioneer/identity/domain';
-import type { DistanceUnit, Locale, Uuid } from '@pioneer/shared/kernel';
+import type { BodyFont, DistanceUnit, Locale, MonoFont, Uuid } from '@pioneer/shared/kernel';
 import { sql } from 'drizzle-orm';
 import { boolean, index, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
@@ -102,8 +104,30 @@ export const userPreferences = pgTable('user_preferences', {
   uiLocale: text().$type<Locale>(),
   contentLocale: text().$type<Locale>(),
   distanceUnit: text().$type<DistanceUnit>(),
+  bodyFont: text().$type<BodyFont>(),
+  monoFont: text().$type<MonoFont>(),
   updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
 });
+
+/**
+ * One user's view preferences for one table (ADR-0068's table views), a row once they first change the view. The
+ * preferences are one document: the client sends the whole value and the last write wins. `id` is there for the audit
+ * trail, which keys on it; the table is only ever read by `(user, entity)`, which the unique index serves.
+ */
+export const userTableViews = pgTable(
+  'user_table_views',
+  {
+    id: uuid().$type<Uuid>().primaryKey(),
+    userId: uuid()
+      .$type<UserId>()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    entity: text().$type<TableEntity>().notNull(),
+    preferences: jsonb().$type<TableViewPreferences>().notNull(),
+    updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
+  },
+  (table) => [uniqueIndex('user_table_views_user_entity_idx').on(table.userId, table.entity)],
+);
 
 /**
  * Bug reports. `characterId` is a plain reference with no foreign key: a report outlives the character

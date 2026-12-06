@@ -1,12 +1,14 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   DestroyRef,
+  effect,
   ElementRef,
   inject,
+  Injector,
   input,
   model,
   signal,
@@ -16,66 +18,35 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideX } from '@lucide/angular';
 import { cva } from 'class-variance-authority';
 
-import { Button, ButtonVariant } from '../../actions/button/button.component';
-import { Icon } from '../../icon/icon.component';
-import { Heading } from '../../text/heading/heading.component';
-import { showDialog, watchNarrow } from './drawer-overlay';
-import type { DrawerWidth } from './drawer-width';
-import {
-  endResize,
-  nearestWidth,
-  openStorage,
-  readWidth,
-  startResize,
-  WIDTH_LABELS,
-  WIDTHS,
-  writeWidth,
-} from './drawer-width';
+import { uniqueId } from '../../ids';
+import { leaveMotion } from '../../tokens';
+import { FocusReturn } from '../sheet/focus-return';
+import { Sheet } from '../sheet/sheet.component';
+import { showDialog } from '../sheet/show-dialog';
+import { hostVariants, panelVariants } from './drawer-classes';
+import { measureLg, watchNarrow } from './drawer-overlay';
+import { DRAWER_OPEN, DRAWER_PARAM } from './drawer-query';
+import { DrawerResize } from './drawer-resize.directive';
+import { WIDTH_LABELS } from './drawer-width';
+import { persistedWidth } from './drawer-width-store';
 
-const OPEN_VALUE = 'open';
-const REM_FALLBACK_PX = 16;
-
-const hostVariants = cva('min-w-none', {
-  variants: {
-    open: { true: 'block @lg:shrink-0', false: 'hidden' },
-    // A modal drawer sits in the top layer, so its host takes no room in the page.
-    overlay: { true: '', false: '' },
-    width: {
-      narrow: '@lg:w-drawer-narrow',
-      default: '@lg:w-drawer-default',
-      wide: '@lg:w-drawer-wide',
-    } satisfies Record<DrawerWidth, string>,
-  },
-  compoundVariants: [{ open: true, overlay: true, class: 'contents' }],
-});
-const panelVariants = cva('flex gap-sm border-none text-fg-default', {
-  variants: {
-    overlay: {
-      true: 'fixed inset-none m-none size-full max-h-none max-w-none overflow-auto bg-surface-base p-md backdrop:bg-surface-overlay',
-      false: 'static m-none w-full bg-transparent p-none',
-    },
-  },
-});
-const contentClasses = cva('flex min-w-none flex-1 flex-col gap-md')();
-const headerClasses = cva('flex items-center justify-between gap-sm')();
 const handleClasses = cva(
   'hidden w-sm shrink-0 cursor-col-resize border-s border-line-subtle hover:border-accent-solid focus-visible:focus-ring @lg:block',
 )();
-const headingClasses = cva('min-w-none focus:outline-hidden')();
 
 /**
  * A right-hand panel docked beside the page's content. Open, it takes its width from the row and the content
  * narrows and reflows to make room; it never covers anything, and the page stays interactive: focus is not trapped.
- * Below the `lg` container size of the row it sits in (ADR-0065) it is instead a full-screen modal `<dialog>`: focus
- * is trapped, Escape closes it and the page behind is inert. It is the one modal Pioneer allows. Crossing `lg` while
+ * Docked it is an `<aside>`, a complementary landmark named by its title. Below the `lg` container size of the row it
+ * sits in (ADR-0065) it is instead a full-screen modal `<dialog>`: focus is trapped, Escape closes it and the page
+ * behind is inert. It is the one modal Pioneer allows. Crossing `lg` while
  * open switches between the two without closing.
  *
  * `open` is mirrored in a query parameter (`param`, `drawer` unless renamed), so a reload or a shared link keeps the
  * drawer as it was. Opening moves focus to the title; closing, by the close button or by Escape while focus is
- * inside, returns it to what had focus when the drawer opened. The width is stepped by arrow keys, Home and End on the
+ * inside, returns it to what had focus when the drawer opened. The panel's scroll position is kept across closing. The width is stepped by arrow keys, Home and End on the
  * resize handle, or dragged, and is remembered in this browser.
  *
  * Project the content (a `router-outlet` or anything else). Put it inside `fr-page`, after the body.
@@ -92,7 +63,7 @@ const headingClasses = cva('min-w-none focus:outline-hidden')();
  */
 @Component({
   selector: 'fr-drawer',
-  imports: [Button, Heading, Icon, TranslocoPipe],
+  imports: [DrawerResize, NgTemplateOutlet, Sheet, TranslocoPipe],
   templateUrl: './drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -105,44 +76,42 @@ export class Drawer {
   public readonly title = input.required<string>();
   public readonly open = model(false);
   /** The query parameter that carries `open`; rename it when a page holds more than one drawer. */
-  public readonly param = input('drawer');
+  public readonly param = input(DRAWER_PARAM);
 
-  protected readonly closeIcon = LucideX;
-  protected readonly ButtonVariant = ButtonVariant;
-  protected readonly contentClasses = contentClasses;
-  protected readonly headerClasses = headerClasses;
   protected readonly handleClasses = handleClasses;
-  protected readonly headingClasses = headingClasses;
-  protected readonly widths = WIDTHS;
-  protected readonly startResize = startResize;
-  protected readonly endResize = endResize;
+  /** Each mode has its own, since the docked panel may still be fading out as the modal appears. */
+  protected readonly dialogTitleId = uniqueId('fr-drawer-dialog-title');
+  protected readonly asideTitleId = uniqueId('fr-drawer-aside-title');
 
+  private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
-  private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
-  private readonly storage = openStorage(this.document);
+  private readonly sheet = viewChild(Sheet);
+  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly aside = viewChild<ElementRef<HTMLElement>>('aside');
+  private readonly focusReturn = new FocusReturn(this.document, this.host.nativeElement);
 
-  public readonly width = signal<DrawerWidth>(readWidth(this.storage));
+  public readonly width = persistedWidth();
   /** Whether the row the drawer sits in is below `lg`, so the drawer is a full-screen modal. */
   protected readonly overlay = signal(false);
   protected readonly widthLabel = computed(() => WIDTH_LABELS[this.width()]);
-  protected readonly widthIndex = computed(() => WIDTHS.indexOf(this.width()));
   protected readonly hostClasses = computed(() =>
     hostVariants({ open: this.open(), overlay: this.overlay(), width: this.width() }),
   );
-  protected readonly panelClasses = computed(() => panelVariants({ overlay: this.overlay() }));
+  protected readonly panelClasses = computed(() => panelVariants({ overlay: this.overlay(), width: this.width() }));
+  protected readonly leaveClasses = computed(() => (this.overlay() ? '' : leaveMotion));
 
   private readonly queryParams = toSignal(this.route.queryParamMap);
-  private readonly queryOpen = computed(() => this.queryParams()?.get(this.param()) === OPEN_VALUE);
-  private opener: HTMLElement | undefined;
+  private readonly queryOpen = computed(() => this.queryParams()?.get(this.param()) === DRAWER_OPEN);
   private urlSeen = false;
   private titleFocused = true;
   private stopWatching: (() => void) | undefined;
-  private shown: { readonly dialog: HTMLDialogElement; readonly modal: boolean } | undefined;
+  private shown: HTMLElement | undefined;
+  /** How far the panel was scrolled, kept across closing so the content is where the reader left it. */
+  private scrollTop = 0;
 
   public constructor() {
     this.destroyRef.onDestroy(() => {
@@ -155,6 +124,7 @@ export class Drawer {
       untracked(() => {
         const applies = fromUrl || this.urlSeen;
         this.urlSeen = true;
+
         if (applies && this.open() !== fromUrl) {
           this.open.set(fromUrl);
         }
@@ -168,21 +138,23 @@ export class Drawer {
         this.moveFocus(open);
       });
     });
+    // Runs once the panel exists and again when the mode swaps it between `<aside>` and `<dialog>`.
     effect(() => {
-      writeWidth(this.storage, this.width());
-    });
-    // Runs once the dialog exists and again when the mode changes.
-    effect(() => {
-      const dialog = this.panel()?.nativeElement;
-      const modal = this.overlay();
+      const panel = this.dialog()?.nativeElement ?? this.aside()?.nativeElement;
       untracked(() => {
-        this.showPanel(dialog, modal);
+        this.showPanel(panel);
       });
     });
   }
 
   public close(): void {
     this.open.set(false);
+  }
+
+  protected rememberScroll(event: Event): void {
+    if (event.target instanceof HTMLElement) {
+      this.scrollTop = event.target.scrollTop;
+    }
   }
 
   /** Escape in a modal drawer would only close the dialog; close the drawer, so the address and focus follow. */
@@ -199,44 +171,16 @@ export class Drawer {
     }
   }
 
-  /** Arrow keys step the width: toward the left grows the drawer, since its edge faces the content. */
-  protected resizeFromKeyboard(event: KeyboardEvent): void {
-    const index = this.widthIndex();
-    const next = {
-      ArrowLeft: index + 1,
-      ArrowUp: index + 1,
-      ArrowRight: index - 1,
-      ArrowDown: index - 1,
-      Home: 0,
-      End: WIDTHS.length - 1,
-    }[event.key];
-    if (next === undefined) {
-      return;
-    }
-    event.preventDefault();
-    const width = WIDTHS[Math.min(Math.max(next, 0), WIDTHS.length - 1)];
-    if (width !== undefined) {
-      this.width.set(width);
-    }
-  }
-
-  protected dragResize(event: PointerEvent): void {
-    if (!(event.currentTarget instanceof HTMLElement) || !event.currentTarget.hasPointerCapture(event.pointerId)) {
-      return;
-    }
-    const drawerRem = (this.host.nativeElement.getBoundingClientRect().right - event.clientX) / this.remPx();
-    this.width.set(nearestWidth(drawerRem));
-  }
-
   /** Keeps the query parameter as `open` says, leaving every other parameter alone. */
   private async writeAddress(open: boolean): Promise<void> {
     if (open === this.queryOpen()) {
       return;
     }
+
     try {
       await this.router.navigate([], {
         relativeTo: this.route,
-        queryParams: { [this.param()]: open ? OPEN_VALUE : undefined },
+        queryParams: { [this.param()]: open ? DRAWER_OPEN : undefined },
         queryParamsHandling: 'merge',
         replaceUrl: true,
       });
@@ -245,29 +189,69 @@ export class Drawer {
     }
   }
 
-  /** Shows the dialog docked or modal, only when it is new or its mode changed; a new one takes focus to the title. */
-  private showPanel(dialog: HTMLDialogElement | undefined, modal: boolean): void {
-    if (dialog === undefined) {
+  /** Takes note of a panel that is new, or that replaced the other mode's. */
+  private showPanel(panel: HTMLElement | undefined): void {
+    if (panel === undefined) {
       this.shown = undefined;
+
       return;
     }
-    if (this.shown?.dialog === dialog && this.shown.modal === modal) {
+
+    if (this.shown === panel) {
       return;
     }
-    showDialog(dialog, modal);
-    this.shown = { dialog, modal };
+
+    const previous = this.shown;
+    this.shown = panel;
+    this.present(panel, previous);
+  }
+
+  /** Shows a new `<dialog>` as a modal, starts watching the row and hands the title focus where it is due. */
+  private present(panel: HTMLElement, previous: HTMLElement | undefined): void {
+    if (panel instanceof HTMLDialogElement) {
+      showDialog(panel);
+    }
+
     this.watchContainer();
-    if (!this.titleFocused) {
+
+    if (this.takesTitleFocus(previous)) {
       this.titleFocused = true;
-      this.heading()?.nativeElement.focus();
+      // Not yet: the host's own classes (`hidden` until it opens) apply after this effect, and a browser does not focus
+      // What is still display: none. jsdom, which lays nothing out, does.
+      afterNextRender(
+        () => {
+          this.sheet()?.focusTitle();
+        },
+        { injector: this.injector },
+      );
     }
+
+    if (this.scrollTop > 0) {
+      const { scrollTop } = this;
+      afterNextRender(
+        () => {
+          panel.scrollTop = scrollTop;
+        },
+        { injector: this.injector },
+      );
+    }
+  }
+
+  /** The title is focused on open, and again after a swap that took focus with the panel it replaced. */
+  private takesTitleFocus(previous: HTMLElement | undefined): boolean {
+    const { activeElement } = this.document;
+    const swapped = previous !== undefined;
+    const focusDropped = swapped && (activeElement === this.document.body || previous.contains(activeElement));
+
+    return !this.titleFocused || focusDropped;
   }
 
   /** Starts watching the row's width once the host is in the page; the first reading arrives before the next paint. */
   private watchContainer(): void {
     const container = this.host.nativeElement.parentElement;
+
     if (this.stopWatching === undefined && container !== null) {
-      this.stopWatching = watchNarrow(container, this.remPx(), (narrow) => {
+      this.stopWatching = watchNarrow(container, measureLg(this.document), (narrow) => {
         this.overlay.set(narrow);
       });
     }
@@ -275,25 +259,11 @@ export class Drawer {
 
   /** On open focus goes to the title; on close it goes back to what had it when the drawer opened. */
   private moveFocus(open: boolean): void {
-    const active = this.document.activeElement;
-    if (open) {
-      if (active instanceof HTMLElement && !this.host.nativeElement.contains(active)) {
-        this.opener = active;
-      }
-      // The title takes focus once the dialog is shown, in showPanel.
-      this.titleFocused = false;
-      return;
-    }
-    const { opener } = this;
-    this.opener = undefined;
-    const focusLost = active === this.document.body || this.host.nativeElement.contains(active);
-    if (opener !== undefined && focusLost) {
-      opener.focus();
-    }
-  }
+    this.focusReturn.track(open);
 
-  private remPx(): number {
-    const size = this.document.defaultView?.getComputedStyle(this.document.documentElement).fontSize;
-    return Number(size?.replace('px', '')) || REM_FALLBACK_PX;
+    if (open) {
+      // The title takes focus once the panel is shown, in showPanel.
+      this.titleFocused = false;
+    }
   }
 }

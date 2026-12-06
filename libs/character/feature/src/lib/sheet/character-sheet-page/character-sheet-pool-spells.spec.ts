@@ -3,28 +3,32 @@ import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { cutTo } from '../../testing/test-packs';
 import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'spellcasting');
 
 /** Player Core with its spells, for the spell pickers. */
 const SPELL_PACKS = cutTo(SPELL_CONTENT_KINDS);
 
 /** Player Core's Divine Font, whose `ChoiceSet` (its first rule) picks the font. */
 const FONT_SLOT = 'd16ad3ee-bbb7-5b48-a4fa-edae86dd367d:0';
+
 /** Player Core's Arcane School, whose `ChoiceSet` (its first rule) picks the school, and the School of Battle Magic. */
 const SCHOOL_SLOT = '6efbc394-745c-5c78-8df1-8a3ebe1cdec2:0';
 const BATTLE_MAGIC = 'cf527c20-a4c9-5301-96f8-fa4da6be9af7';
+
 /** Player Core's heal. */
 const HEAL = '949e0a89-f44b-598d-8adb-3d9d31db900e';
+
 /** Sarenrae, whose font is healing, so a cleric of hers may pick it. */
 const SARENRAE = contentId(PackId.parse('divine-mysteries'), EntrySlug.parse('deity:sarenrae'));
 
 /** Merisiel as a 1st-level `name`, with `choices` picked besides. */
-function as(name: 'cleric' | 'wizard', choices: Readonly<Record<string, string>> = {}): object {
+function as(name: 'cleric' | 'wizard', choices: Readonly<Record<string, string>> = {}): JsonObject {
   return {
     ...MERISIEL,
     level: 1,
@@ -41,13 +45,13 @@ async function preparedOf(root: HTMLElement): Promise<HTMLElement> {
   return vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-sheet-prepared-spells')));
 }
 
-function headingsIn(prepared: HTMLElement): string[] {
+function headingsIn(prepared: HTMLElement): Array<string> {
   return [...prepared.querySelectorAll('fr-heading')].map((heading) => textOf(heading));
 }
 
 /** The labels of the inline pickers within `root`. */
-function pickerLabels(root: HTMLElement): string[] {
-  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('fr-text'))));
+function pickerLabels(root: HTMLElement): Array<string> {
+  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('label'))));
 }
 
 describe('CharacterSheetPage pool spells', () => {

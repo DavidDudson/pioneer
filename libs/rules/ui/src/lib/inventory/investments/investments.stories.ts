@@ -11,6 +11,7 @@ const meta: Meta<InvestmentsView> = {
   component: InvestmentsView,
   args: { maximum: INVESTMENT_LIMIT },
 };
+
 export default meta;
 
 /** While the character loads. */
@@ -37,4 +38,15 @@ export const Invested: InvestmentsStory = {
 /** At the limit of ten. */
 export const Full: InvestmentsStory = {
   args: { investments: TEN_INVESTMENTS },
+};
+
+/** In a battle form: the worn investments are melded into it, and still turn on what they do. */
+export const Melded: InvestmentsStory = {
+  args: {
+    investments: INVESTMENTS.map(({ id, name, working, effects }) => ({ id, name, working, effects, melded: working })),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByText(/Melded into your form/u)[0]).toBeVisible();
+  },
 };

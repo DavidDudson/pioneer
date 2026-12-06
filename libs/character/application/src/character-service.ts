@@ -1,26 +1,28 @@
 import {
   Character,
   CharacterCommand,
-  CharacterId,
-  CharacterPatchField,
   characterDeity,
+  CharacterId,
   characterLanguages,
-  deityContent,
+  CharacterPatchField,
   characterSlots,
+  customEffectAuthorIds,
+  CustomEffectId,
+  deityContent,
+  liveCompanionKinds,
+  overrideAuthorIds,
+  OverrideId,
   PATCH_COMMANDS,
-  slotContent,
   RepertoireSwap,
   repertoireSwap,
-  repertoireSwapRefusal,
-  slotRefusal,
-  SPELL_ACCESS_MAX,
-  SpellAccessProblem,
-  spellAccessProblem,
-  spellContent,
   unfitPicks,
+  withCompanions,
 } from '@pioneer/character/domain';
 import type {
+  CharacterFacetQuery,
   CharacterListQuery,
+  CharacterPage,
+  CharacterPageQuery,
   CharacterPatch,
   CharacterSheet,
   ClearedPick,
@@ -29,30 +31,35 @@ import type {
   PatchedCharacterSheet,
   RuleLimits,
   SlotContent,
-  SlotPick,
 } from '@pioneer/character/domain';
-import type { AncestryId, ContentId, ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
+import type { AncestryId, ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
 import { message, newId, NotFoundError, ValidationError, VersionConflictError } from '@pioneer/shared/kernel';
-import type { Clock, UserId, Version } from '@pioneer/shared/kernel';
+import type { Clock, FacetPage, UserId, Version } from '@pioneer/shared/kernel';
 
+import { editableCharacter, readableCharacter } from './character-access';
+import type { EditableCharacter } from './character-access';
+import type { CharacterCampaignRoles } from './character-campaign-roles';
+import type { CharacterCompanionRepository } from './character-companion-repository';
 import { contentOfCharacter, ruleLimitsOfCharacter, variantRulesOfCharacter } from './character-content';
 import type { CharacterContentSource } from './character-content';
 import { mayAccessCharacter } from './character-policy';
 import type { CharacterRepository } from './character-repository';
+import { assertCustomEffectAllowed } from './custom-effect-guard';
 import { editInputs } from './edit-inputs';
+import { InMemoryCharacterCampaignRoles } from './in-memory-character-campaign-roles';
+import { InMemoryCharacterCompanionRepository } from './in-memory-character-companion-repository';
+import { InMemoryOverrideAuthorDirectory } from './in-memory-override-author-directory';
 import { assertInventoryAllows } from './inventory-guard';
-
-/** Why access to a spell is refused, by the problem. */
-const SPELL_ACCESS_REFUSALS: Readonly<Record<SpellAccessProblem, string>> = {
-  [SpellAccessProblem.UnknownSpell]: 'character.validation.unknownSpell',
-  [SpellAccessProblem.Common]: 'character.validation.spellAccessCommon',
-  [SpellAccessProblem.Full]: 'character.validation.spellAccessFull',
-};
+import type { OverrideAuthorDirectory } from './override-author-directory';
+import { assertOverrideAllowed } from './override-guard';
+import { SlotContentCache } from './slot-content-cache';
+import { assertSlotEditAllowed, isSlotEdit, needsSlotContent } from './slot-edit-guard';
+import { assertSpellNeedsAccess } from './spell-access-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */
 export interface PatchedCharacter {
   readonly character: Character;
-  readonly cleared: readonly ClearedPick[];
+  readonly cleared: ReadonlyArray<ClearedPick>;
 }
 
 /**
@@ -63,11 +70,36 @@ export class CharacterService {
   readonly #repository: CharacterRepository;
   readonly #content: CharacterContentSource;
   readonly #clock: Clock;
+  #authors: OverrideAuthorDirectory = new InMemoryOverrideAuthorDirectory();
+  #roles: CharacterCampaignRoles = new InMemoryCharacterCampaignRoles();
+  readonly #slotContents = new SlotContentCache();
+  #companions: CharacterCompanionRepository = new InMemoryCharacterCompanionRepository();
 
   public constructor(repository: CharacterRepository, content: CharacterContentSource, clock: Clock) {
     this.#repository = repository;
     this.#content = content;
     this.#clock = clock;
+  }
+
+  /** This service reading the companions each character has, which its prerequisites and facts include (ADR-0079). */
+  public withCompanions(companions: CharacterCompanionRepository): this {
+    this.#companions = companions;
+
+    return this;
+  }
+
+  /** This service naming override authors through `authors`; without it, nobody is named. */
+  public withAuthors(authors: OverrideAuthorDirectory): this {
+    this.#authors = authors;
+
+    return this;
+  }
+
+  /** This service letting the GM of a character's campaign read it and edit its overrides, as `roles` says who that is. */
+  public withCampaignRoles(roles: CharacterCampaignRoles): this {
+    this.#roles = roles;
+
+    return this;
   }
 
   /** The content `character` is worked out over: the official packs and the homebrew packs it uses. */
@@ -85,18 +117,24 @@ export class CharacterService {
     return this.#limitsOf(await this.get(actor, id));
   }
 
+  /** A page of the actor's own characters, narrowed by the query's filters; nobody else's are listed. */
+  public async page(actor: UserId, query: CharacterPageQuery): Promise<CharacterPage> {
+    return this.#repository.pageForOwner(actor, query);
+  }
+
+  /** The values of one property among the actor's own characters, counted; nobody else's are. */
+  public async facets(actor: UserId, query: CharacterFacetQuery): Promise<FacetPage> {
+    return this.#repository.facetsForOwner(actor, query);
+  }
+
   /** The actor's own characters; nobody else's are listed. */
-  public async list(actor: UserId, query: CharacterListQuery): Promise<readonly Character[]> {
+  public async list(actor: UserId, query: CharacterListQuery): Promise<ReadonlyArray<Character>> {
     return this.#repository.listForOwner(actor, query);
   }
 
-  /** One of the actor's characters. Someone else's is a 404, the same as a missing one. */
+  /** One of the actor's characters, or one in a campaign they are the GM of. Anyone else's is a 404. */
   public async get(actor: UserId, id: CharacterId): Promise<Character> {
-    const character = await this.#repository.findById(id);
-    if (character === undefined || !mayAccessCharacter(actor, character)) {
-      throw new NotFoundError('Character', id);
-    }
-    return character;
+    return readableCharacter({ repository: this.#repository, roles: this.#roles }, actor, id);
   }
 
   /**
@@ -108,16 +146,33 @@ export class CharacterService {
     const content = await this.#contentOf(character).registry();
     const slots = await this.#slotContent(character, content);
     const deity = characterDeity(character.document, slots, deityContent(content));
-    return {
+
+    const names = await this.#authors.displayNames([
+      ...overrideAuthorIds(character.document.overrides),
+      ...customEffectAuthorIds(character.document.customEffects),
+    ]);
+
+    const authors = [...names].map(([userId, displayName]) => ({ userId, displayName }));
+
+    const result = {
       character,
       slots: characterSlots(character.document, slots),
       languages: characterLanguages(character.document, slots),
-      ...(deity === undefined ? {} : { deity }),
     };
+
+    if (deity !== undefined) {
+      Object.assign(result, { deity });
+    }
+
+    if (authors.length > 0) {
+      Object.assign(result, { authors });
+    }
+
+    return result;
   }
 
   /** The actor's archived characters (ADR-0062); nobody else's are listed. */
-  public async listArchived(actor: UserId, query: CharacterListQuery): Promise<readonly Character[]> {
+  public async listArchived(actor: UserId, query: CharacterListQuery): Promise<ReadonlyArray<Character>> {
     return this.#repository.listArchivedForOwner(actor, query);
   }
 
@@ -127,29 +182,37 @@ export class CharacterService {
    */
   public async archive(actor: UserId, id: CharacterId): Promise<Character> {
     const live = await this.#repository.findById(id);
+
     if (live !== undefined && mayAccessCharacter(actor, live)) {
       await this.#repository.archive(id, this.#clock.now(), { actor, command: CharacterCommand.ArchiveCharacter });
+
       return live;
     }
+
     return this.#archivedOf(actor, id);
   }
 
   /** Brings one of the actor's archived characters back as it was. Restoring a live one is harmless. */
   public async restore(actor: UserId, id: CharacterId): Promise<Character> {
     const archived = await this.#repository.findArchivedById(id);
+
     if (archived !== undefined && mayAccessCharacter(actor, archived)) {
       await this.#repository.restore(id, { actor, command: CharacterCommand.RestoreCharacter });
+
       return archived;
     }
+
     return this.get(actor, id);
   }
 
   /** The actor's archived character, or a 404. */
   async #archivedOf(actor: UserId, id: CharacterId): Promise<Character> {
     const archived = await this.#repository.findArchivedById(id);
+
     if (archived === undefined || !mayAccessCharacter(actor, archived)) {
       throw new NotFoundError('Character', id);
     }
+
     return archived;
   }
 
@@ -157,6 +220,7 @@ export class CharacterService {
   public async create(actor: UserId, input: CreateCharacterBody): Promise<Character> {
     await this.#assertAncestryExists(input.ancestry);
     const id = CharacterId.parse(newId());
+
     const character = Character.create({
       id,
       ownerId: actor,
@@ -164,6 +228,7 @@ export class CharacterService {
       ancestry: input.ancestry,
       now: this.#clock.now(),
     });
+
     return this.#repository.insert(character, { actor, command: CharacterCommand.CreateCharacter });
   }
 
@@ -181,24 +246,38 @@ export class CharacterService {
     id: CharacterId,
     { expectedVersion, patch }: PatchCharacterBody,
   ): Promise<PatchedCharacter> {
-    const current = await this.get(actor, id);
-    await this.#assertAllowed(current, expectedVersion, patch);
+    const editable = await editableCharacter({ repository: this.#repository, roles: this.#roles }, actor, {
+      id,
+      patch,
+    });
+
+    const { character: current, actorRole } = editable;
+    await this.#assertAllowed(editable, expectedVersion, patch);
+
     const inputs = {
       ...(await editInputs(this.#contentOf(current), current, patch)),
       countsAsSwap: (await this.#swapOf(current, patch)) === RepertoireSwap.Counts,
       limits: await this.#limitsOf(current),
+      actor,
+      actorRole,
+      newOverrideId: OverrideId.parse(newId()),
+      newCustomEffectId: CustomEffectId.parse(newId()),
     };
+
     const now = this.#clock.now();
     const edited = current.apply(patch, now, inputs);
     const cleared = await this.#unfitPicks(current, edited, patch);
     let next = edited;
+
     for (const pick of cleared) {
       next = next.apply({ field: CharacterPatchField.ClearSlot, slot: pick.key }, now);
     }
+
     const character = await this.#repository.update(next, expectedVersion, {
       actor,
       command: PATCH_COMMANDS[patch.field],
     });
+
     return { character, cleared };
   }
 
@@ -206,50 +285,48 @@ export class CharacterService {
    * Refuses `patch` before anything is written. A stale edit is a conflict before it is anything else: the refusals
    * read the latest version, which the client hasn't seen.
    */
-  async #assertAllowed(current: Character, expectedVersion: Version, patch: CharacterPatch): Promise<void> {
+  async #assertAllowed(
+    { character: current, actorRole }: EditableCharacter,
+    expectedVersion: Version,
+    patch: CharacterPatch,
+  ): Promise<void> {
     if (current.version !== expectedVersion) {
       throw new VersionConflictError('Character', current.id);
     }
-    if (patch.field === CharacterPatchField.SelectSlot) {
-      await this.#assertSlotOffers(current, patch);
+
+    if (needsSlotContent(patch)) {
+      const slots = await this.#slotContent(current, await this.#contentOf(current).registry());
+      assertSlotEditAllowed(current, slots, patch);
     }
-    if (patch.field === CharacterPatchField.SelectSlot || patch.field === CharacterPatchField.ClearSlot) {
-      await this.#assertSwapAllowed(current, patch);
-    }
+
     if (patch.field === CharacterPatchField.GrantSpellAccess) {
-      await this.#assertSpellNeedsAccess(current, patch.spell);
+      assertSpellNeedsAccess(await this.#contentOf(current).registry(), current, patch.spell);
     }
+
+    assertOverrideAllowed(current, patch, actorRole);
+    assertCustomEffectAllowed(current, patch, actorRole);
     await assertInventoryAllows(current, patch, {
       content: this.#contentOf(current),
       tableLimits: await this.#limitsOf(current),
     });
   }
 
-  /** Refuses access to a spell no loaded pack has for a slot (a focus spell among them), a common one, or past the most. */
-  async #assertSpellNeedsAccess(character: Character, spell: ContentId): Promise<void> {
-    const content = await this.#contentOf(character).registry();
-    const problem = spellAccessProblem(spellContent(content), character.document.build.spellAccess, spell);
-    if (problem !== undefined) {
-      const refusal =
-        problem === SpellAccessProblem.Full
-          ? message(SPELL_ACCESS_REFUSALS[problem], { maximum: SPELL_ACCESS_MAX })
-          : message(SPELL_ACCESS_REFUSALS[problem]);
-      throw new ValidationError([{ path: ['patch', 'spell'], message: refusal }]);
-    }
-  }
-
   /** The slots `character` has over `registry`, with the variant rules in force for it (Dual Class adds a class). */
   async #slotContent(character: Character, registry: ContentRegistry): Promise<SlotContent> {
-    return slotContent(registry, await variantRulesOfCharacter(this.#content, character, registry));
+    const slots = this.#slotContents.of(registry, await variantRulesOfCharacter(this.#content, character, registry));
+    const companions = await this.#companions.listForCharacter(character.id);
+
+    return withCompanions(slots, liveCompanionKinds(companions));
   }
 
   /** The picks a slot edit left in slots within the edited one that no longer offer them; none for any other edit. */
-  async #unfitPicks(before: Character, after: Character, patch: CharacterPatch): Promise<readonly ClearedPick[]> {
-    const isSlotEdit = patch.field === CharacterPatchField.SelectSlot || patch.field === CharacterPatchField.ClearSlot;
-    if (!isSlotEdit) {
+  async #unfitPicks(before: Character, after: Character, patch: CharacterPatch): Promise<ReadonlyArray<ClearedPick>> {
+    if (!isSlotEdit(patch) && patch.field !== CharacterPatchField.WorkRetraining) {
       return [];
     }
+
     const content = await this.#contentOf(before).registry();
+
     return unfitPicks(before.document, after.document, await this.#slotContent(before, content));
   }
 
@@ -258,38 +335,16 @@ export class CharacterService {
     if (patch.field !== CharacterPatchField.SelectSlot && patch.field !== CharacterPatchField.ClearSlot) {
       return RepertoireSwap.Free;
     }
+
     const content = await this.#slotContent(character, await this.#contentOf(character).registry());
     const selection = patch.field === CharacterPatchField.SelectSlot ? patch.selection : undefined;
+
     return repertoireSwap(character.document, content, { slot: patch.slot, selection });
-  }
-
-  /** Refuses a slot edit that would be a second repertoire swap at the character's level. */
-  async #assertSwapAllowed(character: Character, patch: CharacterPatch): Promise<void> {
-    if (patch.field !== CharacterPatchField.SelectSlot && patch.field !== CharacterPatchField.ClearSlot) {
-      return;
-    }
-    const content = await this.#slotContent(character, await this.#contentOf(character).registry());
-    const selection = patch.field === CharacterPatchField.SelectSlot ? patch.selection : undefined;
-    const refusal = repertoireSwapRefusal(character.document, content, { slot: patch.slot, selection });
-    if (refusal !== undefined) {
-      throw new ValidationError([{ path: ['patch', refusal.field], message: refusal.message }]);
-    }
-  }
-
-  /**
-   * Refuses a selection the slot doesn't offer at any level up to 20, or for a slot the character never has. A
-   * selection already stored is never checked again here: one a lower level hides, or content later invalidates, stays.
-   */
-  async #assertSlotOffers(character: Character, pick: SlotPick): Promise<void> {
-    const content = await this.#contentOf(character).registry();
-    const refusal = slotRefusal(character.document, await this.#slotContent(character, content), pick);
-    if (refusal !== undefined) {
-      throw new ValidationError([{ path: ['patch', refusal.field], message: refusal.message }]);
-    }
   }
 
   async #assertAncestryExists(ref: AncestryId): Promise<void> {
     const content = await this.#content.registry();
+
     if (content.ancestry(ref) === undefined) {
       throw new ValidationError([
         { path: ['ancestry'], message: message('character.validation.unknownAncestry', { ancestry: ref }) },

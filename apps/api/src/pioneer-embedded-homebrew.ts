@@ -5,7 +5,7 @@ import { DrizzleHomebrewPackRepository } from '@pioneer/homebrew/infrastructure'
 import { HomebrewPackStatus } from '@pioneer/interop/pioneer';
 import type { EmbeddedPack, ExistingPack, ExistingPacks, HomebrewPackPlan } from '@pioneer/interop/pioneer';
 import { contentEntries, contentEntryRow, contentHash, contentPacks } from '@pioneer/rules/infrastructure';
-import { contentPackId, ContentEntry, ContentLicense } from '@pioneer/rules/sdk';
+import { ContentEntry, ContentLicense, contentPackId } from '@pioneer/rules/sdk';
 import type { ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { nextVersion } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
@@ -44,24 +44,31 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
     this.#packs = new DrizzleHomebrewPackRepository(db);
   }
 
-  public override async holding(actor: UserId, ids: readonly ContentId[]): Promise<readonly EmbeddedPack[]> {
+  public override async holding(actor: UserId, ids: ReadonlyArray<ContentId>): Promise<ReadonlyArray<EmbeddedPack>> {
     if (ids.length === 0) {
       return [];
     }
+
     const rows = await this.#db
       .select({ pack: contentPacks, entry: contentEntries.data })
       .from(contentEntries)
       .innerJoin(contentPacks, eq(contentPacks.id, contentEntries.packId))
-      .where(and(inArray(contentEntries.id, [...ids]), isNull(contentPacks.archivedAt)));
-    const byPack = new Map<PackRow['id'], { pack: PackRow; entries: ContentEntry[] }>();
+      .where(
+        and(inArray(contentEntries.id, [...ids]), isNull(contentPacks.archivedAt), isNull(contentEntries.archivedAt)),
+      );
+
+    const byPack = new Map<PackRow['id'], { pack: PackRow; entries: Array<ContentEntry> }>();
+
     for (const { pack, entry } of rows) {
       const held = byPack.get(pack.id) ?? { pack, entries: [] };
       held.entries.push(ContentEntry.parse(entry));
       byPack.set(pack.id, held);
     }
+
     const embedded = await Promise.all(
       [...byPack.values()].map(async ({ pack, entries }): Promise<EmbeddedPack | undefined> => {
         const mayRead = pack.ownerId !== null && (await this.#policy.mayRead(actor, readable(pack)));
+
         return mayRead
           ? {
               pack: { id: pack.slug, title: pack.title, publisher: pack.publisher, license: ContentLicense.Homebrew },
@@ -70,22 +77,26 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
           : undefined;
       }),
     );
+
     return embedded
       .filter((pack) => pack !== undefined)
       .toSorted((left, right) => left.pack.id.localeCompare(right.pack.id));
   }
 
-  public override async existing(actor: UserId, packs: readonly PackId[]): Promise<ExistingPacks> {
+  public override async existing(actor: UserId, packs: ReadonlyArray<PackId>): Promise<ExistingPacks> {
     if (packs.length === 0) {
       return new Map();
     }
+
     const rows = await this.#db
       .select()
       .from(contentPacks)
       .where(inArray(contentPacks.slug, [...packs]));
+
     const existing = await Promise.all(
       rows.map(async (row): Promise<[PackId, ExistingPack]> => {
         const mayRead = row.ownerId === null || (await this.#policy.mayRead(actor, readable(row)));
+
         return [
           row.slug,
           {
@@ -95,10 +106,11 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
         ];
       }),
     );
+
     return new Map(existing);
   }
 
-  public override async apply(actor: UserId, plans: readonly HomebrewPackPlan[]): Promise<void> {
+  public override async apply(actor: UserId, plans: ReadonlyArray<HomebrewPackPlan>): Promise<void> {
     await Promise.all(plans.map(async (plan) => this.#write(actor, plan)));
   }
 
@@ -107,6 +119,7 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
     if (plan.report.status === HomebrewPackStatus.New) {
       await this.#packs.insert(this.#newPack(actor, plan));
     }
+
     if (plan.toCreate.length > 0) {
       await this.#addEntries(actor, plan);
     }
@@ -114,6 +127,7 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
 
   #newPack(actor: UserId, { embedded }: HomebrewPackPlan): HomebrewPack {
     const { id, title, publisher } = embedded.pack;
+
     return HomebrewPack.create({
       id: contentPackId(id),
       slug: id,
@@ -124,11 +138,13 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
     });
   }
 
+  /** Every entry the pack holds, archived ones too: an archived entry keeps its slug, so an import must not file it again. */
   async #entriesOf(pack: PackRow): Promise<ReadonlyMap<EntrySlug, ContentEntry>> {
     const rows = await this.#db
       .select({ data: contentEntries.data })
       .from(contentEntries)
       .where(eq(contentEntries.packId, pack.id));
+
     return new Map(rows.map(({ data }) => [data.slug, data]));
   }
 
@@ -141,23 +157,29 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
     const at = this.#clock.now().toString();
     await this.#db.transaction(async (tx) => {
       await stampAudit(tx, { actor, command: IMPORT_COMMAND });
+
       const mine = and(
         eq(contentPacks.id, contentPackId(embedded.pack.id)),
         eq(contentPacks.ownerId, actor),
         isNull(contentPacks.archivedAt),
       );
+
       const [locked] = await tx.select().from(contentPacks).where(mine).for('update');
+
       if (locked === undefined) {
         return;
       }
+
       await tx
         .insert(contentEntries)
         .values(toCreate.map((entry) => contentEntryRow(locked.id, entry, at)))
         .onConflictDoNothing({ target: contentEntries.id });
+
       const rows = await tx
         .select({ data: contentEntries.data })
         .from(contentEntries)
-        .where(eq(contentEntries.packId, locked.id));
+        .where(and(eq(contentEntries.packId, locked.id), isNull(contentEntries.archivedAt)));
+
       const hash = contentHash({ file: locked.data, entries: rows.map(({ data }) => data) });
       await tx
         .update(contentPacks)

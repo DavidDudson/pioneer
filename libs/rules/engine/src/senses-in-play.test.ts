@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentId, RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { sensesInPlay } from './senses-in-play';
 import type { AncestryVision, SenseInPlay } from './senses-in-play';
@@ -12,30 +13,33 @@ const DARKVISION = ContentId.parse('67979b6a-4b24-5be5-b7ea-94783c497bcb');
 const SCENT = ContentId.parse('279973df-e7b9-5fa1-9bb6-1cfdc54b82b6');
 const TREMORSENSE = ContentId.parse('367b9fa7-8944-5208-9949-9457984b7c59');
 
-const sense = (id: ContentId, extra: object = {}): object => ({ key: 'Sense', sense: id, ...extra });
+const sense = (id: ContentId, extra: JsonObject = {}): RuleJson => ({ key: 'Sense', sense: id, ...extra });
 
 /** Each sense as `[id, acuity, range]`, with `unlimited` for no range. */
 type Row = readonly [ContentId, string, number | 'unlimited'];
 
 interface Situation {
-  readonly options?: readonly string[];
+  readonly options?: ReadonlyArray<string>;
   readonly vision?: AncestryVision;
 }
 
 function sensesOf(
-  placed: readonly (readonly [object, string])[],
+  placed: ReadonlyArray<readonly [RuleJson, string]>,
   { options = [], vision }: Situation = {},
-): SenseInPlay[] {
+): Array<SenseInPlay> {
   const rules = placed.map(([element, on], rule) => inPlay(element, on, { rule }));
+
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
+
   return [...sensesInPlay({ rules, facts }, vision)];
 }
 
-function rowsOf(placed: readonly (readonly [object, string])[], situation: Situation = {}): Row[] {
+function rowsOf(placed: ReadonlyArray<readonly [RuleJson, string]>, situation: Situation = {}): Array<Row> {
   const senses = sensesOf(placed, situation);
+
   return senses.map(({ sense: id, acuity, range }): Row => [id, acuity, range ?? 'unlimited']);
 }
 

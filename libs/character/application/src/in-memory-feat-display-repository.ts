@@ -7,7 +7,7 @@ import type { FeatDisplayKey, FeatDisplaySetting } from './feat-display-reposito
 export class InMemoryFeatDisplayRepository extends FeatDisplayRepository {
   readonly #shown = new Map<string, Set<FeatDisplaySection>>();
 
-  public override async findShown({ userId, characterId }: FeatDisplayKey): Promise<readonly FeatDisplaySection[]> {
+  public override async findShown({ userId, characterId }: FeatDisplayKey): Promise<ReadonlyArray<FeatDisplaySection>> {
     return [...(this.#shown.get(`${userId}/${characterId}`) ?? [])];
   }
 
@@ -17,11 +17,13 @@ export class InMemoryFeatDisplayRepository extends FeatDisplayRepository {
   ): Promise<void> {
     const key = `${userId}/${characterId}`;
     const sections = this.#shown.get(key) ?? new Set<FeatDisplaySection>();
+
     if (showGrantOnly) {
       sections.add(section);
     } else {
       sections.delete(section);
     }
+
     this.#shown.set(key, sections);
   }
 }

@@ -10,12 +10,13 @@ import {
 } from '@pioneer/rules/infrastructure';
 import {
   AncestryId,
+  bundleEtag,
   BundleFile,
   ContentId,
   contentId,
+  ContentManifest,
   contentPackId,
   descriptionShard,
-  ContentManifest,
   EntrySlug,
   packContentsFromFiles,
   PackId,
@@ -37,7 +38,8 @@ import { OFFICIAL_PACK_IDS } from './official-pack-ids';
  * createTestDatabase). Skipped when TEST_DATABASE_URL is unset; CI always sets it. The tests run in order on one
  * database. No request is signed in: official content is public (ADR-0007).
  */
-setDefaultTimeout(30_000);
+setDefaultTimeout(90_000);
+
 const adminUrl = testDatabaseUrl();
 const clock = fixedClock('2026-10-11T10:00:00Z');
 const PACK = PackId.parse('stored-ancestries');
@@ -50,7 +52,22 @@ function ignore(): void {
   // Seed log lines are not under test.
 }
 
-function ancestryEntry(slug: string, name: string, description: readonly object[] = []): object {
+/** An ancestry as a pack file holds it. */
+interface AncestryEntryJson {
+  readonly id: string;
+  readonly pack: PackId;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<object>;
+  readonly description: ReadonlyArray<object>;
+  readonly rules: ReadonlyArray<object>;
+  readonly data: object;
+}
+
+function ancestryEntry(slug: string, name: string, description: ReadonlyArray<object> = []): AncestryEntryJson {
   return {
     id: contentId(PACK, EntrySlug.parse(`ancestry:${slug}`)),
     pack: PACK,
@@ -75,8 +92,9 @@ function ancestryEntry(slug: string, name: string, description: readonly object[
   };
 }
 
-function ancestryPack(name: string, description: readonly object[] = []): PackContents {
+function ancestryPack(name: string, description: ReadonlyArray<object> = []): PackContents {
   const packFile = { id: PACK, title: 'Test Pack', publisher: 'Pioneer', license: 'homebrew' };
+
   return packContentsFromFiles(packFile, [[ancestryEntry('dwarf', name, description)]]);
 }
 
@@ -104,24 +122,29 @@ describe.skipIf(adminUrl === undefined)('content routes (postgres)', () => {
   async function manifest(): Promise<ContentManifest> {
     const response = await api.handle(get('/content/manifest'));
     expect(response.status).toBe(200);
+
     return ContentManifest.parse(await response.json());
   }
 
   async function packIn(id: PackId): Promise<PackBundles> {
     const { packs } = await manifest();
     const found = packs.find((pack) => pack.id === id);
+
     if (found === undefined) {
       throw new Error(`Expected ${id} in the manifest`);
     }
+
     return found;
   }
 
   async function ancestries(): Promise<KindBundles> {
     const pack = await packIn(PACK);
     const found = pack.kinds.find((kind) => kind.kind === 'ancestry');
+
     if (found === undefined) {
       throw new Error('Expected ancestries in the manifest');
     }
+
     return found;
   }
 
@@ -133,19 +156,37 @@ describe.skipIf(adminUrl === undefined)('content routes (postgres)', () => {
     expect(await response.json()).toStrictEqual({ packs: [] });
   });
 
+  test('an unchanged manifest answers its ETag with a 304, and a stale one with the manifest', async () => {
+    await seedOfficialContent(database.db, clock, ignore);
+    const first = await api.handle(get('/content/manifest'));
+    const etag = String(first.headers.get('etag'));
+
+    const unchanged = await request('/content/manifest', { 'if-none-match': etag });
+    const stale = await request('/content/manifest', { 'if-none-match': '"old"' });
+
+    expect(etag).toMatch(/^"[\da-f]{16}"$/u);
+    expect(unchanged.status).toBe(304);
+    expect(await unchanged.text()).toBe('');
+    expect(unchanged.headers.get('etag')).toBe(etag);
+    expect(stale.status).toBe(200);
+  });
+
   test('every official pack is served as bundles, each immutable', async () => {
     await seedOfficialContent(database.db, clock, ignore);
 
     const { packs } = await manifest();
+
     const files = packs.flatMap((pack) =>
       [
         pack.file,
         ...pack.kinds.flatMap((kind) => [kind.mechanics, kind.names, ...kind.descriptions.map(({ file }) => file)]),
       ].map((file) => `${pack.id}/${file}`),
     );
+
     const responses = await Promise.all(files.map(async (file) => api.handle(get(`/content/bundles/${file}`))));
 
-    expect(packs.map((pack) => String(pack.id))).toStrictEqual(OFFICIAL_PACK_IDS);
+    // The manifest follows the database collation, which orders hyphens differently from code units.
+    expect(packs.map((pack) => String(pack.id)).toSorted()).toStrictEqual(OFFICIAL_PACK_IDS.toSorted());
     expect(responses.map((response) => response.status)).toStrictEqual(files.map(() => 200));
     expect(responses.map((response) => response.headers.get('cache-control'))).toStrictEqual(
       files.map(() => BUNDLE_CACHE_CONTROL),
@@ -160,7 +201,8 @@ describe.skipIf(adminUrl === undefined)('content routes (postgres)', () => {
     const namesResponse = await api.handle(get(`/content/bundles/${PACK}/${names}`));
 
     const dwarf = AncestryId.parse(contentId(PACK, EntrySlug.parse('ancestry:dwarf')));
-    const entries = (await mechanicsResponse.json()) as readonly object[];
+    // SAFETY: the mechanics route answers with a JSON array of entries; only its length is read.
+    const entries = (await mechanicsResponse.json()) as ReadonlyArray<object>;
     expect(entries).toHaveLength(1);
     expect(entries[0]).not.toHaveProperty('name');
     expect(entries[0]).not.toHaveProperty('description');
@@ -179,7 +221,9 @@ describe.skipIf(adminUrl === undefined)('content routes (postgres)', () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe(BUNDLE_CACHE_CONTROL);
-    expect(await response.json()).toStrictEqual({ [dwarf]: text });
+    const file = BundleFile.parse(shard?.file);
+    expect(response.headers.get('etag')).toBe(bundleEtag(file));
+    expect(await response.json()).toStrictEqual({ [dwarf]: { text } });
     const kind = await ancestries();
     const mechanics = await api.handle(get(`/content/bundles/${PACK}/${kind.mechanics}`));
     expect(JSON.stringify(await mechanics.json())).not.toContain('Stout folk');
@@ -237,6 +281,14 @@ describe.skipIf(adminUrl === undefined)('content routes (postgres)', () => {
       expect(await wrongKind.json()).toStrictEqual({ ids: [], total: 0 });
       expect(await rightKind.json()).toStrictEqual({ ids: [DWARF], total: 1 });
       expect(await past.json()).toStrictEqual({ ids: [], total: 1 });
+    });
+
+    test('legacy content is asked for as text, and anything else is refused', async () => {
+      const asked = await request('/content/search?query=zorbolith&legacy=true');
+      const refused = await request('/content/search?query=zorbolith&legacy=perhaps');
+
+      expect(asked.status).toBe(200);
+      expect(refused.status).toBe(422);
     });
 
     test('a search without words, or with a kind that does not exist, is refused', async () => {

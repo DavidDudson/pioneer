@@ -1,24 +1,28 @@
-@if (roller && kind() === Check) {
-  <fr-stack direction="horizontal" gap="3xs">
+@if (rollable()) {
+  <fr-hover-card [tapOpens]="false">
     <fr-button
-      iconOnly
-      [variant]="ghost"
+      [variant]="cueVariant"
       [size]="small"
-      [ariaLabel]="Message.Roll | transloco: { name: name() }"
+      [cueTone]="cues().tone"
+      [cueFill]="cues().fill"
+      [cueMarked]="cues().marked"
+      [ariaLabel]="ariaLabel()"
       (pressed)="roll()"
     >
-      <fr-icon [icon]="Dices" />
+      <fr-text monospace minWidth="modifier">{{ shown() }}</fr-text>
     </fr-button>
-    @if (roller.setUp) {
-      <fr-button
-        iconOnly
-        [variant]="ghost"
-        [size]="small"
-        [ariaLabel]="Message.RollWithOptions | transloco: { name: name() }"
-        (pressed)="setUp()"
-      >
-        <fr-icon [icon]="Options" />
-      </fr-button>
-    }
-  </fr-stack>
+    <ng-template frHoverCardContent>
+      <fr-stack gap="xs">
+        <pio-breakdown
+          [statistic]="statistic()"
+          [kind]="kind()"
+          [entryNames]="entryNames()"
+          [originNames]="originNames()"
+        />
+        @for (effect of effects(); track effect) {
+          <fr-text>{{ effect }}</fr-text>
+        }
+      </fr-stack>
+    </ng-template>
+  </fr-hover-card>
 }

@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
-import { isPredicateComparison, NamespaceKind, Predicate, PredicateStatement, RollOption } from '@pioneer/rules/sdk';
-import type { ComparisonOperands, PredicateComparison, PredicateCompound } from '@pioneer/rules/sdk';
+import {
+  isPredicateComparison,
+  isRollOptionOperand,
+  isRollOptionStatement,
+  NamespaceKind,
+  Predicate,
+  PredicateStatement,
+  RollOption,
+} from '@pioneer/rules/sdk';
+import type { ComparisonOperands, JsonValue, PredicateComparison, PredicateCompound } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, predicateJson, rollOptionText } from '@pioneer/rules/sdk/testing';
 import type { Arbitrary } from 'fast-check';
 import { array, assert, constantFrom, integer, letrec, oneof, property, record, subarray, tuple } from 'fast-check';
@@ -30,6 +38,7 @@ const smallNumber = integer({ min: 0, max: VALUE_MAX });
 const statementJson: Arbitrary<unknown> = letrec<{ statement: unknown }>((tie) => {
   const statement = tie('statement');
   const list = array(statement, { minLength: 1, maxLength: LIST_MAX });
+
   return {
     statement: oneof(
       { depthSize: 'small', maxDepth: DEPTH_MAX, withCrossShrink: true },
@@ -46,28 +55,29 @@ const statementJson: Arbitrary<unknown> = letrec<{ statement: unknown }>((tie) =
 }).statement;
 
 const statement: Arbitrary<PredicateStatement> = statementJson.map((json) => PredicateStatement.parse(json));
+
 const predicate: Arbitrary<Predicate> = array(statementJson, { maxLength: LIST_MAX }).map((json) =>
   Predicate.parse(json),
 );
 
-const numericOptions = (name: string): Arbitrary<readonly string[]> =>
+const numericOptions = (name: string): Arbitrary<ReadonlyArray<string>> =>
   subarray([0, 1, 2, VALUE_MAX]).map((values) => values.map((each) => `${name}:${each}`));
 
 /** Present options drawn from the vocabulary, numeric ones included. */
-const options: Arbitrary<readonly string[]> = tuple(
+const options: Arbitrary<ReadonlyArray<string>> = tuple(
   subarray([...KNOWN_OPTIONS, ...SITUATIONAL_OPTIONS]),
   numericOptions(KNOWN_PREFIX),
   numericOptions(SITUATIONAL_PREFIX),
 ).map((parts) => parts.flat());
 
-function toFacts(present: readonly string[], table: NamespaceTable): PredicateFacts {
+function toFacts(present: ReadonlyArray<string>, table: NamespaceTable): PredicateFacts {
   return new PredicateFacts(
     present.map((option) => RollOption.parse(option)),
     table,
   );
 }
 
-const defaultFacts = (present: readonly string[]): PredicateFacts => toFacts(present, CORE_NAMESPACES);
+const defaultFacts = (present: ReadonlyArray<string>): PredicateFacts => toFacts(present, CORE_NAMESPACES);
 
 /** Every vocabulary namespace known: the two-valued world Foundry evaluates in. */
 const ALL_KNOWN = namespaceTable({
@@ -87,71 +97,92 @@ const ALL_KNOWN = namespaceTable({
 type FoundryOrder = (left: number, right: number) => boolean;
 
 /** Foundry's `getValues`: a number as itself, an option as every number written after it, else `[NaN]`. */
-function foundryValues(operand: string | number, domain: ReadonlySet<string>): readonly number[] {
+function foundryValues(operand: string | number, domain: ReadonlySet<string>): ReadonlyArray<number> {
   const asNumber = Number(operand);
+
   if (!Number.isNaN(asNumber)) {
     return [asNumber];
   }
+
   const head = `${operand}:`;
-  const found = [...domain]
+
+  const found = domain
+    .values()
     .filter((option) => option.startsWith(head) && !option.slice(head.length).includes(':'))
     .map((option) => Number(option.slice(head.length)))
-    .filter((each) => !Number.isNaN(each));
+    .filter((each) => !Number.isNaN(each))
+    .toArray();
+
   return found.length > 0 ? found : [Number.NaN];
 }
 
 function foundryOrder(order: FoundryOrder, [left, right]: ComparisonOperands, domain: ReadonlySet<string>): boolean {
   const rightValues = foundryValues(right, domain);
+
   return foundryValues(left, domain).some((value) => rightValues.every((bound) => order(value, bound)));
 }
 
 function foundryComparison(item: PredicateComparison, domain: ReadonlySet<string>): boolean {
   if ('eq' in item) {
     const [left, right] = item.eq;
-    return typeof right === 'string' ? left === right : domain.has(`${left}:${right}`);
+
+    return isRollOptionOperand(right) ? left === right : domain.has(`${left}:${right}`);
   }
+
   if ('gt' in item) {
     return foundryOrder((left, right) => left > right, item.gt, domain);
   }
+
   if ('gte' in item) {
     return foundryOrder((left, right) => left >= right, item.gte, domain);
   }
+
   if ('lt' in item) {
     return foundryOrder((left, right) => left < right, item.lt, domain);
   }
+
   return foundryOrder((left, right) => left <= right, item.lte, domain);
 }
 
 function foundryCompound(item: PredicateCompound, domain: ReadonlySet<string>): boolean {
   const holds = (inner: PredicateStatement): boolean => foundryStatement(inner, domain);
+
   if ('and' in item) {
     return item.and.every(holds);
   }
+
   if ('nand' in item) {
     return !item.nand.every(holds);
   }
+
   if ('or' in item) {
     return item.or.some(holds);
   }
+
   if ('xor' in item) {
     return item.xor.filter(holds).length === 1;
   }
+
   if ('nor' in item) {
     return !item.nor.some(holds);
   }
+
   if ('not' in item) {
     return !holds(item.not);
   }
+
   if ('iff' in item) {
     return item.iff.every(holds) || item.iff.every((inner) => !holds(inner));
   }
+
   return !(holds(item.if) && !holds(item.then));
 }
 
 function foundryStatement(item: PredicateStatement, domain: ReadonlySet<string>): boolean {
-  if (typeof item === 'string') {
+  if (isRollOptionStatement(item)) {
     return domain.has(item);
   }
+
   return isPredicateComparison(item) ? foundryComparison(item, domain) : foundryCompound(item, domain);
 }
 
@@ -169,6 +200,7 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(statement, statement, options, (left, right, present) => {
         const given = defaultFacts(present);
+
         for (const operator of ['and', 'or', 'xor', 'iff'] as const) {
           const forward = evaluateStatement(PredicateStatement.parse({ [operator]: [left, right] }), given);
           const backward = evaluateStatement(PredicateStatement.parse({ [operator]: [right, left] }), given);
@@ -182,6 +214,7 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(tuple(statement, statement, statement), options, ([first, second, third], present) => {
         const given = defaultFacts(present);
+
         for (const operator of ['and', 'or'] as const) {
           const leftFirst = PredicateStatement.parse({ [operator]: [{ [operator]: [first, second] }, third] });
           const rightFirst = PredicateStatement.parse({ [operator]: [first, { [operator]: [second, third] }] });
@@ -195,7 +228,7 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(statement, statement, options, (left, right, present) => {
         const given = defaultFacts(present);
-        const evaluate = (json: unknown): Truth => evaluateStatement(PredicateStatement.parse(json), given);
+        const evaluate = (json: JsonValue): Truth => evaluateStatement(PredicateStatement.parse(json), given);
         expect(evaluate({ not: { and: [left, right] } })).toBe(evaluate({ or: [{ not: left }, { not: right }] }));
         expect(evaluate({ not: { or: [left, right] } })).toBe(evaluate({ and: [{ not: left }, { not: right }] }));
         expect(evaluate({ nand: [left, right] })).toBe(evaluate({ not: { and: [left, right] } }));
@@ -235,13 +268,18 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(predicate, options, options, (given, before, extra) => {
         const settled = new Set(before.map((option) => option.slice(0, option.lastIndexOf(':'))));
+
         const added = extra.filter(
           (option) =>
-            (SITUATIONAL_OPTIONS as readonly string[]).includes(option) ||
+            // SAFETY: widening only: the tuple of option names is assignable to readonly string[].
+            // Includes() takes a string.
+            (SITUATIONAL_OPTIONS as ReadonlyArray<string>).includes(option) ||
             (option.startsWith(`${SITUATIONAL_PREFIX}:`) && !settled.has(SITUATIONAL_PREFIX)),
         );
+
         const earlier = evaluatePredicate(given, defaultFacts(before));
         const later = evaluatePredicate(given, defaultFacts([...before, ...added]));
+
         if (earlier !== Truth.Unknown) {
           expect(later).toBe(earlier);
         }

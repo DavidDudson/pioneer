@@ -1,16 +1,18 @@
 import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentSource, PackContents } from '@pioneer/rules/sdk';
+import type { ContentId, ContentPackId, ContentSource, PackContents } from '@pioneer/rules/sdk';
 
 import type { ContentRepository } from './content-repository';
 import { HashKeyedCache } from './hash-keyed-cache';
 import { PackSetCache } from './pack-set-cache';
 
 /** The registry of `packs`, registered in order. */
-function registryOf(packs: readonly PackContents[]): ContentRegistry {
+function registryOf(packs: ReadonlyArray<PackContents>): ContentRegistry {
   const registry = new ContentRegistry();
+
   for (const contents of packs) {
     registry.register(contentPackFromContents(contents));
   }
+
   return registry;
 }
 
@@ -30,19 +32,27 @@ export class StoredContentSource implements ContentSource {
     this.#repository = repository;
   }
 
-  public async registry(packs: readonly ContentPackId[] = []): Promise<ContentRegistry> {
+  public async registry(packs: ReadonlyArray<ContentPackId> = []): Promise<ContentRegistry> {
     if (packs.length === 0) {
       const hashes = await this.#repository.officialHashes();
+
       // The build reads after the hashes, so it is never older than the key it is cached under.
       return this.#official.current(hashes, async () => registryOf(await this.#repository.loadOfficial()));
     }
+
     const [official, homebrew] = await Promise.all([
       this.#repository.officialHashes(),
       this.#repository.homebrewHashes(packs),
     ]);
-    return this.#sets.current(packs, [...official, ...homebrew], async () =>
+
+    return this.#sets.current({ packs, variant: '' }, [...official, ...homebrew], async () =>
       registryOf([...(await this.#repository.loadOfficial()), ...(await this.#repository.loadHomebrew(packs))]),
     );
+  }
+
+  /** The homebrew packs in force that define any of the entries with these ids. */
+  public async packsOfEntries(entryIds: ReadonlyArray<ContentId>): Promise<ReadonlyArray<ContentPackId>> {
+    return this.#repository.homebrewPacksOfEntries(entryIds);
   }
 
   /**

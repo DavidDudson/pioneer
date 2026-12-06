@@ -1,0 +1,12 @@
+<fr-description-list>
+  @if (support(); as text) {
+    <fr-description-item [term]="Message.Support | transloco">
+      <fr-text>{{ text }}</fr-text>
+    </fr-description-item>
+  }
+  @if (maneuver(); as text) {
+    <fr-description-item [term]="Message.Maneuver | transloco">
+      <fr-text>{{ text }}</fr-text>
+    </fr-description-item>
+  }
+</fr-description-list>

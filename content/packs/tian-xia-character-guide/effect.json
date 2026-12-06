@@ -112,6 +112,70 @@
     }
   },
   {
+    "id": "ded7e7ac-6ace-58a3-8ccb-19fdbeefa508",
+    "pack": "tian-xia-character-guide",
+    "kind": "effect",
+    "slug": "effect:effect-among-humanity",
+    "name": "Effect: Among Humanity",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "11f62dbd-ddbb-5631-a6e5-d1a35349edce"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you Change Shape into your humanoid form, you gain the effects of 3rd-rank "
+          },
+          {
+            "type": "ref",
+            "id": "adcc4c8f-05ae-5440-83d0-9e88ad22209b"
+          },
+          {
+            "type": "text",
+            "text": " for 1 hour or until you shift back, except it is a polymorph effect rather than an illusion."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "04515f53-498c-5f81-bfef-3efde98d0b2a",
+        "allowDuplicate": false
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "64d124ec-2bb2-5c7a-a54a-945c2b7e307a",
     "pack": "tian-xia-character-guide",
     "kind": "effect",
@@ -334,6 +398,217 @@
             ]
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rune",
+        "choices": [
+          {
+            "value": "corrosive",
+            "label": "Corrosive",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-corrosive",
+            "label": "Greater Corrosive",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "flaming",
+            "label": "Flaming",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-flaming",
+            "label": "Greater Flaming",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "frost",
+            "label": "Frost",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-frost",
+            "label": "Greater Frost",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "shock",
+            "label": "Shock",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-shock",
+            "label": "Greater Shock",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "thundering",
+            "label": "Thundering",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-thundering",
+            "label": "Greater Thundering",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "disrupting",
+            "label": "Vitalizing",
+            "predicate": [
+              {
+                "lt": ["self:level", 16]
+              }
+            ]
+          },
+          {
+            "value": "greater-disrupting",
+            "label": "Greater Vitalizing",
+            "predicate": [
+              {
+                "gte": ["self:level", 16]
+              }
+            ]
+          }
+        ],
+        "rollOption": "effect-blade-of-the-heart-rune"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:corrosive"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "corrosive"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-corrosive"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-corrosive"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:flaming"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "flaming"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-flaming"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-flaming"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:frost"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "frost"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-frost"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-frost"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:shock"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "shock"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-shock"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-shock"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:thundering"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "thundering"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-thundering"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-thundering"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:disrupting"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "disrupting"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:tag:starlit-sentinel-weapon"],
+        "predicate": ["effect-blade-of-the-heart-rune:greater-disrupting"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "greater-disrupting"
       }
     ],
     "externalIds": {
@@ -598,6 +873,163 @@
       "duration": {
         "type": "time",
         "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "1c862caf-c6cb-5401-96b5-f158dee91d12",
+    "pack": "tian-xia-character-guide",
+    "kind": "effect",
+    "slug": "effect:effect-combined-form",
+    "name": "Effect: Combined Form",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "6d212515-4da1-57c0-bc89-c858e04fb55e"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are melded into an ally's transformation, granting the ally the effects of a 2nd- or 4th-rank "
+          },
+          {
+            "type": "ref",
+            "id": "b76d119e-0d8d-52ad-8cca-1a224c3077ae"
+          },
+          {
+            "type": "text",
+            "text": " spell and temporary Hit Points equal to your level. You can't be separately targeted and can't act except to speak or to use Change Shape to exit the Combined Form, which ends the enlarge effect and removes any remaining temporary Hit Points. You exit automatically if the ally becomes "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": " or the polymorph effect ends."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 5,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "5c1a0ea0-7359-5adc-a97e-5d06a2f5dac8",
+    "pack": "tian-xia-character-guide",
+    "kind": "effect",
+    "slug": "effect:effect-convocation-of-earth-and-moon",
+    "name": "Effect: Convocation of Earth and Moon",
+    "level": 17,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5237e99c-bd4c-5b01-b2c4-e236579de424"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You emerge in a towering form of swirling energy, gaining the benefits of both the 4th-rank "
+          },
+          {
+            "type": "ref",
+            "id": "b76d119e-0d8d-52ad-8cca-1a224c3077ae"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "5ff17619-93b1-5680-ad41-5f66ad9a8c0b"
+          },
+          {
+            "type": "text",
+            "text": " spells. The form lasts for 5 minutes or until you use the ability again to return to your normal form."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "7c663891-4a1a-5ec1-a77a-5321b7e22b2e",
+        "allowDuplicate": false
+      },
+      {
+        "key": "GrantItem",
+        "item": "890194f7-3997-5613-b3a5-ed9c3d020784",
+        "allowDuplicate": false
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 15
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["melee-strike-damage"],
+        "type": "status",
+        "value": 4
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 5,
         "unit": "minute",
         "expiry": "turn-start"
       }
@@ -1697,7 +2129,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "die-size",
+        "choices": [
+          {
+            "value": "d6",
+            "label": "No"
+          },
+          {
+            "value": "d8",
+            "label": "Yes"
+          }
+        ],
+        "prompt": "Did the Familiar Sage cast a spell with the air or electricity trait this turn?",
+        "rollOption": "effect-lightning-armillary-die-size"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon or unarmed strike."
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.QVk0oRgc1pRwhG7U"
     },
@@ -1772,7 +2230,7 @@
     "name": "Effect: Oni Form",
     "level": 1,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -2049,6 +2507,34 @@
             "or": ["parent:origin:item:tag:energy-fortification", "feat:intensified-element-stance"]
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "prepare-elemental-medicine",
+        "choices": [
+          {
+            "value": "earth",
+            "label": "Earth"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "metal",
+            "label": "Metal"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          },
+          {
+            "value": "wood",
+            "label": "Wood"
+          }
+        ],
+        "prompt": "Select an element.",
+        "rollOption": "prepare-elemental-medicine"
       }
     ],
     "externalIds": {
@@ -2224,7 +2710,66 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-protective-pose-damage-type"
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": "floor(@item.origin.level / 2)",
+        "predicate": ["effect-protective-pose-damage-type:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "floor(@item.origin.level / 2)",
+        "predicate": ["effect-protective-pose-damage-type:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "floor(@item.origin.level / 2)",
+        "predicate": ["effect-protective-pose-damage-type:electricity"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": "floor(@item.origin.level / 2)",
+        "predicate": ["effect-protective-pose-damage-type:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": "floor(@item.origin.level / 2)",
+        "predicate": ["effect-protective-pose-damage-type:sonic"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.qIPl31SfvT993Lyz"
     },
@@ -2365,6 +2910,42 @@
         "type": ["electricity"],
         "value": 15,
         "predicate": ["rainbow-vinegar:rainbow-vinegar-greater"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-rainbow-vinegar",
+        "choices": [
+          {
+            "value": "2852bf9d-1aa9-5cab-9b66-0b293a38693a",
+            "label": "Rainbow Vinegar (Moderate)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:rainbow-vinegar-moderate",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "ad5bcd5b-47ef-5167-a127-4af40527c872",
+            "label": "Rainbow Vinegar (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:rainbow-vinegar-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "rainbow-vinegar"
       }
     ],
     "externalIds": {
@@ -2581,6 +3162,128 @@
         "display": {
           "label": "Regional Specialty — Apply saving throw bonus"
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "3",
+            "label": "No"
+          },
+          {
+            "value": "4",
+            "label": "Yes"
+          }
+        ],
+        "prompt": "Is the item 18th level or higher?",
+        "rollOption": "effect-regional-specialty-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "item",
+        "value": 3,
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "regional-specialty:wood",
+                  {
+                    "or": ["item:trait:disease", "item:trait:poison", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:fire",
+                  {
+                    "or": ["inflicts:doomed", "inflicts:frightened", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:earth",
+                  {
+                    "or": ["inflicts:enfeebled", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:metal",
+                  {
+                    "or": ["inflicts:stupefied", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:water",
+                  {
+                    "or": ["inflicts:deafened", "inflicts:drained", "option:regional-specialty-bonus"]
+                  }
+                ]
+              }
+            ]
+          },
+          "effect-regional-specialty-bonus:3"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "item",
+        "value": 4,
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "regional-specialty:wood",
+                  {
+                    "or": ["item:trait:disease", "item:trait:poison", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:fire",
+                  {
+                    "or": ["inflicts:doomed", "inflicts:frightened", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:earth",
+                  {
+                    "or": ["inflicts:enfeebled", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:metal",
+                  {
+                    "or": ["inflicts:stupefied", "option:regional-specialty-bonus"]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "regional-specialty:water",
+                  {
+                    "or": ["inflicts:deafened", "inflicts:drained", "option:regional-specialty-bonus"]
+                  }
+                ]
+              }
+            ]
+          },
+          "effect-regional-specialty-bonus:4"
+        ]
       }
     ],
     "externalIds": {
@@ -2814,7 +3517,45 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:picked:weapon"]
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "dawnsilver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "duskwood"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["option:improved-signature-weapon"],
+        "property": "materials",
+        "mode": "add",
+        "value": "peachwood"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.OqZtUOemGXgi9HDM"
     },
@@ -3001,6 +3742,87 @@
       "category": "feat",
       "duration": {
         "type": "encounter"
+      }
+    }
+  },
+  {
+    "id": "e34b2722-b851-59a2-b7cb-26f25b7ec98b",
+    "pack": "tian-xia-character-guide",
+    "kind": "effect",
+    "slug": "effect:effect-strength-of-eight-legions",
+    "name": "Effect: Strength of Eight Legions",
+    "level": 17,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "da26444e-05d8-5670-847a-50f6784ea6cf"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your frame and limbs swell with warlike might. You permanently gain the effects of "
+          },
+          {
+            "type": "ref",
+            "id": "b76d119e-0d8d-52ad-8cca-1a224c3077ae"
+          },
+          {
+            "type": "text",
+            "text": ", and your maximum Hit Points increase by your level."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+        "allowDuplicate": false
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["hp"],
+        "type": "untyped",
+        "value": "@level"
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["melee-strike-damage"],
+        "type": "status",
+        "value": 2
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -3256,6 +4078,80 @@
         "mode": "upgrade",
         "value": 4,
         "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "object-resistance-type",
+        "choices": [
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning"
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "prompt": "Select a damage type.",
+        "rollOption": "effect-unleash-yaoguai-might-object-resistance-type",
+        "predicate": ["change-shape:yaoguai", "self:heritage:born-of-item"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["bludgeoning"],
+        "value": 5,
+        "predicate": [
+          "change-shape:yaoguai",
+          "self:heritage:born-of-item",
+          "effect-unleash-yaoguai-might-object-resistance-type:bludgeoning"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["piercing"],
+        "value": 5,
+        "predicate": [
+          "change-shape:yaoguai",
+          "self:heritage:born-of-item",
+          "effect-unleash-yaoguai-might-object-resistance-type:piercing"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["slashing"],
+        "value": 5,
+        "predicate": [
+          "change-shape:yaoguai",
+          "self:heritage:born-of-item",
+          "effect-unleash-yaoguai-might-object-resistance-type:slashing"
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": [
+          "change-shape:yaoguai",
+          {
+            "not": "legendary-monster-boost:enlarge"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 15
+        },
+        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"]
       }
     ],
     "externalIds": {
@@ -3414,6 +4310,38 @@
         "display": {
           "label": "Intensified Element Stance — Damage vs. Constructs"
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Earth",
+            "predicate": ["prepare-elemental-medicine:earth"]
+          },
+          {
+            "value": "fire",
+            "label": "Fire",
+            "predicate": ["prepare-elemental-medicine:fire"]
+          },
+          {
+            "value": "electricity",
+            "label": "Metal",
+            "predicate": ["prepare-elemental-medicine:metal"]
+          },
+          {
+            "value": "sonic",
+            "label": "Water",
+            "predicate": ["prepare-elemental-medicine:water"]
+          },
+          {
+            "value": "cold",
+            "label": "Wood",
+            "predicate": ["prepare-elemental-medicine:wood"]
+          }
+        ],
+        "rollOption": "stance-intensified-element-stance-damage-type"
       }
     ],
     "externalIds": {
@@ -3434,7 +4362,7 @@
     "name": "Stance: Kaiju Stance",
     "level": 1,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -3709,6 +4637,36 @@
         "type": "circumstance",
         "value": 2,
         "predicate": ["action:feint"]
+      },
+      {
+        "key": "Strike",
+        "slug": "gale-blossom",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "nonlethal", "shove", "unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Gale Blossom"
+        }
+      },
+      {
+        "key": "Strike",
+        "slug": "gale-blossom",
+        "category": "unarmed",
+        "group": "brawling",
+        "traits": ["agile", "finesse", "nonlethal", "shove"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Gale Blossom"
+        }
       }
     ],
     "externalIds": {

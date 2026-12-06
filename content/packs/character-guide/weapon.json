@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=515"
       }
     ],
     "description": [
@@ -137,7 +139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=517"
       }
     ],
     "description": [
@@ -220,7 +224,36 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 35
+            "dc": 35,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The undead is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The undead is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The undead is slowed 1 for 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -406,7 +439,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "character-guide"
+        "book": "character-guide",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=521"
       }
     ],
     "description": [

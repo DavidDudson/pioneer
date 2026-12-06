@@ -12,6 +12,10 @@ the delivery plan is in [`../roadmap.md`](../roadmap.md).
 | [content-model.md](content-model.md)           | Content kinds, books and source references, packs, Foundry import      |
 | [character-model.md](character-model.md)       | Build choices, inventory, play state, overrides, persistence           |
 | [play-and-campaigns.md](play-and-campaigns.md) | Actions, conditions, dice, campaigns, live sync, interop               |
+| [animal-companions.md](animal-companions.md)   | Animal companion rules with citations: tiers, statistics, Command      |
+| [familiars.md](familiars.md)                   | Familiar rules, ability counts, lifecycle, with citations              |
+| [familiar-spells.md](familiar-spells.md)       | A witch's familiar as the spell repository, learning, formulas         |
+| [companion-kinds.md](companion-kinds.md)       | Companion kinds: where stat blocks come from, gaps, story changes      |
 
 ## Pillars
 
@@ -115,7 +119,8 @@ tools/
   content-import/   one-off Foundry pf2e -> Pioneer import CLI over libs/interop/foundry
 ```
 
-Dependency rule: `rules/*` depends only on `shared/kernel` and other `rules/*` libraries: `rules/formula` on the kernel
+Dependency rule: `rules/*` depends only on `shared/kernel`, `shared/utils` (small helpers with no domain meaning,
+[ADR-0081](../adr/0081-small-shared-helpers-live-in-shared-utils.md)) and other `rules/*` libraries: `rules/formula` on the kernel
 alone, `rules/sdk` on `rules/formula`, and `dice`, `predicate`, `engine`, `catalog` and `ui` on `rules/sdk`. `rules/ui`
 and `rules/data-access`, the web-only `rules` libraries, also use frontier and `shared/web` respectively;
 `rules/infrastructure`, the one server-only one, also uses Drizzle and `shared/server` in its tests.

@@ -8,14 +8,18 @@ function render(): ComponentFixture<TextArea> {
   const fixture = TestBed.createComponent(TextArea);
   fixture.componentRef.setInput('ariaLabel', 'JSON');
   fixture.detectChanges();
+
   return fixture;
 }
 
 function textarea(fixture: ComponentFixture<TextArea>): HTMLTextAreaElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const element = (fixture.nativeElement as HTMLElement).querySelector('textarea');
+
   if (element === null) {
     throw new Error('Expected a textarea');
   }
+
   return element;
 }
 

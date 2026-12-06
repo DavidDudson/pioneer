@@ -1,20 +1,21 @@
 import { AncestryId, ContentPackId, VariantRuleId } from '@pioneer/rules/sdk';
-import { Endpoint, HttpMethod, listQuery, NoBody, NoParams, NoQuery } from '@pioneer/shared/kernel';
+import { Endpoint, FacetPage, HttpMethod, listQuery, NoBody, NoParams, NoQuery } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { Character } from './character';
 import { CharacterAllies } from './character-allies';
-import { SheetDeity } from './character-deity';
+import { CharacterCompanionContract } from './character-companion-contract';
 import { CharacterId, CharacterName } from './character-fields';
-import { CharacterLanguages } from './character-languages';
 import { CharacterPacks, EnablePackBody } from './character-packs';
+import { CharacterFacetQuery, CharacterFilters, CharacterPage, FIRST_PAGE, PageNumber } from './character-page';
 import { PatchCharacterBody } from './character-patch';
 import { CharacterRuleLimitContract } from './character-rule-limit-contract';
-import { CharacterSlot } from './character-slot';
+import { CharacterSheet, PatchedCharacterSheet } from './character-sheet';
+import { CharacterSheetBundle } from './character-sheet-bundle';
 import { CharacterVariantRules, EnableVariantRuleBody } from './character-variant-rules';
-import { ClearedPick } from './dependent-picks';
 import { FeatDisplayChoice, SetFeatDisplayBody } from './feat-display';
+import { GenerateCharacterBody, GeneratedCharacter } from './generate-character-contract';
 import { CharacterPlay, PatchedPlay, PatchPlayBody } from './play-state';
 import { RuleLimitsSchema } from './rule-limits';
 import { SetSheetModeBody, SheetModeChoice } from './sheet-mode';
@@ -25,44 +26,54 @@ const ByPack = z.object({ id: CharacterId, packId: ContentPackId });
 const ByVariantRule = z.object({ id: CharacterId, variantId: VariantRuleId });
 
 /** The only orders the character list supports; each is backed by an index. */
-export const CharacterSort = { CreatedAt: 'created-at', Name: 'name' } as const;
+export const CharacterSort = {
+  CreatedAt: 'created-at',
+  Name: 'name',
+  Level: 'level',
+  UpdatedAt: 'updated-at',
+} as const;
+
 export type CharacterSort = ValueOf<typeof CharacterSort>;
 
 export const CharacterListQuery = listQuery(CharacterSort, CharacterSort.CreatedAt);
+
 export type CharacterListQuery = z.output<typeof CharacterListQuery>;
 
-export const CreateCharacterBody = z.object({ name: CharacterName, ancestry: AncestryId });
-export type CreateCharacterBody = z.infer<typeof CreateCharacterBody>;
-
-/**
- * One character as its sheet reads it: the character, every slot it has with its status (#419), its languages (#470)
- * and its deity (#469), with the description the browser's content has no copy of. They are worked out from the picks
- * and the server's content on each read, never stored, so the character's wire stays inputs only.
- */
-export const CharacterSheet = z.object({
-  character: Character.codec,
-  slots: z.array(CharacterSlot).readonly(),
-  languages: CharacterLanguages,
-  deity: SheetDeity.optional(),
+/** The home list: the list's orders, a page of them, and the filters that narrow it. */
+export const CharacterPageQuery = CharacterListQuery.extend({
+  filters: CharacterFilters,
+  page: PageNumber.default(FIRST_PAGE),
 });
-export type CharacterSheet = z.output<typeof CharacterSheet>;
 
-/**
- * A PATCH's answer: the sheet, and the picks the edit cleared because a slot they are within changed (a heritage of
- * the old ancestry). Reported once, here; a later read has no record of them.
- */
-export const PatchedCharacterSheet = CharacterSheet.extend({ cleared: z.array(ClearedPick).readonly() });
-export type PatchedCharacterSheet = z.output<typeof PatchedCharacterSheet>;
+export type CharacterPageQuery = z.output<typeof CharacterPageQuery>;
+
+export const CreateCharacterBody = z.object({ name: CharacterName, ancestry: AncestryId });
+
+export type CreateCharacterBody = z.infer<typeof CreateCharacterBody>;
 
 /** The character HTTP API, shared by `character-infrastructure` and `character-feature`. */
 export const CharacterContract = {
+  /** The signed-in user's characters, a page of them, narrowed by the filters; the page says how many there are. */
   list: new Endpoint({
     method: HttpMethod.Get,
     path: '/characters',
     params: NoParams,
-    query: CharacterListQuery,
+    query: CharacterPageQuery,
     body: NoBody,
-    response: z.array(Character.codec),
+    response: CharacterPage,
+  }),
+  /**
+   * The values one property takes among the signed-in user's characters, each with how many have it, most common
+   * first. The conditions in `filters` narrow what is counted, except the property's own, so picking a value does not
+   * hide the others. `search` finds values and `page` pages them.
+   */
+  facets: new Endpoint({
+    method: HttpMethod.Get,
+    path: '/characters/facets',
+    params: NoParams,
+    query: CharacterFacetQuery,
+    body: NoBody,
+    response: FacetPage,
   }),
   get: new Endpoint({
     method: HttpMethod.Get,
@@ -72,6 +83,19 @@ export const CharacterContract = {
     body: NoBody,
     response: CharacterSheet,
   }),
+  /**
+   * The sheet and everything it always needs on opening, in one request: its rule limits and, for the owner alone, play
+   * state, the viewer's tab and feat display, packs, variant rules, rule limit settings and unenabled content. A
+   * campaign's GM gets the sheet and its rule limits.
+   */
+  sheetBundle: new Endpoint({
+    method: HttpMethod.Get,
+    path: '/characters/:id/sheet',
+    params: ById,
+    query: NoQuery,
+    body: NoBody,
+    response: CharacterSheetBundle,
+  }),
   create: new Endpoint({
     method: HttpMethod.Post,
     path: '/characters',
@@ -79,6 +103,15 @@ export const CharacterContract = {
     query: NoQuery,
     body: CreateCharacterBody,
     response: Character.codec,
+  }),
+  /** Signed in: makes a character at random from a level and an optional seed, and answers with it and its seed. */
+  generate: new Endpoint({
+    method: HttpMethod.Post,
+    path: '/characters/generate',
+    params: NoParams,
+    query: NoQuery,
+    body: GenerateCharacterBody,
+    response: GeneratedCharacter,
   }),
   patch: new Endpoint({
     method: HttpMethod.Patch,
@@ -270,4 +303,5 @@ export const CharacterContract = {
     response: UnenabledContent,
   }),
   ...CharacterRuleLimitContract,
+  ...CharacterCompanionContract,
 } as const;

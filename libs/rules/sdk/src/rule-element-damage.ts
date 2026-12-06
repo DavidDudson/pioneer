@@ -5,12 +5,13 @@ import * as z from 'zod';
 import { DamageTypeSchema } from './damage';
 import { FormulaSource } from './formula-source';
 import { RulesMessage } from './messages';
-import { ModifierTargets, RuleElementKey, ruleElementBase, RuleSlug, RuleValue } from './rule-element-base';
+import { ModifierTargets, ruleElementBase, RuleElementKey, RuleSlug, RuleValue } from './rule-element-base';
 import { NumericAlterationMode } from './rule-element-item-alteration';
 import { DiceCount, DieSize } from './weapon';
 
 /** How damage is dealt besides its type: `precision` bonuses stack by their own rule, `persistent` damage lasts. */
 export const DamageDiceCategory = { Persistent: 'persistent', Precision: 'precision', Splash: 'splash' } as const;
+
 export type DamageDiceCategory = ValueOf<typeof DamageDiceCategory>;
 
 /** The dice an element adds: a count, or a formula that evaluates to one. */
@@ -22,8 +23,11 @@ const DamageDiceOverride = z.strictObject({ damageType: DamageTypeSchema });
 /**
  * Extra damage dice on the targeted damage rolls (Elemental Ammunition's energy dice, a rogue's sneak attack), as
  * Foundry pf2e's `DamageDice` does. With a `dieSize` the element adds `diceNumber` dice of it (one by default), typed
- * `damageType` or as the damage it joins, in a `category`, and `critical` ones only on a critical hit. Without one it
- * changes the dice already there: `diceNumber` more of them, or `override`ing their type.
+ * `damageType` or as the damage it joins, in a `category`, and `critical` ones only on a critical hit. With
+ * `ignoreResistance` the damage of that type ignores the target's resistance to it. Without a die it
+ * changes the dice already there: `diceNumber` more of them, or `override`ing their type. With category `splash` and no
+ * die the element is flat splash damage of `diceNumber` (one by default), once for each damage die the weapon rolls
+ * when `perWeaponDie` (Shockwave: splash equal to the number of weapon damage dice).
  */
 export const DamageDiceElement = z
   .strictObject({
@@ -35,17 +39,22 @@ export const DamageDiceElement = z
     damageType: DamageTypeSchema.optional(),
     category: z.enum(DamageDiceCategory).optional(),
     critical: z.boolean().optional(),
+    ignoreResistance: z.boolean().optional(),
+    perWeaponDie: z.boolean().optional(),
     override: DamageDiceOverride.optional(),
     ...ruleElementBase,
   })
   .refine(
-    ({ diceNumber, dieSize, override }) => diceNumber !== undefined || dieSize !== undefined || override !== undefined,
+    ({ diceNumber, dieSize, override, perWeaponDie }) =>
+      diceNumber !== undefined || dieSize !== undefined || override !== undefined || perWeaponDie === true,
     issueParams(message(RulesMessage.DamageDiceNeedsDice)),
   );
+
 export type DamageDiceElement = z.infer<typeof DamageDiceElement>;
 
 /** Damage numbers an alteration can change. */
 export const DamageProperty = { DiceNumber: 'dice-number', DamageType: 'damage-type' } as const;
+
 export type DamageProperty = ValueOf<typeof DamageProperty>;
 
 /** Fields of every alteration: the damage rolls it reaches, and the slug other elements find it by. */
@@ -72,4 +81,5 @@ export const DamageAlterationElement = z.discriminatedUnion('property', [
     ...ruleElementBase,
   }),
 ]);
+
 export type DamageAlterationElement = z.infer<typeof DamageAlterationElement>;

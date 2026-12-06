@@ -15,14 +15,15 @@ import {
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 
 /** The names the shop lists in `scope`, in order; a row still loading has none. */
-const listed = (scope: Element): string[] =>
+const listed = (scope: Element): Array<string> =>
   [...scope.querySelectorAll('pio-shop-offers fr-list-item')].flatMap((item) => {
     const name = item.querySelector('fr-text');
+
     return name === null ? [] : [name.textContent.trim()];
   });
 
 /** The items the shop lists, in order, leaving out its kits. */
-const offered = (shop: HTMLElement): string[] =>
+const offered = (shop: HTMLElement): Array<string> =>
   listed(shop).filter((name) => !listed(present(shop.querySelector('pio-shop-kits'))).includes(name));
 
 /** The shop's kits section, once its kits have loaded. */
@@ -32,6 +33,7 @@ async function kitsOf(shop: HTMLElement): Promise<HTMLElement> {
     const kits = present(shop.querySelector('pio-shop-kits'));
     expect(listed(kits)).not.toHaveLength(0);
   });
+
   return present(shop.querySelector<HTMLElement>('pio-shop-kits'));
 }
 
@@ -40,6 +42,7 @@ async function pickKit(shop: HTMLElement, name: string): Promise<HTMLElement> {
   const kits = await kitsOf(shop);
   present(kits.querySelector<HTMLElement>(`button[aria-label="Pick ${name}"]`)).click();
   await settle();
+
   return present(kits.querySelector<HTMLElement>('pio-shop-kit-order'));
 }
 
@@ -54,25 +57,23 @@ async function search(shop: HTMLElement, text: string): Promise<void> {
   });
 }
 
-/** The chip whose label starts with `label`, inside the facet filter. */
-const chip = (shop: HTMLElement, label: string): HTMLElement =>
-  present(
-    [...shop.querySelectorAll<HTMLElement>('pio-facet-filter button[aria-pressed]')].find((each) =>
-      each.textContent.trim().startsWith(label),
-    ),
-  );
+/** The cross of the chip on the property `property`, inside the facet bar. */
+const removeChip = (shop: HTMLElement, property: string): HTMLElement =>
+  present(shop.querySelector<HTMLElement>(`pio-facet-bar button[aria-label^="Remove filter: ${property}"]`));
 
 /** Picks the offer `name` and returns its order form. */
 async function pickOffer(shop: HTMLElement, name: string): Promise<HTMLElement> {
   present(shop.querySelector<HTMLElement>(`button[aria-label="Pick ${name}"]`)).click();
   await settle();
+
   return present(shop.querySelector<HTMLElement>('pio-shop-order'));
 }
 
 /** The bill's rows, each its term and value. */
-const bill = (order: HTMLElement): string[] =>
+const bill = (order: HTMLElement): Array<string> =>
   [...order.querySelectorAll('pio-shop-bill fr-description-item')].map((item) => {
     const value = present(item.querySelector('fr-text')).textContent.trim();
+
     return `${item.textContent.replace(value, '').trim()}: ${value}`;
   });
 
@@ -134,7 +135,7 @@ describe('Shop', () => {
   it('disables Buy, with the reason, when the coins do not cover the quantity', async () => {
     const shop = await openShop();
     const order = await pickOffer(shop, 'Longsword');
-    const quantity = present(order.querySelector<HTMLInputElement>('fr-number-field input'));
+    const quantity = present(order.querySelector<HTMLInputElement>('fr-number-input input'));
     quantity.value = '16';
     quantity.dispatchEvent(new Event('input'));
     await settle();
@@ -177,26 +178,20 @@ describe('Shop', () => {
     expect(shop.querySelector('pio-shop-order')).toBeNull();
   });
 
-  it('keeps the filters in the URL, and takes a facet out of it once nothing in it is picked', async () => {
-    const shop = await openShop();
+  it('keeps the filters in the URL, and takes them out of it once no chip is left', async () => {
+    const shop = await openShop('?f=item-kind:armor');
     const router = TestBed.inject(Router);
-    chip(shop, 'Armor').click();
-    await vi.waitFor(async () => {
-      await settle();
-      expect(router.url).toContain('f.item-kind=armor');
-    });
-    expect(router.url).toContain('f.level=..1');
     expect(offered(shop)).toStrictEqual(['Hide-armor', 'Leather-armor', 'Rune-armor']);
-    chip(shop, 'Armor').click();
+    removeChip(shop, 'Item type').click();
     await vi.waitFor(async () => {
       await settle();
-      expect(router.url).not.toContain('f.item-kind');
+      expect(router.url).not.toContain('item-kind');
     });
     expect(offered(shop)).toContain('Rope');
   });
 
   it('opens with the filters a link carries, in place of the preset', async () => {
-    const shop = await openShop('?f.item-kind=shield');
+    const shop = await openShop('?f=item-kind:shield');
     expect(offered(shop)).toStrictEqual(['Steel-shield']);
     expect(shop.textContent).not.toContain('Available to you');
   });

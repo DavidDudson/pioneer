@@ -45,14 +45,14 @@ const FoundryDeitySystem = z.looseObject({
  * Disorientation is `delirium`, Nothingness `void` and Dragon `wyrmkin`. Foundry shows such a domain by its raw
  * name; Pioneer files it under the key, so a deity offers one domain whichever name it uses.
  */
-const DOMAIN_KEYS: Readonly<Record<string, string>> = {
-  disorientation: 'delirium',
-  dragon: 'wyrmkin',
-  nothingness: 'void',
-};
+const DOMAIN_KEYS: ReadonlyMap<string, string> = new Map([
+  ['disorientation', 'delirium'],
+  ['dragon', 'wyrmkin'],
+  ['nothingness', 'void'],
+]);
 
-function domainKeys(domains: readonly string[]): string[] {
-  return [...new Set(domains.map((domain) => DOMAIN_KEYS[domain] ?? domain))];
+function domainKeys(domains: ReadonlyArray<string>): Array<string> {
+  return [...new Set(domains.map((domain) => DOMAIN_KEYS.get(domain) ?? domain))];
 }
 
 interface DeitySpell {
@@ -61,14 +61,16 @@ interface DeitySpell {
 }
 
 /** One spell per rank, in rank order, each by content id; a UUID naming no entry is reported. */
-function spellsOf(spells: Readonly<Record<string, string>>, { references, log }: KindInput): DeitySpell[] {
+function spellsOf(spells: Readonly<Record<string, string>>, { references, log }: KindInput): Array<DeitySpell> {
   return Object.entries(spells)
     .toSorted(([left], [right]) => Number(left) - Number(right))
     .flatMap(([rank, uuid]) => {
       const spell = resolveUuid(references, uuid);
+
       if (spell === undefined) {
         report(log, { reason: KindDataGapReason.UnresolvedReference, field: `spells.${rank}`, raw: uuid });
       }
+
       return spell === undefined ? [] : [{ rank: Number(rank), spell }];
     });
 }
@@ -76,10 +78,13 @@ function spellsOf(spells: Readonly<Record<string, string>>, { references, log }:
 /** The deity's data, unparsed; undefined when its `system` is not shaped as a deity's. */
 export function deityData(input: KindInput): object | undefined {
   const system = systemOf(FoundryDeitySystem, input);
+
   if (system === undefined) {
     return undefined;
   }
+
   const { sanctification } = system;
+
   return {
     category: system.category,
     ...setFields({ sanctification: sanctification ?? undefined }),

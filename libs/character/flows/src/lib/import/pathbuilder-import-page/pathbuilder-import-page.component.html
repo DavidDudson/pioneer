@@ -1,0 +1,90 @@
+<fr-page>
+  <fr-page-header
+    [title]="'character.import.title' | transloco"
+    [description]="'character.import.description' | transloco"
+  />
+  <fr-page-body>
+    <fr-stack gap="xl">
+      <fr-surface>
+        <fr-stack>
+          <fr-field>
+            <fr-label>{{ 'character.import.exportLabel' | transloco }}</fr-label>
+            <fr-text-area
+              monospace
+              [placeholder]="'character.import.exportPlaceholder' | transloco"
+              [formField]="form.json"
+            />
+            <fr-field-error />
+          </fr-field>
+          @if (isLink()) {
+            <fr-stack direction="horizontal" justify="end">
+              <fr-async-button
+                [action]="fetchExport"
+                [describeError]="describeFetchError"
+                [pendingLabel]="'character.import.fetching' | transloco"
+                [successLabel]="'character.import.fetched' | transloco"
+              >
+                {{ 'character.import.fetch' | transloco }}
+              </fr-async-button>
+            </fr-stack>
+          }
+          @if (problemKey(); as key) {
+            <fr-alert>{{ key | transloco }}</fr-alert>
+          }
+        </fr-stack>
+      </fr-surface>
+
+      @if (preview(); as character) {
+        <fr-surface>
+          <fr-stack>
+            <fr-heading variant="subheading" [level]="2">{{ 'character.import.readHeading' | transloco }}</fr-heading>
+            <fr-description-list>
+              <fr-description-item [term]="'character.import.name' | transloco">
+                <fr-text>{{ character.name }}</fr-text>
+              </fr-description-item>
+              <fr-description-item [term]="'character.import.level' | transloco">
+                <fr-text numeric>{{ character.level }}</fr-text>
+              </fr-description-item>
+              <fr-description-item [term]="'character.import.kind.class' | transloco">
+                <fr-text>{{ classes() }}</fr-text>
+              </fr-description-item>
+              <fr-description-item [term]="'character.import.kind.ancestry' | transloco">
+                <fr-text>{{ character.identity.ancestry }}</fr-text>
+              </fr-description-item>
+              <fr-description-item [term]="'character.import.kind.heritage' | transloco">
+                <fr-text>{{ character.identity.heritage ?? ('character.import.none' | transloco) }}</fr-text>
+              </fr-description-item>
+              <fr-description-item [term]="'character.import.kind.background' | transloco">
+                <fr-text>{{ character.identity.background ?? ('character.import.none' | transloco) }}</fr-text>
+              </fr-description-item>
+              @for (item of modifiers(); track item.attribute) {
+                <fr-description-item [term]="item.labelKey | transloco">
+                  <fr-text numeric>{{ item.value }}</fr-text>
+                </fr-description-item>
+              }
+            </fr-description-list>
+          </fr-stack>
+        </fr-surface>
+
+        <fr-surface>
+          <fr-stack>
+            <fr-heading variant="subheading" [level]="2">{{ 'character.import.reportHeading' | transloco }}</fr-heading>
+            <pio-import-content-report [report]="report()" />
+          </fr-stack>
+        </fr-surface>
+
+        <fr-stack direction="horizontal" justify="end">
+          <fr-async-button
+            variant="primary"
+            [action]="create"
+            [describeError]="describeCreateError"
+            [pendingLabel]="'character.import.creating' | transloco"
+            [successLabel]="'character.import.created' | transloco"
+          >
+            {{ 'character.import.create' | transloco }}
+          </fr-async-button>
+        </fr-stack>
+      }
+    </fr-stack>
+  </fr-page-body>
+</fr-page>

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5196",
+        "page": 238
       }
     ],
     "description": [
@@ -107,7 +109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5203",
+        "page": 241
       }
     ],
     "description": [
@@ -160,7 +164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5203",
+        "page": 241
       }
     ],
     "description": [
@@ -213,7 +219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "bastion-of-blasphemies"
+        "book": "bastion-of-blasphemies",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5203",
+        "page": 241
       }
     ],
     "description": [

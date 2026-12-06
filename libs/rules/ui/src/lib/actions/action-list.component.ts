@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { EmptyState, List, ListItem, Skeleton } from '@pioneer/frontier';
+import { EmptyState, EmptyStateTitle, List, ListItem, Skeleton } from '@pioneer/frontier';
 
 import { ActionRow } from './action-row.component';
 import type { ShownAction } from './action-row.component';
@@ -13,13 +13,13 @@ const LOADING_ROWS = 3;
  */
 @Component({
   selector: 'pio-action-list',
-  imports: [ActionRow, EmptyState, List, ListItem, Skeleton],
+  imports: [ActionRow, EmptyState, EmptyStateTitle, List, ListItem, Skeleton],
   templateUrl: './action-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionList {
   /** Undefined while loading. */
-  public readonly rows = input.required<readonly ShownAction[] | undefined>();
+  public readonly rows = input.required<ReadonlyArray<ShownAction> | undefined>();
   /** What to say when there are no rows, already translated. */
   public readonly empty = input.required<string>();
   /** Whether each row shows its status, which the All view needs and the Now view does not. */

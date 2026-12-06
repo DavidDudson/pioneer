@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9517"
       }
     ],
     "description": [
@@ -124,7 +126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9474"
       }
     ],
     "description": [
@@ -146,7 +150,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:aerial-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:aerial-form"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.3X8BkDZEDWp90U4u"
     },
@@ -166,7 +187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9508"
       }
     ],
     "description": [
@@ -211,7 +234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9492"
       }
     ],
     "description": [
@@ -291,7 +316,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9498"
       }
     ],
     "description": [
@@ -353,7 +380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9535"
       }
     ],
     "description": [
@@ -406,7 +435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9489"
       }
     ],
     "description": [
@@ -457,7 +488,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9460"
       }
     ],
     "description": [
@@ -533,7 +566,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9518"
       }
     ],
     "description": [
@@ -578,6 +613,22 @@
               "text": "trained in Stealth and Survival; member of the Bellflower Network"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Stealth and Survival",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 1]
+            },
+            {
+              "gte": ["skill:survival:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "member of the Bellflower Network"
         }
       ],
       "archetype": "78264309-7dbc-5f83-9657-d7a8a16d8aa9"
@@ -645,7 +696,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9533"
       }
     ],
     "description": [
@@ -704,7 +757,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9514"
       }
     ],
     "description": [
@@ -767,6 +822,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "trained in Nature",
+          "predicate": [
+            {
+              "gte": ["skill:nature:rank", 1]
+            }
+          ]
+        }
       ]
     }
   },
@@ -782,7 +851,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9421"
       }
     ],
     "description": [
@@ -848,7 +919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9422"
       }
     ],
     "description": [
@@ -893,6 +966,24 @@
         "slug": "advanced-bugbear-weapons",
         "definition": ["item:base:capturing-spetum"],
         "sameAs": "martial"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": [
+              "item:base:bastard-sword",
+              "item:base:capturing-spetum",
+              "item:base:falchion",
+              "item:base:scourge",
+              "item:base:scythe",
+              "item:base:whip"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -914,7 +1005,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9423"
       }
     ],
     "description": [
@@ -1003,7 +1096,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9483"
       }
     ],
     "description": [
@@ -1103,7 +1198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9512"
       }
     ],
     "description": [
@@ -1182,7 +1279,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9496"
       }
     ],
     "description": [
@@ -1230,7 +1329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9450"
       }
     ],
     "description": [
@@ -1264,7 +1365,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9532"
       }
     ],
     "description": [
@@ -1323,7 +1426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9500"
       }
     ],
     "description": [
@@ -1384,7 +1489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9494"
       }
     ],
     "description": [
@@ -1400,6 +1507,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "Your condemnation frays the fabric of the target's soul. The target gains weakness to fire and spirit damage equal to half your level for 1 minute. Only you can trigger this weakness."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but any creature can trigger the creature's weakness."
+                }
+              ]
             }
           },
           {
@@ -1485,7 +1612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9490"
       }
     ],
     "description": [
@@ -1530,7 +1659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9476"
       }
     ],
     "description": [
@@ -1595,7 +1726,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9519"
       }
     ],
     "description": [
@@ -1672,7 +1805,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9439"
       }
     ],
     "description": [
@@ -1717,7 +1852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9529"
       }
     ],
     "description": [
@@ -1818,7 +1955,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9442"
       }
     ],
     "description": [
@@ -1851,6 +1990,50 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The enemy is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The enemy is unable to use reactions until the start of their next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, and they are "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, and they are "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
             }
           },
           {
@@ -1964,7 +2147,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9481"
       }
     ],
     "description": [
@@ -1994,6 +2179,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Hellbound Aspirant Dedication",
+          "predicate": ["feat:hellbound-aspirant-dedication"]
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2009,7 +2208,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9487"
       }
     ],
     "description": [
@@ -2054,7 +2255,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9491"
       }
     ],
     "description": [
@@ -2129,7 +2332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9485"
       }
     ],
     "description": [
@@ -2230,7 +2435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9499"
       }
     ],
     "description": [
@@ -2266,6 +2473,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Pactbreaker Spellcasting",
+          "predicate": ["feat:basic-pactbreaker-spellcasting"]
+        },
+        {
+          "text": "master in Legal Lore or Religion",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:lore:legal:rank", 3]
+                },
+                {
+                  "gte": ["skill:religion:rank", 3]
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2281,7 +2509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9451"
       }
     ],
     "description": [
@@ -2339,7 +2569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9503"
       }
     ],
     "description": [
@@ -2401,7 +2633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9424"
       }
     ],
     "description": [
@@ -2450,7 +2684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9466"
       }
     ],
     "description": [
@@ -2508,7 +2744,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9470"
       }
     ],
     "description": [
@@ -2586,7 +2824,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9444"
       }
     ],
     "description": [
@@ -2652,7 +2892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9425"
       }
     ],
     "description": [
@@ -2702,6 +2944,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "You have a fiendish patron deity"
+        },
+        {
+          "text": "you are not holy"
+        }
       ]
     }
   },
@@ -2717,7 +2967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9479"
       }
     ],
     "description": [
@@ -2805,7 +3057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9495"
       }
     ],
     "description": [
@@ -2907,7 +3161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9462"
       }
     ],
     "description": [
@@ -2983,7 +3239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9477"
       }
     ],
     "description": [
@@ -3110,7 +3368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9429"
       }
     ],
     "description": [
@@ -3152,7 +3412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9426"
       }
     ],
     "description": [
@@ -3202,7 +3464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9471"
       }
     ],
     "description": [
@@ -3279,7 +3543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9530"
       }
     ],
     "description": [
@@ -3402,7 +3668,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9511"
       }
     ],
     "description": [
@@ -3467,7 +3735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9524"
       }
     ],
     "description": [
@@ -3515,6 +3785,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Bellflower Tiller Dedication",
+          "predicate": ["feat:bellflower-tiller-dedication"]
+        },
+        {
+          "text": "expert in Stealth or Survival",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:stealth:rank", 2]
+                },
+                {
+                  "gte": ["skill:survival:rank", 2]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "78264309-7dbc-5f83-9657-d7a8a16d8aa9"
     }
   },
@@ -3530,7 +3821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9507"
       }
     ],
     "description": [
@@ -3575,7 +3868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9445"
       }
     ],
     "description": [
@@ -3628,7 +3923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9435"
       }
     ],
     "description": [
@@ -3743,7 +4040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9520"
       }
     ],
     "description": [
@@ -3797,7 +4096,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9454"
       }
     ],
     "description": [
@@ -3850,7 +4151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9478"
       }
     ],
     "description": [
@@ -3940,7 +4243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9427"
       }
     ],
     "description": [
@@ -4094,7 +4399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9484"
       }
     ],
     "description": [
@@ -4196,7 +4503,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9482"
       }
     ],
     "description": [
@@ -4273,7 +4582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9488"
       }
     ],
     "description": [
@@ -4335,7 +4646,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9467"
       }
     ],
     "description": [
@@ -4367,6 +4680,23 @@
           "option:fledgling-flight",
           {
             "not": "feat:fully-flighted"
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:fledgling-flight"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
           }
         ]
       }
@@ -4401,7 +4731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9440"
       }
     ],
     "description": [
@@ -4417,6 +4749,67 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target knows of your intent, but is otherwise unaffected. The target becomes temporarily immune to this ritual for 1 week."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is wracked by a sense of dread at your approach. The next time the target sees you before your next daily preparations, they become "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the target becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " when they see you. They also become "
+                },
+                {
+                  "type": "ref",
+                  "id": "5e3582c3-701c-5169-9c69-4221096722c2"
+                },
+                {
+                  "type": "text",
+                  "text": " by the impending terror for 10 minutes after you perform this ritual."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for as long as it is fatigued."
+                }
+              ]
             }
           },
           {
@@ -4540,7 +4933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9430"
       }
     ],
     "description": [
@@ -4582,7 +4977,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9452"
       }
     ],
     "description": [
@@ -4659,7 +5056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9534"
       }
     ],
     "description": [
@@ -4704,7 +5103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9531"
       }
     ],
     "description": [
@@ -4801,7 +5202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9431"
       }
     ],
     "description": [
@@ -4870,7 +5273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9501"
       }
     ],
     "description": [
@@ -4906,6 +5311,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Pactbreaker Spellcasting",
+          "predicate": ["feat:expert-pactbreaker-spellcasting"]
+        },
+        {
+          "text": "legendary in Legal Lore or Religion",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:lore:legal:rank", 4]
+                },
+                {
+                  "gte": ["skill:religion:rank", 4]
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   },
@@ -4921,7 +5347,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9502"
       }
     ],
     "description": [
@@ -4977,6 +5405,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "ability to cast spells from spell slots"
+        },
+        {
+          "text": "worshipper of Zon-Kuthon"
+        }
       ]
     }
   },
@@ -4992,7 +5428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9436"
       }
     ],
     "description": [
@@ -5052,7 +5490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9513"
       }
     ],
     "description": [
@@ -5148,7 +5588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9504"
       }
     ],
     "description": [
@@ -5196,7 +5638,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9461"
       }
     ],
     "description": [
@@ -5218,7 +5662,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ABx8keV4c43gEmeN"
     },
@@ -5238,7 +5699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9505"
       }
     ],
     "description": [
@@ -5283,7 +5746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9432"
       }
     ],
     "description": [
@@ -5353,7 +5818,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9525"
       }
     ],
     "description": [
@@ -5409,7 +5876,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9433"
       }
     ],
     "description": [
@@ -5451,7 +5920,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9497"
       }
     ],
     "description": [
@@ -5496,7 +5967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9522"
       }
     ],
     "description": [
@@ -5545,7 +6018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9515"
       }
     ],
     "description": [
@@ -5593,6 +6068,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Cavalier Dedication",
+          "predicate": ["feat:cavalier-dedication"]
+        },
+        {
+          "text": "trained in Acrobatics",
+          "predicate": [
+            {
+              "gte": ["skill:acrobatics:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -5621,7 +6110,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9516"
       }
     ],
     "description": [
@@ -5722,7 +6213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9472"
       }
     ],
     "description": [
@@ -5752,7 +6245,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:status", "item:slug:speak-with-animals"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:status", "item:slug:speak-with-animals"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Xwk41o4fERfM07NR"
     },
@@ -5772,7 +6292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9428"
       }
     ],
     "description": [
@@ -5856,7 +6378,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9526"
       }
     ],
     "description": [
@@ -5926,7 +6450,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9455"
       }
     ],
     "description": [
@@ -5963,7 +6489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9446"
       }
     ],
     "description": [
@@ -6044,7 +6572,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9456"
       }
     ],
     "description": [
@@ -6103,7 +6633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9457"
       }
     ],
     "description": [
@@ -6134,7 +6666,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:shadow-blast"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:shadow-blast"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8Qn80RunXaChOM5p"
     },
@@ -6154,7 +6703,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9453"
       }
     ],
     "description": [
@@ -6184,6 +6735,22 @@
         "mode": "add",
         "value": "shadow",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -6205,7 +6772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9447"
       }
     ],
     "description": [
@@ -6239,7 +6808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9448"
       }
     ],
     "description": [
@@ -6291,7 +6862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9523"
       }
     ],
     "description": [
@@ -6322,6 +6895,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Bellflower Tiller Dedication",
+          "predicate": ["feat:bellflower-tiller-dedication"]
+        },
+        {
+          "text": "expert in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -6340,7 +6927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9458"
       }
     ],
     "description": [
@@ -6362,7 +6951,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:umbral-journey"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:umbral-journey"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.dor2F3g8gL2KVwX6"
     },
@@ -6382,7 +6988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9449"
       }
     ],
     "description": [
@@ -6424,7 +7032,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9463"
       }
     ],
     "description": [
@@ -6475,7 +7085,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9437"
       }
     ],
     "description": [
@@ -6603,7 +7215,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9464"
       }
     ],
     "description": [
@@ -6664,7 +7278,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9465"
       }
     ],
     "description": [
@@ -6730,7 +7346,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9468"
       }
     ],
     "description": [
@@ -6823,7 +7441,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9510"
       }
     ],
     "description": [
@@ -6950,7 +7570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9509"
       }
     ],
     "description": [
@@ -7026,7 +7648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9441"
       }
     ],
     "description": [
@@ -7073,6 +7697,12 @@
         "mode": "upgrade",
         "value": 20,
         "predicate": ["self:effect:vapor-form"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "@level",
+        "predicate": ["self:effect:vapor-form"]
       }
     ],
     "externalIds": {
@@ -7105,7 +7735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9527"
       }
     ],
     "description": [
@@ -7167,7 +7799,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9506"
       }
     ],
     "description": [
@@ -7205,6 +7839,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Midnight Illusionist Dedication",
+          "predicate": ["feat:midnight-illusionist-dedication"]
+        },
+        {
+          "text": "expert in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 2]
+            }
+          ]
+        }
       ]
     }
   },
@@ -7220,7 +7868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9438"
       }
     ],
     "description": [
@@ -7262,7 +7912,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9486"
       }
     ],
     "description": [
@@ -7349,7 +8001,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9469"
       }
     ],
     "description": [
@@ -7379,7 +8033,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:strix",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.oEvcWFvBnsZ03OGW"
     },
@@ -7399,7 +8070,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 175,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9528"
       }
     ],
     "description": [
@@ -7445,7 +8118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9459"
       }
     ],
     "description": [
@@ -7503,7 +8178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 174,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9521"
       }
     ],
     "description": [
@@ -7530,6 +8207,20 @@
             {
               "type": "text",
               "text": "Bellflower Tiller Dedication; expert in Deception"
+            }
+          ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Bellflower Tiller Dedication",
+          "predicate": ["feat:bellflower-tiller-dedication"]
+        },
+        {
+          "text": "expert in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 2]
             }
           ]
         }
@@ -7583,7 +8274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9443"
       }
     ],
     "description": [
@@ -7596,7 +8289,21 @@
           },
           {
             "type": "check",
-            "statistic": "skill:intimidation"
+            "statistic": "skill:intimidation",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The ally gains temporary Hit Points equal to twice your level that remain for 1 round. The ally gains a +10-foot circumstance bonus to their Speeds for 1 round. Reduce the ally's frightened value by 2. If the ally wasn't frightened, they instead gain a +1 circumstance bonus to saving throws against fear for 1 minute."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The ally gains temporary Hit Points equal to your level that remain for 1 round. The ally gains a +5-foot circumstance bonus to their Speeds for 1 round. Reduce the ally's frightened value by 1. If the ally wasn't frightened, they instead gain a +1 circumstance bonus to their next saving throw against fear they attempt within the next minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -7697,7 +8404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9480"
       }
     ],
     "description": [
@@ -7750,7 +8459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9434"
       }
     ],
     "description": [
@@ -7784,7 +8495,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9473"
       }
     ],
     "description": [
@@ -7821,7 +8534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9475"
       }
     ],
     "description": [

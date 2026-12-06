@@ -1,29 +1,32 @@
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { MERISIEL, openSheet, playOf, present } from '../../testing/sheet-page-harness';
-import { textOf } from '../../testing/sheet-tabs-testing';
+import { fakeDialog, textOf } from '../../testing/sheet-tabs-testing';
 import { TEST_PACKS } from '../../testing/test-packs';
 
 const CHARM = '88888888-8888-4888-8888-888888888888';
 const PACKS = [...TEST_PACKS, ITEM_FIXTURE_FILES];
 
 /** Merisiel as a cleric, and an elf (Medium), wearing a charm of fast healing 2, 4 temporary Hit Points and growth. */
-function wearingCharm(invested: boolean, charm: ItemFixture = ItemFixture.TrollCharm): object {
+function wearingCharm(invested: boolean, charm: ItemFixture = ItemFixture.TrollCharm): JsonObject {
+  const investment = invested ? { invested } : undefined;
+
+  const worn = {
+    id: CHARM,
+    item: itemFixtureId(charm),
+    quantity: 1,
+    carry: { state: 'worn' },
+    ...investment,
+  };
+
   return {
     ...MERISIEL,
     build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId('cleric') } },
     inventory: {
-      items: [
-        {
-          id: CHARM,
-          item: itemFixtureId(charm),
-          quantity: 1,
-          carry: { state: 'worn' },
-          ...(invested ? { invested } : {}),
-        },
-      ],
+      items: [worn],
       coins: { pp: 0, gp: 0, sp: 0, cp: 0 },
     },
   };
@@ -31,6 +34,10 @@ function wearingCharm(invested: boolean, charm: ItemFixture = ItemFixture.TrollC
 
 function vitalsOf(root: HTMLElement): HTMLElement {
   return present(root.querySelector<HTMLElement>('pio-vitals'));
+}
+
+function speedsOf(root: HTMLElement): string {
+  return textOf(present(root.querySelector<HTMLElement>('pio-sheet-speed-block')));
 }
 
 function hitPointsOf(root: HTMLElement): HTMLElement {
@@ -46,8 +53,14 @@ describe('CharacterSheetPage vitals from rule elements', () => {
   it('shows the fast healing, temporary Hit Points and size an invested item gives', async () => {
     const { root } = await openSheet(wearingCharm(true), { play: playOf(0, 0), packs: PACKS });
 
+    // The granted lines are in the controls, which the avatar opens.
+    fakeDialog();
     await vi.waitFor(() => {
-      const text = textOf(hitPointsOf(root));
+      present(root.querySelector<HTMLElement>('pio-sheet-character-block button')).click();
+      expect(root.querySelector('pio-sheet-hit-point-controls')).not.toBeNull();
+    });
+    await vi.waitFor(() => {
+      const text = textOf(present(root.querySelector<HTMLElement>('pio-sheet-hit-point-controls')));
       expect(text).toContain('Fast healing 2. Stopped by Fire damage.');
       expect(text).toContain('4 temporary Hit Points from effects.');
       expect(text).toContain('Size Large, reach 10 feet.');
@@ -57,8 +70,10 @@ describe('CharacterSheetPage vitals from rule elements', () => {
   it('shows nothing from an item that is not invested', async () => {
     const { root } = await openSheet(wearingCharm(false), { play: playOf(0, 0), packs: PACKS });
 
+    fakeDialog();
     await vi.waitFor(() => {
-      expect(textOf(hitPointsOf(root))).toContain('Hit Points');
+      present(root.querySelector<HTMLElement>('pio-sheet-character-block button')).click();
+      expect(root.querySelector('pio-sheet-hit-point-controls input')).not.toBeNull();
     });
     const text = textOf(hitPointsOf(root));
     expect(text).not.toContain('Fast healing');
@@ -78,23 +93,23 @@ describe('CharacterSheetPage speeds from rule elements', () => {
     });
 
     await vi.waitFor(() => {
-      const text = textOf(vitalsOf(root));
-      expect(text).toMatch(/Fly Speed\s*30/u);
-      expect(text).toMatch(/Swim Speed\s*20/u);
-      expect(text).toMatch(/Climb Speed\s*15/u);
-      expect(text).toMatch(/Burrow Speed\s*10/u);
+      const text = speedsOf(root);
+      expect(text).toMatch(/Fly\s*30 ft/u);
+      expect(text).toMatch(/Swim\s*20 ft/u);
+      expect(text).toMatch(/Climb\s*15 ft/u);
+      expect(text).toMatch(/Burrow\s*10 ft/u);
     });
   });
 
-  it('shows no non-land Speed the character has nothing for', async () => {
+  it('reads None for each non-land Speed the character has nothing for', async () => {
     const { root } = await openSheet(wearingCharm(false, ItemFixture.MovementCharm), {
       play: playOf(0, 0),
       packs: PACKS,
     });
 
     await vi.waitFor(() => {
-      expect(textOf(vitalsOf(root))).toContain('Armor Class');
+      expect(textOf(vitalsOf(root))).toContain('Fortitude');
     });
-    expect(textOf(vitalsOf(root))).not.toContain('Speed');
+    expect(speedsOf(root)).toMatch(/Swim\s*None.*Fly\s*None.*Climb\s*None.*Burrow\s*None/u);
   });
 });

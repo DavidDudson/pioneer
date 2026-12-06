@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { AvatarUrl, DisplayName, EmailAddress, OAuthProvider, ProviderSubject } from '@pioneer/identity/domain';
 
-import { GoogleProvider, googleProfile } from './google-provider';
+import { googleProfile, GoogleProvider } from './google-provider';
 
 const claims = {
   iss: 'https://accounts.google.com' as const,
@@ -43,6 +43,7 @@ describe('GoogleProvider', () => {
       clientSecret: 'client-secret',
       redirectUri: new URL('https://pioneer.example/api/auth/google/callback'),
     });
+
     const { url, state } = provider.authorize();
     expect(url.origin).toBe('https://accounts.google.com');
     expect(url.searchParams.get('state')).toBe(state);

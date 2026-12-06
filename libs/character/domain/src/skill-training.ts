@@ -1,4 +1,3 @@
-import type { GrantResolution } from '@pioneer/rules/grants';
 import { Attribute, ContentId, Level, Proficiency, SkillCount, SlotKey } from '@pioneer/rules/sdk';
 import type { AttributeModifier, ChoiceValue, Selector } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
@@ -7,9 +6,11 @@ import { attributeModifiers, boostSets } from './attribute-boosts';
 import type { BoostContent } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MIN } from './character-fields';
-import { CLASS_SLOT } from './character-slots';
-import type { SkillContent, SkillOption } from './skill-content';
-import { duplicateTrainings, grantedSkillRanks, higher, RANKS, trainingEntries } from './skill-raises';
+import { CLASS_SLOT, SECOND_CLASS_SLOT } from './character-slots';
+import type { ClassSkills, SkillContent, SkillOption } from './skill-content';
+import { skillGrantsAt } from './skill-grants';
+import type { GrantsAt } from './skill-grants';
+import { duplicateTrainings, higher, RANKS } from './skill-raises';
 import { trainedSkills } from './skill-trained';
 import type { TrainedSkill } from './skill-trained';
 
@@ -20,6 +21,7 @@ export const SkillSlotKind = {
   Training: 'training',
   Increase: 'increase',
 } as const;
+
 export type SkillSlotKind = ValueOf<typeof SkillSlotKind>;
 
 /** Why a skill pick counts for nothing, when it names a skill the content has. */
@@ -29,6 +31,7 @@ export const SkillPickProblem = {
   /** A skill increase past the rank its level allows. */
   Capped: 'capped',
 } as const;
+
 export type SkillPickProblem = ValueOf<typeof SkillPickProblem>;
 
 /**
@@ -39,7 +42,7 @@ export interface SkillSlot {
   readonly key: SlotKey;
   readonly level: Level;
   readonly kind: SkillSlotKind;
-  readonly options: readonly SkillOption[];
+  readonly options: ReadonlyArray<SkillOption>;
   readonly stored: ChoiceValue | undefined;
   /** Undefined while the slot is empty, or holds something it doesn't offer. */
   readonly pick: SkillOption | undefined;
@@ -47,24 +50,12 @@ export interface SkillSlot {
   /** Why a stored pick naming a loaded skill isn't on offer. */
   readonly problem: SkillPickProblem | undefined;
   /** For a trained skill slot, the skills it can't offer because the character is trained already, with their sources. */
-  readonly trained: readonly TrainedSkill[];
+  readonly trained: ReadonlyArray<TrainedSkill>;
 }
-
-/** A value read once for each level it is asked at. */
-function byLevel<TValue>(read: (level: Level) => TValue): (level: Level) => TValue {
-  const known = new Map<Level, TValue>();
-  return (level) => {
-    const value = known.get(level) ?? read(level);
-    known.set(level, value);
-    return value;
-  };
-}
-
-/** The character's grants at a level, over every pick it holds. */
-export type GrantsAt = (level: Level) => GrantResolution;
 
 const MASTER_FROM = Level.parse(7);
 const LEGENDARY_FROM = Level.parse(15);
+
 /** The lowest level a skill increase may raise to each rank (Player Core): master from 7th, legendary from 15th. */
 const RANK_FROM: Readonly<Record<Proficiency, Level>> = {
   [Proficiency.Untrained]: FIRST_LEVEL,
@@ -77,6 +68,7 @@ const RANK_FROM: Readonly<Record<Proficiency, Level>> = {
 /** The rank a skill increase at `level` raises `rank` to; undefined past legendary or past what the level allows. */
 export function increasedRank(rank: Proficiency | undefined, level: Level): Proficiency | undefined {
   const next = RANKS[RANKS.indexOf(rank ?? Proficiency.Untrained) + 1];
+
   return next !== undefined && RANK_FROM[next] <= level ? next : undefined;
 }
 
@@ -87,7 +79,7 @@ interface SkillSlotPlace {
   readonly kind: SkillSlotKind;
 }
 
-function trainingSlots(level: Level, count: SkillCount): SkillSlotPlace[] {
+function trainingSlots(level: Level, count: SkillCount): Array<SkillSlotPlace> {
   return Array.from({ length: count }, (_unused, index) => ({
     key: SlotKey.parse(`skill-training:${level}:${index}`),
     level,
@@ -109,19 +101,42 @@ export interface IntelligenceRaise {
  * Each boost after 1st level that raises Intelligence past the highest it was, which adds a trained skill and a language
  * per point (Player Core).
  */
-export function intelligenceRaises(document: CharacterDocument, boosts: BoostContent): readonly IntelligenceRaise[] {
+export function intelligenceRaises(
+  document: CharacterDocument,
+  boosts: BoostContent,
+): ReadonlyArray<IntelligenceRaise> {
   let highest = intelligenceAt(document, boosts, FIRST_LEVEL);
-  const raises: IntelligenceRaise[] = [];
+  const raises: Array<IntelligenceRaise> = [];
   // Intelligence changes only where boosts are given, so it is read at those levels alone.
   const levels = new Set(boostSets(document, boosts).map((set) => set.level));
+
   for (const level of [...levels].filter((each) => each > FIRST_LEVEL)) {
     const intelligence = intelligenceAt(document, boosts, level);
+
     if (intelligence > highest) {
       raises.push({ level, points: SkillCount.parse(intelligence - highest) });
       highest = intelligence;
     }
   }
+
   return raises;
+}
+
+/** What the class picked in `slot` gives the skills; undefined while the slot is empty or names no class. */
+function classSkillsAt(document: CharacterDocument, skills: SkillContent, slot: SlotKey): ClassSkills | undefined {
+  const picked = ContentId.safeParse(document.build.choices[slot]);
+
+  return picked.success ? skills.classSkills(picked.data) : undefined;
+}
+
+/**
+ * The levels at which a skill increase is gained: a dual-class character gets one at each level either class gives
+ * one, not both (Gamemastery Guide, Dual-Class Characters).
+ */
+function increaseLevels(first: ClassSkills, second: ClassSkills | undefined): ReadonlyArray<Level> {
+  return [...new Set([...first.increaseLevels, ...(second?.increaseLevels ?? [])])].toSorted(
+    (left, right) => left - right,
+  );
 }
 
 /**
@@ -130,23 +145,29 @@ export function intelligenceRaises(document: CharacterDocument, boosts: BoostCon
  * grants train twice), one more for each point a boost raises Intelligence past what it was, and a skill increase at
  * each of the class's levels.
  */
-function skillSlotPlaces(document: CharacterDocument, { skills, boosts, grantsAt }: SkillReads): SkillSlotPlace[] {
-  const picked = ContentId.safeParse(document.build.choices[CLASS_SLOT]);
-  const classSkills = picked.success ? skills.classSkills(picked.data) : undefined;
+function skillSlotPlaces(document: CharacterDocument, { skills, boosts, grantsAt }: SkillReads): Array<SkillSlotPlace> {
+  const classSkills = classSkillsAt(document, skills, CLASS_SLOT);
+
   if (classSkills === undefined) {
     return [];
   }
+
+  const second = boosts.secondClass ? classSkillsAt(document, skills, SECOND_CLASS_SLOT) : undefined;
+  const additional = Math.max(classSkills.additional, second?.additional ?? 0);
   const intelligence = intelligenceAt(document, boosts, FIRST_LEVEL);
-  const first = classSkills.additional + intelligence + duplicateTrainings(grantsAt(FIRST_LEVEL));
-  const increases = classSkills.increaseLevels.map((level) => ({
+  const first = additional + intelligence + duplicateTrainings(grantsAt(FIRST_LEVEL));
+
+  const increases = increaseLevels(classSkills, second).map((level) => ({
     key: SlotKey.parse(`skill-increase:${level}`),
     level,
     kind: SkillSlotKind.Increase,
   }));
+
   const trainings = [
     ...trainingSlots(FIRST_LEVEL, SkillCount.parse(Math.max(first, 0))),
     ...intelligenceRaises(document, boosts).flatMap(({ level, points }) => trainingSlots(level, points)),
   ];
+
   return [...trainings, ...increases].toSorted((left, right) => left.level - right.level);
 }
 
@@ -155,6 +176,7 @@ function rankFor(kind: SkillSlotKind, level: Level, rank: Proficiency | undefine
   if (kind === SkillSlotKind.Training) {
     return rank === undefined || rank === Proficiency.Untrained ? Proficiency.Trained : undefined;
   }
+
   return increasedRank(rank, level);
 }
 
@@ -175,7 +197,7 @@ interface PickRead {
 /** A slot's stored pick, what it offers, and the problem to report when it isn't among them. */
 interface PickSource {
   readonly stored: ChoiceValue | undefined;
-  readonly options: readonly SkillOption[];
+  readonly options: ReadonlyArray<SkillOption>;
   readonly kind: SkillSlotKind;
 }
 
@@ -192,6 +214,7 @@ function readPick(
   const pick = options.find((skill) => skill.id === named?.id);
   const rank = pick === undefined ? undefined : rankOf(pick);
   const problem = named !== undefined && pick === undefined ? refusalOf(kind) : undefined;
+
   return { pick, rank, problem };
 }
 
@@ -200,16 +223,19 @@ function readPick(
  * a pick of a skill already trained, or an increase past the rank its level allows, offers nothing and counts for
  * nothing until it is changed.
  */
-export function skillSlots(document: CharacterDocument, reads: SkillReads): readonly SkillSlot[] {
+export function skillSlots(document: CharacterDocument, reads: SkillReads): ReadonlyArray<SkillSlot> {
   const picked = new Map<Selector, Proficiency>();
-  const pickedBy = new Map<Selector, readonly SlotKey[]>();
-  const grantedAt = byLevel((level) => grantedSkillRanks(reads.grantsAt(level)));
-  const entriesAt = byLevel((level) => trainingEntries(reads.grantsAt(level)));
+  const pickedBy = new Map<Selector, ReadonlyArray<SlotKey>>();
+  const grantsAt = skillGrantsAt(reads.grantsAt);
+  const grantedAt = (level: Level): ReadonlyMap<Selector, Proficiency> => grantsAt(level).ranks;
+  const entriesAt = (level: Level): ReadonlyMap<Selector, ReadonlyArray<ContentId>> => grantsAt(level).entries;
+
   return skillSlotPlaces(document, reads).map(({ key, level, kind }): SkillSlot => {
     const ranks = grantedAt(level);
     const rankOf = (selector: Selector): Proficiency | undefined => higher(ranks.get(selector), picked.get(selector));
     const open = (skill: SkillOption): boolean => rankFor(kind, level, rankOf(skill.selector)) !== undefined;
     const options = reads.skills.skills.filter(open);
+
     const trained =
       kind === SkillSlotKind.Training
         ? trainedSkills(reads.skills.skills, (skill) => !open(skill), {
@@ -217,17 +243,22 @@ export function skillSlots(document: CharacterDocument, reads: SkillReads): read
             slots: pickedBy,
           })
         : [];
+
     const stored = document.build.choices[key];
+
     const { pick, rank, problem } = readPick(reads.skills, { stored, options, kind }, (skill) =>
       rankFor(kind, level, rankOf(skill.selector)),
     );
+
     if (pick !== undefined && rank !== undefined) {
       picked.set(pick.selector, rank);
+
       // Only a pick that trains the skill is a source; an increase raising a trained skill didn't train it.
       if (rank === Proficiency.Trained) {
         pickedBy.set(pick.selector, [...(pickedBy.get(pick.selector) ?? []), key]);
       }
     }
+
     return {
       key,
       level,
@@ -243,13 +274,15 @@ export function skillSlots(document: CharacterDocument, reads: SkillReads): read
 }
 
 /** The skill ranks `slots`' picks reach at `level`: each trained skill and skill increase up to it, in order. */
-export function slotSkillRanks(slots: readonly SkillSlot[], level: Level): ReadonlyMap<Selector, Proficiency> {
+export function slotSkillRanks(slots: ReadonlyArray<SkillSlot>, level: Level): ReadonlyMap<Selector, Proficiency> {
   const ranks = new Map<Selector, Proficiency>();
+
   for (const slot of slots) {
     if (slot.level <= level && slot.pick !== undefined && slot.rank !== undefined) {
       ranks.set(slot.pick.selector, slot.rank);
     }
   }
+
   return ranks;
 }
 
@@ -267,8 +300,10 @@ export function withSkillPicks(
   picks: ReadonlyMap<Selector, Proficiency>,
 ): ReadonlyMap<Selector, Proficiency> {
   const merged = new Map(ranks);
+
   for (const [selector, rank] of picks) {
     merged.set(selector, higher(merged.get(selector), rank) ?? rank);
   }
+
   return merged;
 }

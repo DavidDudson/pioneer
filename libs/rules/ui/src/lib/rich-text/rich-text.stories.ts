@@ -4,6 +4,8 @@ import { HeadingLevel } from '@pioneer/frontier';
 import { contentId, ContentText, EntrySlug, PackId, RichText } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
+import { INLINE_ROLLER } from './inline-roller';
+import type { InlineRoller } from './inline-roller';
 import { provideRichTextLinks } from './rich-text-links';
 import type { RichTextLinks } from './rich-text-links';
 import { RichTextView } from './rich-text.component';
@@ -14,7 +16,8 @@ const STATISTIC_NAMES: ReadonlyMap<string, ContentText> = new Map([['save:reflex
 /** A page that can open Off-Guard and knows the Reflex save. */
 const LINKS: RichTextLinks = {
   name: (id: ContentId): ContentText | undefined => (id === OFF_GUARD ? ContentText.parse('Off-Guard') : undefined),
-  target: (id: ContentId): readonly string[] | undefined => (id === OFF_GUARD ? ['/content', 'off-guard'] : undefined),
+  target: (id: ContentId): ReadonlyArray<string> | undefined =>
+    id === OFF_GUARD ? ['/content', 'off-guard'] : undefined,
   statisticName: (selector): ContentText | undefined => STATISTIC_NAMES.get(selector),
 };
 
@@ -26,6 +29,7 @@ const meta: Meta<RichTextView> = {
   decorators: [applicationConfig({ providers: [provideRichTextLinks(LINKS)] })],
   args: { headingLevel: HeadingLevel.Two },
 };
+
 export default meta;
 
 /** Prose with inline rules: a check, damage, an area, a duration and a link to another entry. */
@@ -77,6 +81,34 @@ export const Structure: RichTextStory = {
         header: [[{ type: 'text', text: 'Rank' }], [{ type: 'text', text: 'Damage' }]],
         rows: [
           [[{ type: 'text', text: '4th' }], [{ type: 'damage', instances: [{ formula: '8d6', damageType: 'fire' }] }]],
+        ],
+      },
+    ]),
+  },
+};
+
+/** A roller that rolls nothing, for a story: the character knows Reflex and nothing else. */
+const REFLEX_ONLY: InlineRoller = {
+  hasStatistic: (selector): boolean => selector === 'save:reflex',
+  check: (): void => undefined,
+  damage: (): void => undefined,
+};
+
+/** Where a roller is provided, a check and damage are buttons; a check the reader lacks a statistic for says so. */
+export const Rollable: RichTextStory = {
+  decorators: [applicationConfig({ providers: [{ provide: INLINE_ROLLER, useValue: REFLEX_ONLY }] })],
+  args: {
+    text: RichText.parse([
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: 'The blast deals ' },
+          { type: 'damage', instances: [{ formula: '6d6', damageType: 'fire' }] },
+          { type: 'text', text: ' to a creature that fails a ' },
+          { type: 'check', statistic: 'save:reflex', dc: 24 },
+          { type: 'text', text: '; to avoid the smoke, attempt ' },
+          { type: 'check', statistic: 'skill:athletics', dc: 20 },
+          { type: 'text', text: '.' },
         ],
       },
     ]),

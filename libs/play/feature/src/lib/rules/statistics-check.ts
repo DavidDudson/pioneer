@@ -8,7 +8,7 @@ import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { RULE_NAME_KEYS, ruleNames, RuleSource, rulesInPlay, weaponOrigin } from './breakdown-lines';
+import { RULE_NAME_KEYS, ruleNames, rulesInPlay, RuleSource, weaponOrigin } from './breakdown-lines';
 import type { RuleName } from './breakdown-lines';
 import { pointAt } from './point-at';
 import { parseFacts } from './predicate-verdict';
@@ -130,6 +130,7 @@ export type StatisticRow =
   | { readonly ok: false; readonly selector: Selector; readonly error: MessageDescriptor; readonly pointer: string };
 
 export const StatisticsStatus = { Valid: CheckStatus.Valid, Problems: 'problems', Pending: 'pending' } as const;
+
 export type StatisticsStatus = ValueOf<typeof StatisticsStatus>;
 
 /** The texts the statistics tool reads. */
@@ -146,7 +147,7 @@ export interface StatisticsTexts {
 export type StatisticsCheck =
   /** The core rules have not loaded yet, so nothing derives. */
   | { readonly status: typeof StatisticsStatus.Pending }
-  | { readonly status: typeof StatisticsStatus.Valid; readonly rows: readonly StatisticRow[] }
+  | { readonly status: typeof StatisticsStatus.Valid; readonly rows: ReadonlyArray<StatisticRow> }
   /** Some text does not read; each problem is undefined when its text is fine. */
   | {
       readonly status: typeof StatisticsStatus.Problems;
@@ -155,7 +156,7 @@ export type StatisticsCheck =
       readonly rules: JsonProblem | undefined;
       readonly overrides: JsonProblem | undefined;
       /** The 1-based roll option lines that are not roll options; empty when they all are. */
-      readonly factLines: readonly number[];
+      readonly factLines: ReadonlyArray<number>;
     };
 
 /** How a row names things: rule elements by box and number, and the variant rule's name. */
@@ -175,6 +176,7 @@ function rowOf(result: StatisticResult, { base, kind }: StatisticDefinition, nam
   if (!result.ok) {
     return { ok: false, selector: result.selector, error: result.error, pointer: pointAt(base, result.position) };
   }
+
   return {
     ok: true,
     selector: result.selector,
@@ -194,9 +196,9 @@ function problemOf<Value>(read: JsonRead<Value>): JsonProblem | undefined {
 type TextsRead =
   | {
       readonly ok: true;
-      readonly definitions: readonly StatisticDefinition[];
+      readonly definitions: ReadonlyArray<StatisticDefinition>;
       readonly inputs: StatisticInputs;
-      readonly rules: readonly RuleInPlay[];
+      readonly rules: ReadonlyArray<RuleInPlay>;
       readonly facts: PredicateFacts;
     }
   | { readonly ok: false; readonly problems: Extract<StatisticsCheck, { status: typeof StatisticsStatus.Problems }> };
@@ -207,6 +209,7 @@ function readTexts(texts: StatisticsTexts, namespaces: NamespaceTable): TextsRea
   const elements = readJson(RuleElementList, texts.rules);
   const overrides = readJson(RuleElementList, texts.overrides);
   const facts = parseFacts(texts.facts);
+
   if (
     definitions.status === CheckStatus.Valid &&
     inputs.status === CheckStatus.Valid &&
@@ -222,6 +225,7 @@ function readTexts(texts: StatisticsTexts, namespaces: NamespaceTable): TextsRea
       facts: new PredicateFacts(facts.options, namespaces),
     };
   }
+
   return {
     ok: false,
     problems: {
@@ -251,15 +255,19 @@ export function checkStatistics(
   namespaces: NamespaceTable,
 ): StatisticsCheck {
   const read = readTexts(texts, namespaces);
+
   if (!read.ok) {
     return read.problems;
   }
+
   const names = rowNames(ruleNames(read.rules), variant);
   const rules = [...read.rules, ...(variant?.rules ?? [])];
   const content = { definitions: read.definitions, proficiencyBonus: table };
   const results = deriveStatistics(content, read.inputs, { rules, facts: read.facts });
+
   const rows = ownedResults(read.definitions, results).map(({ definition, result }) =>
     rowOf(result, definition, names),
   );
+
   return { status: StatisticsStatus.Valid, rows };
 }

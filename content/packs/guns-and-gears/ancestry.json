@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=48"
       }
     ],
     "description": [
@@ -182,6 +184,32 @@
             "gte": ["self:level", 17]
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "size",
+        "choices": [
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "small",
+            "label": "Small"
+          }
+        ],
+        "prompt": "Select a creature size.",
+        "rollOption": "automaton-size"
+      },
+      {
+        "key": "CreatureSize",
+        "value": "medium",
+        "predicate": ["automaton-size:medium"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "small",
+        "predicate": ["automaton-size:small"]
       }
     ],
     "externalIds": {

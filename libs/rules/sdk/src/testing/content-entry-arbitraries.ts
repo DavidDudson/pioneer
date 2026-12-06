@@ -15,18 +15,17 @@ import {
 import type { Arbitrary } from 'fast-check';
 
 import { ActionCategory, FrequencyPeriod, UP_TO_MAX } from '../action';
-import { Attribute, ATTRIBUTE_MODIFIER_MAX, ATTRIBUTE_MODIFIER_MIN } from '../attribute';
+import { Attribute } from '../attribute';
 import { ConditionGroup } from '../condition';
 import { contentId, entrySlug, PackId, Slug } from '../content-id';
 import { ContentKind } from '../content-kind';
 import { DisplayCategory, Rarity } from '../entry-fields';
 import { FeatCategory, UNLIMITED } from '../feat';
 import type { RegisteredKind } from '../kind-data';
-import { ActionCost } from '../rich-text';
-import { SenseAcuity } from '../sense';
-import { StatisticKind } from '../statistic';
+import { ActionCost, DurationUnit } from '../rich-text';
 import { CONTENT_LEVEL_MAX, LEVEL_MAX, LEVEL_MIN } from '../units';
-import { actorFormulaText, keyPathText, predicateJson, skillSelectorText, withTrigger } from './arbitraries';
+import { predicateJson, skillSelectorText, withTrigger } from './arbitraries';
+import type { JsonObject } from './arbitraries';
 import {
   ancestryData,
   archetypeData,
@@ -35,67 +34,32 @@ import {
   deityOrPhilosophyData,
   heritageData,
 } from './build-kind-arbitraries';
+import { creatureData } from './creature-arbitraries';
 import { EQUIPMENT_KIND_ARBITRARIES } from './equipment-kind-arbitraries';
 import {
   contentIdJson,
-  damageType,
+  impliedGrants,
   LIST_MAX,
+  onlyLevel1,
   positive,
-  size,
-  SMALLINT_MAX,
   slugText,
-  smallint,
   withOptional,
 } from './json-arbitraries';
 import { effectData, ritualData, spellcastingTraditionData, spellData } from './magic-kind-arbitraries';
 import { richTextJson } from './rich-text-arbitraries';
 import { ruleElementJson } from './rule-element-arbitraries';
+import { senseData, statisticData } from './rules-core-kind-arbitraries';
 
 const AON_ID_MAX = 99_999;
 
 const contentText: Arbitrary<string> = stringMatching(/^[A-Za-z][A-Za-z ]{0,19}$/u);
-const modifier: Arbitrary<number> = integer({ min: -SMALLINT_MAX, max: SMALLINT_MAX });
+
 const aonUrl: Arbitrary<string> = integer({ min: 1, max: AON_ID_MAX }).map(
   (id) => `https://2e.aonprd.com/Feats.aspx?ID=${id}`,
 );
 
 const rarity: Arbitrary<string> = constantFrom(...Object.values(Rarity));
 const displayCategory: Arbitrary<string> = constantFrom(...Object.values(DisplayCategory));
-const statisticKind: Arbitrary<string> = constantFrom(...Object.values(StatisticKind));
-const attribute: Arbitrary<string> = constantFrom(...Object.values(Attribute));
-
-const attributeModifier: Arbitrary<number> = integer({ min: ATTRIBUTE_MODIFIER_MIN, max: ATTRIBUTE_MODIFIER_MAX });
-const adjustments: Arbitrary<object[]> = array(record({ type: damageType, value: positive }), { maxLength: LIST_MAX });
-
-const creatureData: Arbitrary<object> = record({
-  size,
-  perception: modifier,
-  attributes: record({
-    str: attributeModifier,
-    dex: attributeModifier,
-    con: attributeModifier,
-    int: attributeModifier,
-    wis: attributeModifier,
-    cha: attributeModifier,
-  }),
-  armorClass: smallint,
-  saves: record({ fortitude: modifier, reflex: modifier, will: modifier }),
-  hitPoints: smallint,
-  immunities: array(slugText, { maxLength: LIST_MAX }),
-  weaknesses: adjustments,
-  resistances: adjustments,
-  speed: smallint,
-});
-
-const statisticData: Arbitrary<object> = withOptional(
-  record({
-    selector: keyPathText,
-    domains: array(keyPathText, { maxLength: LIST_MAX }),
-    base: actorFormulaText,
-    kind: statisticKind,
-  }),
-  { keyAttribute: attribute },
-);
 
 const actionUse = {
   category: constantFrom(...Object.values(ActionCategory)),
@@ -103,32 +67,40 @@ const actionUse = {
   frequency: record({ max: positive, per: constantFrom(...Object.values(FrequencyPeriod)) }),
   selfEffect: contentIdJson,
 };
-const reaction: Arbitrary<object> = withOptional(
+
+const reaction: Arbitrary<JsonObject> = withOptional(
   record({ cost: constant(ActionCost.Reaction), trigger: richTextJson }),
   actionUse,
 );
+
 const otherCost: Arbitrary<string> = constantFrom(
   ...Object.values(ActionCost).filter((cost) => cost !== ActionCost.Reaction),
 );
+
 const COUNTED_COSTS = [ActionCost.One, ActionCost.Two, ActionCost.Three];
+
 /** A variable cost: a glyph that counts actions, running to more of them. */
-const variableCost: Arbitrary<object> = constantFrom(...COUNTED_COSTS).chain((cost) =>
+const variableCost: Arbitrary<JsonObject> = constantFrom(...COUNTED_COSTS).chain((cost) =>
   record({
     cost: constant(cost),
     upTo: integer({ min: COUNTED_COSTS.indexOf(cost) + 2, max: UP_TO_MAX }),
   }),
 );
-const skills: Arbitrary<string[]> = uniqueArray(skillSelectorText, { maxLength: LIST_MAX });
+
+const skills: Arbitrary<Array<string>> = uniqueArray(skillSelectorText, { maxLength: LIST_MAX });
+
 /** A reaction always has a trigger; anything else may. */
-const untriggeredAction: Arbitrary<object> = oneof(
+const untriggeredAction: Arbitrary<JsonObject> = oneof(
   reaction,
   withOptional(constant({}), { cost: otherCost, trigger: richTextJson, skills, ...actionUse }),
   withOptional(variableCost, { skills, ...actionUse }),
 );
-const actionData: Arbitrary<object> = withTrigger(untriggeredAction);
+
+const actionData: Arbitrary<JsonObject> = withTrigger(untriggeredAction);
 
 const featCategory: Arbitrary<string> = constantFrom(...Object.values(FeatCategory));
-const featData: Arbitrary<object> = withOptional(record({ category: featCategory }), {
+
+const featData: Arbitrary<JsonObject> = withOptional(record({ category: featCategory }), {
   prerequisites: richTextJson,
   prerequisitePredicate: predicateJson,
   onlyLevel1: boolean(),
@@ -137,29 +109,63 @@ const featData: Arbitrary<object> = withOptional(record({ category: featCategory
   maxTakable: oneof(positive, constant(UNLIMITED)),
   action: actionData,
 });
-const classFeatureData: Arbitrary<object> = withOptional(constant({}), {
+
+const classFeatureData: Arbitrary<JsonObject> = withOptional(constant({}), {
   action: actionData,
   tags: uniqueArray(slugText, { minLength: 1, maxLength: LIST_MAX }),
   keyAttributeOptions: shuffledSubarray(Object.values(Attribute), { minLength: 1 }),
 });
 
-const ancestryFeatureData: Arbitrary<object> = withOptional(constant({}), { action: actionData });
+const ancestryFeatureData: Arbitrary<JsonObject> = withOptional(constant({}), { action: actionData });
 
-const conditionRefs: Arbitrary<string[]> = uniqueArray(contentIdJson, { maxLength: LIST_MAX });
-const conditionData: Arbitrary<object> = withOptional(
-  record({ valued: boolean(), overrides: conditionRefs, implies: conditionRefs, recovery: constant({}) }),
+const conditionRefs: Arbitrary<Array<string>> = uniqueArray(contentIdJson, { maxLength: LIST_MAX });
+
+const conditionData: Arbitrary<JsonObject> = withOptional(
+  record({ valued: boolean(), overrides: conditionRefs, implies: conditionRefs, recovery: constant([]) }),
   { group: constantFrom(...Object.values(ConditionGroup)) },
 );
 
-const senseData: Arbitrary<object> = withOptional(constant({}), {
-  acuity: constantFrom(...Object.values(SenseAcuity)),
-  unlimitedRange: boolean(),
+const environmentRestriction: Arbitrary<{ id: string; reason: string; blocks: Array<string> }> = record({
+  id: slugText,
+  reason: contentText,
+  blocks: array(slugText, { maxLength: LIST_MAX }),
+});
+
+const durationUnit: Arbitrary<string> = constantFrom(...Object.values(DurationUnit));
+
+const environmentDamage: Arbitrary<JsonObject> = record({
+  category: constantFrom('minor', 'moderate', 'major', 'massive'),
+  type: constantFrom('cold', 'fire'),
+});
+
+const environmentAfter = record({ count: positive, unit: durationUnit });
+
+const environmentConsequence: Arbitrary<JsonObject> = oneof(
+  withOptional(record({ after: environmentAfter, applies: contentIdJson }), { repeats: boolean() }),
+  withOptional(record({ after: environmentAfter, damage: environmentDamage }), { repeats: boolean() }),
+);
+
+const environmentData: Arbitrary<JsonObject> = record({
+  restrictions: uniqueArray(environmentRestriction, { selector: ({ id }) => id, maxLength: LIST_MAX }),
+  consequences: array(environmentConsequence, { maxLength: LIST_MAX }),
 });
 
 const contentKind: Arbitrary<string> = constantFrom(...Object.values(ContentKind));
-const traitData: Arbitrary<object> = record({ appliesTo: uniqueArray(contentKind, { maxLength: LIST_MAX }) });
+const traitData: Arbitrary<JsonObject> = record({ appliesTo: uniqueArray(contentKind, { maxLength: LIST_MAX }) });
 
-const emptyData: Arbitrary<object> = constant({});
+const emptyData: Arbitrary<JsonObject> = constant({});
+
+/** A companion species's block: one valid wolf-like block, as the kind has no free-form fields worth varying. */
+const companionSpeciesData: Arbitrary<JsonObject> = constant({
+  block: {
+    size: 'small',
+    attributes: { str: 2, dex: 2, con: 1, int: -4, wis: 1, cha: 0 },
+    ancestryHp: 8,
+    extraSkill: 'survival',
+    speed: 35,
+    attacks: [{ slug: 'jaws', attribute: 'str', damage: { dice: 1, die: 'd8', damageType: 'piercing' } }],
+  },
+});
 
 /** A level from any kind but creatures, and a creature's level. */
 const entryLevel: Arbitrary<number> = integer({ min: 0, max: CONTENT_LEVEL_MAX });
@@ -167,7 +173,7 @@ const creatureLevel: Arbitrary<number> = integer({ min: LEVEL_MIN, max: LEVEL_MA
 
 /** Valid `data` for each registered kind, its level when the kind always has one, and whether it never has one. */
 interface KindArbitrary {
-  readonly data: Arbitrary<object>;
+  readonly data: Arbitrary<JsonObject>;
   readonly level?: Arbitrary<number>;
   readonly levelless?: boolean;
 }
@@ -180,11 +186,13 @@ const KIND_ARBITRARIES: Readonly<Record<RegisteredKind, KindArbitrary>> = {
   [ContentKind.Background]: { data: backgroundData },
   [ContentKind.Class]: { data: classData },
   [ContentKind.ClassFeature]: { data: classFeatureData, level: entryLevel },
+  [ContentKind.CompanionSpecies]: { data: companionSpeciesData },
   [ContentKind.Condition]: { data: conditionData },
   [ContentKind.Creature]: { data: creatureData, level: creatureLevel },
   [ContentKind.DamageType]: { data: emptyData },
   [ContentKind.Deity]: { data: deityOrPhilosophyData },
   [ContentKind.Effect]: { data: effectData },
+  [ContentKind.Environment]: { data: environmentData },
   [ContentKind.Feat]: { data: featData, level: entryLevel },
   [ContentKind.Heritage]: { data: heritageData },
   [ContentKind.Language]: { data: emptyData },
@@ -198,10 +206,11 @@ const KIND_ARBITRARIES: Readonly<Record<RegisteredKind, KindArbitrary>> = {
   ...EQUIPMENT_KIND_ARBITRARIES,
 };
 
-const bookPage: Arbitrary<object> = record({ kind: constant('book'), book: slugText, page: positive });
-const bookAon: Arbitrary<object> = record({ kind: constant('book'), book: slugText, aon: aonUrl });
-const webPage: Arbitrary<object> = record({ kind: constant('web'), url: constant('https://example.com/homebrew') });
-const source: Arbitrary<object> = oneof(
+const bookPage: Arbitrary<JsonObject> = record({ kind: constant('book'), book: slugText, page: positive });
+const bookAon: Arbitrary<JsonObject> = record({ kind: constant('book'), book: slugText, aon: aonUrl });
+const webPage: Arbitrary<JsonObject> = record({ kind: constant('web'), url: constant('https://example.com/homebrew') });
+
+const source: Arbitrary<JsonObject> = oneof(
   withOptional(bookPage, { aon: aonUrl }),
   bookAon,
   withOptional(webPage, { title: contentText }),
@@ -217,30 +226,27 @@ interface EntryIdentity {
 function identity(kind: RegisteredKind): Arbitrary<EntryIdentity> {
   return tuple(slugText, slugText).map(([pack, name]) => {
     const slug = entrySlug(kind, Slug.parse(name));
+
     return { id: contentId(PackId.parse(pack), slug), pack, slug };
   });
 }
 
-/** A condition grants each condition it implies; other kinds have no `implies`, so nothing. */
-function impliedGrants(data: object): object[] {
-  const implies: unknown = Reflect.get(data, 'implies');
-  return Array.isArray(implies) ? implies.map((item: unknown) => ({ key: 'GrantItem', item })) : [];
-}
-
 /** A kind's `data` with rules that keep it valid. */
 interface DataAndRules {
-  readonly data: object;
-  readonly rules: object[];
+  readonly data: JsonObject;
+  readonly rules: Array<JsonObject>;
 }
 
 /** A valid content entry of `kind`, as plain JSON (unparsed), with every optional field sometimes present. */
-export function contentEntryJson(kind: RegisteredKind): Arbitrary<object> {
+export function contentEntryJson(kind: RegisteredKind): Arbitrary<JsonObject> {
   const { data, level, levelless = false } = KIND_ARBITRARIES[kind];
+
   const dataAndRules: Arbitrary<DataAndRules> = tuple(data, array(ruleElementJson, { maxLength: LIST_MAX })).map(
     ([picked, rules]) => ({ data: picked, rules: [...rules, ...impliedGrants(picked)] }),
   );
-  const required = tuple(identity(kind), dataAndRules).chain(([{ id, pack, slug }, kindFields]) =>
-    record({
+
+  const required = tuple(identity(kind), dataAndRules).chain(([{ id, pack, slug }, kindFields]) => {
+    const fields = {
       id: constant(id),
       pack: constant(pack),
       slug: constant(slug),
@@ -252,21 +258,21 @@ export function contentEntryJson(kind: RegisteredKind): Arbitrary<object> {
       description: richTextJson,
       rules: constant(kindFields.rules),
       data: constant(kindFields.data),
-      ...(level === undefined ? {} : { level }),
-    }),
-  );
+    };
+
+    return level === undefined ? record(fields) : record({ ...fields, level });
+  });
+
   const externalIds = withOptional(constant({}), { foundry: contentText, aon: aonUrl, pathbuilder: contentText });
-  return withOptional(required, {
-    ...(level === undefined && !levelless ? { level: entryLevel } : {}),
+
+  const optional = {
     display: record({ category: displayCategory }),
     externalIds,
     // A random UUID never equals a UUIDv5 id, so these never supersede the entry itself.
     supersedes: array(uuid({ version: 4 }), { maxLength: LIST_MAX }),
-  }).map((json) => (onlyLevel1(json) ? Object.assign(json, { level: 1 }) : json));
-}
+  };
 
-/** A feat taken only at 1st level, which must then be level 1. */
-function onlyLevel1(json: object): boolean {
-  const data: unknown = Reflect.get(json, 'data');
-  return typeof data === 'object' && data !== null && Reflect.get(data, 'onlyLevel1') === true;
+  return withOptional(required, level === undefined && !levelless ? { level: entryLevel, ...optional } : optional).map(
+    (json) => (onlyLevel1(json) ? Object.assign(json, { level: 1 }) : json),
+  );
 }

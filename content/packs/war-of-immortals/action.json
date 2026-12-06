@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7185"
       }
     ],
     "description": [
@@ -79,7 +81,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3013"
       }
     ],
     "description": [
@@ -172,7 +176,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3028"
       }
     ],
     "description": [
@@ -247,7 +253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3024"
       }
     ],
     "description": [
@@ -281,7 +289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7331"
       }
     ],
     "description": [
@@ -389,7 +399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7163"
       }
     ],
     "description": [
@@ -442,7 +454,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3009"
       }
     ],
     "description": [
@@ -492,7 +506,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7191"
       }
     ],
     "description": [
@@ -543,7 +559,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7189"
       }
     ],
     "description": [
@@ -599,7 +617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3012"
       }
     ],
     "description": [
@@ -652,7 +672,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7164"
       }
     ],
     "description": [
@@ -714,7 +736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3023"
       }
     ],
     "description": [
@@ -766,7 +790,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7323"
       }
     ],
     "description": [
@@ -873,7 +899,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3010"
       }
     ],
     "description": [
@@ -948,7 +976,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3011"
       }
     ],
     "description": [
@@ -993,7 +1023,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7326"
       }
     ],
     "description": [
@@ -1035,7 +1067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3016"
       }
     ],
     "description": [
@@ -1086,7 +1120,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3015"
       }
     ],
     "description": [
@@ -1175,7 +1211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7197"
       }
     ],
     "description": [
@@ -1242,7 +1280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7190"
       }
     ],
     "description": [
@@ -1322,7 +1362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3014"
       }
     ],
     "description": [
@@ -1400,7 +1442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7333"
       }
     ],
     "description": [
@@ -1439,7 +1483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3027"
       }
     ],
     "description": [
@@ -1470,7 +1516,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["strike-damage"],
+        "slug": "titans-breaker-immanence",
+        "mode": "override",
+        "value": "ternary(gte(@level, 18), 8, ternary(gte(@level, 10), 6, 4))",
+        "predicate": ["option:fracture-mountains"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.Ei4T4aQx0a5EdBhm"
     },
@@ -1490,7 +1545,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3025"
       }
     ],
     "description": [
@@ -1553,7 +1610,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3065"
       }
     ],
     "description": [
@@ -1621,7 +1680,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7182"
       }
     ],
     "description": [
@@ -1655,7 +1716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7183"
       }
     ],
     "description": [
@@ -1732,7 +1795,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7402"
       }
     ],
     "description": [
@@ -1817,7 +1882,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3022"
       }
     ],
     "description": [
@@ -1874,7 +1941,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "weapon-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.actionspf2e.Item.egXlMyYLBthoQSgh"
     },
@@ -1909,7 +1983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7320"
       }
     ],
     "description": [
@@ -2005,7 +2081,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3026"
       }
     ],
     "description": [
@@ -2039,7 +2117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7171"
       }
     ],
     "description": [
@@ -3278,7 +3358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3021"
       }
     ],
     "description": [
@@ -3326,7 +3408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3029"
       }
     ],
     "description": [
@@ -3369,7 +3453,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7181"
       }
     ],
     "description": [
@@ -3512,7 +3598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7188"
       }
     ],
     "description": [
@@ -3546,7 +3634,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7174"
       }
     ],
     "description": [
@@ -3581,7 +3671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3017"
       }
     ],
     "description": [
@@ -3624,7 +3716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3018"
       }
     ],
     "description": [
@@ -3750,7 +3844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2983"
       }
     ],
     "description": [
@@ -3812,7 +3908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7162"
       }
     ],
     "description": [
@@ -3910,7 +4008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7403"
       }
     ],
     "description": [
@@ -3985,7 +4085,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7166"
       }
     ],
     "description": [
@@ -4019,7 +4121,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7184"
       }
     ],
     "description": [
@@ -4053,7 +4157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3030"
       }
     ],
     "description": [
@@ -4142,7 +4248,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7186"
       }
     ],
     "description": [
@@ -4213,7 +4321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7179"
       }
     ],
     "description": [
@@ -4272,7 +4382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7386"
       }
     ],
     "description": [
@@ -4325,7 +4437,10 @@
             }
           ]
         }
-      ]
+      ],
+      "triggerEvent": {
+        "event": "turn-start"
+      }
     }
   },
   {
@@ -4339,7 +4454,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7323"
       }
     ],
     "description": [
@@ -4406,7 +4523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3019"
       }
     ],
     "description": [
@@ -4481,7 +4600,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3020"
       }
     ],
     "description": [
@@ -4534,7 +4655,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7176"
       }
     ],
     "description": [
@@ -4601,7 +4724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7357"
       }
     ],
     "description": [
@@ -4708,7 +4833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7323"
       }
     ],
     "description": [

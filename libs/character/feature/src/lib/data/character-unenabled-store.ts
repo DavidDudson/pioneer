@@ -1,15 +1,10 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { CharacterContract } from '@pioneer/character/domain';
 import type { CharacterId, UnenabledContent } from '@pioneer/character/domain';
-import { ApiClient } from '@pioneer/shared/web';
-import { injectQuery } from '@tanstack/angular-query-experimental';
+import { ApiClient, injectScopedQuery } from '@pioneer/shared/web';
 
+import { characterKeys } from './character-query-keys';
 import { CharacterStore } from './character-store';
-
-/** TanStack Query key for what a character uses that its campaign has not enabled. */
-function unenabledKey(id: CharacterId | undefined): readonly unknown[] {
-  return ['characters', 'unenabled-content', id];
-}
 
 /**
  * What the open character uses that its campaign has not enabled: variant rules, homebrew packs and the items carried
@@ -20,19 +15,11 @@ function unenabledKey(id: CharacterId | undefined): readonly unknown[] {
 export class CharacterUnenabledStore {
   readonly #api = inject(ApiClient);
   readonly #characters = inject(CharacterStore);
-  readonly #id = computed(() => this.#characters.selected()?.id);
 
-  public readonly content = injectQuery(() => {
-    const id = this.#id();
-    return {
-      queryKey: unenabledKey(id),
-      queryFn: async (): Promise<UnenabledContent> => {
-        if (id === undefined) {
-          throw new Error('No character selected');
-        }
-        return this.#api.call(CharacterContract.unenabledContent, { params: { id }, body: undefined });
-      },
-      enabled: id !== undefined,
-    };
-  });
+  public readonly content = injectScopedQuery<CharacterId, UnenabledContent>({
+    id: computed(() => this.#characters.selected()?.id),
+    key: characterKeys.unenabled,
+    fetch: async (id) => this.#api.call(CharacterContract.unenabledContent, { params: { id }, body: undefined }),
+    missingMessage: 'No character selected',
+  }).query;
 }

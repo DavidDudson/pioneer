@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4998"
       }
     ],
     "description": [
@@ -54,7 +56,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4999"
       }
     ],
     "description": [
@@ -159,7 +163,8 @@
       "hitPoints": 30,
       "baseItem": "wooden-shield",
       "acBonus": 2
-    }
+    },
+    "supersedes": ["445be1e7-41ce-56fe-876d-ff31dc1dc3ec"]
   },
   {
     "id": "3fceb247-218f-5bf3-86e3-bcbc8d5188cd",
@@ -173,7 +178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5000"
       }
     ],
     "description": [
@@ -301,7 +308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5001"
       }
     ],
     "description": [
@@ -421,7 +430,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5002"
       }
     ],
     "description": [
@@ -542,7 +553,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5003"
       }
     ],
     "description": [
@@ -662,7 +675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5004"
       }
     ],
     "description": [
@@ -816,7 +831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5006"
       }
     ],
     "description": [
@@ -867,7 +884,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5005"
       }
     ],
     "description": [
@@ -996,7 +1015,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5007"
       }
     ],
     "description": [
@@ -1142,7 +1163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5008"
       }
     ],
     "description": [
@@ -1219,7 +1242,8 @@
       "hitPoints": 36,
       "baseItem": "wooden-shield",
       "acBonus": 2
-    }
+    },
+    "supersedes": ["073429bb-90a9-5acd-a58c-01205d98dd41"]
   },
   {
     "id": "8242bb54-d972-55e5-8a45-fbf2f515a913",
@@ -1233,7 +1257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5009"
       }
     ],
     "description": [
@@ -1314,7 +1340,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 28
+            "dc": 28,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes a –1 status penalty to any check or DC related to the triggering action."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the penalty is –2."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The action is disrupted."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1424,7 +1476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5010"
       }
     ],
     "description": [

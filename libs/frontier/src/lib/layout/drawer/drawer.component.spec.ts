@@ -3,6 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
+import { dialog, fakeBrowser, observed } from '../../testing/fake-drawer-browser';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { element, part, renderProjected } from '../../testing/render-projected';
 import { Drawer } from './drawer.component';
@@ -13,7 +15,7 @@ const settle = async (): Promise<void> => {
 };
 
 /** Renders a drawer at `url` with a spell's detail projected. */
-async function render(url: string, inputs: Readonly<Record<string, unknown>> = {}): Promise<HTMLElement> {
+async function render(url: string, inputs: ComponentInputs<Drawer> = {}): Promise<HTMLElement> {
   await TestBed.inject(Router).navigateByUrl(url);
   const root = await renderProjected(Drawer, { title: 'Fireball', ...inputs }, [element('p', 'A burst of flame')]);
   document.body.append(root);
@@ -21,6 +23,7 @@ async function render(url: string, inputs: Readonly<Record<string, unknown>> = {
     root.remove();
   });
   await settle();
+
   return root;
 }
 
@@ -29,6 +32,7 @@ const renderOpen = async (): Promise<HTMLElement> => {
   const root = await render('/spells');
   await TestBed.inject(Router).navigateByUrl('/spells?drawer=open');
   await settle();
+
   return root;
 };
 
@@ -36,50 +40,17 @@ const handle = (root: HTMLElement): HTMLElement => part(root, '[role="separator"
 
 const step = (root: HTMLElement): string | null => handle(root).getAttribute('aria-valuenow');
 
-/** Neither `<dialog>` methods nor `ResizeObserver` exist in jsdom: record the first and let a test drive the second. */
-const dialog = { calls: [] as string[] };
-const observed: { resize: (width: number) => void } = { resize: () => undefined };
-
-function fakeBrowser(): void {
-  dialog.calls = [];
-  const define = (name: string, open: boolean): void => {
-    Object.defineProperty(HTMLDialogElement.prototype, name, {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        dialog.calls.push(name);
-        this.toggleAttribute('open', open);
-      },
-    });
-  };
-  define('show', true);
-  define('showModal', true);
-  define('close', false);
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      public readonly observe = vi.fn<() => void>();
-      public readonly disconnect = vi.fn<() => void>();
-      public constructor(notify: (entries: unknown[]) => void) {
-        observed.resize = (width: number): void => {
-          notify([{ contentRect: { width } }]);
-        };
-      }
-    },
-  );
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-    for (const name of ['show', 'showModal', 'close']) {
-      Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
-  });
-}
-
 /** Container widths in px either side of `lg`, which is 56rem: 896px at the default font size. */
 const BELOW_LG = 600;
 const ABOVE_LG = 1000;
 
 const resizeTo = async (width: number): Promise<void> => {
   observed.resize(width);
+  await settle();
+};
+
+const pointer = async (target: Element, type: string, clientX: number): Promise<void> => {
+  target.dispatchEvent(new MouseEvent(type, { clientX, bubbles: true, cancelable: true }));
   await settle();
 };
 
@@ -99,21 +70,44 @@ describe(Drawer, () => {
 
   it('renders nothing while closed', async () => {
     const root = await render('/spells');
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside, dialog')).toBeNull();
     expect(root.classList.contains('hidden')).toBe(true);
   });
 
-  it('opens from the query parameter as a labelled dialog with its content', async () => {
+  it('moves into the page on the enter pair and out on the exit pair', async () => {
+    const root = await render('/spells');
+    expect(root.className).toContain('duration-exit');
+    await TestBed.inject(Router).navigateByUrl('/spells?drawer=open');
+    await settle();
+    expect(root.className).toContain('duration-enter');
+    expect(part(root, 'aside').className).toContain('transition-fade-width');
+  });
+
+  it('opens from the query parameter as an aside named by its title, with its content', async () => {
     const root = await render('/spells?drawer=open');
-    expect(part(root, 'dialog').getAttribute('aria-label')).toBe('Fireball');
-    expect(part(root, 'h2').textContent.trim()).toBe('Fireball');
+    const title = part(root, 'h2');
+    expect(part(root, 'aside').getAttribute('aria-labelledby')).toBe(title.closest('[tabindex="-1"]')?.id);
+    expect(part(root, 'aside').hasAttribute('aria-label')).toBe(false);
+    expect(title.textContent.trim()).toBe('Fireball');
     expect(part(root, 'p').textContent).toBe('A burst of flame');
   });
 
-  it('opens when asked, writing the query parameter, and is docked, not modal', async () => {
-    await render('/spells', { open: true });
+  it('opens when asked, writing the query parameter, and is docked, not a dialog', async () => {
+    const root = await render('/spells', { open: true });
     expect(TestBed.inject(Router).url).toBe('/spells?drawer=open');
-    expect(dialog.calls).toStrictEqual(['show']);
+    expect(dialog.calls).toStrictEqual([]);
+    expect(root.querySelector('dialog')).toBeNull();
+  });
+
+  it('measures the row it sits in, past a wrapper that takes no room', async () => {
+    const root = await render('/spells');
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'contents';
+    root.replaceWith(wrapper);
+    wrapper.append(root);
+    await TestBed.inject(Router).navigateByUrl('/spells?drawer=open');
+    await settle();
+    expect(observed.target).toBe(wrapper.parentElement);
   });
 
   it('moves focus to the title on open', async () => {
@@ -127,14 +121,14 @@ describe(Drawer, () => {
     const root = await render('/spells?drawer=open&sort=name');
     part(root, 'button').click();
     await settle();
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside')).toBeNull();
     expect(TestBed.inject(Router).url).toBe('/spells?sort=name');
   });
 
   it('closes on Escape while focus is inside it', async () => {
     const root = await render('/spells?drawer=open');
     await keydown(part(root, 'button'), 'Escape');
-    expect(root.querySelector('dialog')).toBeNull();
+    expect(root.querySelector('aside')).toBeNull();
   });
 
   it('returns focus to what had it when the drawer opened', async () => {
@@ -152,14 +146,17 @@ describe(Drawer, () => {
 
   it('reads another parameter when told to', async () => {
     const root = await render('/spells?detail=open', { param: 'detail' });
-    expect(root.querySelector('dialog')).not.toBeNull();
+    expect(root.querySelector('aside')).not.toBeNull();
   });
 
   describe('overlay below lg', () => {
     it('shows the open drawer as a modal dialog and takes no room in the page', async () => {
       const root = await renderOpen();
       await resizeTo(BELOW_LG);
-      expect(dialog.calls).toStrictEqual(['show', 'close', 'showModal']);
+      expect(dialog.calls).toStrictEqual(['showModal']);
+      expect(part(root, 'dialog').getAttribute('aria-labelledby')).toBe(
+        part(root, 'h2').closest('[tabindex="-1"]')?.id,
+      );
       expect(root.classList.contains('contents')).toBe(true);
     });
 
@@ -179,6 +176,29 @@ describe(Drawer, () => {
       expect(TestBed.inject(Router).url).toBe('/spells');
     });
 
+    it('keeps its scroll position across closing', async () => {
+      // The fake browser never opens the dialog, so lay it out as an open one with more content than room.
+      const layout = document.createElement('style');
+      layout.textContent = 'dialog { display: block !important; height: 100px; } dialog p { height: 500px; }';
+      document.head.append(layout);
+      onTestFinished(() => {
+        layout.remove();
+      });
+      const root = await renderOpen();
+      await resizeTo(BELOW_LG);
+      const scrolled = part(root, 'dialog');
+      scrolled.scrollTop = 40;
+      const left = scrolled.scrollTop;
+      expect(left).toBeGreaterThan(0);
+      scrolled.dispatchEvent(new Event('scroll'));
+      part(root, 'button').click();
+      await settle();
+      expect(root.querySelector('dialog')).toBeNull();
+      await TestBed.inject(Router).navigateByUrl('/spells?drawer=open');
+      await settle();
+      expect(part(root, 'dialog').scrollTop).toBe(left);
+    });
+
     it('returns focus to the opener on close', async () => {
       const opener = document.createElement('button');
       document.body.append(opener);
@@ -193,29 +213,74 @@ describe(Drawer, () => {
       expect(document.activeElement).toBe(opener);
     });
 
-    it('switches mode across lg without closing, on the same dialog', async () => {
+    it('switches between aside and dialog across lg without closing', async () => {
       const root = await renderOpen();
-      const panel = part(root, 'dialog');
       await resizeTo(BELOW_LG);
+      expect(root.querySelector('aside')).toBeNull();
       await resizeTo(ABOVE_LG);
-      expect(dialog.calls).toStrictEqual(['show', 'close', 'showModal', 'close', 'show']);
-      expect(part(root, 'dialog')).toBe(panel);
+      expect(root.querySelector('dialog')).toBeNull();
+      expect(dialog.calls).toStrictEqual(['showModal']);
+      expect(root.querySelector('aside')).not.toBeNull();
       expect(handle(root).getAttribute('aria-valuetext')).toBe('Default width');
     });
   });
 
+  describe('focus across a mode swap', () => {
+    it('goes back to the title when the swap took it with the old panel', async () => {
+      const root = await renderOpen();
+      part(root, 'button').focus();
+      await resizeTo(BELOW_LG);
+      expect(document.activeElement).toBe(part(root, '[tabindex="-1"]'));
+      await resizeTo(ABOVE_LG);
+      expect(document.activeElement).toBe(part(root, '[tabindex="-1"]'));
+    });
+
+    it('stays where the page has it', async () => {
+      const outside = document.createElement('button');
+      document.body.append(outside);
+      onTestFinished(() => {
+        outside.remove();
+      });
+      const root = await renderOpen();
+      outside.focus();
+      await resizeTo(BELOW_LG);
+      expect(root.querySelector('dialog')).not.toBeNull();
+      expect(document.activeElement).toBe(outside);
+    });
+  });
+
   describe('resize handle', () => {
+    it('drags to the nearest width, measured from the panel edge', async () => {
+      const root = await render('/spells?drawer=open');
+      const panel = part(root, 'aside');
+      const edge = 1000;
+      Object.assign(panel, { getBoundingClientRect: (): DOMRect => new DOMRect(0, 0, edge, 0) });
+      Object.assign(handle(root), {
+        setPointerCapture: vi.fn<() => void>(),
+        releasePointerCapture: vi.fn<() => void>(),
+        hasPointerCapture: vi.fn<() => boolean>(() => true),
+      });
+      await pointer(handle(root), 'pointerdown', edge - 448);
+      await pointer(handle(root), 'pointermove', edge - 600);
+      expect(handle(root).getAttribute('aria-valuetext')).toBe('Wide');
+      await pointer(handle(root), 'pointermove', edge - 330);
+      expect(handle(root).getAttribute('aria-valuetext')).toBe('Narrow');
+      await pointer(handle(root), 'pointerup', edge - 330);
+    });
+
     it('is a vertical separator that reports the width step', async () => {
       const root = await render('/spells?drawer=open');
+
       const values = ['aria-orientation', 'aria-valuemin', 'aria-valuenow', 'aria-valuemax', 'aria-valuetext'].map(
         (name) => handle(root).getAttribute(name),
       );
+
       expect(values).toStrictEqual(['vertical', '0', '1', '2', 'Default width']);
     });
 
     it('widens on ArrowLeft, narrows on ArrowRight and stops at the ends', async () => {
       const root = await render('/spells?drawer=open');
-      const steps: (string | null)[] = [];
+      const steps: Array<string | null> = [];
       await keydown(handle(root), 'ArrowLeft');
       steps.push(step(root));
       await keydown(handle(root), 'ArrowLeft');

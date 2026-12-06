@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3953"
       }
     ],
     "description": [
@@ -160,7 +162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3954"
       }
     ],
     "description": [
@@ -308,7 +312,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3955"
       }
     ],
     "description": [
@@ -406,7 +412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3902"
       }
     ],
     "description": [
@@ -499,7 +507,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:arcane-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.j86sLZkEN6TVfW1E"
     },
@@ -534,7 +560,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3902"
       }
     ],
     "description": [
@@ -627,7 +655,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:arcane-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.eX15uF7JR1jWDFHs"
     },
@@ -662,7 +708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3922"
       }
     ],
     "description": [
@@ -785,7 +833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3903"
       }
     ],
     "description": [
@@ -875,7 +925,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.BkC3xfOIOZ365gST"
     },
@@ -910,7 +978,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3903"
       }
     ],
     "description": [
@@ -1000,7 +1070,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-lesser"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.VkbmZ9gkhuPTz6dn"
     },
@@ -1035,7 +1123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3903"
       }
     ],
     "description": [
@@ -1125,7 +1215,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 19,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 19,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.eFIReVuLOx0GzArc"
     },
@@ -1160,7 +1268,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3903"
       }
     ],
     "description": [
@@ -1250,7 +1360,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 9,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-moderate"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 9,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.qssQ3oMvONWZCX8u"
     },
@@ -1285,7 +1413,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3904"
       }
     ],
     "description": [
@@ -1366,7 +1496,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 8,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 8,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.rEuz05qaDTX5oxMi"
     },
@@ -1401,7 +1549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3904"
       }
     ],
     "description": [
@@ -1482,7 +1632,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.FSr3pbQJpaENl59R"
     },
@@ -1517,7 +1685,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3904"
       }
     ],
     "description": [
@@ -1598,7 +1768,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.oknxWGSQPJzN2SvX"
     },
@@ -1633,7 +1821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3905"
       }
     ],
     "description": [
@@ -1647,7 +1837,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-the-restful"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.xldy59c3WDGYlAYs"
     },
@@ -1672,7 +1892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3905"
       }
     ],
     "description": [
@@ -1711,7 +1933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3905"
       }
     ],
     "description": [
@@ -1750,7 +1974,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3906"
       }
     ],
     "description": [
@@ -1846,7 +2072,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-the-rising-star"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.J9CaXPcb931XRZev"
     },
@@ -1881,7 +2125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3956"
       }
     ],
     "description": [
@@ -1961,7 +2207,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3923"
       }
     ],
     "description": [
@@ -2110,7 +2358,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3907"
       }
     ],
     "description": [
@@ -2124,7 +2374,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:beacon-of-the-wilds"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.aZXfzcH3Es2ezs6T"
     },
@@ -2149,7 +2417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3924"
       }
     ],
     "description": [
@@ -2217,7 +2487,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3925"
       }
     ],
     "description": [
@@ -2349,7 +2621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3926"
       }
     ],
     "description": [
@@ -2507,7 +2781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3927"
       }
     ],
     "description": [
@@ -2657,7 +2933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3908"
       }
     ],
     "description": [
@@ -2685,7 +2963,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "traits": [],
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:blazing-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LTepkOAQfuMKj401"
     },
@@ -2710,7 +3019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3908"
       }
     ],
     "description": [
@@ -2749,7 +3060,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3908"
       }
     ],
     "description": [
@@ -2788,7 +3101,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3957"
       }
     ],
     "description": [
@@ -2914,7 +3229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3928"
       }
     ],
     "description": [
@@ -3069,7 +3386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3958"
       }
     ],
     "description": [
@@ -3186,7 +3505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3959"
       }
     ],
     "description": [
@@ -3308,7 +3629,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3960"
       }
     ],
     "description": [
@@ -3414,7 +3737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3960"
       }
     ],
     "description": [
@@ -3529,7 +3854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3960"
       }
     ],
     "description": [
@@ -3644,7 +3971,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3929"
       }
     ],
     "description": [
@@ -4032,7 +4361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3930"
       }
     ],
     "description": [
@@ -4147,7 +4478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3931"
       }
     ],
     "description": [
@@ -4270,7 +4603,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3932"
       }
     ],
     "description": [
@@ -4396,7 +4731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3909"
       }
     ],
     "description": [
@@ -4410,7 +4747,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 3,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:dawnfire-beacon"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 3,
+        "predicate": ["magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.GhIBjLO1h90L7BCp"
     },
@@ -4435,7 +4790,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3909"
       }
     ],
     "description": [
@@ -4458,7 +4815,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:dawnfire-beacon-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.a0qkmzbhgq6o1eSU"
     },
@@ -4483,7 +4868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3933"
       }
     ],
     "description": [
@@ -4666,7 +5053,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3934"
       }
     ],
     "description": [
@@ -4825,7 +5214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3962"
       }
     ],
     "description": [
@@ -4939,7 +5330,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3962"
       }
     ],
     "description": [
@@ -5184,7 +5577,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3936"
       }
     ],
     "description": [
@@ -5316,7 +5711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3963"
       }
     ],
     "description": [
@@ -5465,7 +5862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3963"
       }
     ],
     "description": [
@@ -5614,7 +6013,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3910"
       }
     ],
     "description": [
@@ -5628,7 +6029,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:flag-of-the-stronghold"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.iJuY7fH2l0rkl5it"
     },
@@ -5653,7 +6072,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3910"
       }
     ],
     "description": [
@@ -5667,7 +6088,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:flag-of-the-stronghold-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Or69xk2mRbwnOP4r"
     },
@@ -5692,7 +6131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3964"
       }
     ],
     "description": [
@@ -5820,7 +6261,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3965"
       }
     ],
     "description": [
@@ -6002,7 +6445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3966"
       }
     ],
     "description": [
@@ -6179,7 +6624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3937"
       }
     ],
     "description": [
@@ -6312,7 +6759,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3911"
       }
     ],
     "description": [
@@ -6334,7 +6783,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:hexwise-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.VGsfKBMHnz1gDPdg"
     },
@@ -6359,7 +6838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3911"
       }
     ],
     "description": [
@@ -6406,7 +6887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3938"
       }
     ],
     "description": [
@@ -6483,7 +6966,59 @@
             "type": "check",
             "statistic": "save:fortitude",
             "dc": 35,
-            "options": ["inflicts:off-guard", "inflicts:stunned"]
+            "options": ["inflicts:off-guard", "inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -6624,7 +7159,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3939"
       }
     ],
     "description": [
@@ -6771,7 +7308,60 @@
             "type": "check",
             "statistic": "save:will",
             "dc": 34,
-            "options": ["inflicts:stupefied"]
+            "options": ["inflicts:stupefied"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is stupefied 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and stunned 1 until the start of your next turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -6910,7 +7500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 145,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3940"
       }
     ],
     "description": [
@@ -7056,7 +7648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3967"
       }
     ],
     "description": [
@@ -7171,7 +7765,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3968"
       }
     ],
     "description": [
@@ -7312,7 +7908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3968"
       }
     ],
     "description": [
@@ -7453,7 +8051,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3912"
       }
     ],
     "description": [
@@ -7475,7 +8075,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:knaves-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.itn5hOuobNvNaHw1"
     },
@@ -7500,7 +8130,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3912"
       }
     ],
     "description": [
@@ -7547,7 +8179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3912"
       }
     ],
     "description": [
@@ -7594,7 +8228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3969"
       }
     ],
     "description": [
@@ -7739,7 +8375,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3970"
       }
     ],
     "description": [
@@ -7872,7 +8510,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3971"
       }
     ],
     "description": [
@@ -8044,7 +8684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3971"
       }
     ],
     "description": [
@@ -8124,7 +8766,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3971"
       }
     ],
     "description": [
@@ -8291,7 +8935,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3971"
       }
     ],
     "description": [
@@ -8432,7 +9078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3971"
       }
     ],
     "description": [
@@ -8491,7 +9139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 145,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3941"
       }
     ],
     "description": [
@@ -8613,7 +9263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3972"
       }
     ],
     "description": [
@@ -8757,7 +9409,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3972"
       }
     ],
     "description": [
@@ -8937,7 +9591,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3973"
       }
     ],
     "description": [
@@ -9058,7 +9714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3974"
       }
     ],
     "description": [
@@ -9189,7 +9847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3942"
       }
     ],
     "description": [
@@ -9396,7 +10056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3975"
       }
     ],
     "description": [
@@ -9522,7 +10184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3976"
       }
     ],
     "description": [
@@ -9660,7 +10324,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3913"
       }
     ],
     "description": [
@@ -9744,7 +10410,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:quickened-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.pXMofNAbzT3QbOlJ"
     },
@@ -9779,7 +10463,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3987"
       }
     ],
     "description": [
@@ -10004,7 +10690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3977"
       }
     ],
     "description": [
@@ -10139,7 +10827,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3977"
       }
     ],
     "description": [
@@ -10283,7 +10973,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3944"
       }
     ],
     "description": [
@@ -10463,7 +11155,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3945"
       }
     ],
     "description": [
@@ -10531,7 +11225,59 @@
             "type": "check",
             "statistic": "save:will",
             "dc": 28,
-            "options": ["inflicts:frightened", "inflicts:off-guard"]
+            "options": ["inflicts:frightened", "inflicts:off-guard"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is frightened 1 and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 2 rounds."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10669,7 +11415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3978"
       }
     ],
     "description": [
@@ -10791,7 +11539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3946"
       }
     ],
     "description": [
@@ -10867,7 +11617,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 20
+            "dc": 20,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target's attitude toward you decreases by one step."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target's attitude toward you improves by one step, and it feels a powerful urge to dance. It takes a –5-foot penalty to its Speeds for 1 minute as it sways and dances to the music."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target's attitude toward you improves by two steps."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10988,7 +11764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3947"
       }
     ],
     "description": [
@@ -11135,7 +11913,59 @@
             "type": "check",
             "statistic": "save:fortitude",
             "dc": 34,
-            "options": ["inflicts:slowed", "inflicts:off-guard"]
+            "options": ["inflicts:slowed", "inflicts:off-guard"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is slowed 2 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -11281,7 +12111,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3979"
       }
     ],
     "description": [
@@ -11340,7 +12172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3980"
       }
     ],
     "description": [
@@ -11446,7 +12280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3914"
       }
     ],
     "description": [
@@ -11530,7 +12366,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.de8DDy0Qi5tdeNWh"
     },
@@ -11565,7 +12419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3914"
       }
     ],
     "description": [
@@ -11649,7 +12505,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.rZJipZrmJzfoROZI"
     },
@@ -11684,7 +12558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3914"
       }
     ],
     "description": [
@@ -11768,7 +12644,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 17,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 17,
+        "predicate": ["magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.uUIbYZgT6c74F6T7"
     },
@@ -11803,7 +12697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3915"
       }
     ],
     "description": [
@@ -11870,7 +12766,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 11,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:standard-of-the-sure-footed"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 11,
+        "predicate": ["magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.BxoCXx6VpeS3puog"
     },
@@ -11905,7 +12819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3916"
       }
     ],
     "description": [
@@ -11919,7 +12835,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:standard-of-the-true-ally"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.dUKVwr8nwMgn7CiJ"
     },
@@ -11944,7 +12878,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3981"
       }
     ],
     "description": [
@@ -12066,7 +13002,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3948"
       }
     ],
     "description": [
@@ -12181,7 +13119,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3917"
       }
     ],
     "description": [
@@ -12204,7 +13144,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["magical-commanders-banner:swift-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.5dM1ysuBsLj0OWIv"
     },
@@ -12229,7 +13187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3917"
       }
     ],
     "description": [
@@ -12252,7 +13212,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 15,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 15,
+        "predicate": ["magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.WJkVwjoSsGU2fAgi"
     },
@@ -12277,7 +13255,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3917"
       }
     ],
     "description": [
@@ -12300,7 +13280,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.i2krvXNn4QQfh3ov"
     },
@@ -12325,7 +13323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3982"
       }
     ],
     "description": [
@@ -12437,7 +13437,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3918"
       }
     ],
     "description": [
@@ -12460,7 +13462,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:timepiece-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.E8enukNHPfK86DGc"
     },
@@ -12485,7 +13505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3918"
       }
     ],
     "description": [
@@ -12508,7 +13530,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:timepiece-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LLJy5YpLULtzyXWu"
     },
@@ -12533,7 +13573,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3949"
       }
     ],
     "description": [
@@ -12610,7 +13652,42 @@
             "type": "check",
             "statistic": "save:will",
             "dc": 26,
-            "options": ["inflicts:frightened"]
+            "options": ["inflicts:frightened"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target can't reduce its frightened value below 1 for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target can't reduce its frightened value below 1 for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, and it becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -12731,7 +13808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3919"
       }
     ],
     "description": [
@@ -12816,7 +13895,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:titans-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["magical-commanders-banner:titans-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hIDRnAzAACHOoCZS"
     },
@@ -12851,7 +13948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3983"
       }
     ],
     "description": [
@@ -13044,7 +14143,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3984"
       }
     ],
     "description": [
@@ -13158,7 +14259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3920"
       }
     ],
     "description": [
@@ -13172,7 +14275,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:vandals-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.76G48WrYc7DHoJRI"
     },
@@ -13197,7 +14318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3950"
       }
     ],
     "description": [
@@ -13321,7 +14444,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3988"
       }
     ],
     "description": [
@@ -13371,7 +14496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3985"
       }
     ],
     "description": [
@@ -13486,7 +14613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3951"
       }
     ],
     "description": [
@@ -13610,7 +14739,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 153,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3986"
       }
     ],
     "description": [
@@ -13740,7 +14871,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3952"
       }
     ],
     "description": [
@@ -13886,7 +15019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3921"
       }
     ],
     "description": [
@@ -13961,7 +15096,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:zealous-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ZOhmP9diADFlkUfG"
     },

@@ -8,7 +8,7 @@ import type { LanguageContent } from '../language-content';
 export const NO_LANGUAGES: LanguageContent = { languages: [], language: () => undefined, ancestry: () => undefined };
 
 const PACK = 'language-fixtures';
-const ALL: readonly Attribute[] = Object.values(Attribute);
+const ALL: ReadonlyArray<Attribute> = Object.values(Attribute);
 const ids = new ContentPackBuilder().withId(PACK);
 
 export type LanguageFixture = 'common' | 'dwarven' | 'elven' | 'goblin' | 'draconic' | 'petran' | 'empyrean' | 'aklo';
@@ -35,6 +35,7 @@ export const languageOrcId: string = ids.idOf(ContentKind.Ancestry, 'orc');
 /** Society's rank as a number in a predicate (`skill:society:rank`): master 3, legendary 4. */
 const MASTER = 3;
 const LEGENDARY = 4;
+
 /** The level the scholar background grants Elven from. */
 const SCHOLAR_LEVEL = 5;
 

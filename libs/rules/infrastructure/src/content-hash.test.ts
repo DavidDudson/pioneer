@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { PackContents } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { contentHash } from './content-hash';
 
@@ -10,7 +11,7 @@ const HEX_SHA256 = /^[\da-f]{64}$/u;
 const PACK = PackId.parse('core-rules');
 const packFile = { id: PACK, title: 'Core Rules', publisher: 'Paizo Inc.', license: 'ORC' };
 
-function language(slug: string, name: string): object {
+function language(slug: string, name: string): JsonObject {
   return {
     id: contentId(PACK, EntrySlug.parse(`language:${slug}`)),
     pack: PACK,
@@ -29,7 +30,7 @@ function language(slug: string, name: string): object {
 const common = language('common', 'Common');
 const elven = language('elven', 'Elven');
 
-function pack(file: object, entries: readonly object[] = [common, elven]): PackContents {
+function pack(file: JsonObject, entries: ReadonlyArray<JsonObject> = [common, elven]): PackContents {
   return packContentsFromFiles(file, [entries]);
 }
 

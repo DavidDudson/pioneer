@@ -1,8 +1,9 @@
 /*
  * Tier 2: semantic tokens. Components and the Tailwind theme reference only
- * these. Colours reference role ramps (`--fr-ramp-<role>-<step>`) only, never
- * a hue, so every theme gets both modes for free: a theme picks the ramps'
- * hues (themes/), a mode picks the steps (here).
+ * these. Colours reference role scales (`--fr-ramp-<role>-<1..12>`) only, never a
+ * hue, and a step means the same in both modes, so most colour tokens are written
+ * once. A mode block holds only what the steps cannot carry: surfaces, text on a
+ * bright solid, and fixed-hue colours.
  *
  * Dark is the default, on plain :root. Light is opt-in with
  * <html data-mode="light">; ThemeStore sets it.
@@ -19,10 +20,19 @@
   --fr-space-2xl: var(--fr-scale-space-8);
   --fr-space-3xl: var(--fr-scale-space-9);
 
-  /* Sizes. Touch targets are 2.75rem (44px); controls shrink only under a fine pointer. */
+  /* Insets: how far a component pads its own content. A component pads inside itself and never sets margin. */
+  --fr-inset-control: var(--fr-space-2xs);
+  --fr-inset-panel: var(--fr-space-sm);
+  --fr-inset-page: var(--fr-space-md);
+
+  /* Sizes. Touch targets are 2.75rem (44px); control sizes start there and shrink under a fine pointer. */
   --fr-size-touch: 2.75rem;
-  --fr-size-control-sm: 2rem;
-  --fr-size-control-md: 2.5rem;
+  --fr-size-touch-pair: calc(var(--fr-size-touch) * 2);
+  --fr-size-gem: 1.5rem;
+  --fr-size-key: 1.5rem;
+  --fr-size-control-xs: var(--fr-size-touch);
+  --fr-size-control-sm: var(--fr-size-touch);
+  --fr-size-control-md: var(--fr-size-touch);
   --fr-size-control-lg: 3rem;
   --fr-size-listbox: 16rem;
   --fr-size-picker: 24rem;
@@ -35,6 +45,9 @@
   --fr-size-item-md: 16rem;
   --fr-size-item-lg: 24rem;
   --fr-size-term: 10rem;
+  /* The shell's sticky top bar, whose real height the shell publishes (it wraps on narrow screens), and the height left below it. */
+  --fr-size-shell-header: 4.5rem;
+  --fr-size-rail-height: calc(100dvh - var(--fr-size-shell-header));
   /* fr-image widths (the height follows the aspect ratio) and fr-avatar squares. */
   --fr-size-image-sm: 4rem;
   --fr-size-image-md: 8rem;
@@ -58,179 +71,171 @@
   --fr-z-sticky: 10;
   --fr-z-overlay: 20;
 
-  --fr-duration-fast: var(--fr-scale-duration-1);
-  --fr-duration-base: var(--fr-scale-duration-2);
-  --fr-duration-slow: var(--fr-scale-duration-3);
-  --fr-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /*
+   * Type scale: eight roles, caption to display, each a size and a line-height. Line-heights are rem on the 4px
+   * grid (a multiple of 0.25rem), never ratios, so rows land on whole pixels.
+   *
+   * Caption to heading are fixed: body and UI text never reflow with the container, so dense screens stay put.
+   * Title and display are fluid, Utopia-style: a clamp between two scale steps, growing linearly with the
+   * container's inline size (`cqi`, so it falls back to the viewport outside a container) from 20rem to 60rem.
+   * Their line-height clears the larger step: title's is 2.5rem, up from 2.25rem, so it clears step 8.
+   *   title:   step 7 to step 8, 1.6875rem + 0.9375cqi
+   *   display: step 8 to step 9, 1.875rem + 1.875cqi
+   */
+  --fr-text-caption: var(--fr-scale-font-1);
+  --fr-text-caption-line-height: 1rem;
+  --fr-text-label: var(--fr-scale-font-2);
+  --fr-text-label-line-height: 1.25rem;
+  --fr-text-body: var(--fr-scale-font-3);
+  --fr-text-body-line-height: 1.5rem;
+  --fr-text-lead: var(--fr-scale-font-4);
+  --fr-text-lead-line-height: 1.75rem;
+  --fr-text-subheading: var(--fr-scale-font-5);
+  --fr-text-subheading-line-height: 1.75rem;
+  --fr-text-heading: var(--fr-scale-font-6);
+  --fr-text-heading-line-height: 2rem;
+  --fr-text-title: clamp(var(--fr-scale-font-7), calc(1.6875rem + 0.9375cqi), var(--fr-scale-font-8));
+  --fr-text-title-line-height: 2.5rem;
+  --fr-text-display: clamp(var(--fr-scale-font-8), calc(1.875rem + 1.875cqi), var(--fr-scale-font-9));
+  --fr-text-display-line-height: 3.25rem;
+
+  /* Motion: four duration and easing pairs. */
+  /* enter: a thing arriving; decelerates in. */
+  --fr-duration-enter: var(--fr-scale-duration-2);
+  --fr-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  /* exit: a thing leaving; accelerates out, shorter than enter. */
+  --fr-duration-exit: var(--fr-scale-duration-1);
+  --fr-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* move: a thing changing place or state. */
+  --fr-duration-move: var(--fr-scale-duration-2);
+  --fr-ease-move: cubic-bezier(0.2, 0, 0, 1);
+  /* emphasis: a one-off attention cue. Looping and multi-beat animations are multiples of it. */
+  --fr-duration-emphasis: var(--fr-scale-duration-3);
+  --fr-ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Dark mode (default). Elevated surfaces sit between ramp steps, tinted by the neutral hue. */
+/* Compact control sizes for a mouse or trackpad; touch keeps the 2.75rem targets above. */
+@media (pointer: fine) {
+  :root {
+    --fr-size-control-xs: 1.5rem;
+    --fr-size-control-sm: 2rem;
+    --fr-size-control-md: 2.5rem;
+    --fr-size-control-lg: 2.75rem;
+  }
+}
+
+/* Colour roles, the same steps in both modes: the ramps flip with the mode. */
+:root {
+  --fr-surface-inverse: var(--fr-ramp-neutral-12);
+  --fr-surface-skeleton: var(--fr-ramp-neutral-6);
+
+  --fr-fg-default: var(--fr-ramp-neutral-12);
+  --fr-fg-muted: var(--fr-ramp-neutral-11);
+  --fr-fg-subtle: var(--fr-ramp-neutral-10);
+  --fr-fg-disabled: var(--fr-ramp-neutral-8);
+  --fr-fg-inverse: var(--fr-ramp-neutral-1);
+
+  --fr-line-subtle: var(--fr-ramp-neutral-6);
+  --fr-line-default: var(--fr-ramp-neutral-7);
+  --fr-line-strong: var(--fr-ramp-neutral-9);
+  --fr-line-focus: var(--fr-ramp-accent-9);
+
+  /* Elevation levels, each a surface and its line. */
+  --fr-elevation-flat-surface: var(--fr-surface-base);
+  --fr-elevation-flat-line: var(--fr-line-subtle);
+  --fr-elevation-raised-surface: var(--fr-surface-raised);
+  --fr-elevation-raised-line: var(--fr-line-default);
+  --fr-elevation-overlay-surface: var(--fr-surface-overlay);
+  --fr-elevation-overlay-line: var(--fr-line-default);
+  --fr-elevation-modal-surface: var(--fr-surface-overlay);
+  --fr-elevation-modal-line: var(--fr-line-default);
+
+  /* On-solid text is neutral 1: the lightest neutral in light mode, the darkest in dark. */
+  --fr-accent-solid: var(--fr-ramp-accent-9);
+  --fr-accent-solid-hover: var(--fr-ramp-accent-10);
+  --fr-accent-solid-active: var(--fr-ramp-accent-11);
+  --fr-accent-subtle: var(--fr-ramp-accent-3);
+  --fr-accent-fg: var(--fr-ramp-accent-11);
+  --fr-accent-on-solid: var(--fr-ramp-neutral-1);
+  --fr-accent-line: var(--fr-ramp-accent-7);
+
+  --fr-danger-solid: var(--fr-ramp-danger-9);
+  --fr-danger-solid-hover: var(--fr-ramp-danger-10);
+  --fr-danger-solid-active: var(--fr-ramp-danger-11);
+  --fr-danger-subtle: var(--fr-ramp-danger-3);
+  --fr-danger-fg: var(--fr-ramp-danger-11);
+  --fr-danger-on-solid: var(--fr-ramp-neutral-1);
+  --fr-danger-line: var(--fr-ramp-danger-7);
+
+  --fr-success-solid: var(--fr-ramp-success-9);
+  --fr-success-solid-hover: var(--fr-ramp-success-10);
+  --fr-success-solid-active: var(--fr-ramp-success-11);
+  --fr-success-subtle: var(--fr-ramp-success-3);
+  --fr-success-fg: var(--fr-ramp-success-11);
+  --fr-success-on-solid: var(--fr-ramp-neutral-1);
+  --fr-success-line: var(--fr-ramp-success-7);
+
+  /* Warning's solid is bright amber in both modes, so its on-solid text is dark in both (the mode blocks set it). Hover and active share step 10. */
+  --fr-warning-solid: var(--fr-ramp-warning-9);
+  --fr-warning-solid-hover: var(--fr-ramp-warning-10);
+  --fr-warning-solid-active: var(--fr-ramp-warning-10);
+  --fr-warning-subtle: var(--fr-ramp-warning-3);
+  --fr-warning-fg: var(--fr-ramp-warning-11);
+  --fr-warning-line: var(--fr-ramp-warning-7);
+
+  --fr-info-solid: var(--fr-ramp-info-9);
+  --fr-info-solid-hover: var(--fr-ramp-info-10);
+  --fr-info-solid-active: var(--fr-ramp-info-11);
+  --fr-info-subtle: var(--fr-ramp-info-3);
+  --fr-info-fg: var(--fr-ramp-info-11);
+  --fr-info-on-solid: var(--fr-ramp-neutral-1);
+  --fr-info-line: var(--fr-ramp-info-7);
+
+  /* Categorical chart series, in order. Feeds TanStack Charts' --ts-chart-* palette. */
+  --fr-chart-1: var(--fr-ramp-accent-9);
+  --fr-chart-2: var(--fr-ramp-info-9);
+  --fr-chart-3: var(--fr-ramp-success-9);
+  --fr-chart-4: var(--fr-ramp-warning-9);
+  --fr-chart-5: var(--fr-ramp-danger-9);
+  --fr-chart-6: var(--fr-ramp-neutral-9);
+
+  /*
+   * Cues on a cue button. The text colours are saturated step 10 of the status ramps: the paler text steps read as
+   * white on the button. Colour is never the only cue: a consumer says each in words too.
+   */
+  --fr-cue-positive-fg: var(--fr-ramp-success-10);
+  --fr-cue-negative-fg: var(--fr-ramp-danger-10);
+  --fr-cue-positive-bg: var(--fr-success-subtle);
+  --fr-cue-negative-bg: var(--fr-danger-subtle);
+  --fr-cue-marked-line: var(--fr-info-solid);
+}
+
+/* Dark mode (default). Each level is lighter than the one under it, so levels read without a shadow. */
 :root {
   color-scheme: dark;
 
-  --fr-surface-canvas: var(--fr-ramp-neutral-950);
-  --fr-surface-base: oklch(0.24 calc(var(--fr-ramp-neutral-chroma) * 0.33) var(--fr-ramp-neutral-hue));
-  --fr-surface-raised: oklch(0.28 calc(var(--fr-ramp-neutral-chroma) * 0.39) var(--fr-ramp-neutral-hue));
-  --fr-surface-sunken: oklch(0.2 calc(var(--fr-ramp-neutral-chroma) * 0.28) var(--fr-ramp-neutral-hue));
-  --fr-surface-overlay: oklch(0.3 calc(var(--fr-ramp-neutral-chroma) * 0.44) var(--fr-ramp-neutral-hue));
-  --fr-surface-inverse: var(--fr-ramp-neutral-100);
-  --fr-surface-skeleton: var(--fr-ramp-neutral-800);
+  --fr-surface-canvas: var(--fr-ramp-neutral-2);
+  --fr-surface-base: var(--fr-ramp-neutral-3);
+  --fr-surface-raised: var(--fr-ramp-neutral-4);
+  --fr-surface-sunken: var(--fr-ramp-neutral-1);
+  --fr-surface-overlay: var(--fr-ramp-neutral-5);
 
-  --fr-fg-default: var(--fr-ramp-neutral-50);
-  --fr-fg-muted: var(--fr-ramp-neutral-300);
-  --fr-fg-subtle: var(--fr-ramp-neutral-400);
-  --fr-fg-disabled: var(--fr-ramp-neutral-600);
-  --fr-fg-inverse: var(--fr-ramp-neutral-900);
-
-  --fr-line-subtle: var(--fr-ramp-neutral-800);
-  --fr-line-default: var(--fr-ramp-neutral-700);
-  --fr-line-strong: var(--fr-ramp-neutral-500);
-  --fr-line-focus: var(--fr-ramp-accent-400);
-
-  --fr-accent-solid: var(--fr-ramp-accent-500);
-  --fr-accent-solid-hover: var(--fr-ramp-accent-400);
-  --fr-accent-solid-active: var(--fr-ramp-accent-300);
-  --fr-accent-subtle: var(--fr-ramp-accent-950);
-  --fr-accent-fg: var(--fr-ramp-accent-300);
-  --fr-accent-on-solid: var(--fr-ramp-neutral-950);
-  --fr-accent-line: var(--fr-ramp-accent-700);
-
-  --fr-danger-solid: var(--fr-ramp-danger-500);
-  --fr-danger-solid-hover: var(--fr-ramp-danger-400);
-  --fr-danger-solid-active: var(--fr-ramp-danger-300);
-  --fr-danger-subtle: var(--fr-ramp-danger-950);
-  --fr-danger-fg: var(--fr-ramp-danger-300);
-  --fr-danger-on-solid: var(--fr-ramp-neutral-950);
-  --fr-danger-line: var(--fr-ramp-danger-700);
-
-  --fr-success-solid: var(--fr-ramp-success-500);
-  --fr-success-solid-hover: var(--fr-ramp-success-400);
-  --fr-success-solid-active: var(--fr-ramp-success-300);
-  --fr-success-subtle: var(--fr-ramp-success-950);
-  --fr-success-fg: var(--fr-ramp-success-300);
-  --fr-success-on-solid: var(--fr-ramp-neutral-950);
-  --fr-success-line: var(--fr-ramp-success-700);
-
-  --fr-warning-solid: var(--fr-ramp-warning-400);
-  --fr-warning-solid-hover: var(--fr-ramp-warning-300);
-  --fr-warning-solid-active: var(--fr-ramp-warning-200);
-  --fr-warning-subtle: var(--fr-ramp-warning-950);
-  --fr-warning-fg: var(--fr-ramp-warning-300);
-  --fr-warning-on-solid: var(--fr-ramp-neutral-950);
-  --fr-warning-line: var(--fr-ramp-warning-700);
-
-  --fr-info-solid: var(--fr-ramp-info-500);
-  --fr-info-solid-hover: var(--fr-ramp-info-400);
-  --fr-info-solid-active: var(--fr-ramp-info-300);
-  --fr-info-subtle: var(--fr-ramp-info-950);
-  --fr-info-fg: var(--fr-ramp-info-300);
-  --fr-info-on-solid: var(--fr-ramp-neutral-950);
-  --fr-info-line: var(--fr-ramp-info-700);
-
-  /* Badge fills: small text on a solid fill, at least 4.5:1 in every theme. Only fr-badge uses these. */
-  --fr-accent-emphasis: var(--fr-ramp-accent-500);
-  --fr-accent-on-emphasis: var(--fr-ramp-neutral-950);
-  --fr-danger-emphasis: var(--fr-ramp-danger-500);
-  --fr-danger-on-emphasis: var(--fr-ramp-neutral-950);
-  --fr-success-emphasis: var(--fr-ramp-success-500);
-  --fr-success-on-emphasis: var(--fr-ramp-neutral-950);
-  --fr-warning-emphasis: var(--fr-ramp-warning-400);
-  --fr-warning-on-emphasis: var(--fr-ramp-neutral-950);
-  --fr-info-emphasis: var(--fr-ramp-info-500);
-  --fr-info-on-emphasis: var(--fr-ramp-neutral-950);
-
-  /* Categorical chart series, in order. Feeds TanStack Charts' --ts-chart-* palette. */
-  --fr-chart-1: var(--fr-ramp-accent-400);
-  --fr-chart-2: var(--fr-ramp-info-400);
-  --fr-chart-3: var(--fr-ramp-success-400);
-  --fr-chart-4: var(--fr-ramp-warning-400);
-  --fr-chart-5: var(--fr-ramp-danger-400);
-  --fr-chart-6: var(--fr-ramp-neutral-400);
+  --fr-shade: var(--fr-ramp-neutral-1);
+  --fr-light: var(--fr-ramp-neutral-12);
+  --fr-warning-on-solid: var(--fr-ramp-neutral-1);
 }
 
-/* Light mode. Same tokens as above; only the ramp steps change. */
+/* Light mode. A tint ladder, canvas darkest and overlay lightest: overlay 1, raised 2, base 3, canvas 4, sunken 5. */
 :root[data-mode='light'] {
   color-scheme: light;
 
-  --fr-surface-canvas: var(--fr-ramp-neutral-50);
-  --fr-surface-base: oklch(1 0 0);
-  --fr-surface-raised: oklch(1 0 0);
-  --fr-surface-sunken: var(--fr-ramp-neutral-100);
-  --fr-surface-overlay: oklch(1 0 0);
-  --fr-surface-inverse: var(--fr-ramp-neutral-900);
-  --fr-surface-skeleton: var(--fr-ramp-neutral-200);
+  --fr-surface-canvas: var(--fr-ramp-neutral-4);
+  --fr-surface-base: var(--fr-ramp-neutral-3);
+  --fr-surface-raised: var(--fr-ramp-neutral-2);
+  --fr-surface-sunken: var(--fr-ramp-neutral-5);
+  --fr-surface-overlay: var(--fr-ramp-neutral-1);
 
-  --fr-fg-default: var(--fr-ramp-neutral-900);
-  /* Muted 800, subtle 700: subtle at 600 drops under 4.5:1 on tavern's parchment and on sunken surfaces. */
-  --fr-fg-muted: var(--fr-ramp-neutral-800);
-  --fr-fg-subtle: var(--fr-ramp-neutral-700);
-  --fr-fg-disabled: var(--fr-ramp-neutral-400);
-  --fr-fg-inverse: var(--fr-ramp-neutral-50);
-
-  --fr-line-subtle: var(--fr-ramp-neutral-200);
-  --fr-line-default: var(--fr-ramp-neutral-300);
-  --fr-line-strong: var(--fr-ramp-neutral-500);
-  /* 700, not 500: the focus ring needs 3:1 on every surface, and 500 is about 2.5:1 on light ones. */
-  --fr-line-focus: var(--fr-ramp-accent-700);
-
-  /* 700, not 600: white text on 600 is about 4.2:1. */
-  --fr-accent-solid: var(--fr-ramp-accent-700);
-  --fr-accent-solid-hover: var(--fr-ramp-accent-800);
-  --fr-accent-solid-active: var(--fr-ramp-accent-900);
-  --fr-accent-subtle: var(--fr-ramp-accent-100);
-  --fr-accent-fg: var(--fr-ramp-accent-700);
-  --fr-accent-on-solid: oklch(1 0 0);
-  --fr-accent-line: var(--fr-ramp-accent-300);
-
-  --fr-danger-solid: var(--fr-ramp-danger-700);
-  --fr-danger-solid-hover: var(--fr-ramp-danger-800);
-  --fr-danger-solid-active: var(--fr-ramp-danger-900);
-  --fr-danger-subtle: var(--fr-ramp-danger-100);
-  --fr-danger-fg: var(--fr-ramp-danger-700);
-  --fr-danger-on-solid: oklch(1 0 0);
-  --fr-danger-line: var(--fr-ramp-danger-300);
-  /*
-   * Success, warning and info text at 800: at 700 they drop under 4.5:1 on tavern's sunken parchment.
-   * Success and info solids at 700, not 600: no text colour reaches 4.5:1 on 600. Warning stays light, with dark text.
-   */
-  --fr-success-solid: var(--fr-ramp-success-700);
-  --fr-success-solid-hover: var(--fr-ramp-success-800);
-  --fr-success-solid-active: var(--fr-ramp-success-900);
-  --fr-success-subtle: var(--fr-ramp-success-100);
-  --fr-success-fg: var(--fr-ramp-success-800);
-  --fr-success-on-solid: oklch(1 0 0);
-  --fr-success-line: var(--fr-ramp-success-300);
-  --fr-warning-solid: var(--fr-ramp-warning-500);
-  --fr-warning-solid-hover: var(--fr-ramp-warning-400);
-  --fr-warning-solid-active: var(--fr-ramp-warning-300);
-  --fr-warning-subtle: var(--fr-ramp-warning-100);
-  --fr-warning-fg: var(--fr-ramp-warning-800);
-  --fr-warning-on-solid: var(--fr-ramp-neutral-950);
-  --fr-warning-line: var(--fr-ramp-warning-300);
-  --fr-info-solid: var(--fr-ramp-info-700);
-  --fr-info-solid-hover: var(--fr-ramp-info-800);
-  --fr-info-solid-active: var(--fr-ramp-info-900);
-  --fr-info-subtle: var(--fr-ramp-info-100);
-  --fr-info-fg: var(--fr-ramp-info-800);
-  --fr-info-on-solid: oklch(1 0 0);
-  --fr-info-line: var(--fr-ramp-info-300);
-
-  /* Badge fills: 700 keeps small white text at 4.5:1; warning stays light. */
-  --fr-accent-emphasis: var(--fr-ramp-accent-700);
-  --fr-accent-on-emphasis: oklch(1 0 0);
-  --fr-danger-emphasis: var(--fr-ramp-danger-700);
-  --fr-danger-on-emphasis: oklch(1 0 0);
-  --fr-success-emphasis: var(--fr-ramp-success-700);
-  --fr-success-on-emphasis: oklch(1 0 0);
-  --fr-warning-emphasis: var(--fr-ramp-warning-500);
-  --fr-warning-on-emphasis: var(--fr-ramp-neutral-950);
-  --fr-info-emphasis: var(--fr-ramp-info-700);
-  --fr-info-on-emphasis: oklch(1 0 0);
-
-  --fr-chart-1: var(--fr-ramp-accent-600);
-  --fr-chart-2: var(--fr-ramp-info-600);
-  --fr-chart-3: var(--fr-ramp-success-600);
-  --fr-chart-4: var(--fr-ramp-warning-500);
-  --fr-chart-5: var(--fr-ramp-danger-600);
-  --fr-chart-6: var(--fr-ramp-neutral-600);
+  --fr-shade: var(--fr-ramp-neutral-12);
+  --fr-light: var(--fr-ramp-neutral-1);
+  --fr-warning-on-solid: var(--fr-ramp-neutral-12);
 }

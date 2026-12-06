@@ -6,8 +6,9 @@ import { ContentId, Slug } from './content-id';
 import { ContentText } from './content-text';
 import { DamageAdjustmentTargetSchema, DamageExceptions, DamageTypeSchema } from './damage';
 import { Predicate } from './predicate';
-import { RuleElementKey, ruleElementBase, RuleValue } from './rule-element-base';
+import { ruleElementBase, RuleElementKey, RuleValue } from './rule-element-base';
 import { DefenceValue } from './rule-element-defences';
+import { GrantedShield } from './rule-element-grant-shield';
 import { WeaponCategory } from './rule-element-proficiency';
 import { SkillSelector } from './selector';
 import { SenseAcuitySchema } from './sense';
@@ -23,13 +24,18 @@ const LIST_MAX = 16;
 /** How many ranks a form can be heightened to: spell ranks 2 to 10, with room for the rank it starts at. */
 const BRACKETS_MAX = 10;
 
+/** How many variants a form can have: one for each kind of dragon, with room for more. */
+const VARIANTS_MAX = 64;
+
 /** The ways a form can move, as Foundry pf2e names them. */
 export const FormMovement = { Land: 'land', Burrow: 'burrow', Climb: 'climb', Fly: 'fly', Swim: 'swim' } as const;
+
 export type FormMovement = ValueOf<typeof FormMovement>;
 
 /**
  * The form's Armor Class: `modifier` is the form's own AC (a number or a formula like `18 + @actor.level`), used when
- * higher than the character's. Without the flags, armour's check and Speed penalties carry over.
+ * higher than the character's. Armour's check penalty and Speed reduction are ignored unless a flag says `false`: every Player Core battle form
+ * text says to ignore them, and Foundry's data names the flags only on some.
  */
 const FormArmorClass = z.strictObject({
   modifier: RuleValue,
@@ -46,6 +52,9 @@ const FormSense = z.strictObject({
   acuity: SenseAcuitySchema.optional(),
   range: Feet.positive().optional(),
 });
+
+/** An action the form grants while it is in effect: the content entry of the action (Insect Form's Web). */
+const FormAction = z.strictObject({ action: ContentId });
 
 const FormImmunity = z.strictObject({ type: Immunity });
 
@@ -103,14 +112,26 @@ const flagFields = {
   keepsOwnUnarmed: z.boolean().optional(),
 };
 
-/** A heightened form's changes from `start`: the spell rank (or higher) at which they apply. */
-export const BattleFormBracket = z.strictObject({
-  start: SpellRank,
+/** What a bracket or a variant changes in the form: its statistics, Strikes and traits. */
+const changeFields = {
   ...statisticFields,
   strikes: z.array(FormStrike).max(LIST_MAX).readonly().optional(),
   traits: z.array(Trait).max(LIST_MAX).readonly().optional(),
-});
+};
+
+/** A heightened form's changes from `start`: the spell rank (or higher) at which they apply. */
+export const BattleFormBracket = z.strictObject({ start: SpellRank, ...changeFields });
+
 export type BattleFormBracket = z.infer<typeof BattleFormBracket>;
+
+/**
+ * A form's changes while its `predicate` holds, laid over the form as a bracket is: a dragon's breath type, speeds and
+ * resistances follow the kind of dragon the character chose, so each kind is a variant that a roll option of the pick
+ * turns on.
+ */
+export const BattleFormVariant = z.strictObject({ predicate: Predicate, ...changeFields });
+
+export type BattleFormVariant = z.infer<typeof BattleFormVariant>;
 
 /**
  * A battle form, as Foundry pf2e's `BattleForm` defines it (ADR-0008): the statistics a polymorph spell or feature
@@ -124,9 +145,15 @@ export const BattleFormElement = z.strictObject({
     ...statisticFields,
     strikes: z.array(FormStrike).max(LIST_MAX).readonly().optional(),
     traits: z.array(Trait).max(LIST_MAX).readonly().optional(),
+    /** The actions the form grants beside the character's own: those that come with the form, not the spell's. */
+    actions: z.array(FormAction).max(LIST_MAX).readonly().optional(),
+    /** The shield the form carries, which raises and blocks as a held shield does while the form lasts. */
+    shield: GrantedShield.omit({ brackets: true }).optional(),
     ...flagFields,
   }),
   brackets: z.array(BattleFormBracket).max(BRACKETS_MAX).readonly().optional(),
+  variants: z.array(BattleFormVariant).max(VARIANTS_MAX).readonly().optional(),
   ...ruleElementBase,
 });
+
 export type BattleFormElement = z.infer<typeof BattleFormElement>;

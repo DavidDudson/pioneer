@@ -1,26 +1,41 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  contentId,
   ContentId,
+  contentId,
   ContentKind,
+  ContentLicense,
+  contentPackId,
   ContentRegistry,
   EntrySlug,
   PackId,
+  putUnsupportedPacks,
   RollOption,
   RuleElement,
 } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
+import type { EntryFacts } from './grant-entry';
 import { grantLookup } from './grant-lookup';
 
-function registryOf(...slugs: readonly string[]): ContentRegistry {
+/** The `legacy` fact of the one feat in a pack published under `license`. */
+function featLegacy(license: ContentLicense): boolean | undefined {
+  const registry = new ContentRegistry();
+  registry.register(new ContentPackBuilder().withLicense(license).withFeat('sudden-charge').build());
+
+  return grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.legacy;
+}
+
+function registryOf(...slugs: ReadonlyArray<string>): ContentRegistry {
   const builder = new ContentPackBuilder();
+
   for (const slug of slugs) {
     builder.withAncestry(slug);
   }
+
   const registry = new ContentRegistry();
   registry.register(builder.build());
+
   return registry;
 }
 
@@ -34,6 +49,66 @@ describe('grantLookup', () => {
     expect(found?.rules).toEqual([]);
     expect(found?.rollOptions).toEqual([RollOption.parse('trait:humanoid')]);
     expect(found?.sources.length).toBe(1);
+  });
+
+  test('gives a heritage the roll option of its ancestry, for a ChoiceSet filter such as item:ancestry:elf', () => {
+    const registry = new ContentRegistry();
+    registry.register(
+      new ContentPackBuilder().withAncestry('elf').withHeritage('cavern-elf', 'elf').withHeritage('versatile').build(),
+    );
+
+    const options = (): Array<ReadonlyArray<RollOption>> =>
+      grantLookup(registry)
+        .ofKind(ContentKind.Heritage)
+        .toSorted((left, right) => String(left.name).localeCompare(String(right.name)))
+        .map((heritage) => heritage.rollOptions);
+
+    expect(options()).toEqual([[RollOption.parse('ancestry:elf')], []]);
+  });
+
+  test('flags the facts of a feat from an Open Game License pack as legacy, and those of any other pack not', () => {
+    expect(featLegacy(ContentLicense.Ogl)).toBe(true);
+    expect(featLegacy(ContentLicense.Orc)).toBeUndefined();
+  });
+
+  test('flags the facts of a feat from an unsupported pack, and those of any other pack not', () => {
+    const pack = new ContentPackBuilder().withFeat('sudden-charge').build();
+    const registry = new ContentRegistry();
+    registry.register(pack);
+    const feat = (): boolean | undefined => grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.unsupported;
+
+    expect(feat()).toBeUndefined();
+    putUnsupportedPacks(registry, [contentPackId(pack.id)]);
+    expect(feat()).toBe(true);
+  });
+
+  test('holds legacy content back as unsupported until the character has legacy content on', () => {
+    const registry = new ContentRegistry();
+    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Ogl).withFeat('sudden-charge').build());
+
+    const feat = (legacyContent: boolean): boolean | undefined =>
+      grantLookup(registry, legacyContent).ofKind(ContentKind.Feat)[0]?.facts?.unsupported;
+
+    expect(feat(false)).toBe(true);
+    expect(feat(true)).toBeUndefined();
+  });
+
+  test('never holds back remaster content for want of legacy content', () => {
+    const registry = new ContentRegistry();
+    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Orc).withFeat('sudden-charge').build());
+    expect(grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.unsupported).toBeUndefined();
+  });
+
+  test('holds a legacy ancestry back as unsupported until the character has legacy content on', () => {
+    const registry = new ContentRegistry();
+    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Ogl).withAncestry('fleshwarp').build());
+
+    const ancestry = (legacyContent: boolean): EntryFacts | undefined =>
+      grantLookup(registry, legacyContent).ofKind(ContentKind.Ancestry)[0]?.facts;
+
+    expect(ancestry(false)).toMatchObject({ legacy: true, unsupported: true });
+    expect(ancestry(true)).toMatchObject({ legacy: true });
+    expect(ancestry(true)?.unsupported).toBeUndefined();
   });
 
   test('lists ancestries by kind, and nothing of a kind the registry lacks', () => {
@@ -87,7 +162,7 @@ describe('grantLookup', () => {
     ]);
   });
 
-  test('exposes the level, rarity, traits and description of an envelope entry, and nothing for an ancestry', () => {
+  test('exposes the level, rarity, traits and description of an envelope entry, and only the standing of an ancestry', () => {
     const registry = new ContentRegistry();
     registry.register(
       new ContentPackBuilder()
@@ -101,7 +176,10 @@ describe('grantLookup', () => {
     expect(feat?.facts?.rarity).toBe('common');
     expect(feat?.facts?.traits.map(String)).toEqual(['fighter']);
     expect(feat?.facts?.description).toBeDefined();
-    expect(lookup.ofKind(ContentKind.Ancestry)[0]?.facts).toBeUndefined();
+    const ancestry = lookup.ofKind(ContentKind.Ancestry)[0]?.facts;
+    expect(ancestry).toBeDefined();
+    expect(ancestry?.legacy).toBeUndefined();
+    expect(ancestry?.unsupported).toBeUndefined();
   });
 
   test('says nothing of the character beyond its kind for any other kind', () => {
@@ -141,6 +219,7 @@ describe('grantLookup', () => {
       .withAncestry('dwarf')
       .withHeritage('rock', 'dwarf')
       .withHeritage('changeling');
+
     const registry = new ContentRegistry();
     registry.register(builder.build());
     const heritages = grantLookup(registry).ofKind(ContentKind.Heritage);
@@ -164,6 +243,7 @@ describe('grantLookup', () => {
     const builder = new ContentPackBuilder()
       .withClassFeature('doctrine')
       .withClassFeature('cloistered-cleric', { tags: ['cleric-doctrine'] });
+
     const registry = new ContentRegistry();
     registry.register(builder.build());
     const features = grantLookup(registry).ofKind(ContentKind.ClassFeature);
@@ -182,5 +262,62 @@ describe('grantLookup', () => {
       ['encumbered', false],
       ['clumsy', true],
     ]);
+  });
+});
+
+/** The facts of the feat with `id`, the character having legacy content on. */
+const factsOfId = (registry: ContentRegistry, id: string): EntryFacts | undefined =>
+  grantLookup(registry, true)
+    .ofKind(ContentKind.Feat)
+    .find((entry) => entry.id === id)?.facts;
+
+describe('grantLookup replacements', () => {
+  const legacyBuilder = new ContentPackBuilder().withId('legacy-book').withLicense(ContentLicense.Ogl);
+  const legacyId = legacyBuilder.idOf(ContentKind.Feat, 'old-charge');
+  const legacyPack = legacyBuilder.withFeat('old-charge').build();
+  const remasterBuilder = new ContentPackBuilder().withId('remaster-book').withLicense(ContentLicense.Orc);
+  const remasterId = remasterBuilder.idOf(ContentKind.Feat, 'charge');
+  const remasterPack = remasterBuilder.withFeat('charge', { supersedes: [legacyId] }).build();
+
+  function registryOfBoth(): ContentRegistry {
+    const registry = new ContentRegistry();
+    registry.register(legacyPack);
+    registry.register(remasterPack);
+
+    return registry;
+  }
+
+  test('names the remaster entry that replaces a legacy one in its facts', () => {
+    const replacedBy = factsOfId(registryOfBoth(), legacyId)?.replacedBy;
+    expect(replacedBy?.map(({ id }) => id)).toEqual([ContentId.parse(remasterId)]);
+  });
+
+  test('says nothing of the remaster entry itself', () => {
+    expect(factsOfId(registryOfBoth(), remasterId)?.replacedBy).toBeUndefined();
+  });
+
+  test('offers no replacement from a pack no longer in force', () => {
+    const registry = registryOfBoth();
+    putUnsupportedPacks(registry, [contentPackId(remasterPack.id)]);
+    expect(factsOfId(registry, legacyId)?.replacedBy).toBeUndefined();
+  });
+});
+
+describe('grantLookup memoization', () => {
+  test('returns the same lookup for a registry and legacyContent, and another for the other legacyContent', () => {
+    const registry = registryOf('human');
+    expect(grantLookup(registry)).toBe(grantLookup(registry));
+    expect(grantLookup(registry, true)).toBe(grantLookup(registry, true));
+    expect(grantLookup(registry, true)).not.toBe(grantLookup(registry));
+  });
+
+  test('builds another lookup once a pack is registered, so it holds the new content', () => {
+    const registry = registryOf('human');
+    const before = grantLookup(registry);
+    registry.register(new ContentPackBuilder().withId('second-pack').withFeat('sudden-charge').build());
+    const after = grantLookup(registry);
+    expect(after).not.toBe(before);
+    expect(after.ofKind(ContentKind.Feat)).toHaveLength(1);
+    expect(before.ofKind(ContentKind.Feat)).toHaveLength(0);
   });
 });

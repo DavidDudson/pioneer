@@ -21,7 +21,7 @@ import {
 } from '@pioneer/character/domain/testing';
 import { Slug, SpellRank } from '@pioneer/rules/sdk';
 import { fixedContent } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -39,8 +39,13 @@ function wizardWithStaff(): Character {
     quantity: ItemQuantity.parse(1),
     carry: { state: 'held', hands: 1 },
   });
+
   const wizard = new CharacterBuilder().named('Ezren').atLevel(5).picking('class', playerCoreClassId('wizard')).build();
-  return wizard.withInventory({ items: [staff], coins: CoinsSchema.parse({}) }, clock.now());
+
+  return wizard.withInventory(
+    { items: [staff], customItems: [], coins: CoinsSchema.parse({}), ledger: [] },
+    clock.now(),
+  );
 }
 
 function cast(spell: string, field: 'castStaff' | 'uncastStaff' = PlayCommandField.CastStaff): PlayCommand {
@@ -56,10 +61,11 @@ describe('PlayService staves', () => {
   async function patch(command: PlayCommand): Promise<CharacterPlay> {
     const saved = await play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command });
     ({ revision } = saved);
+
     return saved;
   }
 
-  async function refused(command: PlayCommand): Promise<unknown> {
+  async function refused(command: PlayCommand): Promise<Error> {
     return rejection(play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command }));
   }
 
@@ -105,12 +111,14 @@ describe('PlayService staves', () => {
   test('a prepared caster cannot pay with a slot', async () => {
     await prepared();
     const slot = slotCountKey(Slug.parse('wizard'), undefined, SpellRank.parse(3));
+
     const command: PlayCommand = {
       field: PlayCommandField.CastStaff,
       item: STAFF,
       spell: staffSpellId('fireball'),
       slot,
     };
+
     expect(await refused(command)).toBeInstanceOf(ValidationError);
   });
 

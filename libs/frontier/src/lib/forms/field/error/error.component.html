@@ -1,1 +1,7 @@
-<fr-message [id]="field.errorId"><ng-content /></fr-message>
+<div [class]="wrapperClasses()">
+  <fr-alert [id]="field.errorId"
+    ><span #content [class]="slotClasses"
+      ><ng-content>{{ field.errorMessage() }}</ng-content></span
+    ></fr-alert
+  >
+</div>

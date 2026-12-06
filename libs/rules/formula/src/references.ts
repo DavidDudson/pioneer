@@ -9,31 +9,36 @@ export interface FormulaReference {
 }
 
 /** A node's direct children, left to right. */
-function children(node: FormulaNode): readonly FormulaNode[] {
+function children(node: FormulaNode): ReadonlyArray<FormulaNode> {
   switch (node.kind) {
     case NodeKind.Number:
     case NodeKind.Reference: {
       return [];
     }
+
     case NodeKind.Negate: {
       return [node.operand];
     }
+
     case NodeKind.Binary: {
       return [node.left, node.right];
     }
+
     case NodeKind.Call: {
       return node.args;
     }
+
     default: {
       return unhandledNode(node);
     }
   }
 }
 
-function collect(node: FormulaNode, into: FormulaReference[]): void {
+function collect(node: FormulaNode, into: Array<FormulaReference>): void {
   if (node.kind === NodeKind.Reference) {
     into.push({ path: node.path, position: node.position });
   }
+
   for (const child of children(node)) {
     collect(child, into);
   }
@@ -43,8 +48,9 @@ function collect(node: FormulaNode, into: FormulaReference[]): void {
  * Every reference in a formula, in the order written, repeats included. The statistic graph uses the
  * paths as dependency edges; the positions let a checker point at an unknown one.
  */
-export function references(formula: FormulaNode): FormulaReference[] {
-  const found: FormulaReference[] = [];
+export function references(formula: FormulaNode): Array<FormulaReference> {
+  const found: Array<FormulaReference> = [];
   collect(formula, found);
+
   return found;
 }

@@ -1,34 +1,20 @@
 import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
 
-import { ContentKind, PackId } from '@pioneer/rules/sdk';
+import { FoundryReleaseTag, ImportFile, Sha256 } from '@pioneer/interop/foundry';
+import { PackId } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 
-import { backlogPath, importedDirectory, missing, packWrites, unregistered } from './pack-writes.ts';
+import { canonicalJson } from './canonical-json.ts';
+import { backlogPath, backlogWrite, importedDirectory, missing, unregistered } from './pack-writes.ts';
 
 const ROOT = path.join(import.meta.dir, '../..');
 const targets = { pack: PackId.parse('player-core'), vocabularyPack: PackId.parse('core-rules') };
 
-describe('packWrites', () => {
-  test("writes the target pack's kinds into its directory and the vocabulary under core-rules/imported", () => {
-    const files = [
-      { pack: targets.vocabularyPack, kind: ContentKind.Trait, entries: [] },
-      { pack: targets.pack, kind: ContentKind.Feat, entries: [] },
-    ];
-
-    expect(packWrites(files, targets).map(({ path: file }) => file)).toEqual([
-      'content/packs/core-rules/imported/player-core/trait.json',
-      'content/packs/player-core/feat.json',
-    ]);
+describe('paths', () => {
+  test('names the vocabulary directory and the backlog of a pack', () => {
     expect(importedDirectory(targets)).toBe('content/packs/core-rules/imported/player-core');
     expect(backlogPath(targets.pack)).toBe('content/import/player-core.json');
-  });
-
-  test('refuses another pack, and core-rules as the target', () => {
-    const stray = [{ pack: PackId.parse('monster-core'), kind: ContentKind.Creature, entries: [] }];
-
-    expect(() => packWrites(stray, targets)).toThrow('monster-core');
-    expect(() => packWrites([], { ...targets, pack: targets.vocabularyPack })).toThrow('never an import');
   });
 });
 
@@ -53,5 +39,27 @@ describe('catalog registration', () => {
 
     expect(unregistered(source, files)).toEqual([]);
     expect(missing(source, files)).toEqual([]);
+  });
+});
+
+describe('backlog writes', () => {
+  const pin = {
+    tag: FoundryReleaseTag.parse('pf2e-8.6.0'),
+    sha256: Sha256.parse('0'.repeat(64)),
+  };
+
+  test('a pack with no legacyPin prints no legacyPin and parses back', () => {
+    const { json } = backlogWrite(targets.pack, ImportFile.parse({ pin, backlog: [] }), []);
+    const text = canonicalJson(json);
+
+    expect(text).not.toContain('undefined');
+    expect(ImportFile.parse(JSON.parse(text)).legacyPin).toBeUndefined();
+  });
+
+  test('a pack with a legacyPin keeps it', () => {
+    const { json } = backlogWrite(targets.pack, ImportFile.parse({ pin, legacyPin: pin, backlog: [] }), []);
+    const parsed: unknown = JSON.parse(canonicalJson(json));
+
+    expect(ImportFile.parse(parsed).legacyPin).toEqual(pin);
   });
 });

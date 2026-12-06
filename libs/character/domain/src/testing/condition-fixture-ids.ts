@@ -1,4 +1,4 @@
-import { contentId, ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 /** The pack the item fixtures live in. */
 export const ITEM_PACK = 'item-fixtures';
@@ -18,4 +18,20 @@ export function encumberedFixtureId(): ContentId {
 /** The id of the fixture clumsy condition, which encumbered grants. */
 export function clumsyFixtureId(): ContentId {
   return ContentId.parse(contentId(PackId.parse(ITEM_PACK), EntrySlug.parse(`condition:${CLUMSY}`)));
+}
+
+/** The underwater environment: a circumstance penalty to Fortitude saves, and no speech. */
+export const UNDERWATER = 'underwater';
+
+/** The id of the fixture underwater environment. */
+export function underwaterFixtureId(): ContentId {
+  return ContentId.parse(contentId(PackId.parse(ITEM_PACK), EntrySlug.parse(`environment:${UNDERWATER}`)));
+}
+
+/** A condition that lifts underwater's speech restriction, as an aquatic trait or water breathing would. */
+export const GILLED = 'gilled';
+
+/** The id of the fixture gilled condition. */
+export function gilledFixtureId(): ContentId {
+  return ContentId.parse(contentId(PackId.parse(ITEM_PACK), EntrySlug.parse(`condition:${GILLED}`)));
 }

@@ -1,15 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
 import { facetValues } from './facet';
 import { SPELL_FACETS } from './spell-facets';
+import type { JsonObject } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';
 const prose = [{ type: 'paragraph', content: [{ type: 'text', text: 'A spell.' }] }];
 
 /** A Player Core spell with `data` merged over a two-action, arcane, rank 1 cantrip-free base. */
-function spell(slug: string, data: object, traits: readonly string[] = []): ContentEntry {
+function spell(slug: string, data: JsonObject, traits: ReadonlyArray<string> = []): ContentEntry {
   return ContentEntry.parse({
     id: contentId(PackId.parse(PACK), EntrySlug.parse(`spell:${slug}`)),
     pack: PACK,
@@ -26,7 +27,7 @@ function spell(slug: string, data: object, traits: readonly string[] = []): Cont
 }
 
 /** Every spell facet's values for `entry`, keyed by facet id. */
-function valuesOf(entry: ContentEntry): Record<string, readonly string[]> {
+function valuesOf(entry: ContentEntry): Record<string, ReadonlyArray<string>> {
   return Object.fromEntries(SPELL_FACETS.map((facet) => [facet.id, facetValues(entry, facet)]));
 }
 
@@ -123,6 +124,7 @@ describe('spell facets', () => {
 
   test('targets: the caster instead of another, or one target as well as another', () => {
     const hymn = spell('hymn-of-healing', { targets: { any: [{ count: 1, of: 'ally' }], you: 'or' } });
+
     const ward = spell('forbidding-ward', {
       targets: { any: [{ count: 1, of: 'ally' }], plus: [{ count: 1, of: 'enemy' }] },
     });
@@ -149,7 +151,9 @@ describe('spell facets', () => {
     const healCompanion = spell('heal-companion', {
       range: { type: 'either', options: [{ type: 'touch' }, { type: 'feet', feet: 30 }] },
     });
+
     const primalCall = spell('primal-call', { range: { type: 'miles', miles: 100 } });
+
     const mindReading = spell('mind-reading', {
       duration: {
         type: 'either',
@@ -170,6 +174,7 @@ describe('spell facets', () => {
     const controlWeather = spell('control-weather', {
       duration: { type: 'rolled', dice: 4, die: 'd12', unit: 'hour' },
     });
+
     const fear = spell('fear', { duration: { type: 'varies' } });
 
     expect(valuesOf(controlWeather)['duration']).toStrictEqual(['hour']);
@@ -192,6 +197,7 @@ describe('spell facets', () => {
       id: contentId(PackId.parse(PACK), EntrySlug.parse('trait:fireball')),
       data: { appliesTo: [] },
     });
+
     expect(Object.values(valuesOf(trait)).flat()).toStrictEqual([]);
   });
 });

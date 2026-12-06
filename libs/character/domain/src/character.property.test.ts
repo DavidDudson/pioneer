@@ -3,36 +3,57 @@ import { describe, expect, test } from 'bun:test';
 import { CopperValue } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 import { fixedClock } from '@pioneer/shared/kernel';
-import { fakeSeeded } from '@pioneer/shared/kernel/testing';
+import { fakeSeeded, registerFake } from '@pioneer/shared/kernel/testing';
 import { assert, nat, option, pre, property, record, uuid } from 'fast-check';
 import * as z from 'zod';
 
 import { Character } from './character';
+import { overrideProblem } from './character-override';
+import type { OverrideProblem } from './character-override';
 import { CharacterPatchField, CharacterPatchSchema } from './character-patch';
 import type { CharacterPatch } from './character-patch';
+import { customEffectProblem } from './custom-effect';
+import type { CustomEffectProblem } from './custom-effect';
+import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { InventoryItemId, inventoryRefusal, ItemQuantity } from './inventory';
 import type { InventoryEdit, InventoryItem, NewItem } from './inventory';
 import { inventoryTarget } from './inventory-target';
-import { CharacterBuilder, inventory } from './testing';
+import { isCustomEffectPatch, isOverridePatch } from './override-patches';
+import type { CustomEffectPatch, OverridePatch } from './override-patches';
+import { OverrideId } from './override-schema';
+import { retrainDaysFor } from './retraining-fields';
+import type { RetrainingPatch } from './retraining-patch';
+import { CharacterBuilder, inventory, takeRefused } from './testing';
+import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 installRulesFakes();
+
+// Faked arrays drop their length checks, and a custom effect needs a line.
+registerFake(CustomEffectInput.shape.lines, () => [{ target: 'ac', value: 1 }]);
+
 const later = fixedClock('2030-01-01T00:00:00Z').now();
+
 /** A purchase the property exercises costs nothing, so any purse covers it. */
 const FREE = CopperValue.parse(0);
+
 /** Rich text has no generator here (`character.test.ts` covers the prose edits), so they are left out of the edits drawn. */
 const PROSE_FIELDS: ReadonlySet<CharacterPatchField> = new Set([
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
+  CharacterPatchField.SetPortrait,
 ]);
+
 const GeneratedPatchSchema = z.union(
   CharacterPatchSchema.options.filter((variant) => !PROSE_FIELDS.has(variant.shape.field.value)),
 );
+
 const ONE = ItemQuantity.parse(1);
 const character = nat().map((seed) => CharacterBuilder.random(seed).build());
 
 /** A random character carrying a random inventory, containers nested. */
 const stocked = record({ seed: nat(), stock: inventory }).map(({ seed, stock }) => {
   const built = CharacterBuilder.random(seed).build();
+
   return new Character({
     document: { ...built.document, inventory: stock },
     version: built.version,
@@ -56,7 +77,7 @@ interface Aim {
 }
 
 /** The id of the item at `index`, wrapping round; undefined for an empty inventory. */
-function itemAt(items: readonly InventoryItem[], index: number): InventoryItemId | undefined {
+function itemAt(items: ReadonlyArray<InventoryItem>, index: number): InventoryItemId | undefined {
   return items.length === 0 ? undefined : items[index % items.length]?.id;
 }
 
@@ -69,9 +90,11 @@ function aimedRune(
   if (id === undefined) {
     return patch;
   }
+
   if (patch.field !== CharacterPatchField.TransferRune) {
     return { ...patch, id };
   }
+
   return to === undefined ? patch : { ...patch, id, to };
 }
 
@@ -82,10 +105,20 @@ type UnaimedField =
   | typeof CharacterPatchField.SelectSlot
   | typeof CharacterPatchField.ClearSlot
   | typeof CharacterPatchField.SetCoins
+  | typeof CharacterPatchField.EarnIncome
+  | typeof CharacterPatchField.GiftCoins
+  | typeof CharacterPatchField.TakeCoins
+  | typeof CharacterPatchField.SimplifyCoins
   | typeof CharacterPatchField.GrantSpellAccess
   | typeof CharacterPatchField.RevokeSpellAccess
+  | UnplacedPickPatch['field']
+  | OverridePatch['field']
+  | CustomEffectPatch['field']
+  | RetrainingPatch['field']
   | typeof CharacterPatchField.SetAppearance
-  | typeof CharacterPatchField.SetPersonality;
+  | typeof CharacterPatchField.SetPersonality
+  | typeof CharacterPatchField.SetPortrait;
+
 type ItemPatch = Exclude<CharacterPatch, { readonly field: UnaimedField }>;
 
 const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
@@ -94,52 +127,102 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.SelectSlot,
   CharacterPatchField.ClearSlot,
   CharacterPatchField.SetCoins,
+  CharacterPatchField.EarnIncome,
+  CharacterPatchField.GiftCoins,
+  CharacterPatchField.TakeCoins,
+  CharacterPatchField.SimplifyCoins,
   CharacterPatchField.GrantSpellAccess,
   CharacterPatchField.RevokeSpellAccess,
+  CharacterPatchField.DismissUnplacedFeat,
+  CharacterPatchField.DismissUnplacedHeritage,
+  CharacterPatchField.DismissUnplacedLanguage,
+  CharacterPatchField.DismissUnplacedSpell,
+  CharacterPatchField.RemoveCustomLanguage,
+  CharacterPatchField.AddOverride,
+  CharacterPatchField.EditOverride,
+  CharacterPatchField.RemoveOverride,
+  CharacterPatchField.AddCustomEffect,
+  CharacterPatchField.ToggleCustomEffect,
+  CharacterPatchField.RemoveCustomEffect,
+  CharacterPatchField.StartRetraining,
+  CharacterPatchField.WorkRetraining,
+  CharacterPatchField.CancelRetraining,
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
+  CharacterPatchField.SetPortrait,
 ]);
 
 function isItemPatch(patch: CharacterPatch): patch is ItemPatch {
   return !UNAIMED.has(patch.field);
 }
 
+/** The edits that change one item and name nothing else: aimed by giving them its id. */
+type IdOnlyPatch = Extract<
+  CharacterPatch,
+  {
+    readonly field:
+      | typeof CharacterPatchField.RemoveItem
+      | typeof CharacterPatchField.SetItemQuantity
+      | typeof CharacterPatchField.RenameItem
+      | typeof CharacterPatchField.CarryItem
+      | typeof CharacterPatchField.InvestItem
+      | typeof CharacterPatchField.SetItemState
+      | typeof CharacterPatchField.SetItemBroken;
+  }
+>;
+
+const ID_ONLY: ReadonlySet<CharacterPatchField> = new Set<IdOnlyPatch['field']>([
+  CharacterPatchField.RemoveItem,
+  CharacterPatchField.SetItemQuantity,
+  CharacterPatchField.RenameItem,
+  CharacterPatchField.CarryItem,
+  CharacterPatchField.InvestItem,
+  CharacterPatchField.SetItemState,
+  CharacterPatchField.SetItemBroken,
+]);
+
+function isIdOnlyPatch(patch: CharacterPatch): patch is IdOnlyPatch {
+  return ID_ONLY.has(patch.field);
+}
+
 /**
  * `patch` aimed at the character's own items, so every inventory command is exercised rather than refused for naming
  * an item the character hasn't: the item it changes is the one at `index`, the container the one at `target` or none.
  */
-function aimed(patch: CharacterPatch, items: readonly InventoryItem[], { index, target }: Aim): CharacterPatch {
+function aimed(patch: CharacterPatch, items: ReadonlyArray<InventoryItem>, { index, target }: Aim): CharacterPatch {
   if (!isItemPatch(patch)) {
     return patch;
   }
+
   const id = itemAt(items, index);
   const container = target === undefined ? undefined : itemAt(items, target);
   const stowed = container === undefined ? {} : { container };
+
+  if (isIdOnlyPatch(patch)) {
+    return id === undefined ? patch : { ...patch, id };
+  }
+
   switch (patch.field) {
     case CharacterPatchField.GiftItem:
     case CharacterPatchField.BuyItem: {
       return { field: patch.field, item: patch.item, quantity: patch.quantity, ...stowed };
     }
+
     case CharacterPatchField.GiftKit:
     case CharacterPatchField.BuyKit: {
       return { field: patch.field, kit: patch.kit, ...stowed };
     }
+
     case CharacterPatchField.MoveItem: {
       return id === undefined ? patch : { field: patch.field, id, ...stowed };
     }
-    case CharacterPatchField.RemoveItem:
-    case CharacterPatchField.SetItemQuantity:
-    case CharacterPatchField.RenameItem:
-    case CharacterPatchField.CarryItem:
-    case CharacterPatchField.InvestItem:
-    case CharacterPatchField.SetItemBroken: {
-      return id === undefined ? patch : { ...patch, id };
-    }
+
     case CharacterPatchField.EtchRune:
     case CharacterPatchField.EraseRune:
     case CharacterPatchField.TransferRune: {
       return aimedRune(patch, id, container);
     }
+
     default: {
       const unreachable: never = patch;
       throw new TypeError(`Unhandled item patch: ${JSON.stringify(unreachable)}`);
@@ -148,9 +231,37 @@ function aimed(patch: CharacterPatch, items: readonly InventoryItem[], { index, 
 }
 
 /** The one line a kit edit adds under `id`, stowed where the edit says, standing in for what `kitItems` expands. */
-function kitLines(patch: CharacterPatch, id: InventoryItemId): readonly NewItem[] | undefined {
+function kitLines(patch: CharacterPatch, id: InventoryItemId): ReadonlyArray<NewItem> | undefined {
   const isKit = patch.field === CharacterPatchField.GiftKit || patch.field === CharacterPatchField.BuyKit;
+
   return isKit ? [{ id, item: patch.kit, quantity: ONE, container: patch.container }] : undefined;
+}
+
+/** The id an added override takes. */
+const OVERRIDE = OverrideId.parse('00000000-0000-4000-8000-0000000000c1');
+
+/** The id an added custom effect takes. */
+const CUSTOM_EFFECT = CustomEffectId.parse('00000000-0000-4000-8000-0000000000d1');
+
+/** Why `patch` is not allowed as an override edit of `character`; undefined for any other edit. */
+function overrideRefusal(held: Character, patch: CharacterPatch): OverrideProblem | undefined {
+  return isOverridePatch(patch) ? overrideProblem(held.document, patch) : undefined;
+}
+
+/** Why `patch` is not allowed as a custom effect edit of `character`; undefined for any other edit. */
+function customEffectRefusal(held: Character, patch: CharacterPatch): CustomEffectProblem | undefined {
+  return isCustomEffectPatch(patch) ? customEffectProblem(held.document, patch) : undefined;
+}
+
+/** Whether `patch` is a retraining edit the character can't take (a second project, or work on none), which the service refuses. */
+function retrainingRefused(held: Character, patch: CharacterPatch): boolean {
+  const { retraining } = held.document.build;
+
+  if (patch.field === CharacterPatchField.StartRetraining) {
+    return retraining !== undefined || retrainDaysFor(patch.slot) === undefined;
+  }
+
+  return patch.field === CharacterPatchField.WorkRetraining && retraining === undefined;
 }
 
 /** What an inventory edit touches, as `inventoryRefusal` reads it. */
@@ -177,7 +288,21 @@ describe('Character (properties)', () => {
         const patch = aimed(fakeSeeded(GeneratedPatchSchema, seed), items, { index, target });
         // Only a move of a container into itself or what it holds is left for the service to refuse.
         pre(inventoryRefusal(original.document.inventory, touched(patch)) === undefined);
-        const next = original.apply(patch, later, { newItemId, kitItems: kitLines(patch, newItemId), cost: FREE });
+        // Likewise an override edit names one the character has, which the service checks.
+        pre(overrideRefusal(original, patch) === undefined);
+        pre(customEffectRefusal(original, patch) === undefined);
+        pre(!retrainingRefused(original, patch));
+        pre(!takeRefused(original, patch));
+
+        const next = original.apply(patch, later, {
+          newItemId,
+          kitItems: kitLines(patch, newItemId),
+          cost: FREE,
+          actor: original.ownerId,
+          newOverrideId: OVERRIDE,
+          newCustomEffectId: CUSTOM_EFFECT,
+        });
+
         expect(next.id).toBe(original.id);
         expect(next.version).toBe(original.version);
         expect(next.createdAt.equals(original.createdAt)).toBe(true);

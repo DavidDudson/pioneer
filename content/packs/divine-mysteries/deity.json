@@ -172,7 +172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=277",
+        "page": 34
       }
     ],
     "description": [
@@ -329,7 +331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=425",
+        "page": 302
       }
     ],
     "description": [
@@ -510,7 +514,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=402",
+        "page": 300
       }
     ],
     "description": [
@@ -659,7 +665,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=325",
+        "page": 124
       }
     ],
     "description": [
@@ -973,7 +981,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=490",
+        "page": 310
       }
     ],
     "description": [
@@ -1130,7 +1140,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=403",
+        "page": 300
       }
     ],
     "description": [
@@ -1287,7 +1299,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=327",
+        "page": 125
       }
     ],
     "description": [
@@ -1440,7 +1454,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=563"
       }
     ],
     "description": [
@@ -1584,7 +1599,8 @@
           "spell": "be299a7f-cbd1-5497-a88b-1a90cc2cdcfc"
         }
       ]
-    }
+    },
+    "supersedes": ["194dc0f3-08ea-5dee-b773-c7880aa638ae"]
   },
   {
     "id": "e4c38a81-cc3e-5ce5-9d45-1783dab82854",
@@ -1597,7 +1613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=510",
+        "page": 312
       }
     ],
     "description": [
@@ -1741,7 +1759,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=328",
+        "page": 126
       }
     ],
     "description": [
@@ -1894,7 +1914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=605",
+        "page": 322
       }
     ],
     "description": [
@@ -2051,7 +2073,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=329",
+        "page": 127
       }
     ],
     "description": [
@@ -2225,7 +2249,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=404",
+        "page": 300
       }
     ],
     "description": [
@@ -2553,7 +2579,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=592",
+        "page": 320
       }
     ],
     "description": [
@@ -2710,7 +2738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=464",
+        "page": 308
       }
     ],
     "description": [
@@ -3029,7 +3059,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=444",
+        "page": 304
       }
     ],
     "description": [
@@ -3191,7 +3223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=416",
+        "page": 302
       }
     ],
     "description": [
@@ -3348,7 +3382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=511",
+        "page": 312
       }
     ],
     "description": [
@@ -3505,7 +3541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=581",
+        "page": 320
       }
     ],
     "description": [
@@ -3810,7 +3848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=390",
+        "page": 300
       }
     ],
     "description": [
@@ -3963,7 +4003,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=330"
       }
     ],
     "description": [
@@ -4133,7 +4174,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=326",
+        "page": 38
       }
     ],
     "description": [
@@ -4299,7 +4342,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=588",
+        "page": 320
       }
     ],
     "description": [
@@ -4456,7 +4501,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=426",
+        "page": 302
       }
     ],
     "description": [
@@ -4613,7 +4660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=512",
+        "page": 312
       }
     ],
     "description": [
@@ -4909,7 +4958,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=465",
+        "page": 308
       }
     ],
     "description": [
@@ -5080,7 +5131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=610",
+        "page": 322
       }
     ],
     "description": [
@@ -5233,7 +5286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=466",
+        "page": 308
       }
     ],
     "description": [
@@ -5390,7 +5445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=611",
+        "page": 322
       }
     ],
     "description": [
@@ -5547,7 +5604,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=278",
+        "page": 42
       }
     ],
     "description": [
@@ -5774,7 +5833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=686",
+        "page": 306
       }
     ],
     "description": [
@@ -5931,7 +5992,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=331",
+        "page": 129
       }
     ],
     "description": [
@@ -6089,7 +6152,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=533",
+        "page": 314
       }
     ],
     "description": [
@@ -6238,7 +6303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=687",
+        "page": 306
       }
     ],
     "description": [
@@ -6395,7 +6462,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=567",
+        "page": 318
       }
     ],
     "description": [
@@ -6548,7 +6617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=394",
+        "page": 300
       }
     ],
     "description": [
@@ -7007,7 +7078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=427",
+        "page": 302
       }
     ],
     "description": [
@@ -7164,7 +7237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=395",
+        "page": 300
       }
     ],
     "description": [
@@ -7321,7 +7396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=534",
+        "page": 314
       }
     ],
     "description": [
@@ -7627,7 +7704,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=396",
+        "page": 300
       }
     ],
     "description": [
@@ -7784,7 +7863,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=491",
+        "page": 310
       }
     ],
     "description": [
@@ -8094,7 +8175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=332",
+        "page": 130
       }
     ],
     "description": [
@@ -8251,7 +8334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=467",
+        "page": 308
       }
     ],
     "description": [
@@ -8417,7 +8502,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=525",
+        "page": 314
       }
     ],
     "description": [
@@ -8574,7 +8661,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=468",
+        "page": 308
       }
     ],
     "description": [
@@ -8731,7 +8820,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=365",
+        "page": 238
       }
     ],
     "description": [
@@ -8852,7 +8943,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=568",
+        "page": 318
       }
     ],
     "description": [
@@ -9005,7 +9098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=445",
+        "page": 304
       }
     ],
     "description": [
@@ -9167,7 +9262,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=366",
+        "page": 238
       }
     ],
     "description": [
@@ -9292,7 +9389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=333",
+        "page": 131
       }
     ],
     "description": [
@@ -9449,7 +9548,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=279",
+        "page": 46
       }
     ],
     "description": [
@@ -9615,7 +9716,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=334"
       }
     ],
     "description": [
@@ -9772,7 +9874,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=335",
+        "page": 133
       }
     ],
     "description": [
@@ -9934,7 +10038,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=280",
+        "page": 50
       }
     ],
     "description": [
@@ -10091,7 +10197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=513",
+        "page": 312
       }
     ],
     "description": [
@@ -10248,7 +10356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=535",
+        "page": 314
       }
     ],
     "description": [
@@ -10397,7 +10507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=336",
+        "page": 134
       }
     ],
     "description": [
@@ -10550,7 +10662,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=593",
+        "page": 320
       }
     ],
     "description": [
@@ -10707,7 +10821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=612",
+        "page": 322
       }
     ],
     "description": [
@@ -10891,7 +11007,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=594",
+        "page": 320
       }
     ],
     "description": [
@@ -11044,7 +11162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=391",
+        "page": 300
       }
     ],
     "description": [
@@ -11201,7 +11321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=582",
+        "page": 320
       }
     ],
     "description": [
@@ -11358,7 +11480,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=376",
+        "page": 242
       }
     ],
     "description": [
@@ -11640,7 +11764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=413",
+        "page": 302
       }
     ],
     "description": [
@@ -11797,7 +11923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=417",
+        "page": 302
       }
     ],
     "description": [
@@ -11950,7 +12078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=502",
+        "page": 312
       }
     ],
     "description": [
@@ -12251,7 +12381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=418",
+        "page": 302
       }
     ],
     "description": [
@@ -12408,7 +12540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=377",
+        "page": 242
       }
     ],
     "description": [
@@ -12537,7 +12671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=452",
+        "page": 306
       }
     ],
     "description": [
@@ -12690,7 +12826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=569",
+        "page": 318
       }
     ],
     "description": [
@@ -12839,7 +12977,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=428",
+        "page": 304
       }
     ],
     "description": [
@@ -12996,7 +13136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=595",
+        "page": 320
       }
     ],
     "description": [
@@ -13149,7 +13291,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=429",
+        "page": 304
       }
     ],
     "description": [
@@ -13306,7 +13450,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=337"
       }
     ],
     "description": [
@@ -13633,7 +13778,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=338",
+        "page": 136
       }
     ],
     "description": [
@@ -13790,7 +13937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=469",
+        "page": 308
       }
     ],
     "description": [
@@ -13947,7 +14096,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=536",
+        "page": 314
       }
     ],
     "description": [
@@ -14235,7 +14386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=281",
+        "page": 54
       }
     ],
     "description": [
@@ -14392,7 +14545,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=613",
+        "page": 322
       }
     ],
     "description": [
@@ -14540,7 +14695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=614",
+        "page": 322
       }
     ],
     "description": [
@@ -14715,7 +14872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=397",
+        "page": 300
       }
     ],
     "description": [
@@ -14872,7 +15031,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=606",
+        "page": 322
       }
     ],
     "description": [
@@ -15052,7 +15213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=589",
+        "page": 320
       }
     ],
     "description": [
@@ -15209,7 +15372,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=537",
+        "page": 314
       }
     ],
     "description": [
@@ -15354,7 +15519,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=446",
+        "page": 304
       }
     ],
     "description": [
@@ -15516,7 +15683,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=447",
+        "page": 304
       }
     ],
     "description": [
@@ -15700,7 +15869,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=590",
+        "page": 320
       }
     ],
     "description": [
@@ -15857,7 +16028,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=405",
+        "page": 300
       }
     ],
     "description": [
@@ -16010,7 +16183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=340",
+        "page": 138
       }
     ],
     "description": [
@@ -16176,7 +16351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=341",
+        "page": 139
       }
     ],
     "description": [
@@ -16502,7 +16679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=282",
+        "page": 58
       }
     ],
     "description": [
@@ -16659,7 +16838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=564",
+        "page": 318
       }
     ],
     "description": [
@@ -16812,7 +16993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=470",
+        "page": 308
       }
     ],
     "description": [
@@ -16969,7 +17152,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=362",
+        "page": 200
       }
     ],
     "description": [
@@ -17246,7 +17431,8 @@
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
       ]
-    }
+    },
+    "supersedes": ["be6fc1d1-02f1-5975-9e3a-d7e38933aad8"]
   },
   {
     "id": "773f0722-2a9d-56e1-a2e3-590a3e65991c",
@@ -17259,7 +17445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=367",
+        "page": 238
       }
     ],
     "description": [
@@ -17398,7 +17586,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=492",
+        "page": 310
       }
     ],
     "description": [
@@ -17551,7 +17741,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=688",
+        "page": 306
       }
     ],
     "description": [
@@ -17678,7 +17870,8 @@
       "skills": ["skill:athletics"],
       "weapons": ["pick"],
       "spells": []
-    }
+    },
+    "supersedes": ["008fa9bf-65af-58c0-8d93-dc9a2038627b"]
   },
   {
     "id": "5e66a72b-43c9-52e0-ba0a-bf5e32fd2557",
@@ -17691,7 +17884,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=461",
+        "page": 308
       }
     ],
     "description": [
@@ -17848,7 +18043,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=448",
+        "page": 304
       }
     ],
     "description": [
@@ -18010,7 +18207,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=378",
+        "page": 242
       }
     ],
     "description": [
@@ -18296,7 +18495,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=526",
+        "page": 314
       }
     ],
     "description": [
@@ -18754,7 +18955,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=342",
+        "page": 140
       }
     ],
     "description": [
@@ -18920,7 +19123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=398",
+        "page": 300
       }
     ],
     "description": [
@@ -19077,7 +19282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=343",
+        "page": 141
       }
     ],
     "description": [
@@ -19230,7 +19437,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=321",
+        "page": 304
       }
     ],
     "description": [
@@ -19374,7 +19583,8 @@
           "spell": "f97e48c5-f8dc-5888-83c8-67ed63b03f23"
         }
       ]
-    }
+    },
+    "supersedes": ["8fc18988-a1f0-571c-b72e-36456a78307c"]
   },
   {
     "id": "0e2cde17-02c1-51b8-85ea-523e566f8877",
@@ -19387,7 +19597,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=368",
+        "page": 239
       }
     ],
     "description": [
@@ -19516,7 +19728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=283",
+        "page": 312
       }
     ],
     "description": [
@@ -19673,7 +19887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=284",
+        "page": 62
       }
     ],
     "description": [
@@ -19826,7 +20042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=344",
+        "page": 142
       }
     ],
     "description": [
@@ -20132,7 +20350,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=555",
+        "page": 316
       }
     ],
     "description": [
@@ -20445,7 +20665,8 @@
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
       ]
-    }
+    },
+    "supersedes": ["33f00132-8b56-5ad5-aee7-9ebe8046d938"]
   },
   {
     "id": "0282217c-e184-5a64-beda-17fd91c139e0",
@@ -20458,7 +20679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=298",
+        "page": 246
       }
     ],
     "description": [
@@ -20740,7 +20963,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=345",
+        "page": 143
       }
     ],
     "description": [
@@ -20905,7 +21130,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=346",
+        "page": 144
       }
     ],
     "description": [
@@ -21079,7 +21306,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=514",
+        "page": 312
       }
     ],
     "description": [
@@ -21248,7 +21477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=379",
+        "page": 243
       }
     ],
     "description": [
@@ -21373,7 +21604,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=515",
+        "page": 312
       }
     ],
     "description": [
@@ -21530,7 +21763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=430",
+        "page": 304
       }
     ],
     "description": [
@@ -21683,7 +21918,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=527",
+        "page": 314
       }
     ],
     "description": [
@@ -21845,7 +22082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=503",
+        "page": 312
       }
     ],
     "description": [
@@ -22011,7 +22250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=493",
+        "page": 310
       }
     ],
     "description": [
@@ -22317,7 +22558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=347",
+        "page": 145
       }
     ],
     "description": [
@@ -22474,7 +22717,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=570",
+        "page": 318
       }
     ],
     "description": [
@@ -22627,7 +22872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=596",
+        "page": 320
       }
     ],
     "description": [
@@ -22941,7 +23188,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=307",
+        "page": 146
       }
     ],
     "description": [
@@ -23098,7 +23347,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=516",
+        "page": 312
       }
     ],
     "description": [
@@ -23251,7 +23502,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=689",
+        "page": 306
       }
     ],
     "description": [
@@ -23564,7 +23817,8 @@
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
       ]
-    }
+    },
+    "supersedes": ["01e4d06d-4f3f-59a0-a7a5-6c7729e02529"]
   },
   {
     "id": "ae6cf0d4-7fac-5a28-9f6f-49a30cadf250",
@@ -23577,7 +23831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=597",
+        "page": 320
       }
     ],
     "description": [
@@ -23734,7 +23990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=538",
+        "page": 314
       }
     ],
     "description": [
@@ -23883,7 +24141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=454",
+        "page": 306
       }
     ],
     "description": [
@@ -24036,7 +24296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=364",
+        "page": 235
       }
     ],
     "description": [
@@ -24484,7 +24746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=539",
+        "page": 314
       }
     ],
     "description": [
@@ -24624,7 +24888,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=285",
+        "page": 66
       }
     ],
     "description": [
@@ -24781,7 +25047,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=472",
+        "page": 308
       }
     ],
     "description": [
@@ -24934,7 +25202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=286",
+        "page": 70
       }
     ],
     "description": [
@@ -25091,7 +25361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=517",
+        "page": 312
       }
     ],
     "description": [
@@ -25268,7 +25540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=583",
+        "page": 320
       }
     ],
     "description": [
@@ -25425,7 +25699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=348",
+        "page": 147
       }
     ],
     "description": [
@@ -25578,7 +25854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=406",
+        "page": 300
       }
     ],
     "description": [
@@ -25897,7 +26175,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=431",
+        "page": 304
       }
     ],
     "description": [
@@ -26203,7 +26483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=556",
+        "page": 316
       }
     ],
     "description": [
@@ -26365,7 +26647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=432",
+        "page": 304
       }
     ],
     "description": [
@@ -26522,7 +26806,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=607",
+        "page": 322
       }
     ],
     "description": [
@@ -26679,7 +26965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=349",
+        "page": 148
       }
     ],
     "description": [
@@ -27002,7 +27290,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=350",
+        "page": 149
       }
     ],
     "description": [
@@ -27168,7 +27458,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=473",
+        "page": 308
       }
     ],
     "description": [
@@ -27321,7 +27613,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=690",
+        "page": 306
       }
     ],
     "description": [
@@ -27465,7 +27759,8 @@
           "spell": "f0b4d595-f619-5a11-973d-a30a7c9523ad"
         }
       ]
-    }
+    },
+    "supersedes": ["b4f41283-d00c-5f22-a86a-ef2d350ce58e"]
   },
   {
     "id": "71b00cda-580b-585d-8c34-f78cf82e65fe",
@@ -27478,7 +27773,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=474",
+        "page": 308
       }
     ],
     "description": [
@@ -27627,7 +27924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=462",
+        "page": 308
       }
     ],
     "description": [
@@ -28221,7 +28520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=449",
+        "page": 304
       }
     ],
     "description": [
@@ -28383,7 +28684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=475",
+        "page": 308
       }
     ],
     "description": [
@@ -28536,7 +28839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=351",
+        "page": 150
       }
     ],
     "description": [
@@ -29325,7 +29630,8 @@
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
       ]
-    }
+    },
+    "supersedes": ["21c485a7-221f-5341-8f8a-411b76ee9b25"]
   },
   {
     "id": "27562021-86bf-5936-b518-07164a37e695",
@@ -29338,7 +29644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=615",
+        "page": 322
       }
     ],
     "description": [
@@ -29486,7 +29794,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=419",
+        "page": 302
       }
     ],
     "description": [
@@ -29643,7 +29953,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=476",
+        "page": 308
       }
     ],
     "description": [
@@ -29800,7 +30112,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=287",
+        "page": 74
       }
     ],
     "description": [
@@ -30105,7 +30419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=691",
+        "page": 306
       }
     ],
     "description": [
@@ -30241,7 +30557,8 @@
           "spell": "efcbeb7d-28bc-5644-abad-cbccad85de79"
         }
       ]
-    }
+    },
+    "supersedes": ["5daeeca6-9bb0-5330-b484-6b6cb4688c1e"]
   },
   {
     "id": "d59185f2-e115-5d9a-9234-6118d92f177c",
@@ -30254,7 +30571,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=386",
+        "page": 247
       }
     ],
     "description": [
@@ -30338,7 +30657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=369",
+        "page": 239
       }
     ],
     "description": [
@@ -30463,7 +30784,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=540",
+        "page": 316
       }
     ],
     "description": [
@@ -30612,7 +30935,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=616",
+        "page": 322
       }
     ],
     "description": [
@@ -30796,7 +31121,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=565"
       }
     ],
     "description": [
@@ -30953,7 +31280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 300,
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=407"
       }
     ],
     "description": [
@@ -31110,7 +31439,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=477",
+        "page": 308
       }
     ],
     "description": [
@@ -31734,7 +32065,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=504",
+        "page": 312
       }
     ],
     "description": [
@@ -32022,7 +32355,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=692",
+        "page": 306
       }
     ],
     "description": [
@@ -32179,7 +32514,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=518",
+        "page": 312
       }
     ],
     "description": [
@@ -32323,7 +32660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=457",
+        "page": 306
       }
     ],
     "description": [
@@ -32472,7 +32811,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=450",
+        "page": 306
       }
     ],
     "description": [
@@ -32638,7 +32979,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=591",
+        "page": 320
       }
     ],
     "description": [
@@ -32795,7 +33138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=557",
+        "page": 316
       }
     ],
     "description": [
@@ -32953,7 +33298,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=528",
+        "page": 314
       }
     ],
     "description": [
@@ -33110,7 +33457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=399",
+        "page": 300
       }
     ],
     "description": [
@@ -33425,7 +33774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=617",
+        "page": 322
       }
     ],
     "description": [
@@ -33730,7 +34081,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=400",
+        "page": 300
       }
     ],
     "description": [
@@ -33883,7 +34236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=519",
+        "page": 312
       }
     ],
     "description": [
@@ -34027,7 +34382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=571",
+        "page": 318
       }
     ],
     "description": [
@@ -34176,7 +34533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=352",
+        "page": 151
       }
     ],
     "description": [
@@ -34333,7 +34692,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=494",
+        "page": 310
       }
     ],
     "description": [
@@ -34486,7 +34847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=541",
+        "page": 316
       }
     ],
     "description": [
@@ -34639,7 +35002,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=542",
+        "page": 316
       }
     ],
     "description": [
@@ -34792,7 +35157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=543",
+        "page": 316
       }
     ],
     "description": [
@@ -35107,7 +35474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=408",
+        "page": 300
       }
     ],
     "description": [
@@ -35568,7 +35937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=598",
+        "page": 320
       }
     ],
     "description": [
@@ -35869,7 +36240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=544",
+        "page": 316
       }
     ],
     "description": [
@@ -36306,7 +36679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=529",
+        "page": 314
       }
     ],
     "description": [
@@ -36459,7 +36834,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=478",
+        "page": 308
       }
     ],
     "description": [
@@ -36616,7 +36993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=288",
+        "page": 78
       }
     ],
     "description": [
@@ -36797,7 +37176,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=458",
+        "page": 306
       }
     ],
     "description": [
@@ -36950,7 +37331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=572",
+        "page": 318
       }
     ],
     "description": [
@@ -37112,7 +37495,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=353"
       }
     ],
     "description": [
@@ -37269,7 +37653,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=354",
+        "page": 153
       }
     ],
     "description": [
@@ -37422,7 +37808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=355",
+        "page": 154
       }
     ],
     "description": [
@@ -37588,7 +37976,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=289",
+        "page": 82
       }
     ],
     "description": [
@@ -37889,7 +38279,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=558",
+        "page": 316
       }
     ],
     "description": [
@@ -38042,7 +38434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=433",
+        "page": 304
       }
     ],
     "description": [
@@ -38339,7 +38733,8 @@
           "spell": "e1992d8c-d0af-53f2-8e46-5c1f89491e03"
         }
       ]
-    }
+    },
+    "supersedes": ["c5cba87d-87ed-5e05-9d75-54623212bc89"]
   },
   {
     "id": "eca75fd0-51a6-5cd1-8711-ba54cbe03130",
@@ -38352,7 +38747,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=573",
+        "page": 318
       }
     ],
     "description": [
@@ -38534,7 +38931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=574",
+        "page": 318
       }
     ],
     "description": [
@@ -38707,7 +39106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=575",
+        "page": 318
       }
     ],
     "description": [
@@ -38884,7 +39285,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=584",
+        "page": 320
       }
     ],
     "description": [
@@ -39037,7 +39440,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=585",
+        "page": 320
       }
     ],
     "description": [
@@ -39194,7 +39599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=356",
+        "page": 155
       }
     ],
     "description": [
@@ -39356,7 +39763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=479",
+        "page": 308
       }
     ],
     "description": [
@@ -39505,7 +39914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=409",
+        "page": 302
       }
     ],
     "description": [
@@ -39658,7 +40069,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=576",
+        "page": 318
       }
     ],
     "description": [
@@ -39807,7 +40220,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=520",
+        "page": 314
       }
     ],
     "description": [
@@ -39955,7 +40370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=599",
+        "page": 320
       }
     ],
     "description": [
@@ -40112,7 +40529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=414",
+        "page": 302
       }
     ],
     "description": [
@@ -40269,7 +40688,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=420",
+        "page": 302
       }
     ],
     "description": [
@@ -40426,7 +40847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=434",
+        "page": 304
       }
     ],
     "description": [
@@ -40583,7 +41006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=290",
+        "page": 86
       }
     ],
     "description": [
@@ -40893,7 +41318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=546",
+        "page": 316
       }
     ],
     "description": [
@@ -41217,7 +41644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=387",
+        "page": 248
       }
     ],
     "description": [
@@ -41441,7 +41870,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=480",
+        "page": 308
       }
     ],
     "description": [
@@ -41738,7 +42169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=521",
+        "page": 314
       }
     ],
     "description": [
@@ -41882,7 +42315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=380",
+        "page": 243
       }
     ],
     "description": [
@@ -41997,7 +42432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=459",
+        "page": 306
       }
     ],
     "description": [
@@ -42146,7 +42583,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=481",
+        "page": 310
       }
     ],
     "description": [
@@ -42303,7 +42742,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=618",
+        "page": 322
       }
     ],
     "description": [
@@ -42478,7 +42919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=693",
+        "page": 306
       }
     ],
     "description": [
@@ -42635,7 +43078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=619",
+        "page": 322
       }
     ],
     "description": [
@@ -42783,7 +43228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=620",
+        "page": 322
       }
     ],
     "description": [
@@ -42940,7 +43387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=357",
+        "page": 156
       }
     ],
     "description": [
@@ -43302,7 +43751,8 @@
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
       ]
-    }
+    },
+    "supersedes": ["19c6abf3-2598-53fd-aaf3-28c9c807e465"]
   },
   {
     "id": "265fd17f-218b-5f67-a6e9-933eeac05b81",
@@ -43315,7 +43765,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=482",
+        "page": 310
       }
     ],
     "description": [
@@ -43472,7 +43924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=577",
+        "page": 318
       }
     ],
     "description": [
@@ -43625,7 +44079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=608",
+        "page": 322
       }
     ],
     "description": [
@@ -43778,7 +44234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=388",
+        "page": 249
       }
     ],
     "description": [
@@ -44051,7 +44509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=291",
+        "page": 90
       }
     ],
     "description": [
@@ -44374,7 +44834,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=559",
+        "page": 316
       }
     ],
     "description": [
@@ -44531,7 +44993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=694",
+        "page": 306
       }
     ],
     "description": [
@@ -44688,7 +45152,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=547",
+        "page": 316
       }
     ],
     "description": [
@@ -44841,7 +45307,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=292",
+        "page": 94
       }
     ],
     "description": [
@@ -44998,7 +45466,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=410",
+        "page": 302
       }
     ],
     "description": [
@@ -45447,7 +45917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=483",
+        "page": 310
       }
     ],
     "description": [
@@ -45740,7 +46212,8 @@
           "spell": "e4628be0-93e0-58ba-adb1-d9e656f43da5"
         }
       ]
-    }
+    },
+    "supersedes": ["4411c9d9-e803-5902-94e2-c8869d87997b"]
   },
   {
     "id": "9e56aea3-b784-5151-bea8-ebd7737d778e",
@@ -45753,7 +46226,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=372",
+        "page": 240
       }
     ],
     "description": [
@@ -45882,7 +46357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=373",
+        "page": 240
       }
     ],
     "description": [
@@ -45999,7 +46476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=600",
+        "page": 320
       }
     ],
     "description": [
@@ -46152,7 +46631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=435",
+        "page": 304
       }
     ],
     "description": [
@@ -46457,7 +46938,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=293",
+        "page": 98
       }
     ],
     "description": [
@@ -46614,7 +47097,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=436",
+        "page": 304
       }
     ],
     "description": [
@@ -46767,7 +47252,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=315",
+        "page": 157
       }
     ],
     "description": [
@@ -46924,7 +47411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=695",
+        "page": 306
       }
     ],
     "description": [
@@ -47082,7 +47571,8 @@
           "spell": "813db347-48b2-5dec-bbda-70e18cbe1719"
         }
       ]
-    }
+    },
+    "supersedes": ["dee607f2-cd70-53a0-ab5e-d547f559e4ca"]
   },
   {
     "id": "9d2c20a7-f8de-52b3-9f6a-24bfc387e14b",
@@ -47095,7 +47585,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=460",
+        "page": 306
       }
     ],
     "description": [
@@ -47244,7 +47736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=411",
+        "page": 302
       }
     ],
     "description": [
@@ -47401,7 +47895,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=437",
+        "page": 304
       }
     ],
     "description": [
@@ -47558,7 +48054,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=438",
+        "page": 304
       }
     ],
     "description": [
@@ -47711,7 +48209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=358",
+        "page": 158
       }
     ],
     "description": [
@@ -47864,7 +48364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=495",
+        "page": 310
       }
     ],
     "description": [
@@ -48021,7 +48523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=496",
+        "page": 310
       }
     ],
     "description": [
@@ -48178,7 +48682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=522",
+        "page": 314
       }
     ],
     "description": [
@@ -48474,7 +48980,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=484",
+        "page": 310
       }
     ],
     "description": [
@@ -48631,7 +49139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=381",
+        "page": 244
       }
     ],
     "description": [
@@ -48926,7 +49436,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=548",
+        "page": 316
       }
     ],
     "description": [
@@ -49075,7 +49587,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=609",
+        "page": 322
       }
     ],
     "description": [
@@ -49228,7 +49742,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=382",
+        "page": 244
       }
     ],
     "description": [
@@ -49357,7 +49873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=523",
+        "page": 314
       }
     ],
     "description": [
@@ -49654,7 +50172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=621",
+        "page": 322
       }
     ],
     "description": [
@@ -49798,7 +50318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=392",
+        "page": 300
       }
     ],
     "description": [
@@ -49955,7 +50477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=383",
+        "page": 244
       }
     ],
     "description": [
@@ -50224,7 +50748,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=505",
+        "page": 312
       }
     ],
     "description": [
@@ -50381,7 +50907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=549",
+        "page": 316
       }
     ],
     "description": [
@@ -50706,7 +51234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=550",
+        "page": 316
       }
     ],
     "description": [
@@ -51020,7 +51550,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=566",
+        "page": 318
       }
     ],
     "description": [
@@ -51164,7 +51696,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=339",
+        "page": 137
       }
     ],
     "description": [
@@ -51321,7 +51855,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=453",
+        "page": 306
       }
     ],
     "description": [
@@ -51627,7 +52163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=455",
+        "page": 306
       }
     ],
     "description": [
@@ -51780,7 +52318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=456",
+        "page": 306
       }
     ],
     "description": [
@@ -51933,7 +52473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=545",
+        "page": 316
       }
     ],
     "description": [
@@ -52082,7 +52624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=370",
+        "page": 239
       }
     ],
     "description": [
@@ -52207,7 +52751,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=371",
+        "page": 240
       }
     ],
     "description": [
@@ -52332,7 +52878,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=363",
+        "page": 235
       }
     ],
     "description": [
@@ -52628,7 +53176,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=524",
+        "page": 314
       }
     ],
     "description": [
@@ -52772,7 +53322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=497",
+        "page": 310
       }
     ],
     "description": [
@@ -52921,7 +53473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=586",
+        "page": 320
       }
     ],
     "description": [
@@ -53078,7 +53632,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=530",
+        "page": 314
       }
     ],
     "description": [
@@ -53231,7 +53787,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=498",
+        "page": 310
       }
     ],
     "description": [
@@ -53537,7 +54095,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=415",
+        "page": 302
       }
     ],
     "description": [
@@ -53681,7 +54241,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=294",
+        "page": 102
       }
     ],
     "description": [
@@ -53838,7 +54400,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=374",
+        "page": 241
       }
     ],
     "description": [
@@ -53963,7 +54527,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=324",
+        "page": 159
       }
     ],
     "description": [
@@ -54107,7 +54673,8 @@
           "spell": "3dcf91db-01f1-596c-96b5-d635c0248044"
         }
       ]
-    }
+    },
+    "supersedes": ["e53bdd02-c04e-5d3e-a111-1ec253530c35"]
   },
   {
     "id": "93812c79-e33a-5bd2-93b8-8264f12228d9",
@@ -54120,7 +54687,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=393",
+        "page": 300
       }
     ],
     "description": [
@@ -54286,7 +54855,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=421",
+        "page": 302
       }
     ],
     "description": [
@@ -54439,7 +55010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=451",
+        "page": 306
       }
     ],
     "description": [
@@ -54605,7 +55178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=317",
+        "page": 160
       }
     ],
     "description": [
@@ -54762,7 +55337,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=560",
+        "page": 316
       }
     ],
     "description": [
@@ -54915,7 +55492,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=412",
+        "page": 302
       }
     ],
     "description": [
@@ -55068,7 +55647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=499",
+        "page": 310
       }
     ],
     "description": [
@@ -55221,7 +55802,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=295",
+        "page": 106
       }
     ],
     "description": [
@@ -55378,7 +55961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=485",
+        "page": 310
       }
     ],
     "description": [
@@ -55527,7 +56112,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=531",
+        "page": 314
       }
     ],
     "description": [
@@ -55837,7 +56424,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=486",
+        "page": 310
       }
     ],
     "description": [
@@ -55990,7 +56579,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=551",
+        "page": 316
       }
     ],
     "description": [
@@ -56139,7 +56730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=532",
+        "page": 314
       }
     ],
     "description": [
@@ -56292,7 +56885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=561",
+        "page": 318
       }
     ],
     "description": [
@@ -56445,7 +57040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=552",
+        "page": 316
       }
     ],
     "description": [
@@ -56594,7 +57191,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=601",
+        "page": 320
       }
     ],
     "description": [
@@ -56747,7 +57346,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=506",
+        "page": 312
       }
     ],
     "description": [
@@ -56904,7 +57505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=696",
+        "page": 306
       }
     ],
     "description": [
@@ -57036,7 +57639,8 @@
           "spell": "d649aded-ca36-5663-ba2c-edc97e35bd6c"
         }
       ]
-    }
+    },
+    "supersedes": ["0ced0da2-b5ac-5fda-ac69-764a6db9c7c9"]
   },
   {
     "id": "957534f6-2677-5733-96d4-7a6ec230f7ee",
@@ -57206,7 +57810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=487",
+        "page": 310
       }
     ],
     "description": [
@@ -57363,7 +57969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=622",
+        "page": 322
       }
     ],
     "description": [
@@ -57534,7 +58142,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=553",
+        "page": 316
       }
     ],
     "description": [
@@ -57679,7 +58289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=422",
+        "page": 302
       }
     ],
     "description": [
@@ -57845,7 +58457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=359",
+        "page": 161
       }
     ],
     "description": [
@@ -58002,7 +58616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=439",
+        "page": 304
       }
     ],
     "description": [
@@ -58460,7 +59076,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=375",
+        "page": 241
       }
     ],
     "description": [
@@ -58585,7 +59203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=384",
+        "page": 245
       }
     ],
     "description": [
@@ -58719,7 +59339,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=385",
+        "page": 245
       }
     ],
     "description": [
@@ -58853,7 +59475,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=389",
+        "page": 250
       }
     ],
     "description": [
@@ -58924,7 +59548,8 @@
       "skills": ["skill:arcana"],
       "weapons": [],
       "spells": []
-    }
+    },
+    "supersedes": ["0acab85f-1ba8-5dae-bfed-a9a64bdfadaf"]
   },
   {
     "id": "154fcd40-a406-5696-8f5d-3198ec010ad2",
@@ -59081,7 +59706,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=562",
+        "page": 318
       }
     ],
     "description": [
@@ -59252,7 +59879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=578",
+        "page": 318
       }
     ],
     "description": [
@@ -59567,7 +60196,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=440",
+        "page": 304
       }
     ],
     "description": [
@@ -59724,7 +60355,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=423",
+        "page": 302
       }
     ],
     "description": [
@@ -60021,7 +60654,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=587",
+        "page": 320
       }
     ],
     "description": [
@@ -60318,7 +60953,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=554",
+        "page": 316
       }
     ],
     "description": [
@@ -60467,7 +61104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=323",
+        "page": 314
       }
     ],
     "description": [
@@ -60611,7 +61250,8 @@
           "spell": "c4f7f267-8526-5dd9-9ff8-2ef5d29ac387"
         }
       ]
-    }
+    },
+    "supersedes": ["e0e10e5b-4c99-52d3-b314-73b9e8b11dbe"]
   },
   {
     "id": "48c12957-8755-58f6-96c8-3098742282bb",
@@ -60781,7 +61421,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=441",
+        "page": 304
       }
     ],
     "description": [
@@ -60925,7 +61567,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=579",
+        "page": 318
       }
     ],
     "description": [
@@ -61074,7 +61718,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=488",
+        "page": 310
       }
     ],
     "description": [
@@ -61231,7 +61877,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=697",
+        "page": 306
       }
     ],
     "description": [
@@ -61388,7 +62036,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=580",
+        "page": 318
       }
     ],
     "description": [
@@ -61546,7 +62196,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=500",
+        "page": 312
       }
     ],
     "description": [
@@ -61703,7 +62355,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=463",
+        "page": 308
       }
     ],
     "description": [
@@ -61876,7 +62530,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=507",
+        "page": 312
       }
     ],
     "description": [
@@ -62033,7 +62689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=424",
+        "page": 302
       }
     ],
     "description": [
@@ -62190,7 +62848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=442",
+        "page": 304
       }
     ],
     "description": [
@@ -62504,7 +63164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=360",
+        "page": 162
       }
     ],
     "description": [
@@ -62661,7 +63323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=508",
+        "page": 312
       }
     ],
     "description": [
@@ -62818,7 +63482,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=489",
+        "page": 310
       }
     ],
     "description": [
@@ -62975,7 +63641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=296",
+        "page": 110
       }
     ],
     "description": [
@@ -63132,7 +63800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=509",
+        "page": 312
       }
     ],
     "description": [
@@ -63285,7 +63955,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=443"
       }
     ],
     "description": [
@@ -63442,7 +64113,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=501",
+        "page": 312
       }
     ],
     "description": [
@@ -63595,7 +64268,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=361",
+        "page": 163
       }
     ],
     "description": [

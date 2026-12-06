@@ -1,0 +1,9 @@
+{
+  "legalCaches": {
+    "loadError": "Could not load the content caches.",
+    "untitled": "Pioneer pack: {pack}",
+    "downloadLabel": "{file}: download from {pack}",
+    "summary": "{title}: {count, plural, one {# file} other {# files}}, {size}",
+    "release": "Foundry release {release}"
+  }
+}

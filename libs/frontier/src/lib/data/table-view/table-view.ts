@@ -1,4 +1,4 @@
-import { hiddenOf, columnsText } from './table-view-columns';
+import { columnsText, visibleOf } from './table-view-columns';
 import { TableViewKey } from './table-view-keys';
 import { sortOf, sortText } from './table-view-sort';
 import { paramText, positiveInt } from './table-view-text';
@@ -8,13 +8,14 @@ import type { TableView, TableViewParams, TableViewQuery, TableViewSchema } from
 export const TYPICAL_VIEW_LENGTH = 200;
 
 /** Params for the parts of `view` that are not the default; a part left out reads back as the default. */
-function entries(view: TableView, schema: TableViewSchema): readonly (readonly [string, string])[] {
+function entries(view: TableView, schema: TableViewSchema): ReadonlyArray<readonly [string, string]> {
   const { columns } = schema;
   const pageSize = view.pageSize === schema.defaultPageSize ? undefined : view.pageSize;
+
   return [
     [TableViewKey.Sort, sortText(view.sort ?? [], columns)],
     [TableViewKey.Facets, view.facets ?? ''],
-    [TableViewKey.Columns, view.hidden === undefined ? '' : columnsText(view.hidden, columns)],
+    [TableViewKey.Columns, view.visible === undefined ? '' : columnsText(view.visible, columns)],
     [TableViewKey.PageSize, pageSize === undefined ? '' : String(pageSize)],
     [TableViewKey.Search, view.search ?? ''],
   ];
@@ -38,11 +39,12 @@ export function decodeTableView(query: TableViewQuery, schema: TableViewSchema):
   const pageSize = positiveInt(paramText(query, TableViewKey.PageSize));
   const search = paramText(query, TableViewKey.Search);
   const facets = paramText(query, TableViewKey.Facets);
-  return {
-    ...(sort.length === 0 ? {} : { sort }),
-    ...(columns === undefined ? {} : { hidden: hiddenOf(columns, schema.columns) }),
-    ...(pageSize === undefined ? {} : { pageSize }),
-    ...(search === undefined ? {} : { search }),
-    ...(facets === undefined ? {} : { facets }),
-  };
+
+  const sorted: TableView = sort.length === 0 ? {} : { sort };
+  const visible = columns === undefined ? undefined : visibleOf(columns, schema.columns);
+  const shown = visible === undefined ? sorted : { ...sorted, visible };
+  const paged = pageSize === undefined ? shown : { ...shown, pageSize };
+  const searched = search === undefined ? paged : { ...paged, search };
+
+  return facets === undefined ? searched : { ...searched, facets };
 }

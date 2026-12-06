@@ -3,17 +3,19 @@ import { describe, expect, test } from 'bun:test';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import { ContentEntry } from './typed-content-entry';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = ContentEntry.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 /** Each issue as `<path> <message key>`, sorted. */
-function found(value: unknown): readonly string[] {
+function found(value: JsonValue): ReadonlyArray<string> {
   return issues(value)
     .map((issue) => `${issue.path.join('.')} ${issue.message.key}`)
     .toSorted();
@@ -21,10 +23,23 @@ function found(value: unknown): readonly string[] {
 
 const PACK = 'player-core';
 const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.parse(slug));
-const prose = (text: string): unknown[] => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+const prose = (text: string): Array<unknown> => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+
+/** The fields every entry carries, before its kind and data. */
+interface Envelope {
+  readonly id: string;
+  readonly pack: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+}
 
 /** The envelope of a Player Core entry, without its kind and data. */
-function entry(slug: string, name: string): object {
+function entry(slug: string, name: string): Envelope {
   return {
     id: idOf(slug),
     pack: PACK,
@@ -62,6 +77,7 @@ const ancientElf = {
   kind: 'heritage',
   data: { ancestry: idOf('ancestry:elf') },
 };
+
 const changeling = { ...entry('heritage:changeling', 'Changeling'), kind: 'heritage', data: {} };
 
 const farmhand = {
@@ -75,7 +91,15 @@ const farmhand = {
   data: { boosts: [['con', 'wis'], FREE] },
 };
 
-const classFeats = (level: number): object => ({
+/** A `ChoiceSet` element for a class feat at `level`. */
+interface ClassFeatChoice {
+  readonly key: string;
+  readonly flag: string;
+  readonly choices: object;
+  readonly predicate: ReadonlyArray<object>;
+}
+
+const classFeats = (level: number): ClassFeatChoice => ({
   key: 'ChoiceSet',
   flag: `class-feat-${level}`,
   choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
@@ -184,9 +208,10 @@ describe('build kinds', () => {
     ]);
   });
 
-  test('a class needs a key attribute', () => {
-    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: [] } })).toStrictEqual([
-      `data.keyAttribute ${ValidationMessage.TooSmall}`,
+  test('a class may leave its key attribute to a class feature, but names each option once', () => {
+    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: [] } })).toStrictEqual([]);
+    expect(found({ ...fighter, data: { ...fighter.data, keyAttribute: ['str', 'str'] } })).toStrictEqual([
+      `data.keyAttribute.1 ${RulesMessage.ListDuplicate}`,
     ]);
   });
 
@@ -251,6 +276,7 @@ describe('build kinds', () => {
 
   test('a philosophy grants no font, domains or spells', () => {
     const philosophy = { ...pharasma, data: { ...pharasma.data, category: 'philosophy' } };
+
     const empty = {
       ...philosophy,
       data: { ...philosophy.data, domains: { primary: [], alternate: [] }, font: [], spells: [] },

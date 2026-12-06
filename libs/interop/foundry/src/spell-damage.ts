@@ -1,11 +1,13 @@
 import { DamageTypeSchema, HeighteningType } from '@pioneer/rules/sdk';
 import type { DamageType } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { fromFoundryFormula } from './foundry-formula';
 import { KindDataGapReason, report } from './kind-data-gaps';
 import type { GapLog } from './kind-data-gaps';
 import { boundedRecord } from './kind-fields';
+import type { Fields } from './translate-choice-reads';
 
 /**
  * A spell's damage parts and heightening from Foundry's records. A part keeps Foundry's record key, lower-cased to a
@@ -28,9 +30,11 @@ const FoundryDamagePart = z.looseObject({
   applyMod: z.boolean().optional(),
   materials: z.array(z.string().max(FIELD_MAX)).max(LIST_MAX).optional(),
 });
+
 type FoundryDamagePart = z.infer<typeof FoundryDamagePart>;
 
 export const FoundryDamage = boundedRecord(FoundryDamagePart);
+
 export type FoundryDamage = z.infer<typeof FoundryDamage>;
 
 /** Foundry's default for a part with no `kinds`. */
@@ -53,8 +57,8 @@ export interface DamagePart {
   readonly formula: string;
   readonly damageType?: DamageType;
   readonly category?: string;
-  readonly kinds: readonly string[];
-  readonly materials?: readonly string[];
+  readonly kinds: ReadonlyArray<string>;
+  readonly materials?: ReadonlyArray<string>;
 }
 
 /** A part's damage type; none when it is untyped. */
@@ -67,7 +71,9 @@ function damageTypeOf(type: string): PartType | undefined {
   if (type === UNTYPED) {
     return {};
   }
+
   const damageType = DamageTypeSchema.safeParse(type);
+
   return damageType.success ? { damageType: damageType.data } : undefined;
 }
 
@@ -82,19 +88,23 @@ function damagePart(
 ): DamagePart | undefined {
   const field = `${damage}.${key}`;
   const damageType = damageTypeOf(part.type);
+
   if (damageType === undefined) {
     report(log, { reason: KindDataGapReason.UnmappedValue, field: `${field}.type`, raw: part.type });
+
     return undefined;
   }
+
   const formula = fromFoundryFormula(part.formula);
   const materials = part.materials ?? [];
+
   return {
     key: partKey(key),
     formula: part.applyMod === true ? `${formula}${SPELLCASTING_MODIFIER}` : formula,
     ...damageType,
-    ...(part.category === null || part.category === undefined ? {} : { category: part.category }),
+    ...present({ category: part.category ?? undefined }),
     kinds: part.kinds ?? DEFAULT_KINDS,
-    ...(materials.length > 0 ? { materials } : {}),
+    ...present({ materials: materials.length > 0 ? materials : undefined }),
   };
 }
 
@@ -104,12 +114,13 @@ export interface PartsField {
 }
 
 /** The spell's damage parts in Foundry's order, each under `field.<key>`. */
-export function damageParts(damage: FoundryDamage, at: PartsField, log: GapLog): DamagePart[] {
+export function damageParts(damage: FoundryDamage, at: PartsField, log: GapLog): Array<DamagePart> {
   return Object.entries(damage).flatMap((entry) => damagePart(entry, at, log) ?? []);
 }
 
 /** What fixed heightening overrides in each damage part, by its key. */
 export const FoundryDamageOverrides = boundedRecord(FoundryDamagePart.partial());
+
 export type FoundryDamageOverrides = z.infer<typeof FoundryDamageOverrides>;
 
 export const FoundryHeightening = z.looseObject({
@@ -119,19 +130,22 @@ export const FoundryHeightening = z.looseObject({
   area: z.number().optional(),
   levels: boundedRecord(z.looseObject({})).optional(),
 });
+
 export type FoundryHeightening = z.infer<typeof FoundryHeightening>;
 
 /** "Heightened (+1)": what each step adds to the parts the spell kept, and feet to the area. */
-function intervalOf(heightening: FoundryHeightening, kept: ReadonlySet<string>): object {
+function intervalOf(heightening: FoundryHeightening, kept: ReadonlySet<string>): Fields {
   const damage = Object.entries(heightening.damage ?? {})
-    .filter(([key]) => kept.has(partKey(key)))
+    .filter(([key, formula]) => formula !== '' && kept.has(partKey(key)))
     .map(([key, formula]) => ({ key: partKey(key), formula: fromFoundryFormula(formula) }));
+
   const area = heightening.area ?? 0;
+
   return {
     type: HeighteningType.Interval,
     interval: heightening.interval,
     damage,
-    ...(area > 0 ? { area } : {}),
+    ...present({ area: area > 0 ? area : undefined }),
   };
 }
 
@@ -147,8 +161,10 @@ function fixedOf(heightening: FoundryHeightening, changesOf: RankChanges): objec
     .toSorted(([left], [right]) => Number(left) - Number(right))
     .flatMap(([rank, changes]) => {
       const mapped = changesOf(changes, `heightening.levels.${rank}`);
+
       return Object.keys(mapped).length === 0 ? [] : [{ rank: Number(rank), ...mapped }];
     });
+
   return ranks.length === 0 ? undefined : { type: HeighteningType.Fixed, ranks };
 }
 
@@ -160,16 +176,19 @@ export interface DamageChanges {
 }
 
 /** Fixed heightening's damage, each part Foundry overrides laid over the spell's own. */
-export function heightenedDamage({ overrides, base, field }: DamageChanges, log: GapLog): DamagePart[] {
+export function heightenedDamage({ overrides, base, field }: DamageChanges, log: GapLog): Array<DamagePart> {
   const merged = { ...base };
+
   for (const [key, override] of Object.entries(overrides)) {
     const part = FoundryDamagePart.safeParse({ ...base[key], ...override });
+
     if (part.success) {
       merged[key] = part.data;
     } else {
       report(log, { reason: KindDataGapReason.InvalidData, field: `${field}.${key}`, raw: override });
     }
   }
+
   return damageParts(merged, { field }, log);
 }
 
@@ -186,14 +205,17 @@ export function heighteningOf({ heightening, kept, changesOf, log }: Heightening
   if (heightening.type === HeighteningType.Interval) {
     return intervalOf(heightening, kept);
   }
+
   if (heightening.type === HeighteningType.Fixed) {
     return fixedOf(heightening, changesOf);
   }
+
   report(log, { reason: KindDataGapReason.UnmappedValue, field: 'heightening', raw: heightening });
+
   return undefined;
 }
 
 /** The keys of the parts `damageParts` kept. */
-export function partKeys(parts: readonly DamagePart[]): ReadonlySet<string> {
+export function partKeys(parts: ReadonlyArray<DamagePart>): ReadonlySet<string> {
   return new Set(parts.map(({ key }) => key));
 }

@@ -1,38 +1,52 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { CharacterPatchField, InventoryItemId, RuneEtchingSchema, runedItemOf } from '@pioneer/character/domain';
+import {
+  CharacterPatchField,
+  InventoryItemId,
+  runeChoices,
+  runedItemOf,
+  RuneEtchingSchema,
+} from '@pioneer/character/domain';
 import type { Character, InventoryItem, ItemEntry, RunedContent, RuneRef } from '@pioneer/character/domain';
 import {
   AsyncButton,
   AsyncForm,
+  Field,
+  FieldError,
   Grid,
+  injectTranslate,
+  InlineEditor,
   InlineField,
+  Label,
   LocaleFormat,
-  Select,
-  SelectField,
   Stack,
   Text,
 } from '@pioneer/frontier';
 import type { InlineEdit, SelectOption } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { ContentId, FundamentalRune, RuneType } from '@pioneer/rules/sdk';
-import { filter, merge } from 'rxjs';
+import { injectTableOptions, PickerRows, provideRulesPropertyKinds, runeChoiceLabel } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { CharacterStore } from '../../../data/character-store';
 import { sheetField } from '../../sheet-field';
+import { ItemRuneStates } from '../item-rune-states/item-rune-states.component';
+import { RuneChoicePicker } from './rune-choice.component';
 import { RuneMove } from './rune-move.component';
 import {
   etchedRunes,
   fundamentalRunesFor,
-  gradeChoices,
   hasPropertyRoom,
+  offerableRuneEntries,
   printedGrade,
   propertyRuneOptions,
+  runeKey,
 } from './rune-options';
-import { describeRuneError, gradeLabel } from './rune-text';
+import { gradeRows, propertyRows, runeColumns, runeOrder, runeRowLabel, runeValue } from './rune-picker';
+import type { RuneRow, RuneWords } from './rune-picker';
+import { describeRuneError, gradeLabel, runeLabel } from './rune-text';
 
 /** No grade etched: the select's value for none, or for what a specific item comes with. */
 const NONE = '';
@@ -48,9 +62,11 @@ const GRADE_LABELS: Readonly<Record<FundamentalRune, string>> = {
 
 /** What the add-a-property-rune form submits. */
 const AddRuneForm = z.object({ rune: ContentId });
+
 interface AddRuneModel {
   readonly rune: string;
 }
+
 const EMPTY_ADD: AddRuneModel = { rune: '' };
 
 /** A fundamental rune the item takes, with its select. */
@@ -58,13 +74,15 @@ interface GradeRow {
   readonly rune: FundamentalRune;
   readonly label: string;
   readonly edit: InlineEdit<string | undefined>;
-  readonly options: readonly SelectOption<string>[];
+  readonly rows: PickerRows<RuneRow>;
 }
 
 /** A property rune etched onto the item, to erase. */
 interface PropertyRow {
   readonly rune: RuneRef;
+  /** The rune's name, with what it was etched for; also what tells it from the same rune etched for another. */
   readonly name: string;
+  readonly key: string;
 }
 
 /**
@@ -78,17 +96,23 @@ interface PropertyRow {
   imports: [
     AsyncButton,
     AsyncForm,
+    Field,
+    FieldError,
     FormField,
     Grid,
     InlineField,
+    ItemRuneStates,
+    Label,
+    Picker,
+    RuneChoicePicker,
     RuneMove,
-    Select,
-    SelectField,
     Stack,
     Text,
     TranslocoPipe,
+    InlineEditor,
   ],
   templateUrl: './item-rune-edits.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ItemRuneEdits {
@@ -102,8 +126,7 @@ export class ItemRuneEdits {
   readonly #store = inject(CharacterStore);
   readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   readonly #item: Signal<InventoryItem | undefined> = computed(() =>
     this.#store.selected()?.document.inventory.items.find((each) => each.id === this.id()),
@@ -113,11 +136,36 @@ export class ItemRuneEdits {
   );
   readonly #entry: Signal<ItemEntry | undefined> = computed(() => {
     const item = this.#item();
+
     return item === undefined ? undefined : this.content().items.get(item.item);
   });
 
   /** Whether the item takes runes at all: a weapon, armour or a shield. */
   protected readonly takesRunes = computed(() => runedItemOf(this.#entry()) !== undefined);
+
+  /** "Fundamental" and "Property", re-read when the language changes or the messages load. */
+  readonly #words: Signal<RuneWords> = computed(() => {
+    this.#messages();
+
+    return {
+      fundamental: this.#i18n.translate('character.sheet.runes.kind.fundamental'),
+      property: this.#i18n.translate('character.sheet.runes.kind.property'),
+    };
+  });
+
+  /** The columns of every rune picker. */
+  readonly #tableOptions = injectTableOptions();
+  protected readonly runeColumns = runeColumns(this.#tableOptions);
+  readonly #order = runeOrder(this.#tableOptions);
+  protected readonly runeValue = runeValue;
+  protected readonly runeLabel = runeRowLabel;
+
+  readonly #gradePickers: Readonly<Record<FundamentalRune, PickerRows<RuneRow>>> = {
+    [FundamentalRune.Potency]: this.#gradePicker(FundamentalRune.Potency),
+    [FundamentalRune.Striking]: this.#gradePicker(FundamentalRune.Striking),
+    [FundamentalRune.Resilient]: this.#gradePicker(FundamentalRune.Resilient),
+    [FundamentalRune.Reinforcing]: this.#gradePicker(FundamentalRune.Reinforcing),
+  };
 
   readonly #grades: Readonly<Record<FundamentalRune, InlineEdit<string | undefined>>> = {
     [FundamentalRune.Potency]: this.#gradeField(FundamentalRune.Potency),
@@ -126,43 +174,60 @@ export class ItemRuneEdits {
     [FundamentalRune.Reinforcing]: this.#gradeField(FundamentalRune.Reinforcing),
   };
 
-  protected readonly gradeRows: Signal<readonly GradeRow[]> = computed(() => {
+  protected readonly gradeRows: Signal<ReadonlyArray<GradeRow>> = computed(() => {
     this.#messages();
     const entry = this.#entry();
+
     return fundamentalRunesFor(entry).map((rune) => ({
       rune,
       label: this.#i18n.translate(GRADE_LABELS[rune], { name: this.name() }),
       edit: this.#grades[rune],
-      options: this.#gradeOptions(rune, entry),
+      rows: this.#gradePickers[rune],
     }));
   });
 
-  protected readonly properties: Signal<readonly PropertyRow[]> = computed(() => {
+  protected readonly properties: Signal<ReadonlyArray<PropertyRow>> = computed(() => {
     const item = this.#item();
     const etched = item === undefined ? [] : etchedRunes(item, this.#entry());
-    return etched.flatMap((rune): PropertyRow[] =>
-      rune.type === RuneType.Property ? [{ rune, name: this.#runeName(rune.rune) }] : [],
+
+    return etched.flatMap((rune): Array<PropertyRow> =>
+      rune.type === RuneType.Property
+        ? [{ rune, name: runeLabel(this.#i18n, this.content(), { rune, grade: undefined }), key: runeKey(rune) }]
+        : [],
     );
   });
 
-  /** The property runes the item can take, while it has room for one. */
-  protected readonly propertyChoices: Signal<readonly SelectOption<ContentId>[]> = computed(() => {
-    const item = this.#item();
-    const entry = this.#entry();
-    if (item === undefined || !hasPropertyRoom(item, entry)) {
-      return [];
-    }
-    return propertyRuneOptions(this.content(), { item, entry }, (left, right) => this.#format.compare(left, right));
-  });
+  /** The property runes the item can etch now (`offerableRuneEntries`), as rows for the picker. */
+  protected readonly propertyPicker = new PickerRows<RuneRow>(
+    computed(() => {
+      const item = this.#item();
+      const entry = this.#entry();
 
-  /** Whether the item could take a property rune, but its potency rune leaves no room. */
+      if (item === undefined) {
+        return [];
+      }
+
+      const entries = offerableRuneEntries(this.content(), { item, entry }, (left, right) =>
+        this.#format.compare(left, right),
+      );
+
+      return propertyRows(entries, this.#words());
+    }),
+    this.#order,
+  );
+
+  /** Whether the item could take a property rune, but its potency rune leaves no room and none takes no slot. */
   protected readonly needsPotency = computed(() => {
     const item = this.#item();
     const entry = this.#entry();
-    if (item === undefined || hasPropertyRoom(item, entry)) {
+
+    if (item === undefined || hasPropertyRoom(item, entry, this.content().runes)) {
       return false;
     }
-    return propertyRuneOptions(this.content(), { item, entry }, () => 0).length > 0;
+
+    const offered = offerableRuneEntries(this.content(), { item, entry }, () => 0);
+
+    return offered.length === 0 && propertyRuneOptions(this.content(), { item, entry }, () => 0).length > 0;
   });
 
   protected readonly model = signal<AddRuneModel>(EMPTY_ADD);
@@ -170,14 +235,27 @@ export class ItemRuneEdits {
     validateStandardSchema(path, AddRuneForm);
   });
 
+  /** What the rune to etch is made for, when it asks. */
+  protected readonly choice = signal<string | undefined>(undefined);
+
+  /** What the chosen rune can be made for, as a select offers it; none for a rune that takes no choice. */
+  protected readonly choiceOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
+    this.#messages();
+    const rune = ContentId.safeParse(this.model().rune);
+    const entry = rune.success ? this.content().runes.get(rune.data) : undefined;
+
+    return entry === undefined
+      ? []
+      : runeChoices(entry).map((choice) => ({ value: choice, label: runeChoiceLabel(this.#i18n, choice) }));
+  });
+
   protected readonly add = async (value: AddRuneModel): Promise<void> => {
     const { rune } = AddRuneForm.parse(value);
-    await this.#store.patch({
-      field: CharacterPatchField.EtchRune,
-      id: this.id(),
-      rune: { type: RuneType.Property, rune },
-    });
+    const choice = this.choiceOptions().length === 0 ? undefined : this.choice();
+    const etching = RuneEtchingSchema.parse({ type: RuneType.Property, rune, choice });
+    await this.#store.patch({ field: CharacterPatchField.EtchRune, id: this.id(), rune: etching });
     this.model.set(EMPTY_ADD);
+    this.choice.set(undefined);
   };
 
   protected readonly erase =
@@ -185,24 +263,20 @@ export class ItemRuneEdits {
     async () =>
       this.#store.patch({ field: CharacterPatchField.EraseRune, id: this.id(), rune });
 
-  protected readonly describeError = (error: unknown): string => describeRuneError(this.#i18n, error);
-
-  /** A property rune's name, or that no loaded content has it. */
-  #runeName(id: ContentId): string {
-    return this.content().runes.get(id)?.name ?? this.#i18n.translate('character.sheet.runes.unknownRune');
-  }
+  protected readonly describeError = (error: Error): string => describeRuneError(this.#i18n, error);
 
   /** A fundamental rune's select: its grade etched, or none (a specific item's: as it comes). */
   #gradeField(rune: FundamentalRune): InlineEdit<string | undefined> {
     return sheetField<string | undefined>(this.#holder, {
       read: () => {
         const grade = this.#item()?.runes?.[rune];
+
         return grade === undefined ? NONE : String(grade);
       },
       empty: NONE,
       schema: GradeDraft,
       save: async (value) => this.#saveGrade(rune, GradeDraft.parse(value ?? NONE)),
-      format: (value) => this.#gradeOptions(rune, this.#entry()).find((option) => option.value === value)?.label ?? '',
+      format: (value) => this.#gradePickers[rune].all().find((row) => row.value === value)?.label ?? '',
     });
   }
 
@@ -211,8 +285,10 @@ export class ItemRuneEdits {
     if (value !== NONE) {
       const etching = RuneEtchingSchema.parse({ type: RuneType.Fundamental, rune, grade: Number(value) });
       await this.#store.patch({ field: CharacterPatchField.EtchRune, id: this.id(), rune: etching });
+
       return;
     }
+
     if (this.#item()?.runes?.[rune] !== undefined) {
       await this.#store.patch({
         field: CharacterPatchField.EraseRune,
@@ -222,19 +298,25 @@ export class ItemRuneEdits {
     }
   }
 
-  /** None, or a specific item's grade as it comes, then each grade that can be etched. */
-  #gradeOptions(rune: FundamentalRune, entry: ItemEntry | undefined): readonly SelectOption<string>[] {
-    const printed = printedGrade(rune, entry);
-    const none =
-      printed === undefined
-        ? this.#i18n.translate('character.sheet.runes.none')
-        : this.#i18n.translate('character.sheet.runes.asMade', { grade: gradeLabel(this.#i18n, rune, printed) });
-    return [
-      { value: NONE, label: none },
-      ...gradeChoices(rune, entry).map((grade) => ({
-        value: String(grade),
-        label: gradeLabel(this.#i18n, rune, grade),
-      })),
-    ];
+  /** The rows of `rune`'s picker: none, or a specific item's grade as it comes, then each grade that can be etched. */
+  #gradePicker(rune: FundamentalRune): PickerRows<RuneRow> {
+    const all = computed((): ReadonlyArray<RuneRow> => {
+      this.#messages();
+      const entry = this.#entry();
+      const printed = printedGrade(rune, entry);
+
+      const none =
+        printed === undefined
+          ? this.#i18n.translate('character.sheet.runes.none')
+          : this.#i18n.translate('character.sheet.runes.asMade', { grade: gradeLabel(this.#i18n, rune, printed) });
+
+      return gradeRows(
+        this.content(),
+        { rune, entry, none: { value: NONE, label: none }, words: this.#words() },
+        this.#i18n,
+      );
+    });
+
+    return new PickerRows(all, this.#order);
   }
 }

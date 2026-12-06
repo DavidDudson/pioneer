@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 301,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4086"
       }
     ],
     "description": [
@@ -203,7 +205,35 @@
             "type": "check",
             "statistic": "save:reflex",
             "dc": 18,
-            "options": ["inflicts:off-guard", "inflicts:immobilized"]
+            "options": ["inflicts:off-guard", "inflicts:immobilized"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected, and the manacles vanish."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The manacles strike the target's legs but fail to latch properly. The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the start of your next turn, at which point the manacles vanish."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The manacles lock on the target's legs. The target takes a –15-foot circumstance penalty to its Speeds for 1 minute, or until it Escapes or is freed by someone using Pick a Lock, after which the manacles vanish."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -351,7 +381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 302,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4087"
       }
     ],
     "description": [
@@ -507,7 +539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 302,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4088"
       }
     ],
     "description": [
@@ -660,7 +694,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 302,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4089"
       }
     ],
     "description": [
@@ -1043,7 +1079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4104"
       }
     ],
     "description": [
@@ -1201,7 +1239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4105"
       }
     ],
     "description": [
@@ -1356,7 +1396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 303,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4090"
       }
     ],
     "description": [
@@ -1569,7 +1611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 305,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4099"
       }
     ],
     "description": [
@@ -1777,7 +1821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 303,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4091"
       }
     ],
     "description": [
@@ -1945,7 +1991,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4101"
       }
     ],
     "description": [
@@ -2069,7 +2117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 306,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4100"
       }
     ],
     "description": [
@@ -2214,7 +2264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 303,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4092"
       }
     ],
     "description": [
@@ -2563,7 +2615,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 304,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4093"
       }
     ],
     "description": [
@@ -2628,7 +2682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 304,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4094"
       }
     ],
     "description": [
@@ -2767,7 +2823,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 304,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4095"
       }
     ],
     "description": [
@@ -2937,7 +2995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4106"
       }
     ],
     "description": [
@@ -3032,7 +3092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4107"
       }
     ],
     "description": [
@@ -3237,7 +3299,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 308,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4108"
       }
     ],
     "description": [
@@ -3471,7 +3535,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 304,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4097"
       }
     ],
     "description": [
@@ -3677,7 +3743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "season-of-ghosts"
+        "book": "season-of-ghosts",
+        "page": 305,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4098"
       }
     ],
     "description": [

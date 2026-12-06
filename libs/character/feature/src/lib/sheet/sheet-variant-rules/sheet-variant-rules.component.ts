@@ -1,8 +1,19 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideDices } from '@lucide/angular';
 import type { CharacterVariantRules, VariantRuleOption } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, EmptyState, List, Message, Skeleton, Stack } from '@pioneer/frontier';
+import {
+  Alert,
+  AsyncData,
+  AsyncPending,
+  AsyncRegion,
+  EmptyState,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  List,
+  Skeleton,
+  Stack,
+} from '@pioneer/frontier';
+import { Dices } from 'lucide';
 
 import { CharacterVariantStore } from '../../data/character-variant-store';
 import { SheetVariantRuleRow } from './sheet-variant-rule-row.component';
@@ -17,7 +28,7 @@ interface VariantRuleLine {
 }
 
 /** Every variant rule the character can use, in name order, each with whether it is on. */
-function variantRuleLines(rules: CharacterVariantRules): readonly VariantRuleLine[] {
+function variantRuleLines(rules: CharacterVariantRules): ReadonlyArray<VariantRuleLine> {
   return [
     ...rules.enabled.map((rule): VariantRuleLine => ({ rule, on: true })),
     ...rules.available.map((rule): VariantRuleLine => ({ rule, on: false })),
@@ -39,8 +50,10 @@ function variantRuleLines(rules: CharacterVariantRules): readonly VariantRuleLin
     AsyncPending,
     AsyncRegion,
     EmptyState,
+    EmptyStateMedia,
+    EmptyStateTitle,
     List,
-    Message,
+    Alert,
     SheetVariantRuleRow,
     Skeleton,
     Stack,
@@ -53,7 +66,7 @@ export class SheetVariantRules {
   protected readonly store = inject(CharacterVariantStore);
 
   protected readonly placeholders = PLACEHOLDERS;
-  protected readonly emptyIcon = LucideDices;
+  protected readonly emptyIcon = Dices;
 
   protected readonly linesOf = variantRuleLines;
 }

@@ -3,12 +3,13 @@ import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { cutTo } from '../../testing/test-packs';
 import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'spellcasting');
 
 /** Player Core with its spells, for the spell pickers. */
 const SPELL_PACKS = cutTo(SPELL_CONTENT_KINDS);
@@ -22,7 +23,7 @@ function playerCore2(slug: string): string {
 }
 
 /** Merisiel as a bard of `level`, with `choices` picked besides. */
-function bard(level: number, choices: Readonly<Record<string, string>> = {}): object {
+function bard(level: number, choices: Readonly<Record<string, string>> = {}): JsonObject {
   return {
     ...MERISIEL,
     level,
@@ -39,13 +40,13 @@ async function pickersOf(root: HTMLElement): Promise<HTMLElement> {
   return vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-sheet-prepared-spells')));
 }
 
-function headingsIn(pickers: HTMLElement): string[] {
+function headingsIn(pickers: HTMLElement): Array<string> {
   return [...pickers.querySelectorAll('fr-heading')].map((heading) => textOf(heading));
 }
 
 /** The labels of the inline pickers within `root`. */
-function pickerLabels(root: HTMLElement): string[] {
-  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('fr-text'))));
+function pickerLabels(root: HTMLElement): Array<string> {
+  return [...root.querySelectorAll('fr-inline-field')].map((field) => textOf(present(field.querySelector('label'))));
 }
 
 describe('CharacterSheetPage spell repertoire', () => {
@@ -94,13 +95,39 @@ describe('CharacterSheetPage spell repertoire', () => {
   });
 });
 
-/** The labelled fields of each spell detailed under `root` as "Term: value", in order. */
-function detailsIn(root: HTMLElement): string[][] {
-  return [...root.querySelectorAll('pio-spell-details')].map((details) =>
-    [...details.querySelectorAll('fr-description-item')].map((row) =>
-      [...row.querySelectorAll('[role=term], [role=definition]')].map((part) => textOf(part)).join(': '),
-    ),
+/** The name of a spell row, which is where a keyboard reaches its summary. */
+function nameOf(row: Element): HTMLElement {
+  return present(row.querySelector<HTMLElement>('fr-hover-card [tabindex="0"], fr-hover-card a'));
+}
+
+/** The spell rows of Soothe under `list`. */
+function soothes(list: HTMLElement): Array<Element> {
+  return [...list.querySelectorAll('pio-spell-row')].filter((row) => textOf(nameOf(row)).startsWith('Soothe'));
+}
+
+/** The rank line of each given spell row, as its second row words it. */
+function ranksIn(rows: ReadonlyArray<Element>): Array<string> {
+  return rows.map((row) =>
+    textOf(present([...row.querySelectorAll('fr-text')].find((text) => text.closest('fr-hover-card') === null))),
   );
+}
+
+/** The labelled fields of the summary a spell row shows on focus, as "Term: value", closed again after. */
+async function summaryOf(row: Element): Promise<Array<string>> {
+  const name = nameOf(row);
+  name.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  const card = await vi.waitFor(() => present(document.querySelector<HTMLElement>('[role="tooltip"]')));
+
+  const fields = [...card.querySelectorAll('fr-description-item')].map((item) =>
+    [...item.querySelectorAll('[role=term], [role=definition]')].map((part) => textOf(part)).join(': '),
+  );
+
+  name.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+  await vi.waitFor(() => {
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
+  });
+
+  return fields;
 }
 
 describe('CharacterSheetPage spell details', () => {
@@ -108,29 +135,38 @@ describe('CharacterSheetPage spell details', () => {
     await prebuildServerStateTesting();
   }, PREBUILD_TIMEOUT);
 
-  it('details a repertoire spell under its picker at the rank it is cast', async () => {
+  it('lists a repertoire spell in the spell list at the rank it is cast, and summarises it on focus', async () => {
     const choices = { 'repertoire:bard:1:0': SOOTHE, 'signature:bard:1': SOOTHE };
     const { root } = await openSheet(bard(3, choices), { packs: SPELL_PACKS });
-    const pickers = await pickersOf(root);
+    const list = await vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-spell-row-list')));
 
     const soothe = ['Range: 30 feet', 'Targets: 1 willing creature', 'Duration: 1 minute'];
 
     await vi.waitFor(() => {
-      expect(detailsIn(pickers)).toStrictEqual([
-        [...soothe.slice(0, 2), 'Effect: 1d10+4 healing', soothe[2]],
-        [...soothe.slice(0, 2), 'Effect: 2d10+8 healing', soothe[2]],
-      ]);
+      expect(ranksIn(soothes(list))).toStrictEqual(['1st rank', '2nd rank']);
     });
+    const [first, second] = soothes(list);
+    await expect(summaryOf(present(first))).resolves.toStrictEqual([
+      ...soothe.slice(0, 2),
+      'Effect: 1d10+4 healing',
+      soothe[2],
+    ]);
+    await expect(summaryOf(present(second))).resolves.toStrictEqual([
+      ...soothe.slice(0, 2),
+      'Effect: 2d10+8 healing',
+      soothe[2],
+    ]);
   });
 });
 
 /** Merisiel as a demonic sorcerer of `level`. */
-function demonicSorcerer(level: number): object {
+function demonicSorcerer(level: number): JsonObject {
   const choices = {
     ...MERISIEL.build.choices,
     class: playerCore2('class:sorcerer'),
     [`${playerCore2('class-feature:bloodline')}:0`]: playerCore2('class-feature:bloodline-demonic'),
   };
+
   return { ...MERISIEL, level, build: { choices, spellAccess: [] } };
 }
 
@@ -161,6 +197,7 @@ describe('CharacterSheetPage repertoire swaps', () => {
   // A refused swap's reason shows as every server refusal does (character-sheet-page.component.spec.ts).
   it("reads a character that has swapped a repertoire spell this level, keeping the swapped spell's picker", async () => {
     const choices = { 'repertoire:bard:1:0': SOOTHE };
+
     const swapped = {
       ...bard(5, choices),
       build: {
@@ -169,6 +206,7 @@ describe('CharacterSheetPage repertoire swaps', () => {
         repertoireSwaps: [{ level: 5, slot: 'repertoire:bard:1:0' }],
       },
     };
+
     const { root } = await openSheet(swapped, { packs: SPELL_PACKS });
     const pickers = await pickersOf(root);
 

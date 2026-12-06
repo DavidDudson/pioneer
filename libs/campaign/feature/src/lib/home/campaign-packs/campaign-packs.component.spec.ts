@@ -3,7 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { frontierMessages, Select } from '@pioneer/frontier';
+import { frontierMessages } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -19,6 +20,7 @@ const gmMember = {
   role: 'gm',
   joinedAt: '2026-10-10T10:00:00.000Z',
 };
+
 const campaign = {
   id,
   version: 1,
@@ -36,6 +38,7 @@ const core = {
   requiredBy: [],
   removable: false,
 };
+
 const feats = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e02',
   title: 'Amiri’s Feats',
@@ -44,6 +47,7 @@ const feats = {
   requiredBy: [],
   removable: true,
 };
+
 const spells = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e03',
   title: 'Amiri’s Spells',
@@ -52,6 +56,7 @@ const spells = {
   requiredBy: ['Amiri’s Feats'],
   removable: false,
 };
+
 const items = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e04',
   title: 'Amiri’s Items',
@@ -59,6 +64,7 @@ const items = {
   official: false,
   private: false,
 };
+
 const secret = {
   packId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e05',
   title: 'Amiri’s Secrets',
@@ -69,19 +75,20 @@ const secret = {
 
 interface PacksJson {
   readonly manageable: boolean;
-  readonly enabled: readonly object[];
-  readonly candidates: readonly object[];
+  readonly enabled: ReadonlyArray<object>;
+  readonly candidates: ReadonlyArray<object>;
 }
 
 function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
@@ -107,16 +114,27 @@ async function open(packs: PacksJson): Promise<RouterTestingHarness> {
   await vi.waitFor(() => {
     expect(root.textContent).toContain('Player Core');
   });
+
   return harness;
 }
 
 /** The pack picker's control. */
-function picker(harness: RouterTestingHarness): Select<string> {
+function picker(harness: RouterTestingHarness): Picker<string, object> {
   const host = harness.fixture.debugElement.query(By.css('pio-campaign-pack-picker'));
-  return host.query(By.directive(Select)).componentInstance as Select<string>;
+
+  // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+  return host.query(By.directive(Picker)).componentInstance as Picker<string, object>;
 }
 
-/** Picks `packId` in the picker, the way choosing it from the overlay listbox would. */
+/** The label of the first pack the picker offers. */
+function labelOf(harness: RouterTestingHarness): string | undefined {
+  const control = picker(harness);
+  const [first] = control.rows();
+
+  return first === undefined ? undefined : control.rowLabel()(first);
+}
+
+/** Picks `packId` in the picker, as pressing its row would. */
 function pick(harness: RouterTestingHarness, packId: string): void {
   picker(harness).value.set(packId);
   harness.detectChanges();
@@ -161,8 +179,8 @@ describe('CampaignPacksPanel', () => {
     });
     expect(
       picker(harness)
-        .options()
-        .map((option) => option.value),
+        .rows()
+        .map((row) => picker(harness).rowValue()(row)),
     ).toStrictEqual([secret.packId]);
     expect(picker(harness).value()).toBe('');
   });
@@ -171,7 +189,7 @@ describe('CampaignPacksPanel', () => {
     const harness = await open({ manageable: true, enabled: [core], candidates: [secret] });
     const http = TestBed.inject(HttpTestingController);
     const root = present(harness.routeNativeElement);
-    expect(picker(harness).options()[0]?.label).toBe('Amiri’s Secrets (private)');
+    expect(labelOf(harness)).toBe('Amiri’s Secrets (private)');
 
     pick(harness, secret.packId);
     present(buttons(root, 'Enable pack')[0]).click();
@@ -215,8 +233,8 @@ describe('CampaignPacksPanel', () => {
     expect(root.ownerDocument.activeElement).toBe(button);
     expect(
       picker(harness)
-        .options()
-        .map((option) => option.value),
+        .rows()
+        .map((row) => picker(harness).rowValue()(row)),
     ).toStrictEqual([feats.packId]);
   });
 

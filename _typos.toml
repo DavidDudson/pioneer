@@ -4,9 +4,14 @@ extend-exclude = [
   "bun.lock",
   "apps/api/migrations/meta/**",
   "libs/frontier/src/styles/primitives.color.css",
+  "libs/frontier/src/styles/signal.color.css",
   "libs/legal/feature/src/lib/legal-page/orc-attribution.ts",
   # The import backlog: Foundry's raw JSON, kept as Foundry wrote it (ADR-0031).
   "content/import/*.json",
+  # Vendored agent skills (skills-lock.json), kept as published.
+  ".agents/**",
+  # German terms beside their English source (translator glossary).
+  "docs/translation-glossary.md",
 ]
 
 [default]
@@ -14,6 +19,10 @@ extend-exclude = [
 extend-ignore-re = [
   "Compendium\\.pf2e\\.[a-z0-9-]+\\.Item\\.[A-Za-z0-9]{16}",
   "JournalEntryPage\\.[A-Za-z0-9]{16}",
+  # Foundry actor ids in a creature's `foundry` external id (Monster Core).
+  "Compendium\\.pf2e\\.[a-z0-9-]+\\.Actor\\.[A-Za-z0-9]{16}",
+  # Foundry's 16-character embedded item ids in the backlog.
+  "\"_id\": \"[A-Za-z0-9]{16}\"",
   # Foundry's 16-character rule and note keys.
   "\"key\": \"[a-z0-9]{16}\"",
   # ICU ordinal suffixes in messages: `{rank, selectordinal, one {#st} two {#nd} ...}`.
@@ -22,11 +31,26 @@ extend-ignore-re = [
   "TOLL-teh",
   # A typo in Foundry's Rage of Elements text, kept as imported.
   "difficult terrain fo your enemies",
+  # A typo in Foundry's Player Core text (Sneak), kept as imported.
+  "you suceeded against",
   # Foundry journal page ids inside compendium UUIDs.
   "JournalEntryPage\\.[A-Za-z0-9]{16}",
   # Names and terms: Ded Moroz-style fey patrons (Dark Archive), a ba-sadhak (Impossible Lands).
   "Ded (Bolota|Bereza)",
+  # Misspellings in the names Archives of Nethys lists, kept as AoN spells them so the URL table matches.
+  "Elemental Subsitution",
+  "Extendible Pincer",
+  "Camoflage Coat",
+  "Other Encounter Abilties",
+  "Exemplar Resilency",
   "ba-sadhak",
+  # Rin, a character in Season of Ghosts (AoN's index lists the name).
+  "\"name\": \"Rin\"",
+  # A French term in a creature name (NPC Core): Idée Fixe.
+  "Idée Fixe",
+  # Tian Xia creatures (Tian Xia World Guide): the aso berang, and the Korean bul-gae.
+  "\\b[Aa]so[ -][Bb]erangs?\\b",
+  "[Bb]ul-[Gg]ae",
   # The ordinal suffixes in the staff matcher's rank label pattern.
   "\\(\\?:st\\|nd\\|rd\\|th\\)",
 ]
@@ -34,14 +58,23 @@ extend-ignore-re = [
 [default.extend-words]
 # Pathfinder terms and deliberate spellings.
 leshy = "leshy"
+# Vyre, a place in Curtain Call (`terrain:vyre`).
+vyre = "vyre"
 # Deity names (Divine Mysteries).
 brigh = "brigh"
 nin = "nin"
+# Thievery skill key in a legacy feat prerequisite predicate: `skill:thi:rank:0` (Advanced Player's Guide).
+thi = "thi"
 sherif = "sherif"
 # Slugs drop apostrophes: `feat:youre-next` is You're Next.
 youre = "youre"
 # Slug: `feat:complete-the-heros-journey` is Complete the Hero's Journey.
 heros = "heros"
+# Creature names: Rin (Season of Ghosts), Sie Goluo (Mwangi Expanse), ittan-momen (Dark Archive), Astral Spindel (Howl of the Wild).
+rin = "rin"
+sie = "sie"
+momen = "momen"
+spindel = "spindel"
 # Verex's Ruin, a cursed weapon (War of Immortals).
 verex = "verex"
 # Slug: `option:against-poison-disease-onself` is Foundry's own spelling of a rule option (Rage of Elements).
@@ -52,6 +85,7 @@ overlayed = "overlayed"
 
 # Paizo's own misspellings, kept as imported (ADR-0031); scoped to JSON so code still gets checked.
 [type.json.extend-words]
+hinderance = "hinderance"
 succed = "succed"
 entitys = "entitys"
 lifes = "lifes"
@@ -66,5 +100,37 @@ ranage = "ranage"
 resilence = "resilence"
 modifer = "modifer"
 sucess = "sucess"
+# Paizo's misspelling in a creature ability, kept as imported.
+witha = "witha"
 # A slug and its predicate in Foundry data: `bowl-ower-and-stomp` (Battlecry).
 ower = "ower"
+# Paizo's misspelling in a Monster Core creature ability (Familiar Shadow).
+famliar = "famliar"
+# Missing "ff"/"fi"/"fl" ligature letters and other misspellings in Monster Core 2 text, kept as imported.
+efect = "efect"
+efects = "efects"
+frst = "frst"
+specifc = "specifc"
+quetion = "quetion"
+refect = "refect"
+refects = "refects"
+refected = "refected"
+fnd = "fnd"
+diferent = "diferent"
+modifers = "modifers"
+defned = "defned"
+conficts = "conficts"
+confict = "confict"
+scientifc = "scientifc"
+offcers = "offcers"
+fre = "fre"
+felds = "felds"
+feld = "feld"
+ect = "ect"
+diffcult = "diffcult"
+coersion = "coersion"
+carniverous = "carniverous"
+alls = "alls"
+afects = "afects"
+afect = "afect"
+regneration = "regneration"

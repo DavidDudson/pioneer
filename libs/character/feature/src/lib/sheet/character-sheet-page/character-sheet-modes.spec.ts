@@ -26,38 +26,38 @@ describe('CharacterSheetPage modes', () => {
     });
     expect(textOf(root.querySelector('pio-sheet-save-status'))).toBe('All changes saved');
     await vi.waitFor(() => {
-      expect(root.querySelectorAll('pio-vitals fr-surface pio-statistics')).toHaveLength(6);
+      expect(root.querySelectorAll('pio-vitals fr-surface pio-statistics')).toHaveLength(2);
     });
 
     await openTab(root, 'Downtime', 'Rest and preparations');
     expect(textOf(root.querySelector('h1'))).toBe('Merisiel');
-    expect(root.querySelectorAll('pio-vitals fr-surface pio-statistics')).toHaveLength(6);
+    expect(root.querySelectorAll('pio-vitals fr-surface pio-statistics')).toHaveLength(2);
   });
 
-  it('shows AC, saves and Perception in the vitals with their ranks, and what sets AC', async () => {
+  it('shows AC and the Speeds as blocks of their own, and the saves with their rank', async () => {
     const { root } = await openSheet();
     const vitalsOf = (): HTMLElement => present(root.querySelector('pio-vitals'));
 
     await vi.waitFor(() => {
-      expect([...vitalsOf().querySelectorAll('summary')].map((summary) => textOf(summary))).toStrictEqual([
-        'Armor Class 12',
-        'Fortitude +1',
-        'Reflex +2',
-        'Will +1',
-        'Perception +1',
-      ]);
+      const speeds = present(root.querySelector('pio-sheet-speed-block'));
+      expect(textOf(speeds)).toMatch(/Walk\s*30 ft/u);
     });
-    expect([...vitalsOf().querySelectorAll('pio-proficiency-rank')].map((rank) => textOf(rank))).toStrictEqual(
-      Array.from({ length: 6 }, () => 'UUntrained'),
-    );
-    expect(vitalsOf().textContent).toContain('Unarmored');
-    const ac = present(vitalsOf().querySelector('pio-breakdown'));
-    expect(ac.textContent).toContain('Base 12');
+    const ac = present(root.querySelector('pio-sheet-armor-class pio-armor-class'));
+    expect(textOf(ac)).toContain('Armor Class');
+    expect(textOf(ac)).toContain('12');
+    expect(vitalsOf().textContent).not.toContain('Armor Class');
+
+    // The three saves' ranks: not the empty ones the rows inside the tiles hold for a skill's, nor Speed's, and the class DC has none while the character has no class.
+    const tileRanks = [...vitalsOf().querySelectorAll('pio-proficiency-rank')]
+      .filter((rank) => rank.closest('summary') === null)
+      .filter((rank) => textOf(rank) !== '');
+
+    expect(tileRanks.map((rank) => textOf(rank))).toStrictEqual(Array.from({ length: 3 }, () => 'UUntrained'));
   });
 
   it('switches between the four tabs, each its own address, marking the open one', async () => {
     const { root } = await openSheet();
-    const nav = present(root.querySelector('nav[aria-label="Sheet mode"]'));
+    const nav = present(root.querySelector('fr-tab-list[aria-label="Sheet mode"]'));
     const links = [...nav.querySelectorAll('a')];
 
     expect(links.map((link) => link.textContent.trim())).toStrictEqual([
@@ -68,8 +68,8 @@ describe('CharacterSheetPage modes', () => {
     ]);
     expect(links.map((link) => link.hasAttribute('aria-current'))).toStrictEqual([true, false, false, false]);
 
-    await openTab(root, 'Encounter', 'Defences');
-    expect(TestBed.inject(Router).url).toBe(`/characters/${id}/encounter`);
+    await openTab(root, 'Encounter', 'Strikes');
+    expect(TestBed.inject(Router).url).toBe(`/characters/${id}/encounter/strikes`);
     expect(links.map((link) => link.hasAttribute('aria-current'))).toStrictEqual([false, true, false, false]);
   });
 
@@ -81,12 +81,12 @@ describe('CharacterSheetPage modes', () => {
     });
     await vi.waitFor(async () => {
       await settle();
-      expect(TestBed.inject(Router).url).toBe(`/characters/${id}/exploration`);
+      expect(TestBed.inject(Router).url).toBe(`/characters/${id}/exploration/roleplay`);
       expect(regionsOf(root)[0]?.[0]).toBe('Appearance and personality');
     });
   });
 
-  it('opens Plan at its own address when no tab is remembered, or the tab could not be read', async () => {
+  it('opens Exploration at its own address when no tab is remembered, or the tab could not be read', async () => {
     await openSheet(MERISIEL, { tab: NO_TAB });
 
     await vi.waitFor(() => {
@@ -96,7 +96,7 @@ describe('CharacterSheetPage modes', () => {
     });
     await vi.waitFor(() => {
       render();
-      expect(TestBed.inject(Router).url).toBe(`/characters/${id}/plan`);
+      expect(TestBed.inject(Router).url).toBe(`/characters/${id}/exploration/roleplay`);
     });
   });
 
@@ -109,7 +109,7 @@ describe('CharacterSheetPage modes', () => {
     await settle();
     http.expectNone({ method: 'PATCH', url: SHEET_MODE_URL });
 
-    await openTab(root, 'Encounter', 'Defences');
+    await openTab(root, 'Encounter', 'Strikes');
 
     const request = await vi.waitFor(() => http.expectOne({ method: 'PATCH', url: SHEET_MODE_URL }));
     expect(request.request.body).toStrictEqual({ mode: SheetMode.Encounter });
@@ -123,6 +123,7 @@ describe('CharacterSheetPage modes', () => {
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
     );
+
     await settle();
     expect(textOf(status)).toBe('Saving');
     request.flush(patchedOf({ ...MERISIEL, version: 2, build: { choices: { ancestry: HUMAN } } }, []));

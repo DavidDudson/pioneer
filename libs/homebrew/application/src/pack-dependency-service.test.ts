@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { contentPackId, ContentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
+import { ContentPackId, contentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import { ConflictError, fixedClock, ForbiddenError, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -21,7 +21,7 @@ const PLAYER_CORE = PackId.parse('player-core');
 const playerCore = contentPackId(PLAYER_CORE);
 
 /** Titles of a pack's dependencies or candidates, for short assertions. */
-function titles(packs: readonly { readonly title: ContentText }[]): readonly string[] {
+function titles(packs: ReadonlyArray<{ readonly title: ContentText }>): ReadonlyArray<string> {
   return packs.map((pack) => pack.title);
 }
 
@@ -36,18 +36,22 @@ describe('PackDependencyService', () => {
       title: ContentText.parse(slug),
       slug: PackId.parse(slug),
     });
+
     await packs.setVisibility(owner, created.id, visibility);
+
     return created.id;
   }
 
   beforeEach(() => {
     const repository = new InMemoryHomebrewPackRepository();
+
     const directory = new InMemoryPackDirectory(repository).official({
       id: playerCore,
       slug: PLAYER_CORE,
       title: ContentText.parse('Player Core'),
       publisher: ContentText.parse('Paizo'),
     });
+
     const dependencies = new InMemoryPackDependencyRepository();
     enablement = new InMemoryPackEnablementDirectory();
     usage = new InMemoryDependencyUsageDirectory();
@@ -84,6 +88,7 @@ describe('PackDependencyService', () => {
       const mine = await create(amiri, 'amiri-feats', PackVisibility.Private);
       const error = await rejection(service.add(amiri, mine, { dependsOn: mine }));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.DependsOnItself,
       });
@@ -97,6 +102,7 @@ describe('PackDependencyService', () => {
       await service.add(amiri, second, { dependsOn: third });
       const error = await rejection(service.add(amiri, third, { dependsOn: first }));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.DependencyCycle,
         params: { dependency: 'first' },
@@ -108,6 +114,7 @@ describe('PackDependencyService', () => {
       const base = await create(amiri, 'amiri-base', PackVisibility.Campaign);
       const error = await rejection(service.add(amiri, mine, { dependsOn: base }));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.DependencyNarrower,
         params: { dependency: 'amiri-base' },
@@ -156,6 +163,7 @@ describe('PackDependencyService', () => {
       usage.use(mine, playerCore, 'Whirling Strike').use(mine, playerCore, 'Axe Rush');
       const error = await rejection(service.remove(amiri, mine, playerCore));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.DependencyInUse,
         params: { entries: 'Axe Rush, Whirling Strike' },

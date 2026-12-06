@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentRegistry, LanguageCount, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 
 import { characterLanguages } from './character-languages';
 import { SlotStatus, SlotSubjectKind } from './character-slot';
+import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
-import { knownLanguages, LanguageSource, languageSlots, openLanguageSlots } from './languages';
+import { knownLanguages, languageSlots, LanguageSource, openLanguageSlots } from './languages';
 import { languageReads, slotContent, slotRefusal } from './slot-offer';
 import {
   CharacterBuilder,
@@ -24,9 +25,13 @@ import {
 import type { LanguageBackground, LanguageFixture } from './testing';
 
 const registry = new ContentRegistry();
+
 registry.register(languageFixtures());
+
 registry.register(playerCoreClasses());
+
 registry.register(skillFixtures());
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 const language = (name: LanguageFixture): ContentId => languageFixtureId(name);
@@ -36,28 +41,32 @@ function dwarf(): CharacterBuilder {
   return new CharacterBuilder().named('Dwarf').picking('ancestry', languageDwarfId);
 }
 
-function keysOf(builder: CharacterBuilder): readonly string[] {
+function keysOf(builder: CharacterBuilder): ReadonlyArray<string> {
   const { document } = builder.build();
+
   return languageSlots(document, languageReads(document, content)).map((slot) => slot.key);
 }
 
-function knownOf(builder: CharacterBuilder): readonly string[] {
+function knownOf(builder: CharacterBuilder): ReadonlyArray<string> {
   const { document } = builder.build();
+
   return knownLanguages(document, languageReads(document, content)).map(({ language: known }) => known.name);
 }
 
-function offersOf(builder: CharacterBuilder, key: string): readonly string[] {
+function offersOf(builder: CharacterBuilder, key: string): ReadonlyArray<string> {
   const { document } = builder.build();
   const slot = languageSlots(document, languageReads(document, content)).find((each) => each.key === key);
+
   return slot?.options.map(({ name }) => name) ?? [];
 }
 
 function refusalOf(builder: CharacterBuilder, slot: string, name: LanguageFixture): string | undefined {
   const pick = { slot: SlotKey.parse(slot), selection: language(name) };
+
   return slotRefusal(builder.build().document, content, pick)?.message.key;
 }
 
-function slotOf(builder: CharacterBuilder, key: string): unknown {
+function slotOf(builder: CharacterBuilder, key: string): CharacterSlot | undefined {
   return characterSlots(builder.build().document, content).find((slot) => slot.key === key);
 }
 
@@ -97,7 +106,7 @@ describe('language slots', () => {
 
   test('a pick read as a filled slot names its language and its subject its level', () => {
     const elven = dwarf().picking('language:1:0', language('elven'));
-    expect(slotOf(elven, 'language:1:0')).toEqual({
+    expect(plain(slotOf(elven, 'language:1:0'))).toEqual({
       status: SlotStatus.Filled,
       key: SlotKey.parse('language:1:0'),
       subject: { kind: SlotSubjectKind.Language, level: Level.parse(1) },
@@ -139,6 +148,7 @@ describe('Language elements', () => {
   test('a slot behind a Society rank opens at the level the character reaches it', () => {
     const entry = background('linguist');
     const society = skillFixtureId('society');
+
     const master = dwarf()
       .picking('background', entry)
       .picking('class', playerCoreClassId('fighter'))

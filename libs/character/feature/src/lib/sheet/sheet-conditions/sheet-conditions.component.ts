@@ -4,7 +4,7 @@ import { PlayCommandField } from '@pioneer/character/domain';
 import type { PlayCommand } from '@pioneer/character/domain';
 import { AsyncButton, AsyncData, AsyncPending, AsyncRegion, Badge, Skeleton, Stack, Text } from '@pioneer/frontier';
 import { ConditionValue } from '@pioneer/rules/sdk';
-import { ENTRY_PREVIEWS, EntryHover } from '@pioneer/rules/ui';
+import { ContentPreview, ENTRY_PREVIEWS } from '@pioneer/rules/ui';
 import type { EntryPreviews } from '@pioneer/rules/ui';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
@@ -14,6 +14,7 @@ import type { ConditionOption, ConditionView } from '../sheet-conditions';
 import { SheetEffects } from '../sheet-effects/sheet-effects.component';
 import { describeSaveError } from '../sheet-field';
 import { SheetState } from '../sheet-state';
+import { SheetUseResets } from '../sheet-use-resets/sheet-use-resets.component';
 import { SheetConditionAdd } from './sheet-condition-add.component';
 
 const FIRST_VALUE = 1;
@@ -29,12 +30,13 @@ const FIRST_VALUE = 1;
   imports: [
     SheetConditionAdd,
     SheetEffects,
+    SheetUseResets,
     AsyncButton,
     AsyncData,
     AsyncPending,
     AsyncRegion,
     Badge,
-    EntryHover,
+    ContentPreview,
     Skeleton,
     Stack,
     Text,
@@ -53,14 +55,16 @@ export class SheetConditions {
   protected readonly valueMax = CONDITION_VALUE_MAX;
   protected readonly valueMin = FIRST_VALUE;
 
-  protected readonly views = computed((): readonly ConditionView[] | undefined => {
+  protected readonly views = computed((): ReadonlyArray<ConditionView> | undefined => {
     const registry = this.registry.data();
     const read = this.#play.play.data();
+
     return registry === undefined || read === undefined ? undefined : conditionViews(registry, read.play.conditions);
   });
 
-  protected readonly options = computed((): readonly ConditionOption[] => {
+  protected readonly options = computed((): ReadonlyArray<ConditionOption> => {
     const registry = this.registry.data();
+
     return registry === undefined ? [] : conditionOptions(registry);
   });
 
@@ -80,8 +84,9 @@ export class SheetConditions {
       this.#send({ field: PlayCommandField.RemoveCondition, id: view.id });
 
   /** The server's reason (a conflict or a refusal), else the sheet's own wording. */
-  protected readonly describeError = (error: unknown): string => {
+  protected readonly describeError = (error: Error): string => {
     const { key, params } = describeSaveError(error);
+
     return this.#i18n.translate(key, params);
   };
 
@@ -92,6 +97,7 @@ export class SheetConditions {
 
   async #send(command: PlayCommand): Promise<void> {
     this.busy.set(true);
+
     try {
       await this.#play.send(command);
     } finally {

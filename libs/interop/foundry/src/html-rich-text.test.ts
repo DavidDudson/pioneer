@@ -3,23 +3,24 @@ import { describe, expect, test } from 'bun:test';
 import { RichText } from '@pioneer/rules/sdk';
 
 import { htmlToRichText, OVERSIZED_MARKUP } from './html-rich-text';
+import type { Fields } from './translate-choice-reads';
 
 function richTextOf(html: string): unknown {
   return htmlToRichText(html).richText;
 }
 
-function text(value: string, marks?: readonly string[]): object {
+function text(value: string, marks?: ReadonlyArray<string>): Fields {
   return marks === undefined ? { type: 'text', text: value } : { type: 'text', text: value, marks };
 }
 
 /** The text of every text node, in order. */
-function textsOf(richText: RichText): string[] {
+function textsOf(richText: RichText): Array<string> {
   return richText.flatMap((block) =>
     block.type === 'paragraph' ? block.content.flatMap((node) => (node.type === 'text' ? [node.text] : [])) : [],
   );
 }
 
-function paragraph(...content: object[]): object {
+function paragraph(...content: Array<object>): Fields {
   return { type: 'paragraph', content };
 }
 
@@ -68,6 +69,26 @@ describe('htmlToRichText: blocks', () => {
       paragraph(text('Pick one:')),
       { type: 'list', ordered: false, items: [[paragraph(text('A'))]] },
     ]);
+  });
+});
+
+describe('htmlToRichText: dropped markup', () => {
+  test("a table's class only styles Foundry's page: dropped, not reported; other attributes still are", () => {
+    const html = '<table class="pf2e remaster" border="1"><tr><td>1</td></tr></table>';
+    const { dropped, unknownMarkup } = htmlToRichText(html);
+
+    expect(richTextOf(html)).toEqual([{ type: 'table', rows: [[[text('1')]]] }]);
+    expect(dropped).toEqual(['table[class] presentation']);
+    expect(unknownMarkup).toEqual(['table[border]']);
+  });
+
+  test('enrichers dropped on purpose are listed once each, with their reason', () => {
+    const { dropped, untranslatedEnrichers } = htmlToRichText(
+      '<p>@Check[will|dc:20|traits:fear] and @Check[reflex|dc:20|traits:fear]</p>',
+    );
+
+    expect(dropped).toEqual(['@Check[traits] no-node']);
+    expect(untranslatedEnrichers).toEqual([]);
   });
 });
 
@@ -173,6 +194,7 @@ describe('htmlToRichText: inline', () => {
   test('enrichers become inline nodes, with what does not translate reported', () => {
     const html =
       '<p><em>@Check[reflex|basic]</em> or see @UUID[Compendium.pf2e.journals.JournalEntry.x]{the rules}</p>';
+
     const { untranslatedEnrichers } = htmlToRichText(html);
 
     expect(richTextOf(html)).toEqual([
@@ -238,6 +260,7 @@ describe('htmlToRichText: unknown markup', () => {
     const { richText, unknownMarkup } = htmlToRichText(
       '<p>Stride <span>1</span> or <span>2</span></p><section><h2>Tasks</h2></section>',
     );
+
     const converted: unknown = richText;
 
     expect(converted).toEqual([
@@ -247,11 +270,11 @@ describe('htmlToRichText: unknown markup', () => {
     expect(unknownMarkup).toEqual(['span', 'section']);
   });
 
-  test('every attribute is reported by element and name', () => {
+  test('every attribute but a table class is reported by element and name', () => {
     const html =
       '<table class="pf2e"><tbody><tr style="x"><td rowspan="2">1</td></tr></tbody></table><p title="t">x</p>';
 
-    expect(htmlToRichText(html).unknownMarkup).toEqual(['table[class]', 'tr[style]', 'td[rowspan]', 'p[title]']);
+    expect(htmlToRichText(html).unknownMarkup).toEqual(['tr[style]', 'td[rowspan]', 'p[title]']);
   });
 
   test('a description past the rich text bounds is flattened to paragraphs and reported', () => {

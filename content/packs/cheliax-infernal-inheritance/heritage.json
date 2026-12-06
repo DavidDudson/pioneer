@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=446"
       }
     ],
     "description": [
@@ -45,6 +47,22 @@
         "key": "RollOption",
         "option": "option:bright-fetchling",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:light"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:light"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:fetchling",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -65,7 +83,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=447"
       }
     ],
     "description": [
@@ -79,7 +99,36 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "heritage-deep-fetchling",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ],
+        "prompt": "Select a type of energy to resist.",
+        "rollOption": "deep-fetchling-heritage-deep-fetchling"
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "max(1, floor(@level / 2))",
+        "predicate": ["deep-fetchling-heritage-deep-fetchling:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["void"],
+        "value": "max(1, floor(@level / 2))",
+        "predicate": ["deep-fetchling-heritage-deep-fetchling:void"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.k4AU5tjtngDOIqrB"
     },
@@ -98,7 +147,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=440"
       }
     ],
     "description": [
@@ -131,7 +182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=441"
       }
     ],
     "description": [
@@ -178,7 +231,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=448"
       }
     ],
     "description": [
@@ -253,7 +308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=442"
       }
     ],
     "description": [
@@ -300,7 +357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=452"
       }
     ],
     "description": [
@@ -349,7 +408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=449"
       }
     ],
     "description": [
@@ -391,7 +452,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=453"
       }
     ],
     "description": [
@@ -449,7 +512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=454"
       }
     ],
     "description": [
@@ -500,7 +565,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=443"
       }
     ],
     "description": [
@@ -553,7 +620,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=455"
       }
     ],
     "description": [
@@ -601,7 +670,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=444"
       }
     ],
     "description": [
@@ -640,7 +711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=445"
       }
     ],
     "description": [
@@ -691,7 +764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=450"
       }
     ],
     "description": [

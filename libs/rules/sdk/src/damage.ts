@@ -23,17 +23,21 @@ export const DamageType = {
   Bleed: 'bleed',
   Precision: 'precision',
 } as const;
+
 export type DamageType = ValueOf<typeof DamageType>;
+
 export const DamageTypeSchema = z.enum(DamageType);
 
 /** Groups of damage types a weakness or resistance can name instead of one type. */
 export const DamageGroup = { All: 'all', Physical: 'physical', Energy: 'energy' } as const;
+
 export type DamageGroup = ValueOf<typeof DamageGroup>;
+
 export const DamageGroupSchema = z.enum(DamageGroup);
 
 /** The types each listed group covers; `all` covers every type, and untyped damage too. */
 export const DAMAGE_GROUP_TYPES: Readonly<
-  Record<typeof DamageGroup.Physical | typeof DamageGroup.Energy, readonly DamageType[]>
+  Record<typeof DamageGroup.Physical | typeof DamageGroup.Energy, ReadonlyArray<DamageType>>
 > = {
   // Foundry pf2e counts bleed as physical (ADR-0008), so physical resistance reduces it.
   [DamageGroup.Physical]: [DamageType.Bleed, DamageType.Bludgeoning, DamageType.Piercing, DamageType.Slashing],
@@ -49,10 +53,36 @@ export const DAMAGE_GROUP_TYPES: Readonly<
   ],
 };
 
-/** What a weakness or resistance applies to: one damage type, or a group (`resistance 5 physical`). */
-export const DamageAdjustmentTarget = { ...DamageType, ...DamageGroup } as const;
+/**
+ * Where damage came from, which a weakness or resistance can name instead of a type (`weakness 5 to area damage`):
+ * area damage is from an area effect, splash damage is the splash of an attack, spells is from a spell and
+ * environmental damage is from an environment (GM Core, Environmental Damage).
+ */
+export const DamageContext = {
+  AreaDamage: 'area-damage',
+  SplashDamage: 'splash-damage',
+  Spells: 'spells',
+  Environmental: 'environmental',
+} as const;
+
+export type DamageContext = ValueOf<typeof DamageContext>;
+
+export const DamageContextSchema = z.enum(DamageContext);
+
+/** What a weakness or resistance applies to: a damage type, a group (`resistance 5 physical`) or a source. */
+export const DamageAdjustmentTarget = { ...DamageType, ...DamageGroup, ...DamageContext } as const;
+
 export type DamageAdjustmentTarget = ValueOf<typeof DamageAdjustmentTarget>;
+
 export const DamageAdjustmentTargetSchema = z.enum(DamageAdjustmentTarget);
+
+/**
+ * What a weakness or resistance applies to, besides the known targets: a material or property rune the damage counts as
+ * (`weakness 5 to silver`), named as an exception is.
+ */
+export const DamageAdjustmentSubject = z.union([DamageAdjustmentTargetSchema, DamageException]);
+
+export type DamageAdjustmentSubject = z.infer<typeof DamageAdjustmentSubject>;
 
 const EXCEPTIONS_MAX = 8;
 
@@ -61,10 +91,11 @@ export const DamageExceptions = z.array(DamageException).max(EXCEPTIONS_MAX).rea
 
 /** A weakness or resistance to a damage type or group, and the damage traits it does not cover. */
 export const DamageAdjustment = z.object({
-  type: DamageAdjustmentTargetSchema,
+  type: DamageAdjustmentSubject,
   value: DamageAmount,
   exceptions: DamageExceptions.optional(),
 });
+
 export type DamageAdjustment = z.infer<typeof DamageAdjustment>;
 
 /**
@@ -73,4 +104,5 @@ export type DamageAdjustment = z.infer<typeof DamageAdjustment>;
  * pf2e keeps it in code, so content can't disagree with the weaknesses and resistances that use it.
  */
 export const DamageTypeData = z.strictObject({});
+
 export type DamageTypeData = z.infer<typeof DamageTypeData>;

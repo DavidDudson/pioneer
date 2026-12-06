@@ -1,59 +1,113 @@
 import {
   buildRanks,
+  characterStatisticContent,
+  formTraits,
+  itemContent,
+  PERCEPTION,
   skillReads,
-  SkillSlotKind,
   skillSlots,
   skillsTrainedTwice,
   SkillTrainingSourceKind,
 } from '@pioneer/character/domain';
-import type { Character, SkillOption, SkillSlot, SkillTrainingSource, TrainedSkill } from '@pioneer/character/domain';
+import type { Character, SkillOption, SkillTrainingSource, TrainedSkill } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
-import { CHECK_PENALTY, LineStatusKind, statisticContent } from '@pioneer/rules/engine';
-import { Proficiency } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, Level, SlotKey } from '@pioneer/rules/sdk';
+import { CHECK_PENALTY, LineStatusKind } from '@pioneer/rules/engine';
+import { EntrySlug, Proficiency } from '@pioneer/rules/sdk';
+import type { ContentRegistry, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { NamedStatistic, SkillPickerRow } from '@pioneer/rules/ui';
-import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import { sheetEntryNames } from './sheet-entry-names';
 import type { Translate } from './sheet-skill-repeats';
+import { rankSourcesOf, skillSlotLabel, sourceName, sourceNamesOf } from './sheet-skill-sources';
+import type { SourceNames } from './sheet-skill-sources';
 import { sheetSlotContent } from './sheet-slot-content';
 import { sheetDerivation } from './sheet-statistics';
 
-/** What each skill slot is called, by whether it trains a skill or raises one. */
-export const SKILL_SLOT_LABEL_KEYS: Readonly<Record<SkillSlotKind, string>> = {
-  [SkillSlotKind.Training]: 'rules.choices.slot.skillTraining',
-  [SkillSlotKind.Increase]: 'rules.choices.slot.skillIncrease',
-};
-
 const SKILL_PREFIX = 'skill:';
 
-/** A thing that trains a skill, named as it is: an entry's name, which needs no translation. */
-const TRAINED_SOURCE_KEY = 'character.sheet.trainedSource';
+/** A Lore's selector starts so: `skill:lore:sailing`. */
+const LORE_PREFIX = 'skill:lore:';
+
+/** The generic Lore's selector and entry: its description is the one every Lore opens, and it is no skill to list. */
+const GENERIC_LORE = 'skill:lore';
+const GENERIC_LORE_SLUG = EntrySlug.parse('statistic:lore');
+
+/** The skills a form's traits bear on: the ones that deal with other creatures, and the ones that Recall Knowledge (#532). */
+const FORM_NOTED_SKILLS: ReadonlySet<string> = new Set(
+  [
+    'deception',
+    'diplomacy',
+    'intimidation',
+    'performance',
+    'arcana',
+    'crafting',
+    'medicine',
+    'nature',
+    'occultism',
+    'religion',
+    'society',
+  ].map((skill) => `${SKILL_PREFIX}${skill}`),
+);
+
+const FORM_TRAITS_KEY = 'character.sheet.skills.formTraits';
 
 /**
- * Every skill and Lore the loaded statistics define, by name, each with what the engine derives for it: its rank
+ * Perception, then every skill and Lore the loaded statistics define, by name, each with what the engine derives for it: its rank
  * comes from the class, the background and the skill picks. A skill no pack defines is left out.
  */
 export function sheetSkills(
   registry: ContentRegistry,
   character: Character,
   translate: Translate,
-): readonly NamedStatistic[] {
-  const content = statisticContent(registry);
+): ReadonlyArray<NamedStatistic> {
+  const content = characterStatisticContent(registry, character.document);
+
   if (content === undefined) {
     return [];
   }
+
   const results = sheetDerivation(registry, character);
-  const skills = registry.statistics().filter((entry) => entry.definition.selector.startsWith(SKILL_PREFIX));
+
+  const skills = content.definitions.filter(
+    (definition) =>
+      definition.selector !== GENERIC_LORE &&
+      (definition.selector === PERCEPTION || definition.selector.startsWith(SKILL_PREFIX)),
+  );
+
   const twice = trainedTwiceNotes(registry, character, translate);
+  const ranks = buildRanks(character.document, sheetSlotContent(registry));
+  const rankSources = rankSourcesOf(registry, character, translate);
+  const traits = formTraits(character.document, itemContent(registry), sheetSlotContent(registry));
+  const formNote = traits.length === 0 ? undefined : translate(FORM_TRAITS_KEY, { traits: traits.join(', ') });
+
   return skills
-    .flatMap((entry): NamedStatistic[] => {
-      const result = results.get(entry.definition.selector);
-      const note = twice.get(entry.definition.selector);
-      return result === undefined ? [] : [{ name: entry.definition.name, kind: entry.definition.kind, result, note }];
+    .flatMap((definition): Array<NamedStatistic> => {
+      const { selector } = definition;
+      const result = results.get(selector);
+      const note = FORM_NOTED_SKILLS.has(selector) ? formNote : undefined;
+      const rank = ranks.get(selector) ?? Proficiency.Untrained;
+
+      return result === undefined
+        ? []
+        : [
+            {
+              name: definition.name,
+              slug: selector.startsWith(LORE_PREFIX) ? GENERIC_LORE_SLUG : definition.slug,
+              kind: definition.kind,
+              result,
+              note,
+              rankNote: twice.get(selector),
+              rank,
+              rankSources: rankSources.get(selector) ?? [],
+            },
+          ];
     })
-    .toSorted((left, right) => left.name.localeCompare(right.name));
+    .toSorted((left, right) => perceptionFirst(left, right) || left.name.localeCompare(right.name));
+}
+
+/** Orders Perception before every skill, and leaves any two others to the caller. */
+function perceptionFirst(left: NamedStatistic, right: NamedStatistic): number {
+  return Number(right.result.selector === PERCEPTION) - Number(left.result.selector === PERCEPTION);
 }
 
 /** A skill a trained skill slot can't offer, and one thing that trains it: "Religion", "Cleric". */
@@ -67,43 +121,18 @@ export interface TrainedNote {
 export interface SheetSkillSlot {
   readonly key: SlotKey;
   readonly label: MessageDescriptor;
-  readonly options: readonly SelectOption<string>[];
+  readonly options: ReadonlyArray<SelectOption<string>>;
   /** What the skill table shows of each skill on offer. */
-  readonly rows: readonly SkillPickerRow[];
-  readonly trained: readonly TrainedNote[];
-}
-
-/**
- * A skill slot's label: "Level 3 skill increase", "Level 1 trained skill", numbered when its level has several trained
- * skills ("Level 1 trained skill 2"), so each picker has a name of its own.
- */
-function skillSlotLabel(slot: SkillSlot, slots: readonly SkillSlot[]): MessageDescriptor {
-  const level = { level: slot.level };
-  const alike = slots.filter((each) => each.kind === slot.kind && each.level === slot.level);
-  if (slot.kind === SkillSlotKind.Increase || alike.length === 1) {
-    return message(SKILL_SLOT_LABEL_KEYS[slot.kind], level);
-  }
-  return message('rules.choices.slot.skillTrainingNumbered', { ...level, number: alike.indexOf(slot) + 1 });
-}
-
-/** What a skill's trainings are named by: an entry by its name, a slot by its label. */
-interface SourceNames {
-  readonly entries: ReadonlyMap<ContentId, string>;
-  readonly slots: ReadonlyMap<SlotKey, MessageDescriptor>;
-}
-
-function sourceName(source: SkillTrainingSource, { entries, slots }: SourceNames): MessageDescriptor {
-  if (source.kind === SkillTrainingSourceKind.Slot) {
-    return slots.get(source.slot) ?? message(TRAINED_SOURCE_KEY, { name: source.slot });
-  }
-  return message(TRAINED_SOURCE_KEY, { name: entries.get(source.entry) ?? source.entry });
+  readonly rows: ReadonlyArray<SkillPickerRow>;
+  readonly trained: ReadonlyArray<TrainedNote>;
 }
 
 /** One note for each thing that trains each skill a slot can't offer. */
-function trainedNotes(trained: readonly TrainedSkill[], names: SourceNames): readonly TrainedNote[] {
+function trainedNotes(trained: ReadonlyArray<TrainedSkill>, names: SourceNames): ReadonlyArray<TrainedNote> {
   return trained.flatMap(({ skill, sources }) =>
     sources.map((source): TrainedNote => {
       const named = sourceName(source, names);
+
       return {
         id: `${skill.id}:${source.kind === SkillTrainingSourceKind.Slot ? source.slot : source.entry}`,
         skill: skill.name,
@@ -111,14 +140,6 @@ function trainedNotes(trained: readonly TrainedSkill[], names: SourceNames): rea
       };
     }),
   );
-}
-
-/** What the skill slots and entries are named by, over the slots read. */
-function sourceNamesOf(registry: ContentRegistry, slots: readonly SkillSlot[]): SourceNames {
-  return {
-    entries: sheetEntryNames(registry),
-    slots: new Map(slots.map((slot) => [slot.key, skillSlotLabel(slot, slots)])),
-  };
 }
 
 /**
@@ -132,13 +153,17 @@ function trainedTwiceNotes(
 ): ReadonlyMap<string, string> {
   const content = sheetSlotContent(registry);
   const names = sourceNamesOf(registry, skillSlots(character.document, skillReads(character.document, content)));
+
   const named = (source: SkillTrainingSource): string => {
     const { key, params } = sourceName(source, names);
+
     return translate(key, params ?? {});
   };
+
   return new Map(
-    skillsTrainedTwice(character.document, content).flatMap(({ skill, sources }): [string, string][] => {
+    skillsTrainedTwice(character.document, content).flatMap(({ skill, sources }): Array<[string, string]> => {
       const [first, second] = sources;
+
       return first === undefined || second === undefined
         ? []
         : [
@@ -152,7 +177,7 @@ function trainedTwiceNotes(
 }
 
 /** The rows of the skills a slot offers. */
-type SkillRows = (options: readonly SkillOption[]) => readonly SkillPickerRow[];
+type SkillRows = (options: ReadonlyArray<SkillOption>) => ReadonlyArray<SkillPickerRow>;
 
 /**
  * The skill table's row for each skill a slot offers: the attribute that governs it, the rank the character has in it
@@ -161,12 +186,13 @@ type SkillRows = (options: readonly SkillOption[]) => readonly SkillPickerRow[];
 function skillRowsOf(registry: ContentRegistry, character: Character): SkillRows {
   const results = sheetDerivation(registry, character);
   const ranks = buildRanks(character.document, sheetSlotContent(registry));
-  const attributes = new Map(
-    registry.statistics().map((entry) => [entry.definition.selector, entry.definition.keyAttribute]),
-  );
+  const definitions = characterStatisticContent(registry, character.document)?.definitions ?? [];
+  const attributes = new Map(definitions.map(({ selector, keyAttribute }) => [selector, keyAttribute]));
+
   return (options) =>
     options.map(({ id, selector, name }): SkillPickerRow => {
       const result = results.get(selector);
+
       return {
         id,
         name,
@@ -189,11 +215,12 @@ function skillSlotsWhere(
   registry: ContentRegistry,
   character: Character,
   wanted: (level: Level) => boolean,
-): readonly SheetSkillSlot[] {
+): ReadonlyArray<SheetSkillSlot> {
   const content = sheetSlotContent(registry);
   const slots = skillSlots(character.document, skillReads(character.document, content));
   const names = sourceNamesOf(registry, slots);
   const rowsOf = skillRowsOf(registry, character);
+
   return slots
     .filter((slot) => wanted(slot.level))
     .map((slot) => ({
@@ -206,14 +233,9 @@ function skillSlotsWhere(
 }
 
 /**
- * The trained skill and skill increase slots up to the character's level, in the order they are read, each with what
- * it offers after the grants and the slots before it. Slots above its level are the plan, picked in the timeline.
+ * Every trained skill and skill increase slot, at any level (#492), in the order they are read, each with what it
+ * offers at its level after the grants and the slots before it: the level tabs' pickers.
  */
-export function sheetSkillSlots(registry: ContentRegistry, character: Character): readonly SheetSkillSlot[] {
-  return skillSlotsWhere(registry, character, (level) => level <= character.level);
-}
-
-/** The skill slots above the character's level (#492), each offering what it will once the character is there. */
-export function sheetPlannedSkillSlots(registry: ContentRegistry, character: Character): readonly SheetSkillSlot[] {
-  return skillSlotsWhere(registry, character, (level) => level > character.level);
+export function sheetPlannedSkillSlots(registry: ContentRegistry, character: Character): ReadonlyArray<SheetSkillSlot> {
+  return skillSlotsWhere(registry, character, () => true);
 }

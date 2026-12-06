@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Rituals.aspx?ID=275"
       }
     ],
     "description": [

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 279,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3278"
       }
     ],
     "description": [
@@ -170,7 +172,8 @@
       "hitPoints": 12,
       "baseItem": "wooden-shield",
       "acBonus": 2
-    }
+    },
+    "supersedes": ["d8620506-0e02-5148-ad03-82cc1a1c3197"]
   },
   {
     "id": "ba062b5e-c621-5409-9e62-c61571323eba",
@@ -184,7 +187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 279,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3279"
       }
     ],
     "description": [
@@ -371,7 +376,8 @@
       ],
       "baseItem": "buckler",
       "acBonus": 1
-    }
+    },
+    "supersedes": ["f195b2b7-7a36-5729-98c8-9a1580a7b463"]
   },
   {
     "id": "ba147718-a9ab-5eb9-89c2-86a634cd9dbd",
@@ -385,7 +391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 279,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3280"
       }
     ],
     "description": [
@@ -550,7 +558,8 @@
       ],
       "baseItem": "steel-shield",
       "acBonus": 2
-    }
+    },
+    "supersedes": ["ee3f428c-8453-5356-aa18-66262f49d34e"]
   },
   {
     "id": "7c9d4d17-a06d-5a64-9577-d9ca98366961",
@@ -564,7 +573,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 279,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3280"
       }
     ],
     "description": [
@@ -729,6 +740,7 @@
       ],
       "baseItem": "steel-shield",
       "acBonus": 2
-    }
+    },
+    "supersedes": ["09494439-f5c2-5a2e-90e2-bcccb90bbab0"]
   }
 ]

@@ -7,13 +7,14 @@ import { DieFace } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
 import { cutTo } from '../../testing/test-packs';
 import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'spellcasting');
 
 const PLAY_URL = `/api/characters/${id}/play`;
 const CHARACTER_URL = `/api/characters/${id}`;
@@ -25,7 +26,7 @@ const WAND = '66666666-6666-4666-8666-666666666666';
 const HELD = { state: 'held', hands: 1 };
 
 /** A wizard who casts 3rd-rank spells carrying the wand of Fireball as `fields` say. */
-function wizardWith(fields: object): object {
+function wizardWith(fields: JsonObject): JsonObject {
   return {
     ...MERISIEL,
     level: 5,
@@ -38,7 +39,7 @@ function wizardWith(fields: object): object {
 }
 
 /** The play state with `uses` spent, by the key of the wand count they came from. */
-function spentOf(uses: object, revision = 1): object {
+function spentOf(uses: JsonObject, revision = 1): JsonObject {
   return { revision, play: { hp: { damage: 0, temp: 0 }, resources: { uses } } };
 }
 
@@ -46,15 +47,19 @@ const CAST_SPENT = { [`wand:${WAND}`]: 1 };
 const BOTH_SPENT = { [`wand:${WAND}`]: 1, [`wand:${WAND}:overcharge`]: 1 };
 
 /** The d20 faces the next flat checks roll. */
-function rolling(...faces: readonly number[]): void {
+function rolling(...faces: ReadonlyArray<number>): void {
   TestBed.configureTestingModule({
     providers: [{ provide: RANDOM_SOURCE, useValue: scriptedRandom(faces.map((face) => DieFace.parse(face))) }],
   });
 }
 
-/** The wand's section once its spell loads, past the empty host shown until it does. */
+/** The spell list once a wand's row is in it. */
 async function wandsOf(root: HTMLElement): Promise<HTMLElement> {
-  return vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-wand-spells')));
+  return vi.waitFor(() => {
+    present(root.querySelector('pio-wand-controls'));
+
+    return present(root.querySelector<HTMLElement>('pio-spell-row-list'));
+  });
 }
 
 function buttonOf(wands: HTMLElement, name: string): HTMLButtonElement {
@@ -71,27 +76,27 @@ describe('CharacterSheetPage wands', () => {
     const wands = await wandsOf(root);
 
     await vi.waitFor(() => {
-      expect(textOf(wands)).toContain('1 of 1 cast today');
+      expect(textOf(wands)).toContain('1/1 casts');
     });
     expect(textOf(wands)).toContain('Fireball');
     expect(buttonOf(wands, 'Cast').disabled).toBe(false);
     expect(buttonOf(wands, 'Overcharge').disabled).toBe(true);
   });
 
-  it('shows no section for a wand that is stowed', async () => {
+  it('lists no row for a wand that is stowed', async () => {
     const { root } = await openSheet(wizardWith({ carry: { state: 'stowed' } }), { packs: PACKS });
 
     await vi.waitFor(() => {
       expect(root.querySelector('pio-sheet-prepared-spells')).not.toBeNull();
     });
-    expect(root.querySelector('pio-wand-spells')).toBeNull();
+    expect(root.querySelector('pio-wand-controls')).toBeNull();
   });
 
   it('casts the day spell at the revision last read, and then offers the overcharge', async () => {
     const { root } = await openSheet(wizardWith({}), { play: spentOf({}), packs: PACKS });
     const wands = await wandsOf(root);
     await vi.waitFor(() => {
-      expect(textOf(wands)).toContain('1 of 1 cast today');
+      expect(textOf(wands)).toContain('1/1 casts');
     });
 
     buttonOf(wands, 'Cast').click();
@@ -105,7 +110,7 @@ describe('CharacterSheetPage wands', () => {
       request.flush(spentOf(CAST_SPENT, 2));
     });
     await vi.waitFor(() => {
-      expect(textOf(wands)).toContain('0 of 1 cast today');
+      expect(textOf(wands)).toContain('0/1 casts');
       expect(buttonOf(wands, 'Cast').disabled).toBe(true);
       expect(buttonOf(wands, 'Overcharge').disabled).toBe(false);
     });
@@ -208,6 +213,7 @@ describe('CharacterSheetPage wands', () => {
       ...wizardWith({}),
       build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId('fighter') }, spellAccess: [] },
     };
+
     const { root } = await openSheet(fighter, { play: spentOf({}), packs: PACKS });
     const wands = await wandsOf(root);
 

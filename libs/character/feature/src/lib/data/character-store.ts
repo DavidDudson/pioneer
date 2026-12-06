@@ -5,34 +5,32 @@ import type {
   Character,
   CharacterId,
   CharacterLanguages,
-  SheetDeity,
   CharacterPatch,
   CharacterSheet,
   CharacterSlot,
   ClearedPick,
   CreateCharacterBody,
+  LoreName,
+  OverrideAuthor,
   PatchedCharacterSheet,
+  SheetDeity,
   SheetMode,
   SheetModeChoice,
 } from '@pioneer/character/domain';
 import { PathbuilderImportContract } from '@pioneer/interop/pathbuilder';
-import type { CharacterImportReport } from '@pioneer/interop/pathbuilder';
+import type { CharacterImportReport, PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
 import { PioneerExportContract, PioneerImportContract } from '@pioneer/interop/pioneer';
-import type { PioneerCharacterFile, PioneerImportPreview } from '@pioneer/interop/pioneer';
+import type { PioneerCharacterFile, PioneerFileJson, PioneerImportPreview } from '@pioneer/interop/pioneer';
 import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import { ApiClient, ApiError } from '@pioneer/shared/web';
 import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
 
+import { characterKeys } from './character-query-keys';
 import { EditTracker } from './edit-tracker';
 import type { SaveState } from './edit-tracker';
+import { readSheet } from './sheet-bundle-seed';
 
-/** TanStack Query keys for the character feature. */
-const characterKeys = {
-  all: ['characters'] as const,
-  list: () => [...characterKeys.all, 'list'] as const,
-  detail: (id: CharacterId | undefined) => [...characterKeys.all, 'detail', id] as const,
-  sheetMode: (id: CharacterId | undefined) => [...characterKeys.all, 'sheet-mode', id] as const,
-};
+export { characterKeys } from './character-query-keys';
 
 /** A switch of the character's sheet to another tab. */
 interface SheetModeSwitch {
@@ -41,10 +39,9 @@ interface SheetModeSwitch {
 }
 
 /**
- * Server state for the character feature, cached by TanStack Query.
- * Queries are regions' data; commands update the cache so only the regions
- * that changed refresh. The UI owns each command's pending/success/error
- * state (`fr-async-*`, `InlineEdit`). Provided per route.
+ * Server state for the character feature, cached by TanStack Query. Queries are regions' data; commands update the
+ * cache so only the regions that changed refresh. The UI owns each command's pending/success/error state
+ * (`fr-async-*`, `InlineEdit`). Provided per route.
  */
 @Injectable()
 export class CharacterStore {
@@ -52,32 +49,28 @@ export class CharacterStore {
   readonly #client = inject(QueryClient);
   readonly #selectedId = signal<CharacterId | undefined>(undefined);
   readonly #importReports = signal<ReadonlyMap<CharacterId, CharacterImportReport>>(new Map());
-  readonly #cleared = signal<readonly ClearedPick[]>([]);
+  readonly #cleared = signal<ReadonlyArray<ClearedPick>>([]);
   readonly #edits = new EditTracker(this.#selectedId.asReadonly());
-
-  public readonly list = injectQuery(() => ({
-    queryKey: characterKeys.list(),
-    queryFn: async (): Promise<Character[]> => this.#api.call(CharacterContract.list, { params: {}, body: undefined }),
-  }));
 
   readonly #selected = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: characterKeys.detail(id),
       queryFn: async (): Promise<CharacterSheet> => {
         if (id === undefined) {
           throw new Error('No character selected');
         }
-        return this.#api.call(CharacterContract.get, { params: { id }, body: undefined });
+
+        return readSheet(this.#api, this.#client, id);
       },
       enabled: id !== undefined,
     };
   });
 
   /**
-   * The open character's sheet as the cache holds it. Follows the query, and is set
-   * directly on writes so the next save sees the new version at once rather
-   * than after TanStack's next notify.
+   * The open character's sheet as the cache holds it: follows the query, and is set directly on writes so the next
+   * save sees the new version at once, not after TanStack's next notify.
    */
   readonly #current = linkedSignal(() => this.#selected.data());
 
@@ -85,21 +78,24 @@ export class CharacterStore {
   public readonly selected: Signal<Character | undefined> = computed(() => this.#current()?.character);
 
   /** Every slot of the open character with its status, as the server read it; `undefined` while loading. */
-  public readonly slots: Signal<readonly CharacterSlot[] | undefined> = computed(() => this.#current()?.slots);
+  public readonly slots: Signal<ReadonlyArray<CharacterSlot> | undefined> = computed(() => this.#current()?.slots);
 
   /** The open character's languages, as the server read them; `undefined` while loading. */
   public readonly languages: Signal<CharacterLanguages | undefined> = computed(() => this.#current()?.languages);
   /** The open character's deity, as the server read it; `undefined` with none, or while loading. */
   public readonly deity: Signal<SheetDeity | undefined> = computed(() => this.#current()?.deity);
+  public readonly authors: Signal<ReadonlyArray<OverrideAuthor> | undefined> = computed(() => this.#current()?.authors);
 
   readonly #sheetMode = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: characterKeys.sheetMode(id),
       queryFn: async (): Promise<SheetModeChoice> => {
         if (id === undefined) {
           throw new Error('No character selected');
         }
+
         return this.#api.call(CharacterContract.sheetMode, { params: { id }, body: undefined });
       },
       enabled: id !== undefined,
@@ -116,7 +112,9 @@ export class CharacterStore {
     if (this.#sheetMode.isError()) {
       return DEFAULT_SHEET_MODE;
     }
+
     const choice = this.#sheetMode.data();
+
     return choice === undefined ? undefined : (choice.mode ?? DEFAULT_SHEET_MODE);
   });
 
@@ -127,16 +125,18 @@ export class CharacterStore {
       this.#client.setQueryData<SheetModeChoice>(characterKeys.sheetMode(id), { mode });
     },
     // The tab is a display preference: a failed save is dropped, and the next switch tries again.
-    onError: async (_error: unknown, { id }: SheetModeSwitch): Promise<void> =>
+    onError: async (_error: Error, { id }: SheetModeSwitch): Promise<void> =>
       this.#client.invalidateQueries({ queryKey: characterKeys.sheetMode(id), refetchType: 'none' }),
   }));
 
   /** Remembers `mode` as the open character's tab, unless it already is; the page doesn't wait for it. */
   public rememberSheetMode(mode: SheetMode): void {
     const id = this.#selectedId();
+
     if (id === undefined || this.#sheetMode.data()?.mode === mode) {
       return;
     }
+
     this.#setSheetMode.mutate({ id, mode });
   }
 
@@ -144,14 +144,15 @@ export class CharacterStore {
   public readonly saveState: Signal<SaveState> = this.#edits.state;
 
   /**
-   * Sends the open character's latest failed edit again, against its current version. Does nothing after a conflict,
-   * or with none.
+   * Sends the open character's latest failed edit again, against its current version; nothing after a conflict.
    */
   public async retry(): Promise<void> {
     const failed = this.#edits.failed();
+
     if (failed === undefined || failed.conflict) {
       return;
     }
+
     await this.patch(failed.patch);
   }
 
@@ -159,6 +160,7 @@ export class CharacterStore {
     if (id !== this.#selectedId()) {
       this.#cleared.set([]);
     }
+
     this.#selectedId.set(id);
   }
 
@@ -167,6 +169,7 @@ export class CharacterStore {
     const character = await this.#api.call(CharacterContract.create, { params: {}, body });
     // Stale, not refetched now: the list refetches when it is next shown, so navigation isn't held up.
     await this.#client.invalidateQueries({ queryKey: characterKeys.list(), refetchType: 'none' });
+
     return character;
   }
 
@@ -174,48 +177,56 @@ export class CharacterStore {
    * A new character from a Pathbuilder export (`raw`, the export as pasted). The server reads it again. Its import
    * report is kept for the sheet until dismissed; it is held here, not stored, so a reload drops it.
    */
-  public async importPathbuilder(raw: unknown): Promise<Character> {
+  public async importPathbuilder(raw: PathbuilderFileJson): Promise<Character> {
     const { character, report } = await this.#api.call(PathbuilderImportContract.import, { params: {}, body: raw });
     this.#importReports.update((reports) => new Map(reports).set(character.id, report));
     await this.#client.invalidateQueries({ queryKey: characterKeys.list(), refetchType: 'none' });
+
     return character;
   }
 
   /** The open character as a Pioneer character file, as the server wrote it; refused when none is open. */
   public async exportPioneer(): Promise<PioneerCharacterFile> {
     const id = this.#selectedId();
+
     if (id === undefined) {
       throw new Error('No character selected');
     }
+
     return this.#api.call(PioneerExportContract.export, { params: { id }, body: undefined });
   }
 
   /** What importing a Pioneer character file would make and what in it no loaded pack has; saves nothing. */
-  public async previewPioneerImport(raw: unknown): Promise<PioneerImportPreview> {
+  public async previewPioneerImport(raw: PioneerFileJson): Promise<PioneerImportPreview> {
     return this.#api.call(PioneerImportContract.preview, { params: {}, body: raw });
   }
 
   /** A new character from a Pioneer character file (`raw`, the file as read). The server reads it again. */
-  public async importPioneer(raw: unknown): Promise<Character> {
+  public async importPioneer(raw: PioneerFileJson): Promise<Character> {
     const character = await this.#api.call(PioneerImportContract.import, { params: {}, body: raw });
     await this.#client.invalidateQueries({ queryKey: characterKeys.list(), refetchType: 'none' });
+
     return character;
   }
 
   /** The open character's import report, until dismissed; `undefined` for one that wasn't just imported. */
   public readonly importReport: Signal<CharacterImportReport | undefined> = computed(() => {
     const id = this.#selectedId();
+
     return id === undefined ? undefined : this.#importReports().get(id);
   });
 
   public dismissImportReport(): void {
     const id = this.#selectedId();
+
     if (id === undefined) {
       return;
     }
+
     this.#importReports.update((reports) => {
       const next = new Map(reports);
       next.delete(id);
+
       return next;
     });
   }
@@ -224,7 +235,7 @@ export class CharacterStore {
    * The picks the last edit cleared because a slot they are within changed (a heritage of the old ancestry), until
    * dismissed or the next edit. Held here, not stored: the server reports them once.
    */
-  public readonly cleared: Signal<readonly ClearedPick[]> = this.#cleared.asReadonly();
+  public readonly cleared: Signal<ReadonlyArray<ClearedPick>> = this.#cleared.asReadonly();
 
   public dismissCleared(): void {
     this.#cleared.set([]);
@@ -233,6 +244,7 @@ export class CharacterStore {
   /** Reads the open character again, after a play edit changed its inventory on the server. */
   public async reload(): Promise<void> {
     const id = this.#selectedId();
+
     if (id !== undefined) {
       await this.#client.invalidateQueries({ queryKey: characterKeys.detail(id) });
       this.#current.set(this.#client.getQueryData<CharacterSheet>(characterKeys.detail(id)));
@@ -245,15 +257,18 @@ export class CharacterStore {
    */
   public async patch(patch: CharacterPatch): Promise<void> {
     const current = this.selected();
+
     if (current === undefined) {
       throw new Error('No character selected');
     }
+
     const edit = this.#edits.begin(current.id, patch);
+
     try {
       await this.#send(current, patch);
       this.#edits.saved(edit);
-    } catch (error: unknown) {
-      this.#edits.failedWith(edit, ApiError.isConflict(error));
+    } catch (error) {
+      this.#edits.failedWith(edit, error instanceof ApiError && error.isConflict);
       throw error;
     }
   }
@@ -261,20 +276,23 @@ export class CharacterStore {
   async #send(current: Character, patch: CharacterPatch): Promise<void> {
     // A notice describes the last edit only: any new edit, saved or refused, retires it.
     this.#cleared.set([]);
+
     try {
       const saved = await this.#api.call(CharacterContract.patch, {
         params: { id: current.id },
         body: { expectedVersion: current.version, patch },
       });
+
       this.#saved(saved);
       // The list shows names and levels; mark it stale without refetching the sheet.
       await this.#client.invalidateQueries({ queryKey: characterKeys.list(), refetchType: 'none' });
-    } catch (error: unknown) {
-      if (ApiError.isConflict(error)) {
+    } catch (error) {
+      if (error instanceof ApiError && error.isConflict) {
         // Someone else saved first: pull their version so every field re-syncs.
         await this.#client.invalidateQueries({ queryKey: characterKeys.detail(current.id) });
         this.#current.set(this.#client.getQueryData<CharacterSheet>(characterKeys.detail(current.id)));
       }
+
       throw error;
     }
   }
@@ -286,9 +304,10 @@ export class CharacterStore {
     this.#cleared.set(cleared);
   }
 
-  /** Picks `selection` in `slot`. The server refuses a slot the character has at no level, or an option it doesn't offer. */
-  public async selectSlot(slot: SlotKey, selection: ChoiceValue): Promise<void> {
-    await this.patch({ field: CharacterPatchField.SelectSlot, slot, selection });
+  /** Picks `selection` in `slot`, a custom Lore with the name the player gave it. The server refuses a slot the character has at no level, or an option it doesn't offer. */
+  public async selectSlot(slot: SlotKey, selection: ChoiceValue, loreName?: LoreName): Promise<void> {
+    const named = loreName === undefined ? {} : { loreName };
+    await this.patch({ field: CharacterPatchField.SelectSlot, slot, selection, ...named });
   }
 
   /** Empties `slot`, keeping every other pick. */

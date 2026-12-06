@@ -1,5 +1,5 @@
-import { etchRune } from '@pioneer/character/domain';
-import type { Inventory, InventoryItemId, ItemEntry } from '@pioneer/character/domain';
+import { etchRune, RuneChoice } from '@pioneer/character/domain';
+import type { Inventory, InventoryItemId, ItemEntry, RuneEtching } from '@pioneer/character/domain';
 import {
   Armoury,
   armoury,
@@ -13,7 +13,7 @@ import {
   runeFixtureContent,
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
-import { FundamentalRune, RuneType } from '@pioneer/rules/sdk';
+import { ContentId, ContentText, FundamentalRune, RuleElement, RuneType } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -21,6 +21,8 @@ import {
   fundamentalRunesFor,
   gradeChoices,
   hasPropertyRoom,
+  offerableRuneEntries,
+  propertyRuneEntries,
   propertyRuneOptions,
   runeKey,
   runeOfKey,
@@ -70,7 +72,24 @@ describe(propertyRuneOptions, () => {
     const inventory = flamingSword();
     const item = lineOf(inventory, Armoury.Sword);
     const offered = propertyRuneOptions(content, { item, entry: entryOf(inventory, Armoury.Sword) }, compare);
-    expect(offered.map(({ label }) => label)).toStrictEqual(['Frost', 'Holy', 'Keen', 'Shock', 'Unholy']);
+    expect(offered.map(({ label }) => label)).toStrictEqual([
+      'Animated',
+      'Authorized',
+      'Bane',
+      'Coating',
+      'Conducting',
+      'Crushing',
+      'Energy-vulnerability',
+      'Energy-vulnerability-greater',
+      'Frost',
+      'Holy',
+      'Keen',
+      'Quickstrike',
+      'Shifting',
+      'Shock',
+      'Spell-reservoir',
+      'Unholy',
+    ]);
   });
 
   it('offers nothing for a specific item', () => {
@@ -80,12 +99,90 @@ describe(propertyRuneOptions, () => {
   });
 });
 
+/** The energy-resistant rune etched for `choice`. */
+function resisting(choice: string): RuneEtching {
+  return {
+    type: RuneType.Property,
+    rune: runeFixtureId(RuneFixture.EnergyResistant),
+    choice: RuneChoice.parse(choice),
+  };
+}
+
+/** The armoury with its armour at +2 energy-resistant for fire. */
+function fireproofArmor(): Inventory {
+  const potent = etchRune(armoury(), Armoury.Armor, fundamental(FundamentalRune.Potency, 2));
+
+  return etchRune(potent, Armoury.Armor, resisting('fire'));
+}
+
+describe('a rune made for a choice', () => {
+  it('is offered again once etched, while a rune that takes no choice is not', () => {
+    const inventory = etchRune(fireproofArmor(), Armoury.Armor, propertyRune(RuneFixture.Shadow));
+    const item = lineOf(inventory, Armoury.Armor);
+    const offered = propertyRuneOptions(content, { item, entry: entryOf(inventory, Armoury.Armor) }, compare);
+    expect(offered.map(({ label }) => label)).toContain('Energy-resistant');
+    expect(offered.map(({ label }) => label)).not.toContain('Shadow');
+  });
+
+  it('is keyed by its choice, so the same rune etched for two types is two keys', () => {
+    expect(runeKey(resisting('fire'))).not.toBe(runeKey(resisting('cold')));
+    expect(runeKey(propertyRune(RuneFixture.Flaming))).toBe(`property:${runeFixtureId(RuneFixture.Flaming)}`);
+  });
+});
+
+describe(offerableRuneEntries, () => {
+  const MYTHIC_ID = ContentId.parse('00000000-0000-4000-8000-00000000a001');
+  const frost = content.runes.get(runeFixtureId(RuneFixture.Frost));
+
+  if (frost === undefined) {
+    throw new Error('the frost rune fixture is missing');
+  }
+
+  const mythic = {
+    ...frost,
+    id: MYTHIC_ID,
+    name: ContentText.parse('Mythic'),
+    rules: [
+      RuleElement.parse({
+        key: 'ItemAlteration',
+        items: [],
+        etched: true,
+        property: 'potency',
+        mode: 'upgrade',
+        value: 4,
+      }),
+    ],
+  };
+
+  const withMythic = { ...content, runes: new Map([...content.runes, [MYTHIC_ID, mythic]]) };
+
+  it('offers a rune that takes no slot even when the item is full, and nothing else', () => {
+    const inventory = flamingSword();
+    const item = lineOf(inventory, Armoury.Sword);
+    const slot = { item, entry: entryOf(inventory, Armoury.Sword) };
+
+    expect(hasPropertyRoom(item, slot.entry, withMythic.runes)).toBe(false);
+    expect(offerableRuneEntries(withMythic, slot, compare).map(({ id }) => id)).toStrictEqual([MYTHIC_ID]);
+  });
+
+  it('offers every rune while the item has room', () => {
+    const inventory = etchRune(flamingSword(), Armoury.Sword, fundamental(FundamentalRune.Potency, 2));
+    const slot = { item: lineOf(inventory, Armoury.Sword), entry: entryOf(inventory, Armoury.Sword) };
+
+    expect(hasPropertyRoom(slot.item, slot.entry, withMythic.runes)).toBe(true);
+    expect(offerableRuneEntries(withMythic, slot, compare)).toStrictEqual(
+      propertyRuneEntries(withMythic, slot, compare),
+    );
+    expect(offerableRuneEntries(withMythic, slot, compare).length).toBeGreaterThan(1);
+  });
+});
+
 describe(hasPropertyRoom, () => {
   it('has room while there are fewer property runes than the potency grade', () => {
     const inventory = flamingSword();
-    expect(hasPropertyRoom(lineOf(inventory, Armoury.Sword), entryOf(inventory, Armoury.Sword))).toBe(false);
+    expect(hasPropertyRoom(lineOf(inventory, Armoury.Sword), entryOf(inventory, Armoury.Sword), new Map())).toBe(false);
     const roomy = etchRune(inventory, Armoury.Sword, fundamental(FundamentalRune.Potency, 2));
-    expect(hasPropertyRoom(lineOf(roomy, Armoury.Sword), entryOf(roomy, Armoury.Sword))).toBe(true);
+    expect(hasPropertyRoom(lineOf(roomy, Armoury.Sword), entryOf(roomy, Armoury.Sword), new Map())).toBe(true);
   });
 });
 

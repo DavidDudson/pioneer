@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { assert, array, integer, property, tuple } from 'fast-check';
+import { array, assert, integer, property, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
 import { contentPackId, PackId } from './content-id';
@@ -11,18 +11,19 @@ import type { PackDependencyEdge } from './pack-dependencies';
 const PACKS = 8;
 const MAX_EDGES = 20;
 
-const packs: readonly ContentPackId[] = Array.from({ length: PACKS }, (_pack, index) =>
+const packs: ReadonlyArray<ContentPackId> = Array.from({ length: PACKS }, (_pack, index) =>
   contentPackId(PackId.parse(`pack-${index}`)),
 );
 
 /** Acyclic by construction: a pack only ever extends one with a lower index. */
-const acyclicEdges: Arbitrary<readonly PackDependencyEdge[]> = array(
+const acyclicEdges: Arbitrary<ReadonlyArray<PackDependencyEdge>> = array(
   tuple(integer({ min: 1, max: PACKS - 1 }), integer({ min: 0, max: PACKS - 2 })),
   { maxLength: MAX_EDGES },
 ).map((pairs) =>
-  pairs.flatMap(([from, to]): PackDependencyEdge[] => {
+  pairs.flatMap(([from, to]): Array<PackDependencyEdge> => {
     const pack = packs[from];
     const dependsOn = packs[to];
+
     return pack === undefined || dependsOn === undefined || to >= from ? [] : [{ pack, dependsOn }];
   }),
 );
@@ -32,9 +33,11 @@ const anyPack: Arbitrary<ContentPackId> = integer({
   max: PACKS - 1,
 }).map((index) => {
   const pack = packs[index];
+
   if (pack === undefined) {
     throw new Error('Pack index out of range');
   }
+
   return pack;
 });
 
@@ -47,8 +50,10 @@ describe('loadOrder', () => {
       property(acyclicEdges, anyPack, (edges, root) => {
         const order = loadOrder(edges, root);
         expect(order.at(-1)).toBe(root);
+
         for (const { pack, dependsOn } of edges) {
           const at = order.indexOf(pack);
+
           if (at !== -1) {
             expect(order.indexOf(dependsOn)).toBeGreaterThanOrEqual(0);
             expect(order.indexOf(dependsOn)).toBeLessThan(at);
@@ -78,13 +83,16 @@ describe('loadOrder', () => {
 
   test('ends on a cycle in stored data instead of looping', () => {
     const [first, second] = packs;
+
     if (first === undefined || second === undefined) {
       throw new Error('No packs');
     }
+
     const edges = [
       { pack: first, dependsOn: second },
       { pack: second, dependsOn: first },
     ];
+
     expect(loadOrder(edges, first)).toHaveLength(2);
   });
 });
@@ -110,16 +118,19 @@ describe('wouldCycle', () => {
   test('keeps the graph acyclic when only accepted edges are added', () => {
     assert(
       property(candidatePairs, (candidates) => {
-        const accepted: PackDependencyEdge[] = [];
+        const accepted: Array<PackDependencyEdge> = [];
+
         for (const [pack, dependsOn] of candidates) {
           if (!wouldCycle(accepted, { pack, dependsOn })) {
             accepted.push({ pack, dependsOn });
           }
         }
+
         for (const { pack } of accepted) {
           const reachedAgain = accepted
             .filter((edge) => edge.pack === pack)
             .some((edge) => reaches(accepted, edge.dependsOn, pack));
+
           expect(reachedAgain).toBe(false);
         }
       }),

@@ -10,7 +10,10 @@ const UNDEAD: RollToggleView = { id: 'bane', text: '+1 circumstance when the tar
 const FOCUS: RollToggleView = { id: 'focus', text: "Hunter's focus", on: true };
 
 async function render(
-  inputs: { readonly perRoll?: readonly RollToggleView[]; readonly remembered?: readonly RollToggleView[] } = {},
+  inputs: {
+    readonly perRoll?: ReadonlyArray<RollToggleView>;
+    readonly remembered?: ReadonlyArray<RollToggleView>;
+  } = {},
 ): Promise<ComponentFixture<RollToggles>> {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [providePlayUiI18nTesting()] });
@@ -18,18 +21,22 @@ async function render(
   fixture.componentRef.setInput('perRoll', inputs.perRoll ?? []);
   fixture.componentRef.setInput('remembered', inputs.remembered ?? []);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function hostOf(fixture: ComponentFixture<RollToggles>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 function buttonNamed(host: HTMLElement, text: string): HTMLButtonElement {
   const button = [...host.querySelectorAll('button')].find((candidate) => candidate.textContent.includes(text));
+
   if (button === undefined) {
     throw new Error(`Expected a button named ${text}`);
   }
+
   return button;
 }
 
@@ -52,8 +59,8 @@ describe(RollToggles, () => {
 
   it('says which toggle was flipped in which group, and to what', async () => {
     const fixture = await render({ perRoll: [UNDEAD], remembered: [FOCUS] });
-    const perRoll: RollToggleChange[] = [];
-    const remembered: RollToggleChange[] = [];
+    const perRoll: Array<RollToggleChange> = [];
+    const remembered: Array<RollToggleChange> = [];
     fixture.componentInstance.perRollChange.subscribe((change) => {
       perRoll.push(change);
     });

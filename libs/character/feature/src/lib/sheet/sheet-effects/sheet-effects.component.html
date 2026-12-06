@@ -6,23 +6,15 @@
       <ng-template [frAsyncData]="playQuery">
         <fr-stack gap="xs">
           <fr-text weight="semibold">{{ 'character.sheet.effects.label' | transloco }}</fr-text>
+          <pio-sheet-effect-spell-save-note [source]="spellSaveSource()" />
           @for (view of views(); track view.id) {
             <fr-stack direction="horizontal" align="center" gap="sm" wrap>
-              <fr-text weight="semibold">{{ view.name }}</fr-text>
+              <pio-entry-name-cell [name]="view.name" [entry]="view.effect" />
               @if (view.badge !== undefined) {
                 <fr-badge>{{ view.badge }}</fr-badge>
               }
-              @if (view.source.kind === allySource) {
-                <fr-text tone="muted">{{
-                  'character.sheet.effects.fromAlly' | transloco: { name: view.source.name }
-                }}</fr-text>
-              } @else if (view.source.kind === gmSource) {
-                <fr-text tone="muted">{{ 'character.sheet.effects.fromGm' | transloco }}</fr-text>
-              }
-              @if (view.remaining !== undefined) {
-                <fr-text tone="muted">{{
-                  'character.sheet.effects.remaining' | transloco: { count: view.remaining }
-                }}</fr-text>
+              @for (detail of view.details; track detail.key) {
+                <fr-text tone="muted">{{ detail.key | transloco: detail.params }}</fr-text>
               }
               @if (view.counter) {
                 <fr-async-button
@@ -42,6 +34,23 @@
                   {{ 'character.sheet.effects.lower' | transloco }}
                 </fr-async-button>
               }
+              @if (view.uses !== undefined) {
+                <fr-async-button
+                  size="sm"
+                  [action]="spendUse(view)"
+                  [disabled]="busy()"
+                  [describeError]="describeError"
+                >
+                  {{ 'character.sheet.effects.spendUse' | transloco }}
+                </fr-async-button>
+              }
+              <pio-sheet-effect-spell-save
+                [offered]="spellSaveSource() !== undefined"
+                [view]="view"
+                [busy]="busy()"
+                [end]="remove(view)"
+                [describeError]="describeError"
+              />
               <fr-async-button size="sm" [action]="remove(view)" [disabled]="busy()" [describeError]="describeError">
                 {{ 'character.sheet.effects.remove' | transloco }}
               </fr-async-button>
@@ -49,7 +58,14 @@
           } @empty {
             <fr-text tone="muted">{{ 'character.sheet.effects.none' | transloco }}</fr-text>
           }
-          <pio-sheet-effect-add [options]="options()" [busy]="busy()" [send]="send" [describeError]="describeError" />
+          <pio-sheet-effect-add
+            [options]="options()"
+            [busy]="busy()"
+            [send]="send"
+            [describeError]="describeError"
+            [tempHpFor]="tempHpFor"
+            [spells]="spells()"
+          />
         </fr-stack>
       </ng-template>
     </fr-async-region>

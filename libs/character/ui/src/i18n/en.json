@@ -1,0 +1,14 @@
+{
+  "characterList": {
+    "label": "Filter characters",
+    "search": "Search by name",
+    "count": "{count, plural, one {# character} other {# characters}}",
+    "loadError": "Could not load characters.",
+    "empty": "No characters yet.",
+    "emptyHint": "Use Create character to get started.",
+    "noMatches": "No characters match these filters.",
+    "noMatchesHint": "Clear the filters to see all your characters.",
+    "clear": "Clear filters",
+    "caption": "Characters"
+  }
+}

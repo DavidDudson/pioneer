@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2428",
+        "page": 287
       }
     ],
     "description": [
@@ -162,7 +164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2339",
+        "page": 256
       }
     ],
     "description": [
@@ -255,7 +259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2340",
+        "page": 256
       }
     ],
     "description": [
@@ -339,7 +345,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2377",
+        "page": 262
       }
     ],
     "description": [
@@ -443,7 +451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2378",
+        "page": 262
       }
     ],
     "description": [
@@ -531,7 +541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2341",
+        "page": 256
       }
     ],
     "description": [
@@ -685,7 +697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2342",
+        "page": 256
       }
     ],
     "description": [
@@ -814,7 +828,8 @@
             "formula": "2d8"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -829,7 +844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2343",
+        "page": 256
       }
     ],
     "description": [
@@ -912,7 +929,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2421",
+        "page": 271
       }
     ],
     "description": [
@@ -1015,7 +1034,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["c095cf51-c80a-5aaf-9706-0640c2626cd1"]
   },
   {
     "id": "49a86606-b67b-5d69-91e2-5eadc485cfdd",
@@ -1029,7 +1049,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2425",
+        "page": 287
       }
     ],
     "description": [
@@ -1113,7 +1135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2423",
+        "page": 286
       }
     ],
     "description": [
@@ -1212,7 +1236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2412",
+        "page": 269
       }
     ],
     "description": [
@@ -1307,7 +1333,8 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -1322,7 +1349,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2344",
+        "page": 256
       }
     ],
     "description": [
@@ -1444,7 +1473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2345",
+        "page": 256
       }
     ],
     "description": [
@@ -1511,7 +1542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2396",
+        "page": 267
       }
     ],
     "description": [
@@ -1649,7 +1682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2438",
+        "page": 299
       }
     ],
     "description": [
@@ -1806,7 +1841,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2395",
+        "page": 267
       }
     ],
     "description": [
@@ -1952,7 +1989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2399",
+        "page": 267
       }
     ],
     "description": [
@@ -2130,7 +2169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2346",
+        "page": 256
       }
     ],
     "description": [
@@ -2216,7 +2257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2383",
+        "page": 264
       }
     ],
     "description": [
@@ -2403,7 +2446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2394",
+        "page": 266
       }
     ],
     "description": [
@@ -2501,7 +2546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2347",
+        "page": 257
       }
     ],
     "description": [
@@ -2626,7 +2673,8 @@
         }
       },
       "traditions": ["arcane", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -2641,7 +2689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2415",
+        "page": 270
       }
     ],
     "description": [
@@ -2706,7 +2756,8 @@
         "unit": "round"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -2721,7 +2772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2380",
+        "page": 263
       }
     ],
     "description": [
@@ -2795,7 +2848,8 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -2810,7 +2864,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2403",
+        "page": 268
       }
     ],
     "description": [
@@ -2986,7 +3042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2402",
+        "page": 268
       }
     ],
     "description": [
@@ -3115,7 +3173,8 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -3130,7 +3189,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2385",
+        "page": 264
       }
     ],
     "description": [
@@ -3221,7 +3282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2388",
+        "page": 265
       }
     ],
     "description": [
@@ -3326,7 +3389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2390",
+        "page": 265
       }
     ],
     "description": [
@@ -3409,7 +3474,8 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -3424,7 +3490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2410",
+        "page": 269
       }
     ],
     "description": [
@@ -3478,7 +3546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2409",
+        "page": 269
       }
     ],
     "description": [
@@ -3589,7 +3659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2401",
+        "page": 268
       }
     ],
     "description": [
@@ -3647,7 +3719,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2348",
+        "page": 257
       }
     ],
     "description": [
@@ -3734,7 +3808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2432",
+        "page": 295
       }
     ],
     "description": [
@@ -3830,7 +3906,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2433",
+        "page": 295
       }
     ],
     "description": [
@@ -3914,7 +3992,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2384",
+        "page": 264
       }
     ],
     "description": [
@@ -4083,7 +4163,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2349",
+        "page": 257
       }
     ],
     "description": [
@@ -4220,7 +4302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2382",
+        "page": 263
       }
     ],
     "description": [
@@ -4339,7 +4423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2350",
+        "page": 257
       }
     ],
     "description": [
@@ -4492,7 +4578,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2376",
+        "page": 262
       }
     ],
     "description": [
@@ -4664,7 +4752,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2351",
+        "page": 257
       }
     ],
     "description": [
@@ -4805,7 +4895,8 @@
             "formula": "1d4"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -4820,7 +4911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2406",
+        "page": 268
       }
     ],
     "description": [
@@ -4918,7 +5011,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2404",
+        "page": 268
       }
     ],
     "description": [
@@ -5041,7 +5136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2352",
+        "page": 257
       }
     ],
     "description": [
@@ -5130,7 +5227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2392",
+        "page": 266
       }
     ],
     "description": [
@@ -5190,7 +5289,8 @@
         "unit": "minute"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -5205,7 +5305,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2353",
+        "page": 258
       }
     ],
     "description": [
@@ -5259,7 +5361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2393",
+        "page": 266
       }
     ],
     "description": [
@@ -5352,7 +5456,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2424",
+        "page": 286
       }
     ],
     "description": [
@@ -5517,7 +5623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2407",
+        "page": 269
       }
     ],
     "description": [
@@ -5605,7 +5713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2354",
+        "page": 258
       }
     ],
     "description": [
@@ -5657,7 +5767,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2375",
+        "page": 262
       }
     ],
     "description": [
@@ -5810,7 +5922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2355",
+        "page": 258
       }
     ],
     "description": [
@@ -5892,7 +6006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2356",
+        "page": 258
       }
     ],
     "description": [
@@ -5952,7 +6068,8 @@
         "unit": "day"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -5967,7 +6084,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2357",
+        "page": 258
       }
     ],
     "description": [
@@ -6148,7 +6267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2358",
+        "page": 258
       }
     ],
     "description": [
@@ -6293,7 +6414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2419",
+        "page": 271
       }
     ],
     "description": [
@@ -6364,7 +6487,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2408",
+        "page": 269
       }
     ],
     "description": [
@@ -6505,7 +6630,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2436",
+        "page": 298
       }
     ],
     "description": [
@@ -6640,7 +6767,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ede10d6c-8bed-5338-8bbf-175d22badd69"]
   },
   {
     "id": "0949bbfb-c448-515f-a352-e73e297a79bd",
@@ -6654,7 +6782,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2387",
+        "page": 265
       }
     ],
     "description": [
@@ -6813,7 +6943,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2359",
+        "page": 258
       }
     ],
     "description": [
@@ -6915,7 +7047,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2360",
+        "page": 259
       }
     ],
     "description": [
@@ -7032,7 +7166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2417",
+        "page": 271
       }
     ],
     "description": [
@@ -7111,7 +7247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2361",
+        "page": 259
       }
     ],
     "description": [
@@ -7214,7 +7352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2391",
+        "page": 266
       }
     ],
     "description": [
@@ -7294,7 +7434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2362",
+        "page": 259
       }
     ],
     "description": [
@@ -7374,7 +7516,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2420",
+        "page": 271
       }
     ],
     "description": [
@@ -7480,7 +7624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2398",
+        "page": 267
       }
     ],
     "description": [
@@ -7536,7 +7682,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["3cf2daaf-1164-529a-afde-f38aa46f85e3"]
   },
   {
     "id": "31fde142-7eab-5bdf-b194-f117e2a65994",
@@ -7550,7 +7697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2386",
+        "page": 265
       }
     ],
     "description": [
@@ -7680,7 +7829,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2397",
+        "page": 267
       }
     ],
     "description": [
@@ -7735,7 +7886,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["0c4e568e-0f89-548d-bb86-a0f0b6080f59"]
   },
   {
     "id": "448bb39d-4ffb-5b6d-bce7-4ea489bf89ad",
@@ -7749,7 +7901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2405",
+        "page": 268
       }
     ],
     "description": [
@@ -7820,7 +7974,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2363",
+        "page": 259
       }
     ],
     "description": [
@@ -7926,7 +8082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2434",
+        "page": 297
       }
     ],
     "description": [
@@ -8011,7 +8169,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2364",
+        "page": 259
       }
     ],
     "description": [
@@ -8116,7 +8276,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2365",
+        "page": 259
       }
     ],
     "description": [
@@ -8334,7 +8496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2366",
+        "page": 260
       }
     ],
     "description": [
@@ -8478,7 +8642,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2400",
+        "page": 267
       }
     ],
     "description": [
@@ -8567,7 +8733,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2367",
+        "page": 260
       }
     ],
     "description": [
@@ -8634,7 +8802,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2368",
+        "page": 260
       }
     ],
     "description": [
@@ -8697,7 +8867,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2437",
+        "page": 299
       }
     ],
     "description": [
@@ -8751,7 +8923,8 @@
         "against": "ac"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -8766,7 +8939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2416",
+        "page": 270
       }
     ],
     "description": [
@@ -8878,7 +9053,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2414",
+        "page": 270
       }
     ],
     "description": [
@@ -8934,7 +9111,8 @@
         "unit": "minute"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -8949,7 +9127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2413",
+        "page": 270
       }
     ],
     "description": [
@@ -9037,7 +9217,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2389",
+        "page": 265
       }
     ],
     "description": [
@@ -9131,7 +9313,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2369",
+        "page": 260
       }
     ],
     "description": [
@@ -9172,7 +9356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2370",
+        "page": 260
       }
     ],
     "description": [
@@ -9296,7 +9482,8 @@
         }
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -9311,7 +9498,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2418",
+        "page": 271
       }
     ],
     "description": [
@@ -9369,7 +9558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2435",
+        "page": 297
       }
     ],
     "description": [
@@ -9476,7 +9667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2426",
+        "page": 287
       }
     ],
     "description": [
@@ -9638,7 +9831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2373",
+        "page": 261
       }
     ],
     "description": [
@@ -9727,7 +9922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2374",
+        "page": 261
       }
     ],
     "description": [
@@ -9774,7 +9971,8 @@
         "unit": "minute"
       },
       "traditions": ["divine", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -9789,7 +9987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2379",
+        "page": 263
       }
     ],
     "description": [
@@ -9906,7 +10106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2381",
+        "page": 263
       }
     ],
     "description": [
@@ -10037,7 +10239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2422",
+        "page": 271
       }
     ],
     "description": [
@@ -10086,7 +10290,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["5c35afbc-960c-5d4e-bf0d-94e611657e72"]
   },
   {
     "id": "4255ad80-f0e7-5e7c-be1c-aa426b93a3fe",
@@ -10100,7 +10305,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2411",
+        "page": 269
       }
     ],
     "description": [

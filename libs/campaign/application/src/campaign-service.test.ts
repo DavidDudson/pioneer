@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { CampaignId, CampaignMemberId, CampaignName, CampaignRole } from '@pioneer/campaign/domain';
+import { CampaignId, CampaignMemberId, CampaignName, CampaignPageQuery, CampaignRole } from '@pioneer/campaign/domain';
 import type { Campaign, CampaignMember } from '@pioneer/campaign/domain';
 import { CampaignBuilder } from '@pioneer/campaign/domain/testing';
 import { fixedClock, ForbiddenError, newId, NotFoundError, UserId, VersionConflictError } from '@pioneer/shared/kernel';
@@ -17,14 +17,17 @@ const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 
 /** A clock that reads each instant in turn, so creation order is visible. */
-function ticking(...instants: readonly string[]): Clock {
+function ticking(...instants: ReadonlyArray<string>): Clock {
   const queue = instants.map((instant) => fixedClock(instant).now());
+
   return {
     now: (): Temporal.Instant => {
       const next = queue.shift();
+
       if (next === undefined) {
         throw new Error('Clock ran out of instants');
       }
+
       return next;
     },
   };
@@ -56,6 +59,7 @@ describe('CampaignService', () => {
     const missing = CampaignId.parse(newId());
     const error = await rejection(service.get(amiri, missing));
     expect(error).toBeInstanceOf(NotFoundError);
+    // SAFETY: the `toBeInstanceOf(NotFoundError)` assertion above fails the test unless `error` is a NotFoundError, which carries the `descriptor` read here.
     expect((error as NotFoundError).descriptor).toStrictEqual({ key: 'problem.notFound' });
   });
 });
@@ -64,6 +68,7 @@ describe('CampaignService membership', () => {
   test('list holds only the actor’s campaigns, oldest first', async () => {
     // Created newest first, so the order comes from the join times, not insertion.
     const clock = ticking('2026-10-10T12:00:00Z', '2026-10-10T11:00:00Z', '2026-10-10T10:00:00Z');
+
     const service = new CampaignService(
       {
         campaigns: new InMemoryCampaignRepository(),
@@ -72,11 +77,15 @@ describe('CampaignService membership', () => {
       },
       clock,
     );
+
     await service.create(amiri, { name: vaults });
     await service.create(ezren, { name: CampaignName.parse('Kingmaker') });
     await service.create(amiri, { name: CampaignName.parse('Outlaws of Alkenstar') });
-    const listed = await service.list(amiri);
-    expect(listed.map((campaign) => campaign.name)).toStrictEqual([CampaignName.parse('Outlaws of Alkenstar'), vaults]);
+    const listed = await service.list(amiri, CampaignPageQuery.parse({}));
+    expect(listed.items.map((campaign) => campaign.name)).toStrictEqual([
+      CampaignName.parse('Outlaws of Alkenstar'),
+      vaults,
+    ]);
   });
 
   test('a campaign the actor is not in reads as not found', async () => {
@@ -88,9 +97,11 @@ describe('CampaignService membership', () => {
       },
       fixedClock('2026-10-10T10:00:00Z'),
     );
+
     const theirs = await service.create(ezren, { name: vaults });
     const error = await rejection(service.get(amiri, theirs.id));
     expect(error).toBeInstanceOf(NotFoundError);
+    // SAFETY: the `toBeInstanceOf(NotFoundError)` assertion above fails the test unless `error` is a NotFoundError, which carries the `descriptor` read here.
     expect((error as NotFoundError).descriptor).toStrictEqual({ key: 'problem.notFound' });
   });
 });
@@ -99,10 +110,12 @@ describe('CampaignService roster', () => {
   test('names each member and says the actor’s role', async () => {
     const campaigns = new InMemoryCampaignRepository();
     const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
+
     const service = new CampaignService(
       { campaigns, invites: new InMemoryCampaignInviteRepository(), directory },
       fixedClock('2026-10-10T10:00:00Z'),
     );
+
     const created = await campaigns.insert(new CampaignBuilder().ranBy(amiri).withPlayer(ezren).build());
 
     const roster = await service.roster(ezren, created.id);
@@ -119,10 +132,12 @@ describe('CampaignService roster', () => {
     const campaigns = new InMemoryCampaignRepository();
     const seelah = UserId.parse(newId());
     const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(seelah, 'Seelah');
+
     const service = new CampaignService(
       { campaigns, invites: new InMemoryCampaignInviteRepository(), directory },
       fixedClock('2026-10-10T10:00:00Z'),
     );
+
     const party = new CampaignBuilder().ranBy(amiri).withPlayer(ezren).withPlayer(seelah).build();
     await campaigns.insert(party);
 
@@ -140,6 +155,7 @@ describe('CampaignService roster', () => {
       },
       fixedClock('2026-10-10T10:00:00Z'),
     );
+
     const theirs = await service.create(ezren, { name: vaults });
     expect(await rejection(service.roster(amiri, theirs.id))).toBeInstanceOf(NotFoundError);
   });
@@ -147,9 +163,11 @@ describe('CampaignService roster', () => {
 
 function memberOf(campaign: Campaign, userId: UserId): CampaignMember {
   const member = campaign.members.find((candidate) => candidate.userId === userId);
+
   if (member === undefined) {
     throw new Error(`No member ${userId}`);
   }
+
   return member;
 }
 
@@ -181,6 +199,7 @@ describe('CampaignService member management', () => {
   test('the GM can’t remove themselves', async () => {
     const error = await rejection(service.removeMember(amiri, party.id, memberOf(party, amiri).id));
     expect(error).toBeInstanceOf(ForbiddenError);
+    // SAFETY: the `toBeInstanceOf(ForbiddenError)` assertion above fails the test unless `error` is a ForbiddenError, which carries the `descriptor` read here.
     expect((error as ForbiddenError).descriptor).toStrictEqual({ key: 'campaign.members.gmNotRemovable' });
   });
 
@@ -218,6 +237,7 @@ describe('CampaignService member management', () => {
     expect(await rejection(service.get(ezren, party.id))).toBeInstanceOf(NotFoundError);
     const error = await rejection(service.leave(amiri, party.id));
     expect(error).toBeInstanceOf(ForbiddenError);
+    // SAFETY: the `toBeInstanceOf(ForbiddenError)` assertion above fails the test unless `error` is a ForbiddenError, which carries the `descriptor` read here.
     expect((error as ForbiddenError).descriptor).toStrictEqual({ key: 'campaign.members.gmCannotLeave' });
   });
 

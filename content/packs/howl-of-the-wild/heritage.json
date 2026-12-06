@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=298"
       }
     ],
     "description": [
@@ -48,7 +50,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=309"
       }
     ],
     "description": [
@@ -175,7 +179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=292"
       }
     ],
     "description": [
@@ -224,7 +230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=299"
       }
     ],
     "description": [
@@ -238,7 +246,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+        "acuity": "imprecise",
+        "range": 30
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.DNynADD4xhwTAiE5"
     },
@@ -257,7 +272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=288"
       }
     ],
     "description": [
@@ -316,7 +333,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=284"
       }
     ],
     "description": [
@@ -349,7 +368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=310"
       }
     ],
     "description": [
@@ -415,6 +436,22 @@
         "item": "bb9b6b5d-6218-5519-a140-b2dc44d6197b",
         "allowDuplicate": false,
         "predicate": ["evolution:resonating-membranes"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fly"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fly"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:surki",
+        "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
       }
     ],
     "externalIds": {
@@ -435,7 +472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=293"
       }
     ],
     "description": [
@@ -475,7 +514,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=289"
       }
     ],
     "description": [
@@ -528,7 +569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=303"
       }
     ],
     "description": [
@@ -549,6 +592,22 @@
         "type": "circumstance",
         "value": 1,
         "predicate": ["inflicts:confused"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:know-the-way"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:know-the-way"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -569,7 +628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=304"
       }
     ],
     "description": [
@@ -608,7 +669,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=311"
       }
     ],
     "description": [
@@ -683,6 +746,10 @@
         "item": "c38e56e8-d99b-56de-a98e-ee03b7d26ac2",
         "allowDuplicate": false,
         "predicate": ["evolution:dampening-field"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "4ff28741-ce5b-5040-9c74-3abda8fefc9a"
       }
     ],
     "externalIds": {
@@ -703,7 +770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=285"
       }
     ],
     "description": [
@@ -752,7 +821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 30,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=294"
       }
     ],
     "description": [
@@ -801,7 +872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=286"
       }
     ],
     "description": [
@@ -858,7 +931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=312"
       }
     ],
     "description": [
@@ -958,7 +1033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=305"
       }
     ],
     "description": [
@@ -1003,7 +1080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=295"
       }
     ],
     "description": [
@@ -1048,6 +1127,38 @@
           }
         ],
         "prompt": "Select a terrain."
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "terrain",
+        "choices": [
+          {
+            "value": "arctic",
+            "label": "Arctic"
+          },
+          {
+            "value": "desert",
+            "label": "Desert"
+          },
+          {
+            "value": "forest",
+            "label": "Forest"
+          },
+          {
+            "value": "mountain",
+            "label": "Mountain"
+          },
+          {
+            "value": "plain",
+            "label": "Plains"
+          },
+          {
+            "value": "swamp",
+            "label": "Swamp"
+          }
+        ],
+        "prompt": "Select a terrain.",
+        "rollOption": "mottle-coat-centaur-terrain"
       }
     ],
     "externalIds": {
@@ -1068,7 +1179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=300"
       }
     ],
     "description": [
@@ -1114,7 +1227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=296"
       }
     ],
     "description": [
@@ -1158,7 +1273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=287"
       }
     ],
     "description": [
@@ -1206,7 +1323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=301"
       }
     ],
     "description": [
@@ -1327,7 +1446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=306"
       }
     ],
     "description": [
@@ -1370,7 +1491,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=290"
       }
     ],
     "description": [
@@ -1423,7 +1546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=302"
       }
     ],
     "description": [
@@ -1474,7 +1599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=307"
       }
     ],
     "description": [
@@ -1520,7 +1647,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=308"
       }
     ],
     "description": [
@@ -1563,7 +1692,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=297"
       }
     ],
     "description": [
@@ -1611,7 +1742,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=291"
       }
     ],
     "description": [

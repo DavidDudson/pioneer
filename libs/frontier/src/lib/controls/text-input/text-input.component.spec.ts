@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { TextInput } from './text-input.component';
 
 interface Rendered {
@@ -11,12 +12,14 @@ interface Rendered {
   readonly cancels: () => number;
 }
 
-function render(inputs: Readonly<Record<string, unknown>> = {}): Rendered {
+function render(inputs: ComponentInputs<TextInput> = {}): Rendered {
   const fixture = TestBed.createComponent(TextInput);
   fixture.componentRef.setInput('ariaLabel', 'Name');
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   let commits = 0;
   let cancels = 0;
   fixture.componentInstance.committed.subscribe(() => {
@@ -26,10 +29,13 @@ function render(inputs: Readonly<Record<string, unknown>> = {}): Rendered {
     cancels += 1;
   });
   fixture.detectChanges();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const input = (fixture.nativeElement as HTMLElement).querySelector('input');
+
   if (input === null) {
     throw new Error('Expected an input');
   }
+
   return { fixture, input, commits: (): number => commits, cancels: (): number => cancels };
 }
 
@@ -37,6 +43,7 @@ function press(rendered: Rendered, key: 'Enter' | 'Escape'): KeyboardEvent {
   const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
   rendered.input.dispatchEvent(event);
   rendered.fixture.detectChanges();
+
   return event;
 }
 
@@ -98,6 +105,14 @@ describe(TextInput, () => {
     expect(input.hasAttribute('autocapitalize')).toBe(false);
     expect(input.hasAttribute('autocorrect')).toBe(false);
     expect(input.classList).not.toContain('font-mono');
+  });
+
+  it('sets plain text in the UI role and monospace text in the mono face alone', () => {
+    expect(render().input.classList).toContain('font-ui');
+
+    const code = render({ monospace: true });
+    expect(code.input.classList).toContain('font-mono');
+    expect(code.input.classList).not.toContain('font-ui');
   });
 
   it('turns off spellcheck, autocapitalise and autocorrect for monospace text', () => {

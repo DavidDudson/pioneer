@@ -11,22 +11,18 @@
       [edit]="slot().field"
       [notice]="reason === undefined ? undefined : (reason.key | transloco: reason.params)"
     >
-      <pio-spell-picker
-        frInlineEditor
-        [ariaLabel]="slot().label.key | transloco: slot().label.params"
-        [placeholder]="'character.sheet.prepared.placeholder' | transloco"
-        [rows]="slot().rows()"
-        [value]="slot().field.draft()"
-        (valueChange)="slot().field.change($event)"
-        (committed)="slot().field.flushSoon()"
-        (cancelled)="slot().field.cancel()"
-      />
+      <fr-stack frInlineEditorFrame gap="xs">
+        <pio-sheet-slot-filter-panel [messages]="filterMessages" [filter]="slot().filter" />
+        <pio-table-picker
+          frInlineEditor
+          data-autofocus
+          presentation="inline"
+          [properties]="properties"
+          [columns]="columns"
+          [placeholder]="'character.sheet.prepared.placeholder' | transloco"
+          [rows]="slot().rows()"
+        />
+      </fr-stack>
     </fr-inline-field>
   }
-  @if (slot().detail(); as detail) {
-    <pio-spell-details [spell]="detail" />
-  }
-  <fr-stack direction="horizontal" gap="xs">
-    <pio-use-buttons [line]="slot().use()" />
-  </fr-stack>
 </fr-stack>

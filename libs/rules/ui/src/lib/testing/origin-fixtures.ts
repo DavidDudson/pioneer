@@ -35,7 +35,7 @@ const TWO_DAYS_AGO: Temporal.Instant = Temporal.Now.zonedDateTimeISO().subtract(
 
 const SOURCES = [{ kind: 'book', book: 'player-core', page: 266 }];
 
-function origin(hops: readonly unknown[], holder: ContentId = SHIELD_BLOCK): Origin {
+function origin(hops: ReadonlyArray<unknown>, holder: ContentId = SHIELD_BLOCK): Origin {
   return Origin.parse({ hops, entry: holder, sources: SOURCES });
 }
 
@@ -64,6 +64,12 @@ export const SET_WITHOUT_NOTE: Origin = origin([
 
 /** A condition with no value, put on without a campaign event. */
 export const PLAIN_CONDITION: Origin = origin([{ kind: 'condition', condition: FRIGHTENED }]);
+
+/** A master ability its familiar carries, as `masterAbilityRoots` builds it: the hop names the entry holding the rule element. */
+export const FAMILIAR_ABILITY: Origin = origin(
+  [{ kind: 'companion', companion: 'familiar', ability: SHIELD_BLOCK }],
+  SHIELD_BLOCK,
+);
 
 /** Shield Block from the shield, worn, held or invested. */
 export function fromItem(state: string): Origin {

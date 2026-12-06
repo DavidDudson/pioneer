@@ -1,10 +1,16 @@
 {
   "frontier": {
+    "alert": {
+      "dismiss": "Dismiss"
+    },
     "async": {
       "pending": "Working",
       "loading": "Loading",
       "success": "Done",
       "loadFailed": "Could not load this. Try again later.",
+      "empty": "Nothing here yet.",
+      "noMatches": "Nothing matches.",
+      "clearFilters": "Clear filters",
       "actionFailed": "Something went wrong. Try again.",
       "saveFailed": "Could not save. Try again."
     },
@@ -16,8 +22,14 @@
       "saved": "Saved",
       "revert": "Revert"
     },
+    "sheet": {
+      "close": "Close {title}"
+    },
+    "tableToolbar": {
+      "filters": "Filters",
+      "columns": "Columns"
+    },
     "drawer": {
-      "close": "Close {title}",
       "resize": "Resize {title}",
       "width": {
         "narrow": "Narrow",
@@ -26,8 +38,64 @@
       }
     },
     "table": {
-      "columns": "Columns",
-      "resetColumns": "Reset columns"
+      "loadMore": "Load more",
+      "cardMore": "More details",
+      "loadingMore": "Loading more",
+      "retry": "Retry",
+      "sortRank": "Sort position {rank}",
+      "menu": {
+        "label": "Options for {column}",
+        "labelGeneric": "Column options",
+        "sortAscending": "Sort ascending",
+        "sortDescending": "Sort descending",
+        "clearSort": "Clear sort",
+        "hide": "Hide column",
+        "addFilter": "Add filter"
+      },
+      "sample": {
+        "groupIdentity": "Identity",
+        "groupPlay": "Play",
+        "name": "Name",
+        "ancestry": "Ancestry",
+        "class": "Class",
+        "level": "Level",
+        "rarity": "Rarity",
+        "added": "Added",
+        "id": "Id"
+      },
+      "density": {
+        "label": "Row density",
+        "compact": "Compact",
+        "comfortable": "Comfortable"
+      }
+    },
+    "viewTabs": {
+      "label": "Saved views",
+      "name": "View name",
+      "save": "Save view",
+      "remove": "Remove view {name}"
+    },
+    "viewOptions": {
+      "trigger": "Columns",
+      "title": "Columns",
+      "order": "Order",
+      "search": "Search columns",
+      "showAll": "Show all",
+      "reset": "Reset",
+      "defaultGroup": "Columns",
+      "density": "Density",
+      "presets": "Presets",
+      "presetName": "Preset name",
+      "savePreset": "Save columns as preset",
+      "removePreset": "Remove preset {name}",
+      "moveUp": "Move {column} up",
+      "moveDown": "Move {column} down"
+    },
+    "property": {
+      "bool": {
+        "yes": "Yes",
+        "no": "No"
+      }
     },
     "breadcrumbs": {
       "label": "Breadcrumb"
@@ -35,7 +103,7 @@
     "combobox": {
       "noMatches": "No matches"
     },
-    "filterChips": {
+    "toggleGroup": {
       "clearAll": "Clear all",
       "clearAllNamed": "Clear all {label}"
     },
@@ -47,10 +115,21 @@
       "valueText": "{value} of {max}",
       "fraction": "{value}/{max}"
     },
+    "numberInput": {
+      "decrease": "Decrease {label}",
+      "increase": "Increase {label}"
+    },
     "picker": {
+      "modalTitle": "Choose an option",
       "placeholder": "Select…",
       "search": "Search",
       "trigger": "{label}: {value}"
+    },
+    "pips": {
+      "place": "{label} {place}"
+    },
+    "refreshableInput": {
+      "refresh": "Refresh"
     },
     "searchInput": {
       "clear": "Clear search"
@@ -59,8 +138,10 @@
       "placeholder": "Select…"
     },
     "shell": {
-      "mainNav": "Main",
-      "skipToContent": "Skip to content"
+      "skipToContent": "Skip to content",
+      "openSearch": "Search",
+      "hidePanel": "Hide {{panel}}",
+      "showPanel": "Show {{panel}}"
     },
     "inlineEdit": {
       "conflict": "Changed elsewhere. Showing the latest version.",
@@ -70,12 +151,21 @@
       "label": "Filters",
       "add": "Add filter",
       "clearAll": "Clear all",
-      "edit": "Edit filter: {filter}",
-      "remove": "Remove filter: {filter}",
+      "filtersButton": "Filters ({count})",
+      "menu": {
+        "label": "Filter by",
+        "search": "Search properties",
+        "noMatches": "No matching properties"
+      },
+      "drawer": {
+        "title": "Filters",
+        "remove": "Remove filter: {filter}",
+        "removeCaption": "Remove"
+      },
       "editor": "Filter",
-      "field": "Field",
-      "apply": "Apply",
-      "cancel": "Cancel",
+      "done": "Done",
+      "search": "Search",
+      "text": "Contains",
       "min": "Minimum",
       "max": "Maximum",
       "value": "Value",
@@ -86,12 +176,50 @@
         "is": "is",
         "isNot": "is not",
         "isAnyOf": "is any of",
-        "between": "is between"
+        "between": "is between",
+        "isEmpty": "is empty"
       },
       "range": {
         "between": "{min} to {max}",
         "from": "from {value}",
         "upTo": "up to {value}"
+      }
+    },
+    "filterChip": {
+      "phrase": {
+        "is": "{property} is {value}",
+        "isNot": "{property} is not {value}",
+        "isAnyOf": "{property} is any of {value}",
+        "between": "{property} is between {value}",
+        "isEmpty": "{property} is empty"
+      },
+      "draftPhrase": "{property} {operator}",
+      "operatorMenu": "Operator for {property}",
+      "emptyValue": "Choose a value",
+      "remove": "Remove filter: {phrase}"
+    },
+    "stepper": {
+      "back": "Back",
+      "next": "Next",
+      "finish": "Finish",
+      "edit": "Edit",
+      "editNamed": "Edit {label}"
+    },
+    "theme": {
+      "frontier": "Frontier",
+      "veil": "Veil",
+      "desert": "Desert",
+      "arctic": "Arctic",
+      "mountain": "Mountain",
+      "plains": "Plains",
+      "tide": "Tide",
+      "cirrus": "Cirrus",
+      "swamp": "Swamp",
+      "underground": "Underground",
+      "forest": "Forest",
+      "jungle": "Jungle",
+      "family": {
+        "environment": "Environments"
       }
     }
   }

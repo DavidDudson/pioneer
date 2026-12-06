@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2636"
       }
     ],
     "description": [
@@ -87,6 +89,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -105,7 +110,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2636"
       }
     ],
     "description": [
@@ -181,6 +188,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -199,7 +209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2636"
       }
     ],
     "description": [
@@ -275,6 +287,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -293,7 +308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2577"
       }
     ],
     "description": [
@@ -403,6 +420,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "a6a2d2a5-623d-5e4b-bcc1-edca8bcc6255",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -421,7 +442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2637"
       }
     ],
     "description": [
@@ -525,6 +548,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -543,7 +569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2625"
       }
     ],
     "description": [
@@ -659,6 +687,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "affixed",
         "to": "melee-weapon"
@@ -677,7 +708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2602"
       }
     ],
     "description": [
@@ -725,6 +758,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -743,7 +779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 200,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2639"
       }
     ],
     "description": [
@@ -805,7 +843,41 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 18
+            "dc": 18,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes a –1 status penalty to Perception checks for 10 minutes."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but a –2 penalty."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, but a –2 penalty and the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "88ca1b7b-d5de-5978-9ff4-258c9aadef1a"
+                },
+                {
+                  "type": "text",
+                  "text": " by the rosebush."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -933,6 +1005,9 @@
       },
       "bulk": 1,
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -951,7 +1026,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2588"
       }
     ],
     "description": [
@@ -1028,6 +1105,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -1046,7 +1126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 224,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2653"
       }
     ],
     "description": [
@@ -1113,6 +1195,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1131,7 +1216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 224,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2653"
       }
     ],
     "description": [
@@ -1198,6 +1285,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1216,7 +1306,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 224,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2653"
       }
     ],
     "description": [
@@ -1283,6 +1375,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1301,7 +1396,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2589"
       }
     ],
     "description": [
@@ -1435,6 +1532,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -1453,7 +1553,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2613"
       }
     ],
     "description": [
@@ -1532,6 +1634,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "medium-heavy-metal-armor"
@@ -1550,7 +1655,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2613"
       }
     ],
     "description": [
@@ -1629,6 +1736,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "medium-heavy-metal-armor"
@@ -1647,7 +1757,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2613"
       }
     ],
     "description": [
@@ -1726,6 +1838,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "medium-heavy-metal-armor"
@@ -1744,7 +1859,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2581"
       }
     ],
     "description": [
@@ -1820,6 +1937,7 @@
       },
       "bulk": "light",
       "category": "other",
+      "effect": "3f226a27-8119-529f-9ee6-d11f059c6353",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1838,7 +1956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2641"
       }
     ],
     "description": [
@@ -1979,6 +2099,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "199912f5-432d-52b3-b8ad-9a5c677b28ab",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1997,7 +2121,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2583"
       }
     ],
     "description": [
@@ -2118,6 +2244,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "7566aae8-6191-5501-ace3-8b0b155f470c",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2136,7 +2266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2630"
       }
     ],
     "description": [
@@ -2323,6 +2455,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2341,7 +2476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2630"
       }
     ],
     "description": [
@@ -2528,6 +2665,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2546,7 +2686,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2630"
       }
     ],
     "description": [
@@ -2733,6 +2875,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2751,7 +2896,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2594"
       }
     ],
     "description": [
@@ -2851,6 +2998,10 @@
       },
       "bulk": "light",
       "category": "potion",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "9efa307c-04be-5f3e-9953-1daf167fcaa5",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2869,7 +3020,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2585"
       }
     ],
     "description": [
@@ -2955,6 +3108,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2973,7 +3129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2585"
       }
     ],
     "description": [
@@ -3060,6 +3218,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "d851f1b7-6da1-5a11-b0e1-b91d18e4a60b",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3078,7 +3240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2585"
       }
     ],
     "description": [
@@ -3183,6 +3347,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3201,7 +3368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2585"
       }
     ],
     "description": [
@@ -3306,6 +3475,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3324,7 +3496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2585"
       }
     ],
     "description": [
@@ -3411,6 +3585,10 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "80d209ef-b245-5651-9c11-accfb1e2e32a",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3429,7 +3607,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2597"
       }
     ],
     "description": [
@@ -3512,6 +3692,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3530,7 +3713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2586"
       }
     ],
     "description": [
@@ -3638,6 +3823,7 @@
       },
       "bulk": "light",
       "category": "other",
+      "effect": "d46aed2b-3fc7-5c2b-85b7-5adbbe508e16",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3656,7 +3842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2647"
       }
     ],
     "description": [
@@ -3716,6 +3904,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3734,7 +3925,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2611"
       }
     ],
     "description": [
@@ -3818,6 +4011,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "810f11fe-c325-5e27-bc52-026c872a2f11",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3836,7 +4033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2649"
       }
     ],
     "description": [
@@ -3986,6 +4185,10 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
+      "effect": "f649ff93-0f4c-56fb-8089-f364f6f1fd80",
       "damage": {
         "formula": "4d8+10",
         "kind": "healing"
@@ -4008,7 +4211,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2598"
       }
     ],
     "description": [

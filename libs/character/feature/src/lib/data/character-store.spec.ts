@@ -1,11 +1,18 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ANCESTRY_SLOT, Character, CharacterId, CharacterLevel, CharacterPatchField } from '@pioneer/character/domain';
+import {
+  ANCESTRY_SLOT,
+  Character,
+  CharacterId,
+  CharacterLevel,
+  CharacterPatchField,
+  CORE_RULE_LIMITS,
+} from '@pioneer/character/domain';
 import { ChoiceValue, contentId, EntrySlug, PackId, SlotKey } from '@pioneer/rules/sdk';
-import { ApiError } from '@pioneer/shared/web';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../testing/json-fixture';
 import {
   PREBUILD_TIMEOUT,
   prebuildServerStateTesting,
@@ -15,13 +22,13 @@ import { CharacterStore } from './character-store';
 
 const id = CharacterId.parse('0d9f7c1e-3b7a-4c55-9d1f-2a8f2b9c6e10');
 
-interface WireCharacter {
+interface WireCharacter extends JsonObject {
   readonly id: string;
   readonly version: number;
   readonly level: number;
 }
 
-function wire(version: number, level: number): WireCharacter & Record<string, unknown> {
+function wire(version: number, level: number): WireCharacter {
   return {
     id,
     version,
@@ -40,11 +47,27 @@ function wire(version: number, level: number): WireCharacter & Record<string, un
 }
 
 /** The sheet the server sends: the character, and a filled ancestry slot. */
-function sheet(version: number, level: number): Record<string, unknown> {
+/** What the server answers with when a spec reads or edits a character's sheet. */
+interface SheetReply {
+  readonly character: WireCharacter;
+  readonly slots: ReadonlyArray<JsonObject>;
+  readonly languages: { readonly known: ReadonlyArray<string>; readonly open: number };
+}
+
+/** A PATCH's answer: the sheet, and the picks the edit cleared. */
+interface PatchReply extends SheetReply {
+  readonly cleared: ReadonlyArray<JsonObject>;
+}
+
+function sheet(version: number, level: number): SheetReply {
   const character = wire(version, level);
+
+  // SAFETY: the wire character is JSON of the character document, whose build holds the choices.
+  // The test reads only ancestry.
   const {
     choices: { ancestry },
   } = character['build'] as { choices: { ancestry: string } };
+
   return {
     character,
     slots: [{ status: 'filled', key: 'ancestry', subject: { kind: 'root', content: 'ancestry' }, selection: ancestry }],
@@ -53,7 +76,7 @@ function sheet(version: number, level: number): Record<string, unknown> {
 }
 
 /** A PATCH's answer: the sheet, and the picks the edit cleared. */
-function patched(version: number, level: number, cleared: readonly object[] = []): Record<string, unknown> {
+function patched(version: number, level: number, cleared: ReadonlyArray<JsonObject> = []): PatchReply {
   return { ...sheet(version, level), cleared };
 }
 
@@ -73,7 +96,7 @@ describe(CharacterStore, () => {
   async function loadSelected(): Promise<void> {
     store.select(id);
     TestBed.tick();
-    http.expectOne(`/api/characters/${id}`).flush(sheet(1, 1));
+    http.expectOne(`/api/characters/${id}/sheet`).flush({ sheet: sheet(1, 1), ruleLimits: CORE_RULE_LIMITS });
     await settle();
   }
 
@@ -84,7 +107,14 @@ describe(CharacterStore, () => {
     store = TestBed.inject(CharacterStore);
     http = TestBed.inject(HttpTestingController);
     TestBed.tick();
-    http.expectOne('/api/characters').flush([]);
+  });
+
+  it('does not read the character list, which only the list page shows', () => {
+    store.select(id);
+    TestBed.tick();
+
+    http.expectNone('/api/characters');
+    expect(store.selected()).toBeUndefined();
   });
 
   it('decodes the selected character into a class', async () => {
@@ -157,7 +187,7 @@ describe(CharacterStore, () => {
     await vi.waitFor(() => {
       http.expectOne({ method: 'GET', url: `/api/characters/${id}` }).flush(sheet(3, 5));
     });
-    await expect(pending).rejects.toSatisfy((error: unknown) => ApiError.isConflict(error));
+    await expect(pending).rejects.toHaveProperty('isConflict', true);
     expect(store.selected()?.version).toBe(3);
   });
 
@@ -175,7 +205,7 @@ describe(CharacterStore, () => {
     await vi.waitFor(() => {
       http.expectOne({ method: 'GET', url: `/api/characters/${id}` }).flush(sheet(3, 5));
     });
-    await expect(pending).rejects.toSatisfy((error: unknown) => ApiError.isConflict(error));
+    await expect(pending).rejects.toHaveProperty('isConflict', true);
     expect(store.cleared()).toStrictEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind } from '@pioneer/rules/sdk';
+import { ContentKind, ContentLicense } from '@pioneer/rules/sdk';
 
 import type { FoundryJournalPage } from './foundry-journal';
 import type { JournalDocument } from './foundry-release';
@@ -24,17 +24,18 @@ import { gapsOf } from './testing/kind-fixtures';
 const translation = translate(BUILD, { journals: [ARCHETYPES_JOURNAL] });
 
 /** One paragraph of plain text, as rich text. */
-function paragraph(text: string): unknown[] {
+function paragraph(text: string): Array<unknown> {
   return [{ type: 'paragraph', content: [{ type: 'text', text }] }];
 }
 
 /** The archetypes journal with `pages` added before its own. */
-function withPages(...pages: FoundryJournalPage[]): JournalDocument {
+function withPages(...pages: Array<FoundryJournalPage>): JournalDocument {
   const { journal } = ARCHETYPES_JOURNAL;
+
   return { ...ARCHETYPES_JOURNAL, journal: { ...journal, pages: [...pages, ...journal.pages] } };
 }
 
-function archetypeSlugs({ archetypes }: typeof translation): string[] {
+function archetypeSlugs({ archetypes }: typeof translation): Array<string> {
   return archetypes.map(({ envelope }) => String(envelope.slug));
 }
 
@@ -72,19 +73,20 @@ describe('translateKindData: feats and class features', () => {
 
   test('a feature category with no kind is reported and the entry has no data', () => {
     const feature = translate([
-      { id: 'calling000000001', name: 'Calling', type: 'feat', system: { category: 'calling' } },
+      { id: 'mystery0000001', name: 'Mystery', type: 'feat', system: { category: 'mystery' } },
     ]);
 
-    expect(kindDataOf(feature, 'calling')).toBeUndefined();
+    expect(kindDataOf(feature, 'mystery')).toBeUndefined();
     expect(gapsOf(feature)).toContainEqual({
       reason: KindDataGapReason.UnmappedValue,
       field: 'category',
-      raw: 'calling',
+      raw: 'mystery',
     });
   });
 
   test("a reaction feat's trigger keeps its link as rich text", () => {
     const trigger = '<p><strong>Trigger</strong> You cast @UUID[Compendium.pf2e.spells-srd.Item.Heal]{heal}.</p>';
+
     const reaction = translate([
       {
         ...SUDDEN_CHARGE,
@@ -160,6 +162,7 @@ describe('translateKindData: kits at their limits', () => {
       },
     },
   };
+
   const kit = translate([deep, BACKPACK, ROPE]);
 
   test('a container inside a container is reported, the inner container kept as contents', () => {
@@ -185,6 +188,15 @@ describe('translateKindData: kits at their limits', () => {
 });
 
 describe('importArchetypes', () => {
+  test('an archetype takes the licence of its dedication', () => {
+    const legacy = translate([{ ...FIGHTER_DEDICATION, license: ContentLicense.Ogl }], {
+      journals: [ARCHETYPES_JOURNAL],
+    });
+
+    expect(legacy.archetypes[0]?.envelope.license).toBe(ContentLicense.Ogl);
+    expect(translation.archetypes[0]?.envelope).not.toHaveProperty('license');
+  });
+
   test('a page whose dedication is imported is an archetype, multiclass linking its class', () => {
     const [archetype] = translation.archetypes;
     const uuid = 'Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.pAgEfIgHtEr00001';
@@ -207,6 +219,7 @@ describe('importArchetypes', () => {
       BUILD.filter(({ id }) => id !== FIGHTER.id),
       { journals: [ARCHETYPES_JOURNAL] },
     );
+
     const [archetype] = classless.archetypes;
 
     expect(archetype?.kindData.data).toEqual({ dedication: idOf('feat:fighter-dedication') });
@@ -245,6 +258,7 @@ describe('importArchetypes', () => {
         content: '<p><strong>Prerequisites</strong> @UUID[Compendium.pf2e.feats-srd.Item.Fighter Dedication]</p>',
       },
     };
+
     const linked = translate(BUILD, { journals: [withPages(razmiran)] });
 
     expect(archetypeSlugs(linked)).toEqual(['archetype:fighter']);
@@ -262,6 +276,7 @@ describe('importArchetypes', () => {
         '<h2>@UUID[Compendium.pf2e.feats-srd.Item.Basic Maneuver]</h2>',
     },
   };
+
   const dedication = {
     ...FIGHTER_DEDICATION,
     id: 'fEaT000000000099',
@@ -278,6 +293,7 @@ describe('importArchetypes', () => {
 
   test('a feat two pages link, its prerequisites naming neither dedication, is reported with no archetype', () => {
     const unnamed = { ...BASIC_MANEUVER, system: { ...BASIC_MANEUVER.system, prerequisites: { value: [] } } };
+
     const both = translate([...BUILD.filter(({ id }) => id !== BASIC_MANEUVER.id), unnamed, dedication], {
       journals: [withPages(martial)],
     });

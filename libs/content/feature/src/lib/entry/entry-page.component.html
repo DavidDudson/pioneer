@@ -1,8 +1,13 @@
 <fr-page>
   <fr-page-header [title]="Message.Title | transloco" />
   <fr-page-body>
-    <fr-stack gap="md">
-      <fr-link [to]="browse">{{ Message.Back | transloco }}</fr-link>
+    <fr-stack gap="xl">
+      <fr-stack direction="horizontal">
+        @if (origin) {
+          <fr-button (pressed)="backToOrigin()">{{ Message.BackToOrigin | transloco }}</fr-button>
+        }
+        <fr-link [to]="browse" [queryParams]="browseParams()">{{ Message.Back | transloco }}</fr-link>
+      </fr-stack>
       <fr-async-region [errorMessage]="Message.LoadError | transloco">
         <ng-template frAsyncPending>
           <fr-stack gap="xs">
@@ -12,15 +17,13 @@
           </fr-stack>
         </ng-template>
         <ng-template [frAsyncData]="registry">
-          @if (card(); as shown) {
-            <pio-entry-preview full [preview]="shown" [headingLevel]="headingLevel" />
-          } @else {
-            <fr-empty-state
-              [icon]="missingIcon"
-              [title]="Message.MissingTitle | transloco"
-              [description]="Message.MissingDescription | transloco"
-            />
-          }
+          <pio-content-entry-view
+            full
+            [card]="card()"
+            [stores]="stores()"
+            [untranslated]="untranslated()"
+            [headingLevel]="headingLevel"
+          />
         </ng-template>
       </fr-async-region>
     </fr-stack>

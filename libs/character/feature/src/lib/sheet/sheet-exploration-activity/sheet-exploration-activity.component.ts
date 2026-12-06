@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ExplorationCommandField } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, Select, Skeleton, Stack, Text } from '@pioneer/frontier';
+import { AsyncData, AsyncPending, AsyncRegion, Skeleton, Stack, Text } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { ContentId } from '@pioneer/rules/sdk';
+import { OptionPicker } from '@pioneer/rules/ui';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
@@ -18,7 +19,7 @@ const NONE = 'none';
  */
 @Component({
   selector: 'pio-sheet-exploration-activity',
-  imports: [AsyncData, AsyncPending, AsyncRegion, Select, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [OptionPicker, AsyncData, AsyncPending, AsyncRegion, Skeleton, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-exploration-activity.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -29,12 +30,14 @@ export class SheetExplorationActivity {
   protected readonly registry = injectContentRegistry(EXPLORATION_CONTENT_KINDS);
   protected readonly playQuery = this.#play.play;
 
-  protected readonly choices = computed((): readonly SelectOption<string>[] => {
+  protected readonly choices = computed((): ReadonlyArray<SelectOption<string>> => {
     const registry = this.registry.data();
+
     const none: SelectOption<string> = {
       value: NONE,
       label: this.#i18n.translate('character.sheet.exploration.activity.none'),
     };
+
     return [
       none,
       ...(registry === undefined

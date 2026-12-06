@@ -15,6 +15,7 @@ export const HttpStatus = {
   TooManyRequests: 429,
   InternalServerError: 500,
 } as const;
+
 export type HttpStatus = ValueOf<typeof HttpStatus>;
 
 /** RFC 9457 `type` of every problem the API returns. */
@@ -29,6 +30,7 @@ export const ProblemType = {
   RateLimited: 'rate-limited',
   Internal: 'internal',
 } as const;
+
 export type ProblemType = ValueOf<typeof ProblemType>;
 
 /**
@@ -133,9 +135,9 @@ export class ValidationError extends DomainError {
   public readonly status = HttpStatus.UnprocessableContent;
   public readonly type = ProblemType.Validation;
   public readonly descriptor = message(ProblemMessage.Validation);
-  public readonly issues: readonly FieldIssue[];
+  public readonly issues: ReadonlyArray<FieldIssue>;
 
-  public constructor(issues: readonly FieldIssue[]) {
+  public constructor(issues: ReadonlyArray<FieldIssue>) {
     super(
       `The request is invalid: ${issues.map((issue) => `${issue.path.join('.')} ${issue.message.key}`).join(', ')}`,
     );
@@ -163,4 +165,5 @@ export const ProblemSchema = z.object({
   message: MessageDescriptorSchema,
   issues: z.array(FieldIssueSchema).optional(),
 });
+
 export type Problem = z.infer<typeof ProblemSchema>;

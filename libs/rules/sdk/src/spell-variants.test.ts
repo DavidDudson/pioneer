@@ -3,20 +3,38 @@ import { describe, expect, test } from 'bun:test';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import type { JsonObject, JsonValue as FixtureJson } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = ContentEntry.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 const PACK = 'player-core';
 const SLUG = 'spell:heal';
 
+/** A spell as JSON. */
+interface SpellFixture {
+  readonly id: string;
+  readonly pack: string;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<FixtureJson>;
+  readonly description: ReadonlyArray<FixtureJson>;
+  readonly rules: ReadonlyArray<FixtureJson>;
+  readonly data: JsonObject;
+}
+
 /** Heal, with `data` laid over its own. */
-function heal(data: object): object {
+function heal(data: JsonObject): SpellFixture {
   return {
     id: contentId(PackId.parse(PACK), EntrySlug.parse(SLUG)),
     pack: PACK,
@@ -38,7 +56,7 @@ function heal(data: object): object {
   };
 }
 
-function withVariants(variants: readonly object[]): object {
+function withVariants(variants: ReadonlyArray<JsonObject>): SpellFixture {
   return heal({ variants });
 }
 

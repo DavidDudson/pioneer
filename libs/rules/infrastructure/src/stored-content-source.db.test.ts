@@ -28,7 +28,22 @@ const adminUrl = testDatabaseUrl();
 const clock = fixedClock('2026-10-11T10:00:00Z');
 const PACK = 'stored-ancestries';
 
-function ancestryEntry(slug: string, name: string, pack: string = PACK): object {
+/** An entry as JSON. */
+interface EntryFixture {
+  readonly id: string;
+  readonly pack: string;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+  readonly data: object;
+}
+
+function ancestryEntry(slug: string, name: string, pack: string = PACK): EntryFixture {
   return {
     id: contentId(PackId.parse(pack), EntrySlug.parse(`ancestry:${slug}`)),
     pack,
@@ -54,8 +69,9 @@ function ancestryEntry(slug: string, name: string, pack: string = PACK): object 
 }
 
 /** A pack of ancestries, as its JSON files would hold it. */
-function ancestryPack(ancestries: readonly (readonly [string, string])[], pack: string = PACK): PackContents {
+function ancestryPack(ancestries: ReadonlyArray<readonly [string, string]>, pack: string = PACK): PackContents {
   const packFile = { id: pack, title: 'Test Pack', publisher: 'Pioneer', license: 'homebrew' };
+
   return packContentsFromFiles(packFile, [ancestries.map(([slug, name]) => ancestryEntry(slug, name, pack))]);
 }
 
@@ -149,6 +165,7 @@ describe.skipIf(adminUrl === undefined)('StoredContentSource (postgres)', () => 
       ['dwarf', 'Dwarf'],
       ['gnome', 'Gnome'],
     ]);
+
     await seed(pack);
     // A stored pack.json the reader refuses, as a content shape this image cannot read would be.
     const stored = eq(contentPacks.id, contentPackId(pack.file.id));
@@ -156,10 +173,12 @@ describe.skipIf(adminUrl === undefined)('StoredContentSource (postgres)', () => 
       .update(contentPacks)
       .set({ data: sql`${contentPacks.data} || '{"unknownField": true}'::jsonb` })
       .where(stored);
-    const failed = await source.registry().then(
-      () => 'served',
-      () => 'refused',
-    );
+
+    const failed = await source
+      .registry()
+      .then(() => 'served')
+      .catch(() => 'refused');
+
     await database.db.update(contentPacks).set({ data: pack.file }).where(stored);
 
     const recovered = await source.registry();

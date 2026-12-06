@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { PERCEPTION } from '@pioneer/character/domain';
-import { Button, ButtonVariant, Select, Stack, Text } from '@pioneer/frontier';
+import { Button, ButtonVariant, Stack, Text } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import { Selector } from '@pioneer/rules/sdk';
+import { OptionPicker } from '@pioneer/rules/ui';
 
 import { PlayStore } from '../../data/play-store';
 import { defaultInitiative, initiativeChoices } from '../sheet-initiative';
@@ -23,7 +24,7 @@ function modifierText(total: number): string {
  */
 @Component({
   selector: 'pio-sheet-initiative',
-  imports: [Button, Select, Stack, Text, TranslocoPipe],
+  imports: [OptionPicker, Button, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-initiative.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -41,14 +42,17 @@ export class SheetInitiative {
   protected readonly rolled = signal(false);
 
   /** Perception, then each skill and Lore, with its modifier as an initiative roll. */
-  protected readonly choices = computed((): readonly InitiativeChoice[] => {
+  protected readonly choices = computed((): ReadonlyArray<InitiativeChoice> => {
     const registry = this.#state.engine();
     const character = this.#state.character();
     const skills = this.#state.picks.skills();
+
     if (registry === undefined || character === undefined || skills === undefined) {
       return [];
     }
+
     const perception = registry.statisticsFor(PERCEPTION).at(-1)?.definition.name ?? PERCEPTION;
+
     return initiativeChoices({ registry, character }, perception, skills);
   });
 
@@ -57,13 +61,15 @@ export class SheetInitiative {
     const choices = this.choices();
     const registry = this.#state.engine();
     const picked = choices.find(({ selector }) => selector === this.#picked());
+
     if (picked !== undefined || registry === undefined) {
       return picked;
     }
+
     return defaultInitiative(registry, this.#play.play.data()?.play.exploration, choices);
   });
 
-  protected readonly options = computed((): readonly SelectOption<string>[] =>
+  protected readonly options = computed((): ReadonlyArray<SelectOption<string>> =>
     this.choices().map(({ selector, name, total }) => ({
       value: selector,
       label: this.#i18n.translate('character.sheet.initiative.option', { name, modifier: modifierText(total) }),
@@ -76,6 +82,7 @@ export class SheetInitiative {
 
   protected readonly roll = (): void => {
     const choice = this.current();
+
     if (choice !== undefined) {
       this.#rolls.rollInitiative(choice.name, choice.selector);
       this.rolled.set(true);

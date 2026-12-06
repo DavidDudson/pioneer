@@ -7,26 +7,29 @@ import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-exper
 
 import { TEST_PACKS } from './test-packs';
 
+/** How long a read stays fresh, as in the app: a store the sheet bundle seeded does not read again on mount. */
+const STALE_TIME = 30_000;
+
 /**
- * HTTP backed by `HttpTestingController`, a fresh TanStack Query cache that never retries, and the official packs'
+ * HTTP backed by `HttpTestingController`, a fresh TanStack Query cache that never retries and holds reads fresh, and the official packs'
  * content bundles served from memory (`base`, `TEST_PACKS` unless given), with `extraPacks` beside them.
  */
 export function provideServerStateTesting(
-  extraPacks: readonly PackContentsLoader[] = [],
-  base: readonly PackContentsLoader[] = TEST_PACKS,
-): (Provider | EnvironmentProviders)[] {
+  extraPacks: ReadonlyArray<PackContentsLoader> = [],
+  base: ReadonlyArray<PackContentsLoader> = TEST_PACKS,
+): Array<Provider | EnvironmentProviders> {
   return [
     provideHttpClient(),
     provideHttpClientTesting(),
-    provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { retry: false } } })),
+    provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: STALE_TIME } } })),
     ...provideContentTesting(new TestContentDelivery([...base, ...extraPacks])),
   ];
 }
 
 /** Builds what `provideServerStateTesting(extraPacks, base)` serves, before a page opens and its test starts waiting. */
 export async function prebuildServerStateTesting(
-  extraPacks: readonly PackContentsLoader[] = [],
-  base: readonly PackContentsLoader[] = TEST_PACKS,
+  extraPacks: ReadonlyArray<PackContentsLoader> = [],
+  base: ReadonlyArray<PackContentsLoader> = TEST_PACKS,
 ): Promise<void> {
   await prebuildContentTesting([...base, ...extraPacks]);
 }

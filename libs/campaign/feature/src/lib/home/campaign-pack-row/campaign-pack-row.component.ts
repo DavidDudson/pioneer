@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { CampaignId, EnabledPack, EnabledPackId } from '@pioneer/campaign/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text } from '@pioneer/frontier';
 import { ApiError } from '@pioneer/shared/web';
 
 import { CampaignStore } from '../../data/campaign-store';
@@ -12,7 +12,7 @@ import { CampaignStore } from '../../data/campaign-store';
  */
 @Component({
   selector: 'pio-campaign-pack-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, Text, TranslocoPipe],
   templateUrl: './campaign-pack-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,11 +27,13 @@ export class CampaignPackRow {
   readonly #i18n = inject(TranslocoService);
 
   /** A pack another enabled pack still extends says so; anything else is a retry. */
-  protected readonly describeDisableError = (error: unknown): string => {
+  protected readonly describeDisableError = (error: Error): string => {
     if (ApiError.isConflict(error)) {
       const { key, params } = ApiError.describe(error);
+
       return this.#i18n.translate(key, params);
     }
+
     return this.#i18n.translate('campaign.packs.disableFailed');
   };
 
@@ -43,9 +45,11 @@ export class CampaignPackRow {
 
   #campaignId(): CampaignId {
     const campaign = this.#store.selected.data();
+
     if (campaign === undefined) {
       throw new Error('No campaign loaded');
     }
+
     return campaign.id;
   }
 }

@@ -5,6 +5,7 @@ import type { CharacterDocument } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, ContentRegistry, ContentText } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
 import { ImportKind, PathbuilderName } from './import-kind';
@@ -14,32 +15,41 @@ import { SpellGapReason } from './spell-listing';
 import type { SpellGap } from './spell-listing';
 
 const pack = new ContentPackBuilder().withId('innate-import');
+
 pack
   .withSpell('ill-omen', { rank: 1, traditions: [], traits: [] })
   .withSpell('bane', { rank: 1, traditions: [], traits: [] })
   .withSpell('slow', { rank: 3, traditions: [], traits: [] })
   .withSpell('oaken-resilience', { rank: 2, traditions: [], traits: [] });
+
 const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
 const GIFT = pack.idOf(ContentKind.ClassFeature, 'fey-gift');
 const OAK = pack.idOf(ContentKind.ClassFeature, 'oak-gift');
-const entry = (slug: string): object => ({
+
+const entry = (slug: string): JsonObject => ({
   key: 'SpellcastingEntry',
   slug,
   tradition: 'primal',
   attribute: 'cha',
   preparation: 'innate',
 });
+
 interface Gift {
   readonly spell: string;
   readonly rank: number;
-  readonly predicate?: readonly string[];
+  readonly predicate?: ReadonlyArray<string>;
 }
-const gives = (slug: string, { spell, rank, predicate }: Gift): object => ({
-  key: 'InnateSpells',
-  entry: slug,
-  spells: [{ rank, spell: spellId(spell) }],
-  ...(predicate === undefined ? {} : { predicate }),
-});
+
+const gives = (slug: string, { spell, rank, predicate }: Gift): JsonObject => {
+  const grant = {
+    key: 'InnateSpells',
+    entry: slug,
+    spells: [{ rank, spell: spellId(spell) }],
+  };
+
+  return predicate === undefined ? grant : { ...grant, predicate };
+};
+
 pack
   .withClassFeature('fey-gift', {
     rules: [
@@ -66,28 +76,34 @@ pack
       { key: 'GrantItem', item: OAK },
     ],
   });
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const slots = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
-const NAMES: readonly (readonly [string, string])[] = [
+
+const NAMES: ReadonlyArray<readonly [string, string]> = [
   ['ill-omen', 'Ill Omen'],
   ['bane', 'Bane'],
   ['slow', 'Slow'],
   ['oaken-resilience', 'Oaken Resilience'],
 ];
+
 const lookup = entryLookup({
   [ImportKind.Spell]: NAMES.map(([slug, name]) => ({
     id: ContentId.parse(spellId(slug)),
     name: ContentText.parse(name),
   })),
 });
+
 const content = { slots, lookup };
 
 function wizard(): CharacterDocument {
   return new CharacterBuilder().picking('class', pack.idOf(ContentKind.Class, 'wizard')).atLevel(5).build().document;
 }
 
-function innate(name: string, ...ranks: readonly ImportedSpellRank[]): ImportedCaster {
+function innate(name: string, ...ranks: ReadonlyArray<ImportedSpellRank>): ImportedCaster {
   return {
     name: PathbuilderName.parse(name),
     tradition: PathbuilderName.parse('primal'),
@@ -98,7 +114,7 @@ function innate(name: string, ...ranks: readonly ImportedSpellRank[]): ImportedC
   };
 }
 
-function ranked(at: ImportedSpellRank['rank'], ...spells: readonly string[]): ImportedSpellRank {
+function ranked(at: ImportedSpellRank['rank'], ...spells: ReadonlyArray<string>): ImportedSpellRank {
   return { rank: at, spells: spells.map((spell) => PathbuilderName.parse(spell)) };
 }
 

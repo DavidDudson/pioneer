@@ -1,5 +1,5 @@
-import { ContentId, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentKind, OriginHop, SlotKey } from '@pioneer/rules/sdk';
+import { contentIdOf, OriginHopKind } from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentId, ContentKind, OriginHop, SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { ChoicePicks } from './choices';
@@ -23,16 +23,16 @@ export interface RootSlotDefinition {
 
 /** A root slot on the character, with what it offers and the pick that answers it. */
 export interface RootSlot extends RootSlotDefinition {
-  readonly options: readonly OfferedOption[];
+  readonly options: ReadonlyArray<OfferedOption>;
   /** Undefined while the slot is open: no pick, or a pick the slot doesn't offer. */
   readonly pick: ContentId | undefined;
 }
 
 /** The root slots read against the picks: each slot, the roots their picks add, and the picks that aren't on offer. */
 export interface RootSlotsRead {
-  readonly slots: readonly RootSlot[];
-  readonly roots: readonly GrantRoot[];
-  readonly errors: readonly GrantError[];
+  readonly slots: ReadonlyArray<RootSlot>;
+  readonly roots: ReadonlyArray<GrantRoot>;
+  readonly errors: ReadonlyArray<GrantError>;
 }
 
 /** What a root slot offers: entries of its kind, and when it is `within` another, only those that fit that slot's pick. */
@@ -42,11 +42,14 @@ interface SlotScope {
   readonly nested: boolean;
   /** The pick of the slot it is `within`; undefined when that slot is open, or the slot is within none. */
   readonly parent: ContentId | undefined;
+  /** The slot's own pick, which stays on offer even from an unsupported pack. */
+  readonly held?: ContentId | undefined;
 }
 
 /** Whether the slot offers `entry`: of its kind, and when nested, belonging to the parent pick or to none. */
 function offers({ kind, nested, parent }: SlotScope, entry: GrantEntry): boolean {
   const fits = !nested || entry.belongsTo === undefined || entry.belongsTo === parent;
+
   return entry.kind === kind && fits;
 }
 
@@ -55,19 +58,23 @@ function byLabel(left: OfferedOption, right: OfferedOption): number {
   return byCodeUnit(left.label, right.label) || byCodeUnit(left.value, right.value);
 }
 
-/** Every entry the slot offers, sorted by name, then id. */
-function offered(scope: SlotScope): OfferedOption[] {
-  const entries = scope.lookup.ofKind(scope.kind).filter((entry) => offers(scope, entry));
+/** Every entry the slot offers, sorted by name, then id; one of an unsupported pack only if it is the slot's pick. */
+function offered(scope: SlotScope): Array<OfferedOption> {
+  const entries = scope.lookup
+    .ofKind(scope.kind)
+    .filter((entry) => offers(scope, entry) && (entry.facts?.unsupported !== true || entry.id === scope.held));
+
   return entries.map((entry) => ({ value: entry.id, label: entry.name, summary: undefined })).toSorted(byLabel);
 }
 
 /** `definition` with its offer, worked out the first time it is read, and `pick`. */
 function slotOf(definition: RootSlotDefinition, scope: SlotScope, pick: ContentId | undefined): RootSlot {
-  const offer = new Offer(() => offered(scope));
+  const offer = new Offer(() => offered({ ...scope, held: pick }));
+
   return {
     ...definition,
     pick,
-    get options(): readonly OfferedOption[] {
+    get options(): ReadonlyArray<OfferedOption> {
       return offer.options;
     },
   };
@@ -75,8 +82,9 @@ function slotOf(definition: RootSlotDefinition, scope: SlotScope, pick: ContentI
 
 /** The entry `value` names, if the slot offers it. */
 function pickOf(value: ChoiceValue, scope: SlotScope): ContentId | undefined {
-  const id = ContentId.safeParse(value);
-  const entry = id.success ? scope.lookup.entry(id.data) : undefined;
+  const id = contentIdOf(value);
+  const entry = id === undefined ? undefined : scope.lookup.entry(id);
+
   return entry !== undefined && offers(scope, entry) ? entry.id : undefined;
 }
 
@@ -105,6 +113,7 @@ function readSlot(definition: RootSlotDefinition, value: ChoiceValue | undefined
   const pick = value === undefined ? undefined : pickOf(value, scope);
   const hop: OriginHop = { kind: OriginHopKind.Choice, slot: definition.key };
   const unoffered = pick === undefined && value !== undefined;
+
   return {
     slot: slotOf(definition, scope, pick),
     root: pick === undefined ? undefined : { entry: pick, hop },
@@ -121,19 +130,23 @@ function readSlot(definition: RootSlotDefinition, value: ChoiceValue | undefined
  * offer is.
  */
 export function readRootSlots(
-  definitions: readonly RootSlotDefinition[],
+  definitions: ReadonlyArray<RootSlotDefinition>,
   picks: ChoicePicks,
   lookup: ContentLookup,
 ): RootSlotsRead {
   const answered = new Map<SlotKey, ContentId>();
-  const reads: SlotRead[] = [];
+  const reads: Array<SlotRead> = [];
+
   for (const definition of definitions) {
     const read = readSlot(definition, picks.get(definition.key), scopeOf(definition, lookup, answered));
+
     if (read.root !== undefined) {
       answered.set(definition.key, read.root.entry);
     }
+
     reads.push(read);
   }
+
   return {
     slots: reads.map((read) => read.slot),
     roots: reads.flatMap((read) => read.root ?? []),

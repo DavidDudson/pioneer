@@ -23,12 +23,13 @@ import type { SourcedEntry } from './source-check';
 const AUTHOR = '00000000-0000-4000-8000-000000000002';
 
 /** The issues with `homebrew/sanity` citing `sources`. */
-function issuesCiting(...sources: readonly z.input<typeof SourceRef>[]): readonly FieldIssue[] {
+function issuesCiting(...sources: ReadonlyArray<z.input<typeof SourceRef>>): ReadonlyArray<FieldIssue> {
   const entry: SourcedEntry = {
     pack: PackId.parse('homebrew'),
     slug: EntrySlug.parse('statistic:sanity'),
     sources: sources.map((source) => SourceRef.parse(source)),
   };
+
   return sourceIssues(entry, bookRegistry);
 }
 
@@ -41,14 +42,16 @@ function homebrew(pack: string): z.input<typeof SourceRef> {
 }
 
 /** The entries `checkPackSources` rejects in `pack`. */
-function rejected(pack: ContentPack): readonly string[] {
+function rejected(pack: ContentPack): ReadonlyArray<string> {
   try {
     checkPackSources(pack, bookRegistry);
+
     return [];
   } catch (error) {
     if (error instanceof SourceCheckError) {
       return error.entries.map((missourced) => missourced.entry);
     }
+
     throw error;
   }
 }
@@ -60,13 +63,13 @@ describe('source checks', () => {
   });
 
   test('names the entry, the source and the book that is not registered', () => {
-    expect(issuesCiting(book('player-core'), book('core-rulebook'))).toStrictEqual([
+    expect(issuesCiting(book('player-core'), book('bestiary'))).toStrictEqual([
       {
         path: ['sources', 1, 'book'],
         message: message(RulesMessage.SourceUnknownBook, {
           entry: 'homebrew/statistic:sanity',
           index: 1,
-          book: 'core-rulebook',
+          book: 'bestiary',
         }),
       },
     ]);
@@ -94,10 +97,11 @@ describe('source checks', () => {
   test('a wrongly sourced pack fails with every rejected entry', () => {
     const pack = new ContentPackBuilder()
       .withId('homebrew')
-      .withAncestry('lizardfolk', { sources: [book('core-rulebook')] })
+      .withAncestry('lizardfolk', { sources: [book('bestiary')] })
       .withStatistic('sanity', { sources: [homebrew('someone-else')] })
       .withStatistic('luck')
       .build();
+
     expect(rejected(pack)).toStrictEqual(['homebrew/ancestry:lizardfolk', 'homebrew/statistic:sanity']);
   });
 
@@ -106,8 +110,9 @@ describe('source checks', () => {
       manifest: { id: 'homebrew', title: 'Homebrew', publisher: 'Tests', license: ContentLicense.Homebrew },
       ancestries: [],
       creatures: [],
-      variantRules: [{ slug: 'variant-rule:gritty', name: 'Gritty', sources: [book('core-rulebook')], rules: [] }],
+      variantRules: [{ slug: 'variant-rule:gritty', name: 'Gritty', sources: [book('bestiary')], rules: [] }],
     });
+
     expect(rejected(pack)).toStrictEqual(['homebrew/variant-rule:gritty']);
   });
 
@@ -124,7 +129,7 @@ describe('source checks', () => {
             name: 'Lizard',
             rarity: 'common',
             traits: [],
-            sources: [book('core-rulebook')],
+            sources: [book('bestiary')],
             description: [],
             rules: [],
             data: {},
@@ -132,6 +137,7 @@ describe('source checks', () => {
         ],
       ],
     );
+
     expect(rejected(pack)).toStrictEqual(['homebrew/language:lizard']);
   });
 });

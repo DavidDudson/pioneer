@@ -11,7 +11,7 @@ import {
 } from '@pioneer/character/domain/testing';
 import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import { fixedContent } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -47,15 +47,17 @@ describe('PlayService daily preparations changing prepared spells', () => {
   async function patch(command: PlayCommand): Promise<CharacterPlay> {
     const saved = await play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command });
     ({ revision } = saved);
+
     return saved;
   }
 
-  async function refused(command: PlayCommand): Promise<unknown> {
+  async function refused(command: PlayCommand): Promise<Error> {
     return rejection(play.patch(ezren.ownerId, ezren.id, { expectedRevision: revision, command }));
   }
 
   async function choice(slot: SlotKey): Promise<string | undefined> {
     const stored = await repository.findById(ezren.id);
+
     return stored?.document.build.choices[slot];
   }
 

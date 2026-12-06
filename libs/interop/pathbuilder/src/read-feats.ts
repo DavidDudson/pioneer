@@ -22,25 +22,28 @@ export interface ImportedFeat {
 
 function named(value: string | null | undefined): PathbuilderName | undefined {
   const trimmed = value?.trim() ?? '';
+
   return trimmed === '' ? undefined : PathbuilderName.parse(trimmed);
 }
 
 /** The export's feats in order, rows with no name or a level outside 1 to 20 left out. */
-export function importedFeats(build: PathbuilderBuild): ImportedFeat[] {
-  return build.feats.flatMap(([rawName, choice, rawType, rawLevel, slot]): ImportedFeat[] => {
+export function importedFeats(build: PathbuilderBuild): Array<ImportedFeat> {
+  return build.feats.flatMap(([rawName, choice, rawType, rawLevel, slot]): Array<ImportedFeat> => {
     const name = named(rawName);
     const type = named(rawType);
     const level = Level.safeParse(rawLevel);
+
     if (name === undefined || type === undefined || !level.success) {
       return [];
     }
+
     return [
       {
         name,
         choice: named(choice),
         type,
         level: level.data,
-        slot: named(typeof slot === 'string' ? slot : undefined),
+        slot: named(slot),
         slotted: !SLOTLESS_TYPES.has(type),
       },
     ];

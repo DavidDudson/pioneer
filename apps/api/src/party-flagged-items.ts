@@ -29,16 +29,19 @@ export class PartyFlaggedItems extends FlaggedItems {
     this.#flagged = flagged;
   }
 
-  public override async of(campaignId: CampaignId): Promise<readonly FlaggedItem[]> {
+  public override async of(campaignId: CampaignId): Promise<ReadonlyArray<FlaggedItem>> {
     const party = await this.#db
       .select({ characterId: campaignCharacters.characterId })
       .from(campaignCharacters)
       .where(eq(campaignCharacters.campaignId, campaignId))
       .orderBy(campaignCharacters.attachedAt, campaignCharacters.id);
+
     const found = await Promise.all(party.map(async (row) => this.#characters.findById(row.characterId)));
+
     const lines = await Promise.all(
       found.map(async (character) => (character === undefined ? [] : this.#flagged.of(character))),
     );
+
     return lines.flat().map((line) => toFlaggedItem(line));
   }
 }

@@ -1,0 +1,38 @@
+<div
+  frToggleGroupField
+  frRovingFocus
+  rovingWrap
+  role="toolbar"
+  [class]="groupClasses"
+  [attr.id]="id() ?? null"
+  [attr.aria-label]="label() ?? null"
+  [attr.aria-labelledby]="labelledBy() ?? null"
+  [attr.aria-describedby]="describedBy() ?? null"
+  [attr.aria-invalid]="ariaInvalid() || null"
+>
+  @for (option of options(); track option.value) {
+    <fr-toggle-button
+      frRovingFocusItem
+      [rovingSelected]="isSelected(option.value)"
+      [rovingDisabled]="disabled()"
+      [size]="chipSize"
+      [disabled]="disabled()"
+      [value]="isSelected(option.value)"
+      (valueChange)="setSelected(option.value, $event)"
+      >{{ option.label }}</fr-toggle-button
+    >
+  }
+  @if (anySelected()) {
+    <!-- Several groups share a page (kind, rarity, traits): the name says which one this clears. -->
+    <fr-button
+      frRovingFocusItem
+      [variant]="clearVariant"
+      [size]="chipSize"
+      [disabled]="disabled()"
+      [ariaLabel]="label() ? ('frontier.toggleGroup.clearAllNamed' | transloco: { label: label() }) : undefined"
+      [describedBy]="labelledBy()"
+      (pressed)="clear()"
+      >{{ 'frontier.toggleGroup.clearAll' | transloco }}</fr-button
+    >
+  }
+</div>

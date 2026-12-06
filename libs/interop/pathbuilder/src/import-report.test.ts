@@ -4,7 +4,7 @@ import { ContentRegistry, ContentText, ExternalId } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { Uuid } from '@pioneer/shared/kernel';
 
-import { entryLookup, matchKey, registryLookup } from './content-lookup';
+import { entryLookup, registryLookup } from './content-lookup';
 import briarRose from './fixtures/briar-rose.json';
 import mordred from './fixtures/mordred.json';
 import { ImportKind, PathbuilderName } from './import-kind';
@@ -18,21 +18,6 @@ const potionId = Uuid.parse('6f1f7a52-6a43-4d1e-8f6e-6d1cbb1e7a02');
 function imported(kind: ImportKind, name: string): ImportedName {
   return { kind, name: PathbuilderName.parse(name) };
 }
-
-describe('matchKey', () => {
-  test.each([
-    ['Healing Potion (Moderate)', 'Healing Potion, Moderate'],
-    ["Nature's Reprisal", 'Nature’s Reprisal'],
-    ['Wisteria-And-Peony Reunion', 'wisteria and peony reunion'],
-    ['Élan', 'elan'],
-  ])('%s matches %s', (left, right) => {
-    expect(matchKey(left)).toBe(matchKey(right));
-  });
-
-  test('keeps different variants apart', () => {
-    expect(matchKey('Healing Potion (Moderate)')).not.toBe(matchKey('Healing Potion (Minor)'));
-  });
-});
 
 describe('buildImportReport', () => {
   const lookup = entryLookup({
@@ -55,8 +40,9 @@ describe('buildImportReport', () => {
       ],
       lookup,
     );
+
     const rows = report.groups.flatMap((group) => group.rows);
-    expect<string[][]>(rows.map((row) => [row.name, row.status])).toEqual([
+    expect<Array<Array<string>>>(rows.map((row) => [row.name, row.status])).toEqual([
       ['dwarf', MatchStatus.Matched],
       ['Goloma', MatchStatus.Unmatched],
       ['Shield Block', MatchStatus.KindNotLoaded],
@@ -79,6 +65,7 @@ describe('buildImportReport', () => {
       ],
       lookup,
     );
+
     expect(report.groups.map((group) => group.kind)).toEqual([
       ImportKind.ClassFeature,
       ImportKind.Spell,
@@ -94,9 +81,11 @@ describe('buildImportReport: golden fixture against loaded packs', () => {
   const registry = new ContentRegistry();
   registry.register(new ContentPackBuilder().withAncestry('human').withAncestry('dwarf').build());
   const read = readPathbuilderExport(briarRose);
+
   if (!read.ok) {
     throw new Error('fixture must read');
   }
+
   const report = buildImportReport(read.value.names, registryLookup(registry));
 
   test('Goloma is not in the loaded packs, so the ancestry is unmatched', () => {
@@ -119,6 +108,7 @@ describe('buildImportReport: golden fixture against loaded packs', () => {
       ImportKind.Spell,
       ImportKind.Ritual,
     ]);
+
     const others = report.groups.filter((group) => !indexed.has(group.kind));
     expect(others.flatMap((group) => group.rows).every((row) => row.status === MatchStatus.KindNotLoaded)).toBe(true);
   });
@@ -146,6 +136,7 @@ describe('buildImportReport: golden fixture against loaded packs', () => {
         .withClassFeature('spirit-medium')
         .build(),
     );
+
     const names = [
       imported(ImportKind.Heritage, 'Vigilant Goloma'),
       imported(ImportKind.Background, 'Dendrologist'),
@@ -153,6 +144,7 @@ describe('buildImportReport: golden fixture against loaded packs', () => {
       imported(ImportKind.Feat, 'Fey Influence'),
       imported(ImportKind.ClassFeature, 'Spirit Medium'),
     ];
+
     const matched = buildImportReport(names, registryLookup(packs));
     expect(matched.groups.flatMap((group) => group.rows.map((row) => row.status))).toStrictEqual([
       MatchStatus.Matched,
@@ -180,6 +172,7 @@ describe('buildImportReport: kinds Pathbuilder files under feats and class featu
       [imported(ImportKind.Feat, 'Vigilant Goloma'), imported(ImportKind.ClassFeature, 'Vigilant Goloma')],
       lookup,
     );
+
     expect(report.groups.flatMap((group) => group.rows.map((row) => row.status))).toStrictEqual([
       MatchStatus.Matched,
       MatchStatus.Matched,
@@ -191,9 +184,11 @@ describe('buildImportReport: Mordred against loaded packs', () => {
   const registry = new ContentRegistry();
   registry.register(new ContentPackBuilder().withAncestry('human').build());
   const read = readPathbuilderExport(mordred);
+
   if (!read.ok) {
     throw new Error('fixture must read');
   }
+
   const report = buildImportReport(read.value.names, registryLookup(registry));
 
   test('Human matches a loaded ancestry', () => {

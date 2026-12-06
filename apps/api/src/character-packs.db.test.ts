@@ -50,7 +50,7 @@ describe.skipIf(adminUrl === undefined)('CharacterPackService over postgres', ()
   let memberId: CampaignMemberId;
 
   /** The stored rows, as the repository reads them back. */
-  async function stored(): Promise<readonly CharacterPack[]> {
+  async function stored(): Promise<ReadonlyArray<CharacterPack>> {
     return repository.listForCharacter(kyra);
   }
 
@@ -77,14 +77,18 @@ describe.skipIf(adminUrl === undefined)('CharacterPackService over postgres', ()
     kyraCharacter = character;
 
     const campaigns = new DrizzleCampaignRepository(database.db);
+
     const campaign = await campaigns.insert(
       new CampaignBuilder().named('Abomination Vaults').ranBy(ezren).withPlayer(amiri).build(),
     );
+
     campaignId = campaign.id;
     const member = campaign.members.find((candidate) => candidate.userId === amiri);
+
     if (member === undefined) {
       throw new Error('Amiri is not in the campaign');
     }
+
     memberId = member.id;
 
     const packs = new DrizzleHomebrewPackRepository(database.db);
@@ -153,9 +157,8 @@ describe.skipIf(adminUrl === undefined)('CharacterPackService over postgres', ()
   });
 
   test('a pack its owner cannot read is not found', async () => {
-    const refusal = await service
-      .enable(amiri, kyra, { packId: ContentPackId.parse(items.id) })
-      .catch((error: unknown) => error);
+    const refusal = await rejection(service.enable(amiri, kyra, { packId: ContentPackId.parse(items.id) }));
+
     expect(refusal).toMatchObject({ name: 'NotFoundError' });
   });
 

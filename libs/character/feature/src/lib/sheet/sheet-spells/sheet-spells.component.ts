@@ -1,38 +1,33 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { heldCount } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, Grid, Segmented, Skeleton, Stack } from '@pioneer/frontier';
-import type { SelectOption } from '@pioneer/frontier';
-import { ENTRY_PREVIEWS, FocusSpellsView, InnateSpellsView, SpellAccessListView } from '@pioneer/rules/ui';
+import { AsyncData, AsyncPending, AsyncRegion, Grid, injectTranslate, Skeleton, Stack } from '@pioneer/frontier';
+import { ENTRY_PREVIEWS, SpellFilter, SpellRowList, TRADITION_MESSAGES } from '@pioneer/rules/ui';
 import type { EntryPreviews, FocusLine, InnateLine } from '@pioneer/rules/ui';
-import { filter, merge } from 'rxjs';
 
 import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { sheetCounted } from '../sheet-counted';
-import { sheetEntryPreviews } from '../sheet-entry-previews';
+import { injectFilterSources } from '../sheet-filter-sources';
 import { sheetFocus, sheetInnate } from '../sheet-focus-spells';
-import { sheetSpellAccess, SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
-import type { SheetSpellAccess } from '../sheet-prepared-spells';
-import { SheetPreparedSpells } from '../sheet-prepared-spells/sheet-prepared-spells.component';
+import { SheetFormLimits } from '../sheet-form-limits/sheet-form-limits.component';
+import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
+import { PREPARED_HEADINGS, SheetPreparedSpells } from '../sheet-prepared-spells/sheet-prepared-spells.component';
+import { sheetSectionPreviews } from '../sheet-section-previews';
+import { injectSpellFilters } from '../sheet-spell-filters';
+import { SpellItemCasting } from '../sheet-spell-item-casting';
+import type { SpellOrigins } from '../sheet-spell-list';
 import { preparedFieldsOf } from '../sheet-spell-picks';
-import {
-  filterFocus,
-  filterInnate,
-  filterPrepared,
-  SPELL_TARGET_FILTER_MESSAGES,
-  SpellTargetFilter,
-} from '../sheet-spell-targets';
+import { SheetSpellResources } from '../sheet-spell-resources/sheet-spell-resources.component';
+// oxlint-disable-next-line import/max-dependencies -- the one place every spell list of the sheet is composed, with what a form forbids of them
 import type { SpellSpend } from '../sheet-spell-use';
 import { SheetSpender } from '../sheet-spender';
-import { SpellAccess } from '../spell-access/spell-access.component';
 
 /**
- * The open character's spell picks under its spellcasting entries (#478): a pick per prepared slot, its focus spells
- * (ADR-0050), and the uncommon and rare spells it has access to. The spells load only once the character has an entry, so a sheet without one never
- * fetches them.
+ * The open character's spells (#1784): every spell it can cast, prepared, spontaneous, focus or innate, as one alphabetical
+ * list with a row per source, filtered by target, trait, damage type, action cost and source (#1785) with the filters in the URL, and under it a picker per prepared slot (#478). The spells load only once the character has
+ * an entry, so a sheet without one never fetches them.
  */
 @Component({
   selector: 'pio-sheet-spells',
@@ -40,50 +35,53 @@ import { SpellAccess } from '../spell-access/spell-access.component';
     AsyncData,
     AsyncPending,
     AsyncRegion,
-    FocusSpellsView,
     Grid,
-    InnateSpellsView,
+    SheetFormLimits,
     SheetPreparedSpells,
-    Segmented,
+    SheetSpellResources,
     Skeleton,
-    SpellAccess,
-    SpellAccessListView,
+    SpellFilter,
+    SpellRowList,
     Stack,
-    TranslocoPipe,
   ],
   templateUrl: './sheet-spells.component.html',
-  providers: [{ provide: ENTRY_PREVIEWS, useFactory: (): EntryPreviews => inject(SheetSpells).previews }],
+  providers: [
+    SpellItemCasting,
+    { provide: ENTRY_PREVIEWS, useFactory: (): EntryPreviews => inject(SheetSpells).previews },
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetSpells {
   /** Whether the character has a spellcasting entry. */
   public readonly casts = input(false);
-  /** Whether one of its entries is a focus entry, so its focus spells show a placeholder while they load. */
-  public readonly focuses = input(false);
 
   readonly #store = inject(CharacterStore);
+  readonly #filters = injectFilterSources();
   readonly #play = inject(PlayStore);
   readonly #spender = inject(SheetSpender);
   readonly #i18n = inject(TranslocoService);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
+  protected readonly items = inject(SpellItemCasting);
   /** Changes when the language changes or the messages load, so the pickers' rows are read again. */
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   /** The registry with the spells; loads once the character casts. */
   protected readonly spells = injectContentRegistry(SPELL_CONTENT_KINDS, () => this.casts());
   /** What a spell row previews on hover, read from the loaded spells. */
-  public readonly previews: EntryPreviews = sheetEntryPreviews(() => this.spells.data());
+  public readonly previews: EntryPreviews = sheetSectionPreviews(() => this.spells.data());
   /** What casting is checked against: the turn, the slots left under each key and the Focus Points left. */
   protected readonly spend = computed((): SpellSpend | undefined => {
     const registry = this.spells.data();
     const character = this.#store.selected();
     const read = this.#play.play.data();
+
     if (registry === undefined || character === undefined || read === undefined) {
       return undefined;
     }
+
     const maxima = sheetCounted(registry, character).slots;
     const { resources } = read.play;
     const pool = sheetFocus(registry, character)?.pool ?? 0;
+
     return {
       turn: this.#spender.turn(),
       slotsLeft: (key) => heldCount({ spent: resources.slots, maxima, key }),
@@ -101,11 +99,13 @@ export class SheetSpells {
     translate: (key, params) => this.#i18n.translate(key, params),
     messages: this.#messages,
     spend: this.spend,
+    filters: this.#filters,
   });
   /** The character's focus spells and focus pool; undefined without a focus entry or while the spells load. */
   protected readonly focus = computed((): FocusLine | undefined => {
     const registry = this.spells.data();
     const character = this.#store.selected();
+
     return registry === undefined || character === undefined
       ? undefined
       : sheetFocus(registry, character, {
@@ -117,35 +117,28 @@ export class SheetSpells {
   protected readonly innate = computed((): InnateLine | undefined => {
     const registry = this.spells.data();
     const character = this.#store.selected();
+
     return registry === undefined || character === undefined
       ? undefined
       : sheetInnate(registry, character, (key, params) => this.#i18n.translate(key, params));
   });
-  /** Which spells the lists show by what they target. */
-  protected readonly targetFilter = signal<SpellTargetFilter>(SpellTargetFilter.All);
-  /** The filter's choices, worded in the viewer's locale. */
-  protected readonly targetOptions = computed((): readonly SelectOption<SpellTargetFilter>[] =>
-    Object.values(SpellTargetFilter).map((value) => ({
-      value,
-      label: this.#i18n.translate(SPELL_TARGET_FILTER_MESSAGES[value]),
-    })),
-  );
-  /** The prepared and repertoire picks that pass the filter. */
-  protected readonly shownPrepared = computed(() => filterPrepared(this.prepared(), this.targetFilter()));
-  /** The focus spells that pass the filter. */
-  protected readonly shownFocus = computed((): FocusLine | undefined => {
-    const focusLine = this.focus();
-    return focusLine === undefined ? undefined : filterFocus(focusLine, this.targetFilter());
-  });
-  /** The innate spells that pass the filter. */
-  protected readonly shownInnate = computed((): InnateLine | undefined => {
-    const innateLine = this.innate();
-    return innateLine === undefined ? undefined : filterInnate(innateLine, this.targetFilter());
-  });
-  /** The uncommon and rare spells the build has access to, and those it may add; undefined while the spells load. */
-  protected readonly access = computed((): SheetSpellAccess | undefined => {
-    const registry = this.spells.data();
-    const character = this.#store.selected();
-    return registry === undefined || character === undefined ? undefined : sheetSpellAccess(registry, character);
+  /** Where each spell comes from, as the source filter lists it: the entry or item that grants it. */
+  readonly #origins = computed((): SpellOrigins => ({
+    focus: this.focus(),
+    innate: this.innate(),
+    prepared: this.prepared(),
+    items: this.items.rows(),
+    preparedSource: ({ preparation, tradition }): string => {
+      const traditionName: string = this.#i18n.translate(TRADITION_MESSAGES[tradition]);
+      const heading: string = this.#i18n.translate(PREPARED_HEADINGS[preparation], { tradition: traditionName });
+
+      return heading;
+    },
+  }));
+  /** The filters of the list, and the spells that pass them. */
+  protected readonly filters = injectSpellFilters({
+    origins: this.#origins,
+    translate: (key) => this.#i18n.translate(key),
+    messages: this.#messages,
   });
 }

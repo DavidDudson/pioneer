@@ -12,7 +12,7 @@ import type { ActiveCondition, Character, PlayCommand } from '@pioneer/character
 import { HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
 import { ConditionValue, ContentId, ContentKind, HitPoints, StatisticKind } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, nextVersion, UserId, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, nextVersion, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { CharacterService } from './character-service';
@@ -41,6 +41,7 @@ const builder = new ContentPackBuilder()
     { valued: true },
   )
   .withCondition(BLINDED);
+
 const content = fixedContent(builder.build());
 
 const drained = (value: number): ActiveCondition => ({
@@ -104,5 +105,15 @@ describe('PlayService conditions', () => {
     const remove: PlayCommand = { field: PlayCommandField.RemoveCondition, id: condition.id };
     const removed = await play.patch(amiri, kyra.id, { expectedRevision: hurt.revision, command: remove });
     expect(removed.play.conditions).toEqual([]);
+  });
+
+  test('easing a condition that lowers the maximum does not give the Hit Points back', async () => {
+    const condition = drained(2);
+    const added = await play.patch(amiri, kyra.id, { expectedRevision: FIRST_VERSION, command: add(condition) });
+    const hit: PlayCommand = { field: PlayCommandField.Damage, damage: untypedDamage(HitPoints.parse(3)) };
+    const hurt = await play.patch(amiri, kyra.id, { expectedRevision: added.revision, command: hit });
+    const remove: PlayCommand = { field: PlayCommandField.RemoveCondition, id: condition.id };
+    const removed = await play.patch(amiri, kyra.id, { expectedRevision: hurt.revision, command: remove });
+    expect(removed.play.hp.damage).toBe(HitPoints.parse(hurt.play.hp.damage + 2));
   });
 });

@@ -3,6 +3,7 @@ import {
   inventoryTarget,
   itemContent,
   itemRefusal,
+  keyItemRefusal,
   kitContent,
   kitRefusal,
   runeContent,
@@ -34,19 +35,22 @@ function contentRefusal(
   target: InventoryTarget,
 ): InventoryRefusal | undefined {
   const items = itemContent(registry);
+
   const kit =
     target.kit === undefined
       ? undefined
       : kitRefusal({ kits: kitContent(registry), items, limits }, inventory, target.kit);
+
   const rune =
     target.rune === undefined
       ? undefined
       : runeRefusal({ items, runes: runeContent(registry), limits }, inventory, target.rune);
+
   return kit ?? itemRefusal(items, inventory, target) ?? rune;
 }
 
 /**
- * Refuses an edit to an item the character hasn't, an item past the limit, a kit no loaded pack has, holding an item
+ * Refuses removing or selling a key item (`keyItemRefusal`), an edit to an item the character hasn't, an item past the limit, a kit no loaded pack has, holding an item
  * none has or past the limit (`kitRefusal`), holding more than two hands hold, an investment past the limit, a move
  * that would put a container inside itself, content no loaded pack has as an item, stowing in an item that holds
  * nothing, carrying an item in a way its content isn't carried, investing an item that isn't invested, and a rune the
@@ -59,19 +63,25 @@ export async function assertInventoryAllows(
   patch: CharacterPatch,
   { content, tableLimits }: { readonly content: ContentSource; readonly tableLimits?: RuleLimits },
 ): Promise<void> {
+  refuse(keyItemRefusal(character.document.inventory, patch));
   const target = inventoryTarget(patch);
+
   if (target === undefined) {
     return;
   }
+
   const { inventory } = character.document;
   const limits = storableLimits(tableLimits);
   refuse(inventoryRefusal(inventory, target, limits));
+
   const readsContent = [target.item, target.kit, target.container, target.carry, target.invested, target.rune].some(
     (each) => each !== undefined,
   );
+
   if (!readsContent) {
     return;
   }
+
   const registry = await content.registry();
   refuse(contentRefusal({ registry, limits }, inventory, target));
 }

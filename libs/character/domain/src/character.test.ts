@@ -13,19 +13,27 @@ import {
   SlotKey,
 } from '@pioneer/rules/sdk';
 import type { RichText } from '@pioneer/rules/sdk';
-import { fixedClock, FixtureNamespace, derivedId } from '@pioneer/shared/kernel';
+import { derivedId, fixedClock, FixtureNamespace } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { Character } from './character';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
 import { CharacterPatchField, CharacterPatchSchema } from './character-patch';
+import { CharacterPortrait } from './character-portrait';
 import { ANCESTRY_SLOT } from './character-slots';
+import { CoinChangeSchema, LedgerReason, LedgerTime } from './coin-ledger';
 import { CoinsSchema, InventoryItemId, ItemQuantity } from './inventory';
 import { STOWED } from './item-carry';
 import { CharacterBuilder, humanAncestryId, ItemFixture, itemFixtureId, KitFixture, kitFixtureId } from './testing';
 
 const later = fixedClock('2026-10-07T10:00:00Z').now();
 const featSlot = SlotKey.parse('feat:class:2');
+
+/** A 1x1 PNG's opening bytes: the signature, the header chunk's length and type, the width, the height. */
+const PNG_HEADER = [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+];
+
 const WRITTEN: RichText = [
   { type: BlockKind.Paragraph, content: [{ type: InlineKind.Text, text: RichTextString.parse('Scarred.') }] },
 ];
@@ -66,6 +74,20 @@ describe('Character', () => {
     expect(edited.apply({ field, value: [] }, later).document[key]).toStrictEqual([]);
   });
 
+  test('sets a portrait, and clears it when the edit carries none', () => {
+    const original = new CharacterBuilder().build();
+    const portrait = CharacterPortrait.parse(btoa(String.fromCodePoint(...PNG_HEADER)));
+    const edited = original.apply({ field: CharacterPatchField.SetPortrait, value: portrait }, later);
+    expect(edited.document.portrait).toBe(portrait);
+    expect(original.document.portrait).toBeUndefined();
+    expect(edited.apply({ field: CharacterPatchField.SetPortrait }, later).document.portrait).toBeUndefined();
+  });
+
+  test('refuses a portrait that is not a square PNG', () => {
+    const wide = btoa(String.fromCodePoint(...PNG_HEADER.with(19, 2)));
+    expect(CharacterPatchSchema.safeParse({ field: CharacterPatchField.SetPortrait, value: wide }).success).toBe(false);
+  });
+
   test('stores its ancestry and boosts as slot selections, and nothing derived', () => {
     const valeros = new CharacterBuilder().picking('boost:1:free:0', 'str').build();
     expect(Object.entries(valeros.document.build.choices)).toStrictEqual([
@@ -79,6 +101,7 @@ describe('Character', () => {
   test('selecting a slot replaces its selection and keeps every other pick', () => {
     const planned = ChoiceValue.parse('sudden-charge');
     const original = new CharacterBuilder().build();
+
     const withPlan = new Character({
       document: {
         ...original.document,
@@ -88,11 +111,14 @@ describe('Character', () => {
       createdAt: original.createdAt,
       updatedAt: original.updatedAt,
     });
+
     const elf = AncestryId.parse(contentId(PackId.parse('player-core'), EntrySlug.parse('ancestry:elf')));
+
     const changed = withPlan.apply(
       { field: CharacterPatchField.SelectSlot, slot: ANCESTRY_SLOT, selection: ChoiceValue.parse(elf) },
       later,
     );
+
     expect(changed.ancestry).toBe(elf);
     expect(changed.document.build.choices[featSlot]).toBe(planned);
     expect(z.encode(Character.codec, changed).build?.choices).toStrictEqual({ ancestry: elf, [featSlot]: planned });
@@ -101,10 +127,12 @@ describe('Character', () => {
   test('clearing a slot drops its selection and keeps every other pick, hidden ones included', () => {
     const planned = ChoiceValue.parse('sudden-charge');
     const original = new CharacterBuilder().build();
+
     const selected = original.apply(
       { field: CharacterPatchField.SelectSlot, slot: featSlot, selection: planned },
       later,
     );
+
     const cleared = selected.apply({ field: CharacterPatchField.ClearSlot, slot: ANCESTRY_SLOT }, later);
     expect(cleared.ancestry).toBeUndefined();
     expect(cleared.document.build.choices).toStrictEqual({ [featSlot]: planned });
@@ -113,22 +141,41 @@ describe('Character', () => {
   test('levelling down keeps a selection for a slot only a higher level has', () => {
     const planned = ChoiceValue.parse('sudden-charge');
     const original = new CharacterBuilder().build();
+
     const selected = original.apply(
       { field: CharacterPatchField.SelectSlot, slot: featSlot, selection: planned },
       later,
     );
+
     const levelled = selected.apply({ field: CharacterPatchField.Level, value: CharacterLevel.parse(1) }, later);
     expect(levelled.document.build.choices[featSlot]).toBe(planned);
   });
 
   test('an empty ancestry slot reads as no ancestry', () => {
     const original = new CharacterBuilder().build();
+
     const unpicked = new Character({
-      document: { ...original.document, build: { choices: {}, spellAccess: [], repertoireSwaps: [], boons: [] } },
+      document: {
+        ...original.document,
+        build: {
+          choices: {},
+          spellAccess: [],
+          unplacedFeats: [],
+          unplacedLanguages: [],
+          customLanguages: [],
+          rituals: [],
+          classFeatures: [],
+          unplacedSpells: [],
+          lores: {},
+          repertoireSwaps: [],
+          boons: [],
+        },
+      },
       version: original.version,
       createdAt: original.createdAt,
       updatedAt: original.updatedAt,
     });
+
     expect(unpicked.ancestry).toBeUndefined();
   });
 
@@ -144,6 +191,7 @@ describe('Character inventory edits', () => {
 
   function withBackpack(): Character {
     const added = { field: CharacterPatchField.GiftItem, item: itemFixtureId(ItemFixture.Backpack), quantity: one };
+
     return new CharacterBuilder().build().apply(added, later, { newItemId: backpackId });
   }
 
@@ -155,11 +203,13 @@ describe('Character inventory edits', () => {
 
   test('stows a new item in a container, then takes it out', () => {
     const rope = itemFixtureId(ItemFixture.Rope);
+
     const stowed = withBackpack().apply(
       { field: CharacterPatchField.GiftItem, item: rope, quantity: one, container: backpackId },
       later,
       { newItemId: ropeId },
     );
+
     expect(stowed.document.inventory.items[1]?.container).toBe(backpackId);
     const loose = stowed.apply({ field: CharacterPatchField.MoveItem, id: ropeId }, later);
     expect(loose.document.inventory.items[1]).not.toHaveProperty('container');
@@ -168,19 +218,33 @@ describe('Character inventory edits', () => {
   test('sets coins and keeps the items', () => {
     const coins = CoinsSchema.parse({ gp: 15, sp: 3 });
     const paid = withBackpack().apply({ field: CharacterPatchField.SetCoins, coins }, later);
-    expect(paid.document.inventory).toStrictEqual({ items: withBackpack().document.inventory.items, coins });
+    expect(paid.document.inventory).toStrictEqual({
+      items: withBackpack().document.inventory.items,
+      customItems: [],
+      coins,
+      ledger: [
+        {
+          reason: LedgerReason.Adjustment,
+          change: CoinChangeSchema.parse({ gp: 15, sp: 3 }),
+          at: LedgerTime.parse(later.toString({ smallestUnit: 'millisecond' })),
+        },
+      ],
+    });
   });
 
   test('buys an item: adds it and pays its cost from the coins, with change, in one edit', () => {
     const rope = itemFixtureId(ItemFixture.Rope);
+
     const flush = withBackpack().apply(
       { field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({ gp: 1 }) },
       later,
     );
+
     const bought = flush.apply({ field: CharacterPatchField.BuyItem, item: rope, quantity: one }, later, {
       newItemId: ropeId,
       cost: CopperValue.parse(5),
     });
+
     expect(bought.document.inventory.items[1]).toStrictEqual({ id: ropeId, item: rope, quantity: one, carry: STOWED });
     expect(bought.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ sp: 9, cp: 5 }));
   });
@@ -196,24 +260,30 @@ describe('Character inventory edits', () => {
 
   test('adds a kit: every line the caller expanded it into, and pays for it in one edit when bought', () => {
     const kit = kitFixtureId(KitFixture.Explorer);
+
     const lines = [
       { id: backpackId, item: itemFixtureId(ItemFixture.Backpack), quantity: one, container: undefined },
       { id: ropeId, item: itemFixtureId(ItemFixture.Rope), quantity: one, container: backpackId },
     ];
+
     const gifted = new CharacterBuilder().build().apply({ field: CharacterPatchField.GiftKit, kit }, later, {
       kitItems: lines,
     });
+
     expect(gifted.document.inventory.items).toStrictEqual([
       { id: backpackId, item: itemFixtureId(ItemFixture.Backpack), quantity: one, carry: STOWED },
       { id: ropeId, item: itemFixtureId(ItemFixture.Rope), quantity: one, container: backpackId, carry: STOWED },
     ]);
+
     const flush = new CharacterBuilder()
       .build()
       .apply({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({ gp: 3 }) }, later);
+
     const bought = flush.apply({ field: CharacterPatchField.BuyKit, kit }, later, {
       kitItems: lines,
       cost: CopperValue.parse(200),
     });
+
     expect(bought.document.inventory.items).toStrictEqual(gifted.document.inventory.items);
     expect(bought.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ gp: 1 }));
   });

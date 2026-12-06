@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3565"
       }
     ],
     "description": [
@@ -80,6 +82,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -98,7 +103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3565"
       }
     ],
     "description": [
@@ -167,6 +174,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -185,7 +195,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3565"
       }
     ],
     "description": [
@@ -254,6 +266,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -272,7 +287,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3565"
       }
     ],
     "description": [
@@ -341,6 +358,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -359,7 +379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3527"
       }
     ],
     "description": [
@@ -464,6 +486,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -482,7 +507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3574"
       }
     ],
     "description": [
@@ -578,6 +605,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -596,7 +626,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3574"
       }
     ],
     "description": [
@@ -692,6 +724,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -710,7 +745,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3574"
       }
     ],
     "description": [
@@ -806,6 +843,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "reaction"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -824,7 +864,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3520"
       }
     ],
     "description": [
@@ -917,6 +959,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -935,7 +980,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3581"
       }
     ],
     "description": [
@@ -1035,7 +1082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3581"
       }
     ],
     "description": [
@@ -1135,7 +1184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3581"
       }
     ],
     "description": [
@@ -1235,7 +1286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3540"
       }
     ],
     "description": [
@@ -1300,6 +1353,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -1318,7 +1374,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3564"
       }
     ],
     "description": [
@@ -1408,7 +1466,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3564"
       }
     ],
     "description": [
@@ -1498,7 +1558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3564"
       }
     ],
     "description": [
@@ -1588,7 +1650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3563"
       }
     ],
     "description": [
@@ -1632,6 +1696,7 @@
       },
       "bulk": "negligible",
       "category": "talisman",
+      "effect": "ad058536-7d5a-52d4-9ddb-8fdd6a13b840",
       "usage": {
         "type": "affixed",
         "to": "armor"
@@ -1650,7 +1715,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3521"
       }
     ],
     "description": [
@@ -1742,9 +1809,75 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
+      }
+    }
+  },
+  {
+    "id": "a708bf75-6daa-5cca-87f3-082b5c1b68f5",
+    "pack": "rival-academies",
+    "kind": "consumable",
+    "slug": "consumable:fake-blood-pack",
+    "name": "Fake Blood Pack",
+    "level": 0,
+    "rarity": "common",
+    "traits": ["consumable"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rival-academies",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3528"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Adventurers have found a number of uses for these animal blood–filled bladders, which were originally used in theatrical productions. Whenever you take slashing or piercing damage with the fake blood pack under your clothes or armor, roll a "
+          },
+          {
+            "type": "check",
+            "statistic": "flat",
+            "dc": 11
+          },
+          {
+            "type": "text",
+            "text": ". On a success, the blood pack is punctured. You or an ally can puncture the hidden pack intentionally with an Interact action. When faking an injury, a punctured blood pack grants a +2 item bonus to relevant Deception checks, such as to "
+          },
+          {
+            "type": "ref",
+            "id": "1ee7b671-dd18-5950-a4db-fbd4f8dae832"
+          },
+          {
+            "type": "text",
+            "text": " about being injured, for 4 hours after the pack has been punctured or until the blood is washed off, whichever comes first. Abilities that trigger when a creature deals bleed damage, that determine if a creature is bleeding, or are otherwise based on bleed damage don't trigger or apply for blood from a fake blood pack, which might mean creatures with such abilities automatically realize the ruse."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2VS3S2E3dbqvGifH"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 1
+        }
+      },
+      "bulk": "light",
+      "category": "other",
+      "usage": {
+        "type": "worn",
+        "slot": "under-armor"
       }
     }
   },
@@ -1760,7 +1893,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3524"
       }
     ],
     "description": [
@@ -1813,7 +1948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3579"
       }
     ],
     "description": [
@@ -1906,7 +2043,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3566"
       }
     ],
     "description": [
@@ -1957,6 +2096,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -1975,7 +2117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3567"
       }
     ],
     "description": [
@@ -2035,6 +2179,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2053,7 +2200,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3567"
       }
     ],
     "description": [
@@ -2113,6 +2262,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2131,7 +2283,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3567"
       }
     ],
     "description": [
@@ -2191,6 +2345,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2209,7 +2366,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3568"
       }
     ],
     "description": [
@@ -2248,7 +2407,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 27
+            "dc": 27,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "If the creature has any innate, prepared, or spontaneous spells, they're unable to Cast a Spell of their highest-ranked slot for 1 round. Cantrips and focus spells are unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, except they can't cast the 2 highest ranks they have available."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, except they can't cast any spells other than cantrips and focus spells."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2328,6 +2513,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2346,7 +2534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3568"
       }
     ],
     "description": [
@@ -2385,7 +2575,33 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 35
+            "dc": 35,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "If the creature has any innate, prepared, or spontaneous spells, they're unable to Cast a Spell of their highest-ranked slot for 1 round. Cantrips and focus spells are unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, except they can't cast the 2 highest ranks they have available."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As success, except they can't cast any spells other than cantrips and focus spells."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2465,6 +2681,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2483,7 +2702,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3576"
       }
     ],
     "description": [
@@ -2534,6 +2755,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2552,7 +2776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3518"
       }
     ],
     "description": [
@@ -2603,6 +2829,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2621,7 +2850,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3562"
       }
     ],
     "description": [
@@ -2699,6 +2930,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2717,7 +2951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3569"
       }
     ],
     "description": [
@@ -2765,7 +3001,27 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 20
+            "dc": 20,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The action occurs normally, and the creature is immune to the effects of this portable seal this round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted, but the creature is immune to further effects of the portable seal this round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2831,6 +3087,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -2849,7 +3108,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3569"
       }
     ],
     "description": [
@@ -2897,7 +3158,27 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 36
+            "dc": 36,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The action occurs normally, and the creature is immune to the effects of this portable seal this round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted, but the creature is immune to further effects of the portable seal this round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -2963,6 +3244,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -2981,7 +3265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3569"
       }
     ],
     "description": [
@@ -3029,7 +3315,27 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 28
+            "dc": 28,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The action occurs normally, and the creature is immune to the effects of this portable seal this round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted, but the creature is immune to further effects of the portable seal this round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The movement or Strike is disrupted."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3095,6 +3401,9 @@
       },
       "bulk": 1,
       "category": "gadget",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "two"
@@ -3113,7 +3422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3533"
       }
     ],
     "description": [
@@ -3164,6 +3475,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3182,7 +3496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3570"
       }
     ],
     "description": [
@@ -3255,6 +3571,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3273,7 +3592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3570"
       }
     ],
     "description": [
@@ -3346,6 +3667,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3364,7 +3688,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3570"
       }
     ],
     "description": [
@@ -3437,6 +3763,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3455,7 +3784,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3570"
       }
     ],
     "description": [
@@ -3528,6 +3859,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "two"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3546,7 +3880,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3539"
       }
     ],
     "description": [
@@ -3597,6 +3933,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3615,7 +3954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3522"
       }
     ],
     "description": [
@@ -3765,7 +4106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3534"
       }
     ],
     "description": [
@@ -3848,6 +4191,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -3866,7 +4212,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3519"
       }
     ],
     "description": [
@@ -3926,6 +4274,9 @@
       },
       "bulk": "negligible",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4004,6 +4355,10 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
+      "effect": "80c26689-70e0-53d3-8cf1-ae5bae94218c",
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4022,7 +4377,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3572"
       }
     ],
     "description": [
@@ -4061,7 +4418,43 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 19
+            "dc": 19,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "64278392-4910-5a32-b819-56f6e54952dd"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is immobilized and "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4143,6 +4536,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4161,7 +4557,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3572"
       }
     ],
     "description": [
@@ -4200,7 +4598,43 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 35
+            "dc": 35,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "64278392-4910-5a32-b819-56f6e54952dd"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is immobilized and "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4282,6 +4716,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4300,7 +4737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3572"
       }
     ],
     "description": [
@@ -4339,7 +4778,43 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 27
+            "dc": 27,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "64278392-4910-5a32-b819-56f6e54952dd"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is immobilized and "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4421,6 +4896,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4439,7 +4917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3538"
       }
     ],
     "description": [
@@ -4489,7 +4969,10 @@
         }
       },
       "bulk": "light",
-      "category": "other"
+      "category": "other",
+      "activation": {
+        "cost": "one"
+      }
     }
   },
   {
@@ -4504,7 +4987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3573"
       }
     ],
     "description": [
@@ -4560,7 +5045,44 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 33
+            "dc": 33,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4643,6 +5165,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4661,7 +5186,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3573"
       }
     ],
     "description": [
@@ -4717,7 +5244,44 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 22
+            "dc": 22,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4800,6 +5364,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4818,7 +5385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3573"
       }
     ],
     "description": [
@@ -4874,7 +5443,44 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 38
+            "dc": 38,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -4957,6 +5563,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -4975,7 +5584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3573"
       }
     ],
     "description": [
@@ -5031,7 +5642,44 @@
           {
             "type": "check",
             "statistic": "save:reflex",
-            "dc": 27
+            "dc": 27,
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and off-guard for 1 round."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -5114,6 +5762,9 @@
       },
       "bulk": "light",
       "category": "gadget",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"

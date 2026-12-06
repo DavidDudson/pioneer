@@ -1,0 +1,4 @@
+<ng-content />
+@if (opened() && body(); as tabBody) {
+  <ng-container [ngTemplateOutlet]="tabBody.template" />
+}

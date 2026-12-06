@@ -12,7 +12,7 @@ const NONE = { selection: undefined, level: undefined, reason: undefined };
  * A 3rd-level elf: ancestry picked, background still open, a boost placed, a planned 5th-level boost and one that
  * repeats it, a skill that stopped being offered, and a pick kept from a choice it no longer has.
  */
-export const ELF_CHOICES: readonly ChoiceLine[] = [
+const ELF_CHOICES: ReadonlyArray<ChoiceLine> = [
   {
     ...NONE,
     key: SlotKey.parse('ancestry'),
@@ -66,3 +66,24 @@ export const ELF_CHOICES: readonly ChoiceLine[] = [
     selection: { name: 'Cavern' },
   },
 ];
+
+/** A filled choice whose legacy pick a newer entry replaces. */
+export const REPLACED_CHOICE: ChoiceLine = {
+  key: SlotKey.parse('replaced'),
+  label: message('rules.choices.slot.ancestry'),
+  state: ChoiceState.Filled,
+  selection: { name: 'Old Charge', legacy: true, replacedBy: [{ id: 'charge-id', name: 'Charge' }] },
+  level: undefined,
+  reason: undefined,
+};
+
+/** One of `ELF_CHOICES` by its position, for a test or story that shows a single row. */
+export function elfChoice(index: number): ChoiceLine {
+  const line = ELF_CHOICES[index];
+
+  if (line === undefined) {
+    throw new Error(`ELF_CHOICES has no choice ${index}`);
+  }
+
+  return line;
+}

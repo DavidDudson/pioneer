@@ -1,12 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { InlineField, Stack } from '@pioneer/frontier';
+import { injectTranslate, InlineEditor, InlineField, Stack } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 import type { ContentRegistry } from '@pioneer/rules/sdk';
-import { DeityPicker, DeityView } from '@pioneer/rules/ui';
+import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityView, TablePicker } from '@pioneer/rules/ui';
 import type { DeityLine, DeityPickerRow } from '@pioneer/rules/ui';
-import { filter, merge } from 'rxjs';
 
 import { CharacterStore } from '../../data/character-store';
 import { sheetDeityLine, sheetDeityRows } from '../sheet-deity';
@@ -19,26 +17,28 @@ import { SheetState } from '../sheet-state';
  */
 @Component({
   selector: 'pio-sheet-deity-section',
-  imports: [DeityPicker, DeityView, InlineField, Stack, TranslocoPipe],
+  imports: [DeityView, InlineEditor, InlineField, Stack, TablePicker, TranslocoPipe],
   templateUrl: './sheet-deity-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetDeitySection {
+  protected readonly properties = DEITY_PROPERTIES;
+  protected readonly columns = DEITY_PICKER_COLUMNS;
   readonly #store = inject(CharacterStore);
   readonly #sheet = inject(SheetState);
   readonly #i18n = inject(TranslocoService);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Changes when the language changes or the messages load, so the labels below are read again. */
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   /** The deity slot as an inline pick. */
   public readonly field = input.required<InlineEdit<string | undefined>>();
   /** The loaded content, for the divine skills' names. */
   public readonly registry = input.required<ContentRegistry>();
 
-  protected readonly rows = computed((): readonly DeityPickerRow[] => {
+  protected readonly rows = computed((): ReadonlyArray<DeityPickerRow> => {
     this.#messages();
     const character = this.#sheet.character();
+
     return character === undefined
       ? []
       : sheetDeityRows(this.registry(), character, {
@@ -51,6 +51,7 @@ export class SheetDeitySection {
     this.#messages();
     const deity = this.#store.deity();
     const registry = this.registry();
+
     return deity === undefined
       ? undefined
       : sheetDeityLine(deity, {

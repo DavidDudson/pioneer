@@ -4,7 +4,7 @@ import { RuleElement } from './rule-element';
 
 const EFFECT = '00000000-0000-5000-8000-000000000001';
 
-const valid: object[] = [
+const valid: Array<object> = [
   { key: 'Aura', radius: 30 },
   { key: 'Aura', radius: '5 * @level', slug: 'protective-ward' },
   {
@@ -19,6 +19,12 @@ const valid: object[] = [
     radius: 15,
     effects: [{ effect: EFFECT, affects: 'allies', includesSelf: false }],
     predicate: ['x:y'],
+  },
+  {
+    key: 'Aura',
+    radius: 10,
+    level: 4,
+    effects: [{ effect: EFFECT, affects: 'allies', predicate: ['x:y'] }],
   },
 ];
 
@@ -37,6 +43,8 @@ describe('Aura', () => {
     ['Foundry’s uuid on an effect', { radius: 5, effects: [{ uuid: EFFECT }] }],
     ['an effect that affects no one Pioneer names', { radius: 5, effects: [{ effect: EFFECT, affects: 'self' }] }],
     ['an effect with no events', { radius: 5, effects: [{ effect: EFFECT, events: [] }] }],
+    ['a level above the highest', { radius: 5, level: 99 }],
+    ['a negative level', { radius: 5, level: -1 }],
     ['a trait twice', { radius: 5, traits: ['holy', 'holy'] }],
   ])('rejects %s', (_name, fields) => {
     expect(RuleElement.safeParse({ key: 'Aura', ...fields }).success).toBe(false);

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { spellcastingInPlay } from './spellcasting-in-play';
 import type { SpellcastingInPlay } from './spellcasting-in-play';
@@ -11,7 +12,7 @@ import { inPlay } from './testing';
 const OAKEN_RESILIENCE = '8c3e6b1e-2a54-5f43-9b49-5ce7c7a2b2a1';
 const ILL_OMEN = '2f6a1d0c-7b3e-5c94-8e21-4a9d6f0b3c7e';
 
-const entry = (preparation: string, slug = 'grown-of-oak'): object => ({
+const entry = (preparation: string, slug = 'grown-of-oak'): RuleJson => ({
   key: 'SpellcastingEntry',
   slug,
   tradition: 'primal',
@@ -20,10 +21,10 @@ const entry = (preparation: string, slug = 'grown-of-oak'): object => ({
 });
 
 const innate = (
-  spells: readonly (readonly [string | number, string])[],
-  extra: object = {},
+  spells: ReadonlyArray<readonly [string | number, string]>,
+  extra: JsonObject = {},
   on = 'grown-of-oak',
-): object => ({
+): RuleJson => ({
   key: 'InnateSpells',
   entry: on,
   spells: spells.map(([rank, spell]) => ({ rank, spell })),
@@ -31,19 +32,21 @@ const innate = (
 });
 
 /** The innate spells of `caster`, each as its rank and the spell's id. */
-function ranked(caster: SpellcastingInPlay | undefined): readonly (readonly [string | number, string])[] {
+function ranked(caster: SpellcastingInPlay | undefined): ReadonlyArray<readonly [string | number, string]> {
   return (caster?.innateSpells ?? []).map(({ rank, spell }) => [rank, String(spell)]);
 }
 
 function entriesOf(
-  placed: readonly (readonly [object, string])[],
-  options: readonly string[] = [],
-): SpellcastingInPlay[] {
+  placed: ReadonlyArray<readonly [RuleJson, string]>,
+  options: ReadonlyArray<string> = [],
+): Array<SpellcastingInPlay> {
   const rules = placed.map(([element, source], rule) => inPlay(element, source, { rule }));
+
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
+
   return [...spellcastingInPlay({ rules, facts })];
 }
 
@@ -83,7 +86,7 @@ describe('spellcastingInPlay: innate spells', () => {
   });
 
   test('an element gives its spells only while it holds', () => {
-    const placed: (readonly [object, string])[] = [
+    const placed: Array<readonly [RuleJson, string]> = [
       [entry('innate', 'fey-influence'), 'fey-influence'],
       [innate([[1, ILL_OMEN]], { predicate: ['fey-influence:cursed-bluebird'] }, 'fey-influence'), 'fey-influence'],
       [innate([[1, OAKEN_RESILIENCE]], { predicate: ['fey-influence:dryad'] }, 'fey-influence'), 'fey-influence'],

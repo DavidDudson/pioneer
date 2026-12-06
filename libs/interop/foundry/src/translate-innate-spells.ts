@@ -3,6 +3,7 @@ import * as z from 'zod';
 
 import { spellId } from './focus-plan';
 import source from './innate-spells.json';
+import type { Fields } from './translate-choice-reads';
 
 /**
  * The innate entries and innate spells of Player Core's ancestry and archetype feats that teach them, as
@@ -16,6 +17,7 @@ import source from './innate-spells.json';
  */
 
 const CANTRIP = 'cantrip';
+
 /** Where the spells of the feats are printed, whichever book the feat is in. */
 const PRINTED_IN = PackId.parse('player-core');
 const SELF_LEVEL = 'self:level';
@@ -33,6 +35,7 @@ const Grant = z.object({
   spell: z.string().optional(),
   levels: z.array(LevelRank).optional(),
 });
+
 type Grant = z.infer<typeof Grant>;
 
 const Feat = z.object({
@@ -45,17 +48,19 @@ const Feat = z.object({
   choice: Choice.optional(),
   grants: z.array(Grant),
 });
+
 type Feat = z.infer<typeof Feat>;
 
 const Source = z.record(z.string(), Feat);
 const FEATS: ReadonlyMap<string, Feat> = new Map(Object.entries(Source.parse(source)));
 
-function withPredicate(predicate: readonly unknown[] | undefined): object {
+function withPredicate(predicate: ReadonlyArray<unknown> | undefined): object {
   return predicate === undefined ? {} : { predicate };
 }
 
-function entryRule({ entry }: Feat): object {
+function entryRule({ entry }: Feat): Fields {
   const { slug, tradition, attribute, when } = entry;
+
   return {
     key: RuleElementKey.SpellcastingEntry,
     slug,
@@ -66,7 +71,7 @@ function entryRule({ entry }: Feat): object {
   };
 }
 
-function choiceRule({ choice }: Feat): object[] {
+function choiceRule({ choice }: Feat): Array<object> {
   return choice === undefined
     ? []
     : [
@@ -81,7 +86,7 @@ function choiceRule({ choice }: Feat): object[] {
 }
 
 /** The elements that give `spells` while `when` holds. */
-function granting(entry: string, spells: readonly z.infer<typeof Spell>[], when: readonly unknown[]): object {
+function granting(entry: string, spells: ReadonlyArray<z.infer<typeof Spell>>, when: ReadonlyArray<unknown>): Fields {
   return {
     key: RuleElementKey.InnateSpells,
     entry,
@@ -91,22 +96,24 @@ function granting(entry: string, spells: readonly z.infer<typeof Spell>[], when:
 }
 
 /** One element per range of levels: from its level to the level before the next range's, the last holding on. */
-function byLevel(entry: string, { spell, levels, when = [] }: Grant): object[] {
+function byLevel(entry: string, { spell, levels, when = [] }: Grant): Array<object> {
   return (levels ?? []).map(([from, rank], index) => {
     const next = levels?.[index + 1];
     const atLeast = { gte: [SELF_LEVEL, from] };
     const range = next === undefined ? atLeast : { and: [atLeast, { lt: [SELF_LEVEL, next[0]] }] };
+
     return granting(entry, [[spell ?? '', rank]], [...when, range]);
   });
 }
 
-function grantRules(entry: string, grant: Grant): object[] {
+function grantRules(entry: string, grant: Grant): Array<object> {
   return grant.levels === undefined ? [granting(entry, grant.spells ?? [], grant.when ?? [])] : byLevel(entry, grant);
 }
 
 /** The innate entry, choices and `InnateSpells` elements the entry with `slug` gains, if any. */
-export function innateSpellRules(slug: string): readonly object[] {
+export function innateSpellRules(slug: string): ReadonlyArray<object> {
   const feat = FEATS.get(slug);
+
   return feat === undefined
     ? []
     : [entryRule(feat), ...choiceRule(feat), ...feat.grants.flatMap((grant) => grantRules(feat.entry.slug, grant))];

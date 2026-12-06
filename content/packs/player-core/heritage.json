@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=281"
       }
     ],
     "description": [
@@ -50,7 +52,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=234"
       }
     ],
     "description": [
@@ -96,7 +100,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=239"
       }
     ],
     "description": [
@@ -145,7 +151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=240"
       }
     ],
     "description": [
@@ -184,7 +192,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=272"
       }
     ],
     "description": [
@@ -225,7 +235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=273"
       }
     ],
     "description": [
@@ -276,7 +288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=263"
       }
     ],
     "description": [
@@ -325,7 +339,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=241"
       }
     ],
     "description": [
@@ -363,7 +379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=245"
       }
     ],
     "description": [
@@ -404,7 +422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=279"
       }
     ],
     "description": [
@@ -422,6 +442,11 @@
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["self:low-light-vision:from-ancestry"]
       }
     ],
     "externalIds": {
@@ -440,7 +465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=250"
       }
     ],
     "description": [
@@ -488,7 +515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=235"
       }
     ],
     "description": [
@@ -557,7 +586,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=274"
       }
     ],
     "description": [
@@ -618,7 +649,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=282"
       }
     ],
     "description": [
@@ -658,7 +691,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=246"
       }
     ],
     "description": [
@@ -696,7 +731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=236"
       }
     ],
     "description": [
@@ -735,7 +772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=264"
       }
     ],
     "description": [
@@ -782,7 +821,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=265"
       }
     ],
     "description": [
@@ -825,7 +866,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=266"
       }
     ],
     "description": [
@@ -882,7 +925,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=275"
       }
     ],
     "description": [
@@ -932,7 +977,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=255"
       }
     ],
     "description": [
@@ -975,7 +1022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=256"
       }
     ],
     "description": [
@@ -1025,7 +1074,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=276"
       }
     ],
     "description": [
@@ -1071,7 +1122,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=251"
       }
     ],
     "description": [
@@ -1136,6 +1189,30 @@
             "or": ["inflicts:sickened", "item:type:affliction"]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:consumable",
+          {
+            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can eat and drink things when you're sickened."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:sickened"],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -1156,7 +1233,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=257"
       }
     ],
     "description": [
@@ -1210,7 +1289,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=267"
       }
     ],
     "description": [
@@ -1243,7 +1324,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=268"
       }
     ],
     "description": [
@@ -1284,7 +1367,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=280"
       }
     ],
     "description": [
@@ -1302,6 +1387,11 @@
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["self:low-light-vision:from-ancestry"]
       }
     ],
     "externalIds": {
@@ -1320,7 +1410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=258"
       }
     ],
     "description": [
@@ -1367,7 +1459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=277"
       }
     ],
     "description": [
@@ -1435,7 +1529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=252"
       }
     ],
     "description": [
@@ -1484,7 +1580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=237"
       }
     ],
     "description": [
@@ -1583,7 +1681,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=269"
       }
     ],
     "description": [
@@ -1663,7 +1763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=270"
       }
     ],
     "description": [
@@ -1678,6 +1780,12 @@
       }
     ],
     "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": 20
+      },
       {
         "key": "FlatModifier",
         "selectors": ["land-speed"],
@@ -1703,7 +1811,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=242"
       }
     ],
     "description": [
@@ -1761,6 +1871,22 @@
             "or": ["action:identify-magic", "action:decipher-writing"]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:elf",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1781,7 +1907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=247"
       }
     ],
     "description": [
@@ -1842,7 +1970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=261"
       }
     ],
     "description": [
@@ -1875,7 +2005,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=253"
       }
     ],
     "description": [
@@ -1914,7 +2046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=238"
       }
     ],
     "description": [
@@ -1971,7 +2105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=259"
       }
     ],
     "description": [
@@ -2009,7 +2145,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=248"
       }
     ],
     "description": [
@@ -2047,7 +2185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=254"
       }
     ],
     "description": [
@@ -2080,7 +2220,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=262"
       }
     ],
     "description": [
@@ -2129,7 +2271,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=271"
       }
     ],
     "description": [
@@ -2179,7 +2323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=249"
       }
     ],
     "description": [
@@ -2221,7 +2367,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=243"
       }
     ],
     "description": [
@@ -2310,7 +2458,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=260"
       }
     ],
     "description": [
@@ -2343,7 +2493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=278"
       }
     ],
     "description": [
@@ -2382,7 +2534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=244"
       }
     ],
     "description": [

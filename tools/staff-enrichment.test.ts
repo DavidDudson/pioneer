@@ -3,13 +3,14 @@ import { describe, expect, test } from 'bun:test';
 import { staffMatches } from '@pioneer/rules/catalog';
 import { ContentEntryFile, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
+import type { EntryJson, JsonObject } from './entry-json.ts';
 import { enrichStaffFile } from './staff-enrichment.ts';
 
 const PACK = 'gm-core';
 const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.parse(slug));
 
 /** A Game Master Core entry's JSON, as a pack file holds it. */
-function entry(slug: string, name: string, fields: object): object {
+function entry(slug: string, name: string, fields: JsonObject): EntryJson {
   return {
     id: idOf(slug),
     pack: PACK,
@@ -37,7 +38,14 @@ const HEAL = entry('spell:heal', 'Heal', {
   },
 });
 
-const list = (words: string): object => ({
+/** A rich-text list as a pack file holds it. */
+interface ListJson extends JsonObject {
+  readonly type: string;
+  readonly ordered: boolean;
+  readonly items: ReadonlyArray<ReadonlyArray<JsonObject>>;
+}
+
+const list = (words: string): ListJson => ({
   type: 'list',
   ordered: false,
   items: [
@@ -60,7 +68,7 @@ const WEAPON = {
   usage: { type: 'held', hands: 'one' },
 };
 
-function staff(slug: string, words: string, data: object = {}): object {
+function staff(slug: string, words: string, data: JsonObject = {}): object {
   return entry(`weapon:${slug}`, slug, {
     kind: 'weapon',
     traits: ['magical', 'staff'],
@@ -70,8 +78,9 @@ function staff(slug: string, words: string, data: object = {}): object {
 }
 
 /** The file after the pass, with matches read from its own entries. */
-function enrich(file: readonly object[]): readonly unknown[] | undefined {
+function enrich(file: ReadonlyArray<object>): ReadonlyArray<unknown> | undefined {
   const matches = staffMatches(ContentEntryFile.parse(file));
+
   return enrichStaffFile(file, new Map(matches.map((match) => [match.entry, match.staff])));
 }
 

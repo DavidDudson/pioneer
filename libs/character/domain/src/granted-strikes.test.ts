@@ -1,13 +1,19 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { ModifierInputs, RuleInPlay } from '@pioneer/rules/engine';
+import { inPlay } from '@pioneer/rules/engine/testing';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { entry, idOf, inputsOf, picked, picksOf, slotOf } from '@pioneer/rules/grants/testing';
-import { BaseWeapon, Feet, RollOption, Trait, WeaponDamage } from '@pioneer/rules/sdk';
+import { PredicateFacts } from '@pioneer/rules/predicate';
+import { BaseWeapon, Feet, RollOption, RuneGrade, Trait, WeaponDamage } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { grantedStrikes } from './granted-strikes';
+import type { JsonObject } from './testing';
 
 const FIST = { key: 'Strike', fist: true };
+
 const JAWS = {
   key: 'Strike',
   slug: 'jaws',
@@ -16,23 +22,25 @@ const JAWS = {
   traits: ['finesse'],
   display: { label: 'Jaws' },
 };
+
 const NO_FAVOURED: ReadonlySet<BaseWeapon> = new Set();
 const FAVOURS_FIST: ReadonlySet<BaseWeapon> = new Set([BaseWeapon.parse('fist')]);
 
 /** A level 1 character with each of `rules` on its own picked entry, named by the key. */
-function resolved(rules: Readonly<Record<string, object>>): GrantResolution {
+function resolved(rules: Readonly<Record<string, JsonObject>>): GrantResolution {
   const entries = Object.entries(rules).map(([slug, rule]) => entry(slug, [rule]));
   const roots = Object.keys(rules).map((slug) => picked(slug));
+
   return resolveGrants(inputsOf({ entries, roots, level: 1 }));
 }
 
-const slugs = (resolution: GrantResolution): string[] =>
+const slugs = (resolution: GrantResolution): Array<string> =>
   grantedStrikes(resolution, NO_FAVOURED).map(({ slug }) => String(slug));
 
 describe('grantedStrikes', () => {
   test('gives one fist however many elements give one, from one of its givers', () => {
     const strikes = grantedStrikes(resolved({ 'deity-cleric': FIST, 'iron-fists': FIST }), NO_FAVOURED);
-    const givers: readonly string[] = [idOf('deity-cleric'), idOf('iron-fists')];
+    const givers: ReadonlyArray<string> = [idOf('deity-cleric'), idOf('iron-fists')];
 
     expect(strikes.map(({ slug }) => String(slug))).toEqual(['fist']);
     expect(givers).toContain(String(strikes[0]?.origin.entry));
@@ -78,6 +86,7 @@ describe('grantedStrikes', () => {
   test('a pick the level allows gates a Strike, and a pick it does not allow gives none', () => {
     const claws = { ...JAWS, slug: 'claw', predicate: ['animal-feature:claw'] };
     const wings = { ...JAWS, slug: 'wings-slam', predicate: ['animal-feature:wings'] };
+
     const feature = (level: number): GrantResolution => {
       const choice = {
         key: 'ChoiceSet',
@@ -88,11 +97,14 @@ describe('grantedStrikes', () => {
           { value: 'wings', label: 'Wings', predicate: [{ gte: ['item:level', 4] }] },
         ],
       };
+
       const effect = {
         ...entry('animal-feature', [choice, claws, wings]),
         rollOptions: [RollOption.parse(`level:${level}`)],
       };
+
       const picks = picksOf([[slotOf('animal-feature', 0), 'wings']]);
+
       return resolveGrants(inputsOf({ entries: [effect], roots: [picked('animal-feature')], level: 1, picks }));
     };
 
@@ -107,5 +119,56 @@ describe('grantedStrikes', () => {
     );
 
     expect(strikes.map(({ damage }) => damage?.die)).toEqual(['d8']);
+  });
+});
+
+/** An alteration giving the striking grade `value` from `fromLevel` level. */
+function alteration(value: number, fromLevel: number): RuleInPlay {
+  return inPlay(
+    {
+      key: 'ItemAlteration',
+      items: ['item:type:weapon'],
+      property: 'striking',
+      mode: 'override',
+      value,
+      predicate: [{ gte: ['self:level', fromLevel] }],
+    },
+    'striking',
+  );
+}
+
+/** Rules that give every weapon the striking grade of `level`, as Automatic Bonus Progression does. */
+function devastating(level: number): ModifierInputs {
+  return {
+    rules: [alteration(1, 4), alteration(2, 12), alteration(3, 19)],
+    facts: new PredicateFacts([RollOption.parse(`self:level:${level}`)], CORE_NAMESPACES),
+  };
+}
+
+function reading(): ModifierInputs {
+  throw new Error('rules read for nothing');
+}
+
+describe('grantedStrikes under item alterations', () => {
+  const fist = resolved({ 'iron-fists': FIST });
+
+  test('a fist takes the striking grade the alterations give its level, and none without them', () => {
+    const [without] = grantedStrikes(fist, NO_FAVOURED);
+    const [at12] = grantedStrikes(fist, NO_FAVOURED, () => devastating(12));
+    const [at3] = grantedStrikes(fist, NO_FAVOURED, () => devastating(3));
+
+    expect(without?.striking).toBeUndefined();
+    expect(at12?.striking).toBe(RuneGrade.parse(2));
+    expect(at3?.striking).toBeUndefined();
+  });
+
+  test('an attack of its own is altered too', () => {
+    const [jaws] = grantedStrikes(resolved({ 'ancestry-jaws': JAWS }), NO_FAVOURED, () => devastating(19));
+
+    expect(jaws?.striking).toBe(RuneGrade.parse(3));
+  });
+
+  test('reads the rules only when a Strike is given', () => {
+    expect(grantedStrikes(resolved({}), NO_FAVOURED, reading)).toEqual([]);
   });
 });

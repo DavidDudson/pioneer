@@ -44,11 +44,33 @@ both.
 ## Open Game License (pre-remaster books)
 
 A few things the remastered books still point at, such as the Goloma ancestry, exist only in pre-remaster books
-published under the [Open Game License 1.0a](https://github.com/foundryvtt/pf2e/blob/pf2e-8.6.0/static/licenses/OpenGameLicense.md).
-Pioneer imports those books whole (`mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`, `character-guide`,
-`impossible-lands`) and declares them `OGL` in the book registry and pack manifest.
-Only Open Game Content is used; Product Identity is not. Section 15 of the licence is reproduced on the Legal page
-for each such book. Adding a book to `OGL_BOOKS` means adding its Section 15 notice there too.
+published under the [Open Game License
+1.0a](https://github.com/foundryvtt/pf2e/blob/pf2e-8.6.0/static/licenses/OpenGameLicense.md). Pioneer imports those
+books whole (`mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`, `character-guide`, `impossible-lands`,
+`ancestry-guide`, `book-of-the-dead`, `knights-of-lastwall`, `gamemastery-guide`, `dark-archive`, `bestiary-1`,
+`bestiary-2`, `bestiary-3`)
+and declares them `OGL` in the book registry and pack manifest. Only Open Game Content is used; Product Identity is
+not. Section 15 of the licence is reproduced on the Legal page for each such book. Flagging a book `legacy: whole` in
+the book registry means adding its Section 15 notice there too.
+
+A few items in an ORC book are still Open Game Content, reprinted from a pre-remaster work: Treasure Vault's Atlatl,
+Authorized, Buckle Armor, Purloining Cloak, Spraysling, Taw Launcher and Three-Section Naginata, and Guns & Gears'
+Chain Reaction, Unbelievable Luck, Unexpected Sharpshooter Dedication (with the Unexpected Sharpshooter archetype
+page built from it), Repeating Crossbow, Repeating Heavy Crossbow and their magazines, which Foundry marks `OGL`.
+They stay in the book's ORC pack, each entry carrying `license: OGL`, and are listed in `OGL_ENTRIES`
+(`libs/interop/foundry/src/ogl-entries.ts`). The same holds for the rest of those two books' pre-remaster printings that
+the remaster did not reprint: 22 more Treasure Vault entries and 25 more Guns & Gears entries, read from the legacy
+Foundry release (`legacyPin`) and listed in `OGL_ENTRIES` too.
+
+Eleven more are printed only in a pre-remaster book: Vital Luminance and Brawling Focus (Core Rulebook), Eye for Numbers,
+Quick Change, Gorilla Stance, Gorilla Pound, Shadow Magic, Additional Shadow Magic, Shadow Illusion and Shadow Power
+(Advanced Player Guide) and Verdant Sprout (Pathfinder #151: The Show Must Go On). Each book is registered as
+`core-rulebook`, `advanced-players-guide` or `the-show-must-go-on`, OGL and not remaster, with a pack that holds
+only those listed items (`legacy: listed` in the book registry). Adding an item means adding the Section 15 notice of
+its work to the Legal page too.
+
+All Open Game Content in the packs is legacy: an entry whose licence (its own, else its pack's) is `OGL`
+(`isLegacyLicense`).
 
 ## Foundry pf2e system data
 
@@ -77,6 +99,9 @@ from, and offers the content caches for download without an account.
 | `howl-of-the-wild`             | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `war-of-immortals`             | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `gm-core`                      | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `monster-core`                 | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `monster-core-2`               | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `npc-core`                     | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `treasure-vault`               | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `mwangi-expanse`               | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `secrets-of-magic`             | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
@@ -85,6 +110,9 @@ from, and offers the content caches for download without an account.
 | `dark-archive-remastered`      | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `character-guide`              | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `impossible-lands`             | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `core-rulebook`                | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `advanced-players-guide`       | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `the-show-must-go-on`          | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `impossible-magic`             | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `guns-and-gears`               | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `battlecry`                    | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
@@ -104,23 +132,48 @@ from, and offers the content caches for download without an account.
 | `hells-destiny`                | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `bastion-of-blasphemies`       | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 | `the-dead-gods-hand`           | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `wardens-of-wildwood`          | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `curtain-call`                 | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `triumph-of-the-tusk`          | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `spore-war`                    | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `shades-of-blood`              | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `prey-for-death`               | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `claws-of-the-tyrant`          | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `clockwork-mystery`            | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `tian-xia-world-guide`         | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
+| `foolish-housekeeping`         | [foundryvtt/pf2e `pf2e-8.6.0`](https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0) |
 
 The vocabulary each import adds to `core-rules` (traits, senses, damage types,
 Lore statistics), under `content/packs/core-rules/imported/<pack>/`, comes from
 the same release; the rest of `core-rules` is written by hand.
 
-Only remastered, ORC-licensed entries are imported, except from the books listed in `OGL_BOOKS`
-(`libs/interop/foundry/src/select-entries.ts`): pre-remaster books under the Open Game License that the remaster
+Only remastered, ORC-licensed entries are imported, except from the books the book registry flags `legacy`
+(`libs/rules/catalog/src/books.json`): pre-remaster books under the Open Game License that the remaster
 books still point at (see below). Pioneer is not affiliated
 with Foundry Gaming LLC or the pf2e system maintainers.
+
+## Radix Colors (test fixture)
+
+`tools/radix-scales.ts` holds the sRGB values of six scales from
+[@radix-ui/colors](https://github.com/radix-ui/colors) 3.0.0 (MIT licence,
+Copyright (c) 2021 Radix). Tests compare frontier's colour scales to them for
+contrast. Nothing from it ships in the app.
+
+## Artwork
+
+The blood-splatter overlay on a wounded character avatar (`libs/frontier/src/styles/blood-splatter.webp`) is
+["Slightly blue ink splatter – Cropped"](https://commons.wikimedia.org/wiki/File:Slightly_blue_ink_splatter_%E2%80%93_Cropped.png)
+by Balthazar on Wikimedia Commons, released into the public domain. No credit is required; it is used as a mask, so
+only its shape shows, in the danger colour. The file keeps only the shape (its alpha channel), as lossless WebP.
 
 ## Contributor checklist for content packs
 
 1. Declare the licence in the pack manifest.
 2. Include rules text only for ORC-licensed material, and always include a
    source reference. This holds for hand edits to imported packs too: text
-   comes from the source book or the pinned Foundry data, and Archives of
-   Nethys supplies page numbers and links only.
+   comes from the pinned Foundry data first, then the source book or the
+   entry's Archives of Nethys page where Foundry has none (ADR-0087). Never
+   invent text; an entry with no source stays empty.
 3. No Paizo art, logos or trade dress.
 4. Never put Paizo content behind anything that costs money or requires sign-up.
    The content browser, rules text and the Legal page (with content cache

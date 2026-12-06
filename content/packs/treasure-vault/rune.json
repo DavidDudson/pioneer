@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1827"
       }
     ],
     "description": [
@@ -89,7 +91,14 @@
       "etchedOnto": {
         "item": "armor",
         "restriction": "heavy"
-      }
+      },
+      "activations": [
+        {
+          "slug": "advancing",
+          "name": "Advancing",
+          "cost": "free"
+        }
+      ]
     }
   },
   {
@@ -104,7 +113,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1827"
       }
     ],
     "description": [
@@ -182,7 +193,14 @@
       "etchedOnto": {
         "item": "armor",
         "restriction": "heavy"
-      }
+      },
+      "activations": [
+        {
+          "slug": "advancing-greater",
+          "name": "Advancing (Greater)",
+          "cost": "free"
+        }
+      ]
     }
   },
   {
@@ -197,7 +215,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1828"
       }
     ],
     "description": [
@@ -240,7 +260,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1829"
       }
     ],
     "description": [
@@ -281,6 +303,115 @@
     }
   },
   {
+    "id": "1d8c4374-5450-544a-b6cc-bfdd6620f0f2",
+    "pack": "treasure-vault",
+    "kind": "rune",
+    "slug": "rune:authorized",
+    "name": "Authorized",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1864"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Sharp needles impale anyone who attempts to wield this weapon other than its rightful owner. Each authorized rune is etched with the blood of a specific creature. If any other creature wields the weapon, needles immediately erupt from the weapon's hilt or shaft, dealing "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d8",
+                "damageType": "piercing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage plus "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d4",
+                "damageType": "bleed"
+              }
+            ],
+            "label": "1d4 persistent bleed damage"
+          },
+          {
+            "type": "text",
+            "text": " to the wielder. If the weapon has a striking rune, this damage increases to "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d8",
+                "damageType": "piercing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage per damage die and "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d4",
+                "damageType": "bleed"
+              }
+            ],
+            "label": "1d4 persistent damage"
+          },
+          {
+            "type": "text",
+            "text": " per damage die; this counts only the weapon's base die and dice from the striking rune. The persistent bleed damage can't end while the creature still holds the weapon. The spikes retract once the creature lets go."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When the rune is crafted, the crafter can choose to broaden the criteria for who can safely wield the item, expanding the users to creatures with a particular alignment, bloodline, or patron deity, as the crafter chooses. This criterion must be shared by the creature who contributed the blood for the rune."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.tEXUCp02ylyoJoyP"
+    },
+    "license": "OGL",
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 50
+        }
+      },
+      "bulk": "negligible",
+      "type": "property",
+      "etchedOnto": {
+        "item": "weapon"
+      }
+    }
+  },
+  {
     "id": "cfd3e3ce-00a8-5022-afe0-3476a1d80275",
     "pack": "treasure-vault",
     "kind": "rune",
@@ -292,7 +423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1865"
       }
     ],
     "description": [
@@ -373,7 +506,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "weapon"
-      }
+      },
+      "activations": [
+        {
+          "slug": "coating",
+          "name": "Coating",
+          "cost": "one"
+        }
+      ]
     }
   },
   {
@@ -388,7 +528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1866"
       }
     ],
     "description": [
@@ -516,7 +658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1830"
       }
     ],
     "description": [
@@ -630,6 +774,132 @@
     }
   },
   {
+    "id": "b6ad857f-61ad-511d-8962-6fad308991df",
+    "pack": "treasure-vault",
+    "kind": "rune",
+    "slug": "rune:flurrying",
+    "name": "Flurrying",
+    "level": 7,
+    "rarity": "common",
+    "traits": ["magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1867"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you make a Flurry of Blows using the etched weapon and your first Strike reduces a creature to 0 Hit Points, you can make your second Strike with an echo of the weapon, increasing the reach to 30 feet."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " (concentrate, force)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The weapon casts a "
+          },
+          {
+            "type": "ref",
+            "id": "e0681ca0-8a1d-5d21-a033-813e782d04b5"
+          },
+          {
+            "type": "text",
+            "text": " spell. The ghostly weapon looks like the etched weapon. Use your normal attack bonus and damage for the weapon instead of the damage listed in the spell, but use your Wisdom modifier instead of Strength when determining damage. You can choose to make a Flurry of Blows instead of a Strike when the "
+          },
+          {
+            "type": "text",
+            "text": "spiritual armament",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " attacks; this still counts as your flourish for the turn. You can Sustain this activation in the same manner as the spell."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GNX0BNOoCSOYPedi"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 360
+        }
+      },
+      "bulk": "negligible",
+      "activations": [
+        {
+          "slug": "flurrying",
+          "name": "Flurrying",
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          }
+        }
+      ],
+      "type": "property",
+      "etchedOnto": {
+        "item": "weapon",
+        "restriction": "monk-melee"
+      }
+    }
+  },
+  {
     "id": "d6d8fd69-4121-5784-ad5d-231c4eb86d96",
     "pack": "treasure-vault",
     "kind": "rune",
@@ -641,7 +911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1831"
       }
     ],
     "description": [
@@ -704,7 +976,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "gliding",
+          "name": "Gliding",
+          "cost": "one"
+        }
+      ]
     }
   },
   {
@@ -719,7 +998,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 12,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1832"
       }
     ],
     "description": [
@@ -846,7 +1127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1868"
       }
     ],
     "description": [
@@ -960,7 +1243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1833"
       }
     ],
     "description": [
@@ -1094,7 +1379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1869"
       }
     ],
     "description": [
@@ -1152,7 +1439,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "property": "traits",
+        "mode": "add",
+        "value": "nonlethal",
+        "etched": true
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Merciful",
+        "outcome": ["criticalSuccess"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target becomes Friendly with the weapon’s wielder for 1 minute, a mental effect."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.r28DjJEjF6jvCcfb"
     },
@@ -1181,7 +1493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1834"
       }
     ],
     "description": [
@@ -1292,7 +1606,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1870"
       }
     ],
     "description": [
@@ -1368,7 +1684,27 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "trigger": "hit",
+        "reaction": true,
+        "effect": {
+          "kind": "pacify",
+          "penalty": -2,
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "minute"
+          },
+          "save": {
+            "statistic": "will",
+            "dc": 20
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.R8I13CDRzvpVXOVe"
     },
@@ -1397,7 +1733,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1835"
       }
     ],
     "description": [
@@ -1460,7 +1798,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "portable",
+          "name": "Portable",
+          "cost": "three"
+        }
+      ]
     }
   },
   {
@@ -1475,7 +1820,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1836"
       }
     ],
     "description": [
@@ -1489,7 +1836,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "PersistentFlatCheck",
+        "damageTypes": ["acid", "fire"],
+        "dc": 12,
+        "assistedDc": 7
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.tpkkAtlMIOL8TnW6"
     },
@@ -1518,7 +1872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1836"
       }
     ],
     "description": [
@@ -1532,7 +1888,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "PersistentFlatCheck",
+        "damageTypes": ["acid", "fire"],
+        "dc": 10,
+        "assistedDc": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.HhtZl2pr7xChKu2c"
     },
@@ -1561,7 +1924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1836"
       }
     ],
     "description": [
@@ -1575,7 +1940,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "PersistentFlatCheck",
+        "damageTypes": ["acid", "fire"],
+        "dc": 8,
+        "assistedDc": 3
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.3rlu75EjB2SVAuOI"
     },
@@ -1604,7 +1976,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1836"
       }
     ],
     "description": [
@@ -1618,7 +1992,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "PersistentFlatCheck",
+        "damageTypes": ["acid", "fire"],
+        "dc": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hGZNrPMdxsabNFLx"
     },
@@ -1647,7 +2027,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1837"
       }
     ],
     "description": [
@@ -1661,7 +2043,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TurnStartSave",
+        "against": "hostile-spell"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.qfyvOY3JTGUkOipr"
     },
@@ -1690,7 +2077,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1838"
       }
     ],
     "description": [
@@ -1881,7 +2270,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "swallow-spike",
+          "name": "Swallow-Spike",
+          "cost": "reaction"
+        }
+      ]
     }
   },
   {
@@ -1896,7 +2292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1838"
       }
     ],
     "description": [
@@ -2087,7 +2485,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "swallow-spike-greater",
+          "name": "Swallow-Spike (Greater)",
+          "cost": "reaction"
+        }
+      ]
     }
   },
   {
@@ -2102,7 +2507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 13,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1838"
       }
     ],
     "description": [
@@ -2293,7 +2700,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "swallow-spike-major",
+          "name": "Swallow-Spike (Major)",
+          "cost": "reaction"
+        }
+      ]
     }
   },
   {
@@ -2308,7 +2722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "treasure-vault"
+        "book": "treasure-vault",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=1871"
       }
     ],
     "description": [

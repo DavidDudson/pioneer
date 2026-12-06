@@ -6,13 +6,13 @@
  * Frontier has no viewport breakpoints. Layout responds to the space it is
  * given, through container queries, and only the layout primitives (fr-box,
  * fr-grid, fr-stack) may use them; every other component composes those. The
- * exceptions are fr-page-aside and fr-drawer, whose width beside the page body is their whole job.
+ * exceptions are fr-rail, fr-drawer, fr-shell and fr-shell-panel (the fixed panel), whose width beside the page body is their whole job.
  * Container variants are `@sm:` / `@md:` / `@lg:` only: unprefixed is the
  * narrow (phone) layout and variants only expand it, so `@max-*`, arbitrary
  * `@[…]` sizes and viewport variants (`sm:`, `max-*:`, …) are all banned.
  */
 export const LAYOUT_PRIMITIVE =
-  /(?:^|\/)libs\/frontier\/src\/lib\/layout\/(?:(?:box|grid|stack)\/|page-aside\/page-aside\.component\.ts$|drawer\/drawer\.component\.ts$)/u;
+  /(?:^|\/)libs\/frontier\/src\/lib\/layout\/(?:(?:box|grid|stack)\/|rail\/rail\.component(?:\.spec)?\.ts$|responsive\/responsive\.component(?:\.spec)?\.ts$|(?:shell\/shell|shell-panel\/shell-panel)\.component\.ts$|drawer\/drawer(?:\.component|-classes)\.ts$)/u;
 
 const VIEWPORT_VARIANT = /(?:^|[\s:])(?<variant>(?:sm|md|lg|xl|2xl|tablet|desktop|max-[\w[\]().-]+|min-\[[^\]]*\]):)/u;
 const CONTAINER_VARIANT = /(?:^|[\s:])(?<variant>@[^\s:]+:)/gu;
@@ -35,14 +35,19 @@ export interface LayoutVariantProblem {
 /** The first layout-variant problem in a class string, if any. */
 export function layoutVariantProblem(classes: string, inPrimitive: boolean): LayoutVariantProblem | undefined {
   const viewport = VIEWPORT_VARIANT.exec(classes)?.groups?.['variant'];
+
   if (viewport !== undefined) {
     return { messageId: 'viewport', variant: viewport };
   }
+
   const variants = [...classes.matchAll(CONTAINER_VARIANT)].flatMap((match) => match.groups?.['variant'] ?? []);
   const unknown = variants.find((variant) => !CONTAINER_SIZES.has(variant));
+
   if (unknown !== undefined) {
     return { messageId: 'unknownSize', variant: unknown };
   }
+
   const [first] = variants;
+
   return first === undefined || inPrimitive ? undefined : { messageId: 'outsidePrimitive', variant: first };
 }

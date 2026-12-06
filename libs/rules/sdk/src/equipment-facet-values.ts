@@ -1,7 +1,7 @@
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import type { ContentEntry } from './content-entry';
+import type { ContentEntryModel } from './content-entry';
 import { ContentKind } from './content-kind';
 import { BulkWeight, Coin, UsageType } from './physical-item';
 import type { Bulk, Price } from './physical-item';
@@ -18,26 +18,35 @@ export const EquipmentKind = {
   Treasure: ContentKind.Treasure,
   Kit: ContentKind.Kit,
 } as const;
+
 export type EquipmentKind = ValueOf<typeof EquipmentKind>;
 
-export type EquipmentEntry = Extract<ContentEntry, { readonly kind: EquipmentKind }>;
+export type EquipmentEntry = Extract<ContentEntryModel, { readonly kind: EquipmentKind }>;
 
 const EQUIPMENT_KINDS: ReadonlySet<ContentKind> = new Set(Object.values(EquipmentKind));
 
-export function isEquipment(entry: ContentEntry): entry is EquipmentEntry {
+/** Whether `kind` is one of the equipment kinds. */
+export function isEquipmentKind(kind: ContentKind): boolean {
+  return EQUIPMENT_KINDS.has(kind);
+}
+
+export function isEquipment(entry: ContentEntryModel): entry is EquipmentEntry {
   return EQUIPMENT_KINDS.has(entry.kind);
 }
 
 /** How an item is used as a facet value: Foundry's usage, and `etched` for a rune. */
 export const UsageValue = { ...UsageType, Etched: 'etched' } as const;
+
 export type UsageValue = ValueOf<typeof UsageValue>;
 
 /** A price in copper pieces, the one currency prices compare in. */
 export const CopperValue = z.int().nonnegative().brand<'CopperValue'>();
+
 export type CopperValue = z.infer<typeof CopperValue>;
 
 /** Bulk in tenths, so light (a tenth) and negligible order below 1 Bulk: 1 Bulk is 10. */
 export const BulkTenths = z.int().nonnegative().brand<'BulkTenths'>();
+
 export type BulkTenths = z.infer<typeof BulkTenths>;
 
 /** Tenths in one Bulk: the bulk facet's scale. */
@@ -64,16 +73,39 @@ const BULK_WEIGHT_TENTHS: Readonly<Record<BulkWeight, BulkTenths>> = {
 const MAGIC_TRAITS: ReadonlySet<Trait> = new Set(
   ['magical', 'arcane', 'divine', 'occult', 'primal'].map((trait) => Trait.parse(trait)),
 );
+
 const CONSUMABLE = Trait.parse('consumable');
 
 /** A price as printed, in copper: a batch's price ("1 sp for 10") is the batch's, not one item's. */
 export function priceInCopper({ coins }: Price): CopperValue {
   const total = Object.values(Coin).reduce((sum, coin) => sum + (coins[coin] ?? 0) * COPPER_PER_COIN[coin], 0);
+
   return CopperValue.parse(total);
 }
 
 export function bulkInTenths(bulk: Bulk): BulkTenths {
-  return typeof bulk === 'number' ? BulkTenths.parse(bulk * TENTHS_PER_BULK) : BULK_WEIGHT_TENTHS[bulk];
+  if (bulk === BulkWeight.Negligible || bulk === BulkWeight.Light) {
+    return BULK_WEIGHT_TENTHS[bulk];
+  }
+
+  return BulkTenths.parse(bulk * TENTHS_PER_BULK);
+}
+
+/** What a table of items shows of one: its price and Bulk as printed. */
+export interface ItemCosts {
+  /** Undefined for an item with no price. */
+  readonly price: Price | undefined;
+  /** Undefined for a kit, whose Bulk is its contents'. */
+  readonly bulk: Bulk | undefined;
+}
+
+/** The price and Bulk of an item, or `undefined` for an entry that is not one. */
+export function itemCosts(entry: ContentEntryModel): ItemCosts | undefined {
+  if (!isEquipment(entry)) {
+    return undefined;
+  }
+
+  return { price: entry.data.price, bulk: entry.kind === ContentKind.Kit ? undefined : entry.data.bulk };
 }
 
 /** An item's price in copper; `undefined` (unknown) for one with no price. */
@@ -87,7 +119,7 @@ export function itemBulk(entry: EquipmentEntry): BulkTenths | undefined {
 }
 
 /** Kinds whose use is fixed: armour is worn, a shield held, a rune etched; treasure and kits aren't used. */
-const FIXED_USAGE: Readonly<Partial<Record<EquipmentKind, readonly UsageValue[]>>> = {
+const FIXED_USAGE: Readonly<Partial<Record<EquipmentKind, ReadonlyArray<UsageValue>>>> = {
   [EquipmentKind.Armor]: [UsageValue.Worn],
   [EquipmentKind.Shield]: [UsageValue.Held],
   [EquipmentKind.Rune]: [UsageValue.Etched],
@@ -99,11 +131,13 @@ const FIXED_USAGE: Readonly<Partial<Record<EquipmentKind, readonly UsageValue[]>
  * How an item is used: fixed for some kinds (`FIXED_USAGE`); a weapon says, and equipment or a consumable may
  * (`undefined`, unknown, when it doesn't).
  */
-export function itemUsage(entry: EquipmentEntry): readonly (UsageValue | undefined)[] {
+export function itemUsage(entry: EquipmentEntry): ReadonlyArray<UsageValue | undefined> {
   const fixed = FIXED_USAGE[entry.kind];
+
   if (fixed !== undefined) {
     return fixed;
   }
+
   return 'usage' in entry.data ? [entry.data.usage?.type] : [undefined];
 }
 

@@ -3,17 +3,20 @@ import { describe, expect, test } from 'bun:test';
 import { fieldIssues, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId } from './content-id';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import type { JsonObject, JsonValue as FixtureJson } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = ContentEntry.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 /** Each issue as `<path> <message key>`, sorted. */
-function found(value: unknown): readonly string[] {
+function found(value: JsonValue): ReadonlyArray<string> {
   return issues(value)
     .map((issue) => `${issue.path.join('.')} ${issue.message.key}`)
     .toSorted();
@@ -21,10 +24,29 @@ function found(value: unknown): readonly string[] {
 
 const PACK = 'player-core';
 const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.parse(slug));
-const prose = (text: string): unknown[] => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+const prose = (text: string): Array<FixtureJson> => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+
+/** The fields every entry carries, before its kind and data. */
+interface Envelope {
+  readonly id: string;
+  readonly pack: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<FixtureJson>;
+  readonly description: ReadonlyArray<FixtureJson>;
+  readonly rules: ReadonlyArray<FixtureJson>;
+}
+
+/** An entry with its kind and data. */
+interface KindedEntry extends Envelope {
+  readonly kind: string;
+  readonly data: JsonObject;
+}
 
 /** The envelope of a Player Core entry, without its kind and data. */
-function entry(slug: string, name: string): object {
+function entry(slug: string, name: string): Envelope {
   return {
     id: idOf(slug),
     pack: PACK,
@@ -84,7 +106,7 @@ const RANKED = [
 ];
 
 /** Consecrate with a primary check of Arcana and Religion, as `check` says. */
-function withRanks(check: object): unknown {
+function withRanks(check: JsonObject): KindedEntry {
   return {
     ...consecrate,
     data: { ...consecrate.data, primary: { skills: ['skill:arcana', 'skill:religion'], ...check } },

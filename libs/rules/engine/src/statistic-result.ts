@@ -1,18 +1,20 @@
 import { FORMULA_VALUE_MAX, TextPosition } from '@pioneer/rules/formula';
 import type { FormulaReference, FormulaValue } from '@pioneer/rules/formula';
-import type { Selector } from '@pioneer/rules/sdk';
+import type { Feet, Selector } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
 import type { BaseTerm } from './base-term';
 import type { BreakdownLine, ModifierLabel, OverrideLine } from './breakdown';
 import { EngineMessage } from './messages';
+import type { RollEffects } from './roll-effects';
 import type { RuleId } from './rule-in-play';
 import type { StatisticEdge } from './statistic-graph';
 import type { MissingInput } from './statistic-inputs';
 
 /** Whose value a statistic shows while a battle form is in play. */
 export const FormSource = { Form: 'form', Own: 'own' } as const;
+
 export type FormSource = ValueOf<typeof FormSource>;
 
 /**
@@ -36,6 +38,18 @@ export interface FormReplacement {
 }
 
 /**
+ * How terrain that costs extra movement bears on a Speed: the Speed shown is what a Stride covers, `was` the Speed
+ * before the cost. The sheet names the source with `label` and words it with `EngineMessage.MovementCostReduces`.
+ */
+export interface MovementCostReduction {
+  readonly rule: RuleId;
+  readonly label: ModifierLabel;
+  /** What each square costs beyond itself, in feet. */
+  readonly extra: Feet;
+  readonly was: FormulaValue;
+}
+
+/**
  * A statistic's breakdown: its base formula term by term and the value they add up to, the `Change`s that turned
  * that into its base, every modifier that reaches it as a line, the total those compute, and the total shown,
  * which a set override may pin.
@@ -43,22 +57,26 @@ export interface FormReplacement {
 export interface StatisticValue {
   readonly ok: true;
   readonly selector: Selector;
-  readonly base: readonly BaseTerm[];
+  readonly base: ReadonlyArray<BaseTerm>;
   /** What the base formula's terms add up to. */
   readonly formulaValue: FormulaValue;
   /** The base after its `Change`s: what modifiers add to, and what `@stat.<selector>` reads. */
   readonly baseValue: FormulaValue;
-  readonly lines: readonly BreakdownLine[];
+  readonly lines: ReadonlyArray<BreakdownLine>;
   /** The base plus the applied lines. */
   readonly computed: FormulaValue;
   /** The computed total, or the value a set override pinned it to. */
   readonly total: FormulaValue;
   /** Base-phase `Change`s in the order they ran, then set overrides. */
-  readonly overrides: readonly OverrideLine[];
+  readonly overrides: ReadonlyArray<OverrideLine>;
   /** The set override that pinned the total, if one did; the sheet flags the statistic wherever it appears. */
   readonly pinnedBy: RuleId | undefined;
   /** Set when a battle form replaces this statistic; absent otherwise. */
   readonly form?: FormReplacement;
+  /** Set when terrain that costs extra movement lowers this Speed; absent otherwise. */
+  readonly movementCost?: MovementCostReduction;
+  /** Set when fortune, misfortune or a degree adjustment reaches this statistic; absent otherwise. */
+  readonly rollEffects?: RollEffects;
 }
 
 /** Why a statistic has no value, pointing into its base formula. */
@@ -87,9 +105,10 @@ export function totalOutOfRange(selector: Selector): StatisticFailure {
 }
 
 /** A statistic in a cycle, failing at `edge`, its reference into the cycle; `members` are named in selector order. */
-export function cycle(selector: Selector, edge: StatisticEdge, members: readonly Selector[]): StatisticFailure {
+export function cycle(selector: Selector, edge: StatisticEdge, members: ReadonlyArray<Selector>): StatisticFailure {
   const statistics = members.join(LIST_SEPARATOR);
   const params = { found: `${SIGIL}${edge.path}`, position: edge.position, statistics, count: members.length };
+
   return failure(selector, message(EngineMessage.StatisticCycle, params), edge.position);
 }
 
@@ -109,5 +128,6 @@ export function unreadable(
   key: typeof EngineMessage.MissingStatistic | typeof EngineMessage.FailedDependency,
 ): StatisticFailure {
   const params = { found: `${SIGIL}${edge.path}`, position: edge.position, selector: edge.selector };
+
   return failure(selector, message(key, params), edge.position);
 }

@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=207",
+        "page": 36
       }
     ],
     "description": [
@@ -43,7 +45,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=211",
+        "page": 42
       }
     ],
     "description": [
@@ -92,7 +96,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=221",
+        "page": 54
       }
     ],
     "description": [
@@ -125,7 +131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=204",
+        "page": 28
       }
     ],
     "description": [
@@ -186,7 +194,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=205",
+        "page": 28
       }
     ],
     "description": [
@@ -217,7 +227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=225",
+        "page": 60
       }
     ],
     "description": [
@@ -266,7 +278,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=208",
+        "page": 36
       }
     ],
     "description": [
@@ -320,7 +334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=216",
+        "page": 48
       }
     ],
     "description": [
@@ -374,7 +390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=226",
+        "page": 60
       }
     ],
     "description": [
@@ -428,7 +446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=222",
+        "page": 54
       }
     ],
     "description": [
@@ -477,7 +497,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=212",
+        "page": 42
       }
     ],
     "description": [
@@ -527,7 +549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=213",
+        "page": 42
       }
     ],
     "description": [
@@ -576,7 +600,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=227",
+        "page": 60
       }
     ],
     "description": [
@@ -606,7 +632,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "feat",
+        "choices": [
+          {
+            "value": "7f7011f1-61c2-5cbd-8d5a-29a2b81efc13",
+            "label": "Streetwise"
+          },
+          {
+            "value": "6da557f7-550b-5b33-890f-47f75d6e5650",
+            "label": "Courtly Graces"
+          }
+        ],
+        "prompt": "Select a skill feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "feat"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.PbXqlzRdQbKLQx1R"
     },
@@ -625,7 +673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=228",
+        "page": 60
       }
     ],
     "description": [
@@ -676,7 +726,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=223",
+        "page": 54
       }
     ],
     "description": [
@@ -709,7 +761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=217",
+        "page": 48
       }
     ],
     "description": [
@@ -811,7 +865,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=229",
+        "page": 60
       }
     ],
     "description": [
@@ -844,7 +900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=209",
+        "page": 36
       }
     ],
     "description": [
@@ -946,7 +1004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=206",
+        "page": 28
       }
     ],
     "description": [
@@ -995,7 +1055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=210",
+        "page": 36
       }
     ],
     "description": [
@@ -1041,7 +1103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=218",
+        "page": 48
       }
     ],
     "description": [
@@ -1055,7 +1119,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "2420da89-cce4-5bdf-b38f-c10faeae1bc9"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.LlUEmCDOLSZaGOyI"
     },
@@ -1074,7 +1143,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=214",
+        "page": 42
       }
     ],
     "description": [
@@ -1120,7 +1191,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=230",
+        "page": 60
       }
     ],
     "description": [
@@ -1200,7 +1273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=219",
+        "page": 48
       }
     ],
     "description": [
@@ -1246,7 +1321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=224",
+        "page": 54
       }
     ],
     "description": [
@@ -1287,7 +1364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=220",
+        "page": 48
       }
     ],
     "description": [
@@ -1333,7 +1412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=215",
+        "page": 42
       }
     ],
     "description": [

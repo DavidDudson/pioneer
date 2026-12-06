@@ -15,6 +15,7 @@ import { problemHandler } from '@pioneer/shared/server';
 import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { bugReportRoutes } from './bug-report-routes';
 
@@ -29,6 +30,11 @@ const BODY = {
   steps: 'Open the sheet',
 };
 
+const JsonBody = z.record(z.string(), z.json());
+
+/** A request body as JSON, before the route parses it. */
+type JsonBody = z.infer<typeof JsonBody>;
+
 interface Fixture {
   readonly api: AnyElysia;
   readonly repository: InMemoryBugReportRepository;
@@ -39,14 +45,14 @@ function fixture(): Fixture {
   const reports = new BugReportService(repository, new InMemoryCharacterSnapshotSource(), fixedClock(NOW));
   const triage = new BugReportTriageService(repository, new InMemoryUserRepository());
   const routes = bugReportRoutes(reports, triage, new FakeAuthenticator());
+
   return { api: new Elysia().use(problemHandler).use(routes), repository };
 }
 
-async function report(api: AnyElysia, body: unknown, user?: UserId): Promise<Response> {
-  const headers = {
-    'content-type': 'application/json',
-    ...(user === undefined ? {} : actingAs(user)),
-  };
+async function report(api: AnyElysia, body: JsonBody, user?: UserId): Promise<Response> {
+  const headers = new Headers(user === undefined ? undefined : actingAs(user));
+  headers.set('content-type', 'application/json');
+
   return api.handle(
     new Request('http://localhost/me/bug-reports', {
       method: 'POST',
@@ -87,13 +93,15 @@ describe('bug report routes', () => {
     const { api, repository } = fixture();
     const amiri = UserId.parse(newId());
     const submission = BugReportSubmission.parse(BODY);
-    const stored: BugReport[] = Array.from({ length: BUG_REPORT_LIMIT }, () => ({
+
+    const stored: Array<BugReport> = Array.from({ length: BUG_REPORT_LIMIT }, () => ({
       ...submission,
       id: BugReportId.parse(newId()),
       reporter: amiri,
       createdAt: Temporal.Instant.from(NOW),
       status: BugReportStatus.Open,
     }));
+
     await Promise.all(stored.map(async (seeded) => repository.insert(seeded)));
     const response = await report(api, BODY, amiri);
     expect(response.status).toBe(429);

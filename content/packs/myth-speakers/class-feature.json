@@ -76,6 +76,49 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed at a Strike, the taste of honey fills your mouth as you plunder part of your foe's vitality for yourself, gaining temporary Hit Points equal to half the creature's level that last for 1 minute."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "poison",
+            "label": "Poison"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -899,6 +942,60 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed at a Strike, you pull your target closer to death from your stolen connection. The target must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:will",
+                "dc": {
+                  "against": "class-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving against your class DC. On a failure, they become Enfeebled 1 for 1 minute. This has the curse trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ]
       }
     ],
     "externalIds": {

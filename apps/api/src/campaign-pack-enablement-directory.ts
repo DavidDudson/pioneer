@@ -11,19 +11,20 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
  * because neither context may import the other.
  */
 export class CampaignPackEnablementDirectory extends PackEnablementDirectory {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async campaignsEnabling(pack: ReadablePack): Promise<readonly EnablingCampaignName[]> {
+  public override async campaignsEnabling(pack: ReadablePack): Promise<ReadonlyArray<EnablingCampaignName>> {
     const rows = await this.#db
       .select({ name: campaigns.name })
       .from(campaignPacks)
       .innerJoin(campaigns, eq(campaigns.id, campaignPacks.campaignId))
       .where(eq(campaignPacks.packId, pack.id));
+
     // Sorted here so no query needs an index for it; a pack is enabled in few campaigns.
     return rows.map((row) => EnablingCampaignName.parse(row.name)).toSorted((left, right) => left.localeCompare(right));
   }
@@ -39,6 +40,7 @@ export class CampaignPackEnablementDirectory extends PackEnablementDirectory {
       )
       .where(and(eq(campaignPacks.packId, pack.id), isNull(campaigns.archivedAt)))
       .limit(1);
+
     return row !== undefined;
   }
 }

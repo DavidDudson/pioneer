@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5440"
       }
     ],
     "description": [
@@ -102,7 +104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5327"
       }
     ],
     "description": [
@@ -136,7 +140,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5369"
       }
     ],
     "description": [
@@ -181,7 +187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5487"
       }
     ],
     "description": [
@@ -249,7 +257,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5410"
       }
     ],
     "description": [
@@ -327,7 +337,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5314"
       }
     ],
     "description": [
@@ -341,7 +353,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-animal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-animal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:awakened-animal",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.0hmGJt1GiGYYxFFA"
     },
@@ -372,7 +401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5490"
       }
     ],
     "description": [
@@ -420,6 +451,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "weremoose"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -449,7 +489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5464"
       }
     ],
     "description": [
@@ -541,7 +583,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5349"
       }
     ],
     "description": [
@@ -564,7 +608,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:merfolk",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ZhXlvowfVIAr8E2x"
     },
@@ -584,7 +655,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5361"
       }
     ],
     "description": [
@@ -628,7 +701,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5273"
       }
     ],
     "description": [
@@ -686,7 +761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 18,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5274"
       }
     ],
     "description": [
@@ -740,6 +817,24 @@
         "display": {
           "label": "Advanced Athamaru Weapons"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": [
+              "item:trait:athamaru",
+              "item:base:crossbow",
+              "item:base:heavy-crossbow",
+              "item:base:longspear",
+              "item:base:spear",
+              "item:base:trident"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -761,7 +856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5290"
       }
     ],
     "description": [
@@ -795,7 +892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5316"
       }
     ],
     "description": [
@@ -809,7 +908,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "0dc8196c-25de-5b39-a30a-e6e597d586e0"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.IsQEDgcyM10kyHTq"
     },
@@ -840,7 +944,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5297"
       }
     ],
     "description": [
@@ -898,7 +1004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5298"
       }
     ],
     "description": [
@@ -932,7 +1040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5319"
       }
     ],
     "description": [
@@ -977,7 +1087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5528"
       }
     ],
     "description": [
@@ -1039,7 +1151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5491"
       }
     ],
     "description": [
@@ -1087,6 +1201,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "werebear"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -1116,7 +1239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5370"
       }
     ],
     "description": [
@@ -1150,7 +1275,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5488"
       }
     ],
     "description": [
@@ -1181,6 +1308,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "beastkin"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -1196,7 +1332,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5382"
       }
     ],
     "description": [
@@ -1233,7 +1371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5424"
       }
     ],
     "description": [
@@ -1263,6 +1403,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion that's Large or greater"
+        }
       ]
     }
   },
@@ -1278,7 +1427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5416"
       }
     ],
     "description": [
@@ -1325,6 +1476,7 @@
           ]
         }
       ],
+      "prerequisitePredicate": ["feature:zoophonia"],
       "action": {
         "cost": "one"
       }
@@ -1342,7 +1494,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5433"
       }
     ],
     "description": [
@@ -1372,6 +1526,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with wings"
+        }
       ]
     }
   },
@@ -1387,7 +1550,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5539"
       }
     ],
     "description": [
@@ -1464,7 +1629,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5399"
       }
     ],
     "description": [
@@ -1540,7 +1707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5472"
       }
     ],
     "description": [
@@ -1644,7 +1813,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5469"
       }
     ],
     "description": [
@@ -1690,7 +1861,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5362"
       }
     ],
     "description": [
@@ -1724,7 +1897,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5462"
       }
     ],
     "description": [
@@ -1770,7 +1945,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5322"
       }
     ],
     "description": [
@@ -1828,7 +2005,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5323"
       }
     ],
     "description": [
@@ -1873,6 +2052,24 @@
         "display": {
           "label": "Martial Centaur Weapons"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": [
+              "item:trait:centaur",
+              "item:base:lance",
+              "item:base:longbow",
+              "item:base:longspear",
+              "item:base:spear",
+              "item:base:shortbow"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1894,7 +2091,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5458"
       }
     ],
     "description": [
@@ -1940,7 +2139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5389"
       }
     ],
     "description": [
@@ -1982,7 +2183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5420"
       }
     ],
     "description": [
@@ -2012,6 +2215,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "zoophonia muse",
+          "predicate": ["feature:zoophonia"]
+        },
+        {
+          "text": "mature animal companion",
+          "predicate": [
+            {
+              "or": ["feat:mature-animal-companion-druid", "feat:mature-animal-companion-ranger"]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2027,7 +2244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5448"
       }
     ],
     "description": [
@@ -2104,7 +2323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5437"
       }
     ],
     "description": [
@@ -2181,7 +2402,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5436"
       }
     ],
     "description": [
@@ -2263,7 +2486,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5406"
       }
     ],
     "description": [
@@ -2308,7 +2533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5455"
       }
     ],
     "description": [
@@ -2369,7 +2596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5275"
       }
     ],
     "description": [
@@ -2415,7 +2644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5392"
       }
     ],
     "description": [
@@ -2498,7 +2729,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5286"
       }
     ],
     "description": [
@@ -2580,7 +2813,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5281"
       }
     ],
     "description": [
@@ -2625,7 +2860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5294"
       }
     ],
     "description": [
@@ -2706,7 +2943,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5291"
       }
     ],
     "description": [
@@ -2800,7 +3039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5276"
       }
     ],
     "description": [
@@ -2842,7 +3083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5499"
       }
     ],
     "description": [
@@ -2938,7 +3181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5540"
       }
     ],
     "description": [
@@ -3015,7 +3260,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5400"
       }
     ],
     "description": [
@@ -3116,7 +3363,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5438"
       }
     ],
     "description": [
@@ -3193,7 +3442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5459"
       }
     ],
     "description": [
@@ -3239,7 +3490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5492"
       }
     ],
     "description": [
@@ -3304,6 +3557,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "werecrocodile"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -3333,7 +3595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5404"
       }
     ],
     "description": [
@@ -3423,7 +3687,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5456"
       }
     ],
     "description": [
@@ -3484,7 +3750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5317"
       }
     ],
     "description": [
@@ -3536,7 +3804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5503"
       }
     ],
     "description": [
@@ -3568,6 +3838,15 @@
         "type": "status",
         "value": 2,
         "predicate": ["change-shape:animal", "option:dire-growth"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 10
+        },
+        "predicate": ["change-shape:animal", "option:dire-growth"]
       }
     ],
     "externalIds": {
@@ -3584,6 +3863,15 @@
               "text": "Werecreature Dedication; your animal shape is not Small"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape is not Small"
         }
       ],
       "action": {
@@ -3604,7 +3892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5328"
       }
     ],
     "description": [
@@ -3647,7 +3937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5467"
       }
     ],
     "description": [
@@ -3701,7 +3993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5359"
       }
     ],
     "description": [
@@ -3842,7 +4136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5418"
       }
     ],
     "description": [
@@ -3872,7 +4168,8 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": ["feature:zoophonia"]
     }
   },
   {
@@ -3887,7 +4184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5493"
       }
     ],
     "description": [
@@ -3927,6 +4226,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "werebat"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -3942,7 +4250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5518"
       }
     ],
     "description": [
@@ -4076,6 +4386,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have seen a creature deal electricity damage with an unarmed Strike or have identified a creature capable of dealing electricity damage with an unarmed Strike in combat"
+        }
+      ],
       "action": {
         "cost": "two",
         "frequency": {
@@ -4098,7 +4417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5277"
       }
     ],
     "description": [
@@ -4146,7 +4467,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5526"
       }
     ],
     "description": [
@@ -4217,6 +4540,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have deactivated a creature's regeneration for at least 1 round or have identified a creature with regeneration in combat"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -4250,7 +4582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5287"
       }
     ],
     "description": [
@@ -4264,7 +4598,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:athamaru",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.4Pttzj49WiROm3ua"
     },
@@ -4284,7 +4645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5278"
       }
     ],
     "description": [
@@ -4376,7 +4739,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5521"
       }
     ],
     "description": [
@@ -4422,7 +4787,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5473"
       }
     ],
     "description": [
@@ -4468,7 +4835,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5405"
       }
     ],
     "description": [
@@ -4523,7 +4892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5363"
       }
     ],
     "description": [
@@ -4586,7 +4957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5535"
       }
     ],
     "description": [
@@ -4663,7 +5036,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5299"
       }
     ],
     "description": [
@@ -4712,7 +5087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5494"
       }
     ],
     "description": [
@@ -4771,6 +5148,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "weretiger"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -4800,7 +5186,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5320"
       }
     ],
     "description": [
@@ -4814,7 +5202,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:awakened-animal",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.WlVPcOUu1GfbRSZy"
     },
@@ -4834,7 +5239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5532"
       }
     ],
     "description": [
@@ -4947,7 +5354,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5495"
       }
     ],
     "description": [
@@ -4999,6 +5408,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "wereshark"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -5014,7 +5432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5445"
       }
     ],
     "description": [
@@ -5148,7 +5568,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5504"
       }
     ],
     "description": [
@@ -5196,6 +5618,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape grants a fangs or jaws unarmed attack"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -5225,7 +5656,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5500"
       }
     ],
     "description": [
@@ -5287,6 +5720,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "you were not afflicted with the curse of the werecreature"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -5320,7 +5762,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5505"
       }
     ],
     "description": [
@@ -5350,7 +5794,21 @@
           },
           {
             "type": "check",
-            "statistic": "skill:athletics"
+            "statistic": "skill:athletics",
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "You maintain your position."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "You slide down 60 feet or to the ground without taking falling damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -5407,6 +5865,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape grants a claw unarmed attack"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -5436,7 +5903,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5489"
       }
     ],
     "description": [
@@ -5503,7 +5972,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5506"
       }
     ],
     "description": [
@@ -5551,6 +6022,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape grants an antler, horn, or tusk unarmed attack"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -5580,7 +6060,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5428"
       }
     ],
     "description": [
@@ -5644,6 +6126,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with antlers, head, or horn unarmed attack"
+        }
       ]
     }
   },
@@ -5659,7 +6150,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5516"
       }
     ],
     "description": [
@@ -5721,6 +6214,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have encountered a creature who has kept fighting or dealt damage after being reduced to 0 Hit Points (such as via death throes or Ferocity) or have identified a creature with such an ability in combat"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -5754,7 +6256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5332"
       }
     ],
     "description": [
@@ -5812,7 +6316,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5307"
       }
     ],
     "description": [
@@ -5901,7 +6407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5350"
       }
     ],
     "description": [
@@ -5935,7 +6443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5475"
       }
     ],
     "description": [
@@ -5981,7 +6491,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5514"
       }
     ],
     "description": [
@@ -6049,7 +6561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5375"
       }
     ],
     "description": [
@@ -6127,7 +6641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5364"
       }
     ],
     "description": [
@@ -6175,7 +6691,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5315"
       }
     ],
     "description": [
@@ -6227,7 +6745,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5395"
       }
     ],
     "description": [
@@ -6268,7 +6788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5376"
       }
     ],
     "description": [
@@ -6320,7 +6842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 97,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5542"
       }
     ],
     "description": [
@@ -6373,7 +6897,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5393"
       }
     ],
     "description": [
@@ -6404,7 +6930,96 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "evolution",
+        "choices": [
+          {
+            "value": "digging-wedge",
+            "label": "Digging Wedge",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:digging-wedge"
+              }
+            ]
+          },
+          {
+            "value": "claw-spikes",
+            "label": "Grounding Claw Spikes",
+            "predicate": [
+              "heritage:breaker-surki",
+              {
+                "not": "evolution:claw-spikes"
+              }
+            ]
+          },
+          {
+            "value": "glowing-wings",
+            "label": "Glowing Wings",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:glowing-wings"
+              }
+            ]
+          },
+          {
+            "value": "resonating-membranes",
+            "label": "Resonating Membranes",
+            "predicate": [
+              "heritage:elytron-surki",
+              {
+                "not": "evolution:resonating-membranes"
+              }
+            ]
+          },
+          {
+            "value": "strengthened-carapace",
+            "label": "Strengthened Carapace",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:strengthened-carapace"
+              }
+            ]
+          },
+          {
+            "value": "dampening-field",
+            "label": "Dampening Field",
+            "predicate": [
+              "heritage:hardshell-surki",
+              {
+                "not": "evolution:dampening-field"
+              }
+            ]
+          },
+          {
+            "value": "lantern-beam",
+            "label": "Lantern Beam",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-beam"
+              }
+            ]
+          },
+          {
+            "value": "lantern-strobe",
+            "label": "Lantern Strobe",
+            "predicate": [
+              "heritage:lantern-surki",
+              {
+                "not": "evolution:lantern-strobe"
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an evolution",
+        "rollOption": "evolution"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Ds4MuyTe7t2Xosks"
     },
@@ -6425,7 +7040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5282"
       }
     ],
     "description": [
@@ -6470,7 +7087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5529"
       }
     ],
     "description": [
@@ -6484,7 +7103,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:trait:air", "item:trait:electricity"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to Cast a Spell with the air or electricity trait, you can Fly up to 10 feet before or after the spell is cast."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:gusting-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR"
     },
@@ -6519,7 +7162,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5351"
       }
     ],
     "description": [
@@ -6562,7 +7207,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5434"
       }
     ],
     "description": [
@@ -6607,7 +7254,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5331"
       }
     ],
     "description": [
@@ -6652,7 +7301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5442"
       }
     ],
     "description": [
@@ -6729,7 +7380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5446"
       }
     ],
     "description": [
@@ -6806,7 +7459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5353"
       }
     ],
     "description": [
@@ -6889,7 +7544,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5338"
       }
     ],
     "description": [
@@ -6926,7 +7583,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5383"
       }
     ],
     "description": [
@@ -6949,7 +7608,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:quandary"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:quandary"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.krQcx7hANwaLjoy0"
     },
@@ -6969,7 +7645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5365"
       }
     ],
     "description": [
@@ -7017,7 +7695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5360"
       }
     ],
     "description": [
@@ -7165,7 +7845,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5371"
       }
     ],
     "description": [
@@ -7179,7 +7861,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.1rPcBoqCsmgFjily"
     },
@@ -7199,7 +7898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5300"
       }
     ],
     "description": [
@@ -7251,7 +7952,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5476"
       }
     ],
     "description": [
@@ -7369,6 +8072,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thlipit Contestant Dedication",
+          "predicate": ["feat:thlipit-contestant-dedication"]
+        },
+        {
+          "text": "trained in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -7398,7 +8115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5308"
       }
     ],
     "description": [
@@ -7460,7 +8179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5301"
       }
     ],
     "description": [
@@ -7522,7 +8243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5479"
       }
     ],
     "description": [
@@ -7553,6 +8276,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thlipit Contestant Dedication",
+          "predicate": ["feat:thlipit-contestant-dedication"]
+        },
+        {
+          "text": "master in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -7571,7 +8308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5396"
       }
     ],
     "description": [
@@ -7656,7 +8395,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5333"
       }
     ],
     "description": [
@@ -7679,7 +8420,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heroism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heroism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.JBjRGWVtVaxLckfH"
     },
@@ -7699,7 +8457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5343"
       }
     ],
     "description": [
@@ -7757,7 +8517,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5344"
       }
     ],
     "description": [
@@ -7811,6 +8573,24 @@
         "display": {
           "label": "Advanced Merfolk Weapons"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": [
+              "item:trait:merfolk",
+              "item:base:crossbow",
+              "item:base:heavy-crossbow",
+              "item:base:longspear",
+              "item:base:spear",
+              "item:base:trident"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -7832,7 +8612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5341"
       }
     ],
     "description": [
@@ -7877,7 +8659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5366"
       }
     ],
     "description": [
@@ -7935,7 +8719,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5367"
       }
     ],
     "description": [
@@ -7971,6 +8757,17 @@
         "display": {
           "label": "Minotaur Weapons"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "or": ["item:base:battle-axe", "item:base:falchion", "item:base:glaive", "item:base:greataxe"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -7992,7 +8789,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5339"
       }
     ],
     "description": [
@@ -8006,7 +8805,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Q7eH9GK8HL21DKMa"
     },
@@ -8026,7 +8842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5402"
       }
     ],
     "description": [
@@ -8118,7 +8936,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5468"
       }
     ],
     "description": [
@@ -8164,7 +8984,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5295"
       }
     ],
     "description": [
@@ -8246,7 +9068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5288"
       }
     ],
     "description": [
@@ -8302,7 +9126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5421"
       }
     ],
     "description": [
@@ -8333,6 +9159,7 @@
           ]
         }
       ],
+      "prerequisitePredicate": ["feature:zoophonia"],
       "action": {
         "cost": "three"
       }
@@ -8350,7 +9177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5309"
       }
     ],
     "description": [
@@ -8395,7 +9224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5409"
       }
     ],
     "description": [
@@ -8471,7 +9302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5372"
       }
     ],
     "description": [
@@ -8518,7 +9351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5302"
       }
     ],
     "description": [
@@ -8629,7 +9464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5411"
       }
     ],
     "description": [
@@ -8663,7 +9500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5425"
       }
     ],
     "description": [
@@ -8693,6 +9532,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with an agile or finesse unarmed attack"
+        }
       ]
     }
   },
@@ -8708,7 +9556,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5394"
       }
     ],
     "description": [
@@ -8756,7 +9606,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5398"
       }
     ],
     "description": [
@@ -8770,7 +9622,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:regeneration"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:regeneration"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:surki",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qGJ9vZbDpYPdD1UR"
     },
@@ -8801,7 +9670,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5283"
       }
     ],
     "description": [
@@ -8815,7 +9686,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.UiN0XrglcEfYtsSl"
     },
@@ -8846,7 +9735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5279"
       }
     ],
     "description": [
@@ -8897,7 +9788,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5345"
       }
     ],
     "description": [
@@ -8958,7 +9851,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5296"
       }
     ],
     "description": [
@@ -8994,7 +9889,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s"
     },
@@ -9025,7 +9938,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5451"
       }
     ],
     "description": [
@@ -9144,7 +10059,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5496"
       }
     ],
     "description": [
@@ -9190,6 +10107,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "werewolf"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -9205,7 +10131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5427"
       }
     ],
     "description": [
@@ -9253,7 +10181,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5422"
       }
     ],
     "description": [
@@ -9315,6 +10245,7 @@
           ]
         }
       ],
+      "prerequisitePredicate": ["feature:zoophonia"],
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -9354,7 +10285,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5435"
       }
     ],
     "description": [
@@ -9429,7 +10362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5368"
       }
     ],
     "description": [
@@ -9463,7 +10398,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5289"
       }
     ],
     "description": [
@@ -9491,7 +10428,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.czFQyDI8Wur7F8bO"
     },
@@ -9522,7 +10477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5522"
       }
     ],
     "description": [
@@ -9623,6 +10580,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have attempted a saving throw against a creature's petrifying gaze or a similar ability or have identified a creature with such an ability in combat"
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -9641,7 +10607,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5379"
       }
     ],
     "description": [
@@ -9748,7 +10716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 19,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5280"
       }
     ],
     "description": [
@@ -9785,7 +10755,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5497"
       }
     ],
     "description": [
@@ -9801,6 +10773,26 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature regains Hit Points normally."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature regains half the normal Hit Points."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature regains no Hit Points."
+                }
+              ]
             }
           },
           {
@@ -9872,6 +10864,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "wererat"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -9887,7 +10888,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5533"
       }
     ],
     "description": [
@@ -9920,6 +10923,32 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "No effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target falls 15 feet but doesn't take damage if it reaches the ground."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target falls 30 feet but doesn't take damage if it reaches the ground."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target takes falling damage."
+                }
+              ]
             }
           },
           {
@@ -10023,7 +11052,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5413"
       }
     ],
     "description": [
@@ -10242,7 +11273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5525"
       }
     ],
     "description": [
@@ -10290,6 +11323,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have seen a creature use an ability that lets them Stride and Strike as a single action (such as Pounce) or have identified a creature with such an ability in combat"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -10319,7 +11361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5508"
       }
     ],
     "description": [
@@ -10350,6 +11394,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape has a land Speed only"
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -10368,7 +11421,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5477"
       }
     ],
     "description": [
@@ -10422,7 +11477,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5324"
       }
     ],
     "description": [
@@ -10483,7 +11540,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5449"
       }
     ],
     "description": [
@@ -10529,7 +11588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5519"
       }
     ],
     "description": [
@@ -10575,7 +11636,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5457"
       }
     ],
     "description": [
@@ -10621,7 +11684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5329"
       }
     ],
     "description": [
@@ -10681,7 +11746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5357"
       }
     ],
     "description": [
@@ -10782,7 +11849,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5373"
       }
     ],
     "description": [
@@ -10839,7 +11908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5465"
       }
     ],
     "description": [
@@ -10950,7 +12021,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5513"
       }
     ],
     "description": [
@@ -11010,7 +12083,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       },
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
@@ -11027,7 +12103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5292"
       }
     ],
     "description": [
@@ -11072,7 +12150,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5536"
       }
     ],
     "description": [
@@ -11149,7 +12229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5483"
       }
     ],
     "description": [
@@ -11198,7 +12280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5517"
       }
     ],
     "description": [
@@ -11259,6 +12343,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have seen a creature use Rend or have identified a creature that has Rend in combat"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -11288,7 +12381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5334"
       }
     ],
     "description": [
@@ -11371,7 +12466,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5401"
       }
     ],
     "description": [
@@ -11461,7 +12558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5284"
       }
     ],
     "description": [
@@ -11526,7 +12625,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5524"
       }
     ],
     "description": [
@@ -11666,6 +12767,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have been targeted by a creature's auditory ability that affects an area or have identified a creature with an auditory ability that affects an area"
+        }
+      ],
       "action": {
         "cost": "two",
         "frequency": {
@@ -11688,7 +12798,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5429"
       }
     ],
     "description": [
@@ -11740,6 +12852,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with a foot, hoof, or talon unarmed attack"
+        }
       ]
     }
   },
@@ -11755,7 +12876,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5498"
       }
     ],
     "description": [
@@ -11817,6 +12940,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "wereboar"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -11857,7 +12989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5512"
       }
     ],
     "description": [
@@ -11915,7 +13049,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5412"
       }
     ],
     "description": [
@@ -11956,7 +13092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5310"
       }
     ],
     "description": [
@@ -12016,7 +13154,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "initiative"
+        }
       }
     }
   },
@@ -12032,7 +13173,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5303"
       }
     ],
     "description": [
@@ -12084,7 +13227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5358"
       }
     ],
     "description": [
@@ -12098,7 +13243,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:merfolk",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.rBSU5s8hsKiIqOID"
     },
@@ -12118,7 +13290,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5346"
       }
     ],
     "description": [
@@ -12165,7 +13339,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5390"
       }
     ],
     "description": [
@@ -12216,7 +13392,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5384"
       }
     ],
     "description": [
@@ -12250,7 +13428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5509"
       }
     ],
     "description": [
@@ -12281,6 +13461,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape has a swim Speed"
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -12299,7 +13488,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5318"
       }
     ],
     "description": [
@@ -12357,7 +13548,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5380"
       }
     ],
     "description": [
@@ -12388,6 +13581,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 2]
+            }
+          ]
+        },
+        {
+          "text": "Friendly Nudge",
+          "predicate": ["feat:friendly-nudge"]
+        }
+      ],
       "action": {
         "cost": "one"
       }
@@ -12405,7 +13612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5354"
       }
     ],
     "description": [
@@ -12448,7 +13657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5430"
       }
     ],
     "description": [
@@ -12528,6 +13739,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with a jaws or fangs unarmed attack"
+        }
+      ],
       "action": {
         "requirementsText": [
           {
@@ -12555,7 +13775,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5377"
       }
     ],
     "description": [
@@ -12578,7 +13800,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:claim-curse"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:claim-curse"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:minotaur",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.XdicxD5jMJ8JSVqk"
     },
@@ -12598,7 +13837,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5355"
       }
     ],
     "description": [
@@ -12746,7 +13987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5325"
       }
     ],
     "description": [
@@ -12785,7 +14028,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 20,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5285"
       }
     ],
     "description": [
@@ -12819,7 +14064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5482"
       }
     ],
     "description": [
@@ -12896,7 +14143,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5480"
       }
     ],
     "description": [
@@ -12927,6 +14176,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thlipit Contestant Dedication",
+          "predicate": ["feat:thlipit-contestant-dedication"]
+        },
+        {
+          "text": "unarmed attack with your tongue"
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -12945,7 +14203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5385"
       }
     ],
     "description": [
@@ -12979,7 +14239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5537"
       }
     ],
     "description": [
@@ -13060,7 +14322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5478"
       }
     ],
     "description": [
@@ -13137,7 +14401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5419"
       }
     ],
     "description": [
@@ -13190,7 +14456,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5541"
       }
     ],
     "description": [
@@ -13296,7 +14564,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5452"
       }
     ],
     "description": [
@@ -13356,7 +14626,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5330"
       }
     ],
     "description": [
@@ -13395,6 +14667,38 @@
           }
         ],
         "rollOption": "centaur-speaker"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:bless"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fleet-step"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:bless"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:fleet-step"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
       }
     ],
     "externalIds": {
@@ -13412,7 +14716,8 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": ["feature:zoophonia"]
     }
   },
   {
@@ -13427,7 +14732,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5335"
       }
     ],
     "description": [
@@ -13441,7 +14748,60 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:share-life", "item:slug:status"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:share-life", "item:slug:status"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:centaur",
+        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.J7j6sSIdkwMwoZTx"
     },
@@ -13472,7 +14832,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5460"
       }
     ],
     "description": [
@@ -13532,7 +14894,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5484"
       }
     ],
     "description": [
@@ -13648,7 +15012,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5443"
       }
     ],
     "description": [
@@ -13725,7 +15091,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5423"
       }
     ],
     "description": [
@@ -13778,7 +15146,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5470"
       }
     ],
     "description": [
@@ -13938,7 +15308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 71,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5461"
       }
     ],
     "description": [
@@ -13993,7 +15365,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5447"
       }
     ],
     "description": [
@@ -14070,7 +15444,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5342"
       }
     ],
     "description": [
@@ -14167,7 +15543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 31,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5326"
       }
     ],
     "description": [
@@ -14212,7 +15590,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5378"
       }
     ],
     "description": [
@@ -14281,7 +15661,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5450"
       }
     ],
     "description": [
@@ -14358,7 +15740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5374"
       }
     ],
     "description": [
@@ -14396,7 +15780,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5311"
       }
     ],
     "description": [
@@ -14420,6 +15806,23 @@
           "option:take-flight",
           {
             "not": "feat:full-flight"
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:take-flight"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
           }
         ]
       }
@@ -14454,7 +15857,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5352"
       }
     ],
     "description": [
@@ -14495,7 +15900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5336"
       }
     ],
     "description": [
@@ -14549,7 +15956,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5531"
       }
     ],
     "description": [
@@ -14637,7 +16046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5386"
       }
     ],
     "description": [
@@ -14690,7 +16101,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5387"
       }
     ],
     "description": [
@@ -14733,7 +16146,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5463"
       }
     ],
     "description": [
@@ -14822,7 +16237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5431"
       }
     ],
     "description": [
@@ -14874,6 +16291,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with a tail unarmed attack"
+        }
       ]
     }
   },
@@ -14889,7 +16315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 21,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5293"
       }
     ],
     "description": [
@@ -14923,7 +16351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5347"
       }
     ],
     "description": [
@@ -14957,7 +16387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5453"
       }
     ],
     "description": [
@@ -15003,7 +16435,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5481"
       }
     ],
     "description": [
@@ -15051,6 +16485,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thlipit Contestant Dedication",
+          "predicate": ["feat:thlipit-contestant-dedication"]
+        },
+        {
+          "text": "unarmed attack with your tail"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -15080,7 +16523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5304"
       }
     ],
     "description": [
@@ -15167,7 +16612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5439"
       }
     ],
     "description": [
@@ -15244,7 +16691,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5444"
       }
     ],
     "description": [
@@ -15332,7 +16781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5356"
       }
     ],
     "description": [
@@ -15460,7 +16911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5426"
       }
     ],
     "description": [
@@ -15505,7 +16958,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5501"
       }
     ],
     "description": [
@@ -15536,6 +16991,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "you were afflicted with the curse of the werecreature"
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -15554,7 +17018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5474"
       }
     ],
     "description": [
@@ -15638,7 +17104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5381"
       }
     ],
     "description": [
@@ -15714,7 +17182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5538"
       }
     ],
     "description": [
@@ -15802,7 +17272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5408"
       }
     ],
     "description": [
@@ -15878,7 +17350,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5305"
       }
     ],
     "description": [
@@ -16185,7 +17659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5403"
       }
     ],
     "description": [
@@ -16250,7 +17726,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5507"
       }
     ],
     "description": [
@@ -16307,7 +17785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5407"
       }
     ],
     "description": [
@@ -16429,7 +17909,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 33,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5340"
       }
     ],
     "description": [
@@ -16478,7 +17960,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5523"
       }
     ],
     "description": [
@@ -16534,6 +18018,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "you have seen a creature use Trample or have identified a creature with Trample in combat"
+        }
+      ],
       "action": {
         "cost": "three"
       },
@@ -16552,7 +18045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5321"
       }
     ],
     "description": [
@@ -16621,7 +18116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5391"
       }
     ],
     "description": [
@@ -16671,7 +18168,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5510"
       }
     ],
     "description": [
@@ -16717,7 +18216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5397"
       }
     ],
     "description": [
@@ -16751,7 +18252,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5312"
       }
     ],
     "description": [
@@ -16781,6 +18284,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Fascinated by Society",
+          "predicate": ["feat:fascinated-by-society"]
+        },
+        {
+          "text": "expert in Society or Survival",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:society:rank", 2]
+                },
+                {
+                  "gte": ["skill:survival:rank", 2]
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   },
@@ -16796,7 +18320,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5471"
       }
     ],
     "description": [
@@ -16842,7 +18368,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5454"
       }
     ],
     "description": [
@@ -17144,7 +18672,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5388"
       }
     ],
     "description": [
@@ -17178,7 +18708,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5432"
       }
     ],
     "description": [
@@ -17244,6 +18776,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beastmaster Dedication",
+          "predicate": ["feat:beastmaster-dedication"]
+        },
+        {
+          "text": "animal companion with a claw, fist, pincer, or talon unarmed attack"
+        }
       ]
     }
   },
@@ -17259,7 +18800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5348"
       }
     ],
     "description": [
@@ -17293,7 +18836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5466"
       }
     ],
     "description": [
@@ -17381,7 +18926,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5486"
       }
     ],
     "description": [
@@ -17499,6 +19046,11 @@
       {
         "key": "ActorTraits",
         "add": ["beast", "werecreature"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "e114f41a-9129-5b91-b7d2-f88e152b9c0c",
+        "allowDuplicate": false
       },
       {
         "key": "ItemAlteration",
@@ -17754,6 +19306,16 @@
         "key": "ActorTraits",
         "add": ["aquatic"],
         "predicate": ["werecreature:wereshark", "change-shape:animal"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": "floor(@level / 2)",
+        "predicate": [
+          {
+            "not": "feat:beastkin-resilience"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -17789,7 +19351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 68,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5441"
       }
     ],
     "description": [
@@ -17820,6 +19384,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Clawdancer Dedication",
+          "predicate": ["feat:clawdancer-dedication"]
+        },
+        {
+          "text": "trained in Acrobatics",
+          "predicate": [
+            {
+              "gte": ["skill:acrobatics:rank", 1]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -17838,7 +19416,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5485"
       }
     ],
     "description": [
@@ -17915,7 +19495,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5515"
       }
     ],
     "description": [
@@ -17979,7 +19561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5520"
       }
     ],
     "description": [
@@ -18024,6 +19608,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Wild Mimic Dedication",
+          "predicate": ["feat:wild-mimic-dedication"]
+        },
+        {
+          "text": "Animal Empathy or the ability to speak with a type of animal"
+        }
+      ],
       "archetype": "6a16a250-561c-56e8-9282-1e05d5b38073"
     }
   },
@@ -18039,7 +19632,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5313"
       }
     ],
     "description": [
@@ -18105,7 +19700,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5414"
       }
     ],
     "description": [
@@ -18261,7 +19858,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5530"
       }
     ],
     "description": [
@@ -18310,7 +19909,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5534"
       }
     ],
     "description": [
@@ -18387,7 +19988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5527"
       }
     ],
     "description": [
@@ -18458,7 +20061,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5511"
       }
     ],
     "description": [
@@ -18489,6 +20094,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Werecreature Dedication",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "text": "your animal shape has a fly Speed"
+        }
+      ],
       "archetype": "d2e1d65a-1ed7-50d9-8953-a6b44776c1cd"
     }
   },
@@ -18504,7 +20118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5502"
       }
     ],
     "description": [
@@ -18597,7 +20213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5306"
       }
     ],
     "description": [
@@ -18648,7 +20266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5415"
       }
     ],
     "description": [
@@ -18678,7 +20298,8 @@
             }
           ]
         }
-      ]
+      ],
+      "prerequisitePredicate": ["feature:zoophonia"]
     }
   },
   {
@@ -18693,7 +20314,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=5417"
       }
     ],
     "description": [
@@ -18741,6 +20364,7 @@
           ]
         }
       ],
+      "prerequisitePredicate": ["feature:zoophonia"],
       "action": {
         "cost": "free",
         "requirementsText": [

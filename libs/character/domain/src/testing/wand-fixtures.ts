@@ -1,6 +1,7 @@
 import { DieFace } from '@pioneer/rules/dice';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { HitPoints, Origin, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { Attribute, HitPoints, Origin, SlotCount, Slug, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import type { MagicTradition } from '@pioneer/rules/sdk';
 
 import { wandMaxima } from '../counted-resources';
 import type { CountedMaxima } from '../counted-resources';
@@ -16,6 +17,7 @@ import { wandSources } from '../wand-sources';
 import type { WandSource } from '../wand-sources';
 import { staffSpellId } from './fire-staff';
 import { ItemFixture, itemFixtureContent, itemFixtureId, itemFixtureRegistry } from './item-content';
+import type { JsonObject } from './json-fixture';
 import { within } from './play-limits';
 
 const registry = itemFixtureRegistry();
@@ -39,26 +41,48 @@ const FIREBALL_RANK = SpellRank.parse(3);
 /** The ranks of slots the default caster has: up to the wand's. */
 const WAND_RANKS = Array.from({ length: FIREBALL_RANK }, (_unused, index) => index + 1);
 
-/** A prepared entry of `tradition` with one slot of each of `ranks`. */
-export function wandEntry(tradition: 'arcane' | 'divine', ranks: readonly number[]): SpellcastingInPlay {
+/** What a test's spellcasting entry sets; everything else is empty. */
+export interface CasterFields {
+  readonly slug: string;
+  readonly tradition: MagicTradition;
+  readonly attribute: Attribute;
+  readonly preparation: SpellPreparation;
+  readonly ranks: ReadonlyArray<number>;
+}
+
+/** A spellcasting entry with one slot of each of `ranks`, and no pools, signature, focus, innate or granted spells. */
+export function casterEntry({ slug, tradition, attribute, preparation, ranks }: CasterFields): SpellcastingInPlay {
   return {
-    slug: 'wizard',
+    slug: Slug.parse(slug),
     tradition,
-    attribute: 'int',
-    preparation: SpellPreparation.Prepared,
+    attribute,
+    preparation,
     origin: ORIGIN,
-    slots: { ranks: ranks.map((rank) => ({ rank, count: 1 })) },
+    slots: { ranks: ranks.map((rank) => ({ rank: SpellRank.parse(rank), count: SlotCount.parse(1) })) },
     pools: [],
     signatures: false,
     focusSpells: [],
     innateSpells: [],
+    grantedSpells: [],
+    repertoireCounts: [],
+    deityRepertoire: [],
     deitySpells: false,
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the engine's entry has more fields than a wand reads
-  } as unknown as SpellcastingInPlay;
+  };
+}
+
+/** A prepared entry of `tradition` with one slot of each of `ranks`. */
+export function wandEntry(tradition: 'arcane' | 'divine', ranks: ReadonlyArray<number>): SpellcastingInPlay {
+  return casterEntry({
+    slug: 'wizard',
+    tradition,
+    attribute: Attribute.Intelligence,
+    preparation: SpellPreparation.Prepared,
+    ranks,
+  });
 }
 
 /** A wand of Fireball in the inventory, held unless `fields` say otherwise. */
-export function fireballWand(fields: object = {}): InventoryItem {
+export function fireballWand(fields: JsonObject = {}): InventoryItem {
   return InventoryItemSchema.parse({
     id: WAND_ID,
     item: itemFixtureId(ItemFixture.FireballWand),
@@ -69,7 +93,7 @@ export function fireballWand(fields: object = {}): InventoryItem {
 }
 
 /** The wand counts `inventory` has. */
-export function wandCounted(inventory: readonly InventoryItem[]): CountedMaxima {
+export function wandCounted(inventory: ReadonlyArray<InventoryItem>): CountedMaxima {
   return {
     slots: new Map(),
     uses: wandMaxima(inventory, (id) => itemWands(registry).get(id)),
@@ -78,9 +102,9 @@ export function wandCounted(inventory: readonly InventoryItem[]): CountedMaxima 
 
 /** The first wand `inventory` holds, as its holder with `entries` sees it after `play`. */
 export function wandSourceOf(
-  inventory: readonly InventoryItem[],
+  inventory: ReadonlyArray<InventoryItem>,
   play: PlayState = FRESH_PLAY,
-  entries: readonly SpellcastingInPlay[] = [wandEntry('arcane', WAND_RANKS)],
+  entries: ReadonlyArray<SpellcastingInPlay> = [wandEntry('arcane', WAND_RANKS)],
 ): WandSource | undefined {
   return wandSources({
     inventory,
@@ -93,11 +117,13 @@ export function wandSourceOf(
 }
 
 /** `wandSourceOf` for a test that needs the wand held. */
-export function heldWandSource(inventory: readonly InventoryItem[], play: PlayState = FRESH_PLAY): WandSource {
+export function heldWandSource(inventory: ReadonlyArray<InventoryItem>, play: PlayState = FRESH_PLAY): WandSource {
   const source = wandSourceOf(inventory, play);
+
   if (source === undefined) {
     throw new TypeError('Expected a held wand');
   }
+
   return source;
 }
 
@@ -120,7 +146,7 @@ export function overchargeWand(roll?: number): WandCommand {
 /** Play after `command`, made against the wands `inventory` has. */
 export function afterWandCommand(
   play: PlayState,
-  inventory: readonly InventoryItem[],
+  inventory: ReadonlyArray<InventoryItem>,
   command: WandCommand,
 ): PlayState {
   return applyPlayCommand(play, command, within(HitPoints.parse(1), undefined, wandCounted(inventory)));

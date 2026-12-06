@@ -4,7 +4,9 @@
       <fr-stack grow>
         <fr-disclosure>
           <fr-text frDisclosureSummary
-            >{{ row().name }} <pio-statistic-total [total]="attack.total" [computed]="attack.computed"
+            ><pio-entry-name-cell [name]="row().name" [entry]="row().entry" />&ngsp;<pio-statistic-total
+              [total]="attack.total"
+              [computed]="attack.computed"
           /></fr-text>
           <fr-stack gap="xs">
             <fr-text variant="caption" tone="muted">{{ Message.AttackHeading | transloco }}</fr-text>
@@ -26,18 +28,23 @@
           </fr-stack>
         </fr-disclosure>
       </fr-stack>
-      <pio-statistic-roll [name]="row().name" [kind]="attackKind" [statistic]="attack.statistic" />
+      <pio-statistic-roll
+        [name]="row().name"
+        [kind]="attackKind"
+        [statistic]="attack.statistic"
+        [entryNames]="entryNames()"
+      />
       <pio-use-buttons [line]="row().use" />
     </fr-stack>
   } @else {
     <fr-stack direction="horizontal" gap="xs" align="center" wrap>
-      <fr-text>{{ row().name }}</fr-text>
+      <pio-entry-name-cell [name]="row().name" [entry]="row().entry" />
       <fr-badge tone="danger">{{ Statistics.Failed | transloco }}</fr-badge>
     </fr-stack>
     <fr-text variant="caption" tone="muted">{{ failure() }}</fr-text>
   }
   @if (row().traits.length > 0) {
-    <pio-chip-list [chips]="row().traits" />
+    <pio-chip-list [value]="row().traits" />
   }
   @for (line of attackLines(); track line.text) {
     <fr-text [weight]="line.weight">{{ line.text }}</fr-text>
@@ -52,7 +59,11 @@
   @for (line of lines(); track line) {
     <fr-text>{{ line }}</fr-text>
   }
-  <pio-statistic-conditions [conditions]="row().damageConditions" />
+  <pio-statistic-conditions
+    [conditions]="row().damageConditions"
+    [toggles]="row().damageToggles"
+    (toggled)="claim($event)"
+  />
   <pio-strike-notes [notes]="row().damageNotes" />
   <fr-text variant="caption" tone="muted">{{ row().penalty }}</fr-text>
 </fr-stack>

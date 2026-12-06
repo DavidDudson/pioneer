@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Button, Stack, Text } from '@pioneer/frontier';
-import { SpellPicker, TRADITION_MESSAGES } from '@pioneer/rules/ui';
+import { SPELL_PICKER_COLUMNS, SPELL_PROPERTIES, TablePicker, TRADITION_MESSAGES } from '@pioneer/rules/ui';
 
 import type { RestPreparedEntry } from '../sheet-rest-prepared';
 
@@ -17,12 +17,14 @@ export interface StagedSpell {
  */
 @Component({
   selector: 'pio-sheet-rest-prepared',
-  imports: [Button, SpellPicker, Stack, Text, TranslocoPipe],
+  imports: [Button, Stack, TablePicker, Text, TranslocoPipe],
   templateUrl: './sheet-rest-prepared.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetRestPrepared {
-  public readonly entries = input.required<readonly RestPreparedEntry[]>();
+  protected readonly properties = SPELL_PROPERTIES;
+  protected readonly columns = SPELL_PICKER_COLUMNS;
+  public readonly entries = input.required<ReadonlyArray<RestPreparedEntry>>();
   /** The spells staged so far, by slot. */
   public readonly staged = input.required<Readonly<Record<string, string>>>();
   public readonly disabled = input(false);

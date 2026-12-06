@@ -10,9 +10,10 @@ import { createApp } from './app';
 import { seedOfficialContent } from './content';
 import { connect, runMigrations } from './database';
 import { devSignInRoutes } from './dev/dev-sign-in';
-import { assertLocalOrigin, DEV_HOSTNAME } from './dev/local-only';
+import { assertLocalOrigin, assertTunnelOrigin, DEV_HOSTNAME } from './dev/local-only';
 import { seedDevData } from './dev/seed';
 import { readEnv } from './env';
+import { spa } from './spa';
 
 /** `main.dev.ts seed` migrates and seeds content and the dev users, then exits; no argument also serves. */
 const SEED_COMMAND = 'seed';
@@ -22,16 +23,26 @@ function log(line: string): void {
 }
 
 const command = Bun.argv.at(2);
+
 if (command !== undefined && command !== SEED_COMMAND) {
   throw new Error(`Unknown command "${command}"; expected ${SEED_COMMAND} or none`);
 }
 
 const env = readEnv();
-assertLocalOrigin(env.PUBLIC_ORIGIN);
+
+// `just expose` sets DEV_EXPOSE next to the tunnel's origin; the API itself still listens on loopback.
+if (Bun.env['DEV_EXPOSE'] === '1') {
+  assertTunnelOrigin(env.PUBLIC_ORIGIN);
+} else {
+  assertLocalOrigin(env.PUBLIC_ORIGIN);
+}
 
 const db = connect(env.DATABASE_URL);
+
 await runMigrations(db, env.MIGRATIONS_DIR);
+
 await seedOfficialContent(db, systemClock, log);
+
 await seedDevData(db, systemClock);
 
 if (command === SEED_COMMAND) {
@@ -39,6 +50,13 @@ if (command === SEED_COMMAND) {
   console.info('dev data seeded');
 } else {
   // Loopback only: nothing else on the network can reach the dev sign-in.
-  new Elysia().use(createApp(db, env, [devSignInRoutes])).listen({ port: env.PORT, hostname: DEV_HOSTNAME });
+  const server = new Elysia().use(createApp(db, env, [devSignInRoutes]));
+
+  // WEB_DIST serves the production build from this origin, keeping the dev sign-in; unset, the Angular dev server serves the app.
+  if (env.WEB_DIST !== undefined) {
+    server.use(spa(env.WEB_DIST));
+  }
+
+  server.listen({ port: env.PORT, hostname: DEV_HOSTNAME });
   console.info(`pioneer api (dev) listening on ${DEV_HOSTNAME}:${env.PORT}`);
 }

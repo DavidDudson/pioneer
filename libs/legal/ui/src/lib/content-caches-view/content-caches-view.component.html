@@ -1,0 +1,57 @@
+<fr-stack>
+  <fr-async-region [errorMessage]="'legalCaches.loadError' | transloco">
+    <ng-template frAsyncPending>
+      <fr-stack gap="sm">
+        @for (placeholder of placeholders; track placeholder) {
+          <fr-skeleton width="lg" />
+        }
+      </fr-stack>
+    </ng-template>
+    <ng-template let-packs [frAsyncData]="caches()">
+      <fr-stack gap="xs">
+        @for (pack of packs; track pack.id) {
+          <fr-disclosure variant="bordered">
+            <fr-text frDisclosureSummary>{{
+              'legalCaches.summary'
+                | transloco
+                  : {
+                      title: pack.titleKey
+                        ? (pack.titleKey | transloco)
+                        : ('legalCaches.untitled' | transloco: { pack: pack.id }),
+                      count: pack.files.length,
+                      size: size(pack.bytes),
+                    }
+            }}</fr-text>
+            <fr-stack gap="sm">
+              @if (pack.release; as release) {
+                <fr-text variant="caption" tone="muted">{{
+                  'legalCaches.release' | transloco: { release: release }
+                }}</fr-text>
+              }
+              <fr-list>
+                @for (cache of pack.files; track cache.file) {
+                  <fr-list-item>
+                    <fr-item-content>
+                      <fr-link
+                        [external]="cache.url"
+                        [ariaLabel]="
+                          'legalCaches.downloadLabel'
+                            | transloco
+                              : { file: cache.file, pack: pack.titleKey ? (pack.titleKey | transloco) : pack.id }
+                        "
+                        ><fr-text element="code">{{ cache.file }}</fr-text></fr-link
+                      >
+                    </fr-item-content>
+                    <fr-item-actions>
+                      <fr-text variant="caption" tone="muted">{{ size(cache.bytes) }}</fr-text>
+                    </fr-item-actions>
+                  </fr-list-item>
+                }
+              </fr-list>
+            </fr-stack>
+          </fr-disclosure>
+        }
+      </fr-stack>
+    </ng-template>
+  </fr-async-region>
+</fr-stack>

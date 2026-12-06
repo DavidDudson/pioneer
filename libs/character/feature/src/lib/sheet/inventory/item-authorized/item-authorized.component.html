@@ -1,0 +1,19 @@
+@if (authorized()) {
+  <fr-stack gap="xs">
+    <fr-grid [columns]="2">
+      <fr-inline-field [label]="'character.sheet.authorized.ownerOf' | transloco: { name: name() }" [edit]="owner">
+        <fr-text-input frInlineEditor [placeholder]="'character.sheet.authorized.ownerPlaceholder' | transloco" />
+      </fr-inline-field>
+      @if (named()) {
+        <fr-inline-field [label]="'character.sheet.authorized.othersOf' | transloco: { name: name() }" [edit]="others">
+          <fr-text-input frInlineEditor [placeholder]="'character.sheet.authorized.othersPlaceholder' | transloco" />
+        </fr-inline-field>
+      }
+    </fr-grid>
+    @if (harm(); as harm) {
+      <fr-text>{{
+        'character.sheet.authorized.warning' | transloco: { name: name(), piercing: harm.piercing, bleed: harm.bleed }
+      }}</fr-text>
+    }
+  </fr-stack>
+}

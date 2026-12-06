@@ -3,8 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import { CharacterService, InMemoryCharacterRepository } from '@pioneer/character/application';
 import { CharacterSheet, CoinsSchema } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { ContentKind, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, Version } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
@@ -28,7 +29,9 @@ function app(): AnyElysia {
       .withKit('climbing', { price: { coins: { sp: 8 } }, items: [{ item: rope, quantity: 2 }] })
       .build(),
   );
+
   const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-07T10:00:00Z'));
+
   return new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
 }
 
@@ -39,11 +42,16 @@ interface Sent {
 }
 
 function request(method: string, path: string, { as, body }: Sent): Request {
-  return new Request(`http://localhost${path}`, {
+  const init: RequestInit = {
     method,
     headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 /** The part of a created character these tests need. */
@@ -55,10 +63,13 @@ async function create(api: AnyElysia, as: UserId): Promise<Created> {
   const response = await api.handle(
     request('POST', '/characters', { as, body: { name: 'Kyra', ancestry: humanAncestryId } }),
   );
+
+  // SAFETY: Response.json() is typed any.
+  // This route's body has the shape its contract gives, and the test reads only the fields named here.
   return (await response.json()) as Created;
 }
 
-async function patch(api: AnyElysia, id: string, body: unknown): Promise<Response> {
+async function patch(api: AnyElysia, id: string, body: JsonObject): Promise<Response> {
   return api.handle(request('PATCH', `/characters/${id}`, { as: amiri, body }));
 }
 
@@ -103,6 +114,7 @@ describe('character routes: the shop', () => {
     const buy = { expectedVersion: 1, patch: { field: 'buyItem', item: rope, quantity: 2 } };
     const refused = await patch(api, id, buy);
     expect(refused.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await refused.json()) as Problem;
     expect(problem.issues).toStrictEqual([
       { path: ['patch', 'quantity'], message: { key: 'character.validation.cannotAfford' } },
@@ -115,10 +127,12 @@ describe('character routes: the shop', () => {
   test('buying for another user’s character is a 404', async () => {
     const api = app();
     const theirs = await create(api, ezren);
+
     const bought = await patch(api, theirs.id, {
       expectedVersion: 1,
       patch: { field: 'buyItem', item: rope, quantity: 1 },
     });
+
     expect(bought.status).toBe(404);
   });
 });
@@ -156,6 +170,7 @@ describe('character routes: kits', () => {
     const { id } = await create(api, amiri);
     const refused = await patch(api, id, { expectedVersion: 1, patch: { field: 'buyKit', kit: climbing } });
     expect(refused.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await refused.json()) as Problem;
     expect(problem.issues).toStrictEqual([
       { path: ['patch', 'kit'], message: { key: 'character.validation.cannotAffordKit' } },

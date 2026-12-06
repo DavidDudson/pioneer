@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2928"
       }
     ],
     "description": [
@@ -107,7 +109,8 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -122,7 +125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2939"
       }
     ],
     "description": [
@@ -164,7 +169,8 @@
         "unit": "minute"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -179,7 +185,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2938"
       }
     ],
     "description": [
@@ -264,7 +272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2932"
       }
     ],
     "description": [
@@ -384,7 +394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2940"
       }
     ],
     "description": [
@@ -568,7 +580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2929"
       }
     ],
     "description": [
@@ -630,7 +644,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2947"
       }
     ],
     "description": [
@@ -860,7 +876,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2946"
       }
     ],
     "description": [
@@ -988,7 +1006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2948"
       }
     ],
     "description": [
@@ -1042,7 +1062,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2930"
       }
     ],
     "description": [
@@ -1127,7 +1149,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2931"
       }
     ],
     "description": [
@@ -1287,7 +1311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2933"
       }
     ],
     "description": [
@@ -1389,7 +1415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2945"
       }
     ],
     "description": [
@@ -1510,7 +1538,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2941"
       }
     ],
     "description": [
@@ -1698,7 +1728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2934"
       }
     ],
     "description": [
@@ -1762,7 +1794,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2935"
       }
     ],
     "description": [
@@ -1815,7 +1849,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2936"
       }
     ],
     "description": [
@@ -1912,7 +1948,8 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -1927,7 +1964,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2949"
       }
     ],
     "description": [
@@ -1998,7 +2037,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2942"
       }
     ],
     "description": [
@@ -2137,7 +2178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2943"
       }
     ],
     "description": [
@@ -2294,7 +2337,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2951"
       }
     ],
     "description": [
@@ -2456,7 +2501,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2950"
       }
     ],
     "description": [
@@ -2573,7 +2620,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2944"
       }
     ],
     "description": [
@@ -2622,7 +2671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2937"
       }
     ],
     "description": [

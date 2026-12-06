@@ -12,24 +12,24 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
  * An archive or restore holds it too, so a live pack is never left extending an archived one.
  */
 export const GRAPH_LOCK = 109_003;
+
 /** Name the commands on the audit rows they write, as a service use case names a command. */
 const ADD_COMMAND = 'add-homebrew-pack-dependency';
 const REMOVE_COMMAND = 'remove-homebrew-pack-dependency';
 
 export class DrizzlePackDependencyRepository extends PackDependencyRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async edges(): Promise<readonly PackDependencyEdge[]> {
-    const rows = await this.#db
+  public override async edges(): Promise<ReadonlyArray<PackDependencyEdge>> {
+    return this.#db
       .select({ pack: contentPackDeps.packId, dependsOn: contentPackDeps.dependsOn })
       .from(contentPackDeps)
       .orderBy(asc(contentPackDeps.packId), asc(contentPackDeps.dependsOn));
-    return rows;
   }
 
   public override async add(actor: UserId, edge: PackDependencyEdge, whileLocked: () => Promise<void>): Promise<void> {
@@ -62,11 +62,12 @@ export class DrizzlePackDependencyRepository extends PackDependencyRepository {
     });
   }
 
-  public override async dependentsOf(pack: ContentPackId): Promise<readonly ContentPackId[]> {
+  public override async dependentsOf(pack: ContentPackId): Promise<ReadonlyArray<ContentPackId>> {
     const rows = await this.#db
       .select({ pack: contentPackDeps.packId })
       .from(contentPackDeps)
       .where(eq(contentPackDeps.dependsOn, pack));
+
     return rows.map((row) => row.pack);
   }
 }

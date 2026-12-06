@@ -1,7 +1,9 @@
 import { Dc, InlineKind, RollOption, Selector } from '@pioneer/rules/sdk';
 import type { CheckDc, CheckNode } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
+import { capitalise } from '@pioneer/shared/utils';
 
-import { inlineLabel, reportParams, textRun } from './enricher-context';
+import { DropReason, inlineLabel, reportParams, textRun } from './enricher-context';
 import type { EnricherContext } from './enricher-context';
 import { enricherParams } from './foundry-enricher';
 import { loreSelector, loreSlugTopic } from './foundry-lore';
@@ -24,12 +26,15 @@ const BASIC = 'basic';
 const OPTIONS = 'options';
 const ADJUSTMENT = 'adjustment';
 const ROLLER_ROLE = 'rollerRole';
+const TRAITS = 'traits';
+
 /** Foundry's default roller: the target rolls a save, the origin anything else. */
 const TARGET = 'target';
 const SAVE_PREFIX = 'save:';
 
 /** Parameters that only change how Foundry shows or rolls the check, not what it is. */
 const PRESENTATION = ['showDC', 'name', 'immutable', 'targetOwner'];
+
 const HANDLED: ReadonlySet<string> = new Set([
   TYPE,
   DC,
@@ -42,7 +47,17 @@ const HANDLED: ReadonlySet<string> = new Set([
   ...PRESENTATION,
 ]);
 
+/** Parameters with no place in a `Check`. */
+const DROPPED: ReadonlyMap<string, DropReason> = new Map([[TRAITS, DropReason.NoNode]]);
+
+/** Roll options Foundry spells with no namespace. */
+const NAMESPACELESS_OPTIONS: ReadonlySet<string> = new Set(['area-effect', 'damaging-effect']);
+
+/** A DC that reads the actor, item or kingdom (`@self.level`, `resolve(@kingdom.control.dc)`): a description has none. */
+const READS_SHEET = /@(?:self|actor|item|kingdom)\./u;
+
 const SAVES: ReadonlySet<string> = new Set(['fortitude', 'reflex', 'will']);
+
 const SKILLS: ReadonlySet<string> = new Set([
   'acrobatics',
   'arcana',
@@ -114,15 +129,19 @@ const LIST_SEPARATOR = ',';
 function statisticSelector(type: string): Selector | undefined {
   const slug = slugify(type);
   const lore = loreSlugTopic(slug);
+
   if (SAVES.has(slug)) {
     return Selector.parse(`save:${slug}`);
   }
+
   if (SKILLS.has(slug)) {
     return Selector.parse(`skill:${slug}`);
   }
+
   if (lore !== undefined) {
     return loreSelector(lore);
   }
+
   return slug === PERCEPTION || slug === FLAT ? Selector.parse(slug) : undefined;
 }
 
@@ -130,19 +149,30 @@ function statisticSelector(type: string): Selector | undefined {
 function againstSelector(against: string): Selector | undefined {
   const slug = slugify(against);
   const named = CLASSES.has(slug) ? 'class-dc' : DC_SELECTORS.get(slug);
+
   if (named !== undefined) {
     return Selector.parse(named);
   }
+
   return slug === FLAT ? undefined : statisticSelector(slug);
 }
 
 /** A whole-number DC with Foundry's `adjustment` added, as Foundry shows and rolls it. */
 function fixedDc(value: string, params: ReadonlyMap<string, string>, context: EnricherContext): Dc | undefined {
   const adjustment = params.get(ADJUSTMENT) ?? '0';
-  if (!DC_VALUE.test(value) || !INTEGER.test(adjustment)) {
-    context.report(`${ENRICHER}[${DC_VALUE.test(value) ? ADJUSTMENT : DC}]`);
+
+  if (READS_SHEET.test(value)) {
+    context.drop(`${ENRICHER}[${DC}]`, DropReason.ReadsActor);
+
     return undefined;
   }
+
+  if (!DC_VALUE.test(value) || !INTEGER.test(adjustment)) {
+    context.report(`${ENRICHER}[${DC_VALUE.test(value) ? ADJUSTMENT : DC}]`);
+
+    return undefined;
+  }
+
   return Dc.safeParse(Number(value) + Number(adjustment)).data;
 }
 
@@ -154,11 +184,13 @@ function fixedDc(value: string, params: ReadonlyMap<string, string>, context: En
 function againstDc(against: string, { params, statistic }: CheckInput, context: EnricherContext): CheckDc | undefined {
   const roller = params.get(ROLLER_ROLE) ?? (statistic.startsWith(SAVE_PREFIX) ? TARGET : '');
   const selector = againstSelector(against);
+
   if (selector === undefined) {
     context.report(`${ENRICHER}[${AGAINST}:${against}]`);
   } else if (roller !== TARGET) {
-    context.report(`${ENRICHER}[${AGAINST}]`);
+    context.drop(`${ENRICHER}[${AGAINST}]`, DropReason.NoNode);
   }
+
   return selector === undefined || roller !== TARGET ? undefined : { against: selector };
 }
 
@@ -171,28 +203,46 @@ interface CheckInput {
 function dcOf(input: CheckInput, context: EnricherContext): CheckDc | undefined {
   const value = input.params.get(DC);
   const against = input.params.get(AGAINST) ?? input.params.get(DEFENSE);
+
   if (value !== undefined) {
     return fixedDc(value, input.params, context);
   }
+
   return against === undefined ? undefined : againstDc(against, input, context);
 }
 
 /** Foundry's extra roll options; Pioneer's need a namespace (`area-effect` has none), so those are reported. */
-function optionsOf(params: ReadonlyMap<string, string>, context: EnricherContext): RollOption[] {
-  const values = (params.get(OPTIONS) ?? '').split(LIST_SEPARATOR).map((value) => value.trim());
-  const options = values.flatMap((value) => RollOption.safeParse(value).data ?? []);
-  if (options.length < values.filter((value) => value !== '').length) {
-    context.report(`${ENRICHER}[${OPTIONS}]`);
+function optionsOf(params: ReadonlyMap<string, string>, context: EnricherContext): Array<RollOption> {
+  const values = (params.get(OPTIONS) ?? '')
+    .split(LIST_SEPARATOR)
+    .map((value) => value.trim())
+    .filter((value) => value !== '');
+
+  const options: Array<RollOption> = [];
+
+  for (const value of values) {
+    const option = RollOption.safeParse(value);
+
+    if (option.success) {
+      options.push(option.data);
+    } else if (NAMESPACELESS_OPTIONS.has(value)) {
+      context.drop(`${ENRICHER}[${OPTIONS}:${value}]`, DropReason.Presentation);
+    } else {
+      context.report(`${ENRICHER}[${OPTIONS}]`);
+    }
   }
+
   return options;
 }
 
 function isBasic(params: ReadonlyMap<string, string>, statistic: Selector, context: EnricherContext): boolean {
   const basic = params.has(BASIC);
   const isSave = statistic.startsWith('save:');
+
   if (basic && !isSave) {
     context.report(`${ENRICHER}[${BASIC}]`);
   }
+
   return basic && isSave;
 }
 
@@ -202,30 +252,35 @@ function fallbackText(type: string, label: string | undefined): string {
     label ??
     type
       .split('-')
-      .map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
+      .map((word) => capitalise(word))
       .join(' ')
   );
 }
 
-export function checkRun(params: string, label: string | undefined, context: EnricherContext): RunNode[] {
+export function checkRun(params: string, label: string | undefined, context: EnricherContext): Array<RunNode> {
   const parsed = enricherParams(params, TYPE);
   const type = parsed.get(TYPE) ?? '';
   const statistic = type.includes(LIST_SEPARATOR) ? undefined : statisticSelector(type);
+
   if (statistic === undefined) {
     context.report(`${ENRICHER}[${TYPE}:${type}]`);
+
     return textRun(fallbackText(type, label), context);
   }
-  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED }, context);
+
+  reportParams(parsed, { enricher: ENRICHER, handled: HANDLED, dropped: DROPPED }, context);
   const dc = dcOf({ params: parsed, statistic }, context);
   const options = optionsOf(parsed, context);
   const checkLabel = inlineLabel(label, `${ENRICHER}[label]`, context);
+
   const node: CheckNode = {
     type: InlineKind.Check,
     statistic,
-    ...(dc === undefined ? {} : { dc }),
-    ...(isBasic(parsed, statistic, context) ? { basic: true } : {}),
-    ...(options.length === 0 ? {} : { options }),
-    ...(checkLabel === undefined ? {} : { label: checkLabel }),
+    ...present({ dc }),
+    ...present({ basic: isBasic(parsed, statistic, context) ? true : undefined }),
+    ...present({ options: options.length === 0 ? undefined : options }),
+    ...present({ label: checkLabel }),
   };
+
   return [node];
 }

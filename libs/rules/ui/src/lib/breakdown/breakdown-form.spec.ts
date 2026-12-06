@@ -1,38 +1,18 @@
-import { EngineMessage, FormSource, LabelParam, LineStatusKind, SuppressionReason } from '@pioneer/rules/engine';
-import type { FormReplacement } from '@pioneer/rules/engine';
+import { FormSource, LineStatusKind, SuppressionReason } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
-import { ModifierType } from '@pioneer/rules/sdk';
-import { message } from '@pioneer/shared/kernel';
+import { Feet, ModifierType } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
-import { BREASTPLATE, GOLEM_FORM, line, origin, ruleId, statistic, term } from '../testing/breakdown-fixtures';
+import { BREASTPLATE, GOLEM_FORM, line, ruleId, statistic, term } from '../testing/breakdown-fixtures';
+import { formReplacement } from '../testing/form-fixtures';
 import { render } from '../testing/render-breakdown';
 import { BreakdownView } from './breakdown.component';
-
-const BASE = 22;
-const OWN = 19;
-
-/** A form's replacement of a statistic: its value, the character's own beside it, and the sentence that says so. */
-function replacement(source: FormSource, key: string): FormReplacement {
-  return {
-    source,
-    rule: ruleId(GOLEM_FORM),
-    label: { entry: GOLEM_FORM },
-    base: FormulaValue.parse(BASE),
-    value: FormulaValue.parse(BASE),
-    own: FormulaValue.parse(OWN),
-    summary: {
-      message: message(key, { value: BASE, own: OWN, form: GOLEM_FORM }),
-      named: { param: LabelParam.Form, origin: origin(GOLEM_FORM) },
-    },
-  };
-}
 
 describe(`${BreakdownView.name} battle form`, () => {
   it('says the form’s value with the character’s own beside it', async () => {
     const value = {
       ...statistic('ac', { base: [term('10', 10)] }),
-      form: replacement(FormSource.Form, EngineMessage.FormReplaces),
+      form: formReplacement(FormSource.Form),
     };
 
     const { captions } = await render(value);
@@ -43,7 +23,7 @@ describe(`${BreakdownView.name} battle form`, () => {
   it('says when the character’s own is higher', async () => {
     const value = {
       ...statistic('ac', { base: [term('10', 10)] }),
-      form: replacement(FormSource.Own, EngineMessage.FormOwnHigher),
+      form: formReplacement(FormSource.Own),
     };
 
     const { captions } = await render(value);
@@ -57,13 +37,39 @@ describe(`${BreakdownView.name} battle form`, () => {
       value: 4,
       status: { kind: LineStatusKind.Suppressed, by: ruleId(GOLEM_FORM), reason: SuppressionReason.Form },
     });
+
     const value = {
       ...statistic('ac', { base: [term('10', 10)], lines: [removed] }),
-      form: replacement(FormSource.Form, EngineMessage.FormReplaces),
+      form: formReplacement(FormSource.Form),
     };
 
     const { lines } = await render(value);
 
     expect(lines).toStrictEqual(['Breastplate | +4 item | Suppressed | Golem Form removes it.']);
+  });
+});
+
+describe(`${BreakdownView.name} movement cost`, () => {
+  it('says what a Stride covers over the terrain, and what the Speed was', async () => {
+    const value = {
+      ...statistic('speed:land', { base: [term('25', 25)] }),
+      total: FormulaValue.parse(10),
+      movementCost: {
+        rule: ruleId(GOLEM_FORM),
+        label: { entry: GOLEM_FORM },
+        extra: Feet.parse(5),
+        was: FormulaValue.parse(25),
+      },
+    };
+
+    const { captions } = await render(value);
+
+    expect(captions[0]).toBe('Golem Form: a Stride covers 10 feet, not 25; each square costs 5 feet more');
+  });
+
+  it('says nothing without terrain', async () => {
+    const { captions } = await render(statistic('speed:land', { base: [term('25', 25)] }));
+
+    expect(captions[0]).not.toContain('Stride');
   });
 });

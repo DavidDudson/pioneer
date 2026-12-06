@@ -23,7 +23,7 @@ function idOf(index: number): string {
 }
 
 /** Light lines: `quantities` of one item, each its own line. */
-function lightLines(item: ItemFixture, quantities: readonly number[]): Inventory {
+function lightLines(item: ItemFixture, quantities: ReadonlyArray<number>): Inventory {
   return InventorySchema.parse({
     items: quantities.map((quantity, index) => ({ id: idOf(index), item: itemFixtureId(item), quantity })),
   });
@@ -56,12 +56,11 @@ const packedInventory: Arbitrary<Inventory> = array(line, { maxLength: LINES_MAX
   InventorySchema.parse({
     items: [
       { id: PACK, item: itemFixtureId(ItemFixture.Backpack), quantity: 1, carry: { state: CarryState.Worn } },
-      ...lines.map(({ item, quantity, packed }, index) => ({
-        id: idOf(index),
-        item: itemFixtureId(item),
-        quantity,
-        ...(packed ? { container: PACK } : {}),
-      })),
+      ...lines.map(({ item, quantity, packed }, index) => {
+        const packedLine = { id: idOf(index), item: itemFixtureId(item), quantity };
+
+        return packed ? { ...packedLine, container: PACK } : packedLine;
+      }),
     ],
   }),
 );
@@ -100,9 +99,11 @@ describe('Bulk arithmetic (properties)', () => {
     assert(
       property(packedInventory, nat(), (stock, index) => {
         const item = stock.items[index % stock.items.length];
+
         if (item === undefined) {
           return;
         }
+
         const dropped = carryItem(stock, item.id, { state: CarryState.Dropped });
 
         expect(carriedBulk(dropped, content)).toBeLessThanOrEqual(carriedBulk(stock, content));

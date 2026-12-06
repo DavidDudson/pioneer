@@ -14,12 +14,26 @@
 @import './primitives.color.css';
 @import './primitives.scale.css';
 @import './themes/frontier.css';
-@import './themes/tavern.css';
+@import './themes/veil.css';
+@import './themes/desert.css';
+@import './themes/arctic.css';
+@import './themes/mountain.css';
+@import './themes/plains.css';
+@import './themes/tide.css';
+@import './themes/cirrus.css';
+@import './themes/swamp.css';
+@import './themes/underground.css';
+@import './themes/forest.css';
+@import './themes/jungle.css';
+@import './fonts.css';
+@import './signal.color.css';
 @import './semantic.css';
 
 @source '../lib';
 /* Stories are demo copy, not components: keep their words out of the app's CSS. */
 @source not '../lib/**/*.stories.ts';
+/* `ring` is a property name in the character avatar, not the Tailwind ring utility, which draws a box-shadow. */
+@source not inline('ring');
 
 @theme inline {
   --color-*: initial;
@@ -28,6 +42,8 @@
   --font-*: initial;
   --font-weight-*: initial;
   --radius-*: initial;
+  /* The one radius: the toast has large rounded corners (ADR-0074). Everything else stays square. */
+  --radius-toast: 1rem;
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
@@ -35,6 +51,7 @@
   --breakpoint-*: initial;
   --container-*: initial;
   --transition-duration-*: initial;
+  --ease-*: initial;
   --animate-*: initial;
   --aspect-*: initial;
 
@@ -50,12 +67,21 @@
   --container-lg: 56rem;
   /* Max width of page content (`max-w-page`), not a query size. */
   --container-page: 72rem;
-  /* Width of an `fr-page-aside` beside the page body (`w-aside`), not a query size. */
-  --container-aside: 20rem;
+  /* Width of an `fr-rail` beside a tab's content (`w-rail`), not a query size. */
+  --container-rail: 24rem;
   /* Widths of a docked `fr-drawer` (`w-drawer-*`), not query sizes. */
   --container-drawer-narrow: 20rem;
   --container-drawer-default: 28rem;
   --container-drawer-wide: 40rem;
+  /* Width of an `fr-modal` of size `sheet`, such as a picker's table; a narrower screen fills it. */
+  --container-modal-sheet: 48rem;
+  /* Below this row width a drawer is a full-screen modal: the `lg` size, as `w-drawer-overlay` so it can be measured. */
+  --container-drawer-overlay: var(--container-lg);
+  /* Width of a signed modifier such as +10 in the face it is set in (`min-w-modifier`, `fr-text` `minWidth`). */
+  --container-modifier: 3ch;
+  /* Least width of an `fr-dropdown` panel (`min-w-dropdown`), and widest of the shell's search slot (`max-w-search`). */
+  --container-dropdown: 14rem;
+  --container-search: 36rem;
 
   --color-surface-canvas: var(--fr-surface-canvas);
   --color-surface-base: var(--fr-surface-base);
@@ -64,6 +90,8 @@
   --color-surface-overlay: var(--fr-surface-overlay);
   --color-surface-inverse: var(--fr-surface-inverse);
   --color-surface-skeleton: var(--fr-surface-skeleton);
+  --color-shade: var(--fr-shade);
+  --color-light: var(--fr-light);
 
   --color-fg-default: var(--fr-fg-default);
   --color-fg-muted: var(--fr-fg-muted);
@@ -75,6 +103,15 @@
   --color-line-default: var(--fr-line-default);
   --color-line-strong: var(--fr-line-strong);
   --color-line-focus: var(--fr-line-focus);
+
+  --color-elevation-flat: var(--fr-elevation-flat-surface);
+  --color-elevation-flat-line: var(--fr-elevation-flat-line);
+  --color-elevation-raised: var(--fr-elevation-raised-surface);
+  --color-elevation-raised-line: var(--fr-elevation-raised-line);
+  --color-elevation-overlay: var(--fr-elevation-overlay-surface);
+  --color-elevation-overlay-line: var(--fr-elevation-overlay-line);
+  --color-elevation-modal: var(--fr-elevation-modal-surface);
+  --color-elevation-modal-line: var(--fr-elevation-modal-line);
 
   --color-accent-solid: var(--fr-accent-solid);
   --color-accent-solid-hover: var(--fr-accent-solid-hover);
@@ -113,16 +150,34 @@
   --color-info-on-solid: var(--fr-info-on-solid);
   --color-info-line: var(--fr-info-line);
 
-  --color-accent-emphasis: var(--fr-accent-emphasis);
-  --color-accent-on-emphasis: var(--fr-accent-on-emphasis);
-  --color-danger-emphasis: var(--fr-danger-emphasis);
-  --color-danger-on-emphasis: var(--fr-danger-on-emphasis);
-  --color-success-emphasis: var(--fr-success-emphasis);
-  --color-success-on-emphasis: var(--fr-success-on-emphasis);
-  --color-warning-emphasis: var(--fr-warning-emphasis);
-  --color-warning-on-emphasis: var(--fr-warning-on-emphasis);
-  --color-info-emphasis: var(--fr-info-emphasis);
-  --color-info-on-emphasis: var(--fr-info-on-emphasis);
+  --color-cue-positive-fg: var(--fr-cue-positive-fg);
+  --color-cue-negative-fg: var(--fr-cue-negative-fg);
+  --color-cue-positive-bg: var(--fr-cue-positive-bg);
+  --color-cue-negative-bg: var(--fr-cue-negative-bg);
+  --color-cue-marked-line: var(--fr-cue-marked-line);
+
+  --color-damage-physical: var(--fr-damage-physical);
+  --color-damage-holy: var(--fr-damage-holy);
+  --color-celebrate: var(--fr-celebrate);
+  --color-alarm: var(--fr-alarm);
+  --color-damage-fire: var(--fr-damage-fire);
+  --color-damage-cold: var(--fr-damage-cold);
+  --color-damage-electricity: var(--fr-damage-electricity);
+  --color-damage-acid: var(--fr-damage-acid);
+  --color-damage-poison: var(--fr-damage-poison);
+  --color-damage-sonic: var(--fr-damage-sonic);
+  --color-damage-force: var(--fr-damage-force);
+  --color-damage-mental: var(--fr-damage-mental);
+  --color-damage-void: var(--fr-damage-void);
+  --color-damage-vitality: var(--fr-damage-vitality);
+  --color-damage-spirit: var(--fr-damage-spirit);
+  --color-damage-bleed: var(--fr-damage-bleed);
+
+  --color-rune-base: var(--fr-rune-base);
+  --color-rune-greater: var(--fr-rune-greater);
+  --color-rune-major: var(--fr-rune-major);
+  --color-rune-mythic: var(--fr-rune-mythic);
+  --color-rune-void: var(--fr-rune-void);
 
   /*
    * Forced colours (Windows High Contrast). The browser swaps every author colour for the user's palette,
@@ -146,9 +201,18 @@
   --spacing-xl: var(--fr-space-xl);
   --spacing-2xl: var(--fr-space-2xl);
   --spacing-3xl: var(--fr-space-3xl);
+  --spacing-inset-control: var(--fr-inset-control);
+  --spacing-inset-panel: var(--fr-inset-panel);
+  --spacing-inset-page: var(--fr-inset-page);
 
   /* Named sizes (h-touch, min-h-touch, max-h-listbox). Use them for size, not for gaps. */
   --spacing-touch: var(--fr-size-touch);
+  --spacing-touch-pair: var(--fr-size-touch-pair);
+  /* The height of an fr-gem and the width of each glyph box in it, so a monospace-looking run in a face that is not. */
+  --spacing-gem: var(--fr-size-gem);
+  /* The least height and width of a keycap (`fr-text` `kbd`), so a single letter is a square key. */
+  --spacing-key: var(--fr-size-key);
+  --spacing-control-xs: var(--fr-size-control-xs);
   --spacing-control-sm: var(--fr-size-control-sm);
   --spacing-control-md: var(--fr-size-control-md);
   --spacing-control-lg: var(--fr-size-control-lg);
@@ -161,6 +225,11 @@
   --spacing-avatar-md: var(--fr-size-avatar-md);
   --spacing-avatar-lg: var(--fr-size-avatar-lg);
   --spacing-meter: var(--fr-size-meter);
+  --spacing-shell-header: var(--fr-size-shell-header);
+  --spacing-rail-height: var(--fr-size-rail-height);
+  /* The shell's fixed panel: its width beside the page from `lg`, and its height as a bar along the bottom below it. */
+  --spacing-shell-panel: 16rem;
+  --spacing-shell-panel-bar: 5rem;
   /* Safe-area insets for anything fixed to a screen edge (pt-safe-top, …). */
   --spacing-safe-top: env(safe-area-inset-top);
   --spacing-safe-right: env(safe-area-inset-right);
@@ -186,35 +255,42 @@
   /* fr-grid termFrom: a fixed term column, so terms line up across rows, and the value takes the rest. */
   --grid-template-columns-term: var(--fr-size-term) minmax(0, 1fr);
 
-  --font-body: var(--fr-font-body);
   --font-display: var(--fr-font-display);
+  --font-ui: var(--fr-font-ui);
+  --font-text: var(--fr-font-text);
   --font-mono: var(--fr-font-mono);
+  --font-brand: var(--fr-font-brand);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  --text-caption: var(--fr-scale-font-1);
-  --text-caption--line-height: 1.35;
-  --text-label: var(--fr-scale-font-2);
-  --text-label--line-height: 1.4;
-  --text-body: var(--fr-scale-font-3);
-  --text-body--line-height: 1.5;
-  --text-lead: var(--fr-scale-font-4);
-  --text-lead--line-height: 1.5;
-  --text-subheading: var(--fr-scale-font-5);
-  --text-subheading--line-height: 1.4;
-  --text-heading: var(--fr-scale-font-6);
-  --text-heading--line-height: 1.3;
-  --text-title: var(--fr-scale-font-7);
-  --text-title--line-height: 1.2;
-  --text-display: var(--fr-scale-font-9);
-  --text-display--line-height: 1.1;
+  /* The type scale roles and their line-heights are tier 2 (semantic.css). */
+  --text-caption: var(--fr-text-caption);
+  --text-caption--line-height: var(--fr-text-caption-line-height);
+  --text-label: var(--fr-text-label);
+  --text-label--line-height: var(--fr-text-label-line-height);
+  --text-body: var(--fr-text-body);
+  --text-body--line-height: var(--fr-text-body-line-height);
+  --text-lead: var(--fr-text-lead);
+  --text-lead--line-height: var(--fr-text-lead-line-height);
+  --text-subheading: var(--fr-text-subheading);
+  --text-subheading--line-height: var(--fr-text-subheading-line-height);
+  --text-heading: var(--fr-text-heading);
+  --text-heading--line-height: var(--fr-text-heading-line-height);
+  --text-title: var(--fr-text-title);
+  --text-title--line-height: var(--fr-text-title-line-height);
+  --text-display: var(--fr-text-display);
+  --text-display--line-height: var(--fr-text-display-line-height);
 
-  --transition-duration-fast: var(--fr-duration-fast);
-  --transition-duration-base: var(--fr-duration-base);
-  --transition-duration-slow: var(--fr-duration-slow);
-  --ease-standard: var(--fr-ease-standard);
+  --transition-duration-enter: var(--fr-duration-enter);
+  --transition-duration-exit: var(--fr-duration-exit);
+  --transition-duration-move: var(--fr-duration-move);
+  --transition-duration-emphasis: var(--fr-duration-emphasis);
+  --ease-enter: var(--fr-ease-enter);
+  --ease-exit: var(--fr-ease-exit);
+  --ease-move: var(--fr-ease-move);
+  --ease-emphasis: var(--fr-ease-emphasis);
 
   --opacity-disabled: var(--fr-opacity-disabled);
   --z-index-sticky: var(--fr-z-sticky);
@@ -222,12 +298,51 @@
   --text-underline-offset-link: var(--fr-underline-offset);
   --text-decoration-thickness-link-current: var(--fr-underline-thickness-current);
 
-  --animate-spin: fr-spin 1s linear infinite;
-  --animate-shimmer: fr-shimmer 1.4s var(--fr-ease-standard) infinite;
+  --animate-shimmer: fr-shimmer calc(var(--fr-duration-emphasis) * 3.5) var(--fr-ease-emphasis) infinite;
+  --animate-rune-pulse: fr-rune-pulse calc(var(--fr-duration-emphasis) * 6) var(--fr-ease-emphasis) infinite;
+  --animate-pop: fr-pop var(--fr-duration-emphasis) var(--fr-ease-emphasis);
+  --animate-flash: fr-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards;
+  --animate-flash-shake:
+    fr-flash calc(var(--fr-duration-emphasis) * 2.75) var(--fr-ease-emphasis) forwards,
+    fr-shake calc(var(--fr-duration-emphasis) * 1.25) linear;
+  --animate-wiggle: fr-wiggle calc(var(--fr-duration-emphasis) * 5) var(--fr-ease-emphasis) infinite;
 
-  @keyframes fr-spin {
+  @keyframes fr-pop {
+    from {
+      transform: scale(0.6);
+    }
+    60% {
+      transform: scale(1.12);
+    }
+  }
+
+  @keyframes fr-flash {
+    from {
+      opacity: 0.5;
+    }
     to {
-      transform: rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fr-shake {
+    20% {
+      transform: translateX(-1.5rem);
+    }
+    40% {
+      transform: translateX(1.25rem);
+    }
+    60% {
+      transform: translateX(-0.75rem);
+    }
+    80% {
+      transform: translateX(0.5rem);
+    }
+  }
+
+  @keyframes fr-rune-pulse {
+    50% {
+      opacity: 0.65;
     }
   }
 
@@ -236,6 +351,177 @@
       opacity: 0.5;
     }
   }
+
+  @keyframes fr-wiggle {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    70%,
+    90% {
+      transform: rotate(-12deg);
+    }
+
+    80% {
+      transform: rotate(12deg);
+    }
+  }
+}
+
+/*
+ * Action status on a control's border (`data-status` on the element: pending, success or error). Pending turns a
+ * conic-gradient arc around the border; success and error flash the border green or red and fade. The ring is a
+ * pseudo-element masked down to the border width, so it never shifts the layout. Under reduced motion the arc holds
+ * still instead of turning.
+ */
+@property --fr-status-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes fr-status-turn {
+  to {
+    --fr-status-angle: 360deg;
+  }
+}
+
+@keyframes fr-status-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@utility status-border {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--color-success-solid);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  &[data-status='pending']::after {
+    opacity: 1;
+    background: conic-gradient(
+      from var(--fr-status-angle),
+      transparent 0 50%,
+      var(--color-accent-line) 75%,
+      var(--color-accent-solid)
+    );
+    animation: fr-status-turn calc(var(--fr-duration-emphasis) * 2.5) linear infinite;
+  }
+
+  &[data-status='success']::after {
+    background: var(--color-success-solid);
+    animation: fr-status-flash calc(var(--fr-duration-emphasis) * 4) var(--fr-ease-emphasis)
+      calc(var(--fr-duration-emphasis) * 0.75) forwards;
+    opacity: 1;
+  }
+
+  &[data-status='error']::after {
+    background: var(--color-danger-solid);
+    animation: fr-status-flash calc(var(--fr-duration-emphasis) * 4) var(--fr-ease-emphasis)
+      calc(var(--fr-duration-emphasis) * 0.75) forwards;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-status='pending']::after {
+      animation: none;
+      background: var(--color-accent-solid);
+    }
+  }
+
+  @media (forced-colors: active) {
+    &[data-status]::after {
+      background: Highlight;
+    }
+  }
+}
+
+/*
+ * A circular clip with no border-radius, so the sharp-corners lint and the built-CSS check stay intact: only
+ * fr-character-avatar's portrait is round.
+ */
+/* A square stood on its corner (fr-diamond), and the turn back that keeps its content level. */
+@utility turn-diamond {
+  rotate: 45deg;
+}
+
+@utility turn-diamond-back {
+  rotate: -45deg;
+}
+
+@utility clip-circle {
+  clip-path: circle(50%);
+}
+
+/*
+ * Wounds on a character avatar (`fr-character-avatar`), in steps because frontier takes no raw numbers in classes.
+ * `vignette-*` is a red edge that deepens, `splatter-*` is the blood-splatter mask filled with the danger colour, and
+ * `darkness-*` blackens the portrait. The splatter image loads only once an element uses the class, so a healthy
+ * avatar never fetches it.
+ */
+@utility vignette-faint {
+  background: radial-gradient(circle, transparent 55%, color-mix(in oklab, var(--color-danger-solid) 30%, transparent));
+}
+
+@utility vignette-light {
+  background: radial-gradient(circle, transparent 45%, color-mix(in oklab, var(--color-danger-solid) 50%, transparent));
+}
+
+@utility vignette-heavy {
+  background: radial-gradient(circle, transparent 35%, color-mix(in oklab, var(--color-danger-solid) 70%, transparent));
+}
+
+@utility vignette-full {
+  background: radial-gradient(circle, transparent 25%, color-mix(in oklab, var(--color-danger-solid) 90%, transparent));
+}
+
+@utility splatter-faint {
+  background: color-mix(in oklab, var(--color-danger-solid) 40%, transparent);
+  mask: url('./blood-splatter.webp') center / cover no-repeat;
+}
+
+@utility splatter-light {
+  background: color-mix(in oklab, var(--color-danger-solid) 60%, transparent);
+  mask: url('./blood-splatter.webp') center / cover no-repeat;
+}
+
+@utility splatter-heavy {
+  background: color-mix(in oklab, var(--color-danger-solid) 80%, transparent);
+  mask: url('./blood-splatter.webp') center / cover no-repeat;
+}
+
+@utility splatter-full {
+  background: var(--color-danger-solid);
+  mask: url('./blood-splatter.webp') center / cover no-repeat;
+}
+
+@utility darkness-dim {
+  background: color-mix(in oklab, var(--color-shade) 35%, transparent);
+}
+
+@utility darkness-dark {
+  background: color-mix(in oklab, var(--color-shade) 65%, transparent);
+}
+
+@utility darkness-black {
+  background: var(--color-shade);
 }
 
 @utility focus-ring {
@@ -246,6 +532,9 @@
     outline-color: Highlight;
   }
 }
+
+/* A card header with a card body right below it: the body supplies the gap, so the header drops its bottom padding. */
+@custom-variant before-body (&:has(+ fr-card-content));
 
 /* The keyboard-highlighted option in an @angular/aria listbox (it sets data-active="true|false"). */
 @custom-variant highlighted (&[data-active='true']);
@@ -283,7 +572,7 @@
   html {
     background: var(--fr-surface-canvas);
     color: var(--fr-fg-default);
-    font-family: var(--fr-font-body);
+    font-family: var(--fr-font-text);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -340,5 +629,117 @@
       /* biome-ignore lint/complexity/noImportantStyles: reduced-motion must beat every component transition */
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* A hexagon clip with no border-radius: fr-gem's cut-stone outline. */
+@utility clip-gem {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+/* fr-disclosure: animates only the `<details>` content box; reduced motion, and browsers without `::details-content`, get the end state at once. */
+@utility details-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: calc(var(--fr-focus-ring-width) + var(--fr-focus-ring-offset));
+      transition-property: block-size, content-visibility;
+      transition-duration: var(--fr-duration-exit);
+      transition-timing-function: var(--fr-ease-exit);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      transition-duration: var(--fr-duration-enter);
+      transition-timing-function: var(--fr-ease-enter);
+    }
+  }
+}
+
+/* Fade and dock motion for overlay panels, the docked drawer, list rows, loaded content and Revert: they arrive on the enter pair, and `fade-out` (from `animate.leave`) switches to the exit pair. */
+@utility transition-fade {
+  transition-property: opacity;
+  transition-duration: var(--fr-leave-duration, var(--fr-duration-enter));
+  transition-timing-function: var(--fr-leave-ease, var(--fr-ease-enter));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* The docked drawer's panel: it fades, and keeps pace with a width step. */
+@utility transition-fade-width {
+  transition-property: opacity, width;
+  transition-duration: var(--fr-leave-duration, var(--fr-duration-enter));
+  transition-timing-function: var(--fr-leave-ease, var(--fr-ease-enter));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@utility fade-out {
+  opacity: 0;
+  pointer-events: none;
+  --fr-leave-duration: var(--fr-duration-exit);
+  --fr-leave-ease: var(--fr-ease-exit);
+}
+
+/* The docked drawer's host: its width, and `display`, so it stays in the page until it has closed. */
+@utility transition-dock {
+  overflow: clip;
+  overflow-clip-margin: calc(var(--fr-focus-ring-width) + var(--fr-focus-ring-offset));
+  transition-property: width, display;
+  transition-behavior: allow-discrete;
+}
+
+/*
+ * Route changes (ADR-0091): only the page body is named, so the header, panel and footer stay put while it fades. The
+ * root snapshot plays nothing. Reduced motion skips the transition in script; the block below covers the browser that
+ * already started one, since the global clamp does not reach view-transition pseudo-elements.
+ */
+@utility page-transition {
+  view-transition-name: fr-page;
+}
+
+/* The sticky header is named too, so its snapshot stays above the page body's while that scrolls under it. */
+@utility page-transition-header {
+  view-transition-name: fr-header;
+}
+
+::view-transition-group(fr-header) {
+  z-index: 1;
+}
+
+::view-transition-old(fr-header),
+::view-transition-new(fr-header) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(fr-page) {
+  animation-duration: var(--fr-duration-exit);
+  animation-timing-function: var(--fr-ease-exit);
+}
+
+::view-transition-new(fr-page) {
+  animation-duration: var(--fr-duration-move);
+  animation-timing-function: var(--fr-ease-move);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

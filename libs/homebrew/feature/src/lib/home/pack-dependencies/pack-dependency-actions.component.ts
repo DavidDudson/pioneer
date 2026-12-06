@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, Badge } from '@pioneer/frontier';
+import { AsyncButton, Badge, Stack } from '@pioneer/frontier';
 import type { PackSummary } from '@pioneer/homebrew/domain';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ApiError } from '@pioneer/shared/web';
@@ -14,7 +14,7 @@ import { HomebrewStore } from '../../data/homebrew-store';
  */
 @Component({
   selector: 'pio-pack-dependency-actions',
-  imports: [AsyncButton, Badge, TranslocoPipe],
+  imports: [AsyncButton, Badge, Stack, TranslocoPipe],
   templateUrl: './pack-dependency-actions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,11 +31,13 @@ export class PackDependencyActions {
   };
 
   /** The server's own reason when it gave one the viewer can act on (a 409), else a general failure. */
-  protected readonly describeRemoveError = (error: unknown): string => {
+  protected readonly describeRemoveError = (error: Error): string => {
     if (ApiError.isConflict(error)) {
       const { key, params } = ApiError.describe(error);
+
       return this.#i18n.translate(key, params);
     }
+
     return this.#i18n.translate('homebrew.dependencies.removeFailed');
   };
 }

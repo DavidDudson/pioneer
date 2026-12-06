@@ -8,21 +8,20 @@ import {
   CLASS_SLOT,
   classContent,
   DEITY_SLOT,
-  classFeatures,
+  hasSecondClass,
   HERITAGE_SLOT,
   rootSlotOptions,
-  hasSecondClass,
   SECOND_CLASS_SLOT,
-  SlotStatus,
   secondSubclassSlot,
+  SlotStatus,
   subclassSlot,
 } from '@pioneer/character/domain';
 import type { Character, CharacterSlot } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
 import { ChoiceValue, ContentKind, slugName, Trait } from '@pioneer/rules/sdk';
 import type { Attribute, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
-import { BuildPart } from '@pioneer/rules/ui';
-import type { BuildLine, BuildValue, ClassFeatureLine } from '@pioneer/rules/ui';
+import { BuildPart, humaniseTrait } from '@pioneer/rules/ui';
+import type { BuildLine, BuildValue, Chip } from '@pioneer/rules/ui';
 import * as z from 'zod';
 
 import { sheetSlotContent } from './sheet-slot-content';
@@ -34,8 +33,9 @@ export const NOT_CHOSEN = '';
 export const RootPick = z.union([ChoiceValue, z.literal(NOT_CHOSEN)]);
 
 /** The name of the entry picked in `slot`, when the slot holds one it offers. */
-function picked(slots: readonly CharacterSlot[], slot: SlotKey): BuildValue | undefined {
+function picked(slots: ReadonlyArray<CharacterSlot>, slot: SlotKey): BuildValue | undefined {
   const found = slots.find((each) => each.key === slot);
+
   return found?.status === SlotStatus.Filled && found.selectionName !== undefined
     ? { name: found.selectionName }
     : undefined;
@@ -46,12 +46,15 @@ function keyAttribute(registry: ContentRegistry, character: Character): BuildVal
   const set = boostSets(character.document, sheetSlotContent(registry).boosts).find(
     (each) => each.source === BoostSource.Class,
   );
+
   const attribute: Attribute | undefined = set?.fixed[0] ?? set?.slots[0]?.pick;
+
   return attribute === undefined ? undefined : { attribute };
 }
 
 function size(registry: ContentRegistry, character: Character): BuildValue | undefined {
   const ancestry = character.ancestry === undefined ? undefined : registry.ancestry(character.ancestry);
+
   return ancestry === undefined ? undefined : { size: ancestry.definition.size };
 }
 
@@ -65,12 +68,24 @@ export function traitNames(registry: ContentRegistry): ReadonlyMap<Trait, string
     new Map(
       registry.packs
         .flatMap((pack) => pack.otherEntries)
-        .flatMap((entry): [Trait, string][] =>
+        .flatMap((entry): Array<[Trait, string]> =>
           entry.kind === ContentKind.Trait ? [[Trait.parse(slugName(entry.slug)), entry.name]] : [],
         ),
     );
+
   TRAIT_NAMES.set(registry, read);
+
   return read;
+}
+
+/**
+ * Chips for `slugs`: each carries its slug, which opens its card, and its name where the vocabulary has one, else the
+ * slug read as words (as it is without a registry, still loading).
+ */
+export function traitChips(registry: ContentRegistry | undefined, slugs: ReadonlyArray<Trait>): ReadonlyArray<Chip> {
+  const names = registry === undefined ? new Map<Trait, string>() : traitNames(registry);
+
+  return slugs.map((trait): Chip => ({ label: names.get(trait) ?? humaniseTrait(trait), trait }));
 }
 
 /**
@@ -80,6 +95,7 @@ export function traitNames(registry: ContentRegistry): ReadonlyMap<Trait, string
 function traits(registry: ContentRegistry, character: Character): BuildValue | undefined {
   const names = traitNames(registry);
   const own = characterTraits(characterGrants(character.document, sheetSlotContent(registry)));
+
   return own.length === 0 ? undefined : { traits: own.map((trait) => names.get(trait) ?? trait) };
 }
 
@@ -90,9 +106,10 @@ function traits(registry: ContentRegistry, character: Character): BuildValue | u
 export function sheetBuildSummary(
   registry: ContentRegistry,
   character: Character,
-  slots: readonly CharacterSlot[],
-): readonly BuildLine[] {
+  slots: ReadonlyArray<CharacterSlot>,
+): ReadonlyArray<BuildLine> {
   const subclass = sheetSubclass(registry, character);
+
   return [
     { part: BuildPart.Class, value: picked(slots, CLASS_SLOT) },
     { part: BuildPart.Subclass, value: subclass === undefined ? undefined : picked(slots, subclass.key) },
@@ -114,15 +131,18 @@ export function sheetRootOptions(
   registry: ContentRegistry,
   character: Character,
   slot: SlotKey,
-): readonly SelectOption<string>[] {
+): ReadonlyArray<SelectOption<string>> {
   const options = rootSlotOptions(character.document, sheetSlotContent(registry), slot);
+
   return options.map((option) => ({ value: option.value, label: option.label }));
 }
 
 /** The class's subclass slot (a doctrine, muse, order or school) and what it offers, by name. */
 export interface SheetSubclass {
   readonly key: SlotKey;
-  readonly options: readonly SelectOption<string>[];
+  /** What the class calls it, from the entry that asks: "Druidic Order", "Muse", "Doctrine". */
+  readonly name: string | undefined;
+  readonly options: ReadonlyArray<SelectOption<string>>;
 }
 
 /**
@@ -137,15 +157,20 @@ export function sheetSubclass(
   const content = sheetSlotContent(registry);
   const find = classSlot === SECOND_CLASS_SLOT ? secondSubclassSlot : subclassSlot;
   const slot = find(characterGrants(character.document, content), content.lookup, classContent(registry));
+
   return slot === undefined
     ? undefined
-    : { key: slot.key, options: slot.options.map((option) => ({ value: option.value, label: option.label })) };
+    : {
+        key: slot.key,
+        name: content.lookup.entry(slot.origin.entry)?.name,
+        options: slot.options.map((option) => ({ value: option.value, label: option.label })),
+      };
 }
 
 /** The class's key attribute slot and the attributes it allows; undefined when the class allows only one. */
 export interface SheetKeyAttribute {
   readonly key: SlotKey;
-  readonly options: readonly Attribute[];
+  readonly options: ReadonlyArray<Attribute>;
 }
 
 /** The class's key attribute slot (the second class's for `BoostSource.SecondClass`); undefined when it allows one. */
@@ -156,28 +181,11 @@ export function sheetKeyAttribute(
 ): SheetKeyAttribute | undefined {
   const set = boostSets(character.document, sheetSlotContent(registry).boosts).find((each) => each.source === source);
   const slot = set?.slots[0];
+
   return slot === undefined ? undefined : { key: slot.key, options: slot.options };
 }
 
 /** Whether the character has a second class slot: the Dual Class variant is in force for it. */
 export function sheetHasSecondClass(registry: ContentRegistry): boolean {
   return hasSecondClass(sheetSlotContent(registry).rootSlots);
-}
-
-/**
- * The class features the character has at its level, with the class and level each came from: its class's, then its
- * second class's when it has one.
- */
-export function sheetClassFeatures(registry: ContentRegistry, character: Character): readonly ClassFeatureLine[] {
-  const content = sheetSlotContent(registry);
-  const grants = characterGrants(character.document, content);
-  const slots = sheetHasSecondClass(registry) ? [CLASS_SLOT, SECOND_CLASS_SLOT] : [CLASS_SLOT];
-  return slots.flatMap((slot) =>
-    classFeatures(grants, content.lookup, slot).map((feature) => ({
-      key: feature.id,
-      name: feature.name,
-      className: feature.className,
-      level: feature.level,
-    })),
-  );
 }

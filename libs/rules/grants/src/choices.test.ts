@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { SummaryKind } from '@pioneer/rules/predicate';
 import { ContentText, OriginHop, RollOption } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 
 import type { GrantEntry, GrantRoot } from './grant-entry';
@@ -13,14 +14,14 @@ import { entry, grantOf, idOf, inputsOf, picked, picksOf, slotOf } from './testi
 
 /** The player's picks, the character's level and the roll options supplied. */
 interface Situation {
-  readonly picks?: readonly (readonly [SlotKey, string])[];
+  readonly picks?: ReadonlyArray<readonly [SlotKey, string]>;
   readonly level?: number;
-  readonly situation?: readonly string[];
+  readonly situation?: ReadonlyArray<string>;
 }
 
 function resolve(
-  entries: readonly GrantEntry[],
-  roots: readonly GrantRoot[],
+  entries: ReadonlyArray<GrantEntry>,
+  roots: ReadonlyArray<GrantRoot>,
   { picks = [], level, situation }: Situation = {},
 ): GrantResolution {
   return resolveGrants(inputsOf({ entries, roots, level, situation, picks: picksOf(picks) }));
@@ -28,10 +29,18 @@ function resolve(
 
 const chosen = (slot: string): OriginHop => OriginHop.parse({ kind: 'choice', slot });
 const granted = (by: string, rule: number): OriginHop => OriginHop.parse({ kind: 'grant', by: idOf(by), rule });
-const names = (items: readonly { readonly entry: GrantEntry }[]): string[] => items.map((item) => item.entry.name);
 
-const option = (slug: string, more: object = {}): object => ({ value: idOf(slug), label: slug, ...more });
-const grantChoice = (flag: string): object => ({ key: 'GrantItem', item: { choice: flag } });
+const names = (items: ReadonlyArray<{ readonly entry: GrantEntry }>): Array<string> =>
+  items.map((item) => item.entry.name);
+
+/** A choice's option as JSON. */
+interface ChoiceOptionJson {
+  readonly value: string;
+  readonly label: string;
+}
+
+const option = (slug: string, more: JsonObject = {}): ChoiceOptionJson => ({ value: idOf(slug), label: slug, ...more });
+const grantChoice = (flag: string): RuleJson => ({ key: 'GrantItem', item: { choice: flag } });
 
 /** A rogue picks a racket at rule 0, granted at rule 1; each racket grants a feature. */
 const rogueContent = [
@@ -111,6 +120,7 @@ describe('resolveGrants choices', () => {
         },
       ]),
     ];
+
     const result = resolve(content, [picked('ranger')], { level: 1 });
     const offered = result.open.flatMap((slot) => slot.options);
     expect(offered.map((shown) => shown.value)).toEqual([idOf('flurry'), idOf('precision')]);
@@ -125,6 +135,7 @@ describe('resolveGrants choices', () => {
       ]),
       entry('precision'),
     ];
+
     const result = resolve(content, [picked('ranger')], { picks: [[slotOf('ranger', 0), idOf('precision')]] });
     expect(names(result.items)).toEqual(['ranger', 'precision']);
   });
@@ -148,6 +159,7 @@ describe('resolveGrants choices', () => {
         grantChoice('terrain'),
       ]),
     ];
+
     const result = resolve(content, [picked('ranger')], { picks: [[slotOf('ranger', 0), 'forest']] });
     expect(names(result.items)).toEqual(['ranger']);
     expect(result.errors.map((failure) => failure.error)).toEqual([
@@ -180,9 +192,31 @@ describe('resolveGrants choices', () => {
         },
       ]),
     ];
+
     const result = resolve(content, [picked('ranger')], { picks: [[slotOf('ranger', 0), 'forest']] });
     expect(result.rollOptions).toContain(RollOption.parse('favored-terrain:forest'));
     expect(result.errors).toEqual([]);
+  });
+
+  test('keeps a pick that its own rollOption rules out of the other options, as Specialty Crafting lists them', () => {
+    const content = [
+      entry('crafter', [
+        {
+          key: 'ChoiceSet',
+          flag: 'specialty',
+          rollOption: 'specialty-crafting',
+          choices: [
+            { value: 'alchemy', label: 'Alchemy', predicate: [{ not: 'specialty-crafting:alchemy' }] },
+            { value: 'pottery', label: 'Pottery', predicate: [{ not: 'specialty-crafting:pottery' }] },
+          ],
+        },
+      ]),
+    ];
+
+    const result = resolve(content, [picked('crafter')], { picks: [[slotOf('crafter', 0), 'alchemy']] });
+    expect(result.errors).toEqual([]);
+    expect(result.open).toEqual([]);
+    expect(result.rollOptions).toContain(RollOption.parse('specialty-crafting:alchemy'));
   });
 
   test('opens no slot for a ChoiceSet whose predicate is not true, and its grant waits quietly', () => {
@@ -192,6 +226,7 @@ describe('resolveGrants choices', () => {
         grantChoice('style'),
       ]),
     ];
+
     const result = resolve(content, [picked('fighter')], { level: 1 });
     expect(result.open).toEqual([]);
     expect(result.errors).toEqual([]);
@@ -202,6 +237,7 @@ describe('resolveGrants choices', () => {
       entry('fighter', [grantOf('rogue'), { ...grantOf('rogue'), allowDuplicate: true }]),
       ...rogueContent,
     ];
+
     const result = resolve(content, [picked('fighter')], { picks: [[RACKET, idOf('ruffian')]] });
     expect(result.answered.map((slot) => slot.key)).toEqual([RACKET]);
     expect(names(result.items)).toEqual(['fighter', 'rogue', 'ruffian', 'rogue']);
@@ -209,7 +245,8 @@ describe('resolveGrants choices', () => {
   });
 });
 
-const offered = (result: GrantResolution): string[] => result.open[0]?.options.map((each) => String(each.value)) ?? [];
+const offered = (result: GrantResolution): Array<string> =>
+  result.open[0]?.options.map((each) => String(each.value)) ?? [];
 
 const feature = (level: number): GrantEntry => ({
   ...entry('animal-feature', [

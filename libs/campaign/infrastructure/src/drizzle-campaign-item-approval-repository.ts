@@ -33,19 +33,20 @@ function toApproval(row: CampaignItemApprovalRow): CampaignItemApproval {
 }
 
 export class DrizzleCampaignItemApprovalRepository extends CampaignItemApprovalRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async listForCampaign(campaignId: CampaignId): Promise<readonly CampaignItemApproval[]> {
+  public override async listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignItemApproval>> {
     const rows = await this.#db
       .select()
       .from(campaignItemApprovals)
       .where(and(eq(campaignItemApprovals.campaignId, campaignId), isNull(campaignItemApprovals.archivedAt)))
       .orderBy(asc(campaignItemApprovals.approvedAt), asc(campaignItemApprovals.id));
+
     return rows.map((row) => toApproval(row));
   }
 

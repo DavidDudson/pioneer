@@ -1,82 +1,81 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SheetMode, TurnPhase } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, Section, SectionIndex, SectionLink, Stack } from '@pioneer/frontier';
-import { ActionMode, SpellPreparation } from '@pioneer/rules/sdk';
-import { DefencesView, SpellcastingView, StatisticsView, StrikesView } from '@pioneer/rules/ui';
-import type { NamedStrike } from '@pioneer/rules/ui';
+import { AsyncData, AsyncPending, AsyncRegion, Section, SectionBody, Stack } from '@pioneer/frontier';
+import { ActionMode } from '@pioneer/rules/sdk';
+import { ENTRY_PREVIEWS, SpellcastingView, StrikesView } from '@pioneer/rules/ui';
+import type { EntryPreviews, NamedStrike } from '@pioneer/rules/ui';
 
 import { SheetActions } from '../sheet-actions/sheet-actions.component';
+import { SheetCastItems } from '../sheet-cast-items/sheet-cast-items.component';
+import { SheetCompanionSections } from '../sheet-companion-sections/sheet-companion-sections.component';
 import { SheetConsumables } from '../sheet-consumables/sheet-consumables.component';
-import { SheetPickFields } from '../sheet-pick-fields/sheet-pick-fields.component';
-import { SHEET_SECTIONS, SHEET_TAB_SECTIONS } from '../sheet-sections';
+import { encounterSections } from '../sheet-encounter-sections';
+import { SheetSectionTabs } from '../sheet-section-tabs/sheet-section-tabs.component';
 import { SheetShields } from '../sheet-shields/sheet-shields.component';
 import { SheetSpells } from '../sheet-spells/sheet-spells.component';
 import { SheetSpendLog } from '../sheet-spend-log/sheet-spend-log.component';
 import { SheetSpender } from '../sheet-spender';
 import { SheetState } from '../sheet-state';
-import { SheetStaves } from '../sheet-staves/sheet-staves.component';
 import { usableStrikes } from '../sheet-strikes';
 import { rememberTab } from '../sheet-tab';
-import { SheetTurnBar } from '../sheet-turn-bar/sheet-turn-bar.component';
-import { SheetWands } from '../sheet-wands/sheet-wands.component';
+import { SheetTurnPanel } from '../sheet-turn-panel/sheet-turn-panel.component';
 
 /**
- * The Encounter tab: what the character does in a fight. Its defences, every skill and Lore with its total and the
- * pickers for trained skills and skill increases, its Strikes, and its spellcasting with the spells it knows or
- * prepares. Actions and usable items join as their stories land.
+ * The Encounter tab: what the character does in a fight. Its Strikes, and its spellcasting with the
+ * spells it knows or prepares. Actions and usable items join as their stories land.
  */
 @Component({
   selector: 'pio-sheet-encounter-tab',
   imports: [
+    SheetSectionTabs,
     SheetActions,
     AsyncData,
     AsyncPending,
     AsyncRegion,
-    DefencesView,
     Section,
-    SectionIndex,
-    SectionLink,
-    SheetPickFields,
+    SectionBody,
+    SheetCastItems,
+    SheetCompanionSections,
     SheetSpells,
-    SheetStaves,
     SheetSpendLog,
-    SheetTurnBar,
+    SheetTurnPanel,
     SheetConsumables,
     SheetShields,
-    SheetWands,
     SpellcastingView,
     Stack,
-    StatisticsView,
     StrikesView,
     TranslocoPipe,
   ],
   templateUrl: './sheet-encounter-tab.component.html',
+  providers: [{ provide: ENTRY_PREVIEWS, useFactory: (): EntryPreviews => inject(SheetState).previews }],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SheetEncounterTab {
   protected readonly sheet = inject(SheetState);
   protected readonly picks = this.sheet.picks;
   readonly #spender = inject(SheetSpender);
-  protected readonly sections = SHEET_SECTIONS;
   protected readonly Mode = ActionMode.Encounter;
-  protected readonly sectionOrder = SHEET_TAB_SECTIONS[SheetMode.Encounter];
+  /** The section the route names, bound from the route's `:section` parameter. */
+  public readonly section = input<string>();
+  readonly #tabSections = encounterSections(this.section);
+  protected readonly sections = this.#tabSections.sections;
+  protected readonly sectionOrder = this.#tabSections.order;
+  protected readonly shown = this.#tabSections.shown;
   /** The Strikes with what using each spends, those the turn has no action for left out of reach. */
-  protected readonly strikes = computed((): readonly NamedStrike[] | undefined => {
+  protected readonly strikes = computed((): ReadonlyArray<NamedStrike> | undefined => {
     const strikes = this.picks.strikes();
+
     return strikes === undefined ? undefined : usableStrikes(strikes, this.#spender.turn());
   });
   /** The attacks made this turn, which mark the next step of the multiple attack penalty; undefined when no turn is running. */
   protected readonly attacksMade = computed((): number | undefined => {
     const turn = this.#spender.turn();
+
     return turn?.phase === TurnPhase.Turn ? turn.attacks : undefined;
   });
   /** Whether the character has a spellcasting entry, so its spell picks load. */
   protected readonly casts = computed(() => (this.picks.spellcasting()?.length ?? 0) > 0);
-  /** Whether one of its entries is a focus entry. */
-  protected readonly focuses = computed(
-    () => this.picks.spellcasting()?.some((entry) => entry.preparation === SpellPreparation.Focus) ?? false,
-  );
 
   public constructor() {
     rememberTab(SheetMode.Encounter);

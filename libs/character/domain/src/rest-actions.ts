@@ -1,5 +1,6 @@
-import { ConditionEffect, ConditionValue, HitPoints } from '@pioneer/rules/sdk';
+import { HitPoints } from '@pioneer/rules/sdk';
 
+import { easeCondition } from './condition-ease';
 import type { ActiveCondition } from './conditions';
 import { Boundary } from './counted-resources';
 import type { CountedMaximum, SlotCountKey, UseCountKey } from './counted-resources';
@@ -11,6 +12,7 @@ import { withStaffPrepared } from './rest-staff';
 import { RestChangeKind, RestCommandField } from './rest-types';
 import type { RecoveryConditions, RestChange, RestCommand, RestLimits, RestOutcome, RestPlay } from './rest-types';
 import type { StaffChoice } from './staff-charges';
+import { usesBack } from './use-countdowns';
 
 const NONE = ResourceCount.parse(0);
 const NO_HIT_POINTS = HitPoints.parse(0);
@@ -51,32 +53,39 @@ function withHealing<Play extends RestPlay>(
   const { play } = outcome;
   const damage = HitPoints.parse(Math.min(play.hp.damage, hitPoints));
   const gained = HitPoints.parse(Math.min(healing, damage));
+
   if (gained === NO_HIT_POINTS) {
     return outcome;
   }
+
   const healed: Play = {
     ...play,
     hp: { ...play.hp, damage: HitPoints.parse(damage - gained) },
   };
+
   const revived = hitPoints > NO_HIT_POINTS && damage === hitPoints;
   const next: Play = revived ? { ...healed, ...recovered(trackOf(healed)) } : healed;
+
   return after(outcome, next, { kind: RestChangeKind.HitPoints, gained });
 }
 
 /** A condition after Rest: what is kept of it, and the change made when there is one. */
 interface EasedCondition {
-  readonly kept: readonly ActiveCondition[];
+  readonly kept: ReadonlyArray<ActiveCondition>;
   readonly change: RestChange | undefined;
 }
 
 /** One condition after Rest: gone if the content removes it, a point lower if it lowers it (gone at 0), else as it was. */
 function easedCondition(condition: ActiveCondition, recovery: RecoveryConditions): EasedCondition {
-  const effect = recovery.get(condition.condition);
-  if (effect === undefined) {
+  const change = recovery.get(condition.condition);
+
+  if (change === undefined) {
     return { kept: [condition], change: undefined };
   }
-  const value = condition.value ?? ConditionValue.parse(1);
-  if (effect === ConditionEffect.Remove || value <= 1) {
+
+  const eased = easeCondition(condition, change);
+
+  if (eased.ended) {
     return {
       kept: [],
       change: {
@@ -85,7 +94,9 @@ function easedCondition(condition: ActiveCondition, recovery: RecoveryConditions
       },
     };
   }
-  const lowered = ConditionValue.parse(value - 1);
+
+  const lowered = eased.value;
+
   return {
     kept: [{ ...condition, value: lowered }],
     change: {
@@ -96,52 +107,59 @@ function easedCondition(condition: ActiveCondition, recovery: RecoveryConditions
   };
 }
 
-/** Rest removes or lowers by 1 each condition the content eases on Rest. */
+/** Rest removes or lowers each condition the content eases on Rest. */
 function withConditionsEased<Play extends RestPlay>(
   outcome: RestOutcome<Play>,
   { recovery }: RestLimits,
 ): RestOutcome<Play> {
   const eased = outcome.play.conditions.map((condition) => easedCondition(condition, recovery));
   const changes = eased.flatMap(({ change }) => (change === undefined ? [] : [change]));
+
   if (changes.length === 0) {
     return outcome;
   }
+
   const next: Play = {
     ...outcome.play,
     conditions: eased.flatMap(({ kept }) => kept),
   };
+
   return { play: next, changes: [...outcome.changes, ...changes] };
 }
 
 /** Rest lowers doomed by 1. */
 function withDoomedLowered<Play extends RestPlay>(outcome: RestOutcome<Play>): RestOutcome<Play> {
   const { play } = outcome;
+
   if (play.doomed === 0) {
     return outcome;
   }
+
   const lowered = Doomed.parse(play.doomed - 1);
   const next: Play = { ...play, ...withDoomed(trackOf(play), lowered) };
+
   return after(outcome, next, { kind: RestChangeKind.Doomed, doomed: lowered });
 }
 
 /**
  * Rest: heals Constitution modifier (at least 1) times level, eases the conditions the content eases on Rest (fatigued
- * is removed, drained lowered), and lowers doomed by 1.
+ * is removed, drained lowered), lowers doomed by 1, and gives back the uses of a frequency of a minute to an hour.
  * Not idempotent: each rest eases them again.
  */
 export function rested<Play extends RestPlay>(play: Play, limits: RestLimits): RestOutcome<Play> {
   const healed = withHealing(unchanged(play), limits);
   const eased = withConditionsEased(healed, limits);
-  return withDoomedLowered(eased);
+
+  return withCountsRestored(withDoomedLowered(eased), limits, Boundary.Rest);
 }
 
 /** The counts of one kind that come back on a boundary, and what is left spent. */
 interface RestoredCounts<Key extends CountKey> {
   readonly spent: Partial<Record<Key, ResourceCount>>;
-  readonly restored: readonly {
+  readonly restored: ReadonlyArray<{
     readonly key: Key;
     readonly amount: ResourceCount;
-  }[];
+  }>;
 }
 
 /** `counts` with those counted on `boundary` back at 0 spent; counts with no maximum are left as they are. */
@@ -152,12 +170,16 @@ function restoredOn<Key extends CountKey>(
 ): RestoredCounts<Key> {
   const restored = [...maxima].flatMap(([key, known]) => {
     const amount = ResourceCount.parse(Math.min(counts[key] ?? NONE, known.max));
+
     return known.boundary === boundary && amount > NONE ? [{ key, amount }] : [];
   });
+
   const spent: Partial<Record<Key, ResourceCount>> = { ...counts };
+
   for (const { key } of restored) {
     spent[key] = NONE;
   }
+
   return { spent, restored };
 }
 
@@ -170,7 +192,13 @@ function withCountsRestored<Play extends RestPlay>(
   const { play } = outcome;
   const slots = restoredOn(play.resources.slots, counted.slots, boundary);
   const uses = restoredOn(play.resources.uses, counted.uses, boundary);
-  const changes: readonly RestChange[] = [
+
+  const { countdowns } = usesBack(
+    { uses: uses.spent, countdowns: play.resources.countdowns },
+    uses.restored.map(({ key }) => key),
+  );
+
+  const changes: ReadonlyArray<RestChange> = [
     ...slots.restored.map(({ key, amount }): RestChange => ({
       kind: RestChangeKind.Slots,
       key,
@@ -182,13 +210,16 @@ function withCountsRestored<Play extends RestPlay>(
       amount,
     })),
   ];
+
   if (changes.length === 0) {
     return outcome;
   }
+
   const next: Play = {
     ...play,
-    resources: { ...play.resources, slots: slots.spent, uses: uses.spent },
+    resources: { ...play.resources, slots: slots.spent, uses: uses.spent, countdowns },
   };
+
   return { play: next, changes: [...outcome.changes, ...changes] };
 }
 
@@ -209,12 +240,14 @@ function withPointsSet<Play extends RestPlay>(
   const from = heldIn(pools, resource);
   const spent = setPoints(pools, resource, to);
   const now = heldIn({ ...pools, spent }, resource);
+
   const change: RestChange = {
     kind: RestChangeKind.Points,
     resource,
     from,
     to: now,
   };
+
   return now === from ? outcome : after(outcome, { ...play, resources: spent }, change);
 }
 
@@ -231,6 +264,7 @@ export function preparedDaily<Play extends RestPlay>(
     resource: Resource.FocusPoints,
     to: limits.resources[Resource.FocusPoints],
   });
+
   return withStaffPrepared(withCountsRestored(focused, limits, Boundary.Day), limits, choice);
 }
 
@@ -238,6 +272,7 @@ export function preparedDaily<Play extends RestPlay>(
 export function refocused<Play extends RestPlay>(play: Play, limits: RestLimits): RestOutcome<Play> {
   const held = heldIn(poolsOf(play, limits), Resource.FocusPoints);
   const to = ResourceCount.parse(held + ONE);
+
   return withPointsSet(unchanged(play), limits, {
     resource: Resource.FocusPoints,
     to,
@@ -250,6 +285,7 @@ export function sessionStarted<Play extends RestPlay>(play: Play, limits: RestLi
     resource: Resource.HeroPoints,
     to: SESSION_HERO_POINTS,
   });
+
   return withCountsRestored(heroes, limits, Boundary.Session);
 }
 
@@ -263,15 +299,19 @@ export function applyRestCommand<Play extends RestPlay>(
     case RestCommandField.Rest: {
       return rested(play, limits);
     }
+
     case RestCommandField.DailyPreparations: {
       return preparedDaily(play, limits, command);
     }
+
     case RestCommandField.Refocus: {
       return refocused(play, limits);
     }
+
     case RestCommandField.StartSession: {
       return sessionStarted(play, limits);
     }
+
     default: {
       return command satisfies never;
     }

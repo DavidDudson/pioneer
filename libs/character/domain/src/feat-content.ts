@@ -1,5 +1,17 @@
+import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, DEDICATION_LOCK_DEFAULT } from '@pioneer/rules/sdk';
-import type { ContentId, ContentLevel, ContentRegistry, DedicationLock, Predicate, RichText } from '@pioneer/rules/sdk';
+import type {
+  ChoiceValue,
+  CompanionTier,
+  ContentId,
+  ContentLevel,
+  ContentRegistry,
+  DedicationLock,
+  Predicate,
+  PrerequisiteClause,
+  RichText,
+  SlotKey,
+} from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 /** A feat as its slots read it: its level, its archetype if it has one, and its prerequisites as printed and as a predicate. */
@@ -8,12 +20,16 @@ export interface FeatRead {
   readonly archetype: ContentId | undefined;
   readonly prerequisites: RichText | undefined;
   readonly predicate: Predicate | undefined;
+  /** Each clause of the prerequisites with its own predicate, for a feat with several; undefined for any other. */
+  readonly clauses: ReadonlyArray<PrerequisiteClause> | undefined;
 }
 
 /** An archetype as the dedication lock reads it (#467): the feat that opens it, and how many others lift the lock. */
 export interface ArchetypeRead {
   readonly dedication: ContentId;
   readonly lock: DedicationLock;
+  /** The feats of other sources it lists as its own, which count toward the lock like its own. */
+  readonly additional: ReadonlySet<ContentId>;
 }
 
 /** What feat slots read of feats: each loaded feat, by id, and each loaded archetype. */
@@ -29,13 +45,15 @@ const READ = new WeakMap<ContentRegistry, FeatContent>();
 export function featContent(registry: ContentRegistry): FeatContent {
   const read = READ.get(registry) ?? readFeats(registry);
   READ.set(registry, read);
+
   return read;
 }
 
 function readFeats(registry: ContentRegistry): FeatContent {
   const entries = registry.packs.flatMap((pack) => pack.otherEntries);
+
   const feats = new Map(
-    entries.flatMap((entry): [ContentId, FeatRead][] =>
+    entries.flatMap((entry): Array<[ContentId, FeatRead]> =>
       entry.kind === ContentKind.Feat
         ? [
             [
@@ -45,28 +63,40 @@ function readFeats(registry: ContentRegistry): FeatContent {
                 archetype: entry.data.archetype,
                 prerequisites: entry.data.prerequisites,
                 predicate: entry.data.prerequisitePredicate,
+                clauses: entry.data.prerequisiteClauses,
               },
             ],
           ]
         : [],
     ),
   );
+
   const archetypes = new Map(
-    entries.flatMap((entry): [ContentId, ArchetypeRead][] =>
+    entries.flatMap((entry): Array<[ContentId, ArchetypeRead]> =>
       entry.kind === ContentKind.Archetype
         ? [
             [
               entry.id,
-              { dedication: entry.data.dedication, lock: entry.data.dedicationLock ?? DEDICATION_LOCK_DEFAULT },
+              {
+                dedication: entry.data.dedication,
+                lock: entry.data.dedicationLock ?? DEDICATION_LOCK_DEFAULT,
+                additional: new Set((entry.data.additionalFeats ?? []).map(({ feat }) => feat)),
+              },
             ],
           ]
         : [],
     ),
   );
+
   return {
     feat: (id: ContentId): FeatRead | undefined => feats.get(id),
     archetype: (id: ContentId): ArchetypeRead | undefined => archetypes.get(id),
   };
+}
+
+/** The companion tiers the feats among a character's `picks` earn the master. */
+export function companionTiersOfPicks(picks: ReadonlyMap<SlotKey, ChoiceValue>): ReadonlySet<CompanionTier> {
+  return companionTiersFromFeats(picks.values());
 }
 
 /**
@@ -78,4 +108,5 @@ export const FeatPickProblem = {
   Prerequisites: 'prerequisites',
   DedicationLocked: 'dedication-locked',
 } as const;
+
 export type FeatPickProblem = ValueOf<typeof FeatPickProblem>;

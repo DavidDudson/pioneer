@@ -314,6 +314,46 @@
             "not": "parent:granter:slug:crossblooded-evolution"
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:divine",
+                  {
+                    "or": [
+                      "item:slug:mystic-armor",
+                      "item:slug:spiritual-armament",
+                      "item:slug:heroism",
+                      "item:slug:seal-fate",
+                      "item:slug:invoke-spirits",
+                      "item:slug:blinding-fury",
+                      "item:slug:execute",
+                      "item:slug:spirit-song",
+                      "item:slug:massacre"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -883,6 +923,28 @@
       {
         "key": "GrantItem",
         "item": "4333cbb5-7f4c-5c8e-bbad-afa6b6f2043b"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:exploit-vulnerability"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Whenever you Exploit Vulnerability, you can also Raise a Shield as a free action."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1577,6 +1639,14 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["item:proficiency:rank", 2]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3053,6 +3123,16 @@
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "8752468f-1f4c-5e6f-929c-ad47b3986d84",
+        "flag": "spellshot-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
       }
     ],
     "externalIds": {

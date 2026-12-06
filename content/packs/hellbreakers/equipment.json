@@ -25,7 +25,33 @@
           {
             "type": "check",
             "statistic": "skill:performance",
-            "dc": 19
+            "dc": 19,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "As success, but you gain 2 Uprising Points."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The people are roused by your performance. You gain 1 Uprising Point."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The authorities crack down on rebellious activity, stopping you from performing in this settlement again for 1 month."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the people are intimidated and you lose 1 Uprising Point."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -122,7 +148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4179",
+        "page": 211
       }
     ],
     "description": [
@@ -269,7 +297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4179",
+        "page": 211
       }
     ],
     "description": [
@@ -479,7 +509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4179",
+        "page": 211
       }
     ],
     "description": [
@@ -742,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4180",
+        "page": 211
       }
     ],
     "description": [
@@ -917,7 +951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4181",
+        "page": 211
       }
     ],
     "description": [
@@ -1047,7 +1083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4198",
+        "page": 199
       }
     ],
     "description": [
@@ -1123,7 +1161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4199",
+        "page": 199
       }
     ],
     "description": [
@@ -1252,7 +1292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4182",
+        "page": 212
       }
     ],
     "description": [
@@ -1381,7 +1423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4183",
+        "page": 212
       }
     ],
     "description": [
@@ -1520,7 +1564,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4183",
+        "page": 212
       }
     ],
     "description": [
@@ -1657,7 +1703,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4183",
+        "page": 212
       }
     ],
     "description": [
@@ -1794,7 +1842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4184",
+        "page": 212
       }
     ],
     "description": [
@@ -1949,7 +1999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4184",
+        "page": 212
       }
     ],
     "description": [
@@ -2104,7 +2156,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4185",
+        "page": 212
       }
     ],
     "description": [
@@ -2230,7 +2284,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4186",
+        "page": 212
       }
     ],
     "description": [
@@ -2344,7 +2400,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4186",
+        "page": 212
       }
     ],
     "description": [
@@ -2458,7 +2516,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hellbreakers"
+        "book": "hellbreakers",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4197",
+        "page": 170
       }
     ],
     "description": [

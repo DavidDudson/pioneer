@@ -1,11 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucidePackageSearch } from '@lucide/angular';
-import { EmptyState, List, ListItem, LocaleFormat, Skeleton, Stack, Text } from '@pioneer/frontier';
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  injectTranslate,
+  List,
+  ListItem,
+  LocaleFormat,
+  Skeleton,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { filter, merge } from 'rxjs';
+import { PackageSearch } from 'lucide';
 
 import { coinsText, priceCoins, RARITY_BADGES, ShopMessage } from './shop-offer';
 import type { RarityBadge, ShopOffer } from './shop-offer';
@@ -13,6 +24,7 @@ import { ShopOfferRow } from './shop-offer-row/shop-offer-row.component';
 
 /** How many offers the list shows; past it, the player narrows the filters. */
 const SHOWN_MAX = 50;
+
 /** Placeholder rows while the items load. */
 const LOADING_ROWS = [0, 1, 2];
 
@@ -30,35 +42,52 @@ interface OfferRow {
  */
 @Component({
   selector: 'pio-shop-offers',
-  imports: [EmptyState, List, ListItem, ShopOfferRow, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [
+    EmptyState,
+    EmptyStateMedia,
+    EmptyStateHeader,
+    EmptyStateTitle,
+    EmptyStateDescription,
+    List,
+    ListItem,
+    ShopOfferRow,
+    Skeleton,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './shop-offers.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShopOffersView {
-  public readonly offers = input<readonly ShopOffer[] | undefined>();
+  public readonly offers = input<ReadonlyArray<ShopOffer> | undefined>();
   public readonly picked = model<ContentId | undefined>(undefined);
 
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Re-read when the messages load or the language changes, so a row is never a raw key. */
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   protected readonly Message = ShopMessage;
-  protected readonly emptyIcon = LucidePackageSearch;
+  protected readonly emptyIcon = PackageSearch;
   protected readonly loadingRows = LOADING_ROWS;
 
-  protected readonly rows: Signal<readonly OfferRow[]> = computed(() => {
+  protected readonly rows: Signal<ReadonlyArray<OfferRow>> = computed(() => {
     this.#messages();
+
     return (this.offers() ?? []).slice(0, SHOWN_MAX).map((offer) => {
       const price = this.#priceText(offer);
+
       return {
         offer,
         badge: RARITY_BADGES[offer.rarity],
         line:
           offer.level === undefined
             ? this.#i18n.translate(ShopMessage.LineNoLevel, { price })
-            : this.#i18n.translate(ShopMessage.Line, { level: this.#format.number(offer.level), price }),
+            : this.#i18n.translate(ShopMessage.Line, {
+                level: this.#format.number(offer.level),
+                price,
+              }),
       };
     });
   });
@@ -77,11 +106,16 @@ export class ShopOffersView {
     if (price === undefined) {
       return this.#i18n.translate(ShopMessage.NoPrice);
     }
+
     const coins = coinsText(priceCoins(price), (coin, count) =>
       this.#i18n.translate(ShopMessage.Coin, { coin, count: this.#format.number(count) }),
     );
+
     return price.per === undefined
       ? coins
-      : this.#i18n.translate(ShopMessage.PricePer, { price: coins, per: this.#format.number(price.per) });
+      : this.#i18n.translate(ShopMessage.PricePer, {
+          price: coins,
+          per: this.#format.number(price.per),
+        });
   }
 }

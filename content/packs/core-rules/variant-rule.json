@@ -1,5 +1,673 @@
 [
   {
+    "id": "b30267e7-46ef-5fcf-a2b9-852dea283b88",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:ancestry-paragon",
+    "name": "Ancestry Paragon",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-1",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 1]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-1"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 1]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-2",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-2"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-4",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-4"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-6",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-6"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-8",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-8"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-10",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-10"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-12",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-12"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-14",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-14"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-16",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-16"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-18",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-18"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "ancestry-paragon-20",
+        "choices": {
+          "kind": "feat",
+          "ownTrait": "ancestry",
+          "filter": [
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Ancestry paragon feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 20]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "ancestry-paragon-20"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 20]
+          }
+        ]
+      }
+    ],
+    "data": {
+      "structure": ["extraSlots"]
+    }
+  },
+  {
+    "id": "177bfa5d-9553-593c-9264-f4fddf67ca0c",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:automatic-bonus-progression",
+    "name": "Automatic Bonus Progression",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-attack-roll"],
+        "type": "potency",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 10]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-attack-roll"],
+        "type": "potency",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 16]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-attack-roll"],
+        "type": "potency",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "potency",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 11]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "potency",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 18]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "potency",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "potency",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 13]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "potency",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 19]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "potency",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 19]
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "potency",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 14]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "potency",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 20]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "potency",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 20]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "potency",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:armor"],
+        "property": "potency",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:armor"],
+        "property": "resilient",
+        "mode": "override",
+        "value": 0
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "striking",
+        "mode": "override",
+        "value": 0,
+        "predicate": [
+          {
+            "not": {
+              "gte": ["self:level", 4]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "striking",
+        "mode": "override",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 12]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "striking",
+        "mode": "override",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 19]
+            }
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "striking",
+        "mode": "override",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 19]
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill-check"],
+        "type": "item",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 3]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 9]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill-check"],
+        "type": "item",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 9]
+          },
+          {
+            "not": {
+              "gte": ["self:level", 17]
+            }
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill-check"],
+        "type": "item",
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      }
+    ],
+    "data": {
+      "structure": ["apexBoost"]
+    }
+  },
+  {
     "id": "c46b73e0-50a1-523c-a265-c4037861c84e",
     "pack": "core-rules",
     "kind": "variant-rule",
@@ -18,6 +686,412 @@
     "data": {
       "structure": ["secondClass"]
     }
+  },
+  {
+    "id": "e3987b2d-66c3-5fc9-a208-c77d07fbe9ef",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:free-archetype",
+    "name": "Free Archetype",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core",
+        "page": 85
+      }
+    ],
+    "description": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-2",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-2"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-4",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-4"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-6",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-6"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-8",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-8"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-10",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-10"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-12",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-12"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-14",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-14"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-16",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-16"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-18",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-18"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "free-archetype-20",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:trait:archetype",
+            {
+              "lte": ["item:level", "self:level"]
+            }
+          ]
+        },
+        "prompt": "Free archetype feat",
+        "predicate": [
+          {
+            "gte": ["self:level", 20]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "free-archetype-20"
+        },
+        "predicate": [
+          {
+            "gte": ["self:level", 20]
+          }
+        ]
+      }
+    ],
+    "data": {
+      "structure": ["extraSlots"]
+    }
+  },
+  {
+    "id": "f9a5a07d-df42-57fc-bbd1-601eed4d325c",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:gradual-attribute-boosts",
+    "name": "Gradual Attribute Boosts",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {
+      "structure": ["gradualBoosts"]
+    }
+  },
+  {
+    "id": "d92b05a2-c2d4-56b0-b03e-2f96d848bed5",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:legacy-content",
+    "name": "Legacy Content",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "data": {}
+  },
+  {
+    "id": "740e30fe-b997-5430-9a5b-6eab94136a61",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:no-dedication-lock",
+    "name": "No Dedication Lock",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "pioneer-extra-rules"
+      }
+    ],
+    "description": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "self:dedication-lock:off"
+      }
+    ],
+    "data": {}
+  },
+  {
+    "id": "b2da3134-7585-5535-b150-e2fbfad7c68a",
+    "pack": "core-rules",
+    "kind": "variant-rule",
+    "slug": "variant-rule:no-encumbrance",
+    "name": "No Encumbrance",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core"
+      }
+    ],
+    "description": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "self:encumbrance:off"
+      }
+    ],
+    "data": {}
   },
   {
     "id": "a8e09e01-8dbe-5055-920b-453ebd93493d",

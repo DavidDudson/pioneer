@@ -1,24 +1,27 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentEntry, ContentId, contentId, ContentKey, EntrySlug, PackId, StaffSpells } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { matchStaffSpells, spellIndex, staffMatches } from './staff-matcher';
 
 const PACK = 'gm-core';
 const idOf = (slug: string): ContentId => ContentId.parse(contentId(PackId.parse(PACK), EntrySlug.parse(slug)));
 
-const text = (words: string, marks?: readonly string[]): object => ({
-  type: 'text',
-  text: words,
-  ...(marks === undefined ? {} : { marks }),
-});
-const item = (rank: string, spells: string): object[] => [
+const text = (words: string, marks?: ReadonlyArray<string>): JsonObject => {
+  const node = { type: 'text', text: words };
+
+  return marks === undefined ? node : { ...node, marks };
+};
+
+const item = (rank: string, spells: string): Array<JsonObject> => [
   { type: 'paragraph', content: [text(rank, ['strong']), text(` ${spells}`)] },
 ];
-const list = (...items: readonly object[][]): object => ({ type: 'list', ordered: false, items });
+
+const list = (...items: ReadonlyArray<Array<JsonObject>>): JsonObject => ({ type: 'list', ordered: false, items });
 
 /** A Game Master Core entry of `kind`; the spells' data is what a spell needs. */
-function entry(slug: string, name: string, fields: object): ContentEntry {
+function entry(slug: string, name: string, fields: JsonObject): ContentEntry {
   return ContentEntry.parse({
     id: idOf(slug),
     pack: PACK,
@@ -44,6 +47,7 @@ const SPELL_DATA = {
     damage: [],
   },
 };
+
 const spellSlug = (name: string): string =>
   `spell:${name
     .toLowerCase()
@@ -69,8 +73,8 @@ const SPELLS = [
 
 function staff(
   slug: string,
-  description: readonly object[],
-  traits: readonly string[] = ['magical', 'staff'],
+  description: ReadonlyArray<JsonObject>,
+  traits: ReadonlyArray<string> = ['magical', 'staff'],
 ): ContentEntry {
   return entry(`weapon:${slug}`, slug, {
     kind: 'weapon',
@@ -85,9 +89,10 @@ function staff(
   });
 }
 
-const idsOf = (...names: readonly string[]): readonly ContentId[] => names.map((name) => idOf(spellSlug(name)));
+const idsOf = (...names: ReadonlyArray<string>): ReadonlyArray<ContentId> => names.map((name) => idOf(spellSlug(name)));
 const index = spellIndex(SPELLS);
-const read = (...items: readonly object[][]): StaffSpells | undefined =>
+
+const read = (...items: ReadonlyArray<Array<JsonObject>>): StaffSpells | undefined =>
   matchStaffSpells(staff('test', [list(...items)]), index);
 
 describe('matchStaffSpells', () => {
@@ -164,6 +169,7 @@ describe('staffMatches', () => {
   test('matches staves with the staff trait that have no spells yet', () => {
     const fire = staff('fire', [list(item('Cantrip', 'Ignition'))]);
     const plain = staff('plain', [list(item('Cantrip', 'Ignition'))], ['magical']);
+
     const typed = ContentEntry.parse({
       ...fire,
       slug: 'weapon:typed',

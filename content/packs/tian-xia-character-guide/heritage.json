@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=396",
+        "page": 65
       }
     ],
     "description": [
@@ -57,7 +59,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=377",
+        "page": 44
       }
     ],
     "description": [
@@ -71,7 +75,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "35d4f4d7-0caf-52cc-a388-cc44b5ac0a65"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.OIW3UYrdaWLwUZCh"
     },
@@ -90,7 +99,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=412",
+        "page": 84
       }
     ],
     "description": [
@@ -191,7 +202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=413",
+        "page": 84
       }
     ],
     "description": [
@@ -270,7 +283,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=414",
+        "page": 84
       }
     ],
     "description": [
@@ -426,7 +441,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=415",
+        "page": 84
       }
     ],
     "description": [
@@ -506,7 +523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=416",
+        "page": 84
       }
     ],
     "description": [
@@ -624,7 +643,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=375",
+        "page": 42
       }
     ],
     "description": [
@@ -710,7 +731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=398",
+        "page": 66
       }
     ],
     "description": [
@@ -771,7 +794,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=407",
+        "page": 78
       }
     ],
     "description": [
@@ -849,7 +874,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=406",
+        "page": 78
       }
     ],
     "description": [
@@ -912,7 +939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=408",
+        "page": 78
       }
     ],
     "description": [
@@ -998,7 +1027,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=379",
+        "page": 46
       }
     ],
     "description": [
@@ -1047,7 +1078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=370",
+        "page": 34
       }
     ],
     "description": [
@@ -1076,6 +1109,22 @@
         "type": "circumstance",
         "value": 1,
         "predicate": ["item:trait:illusion"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:figment"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:figment"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goblin",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1096,7 +1145,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=397",
+        "page": 66
       }
     ],
     "description": [
@@ -1146,7 +1197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=391",
+        "page": 60
       }
     ],
     "description": [
@@ -1192,7 +1245,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=380",
+        "page": 46
       }
     ],
     "description": [
@@ -1228,6 +1283,22 @@
         "key": "Proficiency",
         "selector": "skill:performance",
         "rank": "trained"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:sprite",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -1246,7 +1317,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=392",
+        "page": 60
       }
     ],
     "description": [
@@ -1279,7 +1352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=386",
+        "page": 54
       }
     ],
     "description": [
@@ -1335,7 +1410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=373",
+        "page": 40
       }
     ],
     "description": [
@@ -1397,7 +1474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=371",
+        "page": 36
       }
     ],
     "description": [
@@ -1444,7 +1523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=381",
+        "page": 46
       }
     ],
     "description": [
@@ -1510,7 +1591,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=372",
+        "page": 38
       }
     ],
     "description": [
@@ -1616,7 +1699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=382",
+        "page": 46
       }
     ],
     "description": [
@@ -1658,7 +1743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=378",
+        "page": 44
       }
     ],
     "description": [
@@ -1716,7 +1803,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=374",
+        "page": 40
       }
     ],
     "description": [
@@ -1749,7 +1838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=387",
+        "page": 54
       }
     ],
     "description": [
@@ -1788,7 +1879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=393",
+        "page": 60
       }
     ],
     "description": [
@@ -1841,7 +1934,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=388",
+        "page": 55
       }
     ],
     "description": [
@@ -1874,7 +1969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=384",
+        "page": 50
       }
     ],
     "description": [
@@ -1927,7 +2024,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=376",
+        "page": 42
       }
     ],
     "description": [
@@ -1969,7 +2068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=411",
+        "page": 78
       }
     ],
     "description": [
@@ -2037,7 +2138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=409",
+        "page": 78
       }
     ],
     "description": [
@@ -2095,7 +2198,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=410",
+        "page": 78
       }
     ],
     "description": [
@@ -2145,7 +2250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=389",
+        "page": 55
       }
     ],
     "description": [
@@ -2191,7 +2298,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=401",
+        "page": 72
       }
     ],
     "description": [
@@ -2255,7 +2364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=402",
+        "page": 72
       }
     ],
     "description": [
@@ -2288,7 +2399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=403",
+        "page": 72
       }
     ],
     "description": [
@@ -2329,7 +2442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=404",
+        "page": 72
       }
     ],
     "description": [
@@ -2370,7 +2485,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=405",
+        "page": 72
       }
     ],
     "description": [
@@ -2410,7 +2527,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=385",
+        "page": 51
       }
     ],
     "description": [
@@ -2435,7 +2554,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.Cmj0pI0GPHl7kBUB"
     },
-    "data": {}
+    "data": {
+      "ancestry": "720b0d85-39b7-5eb2-827d-b67d802e5707"
+    }
   },
   {
     "id": "44f35c8d-fd2a-5f8f-992b-3747503aa4ed",
@@ -2448,7 +2569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=399",
+        "page": 66
       }
     ],
     "description": [
@@ -2478,7 +2601,29 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "steadfast-tanuki",
+        "choices": [
+          {
+            "value": "de5b72dd-71e6-5843-9466-6c67c79ce5bd",
+            "label": "Everyday Form"
+          },
+          {
+            "value": "d0141c9e-f704-582c-8496-63331e5f383d",
+            "label": "Teakettle Form"
+          }
+        ],
+        "prompt": "Select a feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "steadfast-tanuki"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.5gqcEsJ4gkE6W5jj"
     },
@@ -2497,7 +2642,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=383",
+        "page": 48
       }
     ],
     "description": [
@@ -2560,7 +2707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=400",
+        "page": 66
       }
     ],
     "description": [
@@ -2587,6 +2736,30 @@
         "key": "Resistance",
         "type": ["poison"],
         "value": "max(1, floor(@level / 2))"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:consumable",
+          {
+            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can eat and drink things when you're sickened."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:sickened"],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -2607,7 +2780,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=394",
+        "page": 60
       }
     ],
     "description": [
@@ -2677,7 +2852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=395",
+        "page": 60
       }
     ],
     "description": [
@@ -2738,7 +2915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "tian-xia-character-guide"
+        "book": "tian-xia-character-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=390",
+        "page": 55
       }
     ],
     "description": [

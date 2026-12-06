@@ -7,6 +7,7 @@ import { FormulaMessage } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 
 import { damageTargetOf } from './damage-target';
@@ -23,7 +24,9 @@ const inputs = StatisticInputsJson.parse({
   attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
   ranks: {},
 });
+
 const content = { definitions: [], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
+
 /** Raging, so `self:effect:rage` holds and `self:effect:fly` does not; `terrain:*` is unknown on the sheet. */
 const facts = new PredicateFacts([RollOption.parse('self:effect:rage')], CORE_NAMESPACES);
 
@@ -32,23 +35,25 @@ const FLYING = ['self:effect:fly'];
 const IN_FOREST = ['terrain:forest'];
 const DEFENCE_MAX = 32_767;
 
-function defences(rules: readonly RuleInPlay[]): Defences {
+function defences(rules: ReadonlyArray<RuleInPlay>): Defences {
   return deriveDefences(content, inputs, { rules, facts });
 }
 
-function resistance(type: readonly string[], value: number | string, fields: object = {}): object {
+function resistance(type: ReadonlyArray<string>, value: number | string, fields: JsonObject = {}): RuleJson {
   return { key: 'Resistance', type, value, ...fields };
 }
 
-function weakness(type: readonly string[], value: number | string, fields: object = {}): object {
+function weakness(type: ReadonlyArray<string>, value: number | string, fields: JsonObject = {}): RuleJson {
   return { key: 'Weakness', type, value, ...fields };
 }
 
-function roll(text: string, faces: readonly number[]): RollResult {
+function roll(text: string, faces: ReadonlyArray<number>): RollResult {
   const outcome = parseDiceExpression(DiceExpressionText.parse(text));
+
   if (!outcome.ok) {
     throw new Error(outcome.error.key);
   }
+
   return rollDice(outcome.expression, scriptedRandom(faces.map((face) => DieFace.parse(face))));
 }
 
@@ -60,7 +65,7 @@ interface LineSummary {
   readonly kind: string;
 }
 
-function summaries(lines: readonly AdjustmentLine[]): readonly LineSummary[] {
+function summaries(lines: ReadonlyArray<AdjustmentLine>): ReadonlyArray<LineSummary> {
   return lines.map(({ id, type, value, status }) => ({ id, type, value, kind: status.kind }));
 }
 
@@ -71,12 +76,14 @@ function byId(left: LineSummary, right: LineSummary): number {
 describe('deriveDefences', () => {
   test('an Immunity gives one immunity per type, with its origin and label', () => {
     const rule = inPlay({ key: 'Immunity', type: ['sleep', 'fire'] }, 'dragon-blood');
+
     const shared = {
       id: ruleIdOf(rule),
       label: { entry: rule.origin.entry },
       origin: rule.origin,
       status: { kind: DefenceStatusKind.Applied },
     };
+
     const { immunities }: { readonly immunities: unknown } = defences([rule]);
     expect(immunities).toStrictEqual([
       { ...shared, type: 'fire' },
@@ -86,9 +93,11 @@ describe('deriveDefences', () => {
 
   test('a Weakness gives a line per type or group, with its value', () => {
     const rule = inPlay(weakness(['cold', 'physical'], 5, { display: { label: 'Fire heart' } }), 'fire-heart');
+
     const { weaknesses, resistances }: { readonly weaknesses: unknown; readonly resistances: unknown } = defences([
       rule,
     ]);
+
     expect(resistances).toStrictEqual([]);
     expect(weaknesses).toStrictEqual(
       ['cold', 'physical'].map((type) => ({
@@ -108,6 +117,7 @@ describe('deriveDefences', () => {
       inPlay(resistance(['fire'], '@level'), 'by-level'),
       inPlay(resistance(['cold'], 'floor(@item.level / 2)'), 'by-item', { itemLevel: 6 }),
     ]);
+
     const values: unknown = resistances.map(({ type, value }) => ({ type, value }));
     expect(values).toStrictEqual([
       { type: 'cold', value: 3 },
@@ -121,6 +131,7 @@ describe('deriveDefences', () => {
       inPlay({ key: 'Immunity', type: ['grabbed'], predicate: FLYING }, 'flight'),
       inPlay(resistance(['cold'], 5, { predicate: IN_FOREST }), 'forest-ward'),
     ]);
+
     const immune: unknown = immunities.map(({ type, status }) => ({ type, kind: status.kind }));
     expect(immune).toStrictEqual([{ type: 'fear', kind: DefenceStatusKind.Applied }]);
     const resistant: unknown = resistances;
@@ -153,6 +164,7 @@ describe('deriveDefences', () => {
     const { resistances }: { readonly resistances: unknown } = defences([
       inPlay(resistance(['cold'], '@stat.ac', { predicate: IN_FOREST }), 'forest-ac'),
     ]);
+
     expect(resistances).toMatchObject([{ status: { kind: DefenceStatusKind.Failed, when: IN_FOREST } }]);
   });
 
@@ -171,6 +183,7 @@ describe('deriveDefences', () => {
     const { resistances }: { readonly resistances: unknown } = defences([
       inPlay(resistance(['fire'], '@level * 10000'), 'huge'),
     ]);
+
     expect(resistances).toMatchObject([
       {
         value: undefined,
@@ -190,11 +203,13 @@ describe('deriveDefences', () => {
     const forest = inPlay(resistance(['fire'], 15, { predicate: IN_FOREST }), 'forest');
     const energy = inPlay(resistance(['energy'], 3), 'energy');
     const { resistances } = defences([low, high, forest, energy]);
+
     const fire = [
       { id: ruleIdOf(low), type: 'fire', value: 5, kind: DefenceStatusKind.Superseded },
       { id: ruleIdOf(high), type: 'fire', value: 10, kind: DefenceStatusKind.Applied },
       { id: ruleIdOf(forest), type: 'fire', value: 15, kind: DefenceStatusKind.Conditional },
     ].toSorted(byId);
+
     expect(summaries(resistances)).toStrictEqual([
       { id: ruleIdOf(energy), type: 'energy', value: 3, kind: DefenceStatusKind.Applied },
       ...fire,
@@ -224,6 +239,7 @@ describe('deriveDefences', () => {
 describe('damageTargetOf', () => {
   const forestImmunity = inPlay({ key: 'Immunity', type: ['poison'], predicate: IN_FOREST }, 'forest-immune');
   const forestWeakness = inPlay(weakness(['cold'], 2, { predicate: IN_FOREST }), 'forest-weakness');
+
   const rules = [
     inPlay({ key: 'Immunity', type: ['fire', 'fear'] }, 'immune'),
     inPlay({ key: 'Immunity', type: ['fire'] }, 'immune-again'),
@@ -255,6 +271,19 @@ describe('damageTargetOf', () => {
     expect(target).toMatchObject({
       immunities: ['fear', 'fire', 'poison'],
       weaknesses: [{ type: 'cold', value: 2 }],
+    });
+  });
+
+  test('a weakness or resistance can name a material, which the damage pipeline takes as is', () => {
+    const materials = [
+      inPlay(weakness(['silver'], 5), 'silver-weakness'),
+      inPlay(resistance(['ghost-touch'], 2), 'ghost'),
+    ];
+
+    const target: unknown = damageTargetOf(defences(materials));
+    expect(target).toMatchObject({
+      weaknesses: [{ type: 'silver', value: 5 }],
+      resistances: [{ type: 'ghost-touch', value: 2 }],
     });
   });
 

@@ -11,9 +11,6 @@
     },
     "build": {
       "executor": "nx:run-commands",
-      "cache": true,
-      "inputs": ["production", "^production"],
-      "outputs": ["{workspaceRoot}/dist/apps/api"],
       "options": {
         "command": "bun build apps/api/src/main.ts --compile --minify --sourcemap --target={args.target} --outfile dist/apps/api/pioneer-api",
         "target": "bun"
@@ -34,16 +31,47 @@
       "command": "bun apps/api/src/main.ts migrate"
     },
     "verify-dev-free": {
-      "dependsOn": ["build"],
-      "cache": true,
-      "inputs": [
-        "production",
-        "^production",
-        "{workspaceRoot}/tools/check-dev-free.ts",
-        "{workspaceRoot}/tools/dev-markers.ts",
-        "{workspaceRoot}/libs/identity/dev-users/src/**/*"
-      ],
       "command": "bun tools/check-dev-free.ts dist/apps/api"
+    },
+    "test": {
+      "configurations": {
+        "rest": {
+          "command": "bun test apps/api --path-ignore-patterns='**/generate-character.test.ts' --path-ignore-patterns='**/generate-gear.test.ts' --path-ignore-patterns='**/generate-locks.test.ts' --path-ignore-patterns='**/generate-spells.test.ts' --path-ignore-patterns='**/generate-theme.test.ts' --path-ignore-patterns='**/generate-weapon-theme.test.ts' --path-ignore-patterns='**/level-20-builds.test.ts' --path-ignore-patterns='**/pathbuilder-golden.test.ts' --path-ignore-patterns='**/binary.db.test.ts'"
+        },
+        "generation": {
+          "command": "bun test apps/api/src/generate-gear.test.ts apps/api/src/generate-locks.test.ts apps/api/src/level-20-builds.test.ts apps/api/src/pathbuilder-golden.test.ts"
+        },
+        "generate-themes": {
+          "command": "bun test apps/api/src/generate-theme.test.ts apps/api/src/generate-weapon-theme.test.ts"
+        },
+        "generate-spells-1": {
+          "command": "bun test apps/api/src/generate-spells.test.ts --test-name-pattern 'Bard|Cleric'"
+        },
+        "generate-spells-2": {
+          "command": "bun test apps/api/src/generate-spells.test.ts --test-name-pattern 'Druid|Sorcerer'"
+        },
+        "generate-spells-3": {
+          "command": "bun test apps/api/src/generate-spells.test.ts --test-name-pattern 'Wizard|any seed'"
+        },
+        "generate-spells-4": {
+          "command": "bun test apps/api/src/generate-spells.test.ts --test-name-pattern 'Alchemist|Barbarian|Champion|Fighter|Monk|Ranger|Rogue'"
+        },
+        "binary": {
+          "command": "bun test apps/api/src/binary.db.test.ts"
+        },
+        "generate-1": {
+          "command": "bun test apps/api/src/generate-character.test.ts --test-name-pattern 'the same seed gives|Alchemist|Barbarian|Bard'"
+        },
+        "generate-2": {
+          "command": "bun test apps/api/src/generate-character.test.ts --test-name-pattern 'Champion|Cleric|Druid|Fighter'"
+        },
+        "generate-3": {
+          "command": "bun test apps/api/src/generate-character.test.ts --test-name-pattern 'Monk|Ranger|Rogue'"
+        },
+        "generate-4": {
+          "command": "bun test apps/api/src/generate-character.test.ts --test-name-pattern 'any seed, class|Sorcerer|Wizard'"
+        }
+      }
     }
   }
 }

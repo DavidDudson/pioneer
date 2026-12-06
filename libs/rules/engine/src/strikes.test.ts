@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { applyDamage, DiceExpressionText, DieFace, parseDiceExpression, rollDice } from '@pioneer/rules/dice';
+import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { Selector, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
+import { DamageAdjustment, Selector, Slug, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { deriveStatistics } from './derive-statistics';
 import { StatisticInputsJson } from './statistic-inputs';
@@ -37,12 +40,14 @@ const LONGSWORD = {
   traits: [],
   damage: { dice: 1, die: 'd8', damageType: 'slashing' },
 };
+
 const DAGGER = {
   slug: 'dagger',
   category: 'simple',
   traits: ['agile', 'finesse', 'thrown-10'],
   damage: { dice: 1, die: 'd4', damageType: 'piercing' },
 };
+
 const SHORTBOW = {
   slug: 'shortbow',
   category: 'martial',
@@ -50,6 +55,7 @@ const SHORTBOW = {
   range: 60,
   damage: { dice: 1, die: 'd6', damageType: 'piercing' },
 };
+
 const JEZAIL = {
   slug: 'jezail',
   category: 'martial',
@@ -57,6 +63,7 @@ const JEZAIL = {
   range: 30,
   damage: { dice: 1, die: 'd6', damageType: 'bludgeoning' },
 };
+
 const BLOWGUN = {
   slug: 'blowgun',
   category: 'simple',
@@ -64,6 +71,7 @@ const BLOWGUN = {
   range: 20,
   damage: { dice: 1, damageType: 'piercing' },
 };
+
 const ALCHEMISTS_FIRE = {
   slug: 'alchemists-fire',
   category: 'simple',
@@ -73,6 +81,7 @@ const ALCHEMISTS_FIRE = {
   quantity: 3,
   damage: { dice: 1, die: 'd8', damageType: 'fire', persistent: { formula: '1', damageType: 'fire' } },
 };
+
 const GLUE_BOMB = {
   slug: 'glue-bomb',
   category: 'simple',
@@ -81,17 +90,34 @@ const GLUE_BOMB = {
   damage: { dice: 0, damageType: 'bludgeoning' },
 };
 
+/** What item alterations and adjustments made of a weapon: its materials and property runes. */
+interface Made {
+  readonly materials?: ReadonlyArray<Slug>;
+  readonly propertyRunes?: ReadonlyArray<Slug>;
+}
+
+/** `weapon` as item alterations and adjustments made it. */
+function madeOf<Weapon extends object>(weapon: Weapon, made: Made): Weapon & Made {
+  return { ...weapon, ...made };
+}
+
 /** Strikes for `weapons` of a level 1 character with Strength `strength` and Dexterity 3. */
-function strikesOf(weapons: readonly object[], strength = 4): readonly Strike[] {
+function strikesOf(weapons: ReadonlyArray<JsonObject>, strength = 4, made: Made = {}): ReadonlyArray<Strike> {
   const inputs = StatisticInputsJson.parse({
     level: 1,
     attributes: { str: strength, dex: 3, con: 0, int: 0, wis: 0, cha: 0 },
     ranks: { 'attack:martial': 'trained', 'attack:simple': 'trained' },
+    // SAFETY: the weapon is a test weapon with a slug; wielded() only needs that to build its inputs.
     weapons: weapons.map((weapon) => wielded(weapon as { slug: string })),
   });
+
   const content = { definitions: DEFINITIONS, proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
   const results = deriveStatistics(content, inputs, { rules: [], facts: new PredicateFacts([], CORE_NAMESPACES) });
-  return deriveStrikes(inputs.weapons ?? [], results);
+
+  return deriveStrikes(
+    (inputs.weapons ?? []).map((weapon) => madeOf(weapon, made)),
+    results,
+  );
 }
 
 /** A branded number as the plain one a test compares. */
@@ -101,6 +127,7 @@ function plain(value: number | undefined): number | undefined {
 
 function bonusOf(strike: Strike | undefined): number | undefined {
   const bonus = strike?.damage?.bonus;
+
   return bonus?.ok === true ? bonus.total : undefined;
 }
 
@@ -123,6 +150,7 @@ describe('Strike damage', () => {
       { ...LONGSWORD, slug: 'greater', striking: 2 },
       { ...BLOWGUN, striking: 1 },
     ]);
+
     expect(strikes.map(({ damage }) => plain(damage?.dice))).toStrictEqual([2, 3, 1]);
     expect(strikes[2]?.damage?.die).toBeUndefined();
   });
@@ -163,5 +191,50 @@ describe('the multiple attack penalty', () => {
     const [sword, dagger] = strikesOf([LONGSWORD, DAGGER]);
     expect([sword?.map.second, sword?.map.third].map((penalty) => plain(penalty))).toStrictEqual([-5, -10]);
     expect([dagger?.map.second, dagger?.map.third].map((penalty) => plain(penalty))).toStrictEqual([-4, -8]);
+  });
+});
+
+const WEREWOLF = {
+  weaknesses: [],
+  resistances: [DamageAdjustment.parse({ type: 'physical', value: 5, exceptions: ['silver'] })],
+  immunities: [],
+};
+
+/** The materials and runes a longsword made as `made` deals damage as, as plain text. */
+function countsOf(made: Made): ReadonlyArray<string> {
+  return (strikesOf([LONGSWORD], 4, made)[0]?.damage?.counts ?? []).map(String);
+}
+
+/** The damage a Strike of `weapon` does to the werewolf on a roll of 7. */
+function takenBy(weapon: JsonObject, made: Made = {}): number | undefined {
+  const [strike] = strikesOf([weapon], 4, made);
+  const outcome = parseDiceExpression(DiceExpressionText.parse('1d8[slashing]'));
+
+  if (!outcome.ok || strike?.damage === undefined) {
+    return undefined;
+  }
+
+  const rolled = rollDice(outcome.expression, scriptedRandom([DieFace.parse(7)]));
+
+  return applyDamage(rolled, WEREWOLF, { critical: false, counts: strike.damage.counts }).taken;
+}
+
+describe('Strike damage counts', () => {
+  test('a plain weapon counts as nothing, so a resistance to physical damage applies', () => {
+    expect(countsOf({})).toEqual([]);
+    expect(takenBy(LONGSWORD)).toBe(2);
+  });
+
+  test('a silver weapon counts as silver, and a resistance that excepts silver does not apply', () => {
+    const silver = { materials: [Slug.parse('silver')] };
+
+    expect(countsOf(silver)).toEqual(['silver']);
+    expect(takenBy(LONGSWORD, silver)).toBe(7);
+  });
+
+  test('a weapon counts as its property runes too', () => {
+    const ghostly = { materials: [Slug.parse('cold-iron')], propertyRunes: [Slug.parse('ghost-touch')] };
+
+    expect(countsOf(ghostly)).toEqual(['cold-iron', 'ghost-touch']);
   });
 });

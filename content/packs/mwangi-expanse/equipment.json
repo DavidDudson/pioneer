@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=956"
       }
     ],
     "description": [
@@ -169,7 +171,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=957"
       }
     ],
     "description": [
@@ -259,7 +263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 230,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=958"
       }
     ],
     "description": [

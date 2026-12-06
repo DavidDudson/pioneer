@@ -1,23 +1,27 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentLicense, ContentPack, ContentRegistry } from '@pioneer/rules/sdk';
 import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { array, assert, constantFrom, option, property } from 'fast-check';
 
 import type { CharacterDocument } from './character-document';
 import { SlotInvalidMessage, SlotStatus } from './character-slot';
+import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
-import { featSlots, PrerequisiteStatus } from './feat-slots';
+import type { DedicationWait } from './dedication-lock';
+import { featSlots } from './feat-slots';
 import type { FeatOption } from './feat-slots';
+import { PrerequisiteStatus } from './prerequisite-status';
 import { slotContent, slotRefusal } from './slot-offer';
+import type { SlotRefusal } from './slot-refusals';
 import {
   CharacterBuilder,
   DEDICATION_CLASS,
   DEDICATION_FIXTURES,
-  dedicationSlot,
   dedicationArchetypeId,
   dedicationFixtureId,
+  dedicationSlot,
   skillFixtures,
 } from './testing';
 import type { DedicationFixture } from './testing';
@@ -25,8 +29,11 @@ import type { DedicationFixture } from './testing';
 const idOf = dedicationFixtureId;
 
 const registry = new ContentRegistry();
+
 registry.register(skillFixtures());
+
 registry.register(DEDICATION_FIXTURES);
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 function character(level = 6): CharacterBuilder {
@@ -34,24 +41,27 @@ function character(level = 6): CharacterBuilder {
 }
 
 /** A character with each feat picked in the slot of the level of its position: the first at 1st level, and so on. */
-function taking(...feats: readonly DedicationFixture[]): CharacterBuilder {
+function taking(...feats: ReadonlyArray<DedicationFixture>): CharacterBuilder {
   let builder = character();
+
   for (const [index, feat] of feats.entries()) {
     builder = builder.picking(dedicationSlot(index + 1), idOf(feat));
   }
+
   return builder;
 }
 
-function slotOf(builder: CharacterBuilder, slot: SlotKey): unknown {
+function slotOf(builder: CharacterBuilder, slot: SlotKey): CharacterSlot | undefined {
   return characterSlots(builder.build().document, content).find((each) => each.key === slot);
 }
 
-function optionOf(builder: CharacterBuilder, slot: SlotKey, feat: DedicationFixture): unknown {
+function optionOf(builder: CharacterBuilder, slot: SlotKey, feat: DedicationFixture): DedicationWait | undefined {
   const read = featSlots(builder.build().document, content).find((each) => each.key === slot);
+
   return read?.options.find((each) => each.value === idOf(feat))?.locked;
 }
 
-function refusal(builder: CharacterBuilder, slot: SlotKey, feat: DedicationFixture): unknown {
+function refusal(builder: CharacterBuilder, slot: SlotKey, feat: DedicationFixture): SlotRefusal | undefined {
   return slotRefusal(builder.build().document, content, { slot, selection: ChoiceValue.parse(idOf(feat)) });
 }
 
@@ -118,6 +128,7 @@ describe('the dedication lock on feat slot offers', () => {
     const planned = character()
       .picking(dedicationSlot(2), idOf('medic-dedication'))
       .picking(dedicationSlot(1), idOf('medic-basic'));
+
     expect(optionOf(planned, dedicationSlot(3), 'sentinel-dedication')).toMatchObject({ needed: 1 });
     expect(optionOf(planned, dedicationSlot(1), 'sentinel-dedication')).toBeUndefined();
   });
@@ -155,6 +166,7 @@ describe('a taken dedication whose lock does not hold', () => {
       dedicationSlot(3),
       idOf('power-attack'),
     );
+
     expect(slotOf(builder, dedicationSlot(4))).toMatchObject({
       status: SlotStatus.Invalid,
       reason: { key: SlotInvalidMessage.DedicationLocked },
@@ -166,14 +178,56 @@ describe('a taken dedication whose lock does not hold', () => {
       dedicationSlot(6),
       idOf('sentinel-dedication'),
     );
+
     const slot = dedicationSlot(6);
     expect(slotOf(planned, slot)).toMatchObject({ status: SlotStatus.Filled });
+
     const early = character(1)
       .picking(dedicationSlot(1), idOf('medic-dedication'))
       .picking(dedicationSlot(2), idOf('medic-basic'))
       .picking(dedicationSlot(3), idOf('medic-advanced'))
       .picking(slot, idOf('sentinel-dedication'));
+
     expect(slotOf(early, slot)).toMatchObject({ status: SlotStatus.Planned });
+  });
+});
+
+const noLockPack = ContentPack.define({
+  manifest: { id: 'no-lock', title: 'No lock', publisher: 'Pioneer', license: ContentLicense.Homebrew },
+  ancestries: [],
+  creatures: [],
+  variantRules: [
+    {
+      slug: 'variant-rule:no-dedication-lock',
+      name: 'No Dedication Lock',
+      sources: [{ kind: 'book', book: 'player-core' }],
+      rules: [{ key: 'RollOption', option: 'self:dedication-lock:off' }],
+    },
+  ],
+});
+
+const unlockedRegistry = new ContentRegistry();
+
+unlockedRegistry.register(skillFixtures());
+
+unlockedRegistry.register(DEDICATION_FIXTURES);
+
+unlockedRegistry.register(noLockPack);
+
+const unlocked = { ...slotContent(unlockedRegistry, unlockedRegistry.variantRules()), namespaces: CORE_NAMESPACES };
+
+describe('the No Dedication Lock variant', () => {
+  test('lifts the lock: another dedication is offered unlocked and taken at once', () => {
+    const { document } = taking('medic-dedication', 'sentinel-dedication').build();
+    const read = featSlots(document, unlocked).find((each) => each.key === dedicationSlot(2));
+    expect(read?.options.find((each) => each.value === idOf('sentinel-dedication'))?.locked).toBeUndefined();
+    const slot = characterSlots(document, unlocked).find((each) => each.key === dedicationSlot(2));
+    expect(slot).toMatchObject({ status: SlotStatus.Filled });
+  });
+
+  test('leaves the lock on without it', () => {
+    const slot = slotOf(taking('medic-dedication', 'sentinel-dedication'), dedicationSlot(2));
+    expect(slot).toMatchObject({ status: SlotStatus.Invalid });
   });
 });
 
@@ -196,7 +250,7 @@ describe('slotRefusal for a locked dedication', () => {
   });
 });
 
-const FEATS: readonly DedicationFixture[] = [
+const FEATS: ReadonlyArray<DedicationFixture> = [
   'medic-dedication',
   'medic-basic',
   'medic-advanced',
@@ -206,18 +260,21 @@ const FEATS: readonly DedicationFixture[] = [
   'scout-basic',
   'power-attack',
 ];
+
 const featPick = option(constantFrom(...FEATS), { nil: undefined });
 const SLOT_PICKS = 6;
 const picks = array(featPick, { minLength: SLOT_PICKS, maxLength: SLOT_PICKS });
 
 /** The character with each feat that is picked in the slot of its position. */
-function withPicks(chosen: readonly (DedicationFixture | undefined)[]): CharacterDocument {
+function withPicks(chosen: ReadonlyArray<DedicationFixture | undefined>): CharacterDocument {
   let builder = character();
+
   for (const [index, feat] of chosen.entries()) {
     if (feat !== undefined) {
       builder = builder.picking(dedicationSlot(index + 1), idOf(feat));
     }
   }
+
   return builder.build().document;
 }
 
@@ -236,6 +293,7 @@ describe('the dedication lock, over any picks', () => {
     assert(
       property(picks, (chosen) => {
         const document = withPicks(chosen);
+
         for (const slot of featSlots(document, content)) {
           for (const offered of slot.options) {
             expect(refused(document, slot.key, offered.value)).toBe(isBlocked(offered));

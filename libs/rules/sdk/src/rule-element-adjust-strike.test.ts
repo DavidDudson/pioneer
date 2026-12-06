@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { RuleElement } from './rule-element';
 
-const valid: object[] = [
+const valid: Array<object> = [
   { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'holy' },
   { key: 'AdjustStrike', property: 'traits', mode: 'remove', value: 'thrown-10', strikes: ['item:ranged'] },
   { key: 'AdjustStrike', property: 'materials', mode: 'add', value: 'silver', strikes: ['item:slug:longsword'] },
@@ -35,8 +35,41 @@ describe('AdjustStrike', () => {
   });
 
   test('an unknown property is rejected', () => {
-    expect(RuleElement.safeParse({ key: 'AdjustStrike', property: 'reach', mode: 'add', value: 5 }).success).toBe(
+    expect(RuleElement.safeParse({ key: 'AdjustStrike', property: 'speed', mode: 'add', value: 5 }).success).toBe(
       false,
     );
+  });
+});
+
+describe('CriticalSpecialization', () => {
+  test.each([{ key: 'CriticalSpecialization' }, { key: 'CriticalSpecialization', predicate: ['item:group:sword'] }])(
+    'parses %j',
+    (element) => {
+      expect(RuleElement.safeParse(element).success).toBe(true);
+    },
+  );
+
+  test('has no other fields', () => {
+    expect(RuleElement.safeParse({ key: 'CriticalSpecialization', unknown: true }).success).toBe(false);
+  });
+});
+
+describe('AdjustStrike etched', () => {
+  test('parses on every property', () => {
+    const base = { key: 'AdjustStrike', etched: true };
+
+    const elements = [
+      { ...base, property: 'traits', mode: 'add', value: 'returning' },
+      { ...base, property: 'property-runes', mode: 'add', value: 'ghost-touch' },
+      { ...base, property: 'range-increment', mode: 'add', value: 10 },
+    ];
+
+    expect(elements.map((element) => RuleElement.safeParse(element).success)).toEqual([true, true, true]);
+  });
+
+  test('is only ever true', () => {
+    const element = { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'returning', etched: false };
+
+    expect(RuleElement.safeParse(element).success).toBe(false);
   });
 });

@@ -1,0 +1,21 @@
+<fr-rail hiddenNarrow [label]="'character.sheet.panels.label' | transloco">
+  @defer (on idle) {
+    <fr-stack>
+      <pio-sheet-resources pool="hero-points" />
+
+      @for (entry of panels; track entry.panel) {
+        <fr-disclosure [variant]="bordered" [open]="true">
+          <fr-text frDisclosureSummary>{{ entry.headingKey | transloco }}</fr-text>
+          <pio-sheet-panel [panel]="entry.panel" />
+        </fr-disclosure>
+      }
+    </fr-stack>
+  } @placeholder {
+    <fr-stack>
+      <fr-skeleton kind="block" width="full" />
+      @for (entry of panels; track entry.panel) {
+        <fr-skeleton kind="block" width="full" />
+      }
+    </fr-stack>
+  }
+</fr-rail>

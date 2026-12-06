@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentText, Predicate, RollOption } from '@pioneer/rules/sdk';
+import type { JsonValue } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, predicateJson, rollOptionText } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
@@ -11,17 +12,17 @@ import { formatSummary, ListStyle } from './format';
 import type { SummaryFormat } from './format';
 import messages from './i18n/en.json';
 import { PredicateMessage } from './messages';
-import { Negated, SummaryKind, summarisePredicate } from './summary';
+import { Negated, summarisePredicate, SummaryKind } from './summary';
 import type { PredicateSummary } from './summary';
 
-function facts(...options: readonly string[]): PredicateFacts {
+function facts(...options: ReadonlyArray<string>): PredicateFacts {
   return new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
 }
 
-function summary(predicate: unknown, given = facts()): PredicateSummary | undefined {
+function summary(predicate: JsonValue, given = facts()): PredicateSummary | undefined {
   return summarisePredicate(Predicate.parse(predicate), given);
 }
 
@@ -35,31 +36,37 @@ const DEBUG_FORMAT: SummaryFormat = {
     const name = descriptor.key.slice(descriptor.key.lastIndexOf('.') + 1);
     const negated = params['negated'] === 'yes' ? '!' : '';
     const subject = params['slug'] ?? params['list'] ?? `${params['option']}${params['value'] ?? ''}`;
+
     return `${name}${negated}(${subject})`;
   },
-  list: (items: readonly string[], style: ListStyle): string =>
+  list: (items: ReadonlyArray<string>, style: ListStyle): string =>
     `[${items.join(style === ListStyle.Conjunction ? ' & ' : ' | ')}]`,
 };
 
 /** The summary as `DEBUG_FORMAT` text; empty when there is none. */
-function formatted(predicate: unknown, given = facts()): string {
+function formatted(predicate: JsonValue, given = facts()): string {
   const result = summary(predicate, given);
+
   return result === undefined ? '' : formatSummary(result, DEBUG_FORMAT);
 }
 
 /** Every message key formatting the summary asks for, wrappers included. */
-function keysUsed(result: PredicateSummary | undefined): readonly string[] {
-  const keys: string[] = [];
+function keysUsed(result: PredicateSummary | undefined): ReadonlyArray<string> {
+  const keys: Array<string> = [];
+
   const recording: SummaryFormat = {
     message: (descriptor: MessageDescriptor): string => {
       keys.push(descriptor.key);
+
       return descriptor.key;
     },
-    list: (items: readonly string[]): string => items.join(','),
+    list: (items: ReadonlyArray<string>): string => items.join(','),
   };
+
   if (result !== undefined) {
     formatSummary(result, recording);
   }
+
   return keys;
 }
 
@@ -144,6 +151,7 @@ describe('summarisePredicate', () => {
     );
   });
 });
+
 describe('en vocabulary', () => {
   const texts = Object.values(messages.predicate.summary);
 

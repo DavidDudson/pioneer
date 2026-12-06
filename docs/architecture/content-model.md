@@ -44,8 +44,8 @@ turns them into the definitions it holds today and wraps each in `PackEntry`.
 | Build      | `ancestry`, `ancestry-feature`, `heritage`, `background`, `class`, `class-feature`, `feat`, `archetype`, `deity` |
 | Magic      | `spell` (incl. focus spells and cantrips), `ritual`, `spellcasting-tradition`                                    |
 | Equipment  | `weapon`, `armor`, `shield`, `equipment`, `consumable`, `rune`, `treasure`, `kit`                                |
-| Play       | `effect` (spell and feat effects, GM effects)                                                                    |
-| Bestiary   | `creature`, `hazard` (later milestone)                                                                           |
+| Play       | `effect` (spell and feat effects, GM effects), `environment` (underwater, darkness, extreme cold)                |
+| Bestiary   | `creature` (see [Creatures](#creatures)), `hazard` (later milestone)                                             |
 
 Class progression (features by level, feat slots, skill increases, boosts) is data on the `class` entry, expressed
 as `GrantItem` and slot-granting rule elements keyed by level, and its skill increase levels. The builder's feat and
@@ -61,15 +61,15 @@ Each kind's `data` follows what Foundry pf2e stores for it, in Pioneer's words. 
 in its `rules`, not repeated in `data`; a condition's `implies` is the one exception, below. Schemas live in
 `libs/rules/sdk`, registered in `kind-data.ts`.
 
-| Kind           | `data`                                                                                                                                                                                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `condition`    | `valued`; `group?`, Foundry's sheet grouping, which says nothing about stacking; `overrides`; `implies`; `recovery?`                                                                                                                                          |
-| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                            |
-| `damage-type`  | none yet; a type's group stays in `DAMAGE_GROUP_TYPES`, as Foundry keeps it in code                                                                                                                                                                           |
-| `sense`        | `acuity?`, the acuity the sense always has; `unlimitedRange?` (darkvision)                                                                                                                                                                                    |
-| `trait`        | `appliesTo`: each kind that carries it once, from the Foundry trait list it sits in                                                                                                                                                                           |
-| `language`     | none yet; rarity is the envelope's                                                                                                                                                                                                                            |
-| `variant-rule` | `structure?`, the structural changes it needs beyond `rules` (`extraSlots`, `secondClass` for Dual Class); `limits?`, the table limits it changes ([ADR-0064](../adr/0064-rule-limits-are-table-data.md)); `rules` apply to every character it is enabled for |
+| Kind           | `data`                                                                                                                                                                                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `condition`    | `valued`; `group?`, Foundry's sheet grouping, which says nothing about stacking; `overrides`; `implies`; `recovery?`                                                                                                                                                             |
+| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `familiarAbility?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                           |
+| `damage-type`  | none yet; a type's group stays in `DAMAGE_GROUP_TYPES`, as Foundry keeps it in code                                                                                                                                                                                              |
+| `sense`        | `acuity?`, the acuity the sense always has; `unlimitedRange?` (darkvision)                                                                                                                                                                                                       |
+| `trait`        | `appliesTo`: each kind that carries it once, from the Foundry trait list it sits in                                                                                                                                                                                              |
+| `language`     | none yet; rarity is the envelope's                                                                                                                                                                                                                                               |
+| `variant-rule` | `structure?`, the structural changes it needs beyond `rules` (`extraSlots` for Free Archetype, `secondClass` for Dual Class); `limits?`, the table limits it changes ([ADR-0064](../adr/0064-rule-limits-are-table-data.md)); `rules` apply to every character it is enabled for |
 
 - `condition`: `valued` says whether it takes a value (Frightened 2) or not (Blinded). `group` is one of
   `abilities`, `attitudes`, `death`, `detection`, `senses`. `overrides` lists the conditions it replaces
@@ -83,6 +83,19 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
   `skills` are the skills it uses, by selector (`skill:athletics`). `frequency` is `max` uses `per` turn, round,
   minute, ten minutes, hour, 24 hours, day, week, month or year. `selfEffect` is the effect it applies to
   the user, by `ContentId`. `triggerEvent` and `autoApply` are below.
+- **Familiar and master abilities.** An action with Foundry's `familiar` category is picked each day from a familiar's
+  or its master's abilities (familiars.md), and carries `familiarAbility: { type }`, `familiar` or `master`. It is a
+  field on `action`, not a kind of its own (spike #2043). Foundry files both lists under one category and has no master
+  flag, so the importer sets `type` from a curated slug list (`familiarAbilityOf`, `libs/rules/sdk`): the master
+  abilities of Player Core and Player Core 2 (Cantrip Connection, Extra Alchemy, Extra Reagents, Extra Vial,
+  Familiar Focus, Focused Rejuvenation, Innate Surge, Item Delivery, Lifelink, Recall Familiar, Restorative
+  Familiar, Share Senses, Spell Battery, Spell Delivery). Every other familiar-category action is a familiar ability.
+  A catalog test checks every committed ability against the list. `familiarAbility.prerequisites` lists what the
+  builder checks before offering it, all of which must hold: `level`, `class` (an entry slug), `tradition`,
+  `feature` (`hex-cantrips`, `focus-pool`, `cantrips`, `infused-reagents`, `quick-alchemy`, `advanced-alchemy`,
+  `versatile-vials`), `spell-slot-rank`, `skill-rank`, `familiar-kind` (`animal`, `object`, `construct`, `plant`,
+  `homunculus`) and `ability`, another action slug the familiar must carry. They come from the same curated mapping
+  as the type, because the wording varies too much to parse.
 - **Trigger events.** An action or effect that fires on an event has a `triggerEvent`: an `event` (`initiative`,
   `turn-start`, `turn-end`, `cast-spell`, `strike`, `damage-taken`), each from the point of view of the character it
   belongs to, and an optional `predicate` over the event's roll options. The spell cast or the weapon used is the
@@ -90,6 +103,13 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
   `trigger` stays the wording shown. `autoApply: false` makes a free, beneficial ability prompt rather than apply at
   once, and needs a `triggerEvent` (play-and-campaigns.md, "Triggered abilities"). A feat or class feature that is an
   action carries both on its `action`.
+- `environment`: a situation a character is in, which is not a condition. Its adjustments are its `rules`,
+  applied while it is active. `restrictions` lists what it forbids: each has an `id` (`speech`, `fire-effects`),
+  unique in the environment, that abilities name to lift it, and a `reason` the sheet shows. `consequences` lists what
+  staying costs: after `after` (a count of rounds, minutes, hours or days), `applies` (a condition or effect, by
+  `ContentId`) is put on the character, again each time that long passes with `repeats`. A `LiftRestriction` rule
+  element (`restriction`, optionally one `environment`) on anything in play lifts a restriction while its predicate
+  holds; the sheet names the entries that lift it.
 
 Two checks span fields: a reaction needs a `trigger`, and every condition in `implies` needs a `GrantItem` of it in
 `rules` with no predicate. Foundry applies implied conditions (Grabbed's Off-Guard and Immobilized) with
@@ -107,7 +127,7 @@ Lists of attributes, slugs and ids name each item once.
 | `ancestry-feature` | `action?`; granted by its ancestry or heritage, never picked                                                                                                |
 | `heritage`         | `ancestry?`, absent for a versatile heritage                                                                                                                |
 | `background`       | `boosts`; trained skills and lore are `Proficiency` elements, its skill feat a `GrantItem`                                                                  |
-| `class`            | `keyAttribute`, the attributes it may be; `hitPoints` per level; `additionalSkills`; `skillIncreaseLevels?`; progression in `rules`                         |
+| `class`            | `keyAttribute`, the attributes it may be; `hitPoints` per level; `additionalSkills`; `skillIncreaseLevels?`; `roles?`; progression in `rules`               |
 | `class-feature`    | `action?`; `tags?`; `keyAttributeOptions?`; always has a `level`                                                                                            |
 | `feat`             | `category`; `prerequisites?` as rich text; `prerequisitePredicate?`; `onlyLevel1?`; `maxTakable?`; `action?`; `skills?`; `archetype?`; always has a `level` |
 | `archetype`        | `dedication`; `multiclass?`, the class it is the multiclass archetype of                                                                                    |
@@ -137,6 +157,10 @@ Lists of attributes, slugs and ids name each item once.
   (`["item:tag:cleric-doctrine"]`), with the `GrantItem` of its pick; a class feature's `tags` are its roll options
   `tag:<tag>`, and the class's `subclass` names the tag its subclass options carry, since a class may have more than
   one such query (a wizard's arcane school and thesis) ([ADR-0036](../adr/0036-class-names-its-subclass-by-tag.md)).
+  A class's `roles` (`spellcaster`, `melee`, `ranged`, `tank`, `healer`) say what it does at the table, for the generator
+  and for pickers that filter classes by play style. A class may have several; every official class has at least one,
+  and every role has a class (a catalog test). The field is `roles`, not `archetypes`, to keep that word for the
+  Pathfinder kind. A homebrew class that sets none is not offered by a role filter.
 - **Feats.** `category` is Foundry's: `ancestry`, `class`, `general`, `skill` or `bonus`; an archetype feat is a
   class feat with the `archetype` trait. `maxTakable` is a count or `unlimited` (Foundry's `null`), once when
   absent. A feat with `onlyLevel1` must be level 1. `action` is an `action` kind's `data`, for a feat or class
@@ -149,11 +173,28 @@ Lists of attributes, slugs and ids name each item once.
   pass derives where it can parse the text ("trained in Medicine", "Champion Dedication", "Strength +2"; Foundry
   import, Prerequisite enrichment). A feat with no predicate is offered as unknown under three-valued predicates
   (ADR-0002): shown with its text, never hidden, never treated as met. The coverage report lists the unparsed
-  prerequisites.
+  prerequisites. A feat whose text has several `;`-separated clauses also gets `prerequisiteClauses?`: each
+  clause as printed with its own `predicate?`, absent where that clause doesn't parse. A picker shows a line for each
+  clause in its own state (met, unmet or unknown), and a feat with no predicate of its own is unmet when any clause
+  is, else unknown when any is, else met. A lone clause is the feat's own state, so it has none.
 - **Archetypes.** Foundry keeps them as journal pages; the importer builds the entry from the page and its
   dedication feat (Foundry import, Archetypes).
   `dedicationLock?` is how many other archetype feats a character needs before another dedication (2 when
-  absent; character-model.md, Archetype dedications).
+  absent; character-model.md, Archetype dedications). `additionalFeats?` is the feats of other sources it lists
+  under "Additional Feats", each with the level the archetype gives it: a character holding the dedication can take
+  one as an archetype feat of that level, and it counts toward the dedication lock. The schema has no field for what an
+  archetype's list qualifies, so the three special cases are data without notes in the entry:
+  - A printed name that matches several feats (Mature Animal Companion as a druid and a ranger feat, Improved Twin
+    Riposte as a fighter and a ranger feat) lists each of them at the archetype's level; the prerequisites decide which
+    one a character can take. A name a legacy and a remaster entry share lists the remaster one. A remaster rename lists
+    the renamed feat (Point-Blank Shot is Point Blank Stance).
+  - Beastmaster's partial feats ("Initiate Warden (Heal Companion and Magic Hide only)", "Advanced Warden (Enlarge
+    Companion only)") list the whole feat: the restriction to some of the spells it grants is not modelled, and the
+    entry's text states it.
+  - Chelaxian Scion's eight per-heir lists are one list, each feat at each level any heir gives it (Knowledge is Power
+    at 4 and 8). The choice of heir is not modelled, so the picker offers every heir's feats.
+  - Living Vessel's additional feats are "your GM might determine" ones: pactbinder pact feats at the pactbinder's
+    levels, decided at the table. It has no `additionalFeats`.
 - **Deities.** `category` is `deity`, `pantheon`, `covenant` or `philosophy`. `sanctification` is `can` or `must`
   with `holy` and/or `unholy`. `domains` has `primary` and `alternate` domains, each one of Foundry's config keys
   (`DeityDomain`, apocryphal variants included; the import files Disorientation under `delirium`, Nothingness under
@@ -170,12 +211,12 @@ structures, and the importer reports a spell whose text doesn't map
 ([ADR-0021](../adr/0021-structured-spell-casting-fields.md)). Rule elements on a spell are rare: what it does beyond
 its damage is its description, and the effects it applies are `effect` entries.
 
-| Kind                     | `data`                                                                                                                                                         |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `spell`                  | casting fields; `traditions`; `damage`; `heightening?`; `counteraction?`                                                                                       |
-| `ritual`                 | casting fields; `primary` check; `secondary` checks and `casters`                                                                                              |
-| `spellcasting-tradition` | `skill`, the skill that recalls and identifies its magic (`skill:arcana`)                                                                                      |
-| `effect`                 | `category`, `spell`, `feat`, `equipment` or `other` (a GM's); `duration`; `badge?`; `triggerEvent?` and `autoApply?`, as on an action; level is the envelope's |
+| Kind                     | `data`                                                                                                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spell`                  | casting fields; `traditions`; `damage`; `heightening?`; `counteraction?`; `dismiss?` (ending it takes the Dismiss action); `dismissNote?` (rich text on how it ends early otherwise, a free action or reaction; not with `dismiss`) |
+| `ritual`                 | casting fields; `primary` check; `secondary` checks and `casters`                                                                                                                                                                   |
+| `spellcasting-tradition` | `skill`, the skill that recalls and identifies its magic (`skill:arcana`)                                                                                                                                                           |
+| `effect`                 | `category`, `spell`, `feat`, `equipment` or `other` (a GM's); `duration`; `badge?`; `triggerEvent?` and `autoApply?`, as on an action; level is the envelope's                                                                      |
 
 - **Casting fields.** `rank` 1 to 10. `time` is `actions` with a glyph `cost`, and `upTo` for a range ("one to
   three actions", Heal), or `time` with a `count` of rounds to years ("3 days"). `range?` is feet, `miles` (whole
@@ -215,13 +256,30 @@ its damage is its description, and the effects it applies are `effect` entries.
   selectors; `skill:lore` is any Lore, narrowed by `loreRelatedTo`), at a `proficiency` when it names one, or a
   `ranked` rank for each skill when they differ. It may have a `dc` of its own and a `pick` that says how its skill is
   chosen: by the `tradition` of the spell cast, or, for a secondary check, the skill the primary check `primary-used`
-  or `primary-unused`. Each secondary check is its own.
+  or `primary-unused`. A check every skill of which needs mythic proficiency is `mythic` (no rank of the table), and a
+  `note` holds what else it asks ("you must be a demon"). A check Foundry words in a way these cannot state is kept as
+  its `text`, so the ritual still imports. Each secondary check is its own, and `casters` is absent where Foundry gives
+  none.
 - **Effects.** `duration` is a `time` of rounds to days with an `expiry` (`turn-start`, `turn-end`,
   `round-end`) and `sustained`, a `turn` (until the `turn-start` or `turn-end` of the turn it is applied in),
   `encounter` or `unlimited`. `badge` is a `counter` starting at `value` between
   `min` and `max`, with `labels` and `loop`, or a rolled `formula` that may `reevaluate` at initiative or a turn's
   start or end. Foundry's `tokenIcon`, `unidentified` and the context of the action that applied it are play
   state, not content.
+- **Polymorph effects that are no battle form.** An effect needs the `polymorph` trait to be exclusive with other
+  forms (`play-and-campaigns.md`, "Conditions and effects"). Foundry's effects carry no traits, so the importer gives a
+  `Spell Effect: X` (or `Spell Effect: X (variant)`) the trait of a `polymorph` spell `X`, and an `Effect: X` that of a
+  `polymorph` feat or action `X`, among the import's own entries. A catalog test fails when a committed effect lacks
+  it. A pack is never re-imported (ADR-0031), so the committed packs got the trait in a one-off content pass; the
+  werecreature's `Effect: Change Shape (Werecreature)` got it by hand, as its action is not in the packs. The
+  legacy import does not give the trait yet: the catalog test lists the 12 Secrets of Magic effects that lack it.
+  Humanoid Form shows the shape such a form takes: a `ChoiceSet` for the form
+  (`humanoid-form:small|medium|large`), a `CreatureSize` for each, `ActorTraits`, and `RollOption` toggles for what
+  the player turns on while it lasts (`option:pass-as-humanoid`, and `option:humanoid-form-sense` with a suboption per
+  sense). An active form keeps one chosen roll option, so a further choice is a toggle with suboptions, not a second
+  `ChoiceSet`. Foundry's rank gates (`parent:origin:item:level`) are not facts here and are dropped, and
+  `proficiency:untrained` is not a roll option, so the untrained bonus is `ternary(@rank.skill.deception, 0, @level)`
+  in the value.
 
 #### Equipment data
 
@@ -273,6 +331,22 @@ invested or identified is play state, not content.
   `potency` (weapon or armour, separate entries), `striking` (weapon), `resilient` (armour) or `reinforcing`
   (shield), at a `grade` up to 4, or 6 for reinforcing. `etchedOnto` is the `item` (`weapon`, `armor`, `shield`)
   and a `restriction` slug from Foundry's usage (`melee`, `metal`).
+  A `property` rune with no `rules` and no `activations`, or with `unapplied: true` (the engine applies only part of it),
+  shows as "not applied" on the sheet, so the player applies it by hand; the mark goes as the rune's content lands.
+  A weapon property rune's damage rules select
+  `etched-damage`, which reaches only the Strike of the weapon the rune is etched on, not every Strike the character
+  has (`strike-rules.ts`). The energy runes (corrosive, flaming, frost, shock, thundering, and their greater grades)
+  carry their extra damage that way. The greater grades ignore resistance (`ignoreResistance`), and Wounding's
+  bleed is the same element. Their critical-hit effects (a condition, a save, damage to other creatures) are
+  `CriticalEffect` elements: shown on the Strike, not applied. A `trigger` of `hit` (pacifying's Will save when you damage
+  a creature) or `natural-twenty` (vorpal's decapitation) and `reaction` say when one happens. Grievous is a
+  `CriticalSpecialization` that is `grievous` and `etched`: the further benefit of the weapon group, on the critical
+  hit note. A mythic potency rune is an `etched` `ItemAlteration` of `potency` that upgrades it to 4; such a rune takes
+  no property slot of its own (ADR-0078). The rest are recorded gaps in
+  `property-rune-rules.test.ts` until the engine can express them, and the runes with an activation belong to the
+  weapon activations story. An armour property
+  rune that gives an item bonus (shadow's Stealth, slick's Acrobatics to Escape and Squeeze) is a `FlatModifier`; the
+  rest, among them the resistances that need the crafter's damage type, are recorded gaps in the same test.
 - **Consumables.** `category` is Foundry's (`potion`, `scroll`, `wand`, `talisman`…) plus `ammunition`. `uses` is
   how many times it is used before it is spent, once when absent; a `kept` one stays when spent (a wand, cast once a
   day). `damage` is a formula, type and `kind`
@@ -290,6 +364,48 @@ invested or identified is play state, not content.
   a staff whose list is not typed yet, listed by the coverage report.
 - **Kits.** `items` are `ContentId`s with a `quantity`, and a container in a kit lists its `contents` the same
   way. A kit has no level or Bulk; a class kit carries its class's trait.
+
+### Creatures
+
+A `creature` entry holds a full stat block in `data` (`CreatureData`, `libs/rules/sdk/src/typed-content.ts`;
+`creature.ts` holds the same schema with `rules` as references); its level, rarity and traits are the envelope's.
+The core numbers are required: `role`, `size`, `perception`, `attributes`,
+`armorClass`, `saves`, `hitPoints`, the three IWR lists and the land `speed`. The rest is optional, so an entry
+written with only the core numbers still validates (`creature-stat-block.ts`):
+
+- **`role`**: `monster` or `npc`, a field of the one `creature` kind rather than a separate `npc` kind, so there is one
+  browser and one stat block (`hazard` joins as a third value). A monster's creature type is one of its traits. An
+  NPC may also carry `npc` details, optional and refused on a monster: `ancestry` (a slug), `occupation`,
+  `levelRange` (`min` to `max`, the levels the archetype is written for) and `classHints` (class slugs, "fights like a
+  fighter"). The browser lists creatures as the `creature` kind, public like every other, and filters them by the
+  common level, rarity and traits facets and by `role` and `size` (`CREATURE_FACETS`). A list with creatures adds the
+  role, size, HP and AC columns, and its level column sorts by number (a creature runs from -1). Search and the global
+  search find them like any entry.
+- **`skills`**: a `skill` slug (`stealth`, `warfare-lore`), its printed `modifier` and an optional `note`.
+- **`senses`**: a `sense` slug, its `acuity` (precise, imprecise, vague) and `range` in feet.
+- **`languages`** and **`conditions`**: slugs, unique. `conditions` are those the creature starts a fight with.
+- **`speeds`**: the other kinds of movement (`burrow`, `climb`, `fly`, `swim`), each with its `speed`.
+- **`strikes`**: a `name`, melee or ranged, the printed attack `bonus`, a list of `damage` parts (dice, die, flat
+  `bonus`, type, persistent), `traits`, a melee `reach` or ranged `increment`, and `effects` prose ("plus Grab").
+  The bonus is printed because a creature has no proficiencies to derive it from.
+- **`abilities`**: passive traits, actions, reactions and free actions. An ability is an inline structure, not an
+  `action` entry: it belongs to one stat block, and has no entry of its own to link to or search. It has a
+  `name`, `traits`, a `description`, `rules`, and optionally a `cost`, `trigger`, `requirements` and `frequency`
+  (those of `action`, whose glyphs and frequencies it reuses). A reaction needs a trigger. The same structure
+  serves hazards when they arrive.
+- **`spellcasting`**: a named entry with a `tradition`, a `preparation` (prepared, spontaneous, innate, focus: the
+  vocabulary of ADR-0040, ADR-0041 and ADR-0050), the printed `dc` and `attack`, and its `spells`: each a spell
+  `ContentId` at a `rank` (a cantrip is rank 1, as in the spell kind), with `uses` per day when innate, or
+  `constant`.
+- **`items`**: carried equipment, by `ContentId` and `quantity`.
+- **`recallKnowledge`**: the line that says what a check reveals, as rich text.
+
+The content browser shows a creature as a stat block (`pio-creature-stat-block` in `libs/rules/ui`), laid out like
+the printed one, in each tier: the preview keeps to the name, perception, defences, speeds and Strikes; the panel and
+the page show every part, and the parts a creature lacks are left out. A pack files creatures as flat stat blocks, so
+the browser rebuilds the entry from the pack's `creatures`; its description comes from the kind's description shard.
+Spells and items link through the page's rich text links. Printed numbers have no breakdown to open, since a creature
+has no modifiers to derive them from.
 
 ### Rich text
 
@@ -378,6 +494,21 @@ entry, the source's index and the book or pack, at `sources[i].book` or `sources
 every pack it loads, so a wrongly sourced entry fails `bun run affected`; the rules playground's "Content entry" mode
 runs them after the schema.
 
+Enrichment data comes from two committed places (ADR-0070, ADR-0071). `content/enrichment/<pack>.json` maps an entry slug
+to its book and, once known, its page and AoN URL; `EnrichmentMappingFile` validates it (a search page, another host or
+a page below 1 is rejected) and `checkEnrichment` reports a mapping that names an unknown slug or book instead of
+applying it. `content/aon/<book>.json` is a book's name-to-URL table from its AoN Sources page, fetched by
+`just aon-sources`: a developer-run script that reads `robots.txt`, sends a descriptive User-Agent, keeps two seconds
+between requests, uses `ETag`s and stops at the first refusal. It fetches only Sources pages and stores only names and
+URLs. Nothing in CI, the importer or the app calls AoN. `bun run content:aon-propose` reads those tables and adds an
+`{ book, aon }` mapping for each entry with exactly one URL for a same-named, same-kind listing (or its name without a
+parenthetical or comma suffix: a variant maps to its family page, as on AoN), keeping every mapping already in
+the file; entries with two candidates are reported, and a page number is never proposed. `just content-enrich --pack <pack>`
+writes each mapping's page and AoN URL onto the entry's book source for that book in `content/packs/<pack>/*.json`: a value
+already set is never replaced (there is no `--force`), a second run changes nothing, and only the source is edited.
+It applies what `checkEnrichment` returns as applicable and exits 1 on its issues, or on a mapping whose book the entry
+doesn't cite.
+
 `bun run content:coverage` reports, per registered book, how many catalog entries cite it and which cite it by AoN
 link alone, still waiting for a page, so pages can be filled in over time. It reports and never fails.
 
@@ -416,6 +547,15 @@ own table, see "Search".
   `libs/homebrew` creates them: a new pack is an empty `pack.json` under the license `homebrew`, private, with a slug
   unique across every pack (official ones included, so a homebrew pack never takes an official pack's key). The
   actor's own packs are listed at `GET /homebrew/packs`; another user's pack is a 404.
+- **Homebrew entries** are written in the app by the pack's owner, and only the owner: anyone else gets a 404.
+  `POST /homebrew/packs/:id/entries` starts an entry of a kind from that kind's starter data (`starterData`,
+  `libs/homebrew/domain`); the author sets its name, level, rarity and traits, and the rest of `data` starts as
+  placeholders. Archetype and kit are not offered, since their data refers to other entries. The slug is
+  `<kind>:<name>` (ADR-0034), unique per kind in the pack, and the id is the UUIDv5 of `<pack>/<slug>`, so
+  it never changes. Entries are archived, never deleted (ADR-0062): `content_entries.archived_at`, with
+  `archive.protect` rejecting `DELETE`. An archived entry is in force nowhere, is left out of the pack's bundle, search
+  and entry counts, and keeps its slug. The official seed archives entries a book no longer holds, and restores them
+  when they return. Every entry write moves the pack's version and content hash.
 - **Overriding official content** in homebrew is a new entry with `supersedes` pointing at the official one.
   The registry resolves supersession per character or campaign, so a GM can house-rule a feat without touching
   the official row.
@@ -434,22 +574,42 @@ and homebrew cannot use that path. A pack directory holds:
   rules pack keeps its proficiency bonus table (ADR-0026) and roll option namespace table here.
 - `<kind>.json`: an array of `ContentEntry` envelopes of that kind, in a stable order.
 
-The hand-authored packs (`core-rules`, and the `monster-core` entries transcribed before the importer exists) live
-there too, beside the Foundry imports `player-core`, `player-core-2`, `gm-core`, `divine-mysteries`,
+The hand-authored pack (`core-rules`) lives
+there too, beside the Foundry imports `player-core`, `player-core-2`, `gm-core`, `monster-core`, `monster-core-2`, `npc-core`,
+`divine-mysteries`,
 `treasure-vault`, `howl-of-the-wild`, `war-of-immortals`, `mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`,
-`tian-xia-character-guide`, `dark-archive-remastered`, `character-guide`, `impossible-lands`, `impossible-magic`,
+`tian-xia-character-guide`, `dark-archive-remastered`, `character-guide`, `impossible-lands`,
+`core-rulebook`, `advanced-players-guide`, `book-of-the-dead`, `knights-of-lastwall`, `gamemastery-guide`, `dark-archive`,
+`bestiary-1`, `bestiary-2`, `bestiary-3`, `the-show-must-go-on`,
+`impossible-magic`,
 `guns-and-gears`, `battlecry`, `cheliax-infernal-inheritance`, `rival-academies`, `shining-kingdoms`, `draconic-codex`,
 `hellfire-dispatches`, `high-seas`, `season-of-ghosts`, `hellbreakers`, `gatewalkers`, `myth-speakers`,
-`revenge-of-the-runelords`, `secrets-of-the-unlit-star`, `troubles-in-grayce`, `hells-destiny`, `bastion-of-blasphemies`
-and `the-dead-gods-hand`
-(`mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`, `character-guide` and `impossible-lands` are pre-remaster
-and OGL, for content the remaster books point at, such as the Goloma ancestry; `OGL_BOOKS` in the importer lists the
-books it takes that way).
+`revenge-of-the-runelords`, `secrets-of-the-unlit-star`, `troubles-in-grayce`, `hells-destiny`, `bastion-of-blasphemies`,
+`the-dead-gods-hand`, `wardens-of-wildwood`, `curtain-call`, `triumph-of-the-tusk`, `spore-war`, `shades-of-blood`,
+`prey-for-death`, `claws-of-the-tyrant`, `clockwork-mystery`, `tian-xia-world-guide` and `foolish-housekeeping`
+(`mwangi-expanse`, `secrets-of-magic`, `rage-of-elements`, `character-guide`, `impossible-lands`, `book-of-the-dead`,
+`knights-of-lastwall`, `gamemastery-guide`, `dark-archive`, `bestiary-1`, `bestiary-2` and `bestiary-3` are
+pre-remaster and OGL, for content the remaster books point at, such as the Goloma ancestry; the registry flags the
+books the importer takes that way
+(`Book.legacy` of `whole`, now also `core-rulebook` and `advanced-players-guide`, whose remaining legacy entries were
+appended with `--replaced-legacy`, each remaster entry of the same name recording it in `supersedes`);
+`the-show-must-go-on` holds the items `OGL_ENTRIES` lists and, since ADR-0077, every legacy entry a remaster entry
+replaces: `--replaced-legacy` reads them from the pre-6.0 pf2e release in `legacyPin` of `content/import/<pack>.json`,
+taking a legacy OGL document whose book and slug match a name behind `content/aon/supersedes/*.json`; the other legacy
+packs get their replaced entries the same way. Every entry under the OGL, in an OGL pack or beside an ORC one, is
+legacy).
 `libs/rules/catalog` loads them lazily and checks every entry against its
 schema and the book registry, so a malformed or wrongly sourced entry fails `bun run affected`. Ids are stored on
 characters, so changing an entry's slug, its kind included, is a data
 migration; a catalog test pins every id that exists. The slug names its kind (ADR-0034), so only two entries of one
 kind and name in a pack collide.
+
+**Legacy content is off by default.** The Legacy Content variant rule (`core-rules`, `LEGACY_CONTENT_VARIANT`) turns on
+every legacy entry: those of an OGL pack and any OGL entry of another pack. A campaign enables it like any variant
+rule (ADR-0061), as does a character outside campaigns; a new campaign enables none. While it is off, the content
+browser, global search and the server search leave legacy entries out (`legacy=false` by default on
+`/content/search`), and the sheet holds them back as unsupported: pickers offer none, and what a character already
+holds stays, flagged.
 
 ### Delivery to the browser
 
@@ -467,9 +627,12 @@ when idle. Content browser search is server-side through per-locale `tsvector` (
 
 - **Descriptions, by shard.** A kind's descriptions are many and long, so `<kind>.desc.<locale>.<shard>.<hash>.json`
   holds those of the entries whose id starts with one hex digit (`descriptionShard`), as an object from id to
-  `RichText`. An entry with no description is in none, and a kind with none has no description bundles; the manifest
-  lists each kind's shards (`KindBundles.descriptions`). Only the source locale `en` ships; per-locale shards and the
-  `en` fallback when a translation is missing arrive with [#693](https://github.com/DavidDudson/pioneer/issues/693).
+  `{ text: RichText, untranslated? }`. An entry with no description is in none, and a kind with none has no description
+  bundles; the manifest lists each kind's shards (`KindBundles.descriptions`). The manifest is asked for in a locale
+  (`GET /content/manifest?locale=de`, `locale` in the homebrew request body; default `en`), and its names and shards are
+  that locale's. A name or description the locale has no translation of is the `en` one with `untranslated: true`, so
+  nothing is blank; the entry page marks a fallback description. The manifest's `ETag` is taken over the pack hashes and
+  the locale's texts, so an edited translation is served on the next ask.
 - **Built from the seeded rows.** `contentBundles` (`libs/rules/sdk`) makes, per official pack, `pack.<hash>.json`
   (its `pack.json`), and per kind `<kind>.mech.<hash>.json` (entries sorted by id, without `name` or `description`)
   and `<kind>.names.en.<hash>.json` (id to name). The hash is the first 16 hex digits of SHA-256 of the bundle's
@@ -478,7 +641,9 @@ when idle. Content browser search is server-side through per-locale `tsvector` (
   as `StoredContentSource` does its registry.
 - **Served publicly** (ADR-0007): `GET /api/content/manifest` (`public, max-age=10`) lists each pack's bundle files
   by kind, and `GET /api/content/bundles/<pack>/<file>` (`public, max-age=31536000, immutable`) serves one. A file
-  no current manifest names is a 404, which the edge Worker does not cache.
+  no current manifest names is a 404, which the edge Worker does not cache. A pack in the manifest also carries `sizes`,
+  the byte size of each file it names, which is optional so a manifest an older build kept in the browser still
+  reads. The Legal page lists the caches from it, with each pack's Foundry release from `FOUNDRY_IMPORTS`.
 - **Kept in the browser.** `ContentBundleCache` (`libs/rules/data-access`) reads the manifest once a session,
   keeps every bundle in IndexedDB by path, and evicts the paths a new manifest no longer names. Offline, the last
   manifest read stands in, so every kind kept still loads. `ContentLoader` builds a `ContentRegistry` of every
@@ -518,9 +683,11 @@ stay in the browser (see "Filters"): the server finds the entries, the browser n
   keeps the source-locale (`en`) vector current whenever an entry's `name` or `data` is written, by the seed or a
   homebrew import alike, so no writer has to remember. It reads the description from the entry's `data` and flattens the
   rich text to its words (`content_rich_text_plain`). The text search configuration comes from the locale
-  (`content_search_config`: `english` for `en`, `simple` for a locale without stemming). Other locales' vectors arrive
-  with translated text in [#693](https://github.com/DavidDudson/pioneer/issues/693), which also adds the per-locale
-  fallback to `en`; until then only `en` exists. The trait and level indexes the filters use are on `content_entries`.
+  (`content_search_config`: `english` for `en`, the language's own configuration for the ones Postgres stems, `simple`
+  for any other). A trigger on `content_entry_texts` keeps a translated locale's vector current: the locale's name and
+  description, each the entry's own where it has no translation, and it drops the vector with the last translated row.
+  A search in a locale matches an entry through its vector in that locale, or through its `en` vector when it has none
+  there, so an untranslated entry is still found. The trait and level indexes the filters use are on `content_entries`.
 - **`GET /api/content/search`** (`ContentSearchContract`, `libs/rules/sdk`) takes `query` (the words), `locale`, `kinds`
   and `packs` (comma-separated), `limit` (at most 200, default 50) and `offset`, and answers `{ ids, total }`: the ids of
   one page of matches, best first, and how many entries matched in all. The words are read as a search box is used
@@ -531,10 +698,9 @@ stay in the browser (see "Filters"): the server finds the entries, the browser n
   ignored the way a missing one is. A search that names no pack is the same for everyone, so it is
   `public, max-age=60` and the edge Worker can share it; one that names packs is `private, max-age=10`, whether or not
   the caller may read them, since a shared copy would hand one user the answer worked out for another.
-- **In the browser.** `ContentLoader.search` asks the server; it is not cached in IndexedDB, so unlike the lists it
-  needs a connection. The content browser keeps the words in the URL as `q`, searches among the kinds picked, lists the
-  ids it gets back in that order, and applies the filters to them client-side. It asks for the largest page (200
-  matches) and does not page further yet.
+- **In the browser.** `ContentLoader.search` asks the server; it is not cached in IndexedDB, so it needs a connection.
+  The content browser keeps the words in the URL as `q` and sends them as `query` to the list endpoint (see "Filters"),
+  which matches, filters, orders and pages in one request.
 - **Global search.** The app shell holds a public search box (`GlobalSearch`, `libs/content/feature`), opened with `/` or
   Ctrl/Cmd+K and loaded lazily with the content feature. Names match as you type among the official entries of the browse
   kinds loaded so far (`GlobalSearchIndex`): the kinds load one at a time when the browser is idle, starting when the box
@@ -557,31 +723,60 @@ Facets beyond level, rarity, traits, book and pack:
   damage type; armour category.
 - **`action`**: cost; mode; skill; trait (the common traits facet).
 
+Stored facets (ADR-0090): each entry keeps what it gives every facet of its kind in `content_entries.facets`, made by
+`entryFacets` from the same `facetValues` the engine filters with, so the server can filter and count them.
+`applyFacetFilters` and `facetValueCounts` (`shared/server`) are checked against the engine on the official content.
+
 Behaviour:
 
-- Facets filter the cached mechanics bundles in the browser, so filtering is instant and works offline. Free-text
-  search goes to the server (see "Search").
+- The content browser has no offline filtering: `GET /content/entries` lists a page of the entries the filters and
+  words keep, and `GET /content/facets` counts one property's values (searchable, paged), both filtered by the
+  database over the stored facets. The chip bar (`fr-filter-bar`) edits the filters, so a property can have several
+  chips, including and excluding. The bar's fields carry the counted values; a value a chip names that the server did
+  not count (an exclusion from a link, a value with no entries left) stays in the field without a count, so the chip
+  can be opened and cleared. The table sorts by name, level or kind on the server; its other columns do not sort. The
+  shop and slot pickers filter in the browser, through the same bar (`pio-facet-bar`, `libs/rules/ui`), which maps a
+  filter state to chips and back.
 - Within one facet values combine with OR, across facets with AND. Any value can be excluded ("not fire"). Every
   value shows how many entries it would leave.
-- The filter state lives in the URL, so a filtered list can be linked and survives a reload. Each facet that
-  narrows the list is one param, `f.<facet id>`: values joined by commas with `!` marking an exclusion
-  (`f.traits=fire,!evil`), or a range as `min..max` with either end left out (`f.level=..5`). Params that don't
-  read are dropped, never an error, so an old link still opens.
-  The content browser writes them as one `f` segment of its table view (ADR-0068), a segment per facet, the same
-  values after `<facet id>:`: `f=level:..5~traits:fire,!evil`.
+- The filter state lives in the URL, so a filtered list can be linked and survives a reload. The whole bar is one
+  param, a segment per chip: values joined by commas with `!` marking an exclusion, or a range as `min..max` with
+  either end left out, after `<facet id>:`: `f=level:..5~traits:fire~traits:!evil` (`filterCodec`, `fr-filter-bar`;
+  ADR-0068). The content browser, the shop (`f`) and each slot picker (`f.<slot>`, or `all` to show everything) write
+  it. A range is written in the unit it is shown in (`bulk:..0.1`). Segments that don't read are dropped, never an
+  error, so an old link still opens.
 - An entry whose field is missing (no level) counts under **Unknown** rather than vanishing from every
   selection. A `set` or `flag` facet can pick or exclude Unknown like any value; a `range` drops unknown entries
   once a bound is set. A value's count is how many entries picking only that value would leave.
 - The content browser (`/content`, `libs/content/feature`) keeps the kinds it lists in the URL too, `kind=feat,spell`,
   and its search words as `q`. It shows each kind's facets: a facet that reads only some of the kinds listed (weapon
-  group) is left out unless the list holds one of them. Its table and filter panel (`pio-facet-filter`) are built from
+  group) is left out unless the list holds one of them. Its table and chip bar are built from
   the facet definitions, so a new definition shows up without a template change.
+- The browser is one embeddable component, `pio-content-browser` (`libs/content/feature`), at three tiers: `page` (the
+  search, kinds, filter bar and the table with its view options in the toolbar), `panel` (the search,
+  kinds, filter bar and a compact list whose names open the entry in place) and `preview` (the picked entry alone). What
+  it shows is one plain value, `ContentBrowserState` (`libs/content/ui`: the kinds, the words, the filters and the
+  picked entry), which every tier reads and writes and which survives `JSON.stringify`. The page tier's host keeps it in
+  the URL as above. Every tier loads the same cached names, mechanics and description bundles through the content
+  loader, and the tier only changes which regions `pio-content-browser-view` draws.
+- The character sheet docks the content search in its drawer (`fr-drawer`, ADR-0065). `pio-content-side-panel` is the
+  shell's global search (same name matches, merged server results and combobox) with the picked entry read under it
+  (the `preview` tier) and a link back to the results. The drawer being open, the words and the entry are in the
+  address (`drawer`, `sq`, `se` as `kind:name`), so a reload restores them. The character context may not import the
+  content one, so the app provides the panel through `SHEET_SIDE_PANEL` and the panel loads its own message scopes
+  (ADR-0069); while it is mounted the shell search is hidden (`ShellSearch`) and the panel takes the shortcut.
+- Statistics are a browsable kind. A pack files them as definitions (`pack.statistics`), so the browser's entry lookup
+  rebuilds the entry from the definition and takes the description from its shard, as it does for creatures. A skill's
+  description is one paragraph (the preview tier shows a single block): what it covers, its key attribute and the
+  actions it enables. The sheet's skill names open `statistic:<skill>` in the panel, and every Lore opens
+  `statistic:lore`, the generic Lore entry. The committed JSON is the source of truth (ADR-0031), so a re-import never
+  touches these descriptions.
 - An entry opens at `/content/:kind/:slug`, the kind and the name part of its slug (`/content/feat/power-attack`), public
   like the list. The page shows the entry with `pio-entry-preview` in full: the summary until its description shard
   loads, then the description. It loads the kinds the browser lists and conditions beside the entry's own, so a
   reference in the text is named and linked; one to an entry not loaded shows its label without a link. Engine-derived
   lines (`effects`) need a character, so the page shows none.
-- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`, `filter-query.ts`) is pure and runs on parsed
+- The engine (`libs/rules/sdk`: `facet.ts`, `facet-filter.ts`) is pure and runs on parsed
   entries; the rules playground's "Content filters" tool exercises it.
 - A facet reads a field path or derives its values from the entry. Spell facets derive (`spell-facet-values.ts`):
   range falls into bands (touch, up to 30, 60 and 120 feet, longer, miles counting as longer, planetary,
@@ -613,6 +808,9 @@ Behaviour:
   for a feat slot), the class and ancestry traits the slot asks for, the traditions of the character's
   spellcasting entries, prerequisites not false, unique entries and the `artifact` trait hidden. Unknown
   prerequisites stay in the list with a marker. The preset is a starting point: every facet in it can be changed.
+  A spell slot's preset is its rank or lower (a cantrip slot's, cantrips) and the tradition of the entry that owns it,
+  none for a pool's slot or a deity's spell, which take theirs whatever the tradition. A toggle shows everything the slot
+  offers, and that ask is in the URL beside the slot's filters (`f.<slot>=all`).
 
 ## Localisation
 
@@ -621,9 +819,10 @@ Names, descriptions, summaries and rule element labels are translatable; mechani
 `id` for the audit log), with `en` as the source and per-field fallback, marked in the UI when a fallback is shown.
 The seed writes each official entry's `description` as an `en` row beside its `data`, and removes the row when the
 entry loses its description; it never touches another locale's rows. Description bundles are built from the pack's
-entries until translations exist. Homebrew authors can add translations for their packs. Community Foundry
-translation modules (Babele-based) can be imported as text-only packs keyed by Foundry id. See
-[ADR-0009](../adr/0009-i18n-and-lazy-loading.md).
+entries and the locale's rows (`name` and `description` fields; `ContentLocale` is any two or three letter tag, wider
+than the UI's `Locale`, so content can exist before a UI catalogue does). Homebrew authors can add translations for
+their packs. Community Foundry translation modules (Babele-based) can be imported as text-only packs keyed by
+Foundry id. See [ADR-0009](../adr/0009-i18n-and-lazy-loading.md).
 
 ## Foundry import
 
@@ -645,15 +844,56 @@ flowchart LR
 
 - **One-off.** The importer writes a pack that does not exist yet, or replaces one as a whole before its import
   PR merges. It never merges into a pack that has been edited by hand, and no CI job re-runs it.
-- **Selection.** Only `publication.remaster === true`, ORC-licensed entries from the target books. Legacy content
-  is out of scope. Foundry updated remastered entries in place and marks no replacements (none at `pf2e-8.6.0`), so
-  imported entries carry no `supersedes`; it stays for homebrew overrides and enrichment. Target books are a CLI
-  argument; Foundry's publication title maps to a registered book in `libs/interop/foundry`. Only item packs and
-  journals are read, and only item types with a Pioneer kind (`campaignFeature`, for one, has none); journals only
-  for the archetypes Foundry keeps as pages.
+- **Selection.** Only `publication.remaster === true`, ORC-licensed entries from the target books, and the OGL
+  entries of the pre-remaster ("legacy") books the book registry flags: `Book.legacy` is `whole` for a book taken in full
+  and `listed` for one taken only for the items `OGL_ENTRIES` names, and the importer reads both from `books.json`,
+  so adding a legacy book is registry data plus its notice. Any other legacy content is skipped.
+  Foundry updated remastered entries in place and marks no replacements (none at `pf2e-8.6.0`), so imported
+  entries carry no `supersedes`; it stays for homebrew overrides and enrichment.
+  `just aon-pages` keeps AoN's `remaster_id` for a legacy entry in `content/aon/supersedes/<book>.json`, and
+  `just content-supersedes` sets `supersedes` on the remaster entry when both entries cite their AoN URL (a legacy
+  entry without one stays unlinked). Legacy entries that a remaster entry replaces are to be imported from a second,
+  pre-remaster pin (`5.16.1`), selected by the `supersedes` files' names, because Foundry 8.6.0 rewrote them in place
+  (ADR-0077). Target books are a CLI argument;
+  Foundry's publication title maps to a registered book in `libs/interop/foundry`. Item packs,
+  journals and actor packs are read, and only item types with a Pioneer kind (`campaignFeature`, for one, has none);
+  journals only for the archetypes Foundry keeps as pages. `selectCreatures` takes the `npc` actors of the target
+  books (Monster Core and the adventure bestiaries use `npc` for every creature) under the item rules: remaster, ORC,
+  a registered book. Hazard actors are skipped as `hazard`, other actor types as `unsupported-type`. A creature's
+  role is `npc` when its pack is NPC Core or the NPC gallery, else `monster`. `--dry-run` prints the creatures a
+  book would bring by level and role, what it would skip, and the actor fields and item types the stat block has
+  no home for. A selected creature is presented to the item pipeline as an `npc` document (`creatureEntry`: its
+  publication, level and traits moved up to where an item keeps them, its public notes as the description, no rule
+  elements) and files under `creature:<slug>`, with a Foundry UUID naming it an `Actor`. `translateCreature` builds the
+  core statistics: `role`, `size`, `perception`, `attributes` (the `abilities` modifiers), `armorClass`, `saves`,
+  `hitPoints` (`attributes.hp.max`), the IWR lists, the land `speed` (0 for a creature with none, a banshee) and the
+  other `speeds`, `skills` (`system.skills`, less the Lores, which are embedded items), `senses` and `languages`. The
+  creatures' traits, languages and senses add to the `core-rules` vocabulary as an item's do. What the stat block has no
+  home for goes to the backlog with its field and raw value: a `details` or `saveDetail` note, `attributes.allSaves`,
+  a resistance's `doubleVs`, a weakness or resistance to a material or a kind of damage that is not a damage type
+  (`cold-iron`), and focus `resources`. The coverage report adds the creatures per role and level.
+  The actor's embedded items make the rest of the stat block: `melee` items are `strikes` (the printed bonus, damage
+  parts parsed from `4d12+19`, `reach-30` and `range-increment-60` as `reach` and `increment`, and the attack effects
+  named from Foundry's lang table or the ability they point at); `action` items are `abilities` (cost, trigger,
+  requirements and frequency read from the description once its `@Localize` glossary text expands, the rest as rich
+  text, and the item's rule elements through the usual translators, with the untranslated ones in the backlog);
+  `spellcastingEntry` items with the `spell` items placed in them are `spellcasting`, each spell resolved by name to a
+  spell entry (a "(Constant)" or "(At Will)" qualifier is read off the name; a spell no loaded pack has is reported
+  by name); `lore` items join `skills`; carried gear links to its equipment entry (reported by name when none
+  exists); and `condition` items are `conditions`. A persistent damage part, a damage formula longer than dice plus a
+  flat bonus, and an `effect` item are reported, not translated.
   `just content-import --pack player-core --book player-core --dry-run` prints what would be imported by Foundry
   type and book, what is skipped and why, what did not translate, what pack output leaves out, and the coverage
-  table; without `--dry-run` it also writes the pack (Pack output, below).
+  table. A run that writes needs `--apply-rules` (below), `--creatures` or `--append-entries`: the import never
+  replaces a committed pack.
+  `--creatures` adds the target book's creatures to its committed pack as `creature.json` entries and their backlog
+  items to the pack's backlog, keeping any creature already committed; nothing else in the pack changes. It is how the
+  legacy books' creatures came in (Bestiary 1 to 3, Book of the Dead, Gamemastery Guide NPCs, Impossible Lands): the
+  `npc` actors read their book from `system.details.publication`, and `selectCreatures` takes a book once the registry
+  flags it `legacy`. Hazards (until the hazard kind exists), characters, vehicles, armies and familiars stay out.
+  `--append-entries` adds the entries the committed backlog lists as left out (`no-kind-data`, `unresolved-reference`)
+  that the import now translates, in their kind files, and swaps their backlog items for the import's. Committed
+  entries are written back as read and every other backlog item stays.
 - **Translation.** One translator per Foundry rule element key. Untranslatable elements, unresolved labels and
   links, and fields with no place in a schema go to the pack's backlog, `content/import/<pack>.json`, with the
   entry and Foundry's raw JSON; the entry is imported without them. The backlog is committed with the pack and is
@@ -662,6 +902,12 @@ flowchart LR
   once a translator covers more rule elements, `just content-import --pack <pack> --book <book> --apply-rules
 FlatModifier` appends the import's rules of the keys named to the committed entries the backlog lists with a gap of
   one of them, and clears those gaps from the backlog. Rules of other keys, and entries with no such gap, stay.
+- **Applying check outcomes to a committed pack.** `--apply-outcomes` adds the `outcomes` the import builds for a check
+  (`check-outcomes.ts`) to the same check in the committed description, by inserting the key into the file's text so
+  every other byte stays as it was (`apply-outcomes.ts`). A description takes them only when it equals the import's
+  apart from outcomes; one that differs was fixed by hand and is skipped and named. A basic check, a check with outcomes
+  already, and identical checks the import gives different outcomes are left alone and counted. Without outcomes the
+  packs are the same as before the run, and a second run changes nothing.
 - **Modifiers and predicates.** A `FlatModifier`'s `selector` becomes `selectors`: a skill or save by its statistic
   (`diplomacy` is `skill:diplomacy`, `reflex` is `save:reflex`), any other (`saving-throw`, `ac`, `melee-damage`) as it
   is. An omitted `type` is `untyped`, and `hideIfDisabled` is dropped. A roll option Foundry writes bare (`poison`,
@@ -690,8 +936,9 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
 - **Defences.** A `Resistance`, `Weakness` or `Immunity` takes its `type` as a list, with Foundry's `all-damage` as the
   `all` group; a formula `value`, `exceptions` and a predicate are read as for any element. A type picked by a
   `ChoiceSet` (`{item|flags...}`), a `custom` type with its own `definition`, a type that is a damage trait rather
-  than a damage type (`holy`, `unholy`, `silver`, `area-damage`), `doubleVs`, `mode`, a value read from the actor's
-  flags and the `exceptions` of an `Immunity` have no Pioneer meaning yet and stay in the backlog.
+  than a damage type (`holy`, `unholy`, `silver`), `doubleVs`, `mode`, a value read from the actor's flags and the
+  `exceptions` of an `Immunity` have no Pioneer meaning yet and stay in the backlog. `area-damage` and `splash-damage`
+  are targets, as the damage types are.
 - **Item alterations.** An `ItemAlteration` reaches the items its `itemType` (`item:type:spell`) and the statements of
   its predicate that read only the item (`item:slug:...`, `item:equipped`) pick out, as `items`; the rest of the
   predicate stays the element's. Only the `traits`, `hardness` and `ac-bonus` properties with a literal value are
@@ -723,9 +970,13 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
   backlog. An `AdjustStrike`'s `definition` (the weapons it reaches, by their roll options: `item:ranged`,
   `item:slug:longsword`) becomes `strikes`; `traits`, `materials`, `property-runes` and `range-increment` are
   translated. One aimed at a roll domain (`selectors`), and any whose `definition` or `value` is read from a pick or the
-  item (`item:id:{item|_id}`, `{item|flags...}`), stay in the backlog. Pioneer's engine reads `Strike` elements;
-  `AdjustStrike` lands typed and is applied to Strikes by a later story. `ItemAlteration` is applied
-  (rules-engine.md, "Item alterations").
+  item (`item:id:{item|_id}`, `{item|flags...}`), stay in the backlog, except a `definition` that names the pick of a
+  `ChoiceSet` over owned items (`item:id:{pick}`, `item:slug:{pick}`), which becomes `item:picked:<flag>` (ADR-0075).
+  Pioneer's engine reads `Strike` elements and applies `AdjustStrike` to equipped weapons' Strikes (`adjustStrike`),
+  reading `strikes` against the weapon's roll options (`item:group`, `item:base`, `item:ranged`, its traits and slug).
+  A property rune's `AdjustStrike` sets `etched: true` to reach only the weapon it is etched on, as `etched-damage`
+  does for damage (Ghost Touch adds the `ghost-touch` rune to its weapon's Strike).
+  `ItemAlteration` is applied (rules-engine.md, "Item alterations").
 - **Size and traits.** A `CreatureSize` takes its `value` and `maximumSize` as Pioneer names a size (`sm` is `small`,
   `med` `medium`, `lg` `large`, `grg` `gargantuan`) or, as a number, as steps from the current size; `resizeEquipment` and
   `reach` (`override` or `add`) stand. A size or reach read from a pick stays in the backlog. An `ActorTraits` needs no
@@ -736,11 +987,17 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
   `removeAfterRoll: false` is Foundry's default and is dropped; `true` (an effect spent by its roll) stays in the
   backlog, as does a `SubstituteRoll` whose skill is read from a `ChoiceSet` pick (Assurance).
 - **Grants and auras.** A `GrantItem` takes Foundry's `preselectChoices` as `choices`, by the flag of the granted entry's
-  `ChoiceSet` in Pioneer's spelling, and drops `nestUnderGranter` and `reevaluateOnUpdate`, as a Pioneer grant is derived
-  and follows its predicate. An `Aura` takes its `radius` (feet or a formula; `@item.badge.value` is `@item.value`), its
-  `traits` and its `slug`, and each effect's `uuid` as the entry `effect` it resolves to, with `affects`, `includesSelf`
-  and `events`. An effect that does not resolve, a predicate that reads the effect's origin (`{item|origin.signature}`)
-  or its level, and Foundry's `level` and `value` on an aura stay in the backlog.
+  `ChoiceSet` in Pioneer's spelling (a value read from a pick of the granting entry's own `ChoiceSet`,
+  `{item|flags.system.rulesSelections.skill}`, is `{ choice: 'skill' }`, and the grant waits for that pick), and drops
+  `nestUnderGranter` and `reevaluateOnUpdate`, as a Pioneer grant is derived and follows its predicate. A name-form
+  compendium UUID (`…equipment-srd.Item.Holy Water`) resolves, when no entry keeps that document's UUID, to the one entry
+  of the kinds its pack makes with the name's slug (never the bestiary glossary). Foundry's default of detaching a granted
+  physical item is not read for a build entry (ancestry, background, class, feat, heritage and their features), whose grant
+  stays derived unless it says `granter: detach`; an effect or condition granting one stays in the backlog. An `Aura`
+  takes its `radius` (feet or a formula; `@item.badge.value` is `@item.value`), its `traits` and its `slug`, and each
+  effect's `uuid` as the entry `effect` it resolves to, with `affects`, `includesSelf` and `events`. An effect that does
+  not resolve, a predicate that reads the effect's origin (`{item|origin.signature}`) or its level, and Foundry's `level`
+  and `value` on an aura stay in the backlog.
 - **Dropped on purpose.** `TokenLight`, `TokenEffectIcon` and `TokenMark` only change a Foundry token (its light, the
   icon of an effect on it, a mark), and Pioneer has no token. The import drops them with the reason `token-only` and
   prints them apart from the untranslated rule elements; they are not in the backlog, so an entry whose only gap
@@ -781,8 +1038,9 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
     and each class slug `class-dc`, `spell` `spell-dc`, `class-spell` `class-or-spell-dc` (Foundry's higher of the
     two), `ac` and `armor` `ac`, otherwise the statistic's selector. That DC belongs to whoever does not roll
     (`rollerRole`, by default the target for a save and the origin otherwise), and a `Check`'s DC is the reader's
-    own, so it is kept only when the target rolls; a check the reader rolls against a target's DC is reported. A
-    whole-number `dc` plus any `adjustment`, `basic` on a save, namespaced `options` and the label carry over.
+    own, so it is kept only when the target rolls; a check the reader rolls against a target's DC drops it (dropped
+    on purpose, below). A whole-number `dc` plus any `adjustment`, `basic` on a save, namespaced `options`
+    (`inflicts:frightened`) and the label carry over.
   - `@Damage` and typed inline rolls (`[[/r 2d6[fire]]]`) are `Damage`: one instance per comma-separated part, its
     `[type,category]` flavour read into a damage type, `persistent` or `splash` (also an inner `[splash]` around
     the whole formula, `(1[splash])`; one around part of it does not translate), with `healing` and `untyped`
@@ -790,10 +1048,21 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
   - `@Template` is a `Template`; Foundry's label is dropped, since the node renders the area in the reader's units.
   - An inline roll of a whole number of rounds, minutes, hours or days is a `Duration`. Any other roll reads as its
     label, else its formula, since rich text has no roll node; one whose formula reads the actor or item is reported.
-  - What has no place in a node (`traits`, unnamespaced `options`, an untranslatable reference or damage type, a
-    shape Pioneer lacks, `@Embed`) is reported by enricher and parameter (`@Check[traits]`, `@UUID[spell-effects]`).
-    An enricher that does not translate keeps its label as text, else what Foundry would show: the target's name,
-    the statistic's words, the area (`20-foot burst`) or the formula. Only `@Embed` without a label is dropped.
+  - What has no place in a node and is not worth one is **dropped on purpose**, with a reason, and listed apart from
+    the gaps (`droppedEnrichers` in the dry-run report; never in a pack's backlog):
+    - `no-node`: the node has no field for it: a check's or damage's `traits`, a damage roll's `options`, the DC,
+      statistic or variant (`dc=`, `skill=`, `statistic=`, `variant=`) an action macro is run with, a check the
+      reader rolls against a target's DC.
+    - `presentation`: it only tags or styles Foundry's page: the unnamespaced options `area-effect` and
+      `damaging-effect`, a table's `class`.
+    - `reads-actor`: it reads the actor, item or kingdom the description is written for, which a description
+      has none of: a DC of `@self.level` or `resolve(@kingdom.control.dc)`, a damage formula over `@item.rank`.
+  - `@Embed[<uuid> inline]` copies another document's text; Pioneer links to the entry instead, so it reads as the
+    `@UUID` link would: a `Ref` when the target is imported, else reported by pack.
+  - What is left, and has a fix in view, is reported by enricher and parameter (`@UUID[spell-effects]`, an
+    untranslatable damage type, a shape Pioneer lacks). An enricher that does not translate keeps its label as text,
+    else what Foundry would show: the target's name, the statistic's words, the area (`20-foot burst`) or the
+    formula. An action macro for an action another official pack imported resolves through that pack's entries.
     `@Localize` is inlined before this pass (Labels, above). Parameters that only change how Foundry shows a roll
     (`showDC`, `name`, `immutable`, `targetOwner`, `shortLabel`) are ignored.
 - **Kind data.** Every Foundry type is filed under a kind (`FOUNDRY_TYPE_KINDS`), a feat of category `classfeature`
@@ -932,8 +1201,10 @@ burst`, `15-foot emanation centered on you`); a shape Pioneer lacks is reported.
     the rank they name, or at a rank each when they differ; a leading `DC 30` is its `dc` and `as determined by the
 tradition of spell cast in the ritual` its `pick`. Its secondary checks are separated by `;` where Foundry uses
     one, else by commas, each a choice of skills joined by `or`; a note `(whichever is used for the primary check)` or
-    `(whichever isn't used …)` is the check's `pick`, and keeps a comma list before it as one check. Any other note
-    (`you must be a demon`) is reported and leaves the ritual without data.
+    `(whichever isn't used …)` is the check's `pick`, and keeps a comma list before it as one check. A note after a rank
+    (`expert; you must be a demon`) is the check's `note`, and `mythic` is a rank of its own. A list ending in `or`
+    (`Diplomacy, Intimidation, or Society`) is one check of alternatives. Any wording that still does not map is kept
+    as the check's text rather than reported.
   - An effect's `category` is its pack's (`spell-effects` is `spell`, likewise `feat`, `equipment` and `other`;
     `campaign-effects`, the GM's, is `other` rather than a category of its own); one from any other pack is reported.
     Its duration is a count of rounds to days with Foundry's `expiry` and `sustained`, a `turn` for a count of none
@@ -1020,7 +1291,7 @@ tradition of spell cast in the ritual` its `pick`. Its secondary checks are sepa
   element is dropped (a `GrantItem` of nothing stays untranslated), a `Ref` in rich text becomes its label, else the
   target's name, as text, and any other reference (a field of `data`) leaves the entry out too. Entries are written
   sorted by kind then slug, one `<kind>.json` per kind, with a `ContentEntry`'s key order, and formatted with
-  oxfmt, so a re-run is a clean diff; the target pack's entry files are replaced whole, its `pack.json` kept. The
+  bun fmt, so a re-run is a clean diff; the target pack's entry files are replaced whole, its `pack.json` kept. The
   catalog imports pack files statically (`json-packs.js`, `ogl-packs.js`, `orc-packs.js`), so the CLI names the files to
   register there and a test fails while any committed pack file is not.
 - **Backlog.** `content/import/<pack>.json`'s `backlog` (`BacklogItem`), sorted by entry: per entry, its gaps (an

@@ -10,9 +10,9 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
  * may import the other.
  */
 export class UserAuthorDirectory extends AuthorDirectory {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
@@ -23,6 +23,7 @@ export class UserAuthorDirectory extends AuthorDirectory {
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
+
     return row === undefined ? undefined : ContentText.parse(row.displayName);
   }
 }

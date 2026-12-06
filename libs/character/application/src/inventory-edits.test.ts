@@ -1,16 +1,18 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
 import {
+  CarryState,
   CharacterCommand,
   CharacterName,
-  CarryState,
   CharacterPatchField,
+  CoinChangeSchema,
   CoinsSchema,
   HANDS_MAX,
   INVENTORY_ITEMS_MAX,
   InventoryItemId,
   InventoryItemName,
   ItemQuantity,
+  LedgerReason,
   ONE_HAND,
   STOWED,
 } from '@pioneer/character/domain';
@@ -19,6 +21,7 @@ import { humanAncestryId, ITEM_FIXTURES, ItemFixture, itemFixtureId } from '@pio
 import { ContentId } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError, VersionConflictError } from '@pioneer/shared/kernel';
+import type { FieldIssue } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { CharacterService } from './character-service';
@@ -30,9 +33,11 @@ const one = ItemQuantity.parse(1);
 /** The id of the one item `character` carries. */
 function onlyItem(character: Character): InventoryItemId {
   const [item] = character.document.inventory.items;
+
   if (item === undefined) {
     throw new Error('Expected one item');
   }
+
   return item.id;
 }
 
@@ -51,6 +56,7 @@ describe('CharacterService inventory edits', () => {
   /** Applies `patch` to the character at its current version and keeps the result. */
   async function edit(patch: CharacterPatch): Promise<Character> {
     ({ character } = await service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
+
     return character;
   }
 
@@ -58,15 +64,20 @@ describe('CharacterService inventory edits', () => {
     const item = itemFixtureId(name);
     const saved = await edit({ field: CharacterPatchField.GiftItem, item, quantity: one, container });
     const added = saved.document.inventory.items.at(-1);
+
     if (added === undefined) {
       throw new Error('Nothing was added');
     }
+
     return added.id;
   }
 
-  async function refusal(patch: CharacterPatch): Promise<unknown> {
+  async function refusal(patch: CharacterPatch): Promise<ReadonlyArray<FieldIssue>> {
     const error = await rejection(service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
     expect(error).toBeInstanceOf(ValidationError);
+
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     return (error as ValidationError).issues;
   }
 
@@ -89,7 +100,11 @@ describe('CharacterService inventory edits', () => {
           carry: STOWED,
         },
       ],
+      customItems: [],
       coins: CoinsSchema.parse({ gp: 15 }),
+      ledger: [
+        expect.objectContaining({ reason: LedgerReason.Adjustment, change: CoinChangeSchema.parse({ gp: 15 }) }),
+      ],
     });
     expect(repository.audits.map(({ command }) => command)).toStrictEqual([
       CharacterCommand.CreateCharacter,
@@ -121,6 +136,11 @@ describe('CharacterService inventory edits', () => {
       { item: arrows, quantity: ItemQuantity.parse(15) },
     ]);
     expect(character.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ sp: 8, cp: 5 }));
+    expect(character.document.inventory.ledger.map(({ reason }) => reason)).toStrictEqual([
+      LedgerReason.Adjustment,
+      LedgerReason.Purchase,
+      LedgerReason.Purchase,
+    ]);
     expect(repository.audits.map(({ command }) => command).slice(-2)).toStrictEqual([
       CharacterCommand.BuyItem,
       CharacterCommand.BuyItem,
@@ -272,9 +292,13 @@ describe('CharacterService inventory limits and staleness', () => {
       // oxlint-disable-next-line no-await-in-loop -- each add needs the version the previous one saved
       ({ character } = await service.patch(amiri, character.id, { expectedVersion: character.version, patch: rope }));
     }
+
     const error = await rejection(
       service.patch(amiri, character.id, { expectedVersion: character.version, patch: rope }),
     );
+
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as ValidationError).issues).toStrictEqual([
       {
         path: ['patch', 'item'],
@@ -288,10 +312,12 @@ describe('CharacterService inventory limits and staleness', () => {
     const { character: added } = await service.patch(amiri, character.id, { expectedVersion: stale, patch: rope });
     const removal: CharacterPatch = { field: CharacterPatchField.RemoveItem, id: onlyItem(added) };
     await service.patch(amiri, character.id, { expectedVersion: added.version, patch: removal });
+
     // A second tab, still at the version before the removal, removes the same item.
     const error = await rejection(
       service.patch(amiri, character.id, { expectedVersion: added.version, patch: removal }),
     );
+
     expect(error).toBeInstanceOf(VersionConflictError);
   });
 });

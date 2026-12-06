@@ -186,7 +186,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-cerebral-barbell-weapon",
+        "choices": [
+          {
+            "value": "f94bb3e8-7bc6-55a2-9e40-e7c46f4d61f9",
+            "label": "Cerebral Barbell",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cerebral-barbell",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "7230603d-7011-5e26-8baf-0ed10949f317",
+            "label": "Cerebral Barbell (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cerebral-barbell-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "12f1fb3c-90d0-5098-83f5-c39a9673c1a9",
+            "label": "Cerebral Barbell (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cerebral-barbell-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "cerebral-barbell"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.zXoezc8AxZkh0aFB"
     },
@@ -403,6 +454,56 @@
         "mode": "upgrade",
         "value": 3,
         "predicate": ["cheery-chime:cheery-chime-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-cheery-chime-armor",
+        "choices": [
+          {
+            "value": "53022867-4d28-5738-81e5-242bdb2f4d04",
+            "label": "Cheery Chime",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "6164e238-5ce5-5c67-83a5-412ee73db1bb",
+            "label": "Cheery Chime (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "2da76d8e-986a-580a-9e8a-d2a5155a30d6",
+            "label": "Cheery Chime (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "cheery-chime"
       }
     ],
     "externalIds": {
@@ -470,7 +571,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-cheery-chime-weapon",
+        "choices": [
+          {
+            "value": "53022867-4d28-5738-81e5-242bdb2f4d04",
+            "label": "Cheery Chime",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "6164e238-5ce5-5c67-83a5-412ee73db1bb",
+            "label": "Cheery Chime (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "2da76d8e-986a-580a-9e8a-d2a5155a30d6",
+            "label": "Cheery Chime (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:cheery-chime-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "cheery-chime"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.Zlic4FK23xUjUR0i"
     },
@@ -868,7 +1020,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-energizing-vial-weapon",
+        "choices": [
+          {
+            "value": "cff13e70-74cb-544b-9c8b-1abf11493d03",
+            "label": "Energizing Vial",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:energizing-vial",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a36148a4-9cf5-584a-8af4-64dbfb2a7ac5",
+            "label": "Energizing Vial (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:energizing-vial-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "b1e159f4-727f-53d7-b0d8-5e62343360f4",
+            "label": "Energizing Vial (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:energizing-vial-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "energizing-vial"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.UPeHUz2pBR3cd980"
     },
@@ -956,6 +1159,133 @@
           }
         ],
         "prompt": "Select a resistance."
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-energy-shield-tunic",
+        "choices": [
+          {
+            "value": "35a3abb2-a4a3-587f-8d93-48d965175bff",
+            "label": "Energy Shield Tunic",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:energy-shield-tunic",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "ed8b1084-0fa8-5f9f-b9ff-1daf04a2aa9f",
+            "label": "Energy Shield Tunic (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:energy-shield-tunic-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "energy-shield-tunic"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "resistance",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "prompt": "Select a resistance.",
+        "rollOption": "effect-energy-shield-tunic-resistance"
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": 10,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic", "effect-energy-shield-tunic-resistance:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": 10,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic", "effect-energy-shield-tunic-resistance:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": 10,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic", "effect-energy-shield-tunic-resistance:electricity"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": 10,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic", "effect-energy-shield-tunic-resistance:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": 10,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic", "effect-energy-shield-tunic-resistance:sonic"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": 15,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic-greater", "effect-energy-shield-tunic-resistance:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": 15,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic-greater", "effect-energy-shield-tunic-resistance:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": 15,
+        "predicate": [
+          "energy-shield-tunic:energy-shield-tunic-greater",
+          "effect-energy-shield-tunic-resistance:electricity"
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": 15,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic-greater", "effect-energy-shield-tunic-resistance:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": 15,
+        "predicate": ["energy-shield-tunic:energy-shield-tunic-greater", "effect-energy-shield-tunic-resistance:sonic"]
       }
     ],
     "externalIds": {
@@ -1107,6 +1437,56 @@
         "mode": "upgrade",
         "value": 2,
         "predicate": ["five-feather-wreath:five-feather-wreath-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-five-feather-wreath-armor",
+        "choices": [
+          {
+            "value": "75c01af8-9f76-508c-b56e-6e07c61729af",
+            "label": "Five-Feather Wreath",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:five-feather-wreath",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "45d89e4b-5e94-5e7a-8c02-f009f652378d",
+            "label": "Five-Feather Wreath (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:five-feather-wreath-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "3ecfe55b-33d5-5196-83c7-38090c3e84b0",
+            "label": "Five-Feather Wreath (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:five-feather-wreath-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "five-feather-wreath"
       }
     ],
     "externalIds": {
@@ -1192,6 +1572,56 @@
         "type": ["fire"],
         "value": 10,
         "predicate": ["flaming-star:flaming-star-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-flaming-star-armor",
+        "choices": [
+          {
+            "value": "d5f9ff53-2b9e-5145-a6d6-173d150d389b",
+            "label": "Flaming Star",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "ebe07a2a-b057-5c4b-90e8-38cdebbd3784",
+            "label": "Flaming Star (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "6f32aa76-a460-5772-a9bb-879b1f146574",
+            "label": "Flaming Star (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "flaming-star"
       }
     ],
     "externalIds": {
@@ -1259,7 +1689,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-flaming-star-weapon",
+        "choices": [
+          {
+            "value": "d5f9ff53-2b9e-5145-a6d6-173d150d389b",
+            "label": "Flaming Star",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "ebe07a2a-b057-5c4b-90e8-38cdebbd3784",
+            "label": "Flaming Star (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "6f32aa76-a460-5772-a9bb-879b1f146574",
+            "label": "Flaming Star (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:flaming-star-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "flaming-star"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.OxCVZSvWVJsOGAZN"
     },
@@ -1403,6 +1884,56 @@
         "type": ["void"],
         "value": 10,
         "predicate": ["grim-sandglass:grim-sandglass-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-grim-sandglass-armor",
+        "choices": [
+          {
+            "value": "1355cff3-c1ff-507e-9add-31b3be18ebab",
+            "label": "Grim Sandglass",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "15a61961-551d-5d7d-aa17-120faf5d17d7",
+            "label": "Grim Sandglass (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "4955ce15-73a8-50ba-9feb-80e61a15138f",
+            "label": "Grim Sandglass (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "grim-sandglass"
       }
     ],
     "externalIds": {
@@ -1470,7 +2001,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-grim-sandglass-weapon",
+        "choices": [
+          {
+            "value": "1355cff3-c1ff-507e-9add-31b3be18ebab",
+            "label": "Grim Sandglass",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "15a61961-551d-5d7d-aa17-120faf5d17d7",
+            "label": "Grim Sandglass (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "4955ce15-73a8-50ba-9feb-80e61a15138f",
+            "label": "Grim Sandglass (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:grim-sandglass-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "grim-sandglass"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.m4WpxepWRV1u1Kcw"
     },
@@ -1539,7 +2121,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-helping-hand-armor",
+        "choices": [
+          {
+            "value": "223b4edc-31a5-5cd6-893c-d9e3e660e2c0",
+            "label": "Helping Hand",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "4f0ddb03-0aaf-51ca-a1bc-2354b97fb981",
+            "label": "Helping Hand (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "62b9d11b-d27b-556a-8bbc-bcc0895101be",
+            "label": "Helping Hand (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "helping-hand"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.mMjWrkt5usgrvik8"
     },
@@ -1629,6 +2262,56 @@
         "mode": "upgrade",
         "value": 3,
         "predicate": ["helping-hand:helping-hand-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-helping-hand-weapon",
+        "choices": [
+          {
+            "value": "223b4edc-31a5-5cd6-893c-d9e3e660e2c0",
+            "label": "Helping Hand",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "4f0ddb03-0aaf-51ca-a1bc-2354b97fb981",
+            "label": "Helping Hand (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "62b9d11b-d27b-556a-8bbc-bcc0895101be",
+            "label": "Helping Hand (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:helping-hand-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "helping-hand"
       }
     ],
     "externalIds": {
@@ -1762,7 +2445,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-hydrating-pinwheel-weapon",
+        "choices": [
+          {
+            "value": "76036efe-cb2d-5ee3-a245-d6c7a67c92e6",
+            "label": "Hydrating Pinwheel",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:hydrating-pinwheel",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "b870c77f-90e0-53a7-90d6-b503d716dfd7",
+            "label": "Hydrating Pinwheel (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:hydrating-pinwheel-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d94d316c-522c-55b1-8657-0cb67d860da4",
+            "label": "Hydrating Pinwheel (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:hydrating-pinwheel-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "hydrating-pinwheel"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.0KAuznEIg2shAfgE"
     },
@@ -1875,7 +2609,96 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "null-field",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "force",
+            "label": "Force"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-null-field-null-field"
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:electricity"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["force"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:force"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:sonic"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["vitality"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:vitality"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["void"],
+        "value": "floor(@level / 2)",
+        "predicate": ["effect-null-field-null-field:void"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.iKBAIjIG52XJbH7B"
     },
@@ -2228,7 +3051,76 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-perfect-droplet-armor",
+        "choices": [
+          {
+            "value": "1b742fbb-80af-509d-a7a1-7b872db1dd9e",
+            "label": "Perfect Droplet",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:perfect-droplet",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "c5405a9a-b8ce-590d-8ef5-0a4d9ed272f6",
+            "label": "Perfect Droplet (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:perfect-droplet-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "4f91b26d-497b-55d4-a106-da4b9f1fed00",
+            "label": "Perfect Droplet (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:perfect-droplet-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "perfect-droplet"
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 2,
+        "predicate": ["perfect-droplet:perfect-droplet"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 5,
+        "predicate": ["perfect-droplet:perfect-droplet-greater"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["water"],
+        "value": 10,
+        "predicate": ["perfect-droplet:perfect-droplet-major"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.VZCcjwsQX1wnYlTn"
     },
@@ -2278,7 +3170,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 40
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.z8FvdsKEY4lB2L8b"
     },
@@ -2429,6 +3328,42 @@
         "mode": "upgrade",
         "value": 4,
         "predicate": ["potion-of-stable-form:potion-of-stable-form-greater"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-potion-of-stable-form",
+        "choices": [
+          {
+            "value": "006e2a9f-51ab-5fc7-940e-ed15999699b7",
+            "label": "Potion of Stable Form",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:potion-of-stable-form",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "3275b72a-e089-518f-bab7-f79a427bda8a",
+            "label": "Potion of Stable Form (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:potion-of-stable-form-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "potion-of-stable-form"
       }
     ],
     "externalIds": {
@@ -2875,6 +3810,42 @@
         "mode": "upgrade",
         "value": 3,
         "predicate": ["silver-tongue:silver-tongue-greater"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-silver-tongue-armor",
+        "choices": [
+          {
+            "value": "03d5fec4-ed64-5bfc-9a98-697b5a5cf167",
+            "label": "Silver Tongue",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:silver-tongue",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "84ef855d-421b-5df4-8ee4-ea319cd527de",
+            "label": "Silver Tongue (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:silver-tongue-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "silver-tongue"
       }
     ],
     "externalIds": {
@@ -2950,6 +3921,42 @@
         "mode": "upgrade",
         "value": 3,
         "predicate": ["silver-tongue:silver-tongue-greater"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-silver-tongue-weapon",
+        "choices": [
+          {
+            "value": "03d5fec4-ed64-5bfc-9a98-697b5a5cf167",
+            "label": "Silver Tongue",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:silver-tongue",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "84ef855d-421b-5df4-8ee4-ea319cd527de",
+            "label": "Silver Tongue (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:silver-tongue-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "silver-tongue"
       }
     ],
     "externalIds": {
@@ -3413,7 +4420,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-thirsty-chalice-weapon",
+        "choices": [
+          {
+            "value": "10eef96c-9067-504b-ba10-b054dc924377",
+            "label": "Thirsty Chalice",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:thirsty-chalice",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "cda585ac-677a-5e66-a47b-2fb9942a1ec2",
+            "label": "Thirsty Chalice (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:thirsty-chalice-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a29f3410-3beb-51e3-8ecf-7aaa13a08c1b",
+            "label": "Thirsty Chalice (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:thirsty-chalice-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "thirsty-chalice"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.fUm1q1yCidJjoOxg"
     },
@@ -3543,6 +4601,45 @@
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:invocation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use invocation actions this turn."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:feat",
+          {
+            "or": ["item:trait:invocation", "item:slug:dance-of-bloody-ink", "item:slug:song-of-glorious-invocation"]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use invocation actions this turn."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3611,7 +4708,141 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-trinity-geode-armor",
+        "choices": [
+          {
+            "value": "2696ded5-144c-5540-8366-ecd4271c6b67",
+            "label": "Trinity Geode",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f5b670a1-47cc-53cb-8b57-92c4e725ecdc",
+            "label": "Trinity Geode (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "99552ed2-8edd-53b8-931c-a44dacc09aa9",
+            "label": "Trinity Geode (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "trinity-geode"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "spell-category",
+        "choices": [
+          {
+            "value": "1",
+            "label": "Cantrip",
+            "predicate": ["trinity-geode:trinity-geode"]
+          },
+          {
+            "value": "3",
+            "label": "Cantrip",
+            "predicate": ["trinity-geode:trinity-geode-greater"]
+          },
+          {
+            "value": "5",
+            "label": "Cantrip",
+            "predicate": ["trinity-geode:trinity-geode-major"]
+          },
+          {
+            "value": "2",
+            "label": "Non-Cantrip",
+            "predicate": ["trinity-geode:trinity-geode"]
+          },
+          {
+            "value": "6",
+            "label": "Non-Cantrip",
+            "predicate": ["trinity-geode:trinity-geode-greater"]
+          },
+          {
+            "value": "10",
+            "label": "Non-Cantrip",
+            "predicate": ["trinity-geode:trinity-geode-major"]
+          }
+        ],
+        "prompt": "Select cantrip or non-cantrip spell.",
+        "rollOption": "effect-trinity-geode-armor-spell-category",
+        "display": {
+          "label": "Trinity Geode"
+        }
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 1,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:1"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 3,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:3"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 5,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:5"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 2,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:2"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 6,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:6"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 10,
+        "exceptions": ["adamantine"],
+        "predicate": ["effect-trinity-geode-armor-spell-category:10"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.oqwrw6XztVlS9tEG"
     },
@@ -3680,7 +4911,58 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-trinity-geode-weapon",
+        "choices": [
+          {
+            "value": "2696ded5-144c-5540-8366-ecd4271c6b67",
+            "label": "Trinity Geode",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f5b670a1-47cc-53cb-8b57-92c4e725ecdc",
+            "label": "Trinity Geode (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "99552ed2-8edd-53b8-931c-a44dacc09aa9",
+            "label": "Trinity Geode (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:trinity-geode-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "trinity-geode"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.WRV0XjiEHdlBpduS"
     },
@@ -3691,6 +4973,53 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "e6311034-b6e7-56a7-af8d-5483f5647ed3",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:effect-twin-eidolon",
+    "name": "Effect: Twin Eidolon",
+    "level": 20,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "d2a19021-1836-541d-8384-0f721acf9f3e"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform to match your eidolon, using your eidolon's statistics other than your own Intelligence, Wisdom and Charisma modifiers, including their evolutions, until your eidolon unmanifests. You can't cast spells your eidolon couldn't, or benefit from magic items that don't benefit your eidolon."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -3883,7 +5212,7 @@
     "name": "Spell Effect: Aberrant Form",
     "level": 5,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -4041,7 +5370,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 2d8 bludgeoning, and after a successful Strike, you can spend an action to attempt to Grab the target."
+                        "text": " 2d8 bludgeoning, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target."
                       }
                     ]
                   }
@@ -4103,7 +5440,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 2d10 piercing, and after a successful Strike, you can spend an action to attempt to Grab the target"
+                        "text": " 2d10 piercing, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target"
                       }
                     ]
                   }
@@ -4369,6 +5714,86 @@
         "rollOption": "aberrant-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "land": 30,
+            "swim": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "bludgeoning"
+              }
+            }
+          ],
+          "traits": ["aberration"]
+        },
+        "brackets": [
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 13,
+            "strikes": [
+              {
+                "slug": "claw",
+                "traits": ["reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "21 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 23
+              }
+            ],
+            "tempHP": 26,
+            "strikes": [
+              {
+                "slug": "claw",
+                "traits": ["reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["aberrant-form:chuul"]
+      },
+      {
         "key": "Note",
         "selectors": ["claw-damage"],
         "title": "Spell Effect: Aberrant Form",
@@ -4384,6 +5809,114 @@
           }
         ],
         "predicate": ["aberrant-form:chuul"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "climb": 30,
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d10",
+                "damageType": "piercing"
+              }
+            },
+            {
+              "slug": "leg",
+              "baseType": "leg",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "piercing"
+              }
+            }
+          ],
+          "traits": ["aberration"]
+        },
+        "brackets": [
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 13,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "traits": ["reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              },
+              {
+                "slug": "leg",
+                "traits": ["agile", "reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "21 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 23
+              }
+            ],
+            "tempHP": 26,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "traits": ["reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              },
+              {
+                "slug": "leg",
+                "traits": ["agile", "reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["aberrant-form:gogiteth"]
       },
       {
         "key": "Note",
@@ -4403,6 +5936,114 @@
         "predicate": ["aberrant-form:gogiteth"]
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "climb": 20,
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "slashing"
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d12",
+                "damageType": "piercing"
+              }
+            }
+          ],
+          "traits": ["aberration"]
+        },
+        "brackets": [
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 13,
+            "strikes": [
+              {
+                "slug": "claw",
+                "traits": ["agile", "reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              },
+              {
+                "slug": "jaws",
+                "traits": ["reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "21 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 23
+              }
+            ],
+            "tempHP": 26,
+            "strikes": [
+              {
+                "slug": "claw",
+                "traits": ["agile", "reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              },
+              {
+                "slug": "jaws",
+                "traits": ["reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["aberrant-form:gug"]
+      },
+      {
         "key": "Note",
         "selectors": ["skill:acrobatics"],
         "title": "Spell Effect: Aberrant Form",
@@ -4418,6 +6059,84 @@
           }
         ],
         "predicate": ["aberrant-form:gug", "action:squeeze"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d12",
+                "damageType": "bludgeoning"
+              }
+            }
+          ],
+          "traits": ["aberration"]
+        },
+        "brackets": [
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 13,
+            "strikes": [
+              {
+                "slug": "fist",
+                "traits": ["reach-10"],
+                "modifier": 18,
+                "damage": {
+                  "modifier": 8
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "21 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 23
+              }
+            ],
+            "tempHP": 26,
+            "strikes": [
+              {
+                "slug": "fist",
+                "traits": ["reach-15"],
+                "modifier": 22,
+                "damage": {
+                  "modifier": 13
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["aberrant-form:ofalth"]
       },
       {
         "key": "FlatModifier",
@@ -4441,6 +6160,61 @@
     }
   },
   {
+    "id": "4fbfa65e-0f96-50cc-8bfe-02233feff1c7",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-amalgamizing-leap",
+    "name": "Spell Effect: Amalgamizing Leap",
+    "level": 8,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5439e142-97e9-5025-8cff-16cf5ed3a0dc"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You and a target creature are fused together until the end of your next turn. You gain 40 temporary Hit Points, all Speeds and special senses possessed by the target unless you already have better, and your reach increases by 5 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": 40
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
     "id": "0028319d-f416-5191-9da6-9b21892f2c54",
     "pack": "impossible-magic",
     "kind": "effect",
@@ -4448,7 +6222,7 @@
     "name": "Spell Effect: Angel Form",
     "level": 7,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -4953,12 +6727,208 @@
         "rollOption": "angel-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "speeds": {
+            "fly": 40,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "weaknesses": [
+            {
+              "type": "unholy",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "scimitar",
+              "label": "Scimitar",
+              "baseType": "scimitar",
+              "ability": "str",
+              "category": "martial",
+              "group": "sword",
+              "traits": ["fire", "forceful", "holy", "magical", "sweep"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["holy", "angel", "celestial"],
+          "hasHands": true
+        },
+        "brackets": [
+          {
+            "start": 7,
+            "size": "medium",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 25
+              }
+            ],
+            "tempHP": 40,
+            "strikes": [
+              {
+                "slug": "scimitar",
+                "modifier": 25
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 60,
+            "weaknesses": [
+              {
+                "type": "unholy",
+                "value": 15
+              }
+            ],
+            "strikes": [
+              {
+                "slug": "scimitar",
+                "modifier": 30
+              }
+            ]
+          }
+        ],
+        "predicate": ["angel-form:balisse"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["scimitar-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "fire",
         "predicate": ["angel-form:balisse"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "speeds": {
+            "fly": 40,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "weaknesses": [
+            {
+              "type": "unholy",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fist",
+              "label": "Fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "holy", "magical", "unarmed"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "piercing-hymn",
+              "label": "Piercing Hymn",
+              "category": "unarmed",
+              "traits": ["holy", "magical", "sonic"],
+              "range": 90,
+              "damage": {
+                "dice": 3,
+                "die": "d6",
+                "damageType": "sonic",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["holy", "angel", "celestial"],
+          "hasHands": true
+        },
+        "brackets": [
+          {
+            "start": 7,
+            "size": "small",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 25
+              }
+            ],
+            "tempHP": 40,
+            "strikes": [
+              {
+                "slug": "fist",
+                "modifier": 25
+              },
+              {
+                "slug": "piercing-hymn",
+                "modifier": 25
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 60,
+            "weaknesses": [
+              {
+                "type": "unholy",
+                "value": 15
+              }
+            ],
+            "strikes": [
+              {
+                "slug": "fist",
+                "modifier": 30
+              },
+              {
+                "slug": "piercing-hymn",
+                "modifier": 30
+              }
+            ]
+          }
+        ],
+        "predicate": ["angel-form:choral"]
       },
       {
         "key": "Note",
@@ -4990,6 +6960,214 @@
             "or": ["item:trait:auditory", "item:trait:sonic"]
           }
         ]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "speeds": {
+            "fly": 40,
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "weaknesses": [
+            {
+              "type": "unholy",
+              "value": 10
+            }
+          ],
+          "resistances": [
+            {
+              "type": "electricity",
+              "value": 10
+            },
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "composite-shortbow",
+              "label": "Composite Shortbow",
+              "baseType": "composite-shortbow",
+              "ability": "str",
+              "category": "martial",
+              "group": "bow",
+              "traits": ["deadly-2d10", "holy", "magical", "propulsive"],
+              "range": 60,
+              "damage": {
+                "dice": 3,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "group": "brawling",
+              "traits": ["agile", "holy", "magical"],
+              "damage": {
+                "dice": 3,
+                "die": "d4",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["holy", "angel", "celestial"],
+          "hasHands": true
+        },
+        "brackets": [
+          {
+            "start": 7,
+            "size": "small",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 25
+              }
+            ],
+            "tempHP": 40,
+            "strikes": [
+              {
+                "slug": "composite-shortbow",
+                "modifier": 25
+              },
+              {
+                "slug": "fist",
+                "modifier": 25
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 60,
+            "weaknesses": [
+              {
+                "type": "unholy",
+                "value": 15
+              }
+            ],
+            "strikes": [
+              {
+                "slug": "composite-shortbow",
+                "modifier": 30
+              },
+              {
+                "slug": "fist",
+                "modifier": 30
+              }
+            ]
+          }
+        ],
+        "predicate": ["angel-form:kuribu"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "speeds": {
+            "fly": 60,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "weaknesses": [
+            {
+              "type": "unholy",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "group": "brawling",
+              "traits": ["agile", "holy", "magical", "nonlethal"],
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["holy", "angel", "celestial"],
+          "hasHands": true
+        },
+        "brackets": [
+          {
+            "start": 7,
+            "size": "medium",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 25
+              }
+            ],
+            "tempHP": 40,
+            "strikes": [
+              {
+                "slug": "fist",
+                "modifier": 25
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 60,
+            "weaknesses": [
+              {
+                "type": "unholy",
+                "value": 15
+              }
+            ],
+            "strikes": [
+              {
+                "slug": "fist",
+                "modifier": 30
+              }
+            ]
+          }
+        ],
+        "predicate": ["angel-form:tennin"]
       },
       {
         "key": "DamageDice",
@@ -5428,7 +7606,57 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": ["item:equipped"]
+        }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": "ceil((@item.level - 2) / 2)",
+        "dieSize": "d8",
+        "damageType": "force"
+      },
+      {
+        "key": "Note",
+        "selectors": ["picked:weapon-attack"],
+        "title": "Spell Effect: Blink Charge",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a failure, the Strike deals no damage, but the target takes (ceil((@actor.flags.system.blinkCharge - 4)/2))d8[force] damage."
+              }
+            ]
+          }
+        ],
+        "outcome": ["failure"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["picked:weapon-attack"],
+        "title": "Spell Effect: Blink Charge",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical failure, the Strike deals no damage and you take (ceil((@actor.flags.system.blinkCharge - 4)/2))d8[force] damage."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalFailure"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.lUL4nvIVYqFOwxAZ"
     },
@@ -5813,6 +8041,140 @@
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
         "predicate": ["circle-of-weakness:critical-failure"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energy-type",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "force",
+            "label": "Force"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "spell-effect-circle-of-weakness-energy-type"
+      },
+      {
+        "key": "Weakness",
+        "type": ["acid"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:acid"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:cold"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["electricity"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:electricity"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:fire"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["force"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:force"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["sonic"],
+        "value": "ceil(@item.level / 2)",
+        "predicate": ["circle-of-weakness:success", "spell-effect-circle-of-weakness-energy-type:sonic"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["acid"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:acid"
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:cold"
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["electricity"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:electricity"
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:fire"
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["force"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:force"
+        ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["sonic"],
+        "value": "ceil(@item.level / 2) * 2",
+        "predicate": [
+          {
+            "or": ["circle-of-weakness:failure", "circle-of-weakness:critical-failure"]
+          },
+          "spell-effect-circle-of-weakness-energy-type:sonic"
+        ]
       }
     ],
     "externalIds": {
@@ -5867,7 +8229,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": "5 * floor(@item.level / 3)"
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": "5 * floor(@item.level / 3) + 1",
+        "predicate": ["self:effect:arcane-cascade"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": "5 * floor(@item.level / 3) + 2",
+        "predicate": ["feature:weapon-specialization", "self:effect:arcane-cascade"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": "5 * floor(@item.level / 3) + 3",
+        "predicate": ["feature:greater-weapon-specialization", "self:effect:arcane-cascade"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.SAkdopdD8IzOeqs1"
     },
@@ -5889,7 +8275,7 @@
     "name": "Spell Effect: Cosmic Form",
     "level": 7,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -6229,6 +8615,94 @@
         "rollOption": "cosmic-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "21 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 25
+            }
+          ],
+          "speeds": {
+            "fly": 50,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 20,
+          "strikes": [
+            {
+              "slug": "moon-fist",
+              "label": "Fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "reach-10"],
+              "modifier": 25,
+              "predicate": ["cosmic-form:moon"],
+              "damage": {
+                "dice": 2,
+                "die": "d4",
+                "damageType": "bludgeoning",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "moonbeam",
+              "ability": "dex",
+              "category": "unarmed",
+              "range": 90,
+              "modifier": 25,
+              "predicate": ["cosmic-form:moon"],
+              "damage": {
+                "dice": 2,
+                "die": "d4",
+                "damageType": "fire",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "sun-fist",
+              "label": "Fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "reach-10"],
+              "modifier": 25,
+              "predicate": ["cosmic-form:sun"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "fire",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "sunbeam",
+              "ability": "dex",
+              "category": "unarmed",
+              "range": 90,
+              "modifier": 25,
+              "predicate": ["cosmic-form:sun"],
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "fire",
+                "modifier": 10
+              }
+            }
+          ],
+          "hasHands": true
+        }
+      },
+      {
         "key": "DamageDice",
         "selectors": ["moon-fist-damage"],
         "diceNumber": 1,
@@ -6309,7 +8783,7 @@
     "name": "Spell Effect: Daemon Form",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -6772,7 +9246,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 1d6 slashing plus 1d6 void, and after a successful Strike, you can spend an action to attempt to Grab the target."
+                        "text": " 1d6 slashing plus 1d6 void, and after a successful Strike, you can spend an action to attempt to "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "ae260fde-4929-5254-a10c-a5b9eddc2f4a"
+                      },
+                      {
+                        "type": "text",
+                        "text": " the target."
                       }
                     ]
                   }
@@ -6880,6 +9362,79 @@
         "rollOption": "daemon-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "21 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 40,
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "cold",
+              "value": 10
+            },
+            {
+              "type": "poison",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "magical", "unarmed", "unholy"],
+              "modifier": 21,
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["magical", "unarmed", "unholy"],
+              "modifier": 21,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            }
+          ],
+          "hasHands": true
+        },
+        "predicate": ["daemon-form:lacridaemon"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 1,
@@ -6896,6 +9451,92 @@
         "predicate": ["daemon-form:lacridaemon"]
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "21 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 40,
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "poison",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-10", "unarmed", "unholy"],
+              "modifier": 21,
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "composite-longbow",
+              "label": "Composite Longbow",
+              "baseType": "composite-longbow",
+              "ability": "str",
+              "category": "martial",
+              "group": "bow",
+              "traits": ["deadly-d10", "magical", "propulsive", "unholy", "volley-30"],
+              "range": 100,
+              "modifier": 21,
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["magical", "reach-10", "unarmed", "unholy"],
+              "modifier": 21,
+              "damage": {
+                "dice": 2,
+                "die": "d10",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            }
+          ],
+          "hasHands": true
+        },
+        "predicate": ["daemon-form:leukodaemon"]
+      },
+      {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "status",
@@ -6906,6 +9547,74 @@
             "or": ["item:trait:death", "item:trait:disease"]
           }
         ]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "21 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 40,
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "poison",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "reach-10"],
+              "modifier": 21,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "slashing"
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-10"],
+              "modifier": 21,
+              "damage": {
+                "dice": 2,
+                "die": "d10",
+                "damageType": "piercing",
+                "modifier": 10
+              }
+            }
+          ],
+          "hasHands": true
+        },
+        "predicate": ["daemon-form:meladaemon"]
       },
       {
         "key": "FlatModifier",
@@ -6946,6 +9655,59 @@
         "dieSize": "d6",
         "damageType": "void",
         "predicate": ["daemon-form:meladaemon"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "21 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "poison",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "tentacle",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "magical", "reach-10", "unholy"],
+              "modifier": 21,
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            }
+          ],
+          "hasHands": true
+        },
+        "predicate": ["daemon-form:venedaemon"]
       }
     ],
     "externalIds": {
@@ -7000,7 +9762,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["holy", "unholy"],
+        "value": 15
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.miS33XQMZc0O9Lwx"
     },
@@ -7022,7 +9790,7 @@
     "name": "Spell Effect: Demon Form",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -7549,6 +10317,211 @@
         "rollOption": "demon-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "20 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            },
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "magical", "unholy"],
+              "modifier": 22,
+              "predicate": [
+                {
+                  "or": ["demon-form:abrikandilu", "demon-form:vloriak"]
+                }
+              ],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "hoof",
+              "baseType": "hoof",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "magical", "unholy"],
+              "modifier": 22,
+              "predicate": ["demon-form:brimorak"],
+              "damage": {
+                "dice": 2,
+                "die": "d4",
+                "damageType": "bludgeoning",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "hurled-debris",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-20", "unholy"],
+              "modifier": 22,
+              "predicate": ["demon-form:abrikandilu"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "magical", "unholy"],
+              "modifier": 22,
+              "predicate": ["demon-form:abrikandilu"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "longsword",
+              "label": "Flaming Sword",
+              "baseType": "longsword",
+              "ability": "str",
+              "category": "martial",
+              "group": "sword",
+              "traits": ["magical", "unholy"],
+              "modifier": 22,
+              "predicate": ["demon-form:brimorak"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "slashing",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "tongue",
+              "baseType": "tongue",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "reach-10", "unholy"],
+              "modifier": 22,
+              "predicate": ["demon-form:vloriak"],
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "acid",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["demon", "fiend"],
+          "hasHands": true
+        },
+        "predicate": [
+          {
+            "not": "demon-form:kithangian"
+          }
+        ]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "20 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            },
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "pincer",
+              "baseType": "pincer",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "magical", "reach-10", "unholy"],
+              "modifier": 22,
+              "damage": {
+                "dice": 1,
+                "die": "d12",
+                "damageType": "slashing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "stinger",
+              "baseType": "stinger",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "magical", "reach-10", "unholy"],
+              "modifier": 22,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["demon", "fiend"],
+          "hasHands": true
+        },
+        "predicate": ["demon-form:kithangian"]
+      },
+      {
         "key": "Note",
         "selectors": ["jaws-attack-roll"],
         "title": "Spell Effect: Demon Form",
@@ -7636,7 +10609,7 @@
     "name": "Spell Effect: Devil Form",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -8286,6 +11259,146 @@
         "rollOption": "devil-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 40,
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 5,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5,
+              "exceptions": ["silver"]
+            },
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "morningstar",
+              "label": "Morningstar",
+              "baseType": "morningstar",
+              "ability": "str",
+              "category": "martial",
+              "group": "club",
+              "traits": ["magical", "unholy", "versatile-p"],
+              "modifier": 20,
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "wing",
+              "baseType": "wing",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "unarmed", "versatile-p", "unholy"],
+              "modifier": 22,
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            }
+          ],
+          "traits": ["devil", "fiend"],
+          "hasHands": true
+        },
+        "predicate": ["devil-form:coarti"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "climb": 30,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 5,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5,
+              "exceptions": ["silver"]
+            },
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "trident",
+              "label": "Trident",
+              "baseType": "trident",
+              "ability": "str",
+              "category": "martial",
+              "group": "spear",
+              "traits": ["magical", "thrown-20", "unholy"],
+              "modifier": 20,
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 10
+              }
+            }
+          ],
+          "traits": ["devil", "fiend"],
+          "hasHands": true
+        },
+        "predicate": ["devil-form:levaloch"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["trident-damage"],
         "diceNumber": 2,
@@ -8328,12 +11441,179 @@
         }
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 25,
+            "land": 25,
+            "swim": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 5,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5,
+              "exceptions": ["silver"]
+            },
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fangs",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "modifier": 20,
+              "damage": {
+                "dice": 2,
+                "die": "d10",
+                "damageType": "piercing",
+                "modifier": 10
+              }
+            },
+            {
+              "slug": "tentacle-arm",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "unarmed"],
+              "modifier": 20,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 10
+              }
+            }
+          ],
+          "traits": ["devil", "fiend"],
+          "hasHands": true
+        },
+        "predicate": ["devil-form:sarglagon"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["tentacle-arm-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "poison",
         "predicate": ["devil-form:sarglagon"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "climb": 30,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 5,
+          "weaknesses": [
+            {
+              "type": "holy",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5,
+              "exceptions": ["silver"]
+            },
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "hoof",
+              "baseType": "hoof",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "magical", "unholy"],
+              "modifier": 22,
+              "damage": {
+                "dice": 1,
+                "die": "d4",
+                "damageType": "bludgeoning",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "trident",
+              "label": "Trident",
+              "baseType": "trident",
+              "ability": "str",
+              "category": "martial",
+              "group": "spear",
+              "traits": ["magical", "thrown-20", "unholy"],
+              "modifier": 20,
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 12
+              }
+            },
+            {
+              "slug": "whip",
+              "label": "Whip",
+              "baseType": "whip",
+              "ability": "str",
+              "category": "martial",
+              "group": "flail",
+              "traits": ["disarm", "magical", "nonlethal", "reach-10", "trip", "unholy"],
+              "modifier": 20,
+              "damage": {
+                "dice": 2,
+                "die": "d4",
+                "damageType": "slashing",
+                "modifier": 10
+              }
+            }
+          ],
+          "traits": ["devil", "fiend"],
+          "hasHands": true
+        },
+        "predicate": ["devil-form:vordine"]
       },
       {
         "key": "DamageDice",
@@ -8585,7 +11865,7 @@
     "name": "Spell Effect: Element Embodied (Air)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -8768,7 +12048,15 @@
                       },
                       {
                         "type": "text",
-                        "text": " 3d12 bludgeoning plus Push 10 feet"
+                        "text": " 3d12 bludgeoning plus "
+                      },
+                      {
+                        "type": "ref",
+                        "id": "5e41a046-b596-58c3-9259-0d67db5e73e1"
+                      },
+                      {
+                        "type": "text",
+                        "text": " 10 feet"
                       }
                     ]
                   }
@@ -8814,6 +12102,60 @@
     ],
     "rules": [
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 80
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "strikes": [
+            {
+              "slug": "gust",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-25"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d12",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "lightning-lash",
+              "category": "unarmed",
+              "traits": [],
+              "range": 80,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d10",
+                "damageType": "electricity",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "air"],
+          "hasHands": true
+        }
+      },
+      {
         "key": "Note",
         "selectors": ["gust-damage"],
         "title": "Spell Effect: Element Embodied (Air)",
@@ -8857,7 +12199,7 @@
     "name": "Spell Effect: Element Embodied (Earth)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -9086,6 +12428,70 @@
     ],
     "rules": [
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "burrow": 20,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 40,
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fist",
+              "label": "Fist",
+              "baseType": "fist",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-25"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d12",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "rock",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": [],
+              "range": 40,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "earth"],
+          "hasHands": true
+        }
+      },
+      {
         "key": "Aura",
         "slug": "spike-stones",
         "radius": 30,
@@ -9113,7 +12519,7 @@
     "name": "Spell Effect: Element Embodied (Fire)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -9326,6 +12732,71 @@
     ],
     "rules": [
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "immunities": [
+            {
+              "type": "fire"
+            }
+          ],
+          "weaknesses": [
+            {
+              "type": "cold",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "fire-mote",
+              "category": "unarmed",
+              "traits": [],
+              "range": 60,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d8",
+                "damageType": "fire",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "tendril",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-25"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d10",
+                "damageType": "fire",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "fire"],
+          "hasHands": true
+        }
+      },
+      {
         "key": "DamageDice",
         "selectors": ["tendril-damage"],
         "diceNumber": 2,
@@ -9361,7 +12832,7 @@
     "name": "Spell Effect: Element Embodied (Metal)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -9574,6 +13045,68 @@
     ],
     "rules": [
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "fly": 40,
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "resistances": [
+            {
+              "type": "electricity",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "blade",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["reach-25", "unarmed", "versatile-s"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d12",
+                "damageType": "piercing",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "metal-shard",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "versatile-s"],
+              "range": 40,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "metal"],
+          "hasHands": true
+        }
+      },
+      {
         "key": "Aura",
         "slug": "arcing-electricity",
         "radius": 30,
@@ -9601,7 +13134,7 @@
     "name": "Spell Effect: Element Embodied (Water)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -9814,6 +13347,68 @@
     ],
     "rules": [
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 40,
+            "swim": 80
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 30,
+          "resistances": [
+            {
+              "type": "fire",
+              "value": 10
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "water-spout",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": [],
+              "range": 60,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "wave",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-25"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d12",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "water"],
+          "hasHands": true
+        }
+      },
+      {
         "key": "Note",
         "selectors": ["wave-damage"],
         "title": "Spell Effect: Element Embodied (Water)",
@@ -9857,7 +13452,7 @@
     "name": "Spell Effect: Element Embodied (Wood)",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -10085,6 +13680,74 @@
       }
     ],
     "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "25 + @level"
+          },
+          "size": "gargantuan",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "climb": 35,
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 40,
+          "weaknesses": [
+            {
+              "type": "axe-vulnerability",
+              "value": 10
+            }
+          ],
+          "resistances": [
+            {
+              "type": "physical",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "branch",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-25", "unarmed"],
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d10",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            },
+            {
+              "slug": "seed",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "range": 40,
+              "modifier": 34,
+              "damage": {
+                "dice": 3,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["elemental", "wood"],
+          "hasHands": true
+        }
+      },
       {
         "key": "Aura",
         "slug": "lush-growth",
@@ -10474,6 +14137,28 @@
         "key": "TempHP",
         "value": "@item.level",
         "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "TempHP",
+        "value": "floor(@item.level / 2)",
+        "events": {
+          "onTurnStart": true
+        },
+        "predicate": ["elemental-gift:wood"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:air"]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["elemental-gift:water"]
       }
     ],
     "externalIds": {
@@ -10602,7 +14287,7 @@
     "name": "Spell Effect: Fey Form",
     "level": 4,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -11210,12 +14895,314 @@
         "rollOption": "fey-form"
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "19 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 16
+            }
+          ],
+          "speeds": {
+            "land": 25
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 30,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            },
+            {
+              "type": "fire",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "branch",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d12",
+                "damageType": "bludgeoning",
+                "modifier": 8
+              }
+            }
+          ],
+          "traits": ["fey"],
+          "hasHands": true
+        },
+        "predicate": ["fey-form:dryad"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "19 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 16
+            }
+          ],
+          "speeds": {
+            "land": 30
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "fire",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 8
+              }
+            },
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 8
+              }
+            }
+          ],
+          "traits": ["fey"]
+        },
+        "predicate": ["fey-form:elananx"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["jaws-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
         "predicate": ["fey-form:elanax"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "19 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 16
+            }
+          ],
+          "speeds": {
+            "land": 25,
+            "swim": 25
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "fire",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "aqueous-fist",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "water"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 8
+              }
+            }
+          ],
+          "traits": ["fey"],
+          "hasHands": true
+        },
+        "predicate": ["fey-form:naiad"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "19 + @level"
+          },
+          "size": "small",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 16
+            }
+          ],
+          "speeds": {
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "boot",
+              "ability": "dex",
+              "traits": ["unarmed", "agile", "versatile-b"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 8
+              }
+            },
+            {
+              "slug": "scythe",
+              "label": "Scythe",
+              "baseType": "scythe",
+              "ability": "dex",
+              "category": "martial",
+              "traits": ["deadly-d10", "trip"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d10",
+                "damageType": "slashing",
+                "modifier": 8
+              }
+            }
+          ],
+          "traits": ["fey"]
+        },
+        "predicate": ["fey-form:redcap"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "19 + @level"
+          },
+          "size": "large",
+          "skills": [
+            {
+              "skill": "skill:acrobatics",
+              "modifier": 16
+            }
+          ],
+          "speeds": {
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 15,
+          "weaknesses": [
+            {
+              "type": "cold-iron",
+              "value": 5
+            }
+          ],
+          "resistances": [
+            {
+              "type": "poison",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "hoof",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 8
+              }
+            },
+            {
+              "slug": "horn",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "modifier": 16,
+              "damage": {
+                "dice": 1,
+                "die": "d10",
+                "damageType": "piercing",
+                "modifier": 8
+              }
+            }
+          ],
+          "traits": ["fey", "beast"]
+        },
+        "predicate": ["fey-form:unicorn"]
       },
       {
         "key": "FlatModifier",
@@ -11662,6 +15649,33 @@
         "display": {
           "label": "Force Fling — Target is a creature you haven’t attacked yet this turn"
         }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": [
+          {
+            "not": "item:trait:unarmed"
+          },
+          "item:trait:agile",
+          "item:melee",
+          "item:damage:category:physical",
+          "option:new-target"
+        ]
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -4,
+        "predicate": [
+          {
+            "nor": ["item:trait:unarmed", "item:trait:agile"]
+          },
+          "item:melee",
+          "item:damage:category:physical",
+          "option:new-target"
+        ]
       }
     ],
     "externalIds": {
@@ -11973,6 +15987,106 @@
     }
   },
   {
+    "id": "ca5e749e-57ee-54df-9c2e-f8b97186c7fa",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-juvenile-companion",
+    "name": "Spell Effect: Juvenile Companion",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "7c17d67c-e490-52e4-8f5f-e0b2c20ea6c2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your companion becomes its juvenile form. It becomes Tiny if it was larger, its reach is reduced to 0 feet, all its Speeds are halved (to a minimum of 5 feet), and it gains weakness 5 to physical damage. The effect ends if your companion uses a hostile action."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "CreatureSize",
+        "value": "tiny",
+        "resizeEquipment": true,
+        "reach": {
+          "override": 0
+        }
+      },
+      {
+        "key": "Weakness",
+        "type": ["physical"],
+        "value": 5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "multiply",
+        "value": 0.5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "multiply",
+        "value": 0.5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "multiply",
+        "value": 0.5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:climb",
+        "mode": "multiply",
+        "value": 0.5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:burrow",
+        "mode": "multiply",
+        "value": 0.5
+      },
+      {
+        "key": "Change",
+        "selector": "speed:land",
+        "mode": "upgrade",
+        "value": 5
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "1f9cd765-454c-5bc6-a289-a989bfec6721",
     "pack": "impossible-magic",
     "kind": "effect",
@@ -11980,7 +16094,7 @@
     "name": "Spell Effect: Living Thunderbolt",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -12807,6 +16921,72 @@
     }
   },
   {
+    "id": "62409aec-17cd-5b09-b57e-e2181dd83a4f",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-patrons-protector",
+    "name": "Spell Effect: Patron's Protector",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "82fb4f00-0547-59e3-895f-9696e8cf819a"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar is filled with dreadful energy and becomes a powerful protective force. Its AC becomes 28, it becomes Large and gains 20 temporary Hit Points. If it is reduced to 0 Hit Points, the spell ends and it is reduced to 1 Hit Point instead."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true
+      },
+      {
+        "key": "TempHP",
+        "value": "ternary(gte(@item.level, 9), 30, 20)"
+      },
+      {
+        "key": "Change",
+        "selector": "ac",
+        "mode": "override",
+        "value": "ternary(gte(@item.level, 9), 36, 28)"
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "bdcb1805-1178-56a7-89ce-88e5521cc6cb",
     "pack": "impossible-magic",
     "kind": "effect",
@@ -13108,6 +17288,71 @@
     }
   },
   {
+    "id": "796afcd0-9f7f-5eb2-84e3-48db4871d4a8",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-sudden-swarm",
+    "name": "Spell Effect: Sudden Swarm",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "d78ce216-cf12-5765-aafd-114dc4533ef8"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar divides into a swarm. It gains immunity to precision damage and to the grappled, prone and restrained conditions, weakness 4 to area and splash damage, and resistance 4 to piercing and slashing damage. It occupies the space of a Large creature and can share spaces with other creatures."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Immunity",
+        "type": ["precision", "grappled", "prone", "restrained"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["piercing", "slashing"],
+        "value": "@item.level"
+      },
+      {
+        "key": "Weakness",
+        "type": ["area-damage", "splash-damage"],
+        "value": "@item.level"
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "d36968f8-4b4f-53c6-ac89-d53dc89a8652",
     "pack": "impossible-magic",
     "kind": "effect",
@@ -13115,7 +17360,7 @@
     "name": "Spell Effect: Summoner's Visage",
     "level": 1,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -13177,6 +17422,239 @@
       "duration": {
         "type": "time",
         "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "8caddde6-69a7-5a45-9aef-9672437c24c8",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-the-everfull-moon",
+    "name": "Spell Effect: The Everfull Moon",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "e2fe26e0-462c-5c62-9498-2ef00ece7246"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform into a Large hybrid wolf battle form with the beast trait, and you can still speak, cast spells and use your hands. You gain a +1 status bonus to saving throws, darkvision, scent as an imprecise sense with a range of 30 feet, a Speed of 40 feet, and jaws and claw unarmed melee attacks at +10 with a damage of 2d8 piercing and 2d6 slashing. Heightened (+2) +20 temporary HP, an additional damage die, +6 to attacks and +2 to AC."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "canCast": true,
+          "canSpeak": true,
+          "hasHands": true,
+          "size": "large",
+          "speeds": {
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            },
+            {
+              "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+              "acuity": "imprecise",
+              "range": 30
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing"
+              }
+            },
+            {
+              "slug": "claw",
+              "baseType": "claw",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "agile", "reach"],
+              "damage": {
+                "dice": 2,
+                "die": "d6",
+                "damageType": "slashing"
+              }
+            }
+          ],
+          "traits": ["beast"]
+        },
+        "brackets": [
+          {
+            "start": 2,
+            "armorClass": {
+              "modifier": "18 + @level",
+              "ignoreCheckPenalty": true,
+              "ignoreSpeedReduction": true
+            },
+            "tempHP": 20,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 10,
+                "damage": {
+                  "dice": 2
+                }
+              },
+              {
+                "slug": "claw",
+                "modifier": 10,
+                "damage": {
+                  "dice": 2
+                }
+              }
+            ]
+          },
+          {
+            "start": 4,
+            "armorClass": {
+              "modifier": "20 + @level",
+              "ignoreCheckPenalty": true,
+              "ignoreSpeedReduction": true
+            },
+            "tempHP": 40,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 16,
+                "damage": {
+                  "dice": 3
+                }
+              },
+              {
+                "slug": "claw",
+                "modifier": 16,
+                "damage": {
+                  "dice": 3
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "22 + @level",
+              "ignoreCheckPenalty": true,
+              "ignoreSpeedReduction": true
+            },
+            "tempHP": 60,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 22,
+                "damage": {
+                  "dice": 4
+                }
+              },
+              {
+                "slug": "claw",
+                "modifier": 22,
+                "damage": {
+                  "dice": 4
+                }
+              }
+            ]
+          },
+          {
+            "start": 8,
+            "armorClass": {
+              "modifier": "24 + @level",
+              "ignoreCheckPenalty": true,
+              "ignoreSpeedReduction": true
+            },
+            "tempHP": 80,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 28,
+                "damage": {
+                  "dice": 5
+                }
+              },
+              {
+                "slug": "claw",
+                "modifier": 28,
+                "damage": {
+                  "dice": 5
+                }
+              }
+            ]
+          },
+          {
+            "start": 10,
+            "armorClass": {
+              "modifier": "26 + @level",
+              "ignoreCheckPenalty": true,
+              "ignoreSpeedReduction": true
+            },
+            "tempHP": 100,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 34,
+                "damage": {
+                  "dice": 6
+                }
+              },
+              {
+                "slug": "claw",
+                "modifier": 34,
+                "damage": {
+                  "dice": 6
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
         "unit": "minute",
         "expiry": "turn-start"
       }
@@ -13439,6 +17917,63 @@
         "type": "time",
         "count": 1,
         "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "cb78f73b-2952-5474-afeb-ab97c7195a5d",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-tiny-wings",
+    "name": "Spell Effect: Tiny Wings",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "82651aa8-c293-5b83-8738-afaec8fc5897"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar sprouts wings and gains a fly Speed of 20 feet. A familiar that already has a fly Speed instead gains a +15-foot status bonus to it."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 20
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
         "expiry": "turn-start"
       }
     }
@@ -13748,7 +18283,15 @@
         "content": [
           {
             "type": "text",
-            "text": "Your melee Strikes gain the arcane trait and deal 1 extra force damage, and you gain resistance 1 to damage from spells. If you have the Weapon Specialization class feature, the damage and resistance increase to 2, and if you have "
+            "text": "Your melee Strikes gain the arcane trait and deal 1 extra force damage, and you gain resistance 1 to damage from spells. If you have the "
+          },
+          {
+            "type": "ref",
+            "id": "ffa82ea1-1d92-58b0-b19c-ae3e23446328"
+          },
+          {
+            "type": "text",
+            "text": " class feature, the damage and resistance increase to 2, and if you have "
           },
           {
             "type": "ref",
@@ -13800,6 +18343,32 @@
         "mode": "upgrade",
         "value": 3,
         "predicate": ["feature:greater-weapon-specialization"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": 1
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": 2,
+        "predicate": ["feature:weapon-specialization"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["spells"],
+        "value": 3,
+        "predicate": ["feature:greater-weapon-specialization"]
+      },
+      {
+        "key": "TempHP",
+        "value": "max(floor(@level / 2), 1)",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": ["feature:inexorable-iron", "self:weapon:melee", "self:weapon:hands-held:2"]
       }
     ],
     "externalIds": {
@@ -13809,6 +18378,95 @@
       "category": "feat",
       "duration": {
         "type": "encounter"
+      }
+    }
+  },
+  {
+    "id": "42d8e1dc-68eb-5261-8221-3b9e2ac36372",
+    "pack": "impossible-magic",
+    "kind": "effect",
+    "slug": "effect:spell-effect-bone-shield",
+    "name": "Spell Effect: Bone Shield",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "93f4e230-bde5-5b07-844b-07565669011b"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can Shield Block with the bone shield, which has Hardness 3 and 1 Hit Point and no Broken Threshold. A destroyed shield stays destroyed until you Sustain the spell, which recreates it already raised. It has +2 Hardness against piercing and slashing damage. While the shield is raised, the +2 circumstance bonus to AC applies."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantShield",
+        "hardness": 3,
+        "hitPoints": 1,
+        "brokenThreshold": 0,
+        "recreatedOnSustain": true,
+        "brackets": [
+          {
+            "start": 3,
+            "hardness": 6
+          },
+          {
+            "start": 5,
+            "hardness": 9
+          },
+          {
+            "start": 7,
+            "hardness": 12
+          },
+          {
+            "start": 9,
+            "hardness": 15
+          }
+        ],
+        "hardnessAgainst": [
+          {
+            "types": ["piercing", "slashing"],
+            "bonus": 2
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["self:effect:effect-raise-a-shield"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
       }
     }
   }

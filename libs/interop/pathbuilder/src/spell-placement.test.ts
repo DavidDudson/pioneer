@@ -11,7 +11,6 @@ import {
 } from '@pioneer/character/domain/testing';
 import type { PlayerCoreClass, SpellFixture } from '@pioneer/character/domain/testing';
 import { ContentRegistry, ContentText, SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
-import type { SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
@@ -21,8 +20,11 @@ import { placeSpells, SpellGapReason } from './spell-placement';
 import type { SpellGap } from './spell-placement';
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 registry.register(spellFixtures());
+
 const slots = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 const SPELL_NAMES: Readonly<Record<SpellFixture, string>> = {
@@ -36,18 +38,22 @@ const SPELL_NAMES: Readonly<Record<SpellFixture, string>> = {
   'ring-of-truth': 'Ring of Truth',
   'force-bolt': 'Force Bolt',
 };
+
 const lookup = entryLookup({
   [ImportKind.Spell]: Object.entries(SPELL_NAMES).map(([fixture, name]) => ({
+    // SAFETY: SPELL_NAMES is keyed by SpellFixture, so each key Object.entries yields is one.
+    // It types keys as string.
     id: spellFixtureId(fixture as SpellFixture),
     name: ContentText.parse(name),
   })),
 });
+
 const content = { slots, lookup };
 
 const KEY_ATTRIBUTE = 'boost:1:class:0';
 
 /** Each gap as `Wizard 1 Heal not-offered`. */
-function gapLines(gaps: readonly SpellGap[]): string[] {
+function gapLines(gaps: ReadonlyArray<SpellGap>): Array<string> {
   return gaps.map((gap) => `${gap.caster} ${gap.rank} ${gap.name} ${gap.reason}`);
 }
 
@@ -60,15 +66,16 @@ function character(name: PlayerCoreClass): CharacterDocument {
     .build().document;
 }
 
-function ranked(at: ImportedSpellRank['rank'], ...spells: readonly string[]): ImportedSpellRank {
+function ranked(at: ImportedSpellRank['rank'], ...spells: ReadonlyArray<string>): ImportedSpellRank {
   return { rank: at, spells: spells.map((spell) => PathbuilderName.parse(spell)) };
 }
 
+// oxlint-disable-next-line eslint/max-params -- a fixture builder: the rest parameter is the ranks
 function caster(
   name: string,
   tradition: string,
   preparation: ImportedCaster['preparation'],
-  ...ranks: readonly ImportedSpellRank[]
+  ...ranks: ReadonlyArray<ImportedSpellRank>
 ): ImportedCaster {
   return {
     name: PathbuilderName.parse(name),
@@ -78,10 +85,6 @@ function caster(
     ranks,
     perDay: [],
   };
-}
-
-function picked(choices: Readonly<Record<SlotKey, unknown>>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(choices));
 }
 
 describe('placeSpells', () => {
@@ -97,7 +100,8 @@ describe('placeSpells', () => {
         ranked(1, 'Force Barrage'),
       ),
     ]);
-    expect(picked(choices)).toStrictEqual({
+
+    expect(Object.fromEntries(Object.entries(choices))).toStrictEqual({
       'prepared:wizard:cantrip:0': spellFixtureId('detect-magic'),
       'prepared:wizard:cantrip:1': spellFixtureId('shield'),
       'prepared:wizard:1:0': spellFixtureId('force-barrage'),
@@ -109,6 +113,7 @@ describe('placeSpells', () => {
     const { choices } = placeSpells(wizard, content, [
       caster('Wizard', 'arcane', SpellPreparation.Prepared, ranked(1, 'Force Barrage', 'Force Barrage')),
     ]);
+
     expect(Object.keys(choices)).toStrictEqual(['prepared:wizard:1:0', 'prepared:wizard:1:1']);
   });
 
@@ -121,6 +126,7 @@ describe('placeSpells', () => {
         ranked(1, 'Force Barrage', 'Force Barrage', 'Force Barrage'),
       ),
     ]);
+
     expect(gapLines(gaps)).toStrictEqual([`Wizard 1 Force Barrage ${SpellGapReason.NoSlot}`]);
   });
 
@@ -134,8 +140,19 @@ describe('placeSpells', () => {
         ranked(SlotRank.Cantrip, 'Detect Magic'),
       ),
     ]);
+
     expect(Object.keys(choices)).toStrictEqual(['prepared:wizard:cantrip:0']);
     expect(gapLines(gaps)).toStrictEqual([`Wizard 1 Heal ${SpellGapReason.NotOffered}`]);
+  });
+
+  test('an uncommon or rare spell the export lists is given access and placed', () => {
+    const { choices, gaps, access } = placeSpells(wizard, content, [
+      caster('Wizard', 'arcane', SpellPreparation.Prepared, ranked(1, 'Ring of Truth', 'Force Barrage')),
+    ]);
+
+    expect(gaps).toStrictEqual([]);
+    expect(Object.values(choices)).toContain(spellFixtureId('ring-of-truth'));
+    expect(access).toStrictEqual([spellFixtureId('ring-of-truth')]);
   });
 
   test('a caster the character has no spellcasting for leaves its spells as gaps', () => {
@@ -143,6 +160,7 @@ describe('placeSpells', () => {
       caster('Archetype Sorcerer', 'occult', SpellPreparation.Spontaneous, ranked(1, 'Force Barrage')),
       caster('Grown of Oak', 'primal', undefined, ranked(2, 'Heal')),
     ]);
+
     expect(choices).toStrictEqual({});
     expect(gaps.map(({ caster: name, reason }) => `${name}: ${reason}`)).toStrictEqual([
       'Archetype Sorcerer: no-entry',
@@ -154,6 +172,7 @@ describe('placeSpells', () => {
     const { choices, gaps } = placeSpells(wizard, content, [
       caster('Wizard', 'arcane', SpellPreparation.Prepared, ranked(1, 'Not A Spell')),
     ]);
+
     expect(choices).toStrictEqual({});
     expect(gaps).toStrictEqual([]);
   });
@@ -162,6 +181,7 @@ describe('placeSpells', () => {
     const { choices, gaps } = placeSpells(character('bard'), content, [
       caster('Bard', 'occult', SpellPreparation.Spontaneous, ranked(SlotRank.Cantrip, 'Detect Magic')),
     ]);
+
     expect(Object.keys(choices)).toStrictEqual(['repertoire:bard:cantrip:0']);
     expect(gaps).toStrictEqual([]);
   });

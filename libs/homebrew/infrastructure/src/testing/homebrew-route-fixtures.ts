@@ -1,13 +1,16 @@
 import {
+  HomebrewEntryService,
   HomebrewPackService,
   InMemoryAuthorDirectory,
   InMemoryDependencyUsageDirectory,
+  InMemoryHomebrewEntryRepository,
   InMemoryHomebrewPackRepository,
   InMemoryPackDependencyRepository,
   InMemoryPackDirectory,
   InMemoryPackEnablementDirectory,
   PackDependencyService,
 } from '@pioneer/homebrew/application';
+import { CreateHomebrewPackBody } from '@pioneer/homebrew/domain';
 import { contentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
@@ -32,13 +35,17 @@ export function app(
   usage = new InMemoryDependencyUsageDirectory(),
 ): AnyElysia {
   const packs = new InMemoryHomebrewPackRepository();
+  const clock = fixedClock('2026-10-10T10:00:00Z');
+
   const directory = new InMemoryPackDirectory(packs).official({
     id: playerCore,
     slug: PLAYER_CORE,
     title: ContentText.parse('Player Core'),
     publisher: ContentText.parse('Paizo'),
   });
+
   const dependencies = new InMemoryPackDependencyRepository();
+
   const service = new HomebrewPackService(
     {
       packs,
@@ -47,12 +54,15 @@ export function app(
       directory,
       dependencies,
     },
-    fixedClock('2026-10-10T10:00:00Z'),
+    clock,
   );
+
   const dependencyService = new PackDependencyService({ packs, directory, dependencies, usage, enablement });
-  return new Elysia()
-    .use(problemHandler)
-    .use(homebrewRoutes({ packs: service, dependencies: dependencyService }, new FakeAuthenticator()));
+
+  const entries = new HomebrewEntryService({ packs, entries: new InMemoryHomebrewEntryRepository() }, clock);
+  const services = { packs: service, dependencies: dependencyService, entries };
+
+  return new Elysia().use(problemHandler).use(homebrewRoutes(services, new FakeAuthenticator()));
 }
 
 /** No signed-in user. */
@@ -65,11 +75,19 @@ interface RequestOptions {
 }
 
 export function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
-  return new Request(`http://localhost${path}`, {
+  const headers = new Headers(as === anonymous ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
+  const init: RequestInit = {
     method,
-    headers: { 'content-type': 'application/json', ...(as === anonymous ? {} : actingAs(as)) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+    headers,
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 /** The fields of a pack the route specs read. */
@@ -80,15 +98,21 @@ const PackJsonSchema = z.object({
   visibility: z.string(),
   entryCount: z.number(),
 });
+
 export type PackJson = z.infer<typeof PackJsonSchema>;
 
-export const feats = { title: 'Amiri feats', slug: 'amiri-feats' };
+export const feats = CreateHomebrewPackBody.parse({ title: 'Amiri feats', slug: 'amiri-feats' });
 export const shareWithAll = { visibility: 'public' };
 export const coreDependency = { dependsOn: playerCore };
 
 /** A new pack made by `as`, the way `feats` is by default. */
-export async function makePack(api: AnyElysia, as: UserId = amiri, body: object = feats): Promise<PackJson> {
+export async function makePack(
+  api: AnyElysia,
+  as: UserId = amiri,
+  body: CreateHomebrewPackBody = feats,
+): Promise<PackJson> {
   const response = await api.handle(request('POST', '/homebrew/packs', { as, body }));
+
   return PackJsonSchema.parse(await response.json());
 }
 

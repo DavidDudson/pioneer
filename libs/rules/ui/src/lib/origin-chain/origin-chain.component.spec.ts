@@ -7,6 +7,7 @@ import {
   DIRECT,
   ENTRY_NAMES,
   EVERY_HOP,
+  FAMILIAR_ABILITY,
   fromItem,
   ORIGIN_NAMES,
   PLAIN_CONDITION,
@@ -36,7 +37,9 @@ async function render(origin: Origin, entryNames = ENTRY_NAMES, names: OriginNam
   fixture.componentRef.setInput('entryNames', entryNames);
   fixture.componentRef.setInput('names', names);
   await fixture.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = fixture.nativeElement as HTMLElement;
+
   return { chain: textOf(host.querySelector('fr-text')), sources: textOf(host.querySelector('pio-source-line')) };
 }
 
@@ -59,6 +62,12 @@ describe(OriginChainView, () => {
         'Shield Block',
       ].join(' → '),
     );
+  });
+
+  it('names the familiar as the source of a master ability, once', async () => {
+    const { chain } = await render(FAMILIAR_ABILITY);
+
+    expect(chain).toBe('Familiar: Shield Block');
   });
 
   it('says who set an override, how long ago, and why', async () => {

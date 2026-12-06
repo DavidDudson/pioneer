@@ -94,7 +94,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4042"
       }
     ],
     "description": [
@@ -161,6 +163,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -179,7 +184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4042"
       }
     ],
     "description": [
@@ -246,6 +253,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -264,7 +274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4042"
       }
     ],
     "description": [
@@ -331,6 +343,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -349,7 +364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 69,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4042"
       }
     ],
     "description": [
@@ -416,6 +433,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -531,6 +551,7 @@
       },
       "bulk": "light",
       "category": "other",
+      "effect": "a40c1934-425f-5640-a71e-f7571458c258",
       "usage": {
         "type": "held",
         "hands": "one"

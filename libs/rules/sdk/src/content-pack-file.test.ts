@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { contentId, EntrySlug, PackId } from './content-id';
 import { contentPackFromFiles } from './content-pack-file';
 import { ProficiencyBonusTable } from './proficiency';
+import type { JsonObject } from './testing/json-value';
 
 const PACK = 'homebrew';
 const idOf = (slug: string, pack: string = PACK): string => contentId(PackId.parse(pack), EntrySlug.parse(slug));
@@ -12,10 +13,25 @@ const packFile = { id: PACK, title: 'Homebrew', publisher: 'Someone', license: '
 interface EntryFields {
   readonly kind: string;
   readonly slug: string;
-  readonly data: object;
+  readonly data: JsonObject;
 }
 
-function entry({ kind, slug, data }: EntryFields, extra: object = {}): object {
+/** An entry as a pack file holds it. */
+interface FileEntry {
+  readonly id: string;
+  readonly pack: string;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string | undefined;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+  readonly data: JsonObject;
+}
+
+function entry({ kind, slug, data }: EntryFields, extra: JsonObject = {}): FileEntry {
   return {
     id: idOf(slug),
     pack: PACK,
@@ -49,11 +65,13 @@ const ancestry = entry(
   },
   { traits: ['humanoid', 'lizardfolk'] },
 );
+
 const creature = entry(
   {
     kind: 'creature',
     slug: 'creature:mud-crab',
     data: {
+      role: 'monster',
       size: 'small',
       perception: 3,
       attributes: { str: 2, dex: 1, con: 2, int: -5, wis: 0, cha: -4 },
@@ -68,6 +86,7 @@ const creature = entry(
   },
   { level: 1, traits: ['animal'] },
 );
+
 const statistic = entry({
   kind: 'statistic',
   slug: 'statistic:swim-check',
@@ -79,6 +98,7 @@ const statistic = entry({
     keyAttribute: 'str',
   },
 });
+
 const variantRule = entry(
   { kind: 'variant-rule', slug: 'variant-rule:flat-bonus', data: {} },
   {
@@ -90,6 +110,7 @@ const variantRule = entry(
     ],
   },
 );
+
 const language = entry({ kind: 'language', slug: 'language:common', data: {} });
 
 describe('contentPackFromFiles', () => {

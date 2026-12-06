@@ -20,6 +20,7 @@ const inputs = StatisticInputsJson.parse({
   attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
   ranks: {},
 });
+
 const content = { definitions: [], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS };
 const facts = new PredicateFacts([RollOption.parse('self:effect:rage')], CORE_NAMESPACES);
 
@@ -27,6 +28,7 @@ const facts = new PredicateFacts([RollOption.parse('self:effect:rage')], CORE_NA
 const HOLDS = ['self:effect:rage'];
 const FAILS = ['self:effect:fly'];
 const UNKNOWN = ['terrain:forest'];
+
 /** A value formula that fails (no statistic is readable), and one that comes to 0 or less at level 1. */
 const FAILING = '@stat.ac';
 const NOTHING = '@level - 5';
@@ -35,7 +37,7 @@ interface DefenceSpec {
   readonly key: string;
   readonly type: string;
   readonly value: number | string;
-  readonly predicate: readonly string[] | undefined;
+  readonly predicate: ReadonlyArray<string> | undefined;
 }
 
 const defenceSpec: Arbitrary<DefenceSpec> = record({
@@ -46,21 +48,24 @@ const defenceSpec: Arbitrary<DefenceSpec> = record({
 });
 
 /** Each spec as a rule in play on its own entry, so ids are distinct. */
-function rules(specs: readonly DefenceSpec[]): RuleInPlay[] {
+function rules(specs: ReadonlyArray<DefenceSpec>): Array<RuleInPlay> {
   return specs.map(({ key, type, value, predicate }, index) =>
-    inPlay({ key, type: [type], value, ...(predicate === undefined ? {} : { predicate }) }, `defence-${index}`),
+    inPlay(
+      predicate === undefined ? { key, type: [type], value } : { key, type: [type], value, predicate },
+      `defence-${index}`,
+    ),
   );
 }
 
-function derive(rulesInPlay: readonly RuleInPlay[]): Defences {
+function derive(rulesInPlay: ReadonlyArray<RuleInPlay>): Defences {
   return deriveDefences(content, inputs, { rules: rulesInPlay, facts });
 }
 
 /** Checks one type's lines against the specs that gave them. */
-function checkType(lines: readonly AdjustmentLine[], specs: readonly DefenceSpec[]): void {
+function checkType(lines: ReadonlyArray<AdjustmentLine>, specs: ReadonlyArray<DefenceSpec>): void {
   const kept = specs.filter(({ predicate, value }) => predicate !== FAILS && value !== NOTHING);
   const failing = kept.filter(({ value }) => value === FAILING);
-  const valued = kept.filter(({ value }) => typeof value === 'number');
+  const valued = kept.filter(({ value }) => value !== FAILING);
   const unconditional = valued.filter(({ predicate }) => predicate === undefined || predicate === HOLDS);
   const values = unconditional.map(({ value }) => Number(value));
   const applied = lines.filter(({ status }) => status.kind === DefenceStatusKind.Applied);
@@ -68,11 +73,13 @@ function checkType(lines: readonly AdjustmentLine[], specs: readonly DefenceSpec
   const [winner] = applied;
   const highest: number | undefined = winner?.value;
   expect(highest).toBe(unconditional.length === 0 ? undefined : Math.max(...values));
+
   for (const line of lines.filter(({ status }) => status.kind === DefenceStatusKind.Superseded)) {
     const status: unknown = line.status;
     expect(status).toStrictEqual({ kind: DefenceStatusKind.Superseded, by: winner?.id });
     expect(line.value ?? 0).toBeLessThanOrEqual(highest ?? 0);
   }
+
   const conditional = lines.filter(({ status }) => status.kind === DefenceStatusKind.Conditional);
   expect(conditional).toHaveLength(valued.filter(({ predicate }) => predicate === UNKNOWN).length);
   const failed = lines.filter(({ status }) => status.kind === DefenceStatusKind.Failed);
@@ -85,6 +92,7 @@ describe('deriveDefences (properties)', () => {
     assert(
       property(array(defenceSpec, { maxLength: DEFENCES_MAX }), (specs) => {
         const defences = derive(rules(specs));
+
         for (const [key, lines] of [
           ['Weakness', defences.weaknesses],
           ['Resistance', defences.resistances],
@@ -105,6 +113,7 @@ describe('deriveDefences (properties)', () => {
       property(
         array(defenceSpec, { maxLength: DEFENCES_MAX }).chain((specs) => {
           const inPlayRules = rules(specs);
+
           return shuffledSubarray(inPlayRules, { minLength: inPlayRules.length }).map((shuffled) => ({
             inPlayRules,
             shuffled,

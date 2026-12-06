@@ -4,13 +4,14 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, costCoins, ItemQuantity, payCost, purchaseCost } from '@pioneer/character/domain';
 import type { CharacterPatch, ItemContent, KitEntry } from '@pioneer/character/domain';
-import { AsyncButton, AsyncForm, Heading, SelectField, Stack } from '@pioneer/frontier';
+import { AsyncButton, AsyncForm, Field, FieldError, Heading, Label, Stack } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { coinCounts, KitContents, ShopBill, ShopBillFor } from '@pioneer/rules/ui';
+import { coinCounts, KitContents, provideRulesPropertyKinds, ShopBill, ShopBillFor } from '@pioneer/rules/ui';
 import type { CoinCount, KitLine } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
-import { injectPlaceOptions } from '../inventory/place-options';
+import { injectPlacePicker } from '../inventory/place-picker';
 import { LOOSE } from '../inventory/sheet-inventory';
 import { describeSaveError } from '../sheet-field';
 import { EMPTY_KIT_ORDER, ShopKitOrderForm } from './shop-order-form';
@@ -21,8 +22,8 @@ const ONE_KIT = ItemQuantity.parse(1);
 
 /** What the bill shows: the kit's price, the character's coins, and whether they cover it. */
 interface Bill {
-  readonly cost: readonly CoinCount[];
-  readonly coins: readonly CoinCount[];
+  readonly cost: ReadonlyArray<CoinCount>;
+  readonly coins: ReadonlyArray<CoinCount>;
   readonly affordable: boolean;
 }
 
@@ -34,8 +35,22 @@ interface Bill {
  */
 @Component({
   selector: 'pio-shop-kit-order',
-  imports: [AsyncButton, AsyncForm, FormField, Heading, KitContents, SelectField, ShopBill, Stack, TranslocoPipe],
+  imports: [
+    AsyncButton,
+    AsyncForm,
+    Field,
+    FieldError,
+    FormField,
+    Heading,
+    KitContents,
+    Label,
+    Picker,
+    ShopBill,
+    Stack,
+    TranslocoPipe,
+  ],
   templateUrl: './shop-kit-order.component.html',
+  providers: [provideRulesPropertyKinds()],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShopKitOrder {
@@ -50,21 +65,23 @@ export class ShopKitOrder {
   protected readonly form = form(this.model, (path) => {
     validateStandardSchema(path, ShopKitOrderForm);
   });
-  protected readonly places = injectPlaceOptions(this.content, signal(undefined));
+  protected readonly places = injectPlacePicker(this.content, signal(undefined));
   protected readonly name: Signal<string> = computed(() => this.kit().name);
   protected readonly billFor = ShopBillFor.Kit;
   /** One kit order shows at a time, for one kit, so its id names the reason. */
   protected readonly reasonId: Signal<string> = computed(() => `pio-shop-kit-order-reason-${this.kit().id}`);
 
   /** What the kit holds, by the names content gives its items. */
-  protected readonly lines: Signal<readonly KitLine[]> = computed(() => {
+  protected readonly lines: Signal<ReadonlyArray<KitLine>> = computed(() => {
     const content = this.content();
-    const named = (item: ContentId, quantity: number, contents: readonly KitLine[]): KitLine => ({
+
+    const named = (item: ContentId, quantity: number, contents: ReadonlyArray<KitLine>): KitLine => ({
       item,
       name: content.get(item)?.name ?? item,
       quantity,
       contents,
     });
+
     return this.kit().data.items.map(({ item, quantity, contents = [] }) =>
       named(
         item,
@@ -77,10 +94,13 @@ export class ShopKitOrder {
   /** Undefined while the character loads. */
   protected readonly bill: Signal<Bill | undefined> = computed(() => {
     const coins = this.#store.selected()?.document.inventory.coins;
+
     if (coins === undefined) {
       return undefined;
     }
+
     const cost = purchaseCost(this.kit().data.price, ONE_KIT);
+
     return {
       cost: coinCounts(costCoins(cost)),
       coins: coinCounts(coins),
@@ -101,6 +121,7 @@ export class ShopKitOrder {
 
   protected readonly gift = async (): Promise<void> => {
     this.gifting.set(true);
+
     try {
       await this.#order(CharacterPatchField.GiftKit, this.model());
     } finally {
@@ -109,8 +130,9 @@ export class ShopKitOrder {
   };
 
   /** The server's reason (coins that no longer cover the price, a conflict), else the sheet's own wording. */
-  protected readonly describeError = (error: unknown): string => {
+  protected readonly describeError = (error: Error): string => {
     const { key, params } = describeSaveError(error);
+
     return this.#i18n.translate(key, params);
   };
 
@@ -119,7 +141,8 @@ export class ShopKitOrder {
     value: ShopKitOrderModel,
   ): Promise<void> {
     const { container } = ShopKitOrderForm.parse(value);
-    const patch: CharacterPatch = { field, kit: this.kit().id, ...(container === LOOSE ? {} : { container }) };
+    const kit = this.kit().id;
+    const patch: CharacterPatch = container === LOOSE ? { field, kit } : { field, kit, container };
     await this.#store.patch(patch);
     this.model.set(EMPTY_KIT_ORDER);
   }

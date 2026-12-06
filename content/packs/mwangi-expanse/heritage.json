@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=156"
       }
     ],
     "description": [
@@ -62,7 +64,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=170"
       }
     ],
     "description": [
@@ -100,7 +104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=171"
       }
     ],
     "description": [
@@ -151,7 +157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=172"
       }
     ],
     "description": [
@@ -201,7 +209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=179"
       }
     ],
     "description": [
@@ -234,7 +244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=157"
       }
     ],
     "description": [
@@ -285,7 +297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=180"
       }
     ],
     "description": [
@@ -331,7 +345,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=165"
       }
     ],
     "description": [
@@ -364,7 +380,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=161"
       }
     ],
     "description": [
@@ -410,7 +428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=162"
       }
     ],
     "description": [
@@ -451,7 +471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=163"
       }
     ],
     "description": [
@@ -511,7 +533,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=164"
       }
     ],
     "description": [
@@ -534,7 +558,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "e5fd8276-0d52-564b-a8e0-e82afbc29875"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.q2omqJ9t0skGTYki"
     },
@@ -553,7 +582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=158"
       }
     ],
     "description": [
@@ -601,7 +632,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=181"
       }
     ],
     "description": [
@@ -634,7 +667,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=159"
       }
     ],
     "description": [
@@ -674,7 +709,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=183"
       }
     ],
     "description": [
@@ -707,7 +744,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=182"
       }
     ],
     "description": [
@@ -740,7 +779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=160"
       }
     ],
     "description": [
@@ -786,7 +827,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=173"
       }
     ],
     "description": [
@@ -835,7 +878,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=174"
       }
     ],
     "description": [
@@ -857,7 +902,41 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "vigilant-goloma",
+        "tradition": "arcane",
+        "attribute": "cha",
+        "preparation": "innate"
+      },
+      {
+        "key": "InnateSpells",
+        "entry": "vigilant-goloma",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "c91ac947-a9ec-5f07-b5f9-a054617eb571"
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:goloma",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.sGzhnQpgWErX1bmx"
     },

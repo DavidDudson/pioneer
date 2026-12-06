@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import {
   addItem,
-  Character,
   carryItem,
   CarryState,
+  Character,
   CoinsSchema,
   ConditionInstanceId,
   EMPTY_INVENTORY,
@@ -43,16 +43,19 @@ const ARMOR = InventoryItemId.parse('44444444-4444-4444-8444-444444444444');
 const CLOAK = InventoryItemId.parse('77777777-7777-4777-8777-777777777777');
 const WORN: Carry = { state: CarryState.Worn };
 
-function wearing(...items: readonly (readonly [InventoryItemId, ItemFixture])[]): Inventory {
+function wearing(...items: ReadonlyArray<readonly [InventoryItemId, ItemFixture]>): Inventory {
   let stock = EMPTY_INVENTORY;
+
   for (const [id, name] of items) {
     stock = carryItem(addItem(stock, { id, item: itemFixtureId(name), quantity: one, container: undefined }), id, WORN);
   }
+
   return stock;
 }
 
 function carrying(inventory: Inventory): Character {
   const built = new CharacterBuilder().build();
+
   return new Character({
     document: { ...built.document, inventory },
     version: built.version,
@@ -80,13 +83,14 @@ function statisticOf(registry: ContentRegistry, character: Character, name: stri
 }
 
 /** `character` with exactly `conditions` active. */
-function afflicted(character: Character, conditions: readonly ActiveCondition[]): Character {
+function afflicted(character: Character, conditions: ReadonlyArray<ActiveCondition>): Character {
   return withPlay(character, { ...character.document.play, conditions: [...conditions] });
 }
 
 /** A character carrying `count` anvils, 2 Bulk each. */
 function anvils(count: number): Character {
   const item = itemFixtureId(ItemFixture.Anvil);
+
   return carrying(
     addItem(EMPTY_INVENTORY, { id: ARMOR, item, quantity: ItemQuantity.parse(count), container: undefined }),
   );
@@ -94,15 +98,18 @@ function anvils(count: number): Character {
 
 async function equipmentRegistry(): Promise<ContentRegistry> {
   TestBed.configureTestingModule({ providers: provideServerStateTesting([ITEM_FIXTURE_FILES]) });
+
   return TestBed.inject(ContentLoader).registry(EQUIPMENT_CONTENT_KINDS);
 }
 
 /** The value of the statistic called `name`: its total and lines. Throws when it failed or is missing. */
-function valueOf(statistics: readonly NamedStatistic[], name: string): StatisticValue {
+function valueOf(statistics: ReadonlyArray<NamedStatistic>, name: string): StatisticValue {
   const result = statistics.find((each) => each.name === name)?.result;
+
   if (result?.ok !== true) {
     throw new Error(`No value for ${name}`);
   }
+
   return result;
 }
 
@@ -124,6 +131,7 @@ describe(carriesAnything, () => {
       quantity: one,
       container: undefined,
     });
+
     expect(carriesAnything(carrying(rope))).toBe(true);
     expect(carriesAnything(carrying(EMPTY_INVENTORY))).toBe(false);
     expect(carriesAnything(withGold(999))).toBe(false);
@@ -144,7 +152,7 @@ describe(sheetStatistics, () => {
   it('lists the class DC after Perception', async () => {
     const registry = await equipmentRegistry();
     const names = sheetStatistics(registry, carrying(EMPTY_INVENTORY)).map(({ name }) => name);
-    expect(names.slice(-2)).toStrictEqual(['Perception', 'Class DC']);
+    expect(names.slice(-4)).toStrictEqual(['Perception', 'Class DC', 'Speed', 'Step']);
   });
 
   it('adds worn armour to AC and an invested cloak to Perception, each named by its item', async () => {
@@ -217,19 +225,40 @@ describe('conditions in play', () => {
 describe(sheetInvestments, () => {
   it('lists each invested item with whether it works and the lines it adds', async () => {
     const registry = await equipmentRegistry();
+
     const worn = changed(carrying(wearing([CLOAK, ItemFixture.Cloak])), (inventory) =>
       investItem(inventory, CLOAK, true),
     );
-    const [cloak] = sheetInvestments(worn, itemContent(registry), sheetStatistics(registry, worn));
+
+    const [cloak] = sheetInvestments(worn, itemContent(registry), { statistics: sheetStatistics(registry, worn) });
     expect(cloak).toMatchObject({ id: CLOAK, name: 'Cloak', working: true });
     expect(cloak?.effects.map(({ statistic }) => statistic)).toStrictEqual(['Perception']);
+  });
+
+  it('melds an invested item that works in a form, and not one that is off', async () => {
+    const registry = await equipmentRegistry();
+
+    const worn = changed(carrying(wearing([CLOAK, ItemFixture.Cloak])), (inventory) =>
+      investItem(inventory, CLOAK, true),
+    );
+
+    const content = itemContent(registry);
+    const statistics = sheetStatistics(registry, worn);
+    expect(sheetInvestments(worn, content, { statistics, melded: true })).toMatchObject([{ id: CLOAK, melded: true }]);
+    expect(sheetInvestments(worn, content, { statistics })).toMatchObject([{ id: CLOAK, melded: false }]);
+    const stowed = carryItem(wearing([CLOAK, ItemFixture.Cloak]), CLOAK, { state: CarryState.Stowed });
+    const off = carrying(investItem(stowed, CLOAK, true));
+    const offStatistics = sheetStatistics(registry, off);
+    expect(sheetInvestments(off, content, { statistics: offStatistics, melded: true })).toMatchObject([
+      { melded: false },
+    ]);
   });
 
   it('says an invested item taken off does nothing', async () => {
     const registry = await equipmentRegistry();
     const stowed = carryItem(wearing([CLOAK, ItemFixture.Cloak]), CLOAK, { state: CarryState.Stowed });
     const off = carrying(investItem(stowed, CLOAK, true));
-    expect(sheetInvestments(off, itemContent(registry), sheetStatistics(registry, off))).toMatchObject([
+    expect(sheetInvestments(off, itemContent(registry), { statistics: sheetStatistics(registry, off) })).toMatchObject([
       { id: CLOAK, working: false, effects: [] },
     ]);
   });

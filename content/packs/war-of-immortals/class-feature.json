@@ -220,7 +220,7 @@
         "key": "ChoiceSet",
         "flag": "animistic-practice",
         "choices": {
-          "kind": "feat",
+          "kind": "class-feature",
           "filter": ["item:tag:animistic-practice"]
         }
       },
@@ -280,7 +280,407 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-first",
+        "rollOption": "apparition-first",
+        "prompt": "Select an apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-first:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-first:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-first:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-first:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-first:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-first:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-first:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-first:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-first:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-first:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-first:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-first"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-second",
+        "rollOption": "apparition-second",
+        "prompt": "Select a second apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-second:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-second:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-second:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-second:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-second:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-second:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-second:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-second:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-second:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-second:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-second:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-second"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-primary",
+        "rollOption": "apparition-primary",
+        "prompt": "Select your primary apparition.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": ["feature:crafter-in-the-vault"]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": ["feature:custodian-of-groves-and-gardens"]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": ["feature:echo-of-lost-moments"]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": ["feature:impostor-in-hidden-places"]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": ["feature:lurker-in-devouring-dark"]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": ["feature:monarch-of-the-fey-courts"]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": ["feature:reveler-in-lost-glee"]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": ["feature:stalker-in-darkened-boughs"]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": ["feature:steward-of-stone-and-fire"]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": ["feature:vanguard-of-roaring-waters"]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": ["feature:witness-to-ancient-battles"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.AHMjKkIx21AoMc9W"
     },
@@ -464,6 +864,28 @@
         "key": "Strike",
         "fist": true,
         "predicate": ["deity:primary:favored-weapon:fist"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "73e149c2-b6ea-56b1-8370-f98924f78010",
+        "flag": "avenger-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:deity-favored", "target:condition:off-guard"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:deity-favored"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "sneak-attack",
+        "predicate": ["target:mark:hunted-prey"]
       }
     ],
     "externalIds": {
@@ -952,6 +1374,16 @@
         ],
         "outcome": ["failure"],
         "predicate": ["self:effect:rage"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "fa9f2df7-27d4-532c-9dfe-90528a380738",
+        "flag": "bloodrager-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1038,6 +1470,49 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed on a Strike and the target of the critical hit is standing on a surface of earth or stone, the target is driven down and mired in the ground. The target is Immobilized and must succeed at an Escape attempt against your class DC to end the immobilization. The creature doesn't become stuck if it is incorporeal, is liquid (like a water elemental or some oozes), has a burrow speed, or could otherwise escape without effort."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "earth",
+            "label": "Earth"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1330,7 +1805,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Wall of Metal"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "f114430f-40b5-5d20-82b8-28d1eeeb02b7"
                 }
               ]
             }
@@ -1346,7 +1825,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Beheading Buzz Saw"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "4ad15cff-53aa-57b7-b007-305a777fd09a"
                 }
               ]
             }
@@ -1362,7 +1845,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Ferrous Form"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "e63be8c2-c9cf-5e4f-94f2-2012eeb04ef7"
                 }
               ]
             }
@@ -1378,7 +1865,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Resplendent Mansion"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "0c07289f-ca48-58ac-a9e3-3ff2cc46c5f1"
                 }
               ]
             }
@@ -1511,7 +2002,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:architecture",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:engineering",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.csrF8UOWPl1rr6st"
     },
@@ -1606,7 +2108,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Protector Tree"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "e18819d9-9490-5428-bcdf-4b00ece3defb"
                 }
               ]
             }
@@ -1622,7 +2128,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Gentle Breeze"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "83605cb1-fc67-5c38-b409-d40018ea36c4"
                 }
               ]
             }
@@ -1718,7 +2228,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Lifewood Cage"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "ea0b986c-facd-554e-b56b-8d4f2e4d8ab3"
                 }
               ]
             }
@@ -1754,7 +2268,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Nature's Enmity"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "302117bc-c48c-50a8-a5e0-ce4093296cee"
                 }
               ]
             }
@@ -1887,7 +2405,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:farming",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:herbalism",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.EyRHVD4h2eZYIsk5"
     },
@@ -1956,6 +2485,57 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed on a Strike, you can Step as a free action."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          },
+          {
+            "value": "wood",
+            "label": "Wood"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2473,7 +3053,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Déjà Vu"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "cfd348d1-c3dd-55bd-a814-5ad8a11e26a2"
                 }
               ]
             }
@@ -2509,7 +3093,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Curse of Lost Time"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "ccdc6296-743d-5a72-bd70-2b26d08a379d"
                 }
               ]
             }
@@ -2758,7 +3346,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:genealogy",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.UbOFa3BBHO8HwLJR"
     },
@@ -3079,7 +3678,176 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-fourth",
+        "rollOption": "apparition-fourth",
+        "prompt": "Select a fourth apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-fourth:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-fourth:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-fourth:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-fourth:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-fourth:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-fourth:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-fourth:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-fourth:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-fourth:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-fourth:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-fourth:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-fourth"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.avLo2Jl3mNWssp0W"
     },
@@ -4032,7 +4800,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Strange Geometry"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "2d183b4e-d77b-58a3-b2b0-3a2e8b7082b1"
                 }
               ]
             }
@@ -4241,7 +5013,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:underworld",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Gss5cYmRySgi1UxP"
     },
@@ -4501,7 +5284,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Grasp of the Deep"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "83ecbae7-3869-5e99-aa2b-a0fc63454814"
                 }
               ]
             }
@@ -4537,7 +5324,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Frost Pillar"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "0badddf1-2d81-5e79-86a2-7af6196dbc03"
                 }
               ]
             }
@@ -4553,7 +5344,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Hungry Depths"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "ff5c2fe5-1ca7-5488-a869-2d8a54aff05b"
                 }
               ]
             }
@@ -4686,7 +5481,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:ocean",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:sailing",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.NNVkvA9fmyFy68ag"
     },
@@ -5424,7 +6230,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:art",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fey",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.95maDg6AsCTLPAmS"
     },
@@ -5683,8 +6500,8 @@
             "text": "If you die for any reason, you transform into a magical font attached to an allied creature of your choice within 1 mile. This creature gains knowledge of the "
           },
           {
-            "type": "text",
-            "text": "Embodied Font"
+            "type": "ref",
+            "id": "f38a448b-7e34-541e-a702-7e30f1412492"
           },
           {
             "type": "text",
@@ -5947,6 +6764,60 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed on a Strike, haunting melodies play around the target, making them Stupefied 1 unless they succeed on a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:will",
+                "dc": {
+                  "against": "class-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": " save against your class DC."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -6079,6 +6950,9 @@
         "property": "property-runes",
         "mode": "add",
         "value": "grievous"
+      },
+      {
+        "key": "CriticalSpecialization"
       }
     ],
     "externalIds": {
@@ -6293,6 +7167,49 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed on a Strike, water blasts the target and those nearby. This deals bludgeoning splash damage equal to the number of weapon damage dice to the target and all creatures within 10 feet of it. This effect has the water trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -6682,7 +7599,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:circus",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:fortune-telling",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.9PYHXFMmbHyp4aTL"
     },
@@ -7045,7 +7973,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "844d2ee9-cfd4-571a-84f5-795a54c3a275",
+        "flag": "seneschal-witch-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.DFDonF73QRMkEPu7"
     },
@@ -7786,7 +8725,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Vomit Swarm"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "95a466ec-ea3e-5586-8d0b-c8240e0db7ac"
                 }
               ]
             }
@@ -7822,7 +8765,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Bestial Curse"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "79e90fac-94ea-5c87-b497-9b310bdd7106"
                 }
               ]
             }
@@ -8011,7 +8958,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:forest",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:hunting",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ImJ09rEZW5WtS26L"
     },
@@ -8253,7 +9211,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Interposing Earth"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "76c1b77f-5a24-58fa-8666-064a16646bc0"
                 }
               ]
             }
@@ -8269,7 +9231,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Exploding Earth"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "a82710a0-d6a5-51d2-b9e3-c482058ac281"
                 }
               ]
             }
@@ -8538,7 +9504,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:mountain",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:volcano",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ILGq8LQBnwsAz2jK"
     },
@@ -9059,7 +10036,176 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "apparition-third",
+        "rollOption": "apparition-third",
+        "prompt": "Select a third apparition to attune to.",
+        "choices": [
+          {
+            "value": "9cf8b886-517e-5ff6-ad19-d395ff3997af",
+            "label": "Crafter in the Vault",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:crafter-in-the-vault"
+                  },
+                  "apparition-third:crafter-in-the-vault"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a3776931-4836-50b8-a526-457a38660c73",
+            "label": "Custodian of Groves and Gardens",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:custodian-of-groves-and-gardens"
+                  },
+                  "apparition-third:custodian-of-groves-and-gardens"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c",
+            "label": "Echo of Lost Moments",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:echo-of-lost-moments"
+                  },
+                  "apparition-third:echo-of-lost-moments"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "9b66d415-4290-581f-a03e-3808b2ca244d",
+            "label": "Impostor in Hidden Places",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:impostor-in-hidden-places"
+                  },
+                  "apparition-third:impostor-in-hidden-places"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7",
+            "label": "Lurker in Devouring Dark",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:lurker-in-devouring-dark"
+                  },
+                  "apparition-third:lurker-in-devouring-dark"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "51caf543-a7fe-59a6-9dd3-d358686ea2d6",
+            "label": "Monarch of the Fey Courts",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:monarch-of-the-fey-courts"
+                  },
+                  "apparition-third:monarch-of-the-fey-courts"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d4776236-082c-5d5b-9609-47b9c523a33f",
+            "label": "Reveler in Lost Glee",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:reveler-in-lost-glee"
+                  },
+                  "apparition-third:reveler-in-lost-glee"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "63107660-1f7f-5afa-875a-76dde356b8f0",
+            "label": "Stalker in Darkened Boughs",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:stalker-in-darkened-boughs"
+                  },
+                  "apparition-third:stalker-in-darkened-boughs"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4",
+            "label": "Steward of Stone and Fire",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:steward-of-stone-and-fire"
+                  },
+                  "apparition-third:steward-of-stone-and-fire"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "256719c8-457e-510d-9e3a-7aab1e77b085",
+            "label": "Vanguard of Roaring Waters",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:vanguard-of-roaring-waters"
+                  },
+                  "apparition-third:vanguard-of-roaring-waters"
+                ]
+              }
+            ]
+          },
+          {
+            "value": "d92b78f7-4255-5b5f-beba-9a9bfd315fff",
+            "label": "Witness to Ancient Battles",
+            "predicate": [
+              {
+                "or": [
+                  {
+                    "not": "feature:witness-to-ancient-battles"
+                  },
+                  "apparition-third:witness-to-ancient-battles"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "apparition-third"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.bRAjde9LlavcOUuM"
     },
@@ -9613,7 +10759,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Rousing Splash"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "dee4ed95-62af-5f30-9635-1eb3c726bf18"
                 }
               ]
             }
@@ -9669,7 +10819,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Crashing Wave"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "05b4db87-cfd1-5f29-9624-336f9f13260e"
                 }
               ]
             }
@@ -9725,7 +10879,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Personal Ocean"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "f50577f5-5b90-5b71-9332-57599373b4ec"
                 }
               ]
             }
@@ -9741,7 +10899,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Dancing Fountain"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "edef6d5a-7894-5363-bee6-6e3d8d08a4f0"
                 }
               ]
             }
@@ -9757,7 +10919,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Whirlpool"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "240fd121-70b7-5355-9f4d-83129346adf0"
                 }
               ]
             }
@@ -9906,7 +11072,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:mountain",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:river",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.M3q0KIyuMvSgUZH7"
     },
@@ -10285,6 +11462,24 @@
         "display": {
           "label": "Vindication Edge"
         }
+      },
+      {
+        "key": "GrantItem",
+        "item": "f65e7a30-85b0-5b69-8d94-507c9f942223",
+        "flag": "vinidicator-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "vindicator-masterful-hunter",
+        "predicate": ["spellcasting:tradition:divine", "self:effect:hunt-prey", "feature:masterful-hunter"]
       }
     ],
     "externalIds": {
@@ -10405,6 +11600,16 @@
       {
         "key": "GrantItem",
         "item": "730b86b0-c740-5759-ba8b-82ae1fede883"
+      },
+      {
+        "key": "GrantItem",
+        "item": "a79b1190-d74d-5cb2-8c30-f1a82b39d0b5",
+        "flag": "warrior-of-legend-dedication",
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -10515,6 +11720,60 @@
         "display": {
           "label": "Use epithet critical specialization effect"
         }
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "alternate": true,
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you critically succeed on a Strike, the target must make a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "dc": {
+                  "against": "class-dc"
+                }
+              },
+              {
+                "type": "text",
+                "text": " saving throw against your class DC. On a failure, they are knocked Prone and Deafened for 1 minute. This is a sonic effect."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:epithet-critical-specialization"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "d52c641b-03fd-5652-8dd8-3ff51291144e",
+        "choices": {
+          "energized-spark": {
+            "choice": "energized-spark"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energized-spark",
+        "choices": [
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -10771,7 +12030,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Weapon of Judgment"
+                  "text": " "
+                },
+                {
+                  "type": "ref",
+                  "id": "95c17b7c-b6ab-509f-97ac-64002004ca80"
                 }
               ]
             }
@@ -10855,7 +12118,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:battlegrounds",
+        "rank": "trained"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "skill:lore:heraldry",
+        "rank": "trained"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.k9P2mXRjyy5X24rH"
     },

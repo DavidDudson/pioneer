@@ -1,11 +1,11 @@
 @let result = check();
 @if (result.status === ActionsStatus.Pending) {
-  <fr-skeleton shape="block" width="full" />
+  <fr-skeleton kind="block" width="full" />
 } @else if (result.status === ActionsStatus.Valid) {
   @if (result.rows.length === 0) {
     <fr-text element="p" tone="muted">{{ 'play.rules.actions.none' | transloco }}</fr-text>
   } @else {
-    <fr-list gap="sm" markers>
+    <fr-list markers>
       @for (row of result.rows; track row.id) {
         <fr-list-item>
           <pio-actions-row [row]="row" />

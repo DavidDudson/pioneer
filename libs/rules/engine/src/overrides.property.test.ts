@@ -23,6 +23,7 @@ const inputs = StatisticInputsJson.parse({
   attributes: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
   ranks: {},
 });
+
 const ac = statistic('ac', '10');
 const facts = new PredicateFacts([], CORE_NAMESPACES);
 const TYPES = Object.values(ModifierType).filter((type) => type !== ModifierType.Attribute);
@@ -42,7 +43,7 @@ const pins = array(
   ),
 );
 
-function derive(rules: readonly RuleInPlay[]): StatisticResult | undefined {
+function derive(rules: ReadonlyArray<RuleInPlay>): StatisticResult | undefined {
   return deriveStatistics({ definitions: [ac], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS }, inputs, {
     rules,
     facts,
@@ -55,7 +56,7 @@ function priorityOf(rule: RuleInPlay): number {
 }
 
 /** The set override that should win: the last by priority, then id. */
-function lastPin(pinRules: readonly RuleInPlay[]): RuleInPlay | undefined {
+function lastPin(pinRules: ReadonlyArray<RuleInPlay>): RuleInPlay | undefined {
   return pinRules
     .toSorted((left, right) => priorityOf(left) - priorityOf(right) || (ruleIdOf(left) < ruleIdOf(right) ? -1 : 1))
     .at(-1);
@@ -74,8 +75,10 @@ describe('overrides (properties)', () => {
           pinnedBy: winner === undefined ? undefined : ruleIdOf(winner),
         });
         expect(pinned).toMatchObject({ computed: unpinned?.ok === true ? unpinned.total : undefined });
+
         const applied =
           pinned?.ok === true ? pinned.lines.filter((line) => line.status.kind === LineStatusKind.Applied) : [];
+
         const sum = applied.reduce((total, line) => total + (line.value ?? 0), 0);
         expect(pinned).toMatchObject({ computed: 10 + sum });
       }),

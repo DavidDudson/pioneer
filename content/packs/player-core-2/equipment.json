@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3431"
       }
     ],
     "description": [
@@ -82,7 +84,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["4c41b880-750e-5164-ab35-1666c0f26171"]
   },
   {
     "id": "6bd90110-fe7c-5e7e-9f88-19b886676c9d",
@@ -96,7 +99,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3431"
       }
     ],
     "description": [
@@ -167,7 +172,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["c9051a99-b2ac-5d3b-b3c8-28cf2ce1c6c5"]
   },
   {
     "id": "33a55b90-46e1-5271-af8f-5c7a76c73521",
@@ -181,7 +187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3431"
       }
     ],
     "description": [
@@ -252,7 +260,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["5ea957b8-86ab-5c55-874d-2df45d091ef2"]
   },
   {
     "id": "5c2319dd-ed18-5376-93ee-17ede9e155f1",
@@ -266,7 +275,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3432"
       }
     ],
     "description": [
@@ -384,6 +395,20 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 2
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "striking",
+        "mode": "upgrade",
+        "value": 2
       }
     ],
     "externalIds": {
@@ -400,7 +425,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["ba6227bd-7c72-526a-8cc6-5b1631239964"]
   },
   {
     "id": "90ae3a1b-19b4-5833-a222-e9b079c16c28",
@@ -414,7 +440,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3432"
       }
     ],
     "description": [
@@ -532,6 +560,20 @@
         "display": {
           "label": "Claw"
         }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 3
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "property": "striking",
+        "mode": "upgrade",
+        "value": 3
       }
     ],
     "externalIds": {
@@ -548,7 +590,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["979ad733-73ba-5c8d-9da9-fbde807d1406"]
   },
   {
     "id": "22f896ee-ad25-55af-b6b3-a888f2097368",
@@ -562,7 +605,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3416"
       }
     ],
     "description": [
@@ -653,7 +698,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3417"
       }
     ],
     "description": [
@@ -737,7 +784,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["4fd1781e-98af-595c-b9c0-4361389c384c"]
   },
   {
     "id": "f3e3a98f-5b55-5ab2-8d2f-4bb413f2f451",
@@ -751,7 +799,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3433"
       }
     ],
     "description": [
@@ -849,7 +899,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["85c0b31e-7eb4-5c86-a258-081810df37da"]
   },
   {
     "id": "4c5f905a-3901-573c-b08b-c9ccb69d1df7",
@@ -863,7 +914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3434"
       }
     ],
     "description": [
@@ -1033,7 +1086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3434"
       }
     ],
     "description": [
@@ -1135,7 +1190,50 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 41
+            "dc": 41,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b"
+                },
+                {
+                  "type": "text",
+                  "text": " 1d4."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 4"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1249,7 +1347,8 @@
         "type": "worn",
         "slot": "mask"
       }
-    }
+    },
+    "supersedes": ["820fce3d-fd0e-5639-9e35-bca3415d774a"]
   },
   {
     "id": "5ab76843-9ae9-57c0-bb0f-34e303b442cb",
@@ -1263,7 +1362,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3435"
       }
     ],
     "description": [
@@ -1482,6 +1583,190 @@
           }
         ],
         "prompt": "Select your deity's divine skill"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "skill",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics"
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana"
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics"
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting"
+          },
+          {
+            "value": "deception",
+            "label": "Deception"
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy"
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation"
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine"
+          },
+          {
+            "value": "nature",
+            "label": "Nature"
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism"
+          },
+          {
+            "value": "performance",
+            "label": "Performance"
+          },
+          {
+            "value": "religion",
+            "label": "Religion"
+          },
+          {
+            "value": "society",
+            "label": "Society"
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth"
+          },
+          {
+            "value": "survival",
+            "label": "Survival"
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery"
+          }
+        ],
+        "prompt": "Select your deity's divine skill",
+        "rollOption": "helm-of-zeal-skill"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:acrobatics"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:arcana"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:arcana"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:athletics"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:crafting"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:crafting"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:deception"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:diplomacy"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:diplomacy"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:intimidation"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:medicine"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:medicine"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:nature"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:nature"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:occultism"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:occultism"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:performance"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:performance"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:religion"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:religion"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:society"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:society"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:stealth"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:survival"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:survival"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:thievery"],
+        "type": "item",
+        "value": 2,
+        "predicate": ["helm-of-zeal-skill:thievery"]
       }
     ],
     "externalIds": {
@@ -1530,7 +1815,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3435"
       }
     ],
     "description": [
@@ -1749,6 +2036,190 @@
           }
         ],
         "prompt": "Select your deity's divine skill"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "skill",
+        "choices": [
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics"
+          },
+          {
+            "value": "arcana",
+            "label": "Arcana"
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics"
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting"
+          },
+          {
+            "value": "deception",
+            "label": "Deception"
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy"
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation"
+          },
+          {
+            "value": "medicine",
+            "label": "Medicine"
+          },
+          {
+            "value": "nature",
+            "label": "Nature"
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism"
+          },
+          {
+            "value": "performance",
+            "label": "Performance"
+          },
+          {
+            "value": "religion",
+            "label": "Religion"
+          },
+          {
+            "value": "society",
+            "label": "Society"
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth"
+          },
+          {
+            "value": "survival",
+            "label": "Survival"
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery"
+          }
+        ],
+        "prompt": "Select your deity's divine skill",
+        "rollOption": "helm-of-zeal-greater-skill"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:acrobatics"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:arcana"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:arcana"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:athletics"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:crafting"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:crafting"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:deception"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:diplomacy"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:diplomacy"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:intimidation"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:medicine"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:medicine"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:nature"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:nature"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:occultism"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:occultism"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:performance"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:performance"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:religion"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:religion"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:society"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:society"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:stealth"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:survival"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:survival"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:thievery"],
+        "type": "item",
+        "value": 3,
+        "predicate": ["helm-of-zeal-greater-skill:thievery"]
       }
     ],
     "externalIds": {
@@ -1848,7 +2319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3418"
       }
     ],
     "description": [
@@ -1916,7 +2389,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["21dd4af9-95cf-5f79-b481-964affd15e0c"]
   },
   {
     "id": "e4f23758-1e21-54af-ae18-e8db6f097f0f",
@@ -1930,7 +2404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3436"
       }
     ],
     "description": [
@@ -2169,7 +2645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3436"
       }
     ],
     "description": [
@@ -2408,7 +2886,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3437"
       }
     ],
     "description": [
@@ -2592,7 +3072,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["2b03c3c2-ae95-5ebe-879c-f1938f00b0ea"]
   },
   {
     "id": "90e02dff-5f5e-5704-ad72-a38234a39c5a",
@@ -2606,7 +3087,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3437"
       }
     ],
     "description": [
@@ -2798,7 +3281,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["c969e4b1-cbdf-5673-9019-19dde7e74997"]
   },
   {
     "id": "3d402e30-278a-5f0f-944a-da674f9f9ac8",
@@ -2812,7 +3296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3438"
       }
     ],
     "description": [
@@ -2937,7 +3423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3438"
       }
     ],
     "description": [
@@ -3062,7 +3550,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3439"
       }
     ],
     "description": [
@@ -3272,7 +3762,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3439"
       }
     ],
     "description": [
@@ -3581,7 +4073,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3419"
       }
     ],
     "description": [
@@ -3679,7 +4173,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3419"
       }
     ],
     "description": [
@@ -3801,7 +4297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3419"
       }
     ],
     "description": [
@@ -3923,7 +4421,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 307,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3420"
       }
     ],
     "description": [
@@ -4106,6 +4606,7 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["16cc2742-4afe-505e-acc0-fe2bd838250b"]
   }
 ]

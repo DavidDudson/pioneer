@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=115"
       }
     ],
     "description": [
@@ -94,7 +96,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=116"
       }
     ],
     "description": [
@@ -205,7 +209,13 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.jTiXRtNNvMOnsg98"
     },
     "data": {
-      "dedication": "ebddb5f9-a5a2-5cd6-a33d-179a11b59c63"
+      "dedication": "ebddb5f9-a5a2-5cd6-a33d-179a11b59c63",
+      "additionalFeats": [
+        {
+          "feat": "d988cab1-931d-581e-8d02-d25efed42c72",
+          "level": 8
+        }
+      ]
     }
   },
   {
@@ -219,7 +229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=117"
       }
     ],
     "description": [
@@ -367,7 +379,41 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.5nd8ON2kFGOsCdwQ"
     },
     "data": {
-      "dedication": "70f6f003-a5d2-54a2-a6e7-a19944e07981"
+      "dedication": "70f6f003-a5d2-54a2-a6e7-a19944e07981",
+      "additionalFeats": [
+        {
+          "feat": "58a68920-6572-5a20-b890-519b0fd74fc8",
+          "level": 4
+        },
+        {
+          "feat": "471f59ad-b984-54f3-bbbd-20a54ab14045",
+          "level": 4
+        },
+        {
+          "feat": "a6330067-2776-529b-a564-b05b32b77f2b",
+          "level": 6
+        },
+        {
+          "feat": "1eb9b46b-11f4-54e7-bb5c-8100fe37db32",
+          "level": 8
+        },
+        {
+          "feat": "b3a615f2-410e-50dc-bcf9-db5bb57db0d1",
+          "level": 12
+        },
+        {
+          "feat": "06f3c505-3be2-5f63-a291-e4bdb0bb36e8",
+          "level": 14
+        },
+        {
+          "feat": "60915615-1c09-5670-8782-3d3697d5e069",
+          "level": 16
+        },
+        {
+          "feat": "204c6ac3-70d0-5d5a-98c9-7c52fd0d8177",
+          "level": 16
+        }
+      ]
     }
   },
   {
@@ -381,7 +427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=118"
       }
     ],
     "description": [
@@ -431,7 +479,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=119"
       }
     ],
     "description": [
@@ -520,7 +570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=114"
       }
     ],
     "description": [
@@ -571,7 +623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=108"
       }
     ],
     "description": [
@@ -622,7 +676,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=109"
       }
     ],
     "description": [
@@ -718,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=120"
       }
     ],
     "description": [
@@ -821,7 +879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 138,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=121"
       }
     ],
     "description": [
@@ -920,7 +980,25 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.A5HwvubNii1d2UND"
     },
     "data": {
-      "dedication": "c49fc6a8-2034-5439-adfb-91261dcb436c"
+      "dedication": "c49fc6a8-2034-5439-adfb-91261dcb436c",
+      "additionalFeats": [
+        {
+          "feat": "c2873029-b18c-5c30-a2b1-a205b7d18c85",
+          "level": 4
+        },
+        {
+          "feat": "2f25f02e-359e-567e-ab6a-2006de732d49",
+          "level": 4
+        },
+        {
+          "feat": "3993eb2e-f448-51e7-b00f-951d80039c4a",
+          "level": 12
+        },
+        {
+          "feat": "f3fe6245-0761-5a02-97bd-60688b4ccbe7",
+          "level": 12
+        }
+      ]
     }
   },
   {
@@ -934,7 +1012,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=110"
       }
     ],
     "description": [
@@ -1032,7 +1112,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=111"
       }
     ],
     "description": [
@@ -1091,7 +1173,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=112"
       }
     ],
     "description": [
@@ -1152,6 +1236,171 @@
     }
   },
   {
+    "id": "15951b0c-10d0-52ba-9cb3-5f365dcd8693",
+    "pack": "guns-and-gears",
+    "kind": "archetype",
+    "slug": "archetype:unexpected-sharpshooter",
+    "name": "Unexpected Sharpshooter",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=123"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Uncommon"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "\"Oh would you look at that, there's a bunch of bullet holes around here... so that's what all the ruckus was about! Six... seven... eight of you, huh? Oh, but did you notice the northern finch over there in that tree a minute ago? Its nest is up there, but I think all those gunshots startled it. You think you could quiet down so maybe it'll come back\""
+          },
+          {
+            "type": "line-break"
+          },
+          {
+            "type": "text",
+            "text": "-Viri, gnome ornithologist, just before a series of strange accidents mysteriously took down a hardened bandit squad of eight former Alkenstar veterans."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Some people say you must be the luckiest soul in all of Golarion to still be alive and kicking after all the dangers you've seen. Others say that, given the circumstances and the number of foes who you've defeated seemingly by accident, that there's no way you can really be as incompetent as you seem. These critics claim there has to be some kind of angle, some racket you're running. Either way, you sure don't look or act dangerous, except possibly to yourself."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Somehow, despite your apparent clumsiness, professed confusion, and known propensity to incite calamity, you find yourself standing after every battle. The same can't often be said for your enemies. Funny how that works out, isn't it?"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "header": [
+          [
+            {
+              "type": "text",
+              "text": "Skilled or Lucky"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "Part of the fun of roleplaying an unexpected sharpshooter is the ambiguity and mystery of how your character achieves their surprising success. Your character at first seems like they bumble into their successes through sheer circumstance. However, when the circumstances pile up, others might start to suspect another possibility: perhaps your character is secretly so incredible that they not only achieve impressive results but do so in a way that hides their skill behind a veneer of lucky breaks. Ultimately, either could be true about your character, or some combination of both. You might decide the truth together with the GM as soon as you take this archetype or hold off until later to make that call. Because this archetype hints at hidden talent intentionally obfuscated, it offers a good choice for a character who's secretly more powerful or skilled than they seem or who must hide their abilities for some reason-perhaps associated with the plot of the campaign."
+              },
+              {
+                "type": "line-break"
+              },
+              {
+                "type": "text",
+                "text": "If your inclination is to play a character who hides their abilities, consider training in the Deception skill and taking skill feats like Charming Liar and Confabulator that emphasize your character's crafty nature and skill at concealing their true intent."
+              },
+              {
+                "type": "line-break"
+              },
+              {
+                "type": "text",
+                "text": "If you instead prefer to play a character who's legitimately a bit uncoordinated but abnormally lucky, you might choose to pursue actions that have a high chance of earning you a Hero Point. You could also consider taking abilities with the fortune or misfortune traits, such as Halfling Luck or Harbinger's Caw."
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "4th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "a1ee6d80-abb8-5911-971a-6855a80e9170"
+          },
+          {
+            "type": "text",
+            "text": "; "
+          },
+          {
+            "type": "ref",
+            "id": "28037aec-48a6-52c3-bad2-2b7a76377b3f"
+          },
+          {
+            "type": "text",
+            "text": "; "
+          },
+          {
+            "type": "text",
+            "text": "10th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "b3a615f2-410e-50dc-bcf9-db5bb57db0d1"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.nVfhX1aisz6jY8qf"
+    },
+    "license": "OGL",
+    "data": {
+      "dedication": "2961e791-e52f-5a87-9392-d011e29152ad"
+    }
+  },
+  {
     "id": "12264d5c-b3f8-57d0-8621-42f48deabcff",
     "pack": "guns-and-gears",
     "kind": "archetype",
@@ -1162,7 +1411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=113"
       }
     ],
     "description": [

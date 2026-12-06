@@ -1,34 +1,34 @@
 <fr-page>
-  <fr-page-header [title]="'identity.bugReport.title' | transloco">
-    <fr-link frPageBreadcrumbs [to]="listPath">{{ 'identity.bugReport.back' | transloco }}</fr-link>
-  </fr-page-header>
+  <fr-page-header [title]="'identity.bugReport.title' | transloco" />
   <fr-page-body>
-    <fr-surface>
-      <fr-async-region [errorMessage]="'identity.bugReport.loadError' | transloco">
-        <ng-template frAsyncPending>
-          <fr-stack gap="sm">
-            <fr-skeleton width="lg" />
-            <fr-skeleton width="md" />
-          </fr-stack>
-        </ng-template>
-        <ng-template let-found [frAsyncData]="report">
-          <fr-stack gap="lg">
-            <fr-stack gap="2xs">
-              <fr-heading variant="subheading" [level]="2">{{
-                'identity.bugReport.descriptionHeading' | transloco
-              }}</fr-heading>
-              <fr-text element="p">{{ found.description }}</fr-text>
+    <fr-async-region [errorMessage]="'identity.bugReport.loadError' | transloco">
+      <ng-template frAsyncPending>
+        <fr-card loading>
+          <fr-card-content>
+            <fr-stack gap="sm">
+              <fr-skeleton width="lg" />
+              <fr-skeleton width="md" />
             </fr-stack>
-            <fr-stack gap="2xs">
-              <fr-heading variant="subheading" [level]="2">{{
-                'identity.bugReport.stepsHeading' | transloco
-              }}</fr-heading>
+          </fr-card-content>
+        </fr-card>
+      </ng-template>
+      <ng-template let-found [frAsyncData]="report">
+        <fr-stack gap="lg">
+          <fr-card [heading]="'identity.bugReport.descriptionHeading' | transloco">
+            <fr-card-content>
+              <fr-text element="p">{{ found.description }}</fr-text>
+            </fr-card-content>
+          </fr-card>
+          <fr-card [heading]="'identity.bugReport.stepsHeading' | transloco">
+            <fr-card-content>
               @if (found.steps === '') {
                 <fr-text element="p" tone="muted">{{ 'identity.bugReport.noSteps' | transloco }}</fr-text>
               } @else {
                 <fr-text element="p">{{ found.steps }}</fr-text>
               }
-            </fr-stack>
+            </fr-card-content>
+          </fr-card>
+          <fr-surface>
             <fr-stack gap="2xs">
               <fr-text variant="caption" tone="muted"
                 >{{ 'identity.bugReport.route' | transloco }}: {{ found.route }}</fr-text
@@ -45,48 +45,37 @@
                 <fr-date format="datetime" [value]="found.createdAt" />
               </fr-text>
             </fr-stack>
-            <fr-stack gap="xs">
-              <fr-heading variant="subheading" [level]="2">{{
-                'identity.bugReport.statusHeading' | transloco
-              }}</fr-heading>
-              <pio-bug-report-status [status]="found.status" />
-              <fr-stack direction="horizontal" gap="sm" wrap>
-                <fr-async-button size="sm" variant="ghost" [disabled]="found.status === 'open'" [action]="markOpen">{{
-                  'identity.bugReport.markOpen' | transloco
-                }}</fr-async-button>
-                <fr-async-button
-                  size="sm"
-                  variant="ghost"
-                  [disabled]="found.status === 'confirmed'"
-                  [action]="markConfirmed"
-                  >{{ 'identity.bugReport.markConfirmed' | transloco }}</fr-async-button
-                >
-                <fr-async-button size="sm" variant="ghost" [disabled]="found.status === 'fixed'" [action]="markFixed">{{
-                  'identity.bugReport.markFixed' | transloco
-                }}</fr-async-button>
-                <fr-async-button
-                  size="sm"
-                  variant="ghost"
-                  [disabled]="found.status === 'declined'"
-                  [action]="markDeclined"
-                  >{{ 'identity.bugReport.markDeclined' | transloco }}</fr-async-button
-                >
+          </fr-surface>
+          <fr-card [heading]="'identity.bugReport.statusHeading' | transloco">
+            <fr-card-content>
+              <fr-stack gap="sm" align="start">
+                <fr-segmented
+                  [options]="statusOptions()"
+                  [ariaLabel]="'identity.bugReport.statusHeading' | transloco"
+                  [value]="found.status"
+                  [disabled]="statusSaving()"
+                  (valueChange)="setStatus($event)"
+                />
+                @if (statusFailed()) {
+                  <fr-alert>{{ 'identity.bugReport.statusError' | transloco }}</fr-alert>
+                }
               </fr-stack>
-            </fr-stack>
-            <fr-stack gap="xs" align="start">
-              <fr-heading variant="subheading" [level]="2">{{
-                'identity.bugReport.characterHeading' | transloco
-              }}</fr-heading>
-              @if (found.snapshot) {
-                <fr-text element="p" tone="muted">{{ 'identity.bugReport.characterHint' | transloco }}</fr-text>
-                <fr-button (pressed)="save(found)">{{ 'identity.bugReport.saveCharacter' | transloco }}</fr-button>
-              } @else {
-                <fr-text element="p" tone="muted">{{ 'identity.bugReport.noCharacter' | transloco }}</fr-text>
-              }
-            </fr-stack>
-          </fr-stack>
-        </ng-template>
-      </fr-async-region>
-    </fr-surface>
+            </fr-card-content>
+          </fr-card>
+          <fr-card [heading]="'identity.bugReport.characterHeading' | transloco">
+            <fr-card-content>
+              <fr-stack gap="xs" align="start">
+                @if (found.snapshot) {
+                  <fr-text element="p" tone="muted">{{ 'identity.bugReport.characterHint' | transloco }}</fr-text>
+                  <fr-button (pressed)="save(found)">{{ 'identity.bugReport.saveCharacter' | transloco }}</fr-button>
+                } @else {
+                  <fr-text element="p" tone="muted">{{ 'identity.bugReport.noCharacter' | transloco }}</fr-text>
+                }
+              </fr-stack>
+            </fr-card-content>
+          </fr-card>
+        </fr-stack>
+      </ng-template>
+    </fr-async-region>
   </fr-page-body>
 </fr-page>

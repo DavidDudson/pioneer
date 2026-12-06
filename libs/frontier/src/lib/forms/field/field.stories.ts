@@ -1,10 +1,12 @@
 import { argsToTemplate, moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
+import { FormField } from '@angular/forms/signals';
 
 import { NumberInput } from '../../controls/number-input/number-input.component';
 import { TextInput } from '../../controls/text-input/text-input.component';
+import { StoryForm } from '../../testing/story-form.directive';
 import { FieldError } from './error/error.component';
-import { Field } from './field.component';
+import { Field, FieldOrientation } from './field.component';
 import { FieldHint } from './hint/hint.component';
 import { Label } from './label/label.component';
 
@@ -19,8 +21,10 @@ const meta: Meta<Field> = {
   title: 'Forms/Field Parts',
   component: Field,
   subcomponents: { Label, FieldHint, FieldError },
-  decorators: [moduleMetadata({ imports: [FieldError, FieldHint, Label, NumberInput, TextInput] })],
-  args: { invalid: false },
+  decorators: [
+    moduleMetadata({ imports: [FieldError, FieldHint, FormField, Label, NumberInput, StoryForm, TextInput] }),
+  ],
+  args: { invalid: false, required: false, orientation: FieldOrientation.Vertical },
   render: (args) => ({
     props: args,
     template: `
@@ -32,12 +36,12 @@ const meta: Meta<Field> = {
     `,
   }),
 };
+
 export default meta;
 
 export const WithHint: FieldStory = {};
 
 export const WithError: FieldStory = {
-  args: { invalid: true },
   render: (args) => ({
     props: args,
     template: `
@@ -58,6 +62,46 @@ export const VisuallyHiddenLabel: FieldStory = {
         <fr-label visuallyHidden>Search characters</fr-label>
         <fr-text-input placeholder="Search characters" />
       </fr-field>
+    `,
+  }),
+};
+
+export const Horizontal: FieldStory = {
+  args: { orientation: FieldOrientation.Horizontal },
+};
+
+export const Required: FieldStory = {
+  args: { required: true },
+};
+
+/** Hint and error show together, and both describe the control. */
+export const HintAndError: FieldStory = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <fr-field ${argsToTemplate(args)}>
+        <fr-label>Hit points</fr-label>
+        <fr-number-input [value]="-3" touched [errors]="[{ kind: 'min', message: 'Hit points can\\'t be negative.' }]" />
+        <fr-field-hint>Between 0 and your maximum.</fr-field-hint>
+        <fr-field-error />
+      </fr-field>
+    `,
+  }),
+};
+
+/** A signal-forms field bound with `[formField]`: required marks the label, and the error shows once it is touched. */
+export const FormBound: FieldStory = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <ng-container *frStoryForm="let form">
+        <fr-field ${argsToTemplate(args)}>
+          <fr-label>Name</fr-label>
+          <fr-text-input [formField]="form.name" />
+          <fr-field-hint>As it appears on the sheet.</fr-field-hint>
+          <fr-field-error />
+        </fr-field>
+      </ng-container>
     `,
   }),
 };

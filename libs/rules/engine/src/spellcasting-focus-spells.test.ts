@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { spellcastingInPlay } from './spellcasting-in-play';
 import type { SpellcastingInPlay } from './spellcasting-in-play';
@@ -20,7 +21,7 @@ const clericFocus = {
   preparation: 'focus',
 };
 
-const focusSpells = (spells: readonly string[], extra: object = {}): object => ({
+const focusSpells = (spells: ReadonlyArray<string>, extra: JsonObject = {}): RuleJson => ({
   key: 'FocusSpells',
   entry: 'cleric-focus',
   spells,
@@ -28,14 +29,16 @@ const focusSpells = (spells: readonly string[], extra: object = {}): object => (
 });
 
 function entriesOf(
-  placed: readonly (readonly [object, string])[],
-  options: readonly string[] = [],
-): SpellcastingInPlay[] {
+  placed: ReadonlyArray<readonly [RuleJson, string]>,
+  options: ReadonlyArray<string> = [],
+): Array<SpellcastingInPlay> {
   const rules = placed.map(([element, on], rule) => inPlay(element, on, { rule }));
+
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
+
   return [...spellcastingInPlay({ rules, facts })];
 }
 
@@ -52,7 +55,7 @@ describe('spellcastingInPlay: focus spells', () => {
   });
 
   test('a focus spells element gives its spells only while it holds', () => {
-    const placed: (readonly [object, string])[] = [
+    const placed: Array<readonly [RuleJson, string]> = [
       [clericFocus, 'domain-initiate'],
       [focusSpells([HEALERS_BLESSING], { predicate: ['domain-initiate:healing'] }), 'domain-initiate'],
       [focusSpells([FIRE_RAY], { predicate: ['domain-initiate:fire'] }), 'domain-initiate'],
@@ -64,6 +67,7 @@ describe('spellcastingInPlay: focus spells', () => {
 
   test('an entry that is not a focus entry, or not in play, has no focus spells', () => {
     const cleric = { ...clericFocus, slug: 'cleric', preparation: 'prepared' };
+
     const entries = entriesOf([
       [cleric, 'cleric-spellcasting'],
       [{ key: 'FocusSpells', entry: 'cleric', spells: [FIRE_RAY] }, 'domain-initiate'],

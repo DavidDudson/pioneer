@@ -1,13 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
+import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
+import { ChoiceValue, ContentRegistry, Level, Predicate, RollOption } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 
 import { SlotInvalidMessage, SlotStatus } from './character-slot';
+import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
-import { featSlots, PrerequisiteStatus, withoutPick } from './feat-slots';
-import { slotContent, slotRefusal } from './slot-offer';
+import { featSlots, withoutPick } from './feat-slots';
+import { PrerequisiteStatus } from './prerequisite-status';
+import type { PrerequisiteClauseStatus } from './prerequisite-status';
+import { skillReads, slotContent, slotRefusal } from './slot-offer';
+import type { SlotRefusal } from './slot-refusals';
 import {
   CharacterBuilder,
   FEAT_SLOT_FIGHTER,
@@ -24,8 +29,12 @@ const classId = FEAT_SLOT_FIGHTER;
 const { level1: LEVEL_1, level2: LEVEL_2, level4: LEVEL_4, bonus: BONUS } = FEAT_SLOT_KEYS;
 
 const registry = new ContentRegistry();
+
 registry.register(skillFixtures());
+
 registry.register(FEAT_SLOT_FIXTURES);
+
+const LEVEL_ONE = Level.parse(1);
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 function fighter(level = 1): CharacterBuilder {
@@ -37,10 +46,11 @@ type Statuses = Record<string, PrerequisiteStatus>;
 /** The feats `slot` offers, by name, with whether the character meets their prerequisites. */
 function offered(character: CharacterBuilder, slot: SlotKey): Statuses {
   const read = featSlots(character.build().document, content).find((each) => each.key === slot);
+
   return Object.fromEntries(read?.options.map((option) => [option.label.toLowerCase(), option.status]) ?? []);
 }
 
-function slotOf(character: CharacterBuilder, slot: SlotKey): unknown {
+function slotOf(character: CharacterBuilder, slot: SlotKey): CharacterSlot | undefined {
   return characterSlots(character.build().document, content).find((each) => each.key === slot);
 }
 
@@ -61,9 +71,11 @@ describe('featSlots', () => {
       'acrobatic-flourish',
       'brawn',
       'eagle-eye',
+      'field-medic',
       'keen-eye',
       'power-attack',
       'reactive-shield',
+      'shield-brawler',
       'skill-training',
       'sudden-charge',
     ]);
@@ -76,11 +88,35 @@ describe('featSlots', () => {
       'acrobatic-flourish': PrerequisiteStatus.Unmet,
       brawn: PrerequisiteStatus.Unmet,
       'eagle-eye': PrerequisiteStatus.Unmet,
+      'field-medic': PrerequisiteStatus.Met,
       'keen-eye': PrerequisiteStatus.Met,
       'power-attack': PrerequisiteStatus.Met,
       'reactive-shield': PrerequisiteStatus.Unknown,
+      'shield-brawler': PrerequisiteStatus.Unmet,
       'skill-training': PrerequisiteStatus.Met,
       'sudden-charge': PrerequisiteStatus.Unmet,
+    });
+  });
+
+  test('reads each clause of a feat with several, and the feat by them when it has no predicate of its own', () => {
+    const read = featSlots(fighter().build().document, content).find((each) => each.key === LEVEL_1);
+
+    const clausesOf = (name: string): ReadonlyArray<PrerequisiteClauseStatus> | undefined =>
+      read?.options.find((option) => option.label.toLowerCase() === name)?.clauses;
+
+    expect(plain(clausesOf('shield-brawler'))).toEqual([
+      { text: 'expert in Athletics', status: PrerequisiteStatus.Unmet },
+      { text: 'expert in Perception', status: PrerequisiteStatus.Met },
+      { text: 'an animal companion', status: PrerequisiteStatus.Unknown },
+    ]);
+    expect(plain(clausesOf('field-medic'))).toEqual([
+      { text: 'trained in Athletics', status: PrerequisiteStatus.Met },
+      { text: 'expert in Perception', status: PrerequisiteStatus.Met },
+    ]);
+    expect(clausesOf('power-attack')).toBeUndefined();
+    expect(offered(fighter(), LEVEL_1)).toMatchObject({
+      'shield-brawler': PrerequisiteStatus.Unmet,
+      'field-medic': PrerequisiteStatus.Met,
     });
   });
 
@@ -137,6 +173,15 @@ describe('featSlots', () => {
     expect(keyed['brawn']).toBe(PrerequisiteStatus.Unmet);
     expect(offered(strong, LEVEL_1)['brawn']).toBe(PrerequisiteStatus.Met);
   });
+
+  test('reads the attribute modifiers the engine sets, so a rule element predicate reads the same', () => {
+    const strong = fighter().picking('boost:1:class:0', 'str').picking('boost:1:free:0', 'str');
+    const { facts, rollOptions } = skillReads(strong.build().document, content).grantsAt(LEVEL_ONE);
+
+    expect(rollOptions).toContain(RollOption.parse('attribute:str:mod:2'));
+    expect(evaluatePredicate(Predicate.parse([{ gte: ['attribute:str:mod', 2] }]), facts)).toBe(Truth.True);
+    expect(evaluatePredicate(Predicate.parse([{ gte: ['attribute:str:mod', 3] }]), facts)).toBe(Truth.False);
+  });
 });
 
 describe('characterSlots with feat prerequisites', () => {
@@ -177,7 +222,7 @@ describe('characterSlots with feat prerequisites', () => {
   });
 });
 
-function refusal(character: CharacterBuilder, slot: SlotKey, feat: FeatSlotFixture): unknown {
+function refusal(character: CharacterBuilder, slot: SlotKey, feat: FeatSlotFixture): SlotRefusal | undefined {
   return slotRefusal(character.build().document, content, { slot, selection: ChoiceValue.parse(idOf(feat)) });
 }
 

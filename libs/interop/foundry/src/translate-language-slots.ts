@@ -1,5 +1,8 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
+
+import type { Fields } from './translate-choice-reads';
 
 /** Foundry's extra language slots: an `ActiveEffectLike` adding a whole number to the most languages a character knows. */
 const FoundryLanguageSlots = z.strictObject({
@@ -14,11 +17,14 @@ const FoundryLanguageSlots = z.strictObject({
  * Foundry's `ActiveEffectLike` adding language slots (Nomadic Halfling's two), as a `Language` element opening them.
  * A formula value (Multilingual's by Society rank) or any other field leaves it for the backlog.
  */
-export function withLanguageSlots(raw: unknown): unknown {
+export function withLanguageSlots<Raw>(raw: Raw): Raw | Fields {
   const slots = FoundryLanguageSlots.safeParse(raw);
+
   if (!slots.success) {
     return raw;
   }
+
   const { value, predicate } = slots.data;
-  return { key: RuleElementKey.Language, slots: value, ...(predicate === undefined ? {} : { predicate }) };
+
+  return { key: RuleElementKey.Language, slots: value, ...present({ predicate }) };
 }

@@ -14,16 +14,22 @@ export interface ListedChoice {
  * options are a query of content (a feat slot, a subclass) has a picker of its own, or none yet (#466), so it is left
  * out.
  */
-export function listedChoices(resolution: GrantResolution, lookup: ContentLookup): readonly ListedChoice[] {
+export function listedChoices(resolution: GrantResolution, lookup: ContentLookup): ReadonlyArray<ListedChoice> {
   return (
     [...resolution.answered, ...resolution.open]
-      .flatMap((slot): ListedChoice[] => {
+      .flatMap((slot): Array<ListedChoice> => {
         const entry = lookup.entry(slot.origin.entry);
         const element = entry?.rules[slot.rule];
         const listed = element?.key === RuleElementKey.ChoiceSet && Array.isArray(element.choices);
+
         return listed && entry !== undefined ? [{ slot, entryName: entry.name }] : [];
       })
       // By the entry asking, then by its rule, so the list keeps its order as slots are answered.
-      .toSorted((left, right) => left.entryName.localeCompare(right.entryName) || left.slot.rule - right.slot.rule)
+      .toSorted(
+        (left, right) =>
+          left.entryName.localeCompare(right.entryName) ||
+          left.slot.rule - right.slot.rule ||
+          left.slot.take - right.slot.take,
+      )
   );
 }

@@ -1,13 +1,16 @@
 <fr-stack gap="xs">
   <fr-stack direction="horizontal" gap="xs" align="center" wrap>
     <fr-heading variant="subheading" [level]="3">{{ Message.Level | transloco: { level: row().level } }}</fr-heading>
+    @if (breaks()) {
+      <fr-badge [tone]="BadgeTone.Danger">{{ Message.Breaks | transloco }}</fr-badge>
+    }
     @if (row().current) {
       <fr-badge [tone]="BadgeTone.Info">{{ Message.Current | transloco }}</fr-badge>
     }
   </fr-stack>
-  @if (row().lines.length === 0) {
+  @if (empty()) {
     <fr-text tone="muted">{{ Message.Nothing | transloco }}</fr-text>
-  } @else {
+  } @else if (row().lines.length > 0) {
     <fr-list gap="xs">
       @for (line of row().lines; track line.key) {
         <fr-list-item>
@@ -21,4 +24,5 @@
       }
     </fr-list>
   }
+  <pio-level-timeline-automatic [lines]="automatic()" />
 </fr-stack>

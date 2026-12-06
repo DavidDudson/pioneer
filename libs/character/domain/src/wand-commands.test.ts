@@ -23,8 +23,8 @@ import {
   OVERCHARGE_DC,
   overchargePasses,
   wandInventoryAfter,
-  wandOutcome,
   WandOutcome,
+  wandOutcome,
   WandProblem,
   wandProblem,
   wandUsesAfter,
@@ -32,13 +32,17 @@ import {
 
 const WAND = fireballWand();
 const ONE = ResourceCount.parse(1);
+
+// SAFETY: the literal is the four coin counts of an inventory.
+// The annotation alone would reject the unbranded numbers.
 const COINS: Inventory['coins'] = {
   pp: 0,
   gp: 0,
   sp: 0,
   cp: 0,
 } as Inventory['coins'];
-const STOCK: Inventory = { items: [WAND], coins: COINS };
+
+const STOCK: Inventory = { items: [WAND], customItems: [], coins: COINS, ledger: [] };
 const SPENT = afterWandCommand(FRESH_PLAY, [WAND], CAST_WAND);
 const FLAT = (face: number): DieFace => DieFace.parse(face);
 

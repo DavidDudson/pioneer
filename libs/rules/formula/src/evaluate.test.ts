@@ -7,41 +7,48 @@ import { parseFormula } from './parse';
 import { FORMULA_VALUE_MAX, FormulaText, FormulaValue, TextPosition } from './units';
 
 /** Values for the references these tests use; anything else is unknown. */
-const VALUES: Readonly<Record<string, number>> = {
-  'actor.level': 5,
-  'item.level': 3,
-  'attr.dex.capped': 2,
-  negative: -7,
-  zero: 0,
-  huge: FORMULA_VALUE_MAX,
-};
+const VALUES: ReadonlyMap<string, number> = new Map([
+  ['actor.level', 5],
+  ['item.level', 3],
+  ['attr.dex.capped', 2],
+  ['negative', -7],
+  ['zero', 0],
+  ['huge', FORMULA_VALUE_MAX],
+]);
 
 const resolve: ResolveReference = (path) => {
-  const known = VALUES[path];
+  const known = VALUES.get(path);
+
   return known === undefined ? undefined : FormulaValue.parse(known);
 };
 
 function evaluated(text: string, using: ResolveReference = resolve): EvaluateOutcome {
   const parsed = parseFormula(FormulaText.parse(text));
+
   if (!parsed.ok) {
     throw new Error(`expected ${text} to parse, got ${parsed.error.key} at ${parsed.position}`);
   }
+
   return evaluate(parsed.formula, using);
 }
 
 function value(text: string): number {
   const outcome = evaluated(text);
+
   if (!outcome.ok) {
     throw new Error(`expected ${text} to evaluate, got ${outcome.error.key} at ${outcome.position}`);
   }
+
   return outcome.value;
 }
 
 function failure(text: string): EvaluateFailure {
   const outcome = evaluated(text);
+
   if (outcome.ok) {
     throw new Error(`expected ${text} to fail, got ${outcome.value}`);
   }
+
   return outcome;
 }
 
@@ -116,11 +123,14 @@ describe('evaluate', () => {
   test('ternary evaluates only the branch it takes', () => {
     expect(value('ternary(1, 4, 1 / 0)')).toBe(4);
     expect(value('ternary(0, @unknown, 4)')).toBe(4);
-    const calls: string[] = [];
+    const calls: Array<string> = [];
+
     const tracked: ResolveReference = (path) => {
       calls.push(path);
+
       return resolve(path);
     };
+
     expect(evaluated('ternary(@zero, @actor.level, @item.level)', tracked)).toEqual({
       ok: true,
       value: FormulaValue.parse(3),

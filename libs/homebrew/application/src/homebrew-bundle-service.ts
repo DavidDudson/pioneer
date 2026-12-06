@@ -1,4 +1,4 @@
-import { bundlePath, contentPackId } from '@pioneer/rules/sdk';
+import { bundleLocale, bundlePath, contentPackId } from '@pioneer/rules/sdk';
 import type {
   BundleBody,
   BundleFile,
@@ -42,18 +42,22 @@ export class HomebrewBundleService {
    * read, each after what it extends. A pack the actor may not read, an official one and one that does not exist are
    * left out, so the answer says nothing about them.
    */
-  public async manifest(actor: UserId, { packs }: HomebrewManifestRequest): Promise<ContentManifest> {
+  public async manifest(actor: UserId, { packs, locale }: HomebrewManifestRequest): Promise<ContentManifest> {
     const asked = await this.#readable(actor, packs);
+
     if (asked.length === 0) {
       return { packs: [] };
     }
-    const { manifest } = await this.#bundles.of(asked);
+
+    const { manifest } = await this.#bundles.of(asked, locale);
+
     const readable = new Set(
       await this.#readable(
         actor,
         manifest.packs.map((pack) => contentPackId(pack.id)),
       ),
     );
+
     return { packs: manifest.packs.filter((pack) => readable.has(contentPackId(pack.id))) };
   }
 
@@ -62,29 +66,37 @@ export class HomebrewBundleService {
     const id = contentPackId(pack);
     const [readable] = await this.#readable(actor, [id]);
     const path = bundlePath(pack, file);
+
     if (readable === undefined) {
       throw new NotFoundError('Content bundle', path);
     }
-    const { bodies } = await this.#bundles.of([id]);
+
+    const { bodies } = await this.#bundles.of([id], bundleLocale(file));
     const body = bodies.get(path);
+
     if (body === undefined) {
       throw new NotFoundError('Content bundle', path);
     }
+
     return body;
   }
 
   /** The homebrew packs among `ids` that the actor may read. */
-  async #readable(actor: UserId, ids: readonly ContentPackId[]): Promise<readonly ContentPackId[]> {
+  async #readable(actor: UserId, ids: ReadonlyArray<ContentPackId>): Promise<ReadonlyArray<ContentPackId>> {
     const listed = await Promise.all(ids.map(async (id) => this.#directory.findById(id)));
+
     const checked = await Promise.all(
       listed.map(async (pack): Promise<ContentPackId | undefined> => {
         if (pack?.ownerId === undefined) {
           return undefined;
         }
+
         const mayRead = await this.#access.mayRead(actor, pack);
+
         return mayRead ? pack.id : undefined;
       }),
     );
+
     return checked.filter((id) => id !== undefined);
   }
 }

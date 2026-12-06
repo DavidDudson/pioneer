@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=535"
       }
     ],
     "description": [
@@ -67,7 +69,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=528"
       }
     ],
     "description": [
@@ -128,7 +132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3837"
       }
     ],
     "description": [
@@ -276,7 +282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3837"
       }
     ],
     "description": [
@@ -424,7 +432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=532"
       }
     ],
     "description": [
@@ -475,7 +485,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=536"
       }
     ],
     "description": [
@@ -694,7 +706,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3840"
       }
     ],
     "description": [
@@ -887,7 +901,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3839"
       }
     ],
     "description": [
@@ -1044,7 +1060,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3839"
       }
     ],
     "description": [
@@ -1201,7 +1219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3841"
       }
     ],
     "description": [
@@ -1410,7 +1430,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3842"
       }
     ],
     "description": [
@@ -1646,7 +1668,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3843"
       }
     ],
     "description": [
@@ -1776,7 +1800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=529"
       }
     ],
     "description": [
@@ -1827,7 +1853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3844"
       }
     ],
     "description": [
@@ -1948,7 +1976,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=530"
       }
     ],
     "description": [
@@ -1999,7 +2029,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=538"
       }
     ],
     "description": [
@@ -2056,7 +2088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3845"
       }
     ],
     "description": [
@@ -2235,7 +2269,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3846"
       }
     ],
     "description": [
@@ -2605,7 +2641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3848"
       }
     ],
     "description": [
@@ -2675,7 +2713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3849"
       }
     ],
     "description": [
@@ -2758,7 +2798,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3850"
       }
     ],
     "description": [
@@ -2897,7 +2939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3851"
       }
     ],
     "description": [
@@ -3062,7 +3106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3852"
       }
     ],
     "description": [
@@ -3169,7 +3215,50 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "dc": 50
+            "dc": 50,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is stricken by crushing despair. It becomes "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " as it sobs uncontrollably, and it can't use reactions while it's slowed."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the creature is also "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the duration of the blinded condition is 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3324,7 +3413,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3853"
       }
     ],
     "description": [
@@ -3502,7 +3593,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=533"
       }
     ],
     "description": [
@@ -3553,7 +3646,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3854"
       }
     ],
     "description": [
@@ -3633,7 +3728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=537"
       }
     ],
     "description": [
@@ -3684,7 +3781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3855"
       }
     ],
     "description": [
@@ -3853,7 +3952,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3856"
       }
     ],
     "description": [
@@ -3991,7 +4092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=539"
       }
     ],
     "description": [
@@ -4048,7 +4151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3857"
       }
     ],
     "description": [
@@ -4140,7 +4245,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3858"
       }
     ],
     "description": [
@@ -4318,7 +4425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=531"
       }
     ],
     "description": [
@@ -4369,7 +4478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3859"
       }
     ],
     "description": [
@@ -4559,7 +4670,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3859"
       }
     ],
     "description": [
@@ -4849,7 +4962,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3860"
       }
     ],
     "description": [
@@ -5010,7 +5125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3861"
       }
     ],
     "description": [
@@ -5169,7 +5286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Weapons.aspx?ID=534"
       }
     ],
     "description": [

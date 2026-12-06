@@ -12,6 +12,7 @@ const withTheme: Decorator = (story, context) => {
   const root = document.documentElement;
   root.dataset['theme'] = String(context.globals['theme'] ?? Theme.Frontier);
   root.dataset['mode'] = String(context.globals['mode'] ?? ColorMode.Dark);
+
   return story();
 };
 
@@ -20,7 +21,7 @@ const withTheme: Decorator = (story, context) => {
  * toolbar, axe on every story, and a router and query client for components that link or load. `providers` adds
  * the library's own, such as its `en` messages. The caller imports frontier's CSS for its side effect.
  */
-export function storybookPreview(providers: readonly (Provider | EnvironmentProviders)[]): Preview {
+export function storybookPreview(providers: ReadonlyArray<Provider | EnvironmentProviders>): Preview {
   return {
     decorators: [
       applicationConfig({
@@ -58,3 +59,5 @@ export function storybookPreview(providers: readonly (Provider | EnvironmentProv
     },
   };
 }
+
+export { themeContrastSweep } from './lib/testing/theme-contrast-sweep';

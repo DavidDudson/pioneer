@@ -6,13 +6,19 @@ import { assert, integer, nat, property } from 'fast-check';
 
 import { entryLookup } from './content-lookup';
 import { buildImportReport } from './import-report';
-import { PathbuilderBuild } from './pathbuilder-export';
+import { PathbuilderBuild, PathbuilderFileJson } from './pathbuilder-export';
 import { PathbuilderProblem, readPathbuilderExport } from './read-pathbuilder-export';
 
 const SCORE_MIN = 0;
 const SCORE_MAX = 25;
 
-const anyExport = nat().map((seed) => ({ success: true, build: fakeSeeded(PathbuilderBuild, seed) }));
+// Through JSON text: an export is plain data, as it is once written out and parsed.
+const anyExport = nat().map((seed) => {
+  const written = JSON.stringify({ success: true, build: fakeSeeded(PathbuilderBuild, seed) });
+
+  return PathbuilderFileJson.parse(JSON.parse(written));
+});
+
 const nothingLoaded = entryLookup({});
 
 describe('readPathbuilderExport (properties)', () => {
@@ -20,6 +26,7 @@ describe('readPathbuilderExport (properties)', () => {
     assert(
       property(anyExport, (input) => {
         const result = readPathbuilderExport(input);
+
         if (!result.ok) {
           expect(result.problem).toBe(PathbuilderProblem.Malformed);
           const fields = result.issues.map((issue) => issue.path.slice(0, 2).join('.'));
@@ -33,9 +40,11 @@ describe('readPathbuilderExport (properties)', () => {
     assert(
       property(anyExport, (input) => {
         const result = readPathbuilderExport(input);
+
         if (!result.ok) {
           return;
         }
+
         const rows = buildImportReport(result.value.names, nothingLoaded).groups.flatMap((group) => group.rows);
         const total = rows.reduce((sum, row) => sum + row.occurrences, 0);
         expect(total).toBe(result.value.names.length);
@@ -58,6 +67,7 @@ describe('readPathbuilderExport (properties)', () => {
           abilities: { str: score, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
           feats: [],
         };
+
         const result = readPathbuilderExport({ success: true, build });
         expect<number | false>(result.ok && result.value.attributes.get(Attribute.Strength)).toBe(
           Math.floor((score - 10) / 2),

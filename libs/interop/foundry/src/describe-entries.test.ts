@@ -7,6 +7,7 @@ import { entrySlugOf } from './entry-slugs';
 import { FoundryDocument, FoundryItemType } from './foundry-document';
 import type { LinkedEntry } from './foundry-links';
 import type { FoundryPack, PackDocument } from './foundry-release';
+import type { Fields } from './translate-choice-reads';
 
 const pack = PackId.parse('player-core');
 const playerCore = BookId.parse('player-core');
@@ -27,14 +28,16 @@ const PRIMAL_HOWL =
   '@UUID[Compendium.pf2e.feat-effects.Item.howlEffect000001] <span class="action-glyph">A</span>.</p>' +
   '<p>[[/act primal-howl]] [[/act grapple]] @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]</p>';
 
-function documentOf(foundryPack: FoundryPack, documentId: string, document: object): PackDocument {
+function documentOf(foundryPack: FoundryPack, documentId: string, document: Fields): PackDocument {
   const parsed = FoundryDocument.parse({ _id: documentId, system: { publication: remaster }, ...document });
+
   return { pack: foundryPack, path: `packs/pf2e/${foundryPack.directory}/${documentId}.json`, document: parsed };
 }
 
 function linked(document: PackDocument, type: FoundryItemType): LinkedEntry {
   const source = { ...document, type, book: playerCore };
   const slug = EntrySlug.parse(entrySlugOf(source));
+
   return { source, id: ContentId.parse(contentId(pack, slug)) };
 }
 
@@ -42,11 +45,13 @@ const frightened = documentOf(conditions, 'TBSHQspnbcqxsmjL', {
   name: 'Frightened',
   type: 'condition',
 });
+
 const primalHowl = documentOf(actions, 'wnZhAUiYcs2mv8sZ', {
   name: 'Primal Howl',
   type: 'action',
   system: { publication: remaster, description: { value: PRIMAL_HOWL } },
 });
+
 const howlEffect = documentOf(effects, 'howlEffect000001', {
   name: 'Effect: Primal Howl',
   type: 'effect',
@@ -57,7 +62,7 @@ describe('describeEntries', () => {
     const howl = linked(primalHowl, FoundryItemType.Action);
     const condition = linked(frightened, FoundryItemType.Condition);
 
-    const { descriptions, untranslatedEnrichers } = describeEntries(
+    const { descriptions, untranslatedEnrichers, droppedEnrichers } = describeEntries(
       [howl, condition],
       [primalHowl, frightened, howlEffect],
       { lang: {} },
@@ -114,15 +119,36 @@ describe('describeEntries', () => {
       },
     ]);
     expect(untranslatedEnrichers.map(({ enricher }) => enricher)).toEqual([
-      '@Damage[options]',
-      '@Check[options]',
       '@UUID[feat-effects] Pathfinder Player Core',
       '[[/act]]',
     ]);
+    expect(droppedEnrichers.map(({ dropped }) => dropped)).toEqual([
+      '@Damage[options] no-node',
+      '@Check[options:area-effect] presentation',
+    ]);
+  });
+
+  test('an action another pack imported answers its slug, by the document it was imported from', () => {
+    const grapple = documentOf(actions, 'PMbdMWc2QroouFGD', {
+      name: 'Grapple',
+      type: 'action',
+    });
+
+    const known = ContentId.parse(contentId(PackId.parse('core-rulebook'), EntrySlug.parse('action:grapple')));
+    const entry = linked(primalHowl, FoundryItemType.Action);
+
+    const { descriptions, untranslatedEnrichers } = describeEntries([entry], [primalHowl, grapple], {
+      lang: {},
+      known: new Map([['Compendium.pf2e.actionspf2e.Item.PMbdMWc2QroouFGD', known]]),
+    });
+
+    expect(JSON.stringify(descriptions.get(entry.id))).toContain(JSON.stringify({ type: 'ref', id: known }));
+    expect(untranslatedEnrichers.map(({ enricher }) => enricher)).not.toContain('[[/act]]');
   });
 
   test('without the release, a link outside the import reads as its label', () => {
     const condition = linked(frightened, FoundryItemType.Condition);
+
     const linking = documentOf(actions, 'linking000000001', {
       name: 'Linking',
       type: 'action',
@@ -131,6 +157,7 @@ describe('describeEntries', () => {
         description: { value: '<p>@UUID[Compendium.pf2e.spells-srd.Item.abcdefghijklmnop]{Fear}</p>' },
       },
     });
+
     const entry = linked(linking, FoundryItemType.Action);
 
     const description: unknown = describeEntries([entry, condition], [], { lang: {} }).descriptions.get(entry.id);

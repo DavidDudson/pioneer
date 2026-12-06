@@ -10,6 +10,7 @@ import { slotContent } from './slot-offer';
 import type { SlotContent } from './slot-offer';
 import { spellContent } from './spell-content';
 import { characterSpellcasting } from './spellcasting-build';
+import type { JsonObject, JsonValue } from './testing';
 import { CharacterBuilder } from './testing';
 
 /**
@@ -17,10 +18,11 @@ import { CharacterBuilder } from './testing';
  * oracle's revelation spells, Oracle Dedication's pick of a mystery, and First Revelation, which teaches its initial
  * spell.
  */
-const MYSTERIES: Readonly<Record<string, readonly [initial: string, advanced: string]>> = {
+const MYSTERIES = {
   battle: ['weapon-trance', 'battlefield-persistence'],
   flames: ['incendiary-aura', 'whirling-flames'],
-};
+} satisfies Readonly<Record<string, readonly [initial: string, advanced: string]>>;
+
 const ORACLE_ENTRY = {
   key: 'SpellcastingEntry',
   slug: 'oracle-focus',
@@ -30,23 +32,27 @@ const ORACLE_ENTRY = {
 };
 
 const pack = new ContentPackBuilder().withId('mysteries');
+
 for (const spell of Object.values(MYSTERIES).flat()) {
   pack.withSpell(spell, { rank: 1, traditions: [], traits: ['focus'] });
 }
+
 const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
-const focusSpells = (spell: string, predicate?: readonly unknown[]): object => ({
-  key: 'FocusSpells',
-  entry: 'oracle-focus',
-  spells: [spellId(spell)],
-  ...(predicate === undefined ? {} : { predicate }),
-});
+
+const focusSpells = (spell: string, predicate?: ReadonlyArray<JsonValue>): JsonObject => {
+  const element = { key: 'FocusSpells', entry: 'oracle-focus', spells: [spellId(spell)] };
+
+  return predicate === undefined ? element : { ...element, predicate };
+};
 
 pack.withFeat('advanced-revelation');
+
 for (const [name, [initial, advanced]] of Object.entries(MYSTERIES)) {
   pack.withClassFeature(name, {
     rules: [ORACLE_ENTRY, focusSpells(initial), focusSpells(advanced, ['feat:advanced-revelation'])],
   });
 }
+
 pack
   .withFeat('oracle-dedication', {
     rules: [
@@ -66,20 +72,26 @@ pack
       ),
     ],
   });
+
 const DEDICATION = pack.idOf(ContentKind.Feat, 'oracle-dedication');
 const FLAMES = pack.idOf(ContentKind.ClassFeature, 'flames');
 const ADVANCED = pack.idOf(ContentKind.Feat, 'advanced-revelation');
+
 const GRANTS = new Map([
   ['oracle', [FLAMES]],
   ['advanced-oracle', [FLAMES, ADVANCED]],
   ['dedicated', [DEDICATION]],
   ['first-revelation', [DEDICATION, pack.idOf(ContentKind.Feat, 'first-revelation')]],
 ]);
+
 for (const [name, items] of GRANTS) {
   pack.withClass(name, ['str'], { rules: items.map((item) => ({ key: 'GrantItem', item })) });
 }
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const content: SlotContent = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
 function focusOf(name: string, mystery = 'battle'): CharacterFocus {
@@ -88,11 +100,13 @@ function focusOf(name: string, mystery = 'battle'): CharacterFocus {
     .picking('class', pack.idOf(ContentKind.Class, name))
     .picking(`${DEDICATION}:0`, mystery)
     .build();
+
   const entries = characterSpellcasting(characterGrants(document, content));
+
   return characterFocus(entries, spellContent(registry), document.level);
 }
 
-function spellsOf(name: string, mystery?: string): string[] {
+function spellsOf(name: string, mystery?: string): Array<string> {
   return focusOf(name, mystery).entries.flatMap(({ spells }) => spells.map(({ id }) => String(id)));
 }
 

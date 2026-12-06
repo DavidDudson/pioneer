@@ -8,6 +8,8 @@ import {
   itemContent,
   runeContent,
   slotContent,
+  unplacedFeatBreaks,
+  unplacedPickBreaks,
 } from '@pioneer/character/domain';
 import type { Inventory } from '@pioneer/character/domain';
 import {
@@ -19,19 +21,29 @@ import {
   RuleBreakingCount,
 } from '@pioneer/interop/pathbuilder';
 import type {
-  BoostChoices,
   ContentLookup,
+  PathbuilderFileJson,
   PathbuilderImport,
   PathbuilderImportResponse,
 } from '@pioneer/interop/pathbuilder';
-import type { AncestryId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { AncestryId, ContentId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 
 import type { CharacterRepository } from './character-repository';
 import type { CharacterVariantRepository } from './character-variant-repository';
+import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
+import { importedBoons } from './pathbuilder-boons';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
-import { dualClassVariant, importedCharacter, matchedAncestry, readExport } from './pathbuilder-import';
+import {
+  dualClassVariant,
+  freeArchetypeVariant,
+  importedCharacter,
+  matchedAncestry,
+  noDedicationLockVariant,
+  readExport,
+} from './pathbuilder-import';
+import type { Create } from './pathbuilder-import';
 import { importedInventory } from './pathbuilder-inventory';
 import type { InventoryContent } from './pathbuilder-inventory';
 
@@ -39,6 +51,7 @@ import type { InventoryContent } from './pathbuilder-inventory';
 interface Start {
   readonly ancestry: AncestryId;
   readonly inventory: Inventory;
+  readonly boons: ReadonlyArray<ContentId>;
 }
 
 /** The items and property runes of `registry`, to match an export's gear against. */
@@ -55,6 +68,7 @@ function inventoryContent(registry: ContentRegistry, lookup: ContentLookup): Inv
 /** How many of `inventory`'s items break a rule: the imported lines kept past a limit. */
 function ruleBreaking(inventory: Inventory, registry: ContentRegistry): RuleBreakingCount {
   const violations = inventoryViolations(inventory, { items: itemContent(registry), runes: runeContent(registry) });
+
   return RuleBreakingCount.parse(new Set(violations.map(({ item }) => item)).size);
 }
 
@@ -70,6 +84,26 @@ export interface PathbuilderImportPorts {
  * Makes characters from Pathbuilder exports. Framework-free, like `CharacterService`, whose policy it shares: the
  * character is the actor's.
  */
+/**
+ * The variant rules an export asks for: Dual Class for a second class, Free Archetype for its free feat slots, No
+ * Dedication Lock for dedications that break the lock, Automatic Bonus Progression for Potency Bonus mods.
+ */
+interface ImportVariants {
+  readonly dual: VariantRuleEntry | undefined;
+  /** Those the loaded packs define, in force while the export is placed. */
+  readonly wanted: ReadonlyArray<VariantRuleEntry>;
+}
+
+function importVariants(value: PathbuilderImport, content: ContentRegistry, lookup: ContentLookup): ImportVariants {
+  const dual = dualClassVariant(value, content);
+  const free = freeArchetypeVariant(value, content);
+  const unlocked = noDedicationLockVariant(value, content, lookup);
+
+  const progression = automaticBonusProgressionVariant(value, content);
+
+  return { dual, wanted: [dual, free, unlocked, progression].filter((each) => each !== undefined) };
+}
+
 export class PathbuilderImportService {
   readonly #characters: CharacterRepository;
   readonly #content: ContentSource;
@@ -92,24 +126,30 @@ export class PathbuilderImportService {
    * not offered. The export is read again here, never taken from the client's preview. Refused, with nothing saved,
    * when it can't be read or its ancestry isn't loaded.
    */
-  public async importPathbuilder(actor: UserId, raw: unknown): Promise<PathbuilderImportResponse> {
+  public async importPathbuilder(actor: UserId, raw: PathbuilderFileJson): Promise<PathbuilderImportResponse> {
     const value = readExport(raw);
     const content = await this.#content.registry();
     const lookup = registryLookup(content);
-    const ancestry = matchedAncestry(value, lookup);
+
     const create = this.#newCharacter(actor, value, {
-      ancestry,
+      ancestry: matchedAncestry(value, lookup),
       inventory: importedInventory(value, inventoryContent(content, lookup)),
+      boons: importedBoons(value, content),
     });
-    const dual = dualClassVariant(value, content);
-    const slots = slotContent(content, dual === undefined ? [] : [dual]);
+
+    const variants = importVariants(value, content, lookup);
+    const slots = slotContent(content, variants.wanted, true);
+
     const { character, unplaced, skillGaps, spellGaps, notOffered, dualClass } = importedCharacter(
       value,
       { lookup, slots },
       create,
     );
+
     const saved = await this.#characters.insert(character, { actor, command: CharacterCommand.ImportPathbuilder });
-    await this.#enable(actor, saved, dualClass ? dual : undefined);
+    const enabled = dualClass ? variants.wanted : variants.wanted.filter((each) => each !== variants.dual);
+    await this.#enable(actor, saved, enabled);
+
     const report = characterImportReport(value, lookup, {
       notOffered,
       unplacedBoosts: unplaced,
@@ -119,34 +159,47 @@ export class PathbuilderImportService {
       discrepancies: importDiscrepancies(value, character, {
         registry: content,
         slots,
-        variants: dual === undefined ? [] : [dual],
+        variants: enabled,
       }),
       ruleBreaking: ruleBreaking(character.document.inventory, content),
+      ruleBreakingFeats: RuleBreakingCount.parse(unplacedFeatBreaks(character.document).length),
+      ruleBreakingPicks: RuleBreakingCount.parse(unplacedPickBreaks(character.document).length),
     });
+
     return { character: saved, report };
   }
 
   /** The character `value` makes, owned by `actor`, with the choices it is given picked. */
-  #newCharacter(
-    actor: UserId,
-    value: PathbuilderImport,
-    { ancestry, inventory }: Start,
-  ): (choices: BoostChoices) => Character {
+  #newCharacter(actor: UserId, value: PathbuilderImport, { ancestry, inventory, boons }: Start): Create {
     const id = CharacterId.parse(newId());
     const now = this.#clock.now();
-    return (choices) =>
-      Character.create({ id, ownerId: actor, name: value.name, ancestry, level: value.level, choices, inventory, now });
+
+    return (choices, unplaced) =>
+      Character.create({
+        id,
+        ownerId: actor,
+        name: value.name,
+        ancestry,
+        level: value.level,
+        choices,
+        inventory,
+        unplaced,
+        boons,
+        now,
+      });
   }
 
-  /** The variant rule `character` needs, enabled for its owner; nothing when it needs none. */
-  async #enable(actor: UserId, character: Character, variant: VariantRuleEntry | undefined): Promise<void> {
-    if (variant !== undefined) {
-      await this.#variants.enable(actor, character.id, {
-        id: CharacterVariantRuleId.parse(newId()),
-        variantId: variant.id,
-        enabledBy: actor,
-        enabledAt: this.#clock.now(),
-      });
-    }
+  /** The variant rules `character` needs, enabled for its owner; nothing when it needs none. */
+  async #enable(actor: UserId, character: Character, variants: ReadonlyArray<VariantRuleEntry>): Promise<void> {
+    await Promise.all(
+      variants.map(async (variant) =>
+        this.#variants.enable(actor, character.id, {
+          id: CharacterVariantRuleId.parse(newId()),
+          variantId: variant.id,
+          enabledBy: actor,
+          enabledAt: this.#clock.now(),
+        }),
+      ),
+    );
   }
 }

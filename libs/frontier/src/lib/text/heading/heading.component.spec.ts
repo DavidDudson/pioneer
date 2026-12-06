@@ -2,30 +2,37 @@ import { ApplicationRef, createComponent, EnvironmentInjector } from '@angular/c
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { Tone } from '../../tokens';
 import { TextVariant } from '../text.variants';
 import { Heading, HeadingLevel } from './heading.component';
 
 /** Renders `fr-heading` with "Identity" projected and returns the heading element it renders. */
-async function render(inputs: Readonly<Record<string, unknown>>): Promise<HTMLElement> {
+async function render(inputs: ComponentInputs<Heading>): Promise<HTMLElement> {
   const heading = createComponent(Heading, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [[document.createTextNode('Identity')]],
   });
+
   onTestFinished(() => {
     heading.destroy();
   });
+
   for (const [name, value] of Object.entries(inputs)) {
     heading.setInput(name, value);
   }
+
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(heading.hostView);
   await appRef.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const rendered = (heading.location.nativeElement as HTMLElement).firstElementChild;
+
   if (!(rendered instanceof HTMLElement)) {
-    throw new Error('fr-heading rendered no element');
+    throw new TypeError('fr-heading rendered no element');
   }
+
   return rendered;
 }
 
@@ -44,6 +51,16 @@ describe(Heading, () => {
     expect(rendered.tagName).toBe(tag);
     expect([...rendered.classList]).toStrictEqual(expect.arrayContaining([size, 'text-fg-default']));
     expect(rendered.textContent.trim()).toBe('Identity');
+  });
+
+  it.each([
+    [HeadingLevel.One, 'font-display'],
+    [HeadingLevel.Two, 'font-display'],
+    [HeadingLevel.Three, 'font-display'],
+    [HeadingLevel.Four, 'font-ui'],
+  ])('sets level %i in the %s role', async (level, role) => {
+    const rendered = await render({ level });
+    expect([...rendered.classList]).toContain(role);
   });
 
   it('changes the look with a variant but keeps the heading level', async () => {

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7481"
       }
     ],
     "description": [
@@ -57,7 +59,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7484"
       }
     ],
     "description": [
@@ -149,7 +153,8 @@
         }
       ],
       "maxTakable": 2
-    }
+    },
+    "supersedes": ["942bb3ad-1618-5163-979a-5a05d0c3d711"]
   },
   {
     "id": "8328b347-6df1-5a4b-80f9-d50bd951b6eb",
@@ -163,7 +168,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7457"
       }
     ],
     "description": [
@@ -230,7 +237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7475"
       }
     ],
     "description": [
@@ -284,7 +293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7477"
       }
     ],
     "description": [
@@ -344,6 +355,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Lepidstadt Surgeon Dedication",
+          "predicate": ["feat:lepidstadt-surgeon-dedication"]
+        },
+        {
+          "text": "master in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "eabb56a4-084b-5bd9-bc7f-05246f4c3b39"
     }
   },
@@ -359,7 +384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7478"
       }
     ],
     "description": [
@@ -405,7 +432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7463"
       }
     ],
     "description": [
@@ -452,6 +481,49 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is distracted by giggles and can't use reactions until the beginning of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target laughs uncontrollably. It can't use reactions until the beginning of your next turn and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target also immediately falls "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -587,7 +659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 34,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7438"
       }
     ],
     "description": [
@@ -644,7 +718,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7459"
       }
     ],
     "description": [
@@ -721,7 +797,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7466"
       }
     ],
     "description": [
@@ -766,7 +844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7442"
       }
     ],
     "description": [
@@ -900,7 +980,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7469"
       }
     ],
     "description": [
@@ -989,7 +1071,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7498"
       }
     ],
     "description": [
@@ -1080,7 +1164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7496"
       }
     ],
     "description": [
@@ -1153,7 +1239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7483"
       }
     ],
     "description": [
@@ -1201,8 +1289,23 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Runelord Dedication",
+          "predicate": ["feat:runelord-dedication"]
+        },
+        {
+          "text": "trained in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["d9a2c602-f288-5a49-a552-615607d0d7e7"]
   },
   {
     "id": "2a34ea7e-19d2-5040-afd7-060ddfac80fa",
@@ -1216,7 +1319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7444"
       }
     ],
     "description": [
@@ -1246,7 +1351,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:offer-story"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "flickering-stories"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.gPiYj2vgWm0CNoGW"
     },
@@ -1278,7 +1391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7492"
       }
     ],
     "description": [
@@ -1316,7 +1431,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7458"
       }
     ],
     "description": [
@@ -1393,7 +1510,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7443"
       }
     ],
     "description": [
@@ -1433,7 +1552,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:offer-story"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "illuminating-stories"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.yRT94fGPaS1M9f9I"
     },
@@ -1454,6 +1581,138 @@
     }
   },
   {
+    "id": "47a5ffaa-4f0f-581b-bbfd-ded89f42f4b4",
+    "pack": "rival-academies",
+    "kind": "feat",
+    "slug": "feat:in-lightning-life",
+    "name": "In Lightning, Life",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype", "concentrate", "electricity", "healing", "manipulate"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rival-academies",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7473"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per 10 minutes"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You're wearing or holding a "
+          },
+          {
+            "type": "ref",
+            "id": "050458fd-ce2e-53a2-ac9d-e9a790d70513"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "\"In lightning, there is life.\" This lesson is whispered throughout Lepidstadt, and you can put it to practical use. You have integrated a miniature Stasian coil into your healer's toolkit. You use the coil to gently shock a willing or "
+          },
+          {
+            "type": "ref",
+            "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+          },
+          {
+            "type": "text",
+            "text": " ally within your reach, who gains 2d4 temporary Hit Points from the jolt. These temporary Hit Points last for 1 minute. These temporary Hit Points increase by 1d4 at 8th level and every 4 levels thereafter."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "ref",
+            "id": "a397e002-f18b-59e4-8ce8-746f0a305be3"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A creature that has resistance or immunity to electricity is immune to this ability, and a creature that received temporary Hit Points from In Lightning, Life is temporarily immune to it for 24 hours."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.1RQLf09kpOO6ljmb"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Lepidstadt Surgeon Dedication"
+            }
+          ]
+        }
+      ],
+      "action": {
+        "cost": "one",
+        "requirementsText": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You're wearing or holding a Healer's Toolkit."
+              }
+            ]
+          }
+        ],
+        "frequency": {
+          "max": 1,
+          "per": "ten-minutes"
+        },
+        "selfEffect": "a397e002-f18b-59e4-8ce8-746f0a305be3"
+      },
+      "archetype": "eabb56a4-084b-5bd9-bc7f-05246f4c3b39"
+    }
+  },
+  {
     "id": "9231c586-a1d2-5d27-96e3-30583fd11165",
     "pack": "rival-academies",
     "kind": "feat",
@@ -1465,7 +1724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7456"
       }
     ],
     "description": [
@@ -1545,7 +1806,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7472"
       }
     ],
     "description": [
@@ -1694,6 +1957,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "attended the University of Lepidstadt"
+        }
+      ],
       "archetype": "eabb56a4-084b-5bd9-bc7f-05246f4c3b39"
     }
   },
@@ -1709,7 +1985,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7502"
       }
     ],
     "description": [
@@ -1840,7 +2118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7476"
       }
     ],
     "description": [
@@ -1886,7 +2166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7440"
       }
     ],
     "description": [
@@ -1990,7 +2272,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7471"
       }
     ],
     "description": [
@@ -2093,7 +2377,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7460"
       }
     ],
     "description": [
@@ -2165,7 +2451,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7464"
       }
     ],
     "description": [
@@ -2223,7 +2511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7489"
       }
     ],
     "description": [
@@ -2268,7 +2558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7448"
       }
     ],
     "description": [
@@ -2336,6 +2628,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Pactbinder Dedication",
+          "predicate": ["feat:pactbinder-dedication"]
+        },
+        {
+          "text": "master in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 3]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2351,7 +2657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7447"
       }
     ],
     "description": [
@@ -2414,7 +2722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7450"
       }
     ],
     "description": [
@@ -2490,7 +2800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7451"
       }
     ],
     "description": [
@@ -2544,7 +2856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7452"
       }
     ],
     "description": [
@@ -2602,7 +2916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7454"
       }
     ],
     "description": [
@@ -2669,7 +2985,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7449"
       }
     ],
     "description": [
@@ -2748,7 +3066,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7453"
       }
     ],
     "description": [
@@ -2807,7 +3127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7491"
       }
     ],
     "description": [
@@ -2894,6 +3216,24 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 2]
+            }
+          ]
+        },
+        {
+          "text": "expert in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 2]
+            }
+          ]
+        }
       ]
     }
   },
@@ -2909,7 +3249,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7441"
       }
     ],
     "description": [
@@ -2941,7 +3283,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:offer-story"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "raging-stories"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.3GmgFUL2xzt5vhCz"
     },
@@ -2973,7 +3323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7493"
       }
     ],
     "description": [
@@ -3066,7 +3418,8 @@
         ],
         "selfEffect": "1a6a2c5b-a726-5fdf-bf02-47c3d8ac66ef"
       }
-    }
+    },
+    "supersedes": ["4bd74aaf-0d05-505a-ad71-b137f387556e"]
   },
   {
     "id": "dc05e406-a6bf-5326-9a6e-1f0c631fbc91",
@@ -3080,7 +3433,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7499"
       }
     ],
     "description": [
@@ -3183,7 +3538,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["71851011-7c62-53f8-b257-2fe2b4502a59"]
   },
   {
     "id": "2be02ed3-404a-5f4e-8d19-9e6b169e8674",
@@ -3197,7 +3553,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7474"
       }
     ],
     "description": [
@@ -3296,7 +3654,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7485"
       }
     ],
     "description": [
@@ -3350,7 +3710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7482"
       }
     ],
     "description": [
@@ -3390,7 +3752,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["f309543d-d84a-5da8-89ed-34caed5a1c7e"]
   },
   {
     "id": "8dac423c-98b8-5691-8a66-3f630cc4c26d",
@@ -3404,7 +3767,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7465"
       }
     ],
     "description": [
@@ -3491,7 +3856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7467"
       }
     ],
     "description": [
@@ -3561,6 +3928,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "resurgent maelstrom hybrid study"
+        },
+        {
+          "text": "Spellstrike"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -3589,7 +3964,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7488"
       }
     ],
     "description": [
@@ -3619,6 +3996,16 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Runelord Dedication",
+          "predicate": ["feat:runelord-dedication"]
+        },
+        {
+          "text": "Counterspell",
+          "predicate": ["feat:counterspell-prepared"]
+        }
       ]
     }
   },
@@ -3634,7 +4021,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7487"
       }
     ],
     "description": [
@@ -3665,7 +4054,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3f5873c4-e30d-5f67-8ba4-005d159df049"]
   },
   {
     "id": "fe45fdd6-97b0-5a71-a8aa-4884e89cea7a",
@@ -3679,7 +4069,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7486"
       }
     ],
     "description": [
@@ -3710,7 +4102,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:tag:runelord-curriculum-spell",
+          {
+            "not": "item:trait:cantrip"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you either succeed on your attack roll or the target fails its saving throw against the spell, you deal (@item.rank)[bleed] damage to the target."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:sinbladed-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.2oZYzQnrmKCpMH0V"
     },
@@ -3755,7 +4172,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7500"
       }
     ],
     "description": [
@@ -3840,7 +4259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7480"
       }
     ],
     "description": [
@@ -3934,6 +4355,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Lepidstadt Surgeon Dedication",
+          "predicate": ["feat:lepidstadt-surgeon-dedication"]
+        },
+        {
+          "text": "master in Medicine",
+          "predicate": [
+            {
+              "gte": ["skill:medicine:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -3963,7 +4398,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7479"
       }
     ],
     "description": [
@@ -4017,7 +4454,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7446"
       }
     ],
     "description": [
@@ -4104,7 +4543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7494"
       }
     ],
     "description": [
@@ -4134,7 +4575,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "92df56f7-e2ed-5915-9d6a-f4aa8862eb23",
+        "flag": "intimidating-glare",
+        "predicate": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "65736882-58ec-5395-ab54-17dbe40b52d0",
+        "flag": "intimidating-glare",
+        "predicate": [
+          {
+            "gte": ["skill:athletics:rank", 3]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.WHplmUTHN8L6q1b2"
     },
@@ -4154,7 +4616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7461"
       }
     ],
     "description": [
@@ -4240,7 +4704,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7468"
       }
     ],
     "description": [
@@ -4325,7 +4791,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7462"
       }
     ],
     "description": [
@@ -4380,7 +4848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7455"
       }
     ],
     "description": [
@@ -4432,6 +4902,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 2]
+            }
+          ]
+        },
+        {
+          "text": "Virtuosic Performer",
+          "predicate": ["feat:virtuosic-performer"]
+        }
       ]
     }
   },
@@ -4447,7 +4931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7445"
       }
     ],
     "description": [
@@ -4518,7 +5004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7439"
       }
     ],
     "description": [
@@ -4564,7 +5052,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7497"
       }
     ],
     "description": [
@@ -4602,7 +5092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7501"
       }
     ],
     "description": [
@@ -4643,6 +5135,58 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": ". If you have a free hand and they are not larger than you, you can attempt an Athletics check to "
+                },
+                {
+                  "type": "ref",
+                  "id": "380d34f1-f6f6-5820-b9dd-c01ee4e19fd5"
+                },
+                {
+                  "type": "text",
+                  "text": " them as a free action."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but if you succeed at the Athletics check to Grapple them, you get a critical success instead."
+                }
+              ]
             }
           },
           {
@@ -4771,7 +5315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7495"
       }
     ],
     "description": [
@@ -4862,7 +5408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7503"
       }
     ],
     "description": [
@@ -4969,7 +5517,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7504"
       }
     ],
     "description": [
@@ -5066,7 +5616,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["fc152206-3e36-558f-9281-2a33b424b319"]
   },
   {
     "id": "359f6f8a-e358-5c90-8a5f-b709dba00afb",
@@ -5080,7 +5631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rival-academies"
+        "book": "rival-academies",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7470"
       }
     ],
     "description": [

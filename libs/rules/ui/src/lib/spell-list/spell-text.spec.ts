@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { SpellData } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
@@ -11,11 +12,12 @@ import { areaText, defenceText, durationText, rangeText, targetsText } from './s
 function translator(): Translate {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const transloco = TestBed.inject(TranslocoService);
+
   return (key, params) => transloco.translate(key, params);
 }
 
 /** A 1st-rank spell with `fields` over a two-action cast, to read one field of. */
-function spellWith(fields: object): SpellData {
+function spellWith(fields: JsonObject): SpellData {
   return SpellData.parse({
     rank: 1,
     time: { type: 'actions', cost: 'two' },
@@ -72,7 +74,8 @@ describe('spell fields as text', () => {
 
   it('words damage at the cast rank, and healing apart from damage', () => {
     const translate = translator();
-    const damage = (rank: number): string[] =>
+
+    const damage = (rank: number): Array<string> =>
       lineOf({ slug: 'fireball', name: 'Fireball', data: FIREBALL, rank }, translate).effects.map(({ text }) => text);
 
     expect(damage(3)).toStrictEqual(['6d6 fire']);

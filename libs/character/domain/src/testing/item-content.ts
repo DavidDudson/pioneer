@@ -1,11 +1,11 @@
 import {
-  contentId,
   ContentId,
+  contentId,
   ContentKind,
   ContentRegistry,
   EntrySlug,
-  PackId,
   packContentsFromFiles,
+  PackId,
 } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
@@ -15,19 +15,23 @@ import { itemContent } from '../inventory-content';
 import type { ItemContent } from '../inventory-content';
 import { runeContent } from '../item-runes';
 import type { RuneContent } from '../item-runes';
+import { COATING_ITEMS, CoatingFixture } from './coating-items';
 import { CLUMSY, ENCUMBERED, ITEM_PACK } from './condition-fixture-ids';
 import { BULWARK_CHARM, EMBER_BLADE, TROLL_CHARM } from './effect-items';
-import { FIRE_STAFF, FIRE_STAFF_SPELLS, FIREBALL_WAND } from './fire-staff';
+import { withUnderwater } from './environment-fixtures';
+import { FIRE_ITEMS, FIRE_STAFF_SPELLS } from './fire-staff';
 import { HUNTERS_BLADE } from './hunters-blade';
 import { HUNTERS_CLOAK } from './hunters-cloak';
 import { MOVEMENT_CHARM } from './movement-charm';
-import { RUNES, RuneFixture } from './rune-fixtures';
+import { RuneFixture, RUNES } from './rune-fixtures';
 import { ALCHEMISTS_FIRE, HOLY_WATER } from './thrown-items';
+import { HEALING_POTION, LEVEL_TONIC, UNREADABLE_TONIC } from './tonic-items';
 
 /** Player Core numbers (Foundry pf2e) for the items the inventory tests carry. */
 const BACKPACK_CAPACITY = 4;
 const BACKPACK_IGNORED = 2;
 const ARROWS_PER_BULK = 10;
+
 /** Arrows are sold 10 to a batch: 1 sp for 10. */
 const ARROWS_PER_BATCH = 10;
 const BAG_OF_HOLDING_CAPACITY = 25;
@@ -46,6 +50,11 @@ export const ItemFixture = {
   LeatherArmor: 'leather-armor',
   SteelShield: 'steel-shield',
   HealingPotion: 'healing-potion',
+  ...CoatingFixture,
+  /** A potion that heals 1d8, 10 and the drinker's level. */
+  LevelTonic: 'level-tonic',
+  /** A potion whose healing reads the value of an item, which no character has. */
+  UnreadableTonic: 'unreadable-tonic',
   Diamond: 'diamond',
   Greatsword: 'greatsword',
   HideArmor: 'hide-armor',
@@ -85,7 +94,9 @@ export const ItemFixture = {
   FireStaff: 'fire-staff',
   /** A wand of Fireball: cast once a day at 3rd rank, kept when spent. */
   FireballWand: 'fireball-wand',
+  FireballScroll: 'fireball-scroll',
 } as const;
+
 export type ItemFixture = (typeof ItemFixture)[keyof typeof ItemFixture];
 
 /** A fixture item: its kind and data, and any traits and rule elements. */
@@ -94,8 +105,7 @@ interface ItemFixtureFields extends MagicItemFields {
 }
 
 const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
-  [ItemFixture.FireStaff]: FIRE_STAFF,
-  [ItemFixture.FireballWand]: FIREBALL_WAND,
+  ...FIRE_ITEMS,
   [ItemFixture.Backpack]: {
     kind: ContentKind.Equipment,
     data: {
@@ -136,6 +146,7 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       group: 'sword',
       damage: { dice: 1, die: 'd8', damageType: 'slashing' },
       usage: { type: 'held', hands: 'one' },
+      tags: ['starlit-sentinel-weapon'],
     },
   },
   [ItemFixture.LeatherArmor]: {
@@ -143,15 +154,10 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
     data: { bulk: 1, category: 'light', group: 'leather', acBonus: 1, dexCap: 4, checkPenalty: 1 },
   },
   [ItemFixture.SteelShield]: { kind: ContentKind.Shield, data: { bulk: 1, acBonus: 2, hardness: 5, hitPoints: 20 } },
-  [ItemFixture.HealingPotion]: {
-    kind: ContentKind.Consumable,
-    data: {
-      bulk: 'light',
-      category: 'potion',
-      usage: { type: 'held', hands: 'one' },
-      damage: { formula: '1d8', kind: 'healing' },
-    },
-  },
+  [ItemFixture.HealingPotion]: HEALING_POTION,
+  ...COATING_ITEMS,
+  [ItemFixture.LevelTonic]: LEVEL_TONIC,
+  [ItemFixture.UnreadableTonic]: UNREADABLE_TONIC,
   [ItemFixture.Diamond]: { kind: ContentKind.Treasure, data: { bulk: 'negligible', category: 'gem' } },
   [ItemFixture.Greatsword]: {
     kind: ContentKind.Weapon,
@@ -232,21 +238,22 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
   },
 };
 
-/**
- * A pack of one item of every carried kind, a backpack among them to stow things in, property runes to etch onto them,
- * and the encumbered condition.
- */
+/** One item of every carried kind, runes to etch onto them, the encumbered condition and the underwater environment. */
 function itemPack(): ContentPack {
   const builder = new ContentPackBuilder().withId(ITEM_PACK);
+
   for (const [name, fields] of Object.entries(ITEMS)) {
     builder.withMagicItem(fields.kind, name, fields);
   }
+
   for (const [name, fields] of Object.entries(RUNES)) {
     builder.withMagicItem(ContentKind.Rune, name, fields);
   }
+
   for (const [name, spell] of Object.entries(FIRE_STAFF_SPELLS)) {
     builder.withSpell(name, spell);
   }
+
   builder.withCondition(
     CLUMSY,
     [{ key: 'FlatModifier', selectors: ['dex-based'], type: 'status', slug: CLUMSY, value: '-@item.value' }],
@@ -256,7 +263,8 @@ function itemPack(): ContentPack {
     { key: 'FlatModifier', selectors: ['all-speeds'], type: 'untyped', slug: ENCUMBERED, value: -10 },
     { key: 'GrantItem', item: builder.idOf(ContentKind.Condition, CLUMSY) },
   ]);
-  return builder.build();
+
+  return withUnderwater(builder).build();
 }
 
 export const ITEM_FIXTURES: ContentPack = itemPack();
@@ -270,6 +278,7 @@ export function itemFixtureId(name: ItemFixture): ContentId {
 export function itemFixtureRegistry(): ContentRegistry {
   const registry = new ContentRegistry();
   registry.register(ITEM_FIXTURES);
+
   return registry;
 }
 

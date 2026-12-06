@@ -1,0 +1,20 @@
+@let named = edit(); @let levelled = numberEdit(); @if (named !== undefined) {
+<fr-inline-field [label]="nameLabel" [edit]="named" [notice]="notice()">
+  @if (leading()) {
+  <fr-stack frInlineEditorFrame>
+    <fr-button>{{ filterLabel }}</fr-button>
+    <fr-text-input frInlineEditor data-autofocus />
+  </fr-stack>
+  } @else {
+  <fr-text-input frInlineEditor />
+  }
+</fr-inline-field>
+} @if (levelled !== undefined) {
+<fr-inline-field [label]="levelLabel" [edit]="levelled">
+  <fr-number-input frInlineEditor />
+</fr-inline-field>
+} @let toggled = toggleEdit(); @if (toggled !== undefined) {
+<fr-inline-field [label]="activeLabel" [edit]="toggled">
+  <fr-toggle-button frInlineEditor>{{ activeLabel }}</fr-toggle-button>
+</fr-inline-field>
+}

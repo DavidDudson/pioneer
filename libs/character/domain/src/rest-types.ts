@@ -1,5 +1,5 @@
 import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
-import type { ConditionEffect, ConditionValue, ContentId, HitPoints } from '@pioneer/rules/sdk';
+import type { ConditionChange, ConditionValue, ContentId, HitPoints } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
@@ -28,6 +28,7 @@ export const RestCommandField = {
   /** Hero points to 1, and per-session uses back. */
   StartSession: 'startSession',
 } as const;
+
 export type RestCommandField = ValueOf<typeof RestCommandField>;
 
 /** The most prepared slots one daily preparations can change: far above the slots any character has. */
@@ -35,6 +36,7 @@ export const PREPARED_PICKS_MAX = 100;
 
 /** A prepared slot and the spell to prepare in it, as `selectSlot` asks for it. */
 export const PreparedPickSchema = z.strictObject({ slot: SlotKey, selection: ChoiceValue });
+
 export type PreparedPick = z.infer<typeof PreparedPickSchema>;
 
 export const RestCommandSchema = z.discriminatedUnion('field', [
@@ -49,6 +51,7 @@ export const RestCommandSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(RestCommandField.Refocus) }),
   z.object({ field: z.literal(RestCommandField.StartSession) }),
 ]);
+
 export type RestCommand = z.infer<typeof RestCommandSchema>;
 
 /** What changed, in the terms the preview words; the sheet turns each into a message. */
@@ -63,6 +66,7 @@ export const RestChangeKind = {
   StaffCharges: 'staffCharges',
   SlotExpended: 'slotExpended',
 } as const;
+
 export type RestChangeKind = ValueOf<typeof RestChangeKind>;
 
 export type RestChange =
@@ -106,8 +110,8 @@ export type RestChange =
       readonly key: SlotCountKey;
     };
 
-/** What Rest does to each condition the content says it eases, by id: remove it, or lower it by 1. None without content. */
-export type RecoveryConditions = ReadonlyMap<ContentId, ConditionEffect>;
+/** What Rest does to each condition the content says it eases, by id: remove it, or lower it. None without content. */
+export type RecoveryConditions = ReadonlyMap<ContentId, ConditionChange>;
 
 /** What a restoring action reads besides the play state. */
 export interface RestLimits {
@@ -125,13 +129,13 @@ export interface RestLimits {
 export type RestPlay = DeathTrack & {
   readonly hp: { readonly damage: HitPoints; readonly temp: HitPoints };
   readonly resources: ResourcesSpent;
-  readonly conditions: readonly ActiveCondition[];
+  readonly conditions: ReadonlyArray<ActiveCondition>;
 };
 
 /** The play state an action leaves, and the changes it made, which are none when there was nothing to restore. */
 export interface RestOutcome<Play extends RestPlay> {
   readonly play: Play;
-  readonly changes: readonly RestChange[];
+  readonly changes: ReadonlyArray<RestChange>;
 }
 
 /** Whether `command` is one of the restoring actions. */

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideLink } from '@lucide/angular';
 import type { CampaignId, InviteSummary, InviteToken } from '@pioneer/campaign/domain';
 import {
   AsyncButton,
@@ -9,16 +8,22 @@ import {
   AsyncPending,
   AsyncRegion,
   Badge,
+  Card,
+  CardContent,
   DateDisplay,
   EmptyState,
+  EmptyStateMedia,
+  EmptyStateTitle,
   Heading,
+  ItemActions,
+  ItemContent,
   List,
   ListItem,
   Skeleton,
   Stack,
-  Surface,
   Text,
 } from '@pioneer/frontier';
+import { Link } from 'lucide';
 
 import { CampaignStore } from '../../data/campaign-store';
 
@@ -34,14 +39,19 @@ import { CampaignStore } from '../../data/campaign-store';
     AsyncPending,
     AsyncRegion,
     Badge,
+    Card,
+    CardContent,
     DateDisplay,
     EmptyState,
+    EmptyStateMedia,
+    EmptyStateTitle,
     Heading,
+    ItemActions,
+    ItemContent,
     List,
     ListItem,
     Skeleton,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],
@@ -58,7 +68,7 @@ export class CampaignInvitePanel {
   /** One revoke action per invite, so each button keeps the same action across renders. */
   readonly #revokes = new Map<string, () => Promise<void>>();
 
-  protected readonly emptyIcon = LucideLink;
+  protected readonly emptyIcon = Link;
   /** The link made last; its token can't be fetched again, so it lives only here. */
   protected readonly newLink = signal<string | undefined>(undefined);
 
@@ -70,9 +80,11 @@ export class CampaignInvitePanel {
   protected readonly copy = async (): Promise<void> => {
     const link = this.newLink();
     const clipboard = this.#document.defaultView?.navigator.clipboard;
+
     if (link === undefined || clipboard === undefined) {
       throw new Error('Nothing to copy, or no clipboard');
     }
+
     await clipboard.writeText(link);
   };
 
@@ -82,17 +94,21 @@ export class CampaignInvitePanel {
 
   protected revoke(invite: InviteSummary): () => Promise<void> {
     const existing = this.#revokes.get(invite.id);
+
     if (existing !== undefined) {
       return existing;
     }
+
     const action = async (): Promise<void> => this.store.revokeInvite(this.campaignId(), invite.id);
     this.#revokes.set(invite.id, action);
+
     return action;
   }
 
   /** The absolute join URL for a token, on this app's origin. The token is the fragment, which browsers never send. */
   #linkFor(token: InviteToken): string {
     const path = this.#router.serializeUrl(this.#router.createUrlTree(['/campaigns', 'join'], { fragment: token }));
+
     return `${this.#document.location.origin}${path}`;
   }
 }

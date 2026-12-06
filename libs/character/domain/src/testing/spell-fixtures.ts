@@ -1,4 +1,4 @@
-import { contentId, ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { ContentPack } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
@@ -33,6 +33,7 @@ export function spellFixtureId(name: SpellFixture): ContentId {
  */
 export function spellFixtures(): ContentPack {
   const all = ['arcane', 'divine', 'occult', 'primal'];
+
   return new ContentPackBuilder()
     .withId(SPELL_PACK)
     .withSpell('detect-magic', { rank: 1, traditions: all, traits: ['cantrip'] })

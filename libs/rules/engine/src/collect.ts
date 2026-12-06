@@ -1,7 +1,7 @@
 import { FormulaValue } from '@pioneer/rules/formula';
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { Domain } from '@pioneer/rules/sdk';
+import { Domain, StatisticKind } from '@pioneer/rules/sdk';
 import type { ModifierTarget, StatisticDefinition } from '@pioneer/rules/sdk';
 
 import { InactiveReason, LineStatusKind, SuppressionReason } from './breakdown';
@@ -16,9 +16,14 @@ import { stack } from './stacking';
 /** The domain every statistic belongs to. */
 const ALL = Domain.parse('all');
 
-/** Whether any of `targets` reaches the statistic: its selector, one of its domains, or `all`. */
-function reaches(targets: readonly ModifierTarget[], definition: StatisticDefinition): boolean {
-  const reached: ReadonlySet<string> = new Set([definition.selector, ALL, ...definition.domains]);
+/**
+ * Whether any of `targets` reaches the statistic: its selector, one of its domains, or `all`. `all` means every check
+ * and DC, so a value such as Hit Points or a Speed is not reached by it.
+ */
+export function reaches(targets: ReadonlyArray<ModifierTarget>, definition: StatisticDefinition): boolean {
+  const everything = definition.kind === StatisticKind.Value ? [] : [ALL];
+  const reached: ReadonlySet<string> = new Set([definition.selector, ...everything, ...definition.domains]);
+
   return targets.some((target) => reached.has(target));
 }
 
@@ -35,16 +40,15 @@ function failed({ error, position }: ValueFailure): LineStatus {
 
 /** One adjustment's effect: the new value, or the status that ends the line there (suppressed or failed). */
 type Step =
-  | { readonly value: FormulaValue }
-  | { readonly value: FormulaValue | undefined; readonly status: LineStatus };
+  { readonly value: FormulaValue } | { readonly value: FormulaValue | undefined; readonly status: LineStatus };
 
 /** Collects, adjusts, gates and stacks the modifiers that reach one statistic. */
 class Collection {
   readonly #context: RuleContext;
-  readonly #adjustments: readonly Adjustment[];
+  readonly #adjustments: ReadonlyArray<Adjustment>;
   readonly #situation: ReadonlySet<RuleId>;
 
-  public constructor(context: RuleContext, adjustments: readonly Adjustment[], situation: ReadonlySet<RuleId>) {
+  public constructor(context: RuleContext, adjustments: ReadonlyArray<Adjustment>, situation: ReadonlySet<RuleId>) {
     this.#context = context;
     this.#adjustments = adjustments;
     this.#situation = situation;
@@ -54,9 +58,11 @@ class Collection {
   public line(source: ModifierSource): BreakdownLine {
     const { modifier } = source;
     const outcome = valueOf(source.value, this.#context.resolve(source.item));
+
     if (!outcome.ok) {
       return { modifier, value: undefined, adjustedBy: [], status: failed(outcome) };
     }
+
     return this.#adjust(source, FormulaValue.parse(outcome.value));
   }
 
@@ -64,31 +70,40 @@ class Collection {
   #adjust(source: ModifierSource, written: FormulaValue): BreakdownLine {
     const { modifier } = source;
     let value = written;
-    const adjustedBy: RuleId[] = [];
+    const adjustedBy: Array<RuleId> = [];
+
     for (const adjustment of this.#adjustments.filter(({ slug }) => slug === undefined || slug === modifier.slug)) {
       adjustedBy.push(adjustment.id);
       const step = this.#step(adjustment, value);
+
       if ('status' in step) {
         return { modifier, value: step.value, adjustedBy, status: step.status };
       }
+
       ({ value } = step);
     }
+
     return { modifier, value, adjustedBy, status: this.#gate(source) };
   }
 
   #step(adjustment: Adjustment, value: FormulaValue): Step {
     const { change } = adjustment;
+
     if (change.suppress) {
       return {
         value,
         status: { kind: LineStatusKind.Suppressed, by: adjustment.id, reason: SuppressionReason.Adjustment },
       };
     }
+
     const outcome = valueOf(change.value, this.#context.resolve(adjustment.item));
+
     if (!outcome.ok) {
       return { value: undefined, status: failed(outcome) };
     }
+
     const result = changed(change.mode, value, outcome.value);
+
     return result === undefined ? { value: undefined, status: OUT_OF_RANGE } : { value: result };
   }
 
@@ -99,15 +114,19 @@ class Collection {
   #gate({ modifier, summary }: ModifierSource): LineStatus {
     const { predicate } = modifier;
     const truth = truthOf(predicate, this.#context.facts);
+
     if (truth === Truth.True || predicate === undefined) {
       return { kind: LineStatusKind.Applied };
     }
+
     if (truth === Truth.False) {
       return { kind: LineStatusKind.Inactive, reason: InactiveReason.Predicate };
     }
+
     if (this.#situation.has(modifier.id)) {
       return { kind: LineStatusKind.Applied };
     }
+
     return {
       kind: LineStatusKind.Conditional,
       when: predicate,
@@ -123,6 +142,7 @@ class Collection {
  */
 function holds({ id, predicate }: Adjustment, facts: PredicateFacts, situation: ReadonlySet<RuleId>): boolean {
   const truth = truthOf(predicate, facts);
+
   return truth === Truth.True || (truth === Truth.Unknown && situation.has(id));
 }
 
@@ -144,22 +164,27 @@ export function collectLines(
   definition: StatisticDefinition,
   rules: ModifierRules,
   { situation, ...context }: CollectContext,
-): readonly BreakdownLine[] {
+): ReadonlyArray<BreakdownLine> {
   const reaching = rules.adjustments.filter((adjustment) => reaches(adjustment.targets, definition));
+
   const adjustments = reaching
     .filter((adjustment) => holds(adjustment, context.facts, situation))
     .toSorted(
       (left, right) => left.priority - right.priority || Number(left.id > right.id) - Number(left.id < right.id),
     );
+
   const pending = reaching.filter(
     (adjustment) => truthOf(adjustment.predicate, context.facts) === Truth.Unknown && !situation.has(adjustment.id),
   );
+
   const collection = new Collection(context, adjustments, situation);
+
   const lines = rules.modifiers
     .filter(({ modifier }) => reaches(modifier.targets, definition))
     .toSorted(
       (left, right) => Number(left.modifier.id > right.modifier.id) - Number(left.modifier.id < right.modifier.id),
     )
     .map((source) => collection.line(source));
+
   return stack(lines, pending);
 }

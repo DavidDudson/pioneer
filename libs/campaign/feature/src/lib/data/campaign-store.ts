@@ -5,6 +5,8 @@ import type {
   CampaignInviteId,
   CampaignMemberId,
   CampaignPacks,
+  CampaignPage,
+  CampaignPageQuery,
   CampaignParty,
   CampaignRoster,
   CampaignVariantRules,
@@ -16,8 +18,10 @@ import type {
   InviteToken,
   IssuedInvite,
 } from '@pioneer/campaign/domain';
+import { FIRST_PAGE } from '@pioneer/shared/kernel';
+import type { FilterCondition, PageNumber } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
-import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectQuery, keepPreviousData, QueryClient } from '@tanstack/angular-query-experimental';
 
 /** TanStack Query keys for the campaign feature. */
 const campaignKeys = {
@@ -36,6 +40,7 @@ function parsedId(id: string | undefined): CampaignId {
   if (id === undefined) {
     throw new Error('No campaign selected');
   }
+
   return CampaignId.parse(id);
 }
 
@@ -50,15 +55,41 @@ export class CampaignStore {
   /** The route's id as given; parsed by the query, so a malformed one is a failed load, not a thrown binding. */
   readonly #selectedId = signal<string | undefined>(undefined);
 
-  /** Every campaign the user is in, as GM or player. */
-  public readonly list = injectQuery(() => ({
-    queryKey: campaignKeys.list(),
-    queryFn: async (): Promise<Campaign[]> => this.#api.call(CampaignContract.list, { params: {}, body: undefined }),
-  }));
+  /** The conditions that narrow the list, as the server reads them. */
+  public readonly filters = signal<ReadonlyArray<FilterCondition>>([]);
+  public readonly page = signal<PageNumber>(FIRST_PAGE);
+
+  /** The page on screen stays until the next one loads. */
+  public readonly list = injectQuery(() => {
+    const filters = this.filters();
+    const page = this.page();
+
+    return {
+      queryKey: [...campaignKeys.list(), { filters, page }] as const,
+      queryFn: async (): Promise<CampaignPage> => {
+        const query: CampaignPageQuery = { filters: [...filters], page };
+
+        return this.#api.call(CampaignContract.list, { params: {}, query, body: undefined });
+      },
+      placeholderData: keepPreviousData,
+    };
+  });
+
+  /** Narrows the list to `filters`, from its first page. */
+  public filterBy(filters: ReadonlyArray<FilterCondition>): void {
+    // The same conditions again (the address changed in some other part) keep the page the user is on.
+    if (JSON.stringify(filters) === JSON.stringify(this.filters())) {
+      return;
+    }
+
+    this.filters.set(filters);
+    this.page.set(FIRST_PAGE);
+  }
 
   /** The open campaign. */
   public readonly selected = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.detail(id),
       queryFn: async (): Promise<Campaign> =>
@@ -70,6 +101,7 @@ export class CampaignStore {
   /** The open campaign's members with their names, and the user's role in it. */
   public readonly roster = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.roster(id),
       queryFn: async (): Promise<CampaignRoster> =>
@@ -84,9 +116,10 @@ export class CampaignStore {
   /** The open campaign's working invites; only its GM may see them, so it waits for the roster. */
   public readonly invites = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.invites(id),
-      queryFn: async (): Promise<InviteSummary[]> =>
+      queryFn: async (): Promise<Array<InviteSummary>> =>
         this.#api.call(CampaignContract.invites, { params: { id: parsedId(id) }, body: undefined }),
       enabled: id !== undefined && this.isGm(),
     };
@@ -95,6 +128,7 @@ export class CampaignStore {
   /** The open campaign's party, and the user's characters that could join it. */
   public readonly party = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.party(id),
       queryFn: async (): Promise<CampaignParty> =>
@@ -106,6 +140,7 @@ export class CampaignStore {
   /** The open campaign's packs, and for its GM the ones they could enable. */
   public readonly packs = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.packs(id),
       queryFn: async (): Promise<CampaignPacks> =>
@@ -117,6 +152,7 @@ export class CampaignStore {
   /** The open campaign's variant rules, and for its GM the ones they could enable. */
   public readonly variantRules = injectQuery(() => {
     const id = this.#selectedId();
+
     return {
       queryKey: campaignKeys.variantRules(id),
       queryFn: async (): Promise<CampaignVariantRules> =>
@@ -134,6 +170,7 @@ export class CampaignStore {
     this.#client.setQueryData(campaignKeys.detail(campaign.id), campaign);
     // Stale, not refetched now: the list refetches when it is next shown, so navigation isn't held up.
     await this.#client.invalidateQueries({ queryKey: campaignKeys.list(), refetchType: 'none' });
+
     return campaign;
   }
 
@@ -142,10 +179,11 @@ export class CampaignStore {
     const issued = await this.#api.call(CampaignContract.createInvite, { params: { id }, body: undefined });
     // A list fetch already in flight predates this invite and would overwrite it.
     await this.#client.cancelQueries({ queryKey: campaignKeys.invites(id) });
-    this.#client.setQueryData(campaignKeys.invites(id), (invites: InviteSummary[] | undefined) => [
+    this.#client.setQueryData(campaignKeys.invites(id), (invites: Array<InviteSummary> | undefined) => [
       issued.invite,
       ...(invites ?? []),
     ]);
+
     return issued;
   }
 
@@ -156,7 +194,7 @@ export class CampaignStore {
   public async revokeInvite(id: CampaignId, inviteId: CampaignInviteId): Promise<void> {
     const revoked = await this.#api.call(CampaignContract.revokeInvite, { params: { id, inviteId }, body: undefined });
     await this.#client.cancelQueries({ queryKey: campaignKeys.invites(id) });
-    this.#client.setQueryData(campaignKeys.invites(id), (invites: InviteSummary[] | undefined) =>
+    this.#client.setQueryData(campaignKeys.invites(id), (invites: Array<InviteSummary> | undefined) =>
       (invites ?? []).map((invite) => (invite.id === inviteId ? revoked : invite)),
     );
   }
@@ -167,6 +205,7 @@ export class CampaignStore {
     this.#client.setQueryData(campaignKeys.detail(campaign.id), campaign);
     await this.#client.invalidateQueries({ queryKey: campaignKeys.list(), refetchType: 'none' });
     await this.#client.invalidateQueries({ queryKey: campaignKeys.roster(campaign.id), refetchType: 'none' });
+
     return campaign;
   }
 
@@ -211,6 +250,7 @@ export class CampaignStore {
       params: { id, characterId },
       body: undefined,
     });
+
     await this.#client.cancelQueries({ queryKey: campaignKeys.party(id) });
     this.#client.setQueryData(campaignKeys.party(id), (shown: CampaignParty | undefined) => ({
       characters: shown?.characters ?? party.characters,
@@ -254,6 +294,7 @@ export class CampaignStore {
       params: { id, variantId },
       body: undefined,
     });
+
     await this.#client.cancelQueries({ queryKey: campaignKeys.variantRules(id) });
     this.#client.setQueryData(campaignKeys.variantRules(id), rules);
   }
@@ -261,6 +302,7 @@ export class CampaignStore {
   /** The user leaves the campaign; nothing of it is theirs to see after. */
   public async leave(id: CampaignId): Promise<void> {
     await this.#api.call(CampaignContract.leave, { params: { id }, body: undefined });
+
     for (const key of [
       campaignKeys.detail(id),
       campaignKeys.roster(id),
@@ -271,6 +313,7 @@ export class CampaignStore {
     ]) {
       this.#client.removeQueries({ queryKey: key });
     }
+
     await this.#client.invalidateQueries({ queryKey: campaignKeys.list(), refetchType: 'none' });
   }
 }

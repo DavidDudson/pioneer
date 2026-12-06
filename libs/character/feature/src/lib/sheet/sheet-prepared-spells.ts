@@ -1,12 +1,12 @@
 import {
+  availableSpellsToYou,
   characterGrants,
   characterSpellcasting,
-  needsAccess,
   preparedReads,
   preparedSlots,
   signatureSlots,
-  SlotStatus,
   slotCountKey,
+  SlotStatus,
 } from '@pioneer/character/domain';
 import type {
   Character,
@@ -14,33 +14,33 @@ import type {
   PickedPreparation,
   PreparedSlot,
   SignatureSlot,
-  SlotCountKey,
   SlotContent,
+  SlotCountKey,
   SpellOption,
 } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
 import { ContentKind, SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, MagicTradition, SlotKey, Slug, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentRegistry, FilterState, MagicTradition, SlotKey, Slug, SpellRank } from '@pioneer/rules/sdk';
 import { SpellListMessage } from '@pioneer/rules/ui';
-import type { SpellAccessLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';
+import { runs } from './sheet-runs';
 import { sheetSlotContent } from './sheet-slot-content';
 import type { SpellOnSheet } from './sheet-spell-details';
 import { slotKeyOf } from './sheet-spell-use';
 
 /** The kinds the spell pickers read: the character's, so its entries resolve, and the spells. */
-export const SPELL_CONTENT_KINDS: readonly ContentKind[] = [...CHARACTER_CONTENT_KINDS, ContentKind.Spell];
+export const SPELL_CONTENT_KINDS: ReadonlyArray<ContentKind> = [...CHARACTER_CONTENT_KINDS, ContentKind.Spell];
 
 /** One prepared slot on the sheet: its label, the spells it offers by name, and why its pick counts for nothing. */
 export interface SheetPreparedSlot {
   readonly key: SlotKey;
   readonly label: MessageDescriptor;
-  readonly options: readonly SelectOption<string>[];
+  readonly options: ReadonlyArray<SelectOption<string>>;
   /** The same spells with the facts a picker table shows. */
-  readonly spells: readonly SpellOption[];
+  readonly spells: ReadonlyArray<SpellOption>;
   /** The rank a spell cast from the slot has; undefined for a signature slot, whose spell is cast at a range of ranks. */
   readonly castRank: SpellRank | undefined;
   /** Whether it picks a signature spell from the entry's repertoire: never one the repertoire already holds twice. */
@@ -55,6 +55,8 @@ export interface SheetPreparedSlot {
   readonly reason: MessageDescriptor | undefined;
   /** The slots a cast from it expends, counted under this key; undefined for a cantrip, which expends none. */
   readonly slotKey: SlotCountKey | undefined;
+  /** The filters the slot's picker opens on (**Available to you**); undefined for a slot that is not filtered. */
+  readonly preset: FilterState | undefined;
 }
 
 /**
@@ -67,7 +69,7 @@ interface SheetPreparedRank {
   readonly heading: MessageDescriptor;
   /** Why a pool's slots offer nothing: the choice that names its spells isn't made yet. */
   readonly note: MessageDescriptor | undefined;
-  readonly slots: readonly SheetPreparedSlot[];
+  readonly slots: ReadonlyArray<SheetPreparedSlot>;
 }
 
 /** A prepared entry's slots, rank by rank, then its pools', rank by rank; or a spontaneous entry's repertoire. */
@@ -75,7 +77,7 @@ export interface SheetPreparedEntry {
   readonly key: Slug;
   readonly preparation: PickedPreparation;
   readonly tradition: MagicTradition;
-  readonly ranks: readonly SheetPreparedRank[];
+  readonly ranks: ReadonlyArray<SheetPreparedRank>;
 }
 
 /** A prepared slot with the name of the pool it is one of, if any. */
@@ -95,17 +97,26 @@ function slotLabel({ slot, pool }: NamedSlot, place: number): MessageDescriptor 
       ? message('character.sheet.prepared.poolCantripSlot', { pool, number: place })
       : message('character.sheet.prepared.poolRankSlot', { pool, rank: slot.rank, number: place });
   }
+
   if (slot.rank === SlotRank.Cantrip) {
     return message('character.sheet.prepared.cantripSlot', { number: place });
   }
+
   return slot.preparation === SpellPreparation.Spontaneous
     ? message('character.sheet.repertoire.rankSpell', { rank: slot.rank, number: place })
     : message('character.sheet.prepared.rankSlot', { rank: slot.rank, number: place });
 }
 
-/** A slot's pick as the sheet details it, cast at `rank`. */
-function spellOf(pick: SpellOption | undefined, rank: SpellRank, tags: readonly string[]): SpellOnSheet | undefined {
-  return pick === undefined ? undefined : { id: pick.id, name: pick.name, rank, tags };
+/** A slot's pick as the sheet details it, cast at `rank`, from the entry or pool named `source`. */
+/** How a slot's spell is cast and listed: the rank, the badges and where it comes from. */
+interface SpellContext {
+  readonly rank: SpellRank;
+  readonly tags: ReadonlyArray<string>;
+  readonly source: string | undefined;
+}
+
+function spellOf(pick: SpellOption | undefined, { rank, tags, source }: SpellContext): SpellOnSheet | undefined {
+  return pick === undefined ? undefined : { id: pick.id, name: pick.name, rank, tags, source };
 }
 
 /** "3rd rank signature spell". */
@@ -121,10 +132,13 @@ function signatureNote(slot: SignatureSlot | undefined): MessageDescriptor | und
   if (slot?.options.length === 0) {
     return message('character.sheet.repertoire.signatureEmpty');
   }
+
   const [low, high] = [slot?.castRanks.at(0), slot?.castRanks.at(-1)];
+
   if (slot?.pick === undefined || low === undefined || high === undefined) {
     return undefined;
   }
+
   return low === high
     ? message('character.sheet.repertoire.signatureCastAt', { spell: slot.pick.name, rank: low })
     : message('character.sheet.repertoire.signatureCastFrom', { spell: slot.pick.name, low, high });
@@ -137,6 +151,7 @@ function rankHeading({ slot, pool }: NamedSlot): MessageDescriptor {
       ? message('character.sheet.prepared.poolCantrips', { pool, rank: slot.castRank })
       : message('character.sheet.prepared.poolRank', { pool, rank: slot.rank });
   }
+
   return slot.rank === SlotRank.Cantrip
     ? message('character.sheet.prepared.cantrips', { rank: slot.castRank })
     : message('rules.spellcasting.rank', { rank: slot.rank });
@@ -145,6 +160,7 @@ function rankHeading({ slot, pool }: NamedSlot): MessageDescriptor {
 /** A pool that takes no spell waits on a choice: a divine font, until the font is picked. */
 function rankNote({ slot, pool }: NamedSlot): MessageDescriptor | undefined {
   const waiting = pool !== undefined && slot.pool?.spells.length === 0;
+
   return waiting ? message('character.sheet.prepared.poolEmpty', { pool }) : undefined;
 }
 
@@ -158,20 +174,21 @@ function optionOf(spell: SpellOption): SelectOption<string> {
 }
 
 /** The invalid reason the server read for `key`, if its pick is invalid. */
-function reasonOf(slots: readonly CharacterSlot[], key: SlotKey): MessageDescriptor | undefined {
+function reasonOf(slots: ReadonlyArray<CharacterSlot>, key: SlotKey): MessageDescriptor | undefined {
   const read = slots.find((each) => each.key === key);
+
   return read?.status === SlotStatus.Invalid ? read.reason : undefined;
 }
 
 /** The signature slot of the rank `named` is in, if its entry has one there: never a cantrip's or a pool's. */
-function signatureIn(signatures: readonly SignatureSlot[], { slot }: NamedSlot): SignatureSlot | undefined {
+function signatureIn(signatures: ReadonlyArray<SignatureSlot>, { slot }: NamedSlot): SignatureSlot | undefined {
   return slot.pool === undefined
     ? signatures.find((each) => each.entry === slot.entry && each.rank === slot.rank)
     : undefined;
 }
 
 /** The prepared slots, each with the name of the entry that gave its pool. */
-function namedSlots(slots: readonly PreparedSlot[], content: SlotContent): NamedSlot[] {
+function namedSlots(slots: ReadonlyArray<PreparedSlot>, content: SlotContent): Array<NamedSlot> {
   return slots.map((slot): NamedSlot => ({
     slot,
     pool: slot.pool === undefined ? undefined : (content.lookup.entry(slot.pool.origin.entry)?.name ?? slot.pool.slug),
@@ -179,16 +196,19 @@ function namedSlots(slots: readonly PreparedSlot[], content: SlotContent): Named
 }
 
 /** The badge a slot of `rank` puts on its spell: a cantrip says so. */
-function cantripTags(rank: PreparedSlot['rank']): readonly string[] {
+function cantripTags(rank: PreparedSlot['rank']): ReadonlyArray<string> {
   return rank === SlotRank.Cantrip ? [SpellListMessage.TagCantrip] : [];
 }
 
+/** What a signature slot is read against: the server's slots, the content, and the entry that gives the spell. */
+interface SignatureContext {
+  readonly slots: ReadonlyArray<CharacterSlot>;
+  readonly content: SlotContent;
+  readonly source: string | undefined;
+}
+
 /** A signature slot as the sheet lists it: the repertoire spells of its rank it offers, and where its pick is cast. */
-function signatureField(
-  signature: SignatureSlot,
-  slots: readonly CharacterSlot[],
-  content: SlotContent,
-): SheetPreparedSlot {
+function signatureField(signature: SignatureSlot, { slots, content, source }: SignatureContext): SheetPreparedSlot {
   return {
     key: signature.key,
     label: signatureLabel(signature),
@@ -200,8 +220,20 @@ function signatureField(
     storedName: signature.stored === undefined ? undefined : content.spells.spell(signature.stored)?.name,
     reason: reasonOf(slots, signature.key),
     slotKey: slotCountKey(signature.entry, undefined, signature.rank),
-    spell: spellOf(signature.pick, signature.castRanks.at(-1) ?? signature.rank, [SpellListMessage.TagSignature]),
+    preset: undefined,
+    spell: spellOf(signature.pick, {
+      rank: signature.castRanks.at(-1) ?? signature.rank,
+      tags: [SpellListMessage.TagSignature],
+      source,
+    }),
   };
+}
+
+/** The name of the entry that gave each spellcasting entry, by the entry's slug. */
+function entryNamesOf(character: Character, content: SlotContent): ReadonlyMap<string, string> {
+  const entries = characterSpellcasting(characterGrants(character.document, content));
+
+  return new Map(entries.map(({ slug, origin }) => [slug, content.lookup.entry(origin.entry)?.name ?? origin.entry]));
 }
 
 /**
@@ -214,9 +246,12 @@ function signatureField(
 export function sheetPreparedSlots(
   registry: ContentRegistry,
   character: Character,
-  slots: readonly CharacterSlot[],
-): readonly SheetPreparedEntry[] {
+  slots: ReadonlyArray<CharacterSlot>,
+): ReadonlyArray<SheetPreparedEntry> {
   const content = sheetSlotContent(registry);
+  const entryNames = entryNamesOf(character, content);
+  const sourceOf = ({ slot, pool }: NamedSlot): string | undefined => pool ?? entryNames.get(slot.entry);
+
   const sheetSlot = (named: NamedSlot, index: number): SheetPreparedSlot => ({
     key: named.slot.key,
     label: slotLabel(named, index + 1),
@@ -228,70 +263,36 @@ export function sheetPreparedSlots(
     storedName: named.slot.stored === undefined ? undefined : content.spells.spell(named.slot.stored)?.name,
     reason: reasonOf(slots, named.slot.key),
     slotKey: slotKeyOf(named.slot),
-    spell: spellOf(named.slot.pick, named.slot.castRank, cantripTags(named.slot.rank)),
+    preset: availableSpellsToYou(named.slot),
+    spell: spellOf(named.slot.pick, {
+      rank: named.slot.castRank,
+      tags: cantripTags(named.slot.rank),
+      source: sourceOf(named),
+    }),
   });
+
   const reads = preparedReads(character.document, content);
   const signatures = signatureSlots(character.document, reads);
   const all = namedSlots(preparedSlots(character.document, reads), content);
+
   return runs(all, ({ slot }) => slot.entry).map(([first, entrySlots]) => ({
     key: first.slot.entry,
     preparation: first.slot.preparation,
     tradition: first.slot.tradition,
     ranks: runs(entrySlots, rankKey).map(([rankFirst, rankSlots]) => {
       const signature = signatureIn(signatures, rankFirst);
+
       return {
         key: rankKey(rankFirst),
         heading: rankHeading(rankFirst),
         note: rankNote(rankFirst) ?? signatureNote(signature),
         slots: [
           ...rankSlots.map((slot, index) => sheetSlot(slot, index)),
-          ...(signature === undefined ? [] : [signatureField(signature, slots, content)]),
+          ...(signature === undefined
+            ? []
+            : [signatureField(signature, { slots, content, source: entryNames.get(signature.entry) })]),
         ],
       };
     }),
   }));
-}
-
-/** A run of items sharing a key, with its first item. */
-type Run<Item> = readonly [Item, readonly Item[]];
-
-/** `items` split into runs of the same key, in order: prepared slots come entry by entry, rank by rank. */
-function runs<Item>(items: readonly Item[], keyOf: (item: Item) => string): Run<Item>[] {
-  const grouped: [Item, Item[]][] = [];
-  for (const item of items) {
-    const last = grouped.at(-1);
-    if (last !== undefined && keyOf(last[0]) === keyOf(item)) {
-      last[1].push(item);
-    } else {
-      grouped.push([item, [item]]);
-    }
-  }
-  return grouped;
-}
-
-/** The uncommon and rare spells the build has access to, and those it may add. */
-export interface SheetSpellAccess {
-  readonly granted: readonly SpellAccessLine[];
-  /** Uncommon and rare spells of the traditions of the character's entries it has no access to yet, by name. */
-  readonly offered: readonly SpellOption[];
-}
-
-/**
- * The build's spell access (#478): each spell it lists, and the uncommon and rare spells of its entries' traditions it
- * may add. A character with no spellcasting entry is offered none.
- */
-export function sheetSpellAccess(registry: ContentRegistry, character: Character): SheetSpellAccess {
-  const content = sheetSlotContent(registry);
-  const { spellAccess } = character.document.build;
-  const granted = new Set<ContentId>(spellAccess);
-  const traditions = new Set(
-    characterSpellcasting(characterGrants(character.document, content)).map((entry) => entry.tradition),
-  );
-  const offered = content.spells.spells
-    .filter((spell) => needsAccess(spell.rarity) && !granted.has(spell.id))
-    .filter((spell) => spell.traditions.some((tradition) => traditions.has(tradition)));
-  return {
-    granted: spellAccess.map((spell) => ({ spell, name: content.spells.spell(spell)?.name })),
-    offered,
-  };
 }

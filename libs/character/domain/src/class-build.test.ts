@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { AncestryId, ContentKind, ContentRegistry, Selector, SlotKey } from '@pioneer/rules/sdk';
+import { AncestryId, ContentKind, ContentRegistry, RollOption, Selector, SlotKey } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { SlotStatus } from './character-slot';
@@ -11,7 +11,9 @@ import { CharacterBuilder, PLAYER_CORE_CLASSES, playerCoreClasses, playerCoreCla
 import type { PlayerCoreClass } from './testing';
 
 const registry = new ContentRegistry();
+
 registry.register(playerCoreClasses());
+
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 const classes = classContent(registry);
 
@@ -26,8 +28,8 @@ interface Expected {
   readonly keyAttribute: string;
   /** Perception, then Fortitude, Reflex and Will. */
   readonly ranks: readonly [string, string, string, string];
-  readonly features: readonly string[];
-  readonly subclasses: string[] | undefined;
+  readonly features: ReadonlyArray<string>;
+  readonly subclasses: Array<string> | undefined;
 }
 
 const TRAINED = 'trained';
@@ -119,6 +121,7 @@ const PLAYER_CORE: Readonly<Record<PlayerCoreClass, Expected>> = {
 const STATISTICS = ['perception', 'save:fortitude', 'save:reflex', 'save:will'].map((selector) =>
   Selector.parse(selector),
 );
+
 const CLASS_DC = Selector.parse('class-dc');
 const AC = Selector.parse('ac');
 const UNARMORED = Selector.parse('defense:unarmored');
@@ -149,8 +152,10 @@ describe('Player Core classes at 1st level', () => {
   test('every class resolves without errors', () => {
     const failing = PLAYER_CORE_CLASSES.filter((name) => {
       const { document } = level1(name).build();
+
       return characterGrants(document, content).errors.length > 0;
     });
+
     expect(failing).toEqual([]);
   });
 });
@@ -177,6 +182,7 @@ describe('the subclass', () => {
     const wizard = playerCoreClassId('wizard');
     const exCleric = level1('cleric').picking(doctrineKey, cloistered).picking('class', wizard).build().document;
     const exFighter = level1('fighter').picking('class', wizard).build().document;
+
     const statusOf = (document: typeof exCleric, key: SlotKey): SlotStatus | undefined =>
       characterSlots(document, content).find((slot) => slot.key === key)?.status;
 
@@ -193,6 +199,7 @@ describe('class features by level', () => {
     .withAncestry('human')
     .withClassFeature('bravery')
     .withClassFeature('armor-training');
+
   pack.withClass('guardian', ['str'], {
     hitPoints: 12,
     rules: [
@@ -208,13 +215,15 @@ describe('class features by level', () => {
   homebrew.register(pack.build());
   const homebrewContent = { ...slotContent(homebrew), namespaces: CORE_NAMESPACES };
 
-  function featuresAt(level: number): string[] {
+  function featuresAt(level: number): Array<string> {
     const { document } = new CharacterBuilder()
       .withAncestry(AncestryId.parse(pack.idOf(ContentKind.Ancestry, 'human')))
       .picking('class', pack.idOf(ContentKind.Class, 'guardian'))
       .atLevel(level)
       .build();
+
     const features = classFeatures(characterGrants(document, homebrewContent), homebrewContent.lookup);
+
     return features.map((feature) => `${feature.name} (${feature.className} ${feature.level})`);
   }
 
@@ -224,5 +233,14 @@ describe('class features by level', () => {
 
   test('a feature above the character’s level is not on it yet', () => {
     expect(featuresAt(2)).toEqual(['Armor-training (Guardian 1)']);
+  });
+});
+
+describe('characterGrants attribute facts', () => {
+  test('sets the attribute modifiers the engine reads, as the skill reads do', () => {
+    const strong = level1('fighter').picking('boost:1:free:0', 'str').picking(KEY_ATTRIBUTE, 'str');
+    const { rollOptions } = characterGrants(strong.build().document, content);
+
+    expect(rollOptions).toContain(RollOption.parse('attribute:str:mod:2'));
   });
 });

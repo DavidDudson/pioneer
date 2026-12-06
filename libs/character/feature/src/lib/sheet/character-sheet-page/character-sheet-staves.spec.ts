@@ -2,12 +2,13 @@ import { SheetMode } from '@pioneer/character/domain';
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 import { cutTo } from '../../testing/test-packs';
 import { SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 
-const openSheet = openerAt(SheetMode.Encounter);
+const openSheet = openerAt(SheetMode.Encounter, 'spellcasting');
 
 /** Player Core with its spells, and the fixture items among them the fire staff. */
 const PACKS = [...cutTo(SPELL_CONTENT_KINDS), ITEM_FIXTURE_FILES];
@@ -15,7 +16,7 @@ const PACKS = [...cutTo(SPELL_CONTENT_KINDS), ITEM_FIXTURE_FILES];
 const STAFF = '55555555-5555-4555-8555-555555555555';
 
 /** A 1st-level wizard (arcane, 1st-rank slots) carrying the fire staff as `carry`. */
-function wizardWith(carry: object): object {
+function wizardWith(carry: JsonObject): JsonObject {
   return {
     ...MERISIEL,
     build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId('wizard') }, spellAccess: [] },
@@ -34,7 +35,11 @@ function textOf(element: Element): string {
 
 /** The staff's section once its spells load, past the empty host shown until they do. */
 async function stavesOf(root: HTMLElement): Promise<HTMLElement> {
-  return vi.waitFor(() => present(root.querySelector<HTMLElement>('pio-staff-spells')));
+  return vi.waitFor(() => {
+    present(root.querySelector('pio-spell-item-controls'));
+
+    return present(root.querySelector<HTMLElement>('pio-spell-row-list'));
+  });
 }
 
 describe('CharacterSheetPage staff spells', () => {
@@ -47,11 +52,12 @@ describe('CharacterSheetPage staff spells', () => {
       revision: 1,
       play: { hp: { damage: 0, temp: 0 }, resources: { staff: { [STAFF]: { max: 4, spent: 1 } } } },
     };
+
     const { root } = await openSheet(wizardWith(HELD), { play, packs: PACKS });
     const staves = await stavesOf(root);
 
     await vi.waitFor(() => {
-      expect(textOf(staves)).toContain('3 of 4 charges');
+      expect(textOf(staves)).toContain('3/4 charges');
     });
     expect(textOf(staves)).toContain('Cantrip, no charges');
     expect(textOf(staves)).toContain('1 charge');
@@ -68,12 +74,12 @@ describe('CharacterSheetPage staff spells', () => {
     expect(textOf(staves)).toContain('Not prepared today');
   });
 
-  it('shows no section for a staff that is stowed', async () => {
+  it('lists no row for a staff that is stowed', async () => {
     const { root } = await openSheet(wizardWith({ state: 'stowed' }), { packs: PACKS });
 
     await vi.waitFor(() => {
       expect(root.querySelector('pio-sheet-prepared-spells')).not.toBeNull();
     });
-    expect(root.querySelector('pio-staff-spells')).toBeNull();
+    expect(root.querySelector('pio-spell-item-controls')).toBeNull();
   });
 });

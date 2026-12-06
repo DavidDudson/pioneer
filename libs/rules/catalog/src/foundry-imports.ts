@@ -21,12 +21,15 @@ function imported(id: string): FoundryImport {
   return { pack: PackId.parse(id), book: BookId.parse(id), release: 'pf2e-8.6.0' };
 }
 
-export const FOUNDRY_IMPORTS: readonly FoundryImport[] = [
+export const FOUNDRY_IMPORTS: ReadonlyArray<FoundryImport> = [
   imported('player-core'),
   imported('player-core-2'),
   imported('divine-mysteries'),
   imported('treasure-vault'),
   imported('gm-core'),
+  imported('monster-core'),
+  imported('monster-core-2'),
+  imported('npc-core'),
   imported('howl-of-the-wild'),
   imported('war-of-immortals'),
   imported('mwangi-expanse'),
@@ -36,6 +39,17 @@ export const FOUNDRY_IMPORTS: readonly FoundryImport[] = [
   imported('dark-archive-remastered'),
   imported('character-guide'),
   imported('impossible-lands'),
+  imported('ancestry-guide'),
+  imported('core-rulebook'),
+  imported('advanced-players-guide'),
+  imported('book-of-the-dead'),
+  imported('knights-of-lastwall'),
+  imported('gamemastery-guide'),
+  imported('dark-archive'),
+  imported('bestiary-1'),
+  imported('bestiary-2'),
+  imported('bestiary-3'),
+  imported('the-show-must-go-on'),
   imported('impossible-magic'),
   imported('guns-and-gears'),
   imported('battlecry'),
@@ -55,6 +69,16 @@ export const FOUNDRY_IMPORTS: readonly FoundryImport[] = [
   imported('hells-destiny'),
   imported('bastion-of-blasphemies'),
   imported('the-dead-gods-hand'),
+  imported('wardens-of-wildwood'),
+  imported('curtain-call'),
+  imported('triumph-of-the-tusk'),
+  imported('spore-war'),
+  imported('shades-of-blood'),
+  imported('prey-for-death'),
+  imported('claws-of-the-tyrant'),
+  imported('clockwork-mystery'),
+  imported('tian-xia-world-guide'),
+  imported('foolish-housekeeping'),
 ];
 
 /** The release's page on GitHub. */

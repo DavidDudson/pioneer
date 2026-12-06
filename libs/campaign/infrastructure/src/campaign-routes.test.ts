@@ -18,7 +18,15 @@ import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
-import { packService, itemApprovalService, ruleLimitService, variantService } from './testing/campaign-pack-fixtures';
+import {
+  itemApprovalService,
+  itemTransferService,
+  keyItemService,
+  packService,
+  partyStashService,
+  ruleLimitService,
+  variantService,
+} from './testing/campaign-pack-fixtures';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -30,6 +38,7 @@ function app(): AnyElysia {
   const directory = new InMemoryMemberDirectory();
   const service = new CampaignService({ campaigns, invites: inviteRepository, directory }, clock);
   const invites = new CampaignInviteService(campaigns, inviteRepository, clock);
+
   const partyService = new CampaignPartyService(
     {
       campaigns,
@@ -39,6 +48,7 @@ function app(): AnyElysia {
     },
     clock,
   );
+
   return new Elysia().use(problemHandler).use(
     campaignRoutes(
       {
@@ -49,6 +59,9 @@ function app(): AnyElysia {
         variants: variantService(campaigns, clock),
         ruleLimits: ruleLimitService(campaigns, clock),
         itemApprovals: itemApprovalService(campaigns, clock),
+        keyItems: keyItemService(campaigns, clock),
+        itemTransfers: itemTransferService(campaigns, clock),
+        partyStash: partyStashService(campaigns),
       },
       new FakeAuthenticator(),
     ),
@@ -65,11 +78,19 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
-  return new Request(`http://localhost${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', ...(as === anonymous ? {} : actingAs(as)) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const headers = { 'content-type': 'application/json' };
+
+  if (as !== anonymous) {
+    Object.assign(headers, actingAs(as));
+  }
+
+  const init: RequestInit = { method, headers };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 /** The part of a campaign response these tests read. */
@@ -77,11 +98,13 @@ interface CampaignJson {
   readonly id: string;
   readonly name: string;
   readonly gmId: string;
-  readonly members: readonly { readonly userId: string; readonly role: string; readonly joinedAt: string }[];
+  readonly members: ReadonlyArray<{ readonly userId: string; readonly role: string; readonly joinedAt: string }>;
 }
 
 async function create(api: AnyElysia, as: UserId, name: string): Promise<CampaignJson> {
   const response = await api.handle(request('POST', '/campaigns', { as, body: { name } }));
+
+  // SAFETY: this route answers with `CampaignJson` JSON, the shape the route's response schema describes.
   return (await response.json()) as CampaignJson;
 }
 
@@ -90,6 +113,7 @@ describe('campaign routes', () => {
     const api = app();
     const created = await api.handle(request('POST', '/campaigns', { body: { name: 'Abomination Vaults' } }));
     expect(created.status).toBe(200);
+    // SAFETY: this route answers with `CampaignJson` JSON, the shape the route's response schema describes.
     const campaign = (await created.json()) as CampaignJson;
     expect(campaign.gmId).toBe(amiri);
     expect(campaign.members).toStrictEqual([
@@ -97,14 +121,17 @@ describe('campaign routes', () => {
     ]);
 
     const got = await api.handle(request('GET', `/campaigns/${campaign.id}`));
+    // SAFETY: this route answers with `CampaignJson` JSON, the shape the route's response schema describes.
     expect(((await got.json()) as CampaignJson).name).toBe('Abomination Vaults');
     const listed = await api.handle(request('GET', '/campaigns'));
-    expect(((await listed.json()) as CampaignJson[]).map(({ id }) => id)).toStrictEqual([campaign.id]);
+    // SAFETY: this route answers with a page of `CampaignJson` JSON, the shape the route's response schema describes.
+    expect(((await listed.json()) as CampaignPageJson).items.map(({ id }) => id)).toStrictEqual([campaign.id]);
   });
 
   test('a blank name is 422', async () => {
     const response = await app().handle(request('POST', '/campaigns', { body: { name: '  ' } }));
     expect(response.status).toBe(422);
+    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
     const problem = (await response.json()) as Problem;
     expect(problem.message).toStrictEqual({ key: 'problem.validation' });
     expect(problem.issues).toContainEqual({
@@ -118,7 +145,7 @@ describe('campaign routes', () => {
     expect(response.status).toBe(422);
   });
 
-  test('the list takes no query parameters', async () => {
+  test('the list takes no query parameter but filters and page', async () => {
     const response = await app().handle(request('GET', '/campaigns?sort=name'));
     expect(response.status).toBe(422);
   });
@@ -127,7 +154,8 @@ describe('campaign routes', () => {
 describe('campaign routes without a signed-in user', () => {
   const api = app();
   const id = newId();
-  const cases: readonly (readonly [string, Request])[] = [
+
+  const cases: ReadonlyArray<readonly [string, Request]> = [
     ['list', request('GET', '/campaigns', { as: anonymous })],
     ['get', request('GET', `/campaigns/${id}`, { as: anonymous })],
     ['create', request('POST', '/campaigns', { as: anonymous, body: { name: 'Kingmaker' } })],
@@ -154,6 +182,7 @@ describe('campaign routes without a signed-in user', () => {
     const response = await api.handle(unsigned);
     expect(response.status).toBe(401);
     expect(response.headers.get('content-type')).toContain('application/problem+json');
+    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
     const problem = (await response.json()) as Problem;
     expect(problem.type).toBe('unauthorized');
     expect(problem.message).toStrictEqual({ key: 'problem.unauthorized' });
@@ -168,25 +197,85 @@ describe('campaign routes across users', () => {
 
     const got = await api.handle(request('GET', `/campaigns/${theirs.id}`));
     expect(got.status).toBe(404);
+    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
     expect(((await got.json()) as Problem).message).toStrictEqual({ key: 'problem.notFound' });
 
     const missing = await api.handle(request('GET', `/campaigns/${newId()}`));
     expect(missing.status).toBe(404);
 
     const listed = await api.handle(request('GET', '/campaigns'));
-    expect(((await listed.json()) as CampaignJson[]).map(({ id }) => id)).toStrictEqual([mine.id]);
+    // SAFETY: this route answers with a page of `CampaignJson` JSON, the shape the route's response schema describes.
+    expect(((await listed.json()) as CampaignPageJson).items.map(({ id }) => id)).toStrictEqual([mine.id]);
   });
 });
 
 async function status(api: AnyElysia, sent: Request): Promise<number> {
   const response = await api.handle(sent);
+
   return response.status;
 }
 
-async function listFrom(api: AnyElysia, path: string, as: UserId = amiri): Promise<readonly CampaignJson[]> {
-  const response = await api.handle(request('GET', path, { as }));
-  return (await response.json()) as CampaignJson[];
+/** The part of a page of the list these tests read. */
+interface CampaignPageJson {
+  readonly items: ReadonlyArray<CampaignJson>;
+  readonly total: number;
+  readonly page: number;
+  readonly pageSize: number;
 }
+
+async function pageFrom(api: AnyElysia, path: string, as: UserId = amiri): Promise<CampaignPageJson> {
+  const response = await api.handle(request('GET', path, { as }));
+
+  // SAFETY: this route answers with a page of `CampaignJson` JSON, the shape the route's response schema describes.
+  return (await response.json()) as CampaignPageJson;
+}
+
+async function listFrom(api: AnyElysia, path: string, as: UserId = amiri): Promise<ReadonlyArray<CampaignJson>> {
+  const response = await api.handle(request('GET', path, { as }));
+
+  // SAFETY: this route answers with an array of `CampaignJson` JSON, the shape the route's response schema describes.
+  return (await response.json()) as Array<CampaignJson>;
+}
+
+/** The list's path with a name condition on it, as a client writes it. */
+function named(name: string): string {
+  const filters = JSON.stringify([{ property: 'name', operator: 'contains', values: [name] }]);
+
+  return `/campaigns?filters=${encodeURIComponent(filters)}`;
+}
+
+describe('the campaign list', () => {
+  test('narrows by a filter and says how many match', async () => {
+    const api = app();
+    await create(api, amiri, 'Abomination Vaults');
+    await create(api, amiri, 'Kingmaker');
+
+    const page = await pageFrom(api, named('king'));
+    expect(page.items.map(({ name }) => name)).toStrictEqual(['Kingmaker']);
+    expect(page).toMatchObject({ total: 1, page: 1 });
+  });
+
+  test('asks for a page, counted from 1', async () => {
+    const api = app();
+    await create(api, amiri, 'Kingmaker');
+
+    expect(await pageFrom(api, '/campaigns?page=2')).toMatchObject({ items: [], total: 1, page: 2 });
+    expect(await status(api, request('GET', '/campaigns?page=0'))).toBe(422);
+  });
+
+  test.each([
+    ['a property the list does not have', JSON.stringify([{ property: 'started', operator: 'is', values: ['x'] }])],
+    [
+      'an operator the property does not take',
+      JSON.stringify([{ property: 'members', operator: 'contains', values: ['2'] }]),
+    ],
+    ['filters that are not JSON', 'members'],
+  ])('rejects %s', async (_label, filters) => {
+    const sent = request('GET', `/campaigns?filters=${encodeURIComponent(filters)}`);
+
+    expect(await status(app(), sent)).toBe(422);
+  });
+});
 
 describe('archived campaign routes (ADR-0062)', () => {
   test('archive hides the campaign, restore brings it back', async () => {
@@ -195,7 +284,8 @@ describe('archived campaign routes (ADR-0062)', () => {
     expect(await status(api, request('POST', `/campaigns/${id}/archive`))).toBe(200);
     expect(await status(api, request('GET', `/campaigns/${id}`))).toBe(404);
     expect(await status(api, request('GET', `/campaigns/${id}/party`))).toBe(404);
-    expect(await listFrom(api, '/campaigns')).toStrictEqual([]);
+    const live = await pageFrom(api, '/campaigns');
+    expect(live.items).toStrictEqual([]);
     const archived = await listFrom(api, '/campaigns/archived');
     expect(archived.map((campaign) => campaign.id)).toStrictEqual([id]);
 

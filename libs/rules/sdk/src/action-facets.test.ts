@@ -1,13 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ACTION_FACETS, FEAT_FACETS } from './action-facets';
-import { ContentEntry } from './content-entry';
+import { ACTION_FACETS, FEAT_FACETS, prerequisitesMetFacet } from './action-facets';
+import type { PrerequisiteValue } from './action-facets';
 import { contentId, EntrySlug, PackId, slugName } from './content-id';
 import { COMMON_FACETS, facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
 import { filterEntries } from './facet-filter';
-import { filterFromQuery } from './filter-query';
+import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import { facetsFor } from './kind-facets';
+import type { JsonObject } from './testing/json-value';
+import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';
 const prose = [{ type: 'paragraph', content: [{ type: 'text', text: 'An entry.' }] }];
@@ -16,8 +18,8 @@ const idOf = (slug: string): string => contentId(PackId.parse(PACK), EntrySlug.p
 interface EntryFields {
   readonly kind: string;
   readonly slug: string;
-  readonly data: object;
-  readonly traits?: readonly string[];
+  readonly data: JsonObject;
+  readonly traits?: ReadonlyArray<string>;
   readonly level?: number;
 }
 
@@ -42,35 +44,45 @@ function entry({ traits = [], ...fields }: EntryFields): ContentEntry {
   });
 }
 
-const feat = (slug: string, data: object, traits: readonly string[]): ContentEntry =>
+const feat = (slug: string, data: JsonObject, traits: ReadonlyArray<string>): ContentEntry =>
   entry({ kind: 'feat', slug, data, traits, level: 1 });
-const action = (slug: string, data: object, traits: readonly string[] = []): ContentEntry =>
+
+const action = (slug: string, data: JsonObject, traits: ReadonlyArray<string> = []): ContentEntry =>
   entry({ kind: 'action', slug, data, traits });
 
 /** Every facet's values for `entry`, keyed by facet id. */
-function valuesOf(facets: readonly FacetDefinition[], subject: ContentEntry): Record<string, readonly string[]> {
+function valuesOf(
+  facets: ReadonlyArray<FacetDefinition>,
+  subject: ContentEntry,
+): Record<string, ReadonlyArray<string>> {
   return Object.fromEntries(facets.map((facet) => [facet.id, facetValues(subject, facet)]));
 }
 
-const feats = (subject: ContentEntry): Record<string, readonly string[]> => valuesOf(FEAT_FACETS, subject);
-const actions = (subject: ContentEntry): Record<string, readonly string[]> => valuesOf(ACTION_FACETS, subject);
-const slugs = (entries: readonly ContentEntry[]): readonly string[] => entries.map((each) => slugName(each.slug));
+const feats = (subject: ContentEntry): Record<string, ReadonlyArray<string>> => valuesOf(FEAT_FACETS, subject);
+const actions = (subject: ContentEntry): Record<string, ReadonlyArray<string>> => valuesOf(ACTION_FACETS, subject);
+
+const slugs = (entries: ReadonlyArray<ContentEntry>): ReadonlyArray<string> =>
+  entries.map((each) => slugName(each.slug));
 
 const suddenCharge = feat('sudden-charge', { category: 'class', action: { cost: 'two' } }, ['fighter', 'flourish']);
 const assurance = feat('assurance', { category: 'skill', skills: ['skill:athletics'] }, ['general', 'skill']);
 const additionalLore = feat('additional-lore', { category: 'skill' }, ['general', 'skill']);
 const toughness = feat('toughness', { category: 'general' }, ['general']);
+
 const battleMedicine = feat(
   'battle-medicine',
   { category: 'skill', action: { cost: 'one', skills: ['skill:medicine'] } },
   ['general', 'healing', 'manipulate', 'skill'],
 );
+
 const fighterDedication = feat(
   'fighter-dedication',
   { category: 'class', archetype: idOf('archetype:fighter-archetype') },
   ['archetype', 'dedication', 'multiclass'],
 );
+
 const unplacedArchetypeFeat = feat('basic-maneuver', { category: 'class' }, ['archetype']);
+
 /** Skills on the feat and on its action, overlapping. */
 const shieldPush = feat(
   'shield-push',
@@ -88,6 +100,7 @@ const elementalBlast = action('elemental-blast', { cost: 'one', upTo: 2 }, ['att
 const avoidNotice = action('avoid-notice', {}, ['exploration']);
 const earnIncome = action('earn-income', { skills: ['skill:crafting', 'skill:lore:sailing'] }, ['downtime', 'skill']);
 const treatDisease = action('treat-disease', {}, ['downtime', 'manipulate', 'skill']);
+
 const fireball = entry({
   kind: 'spell',
   slug: 'spell:fireball',
@@ -186,5 +199,38 @@ describe('a mixed list', () => {
     const kept = slugs(filterEntries(list, facets, filterFromQuery({ 'f.mode': 'encounter' }, facets)));
 
     expect(kept).toStrictEqual(['climb', 'aid', 'elemental-blast']);
+  });
+});
+
+describe('prerequisites met facet', () => {
+  const statuses = new Map<string, PrerequisiteValue>([
+    ['feat:sudden-charge', 'met'],
+    ['feat:assurance', 'unknown'],
+    ['feat:toughness', 'unmet'],
+  ]);
+
+  const facet = prerequisitesMetFacet((subject) => statuses.get(subject.slug) ?? 'unmet');
+  const withStatus = [...FEAT_FACETS, facet];
+  const candidates = [suddenCharge, assurance, toughness, climb];
+
+  test('a feat has the status the character gives it, and a non-feat has none', () => {
+    expect(candidates.map((each) => facetValues(each, facet).map(String))).toStrictEqual([
+      ['met'],
+      ['unknown'],
+      ['unmet'],
+      [],
+    ]);
+  });
+
+  test('picking met and unknown keeps both, and leaves out unmet', () => {
+    const state = filterFromQuery({ 'f.prerequisites-met': 'met,unknown' }, withStatus);
+
+    expect(slugs(filterEntries(candidates, withStatus, state))).toStrictEqual(['sudden-charge', 'assurance']);
+  });
+
+  test('excluding unmet reads the same way', () => {
+    const state = filterFromQuery({ 'f.prerequisites-met': '!unmet' }, withStatus);
+
+    expect(slugs(filterEntries(candidates, withStatus, state))).toStrictEqual(['sudden-charge', 'assurance', 'climb']);
   });
 });

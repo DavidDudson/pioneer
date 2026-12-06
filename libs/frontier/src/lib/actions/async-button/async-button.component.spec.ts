@@ -18,6 +18,7 @@ interface Deferred {
 
 function deferred(): Deferred {
   const { promise, resolve, reject } = Promise.withResolvers<undefined>();
+
   return {
     promise,
     resolve: () => {
@@ -27,24 +28,26 @@ function deferred(): Deferred {
   };
 }
 
-async function render(action: () => Promise<unknown>): Promise<ComponentFixture<AsyncButton>> {
+async function render(action: () => Promise<undefined>): Promise<ComponentFixture<AsyncButton<undefined>>> {
   TestBed.configureTestingModule({
     providers: [provideTanStackQuery(new QueryClient()), ...provideFrontierI18nTesting()],
   });
-  const fixture = TestBed.createComponent(AsyncButton);
+  const fixture = TestBed.createComponent<AsyncButton<undefined>>(AsyncButton);
   fixture.componentRef.setInput('action', action);
-  fixture.componentRef.setInput('describeError', (failure: unknown) =>
-    failure instanceof Error ? failure.message : 'Failed',
-  );
+  fixture.componentRef.setInput('describeError', (failure: Error) => failure.message);
   TestBed.tick();
+
   return fixture;
 }
 
-function button(fixture: ComponentFixture<AsyncButton>): HTMLButtonElement {
+function button(fixture: ComponentFixture<AsyncButton<undefined>>): HTMLButtonElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const element = (fixture.nativeElement as HTMLElement).querySelector('button');
+
   if (element === null) {
     throw new Error('AsyncButton rendered no button');
   }
+
   return element;
 }
 
@@ -70,7 +73,7 @@ describe(AsyncButton, () => {
     button(fixture).click();
     await settle();
     expect(button(fixture).getAttribute('aria-busy')).toBe('true');
-    expect((fixture.nativeElement as HTMLElement).querySelector('fr-spinner')).not.toBeNull();
+    expect(button(fixture).dataset['status']).toBe('pending');
 
     button(fixture).click();
     await settle();
@@ -84,33 +87,39 @@ describe(AsyncButton, () => {
 
     button(fixture).click();
     await settle();
-    expect((fixture.nativeElement as HTMLElement).querySelector('[role="status"] fr-icon')).not.toBeNull();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role="status"]')).not.toBeNull();
 
     await settle(SUCCESS_FLASH);
     // The reset is published on TanStack's notify timer, queued after the flash timer.
     await settle(RESET_NOTIFY_MS);
-    expect((fixture.nativeElement as HTMLElement).querySelector('[role="status"] fr-icon')).toBeNull();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role="status"]')).toBeNull();
     expect(button(fixture).getAttribute('aria-busy')).toBeNull();
   });
 
   it('shows a failure inline, linked to the button, until the next press', async () => {
     const attempts = [deferred(), deferred()];
     let call = 0;
+
     const fixture = await render(async () => {
       const attempt = attempts[call];
       call += 1;
+
       return attempt?.promise;
     });
 
     button(fixture).click();
     attempts[0]?.reject(new Error('Server said no'));
     await settle();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     const message = (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]');
     expect(message?.textContent).toContain('Server said no');
     expect(button(fixture).getAttribute('aria-describedby')).toBe(message?.id);
 
     button(fixture).click();
     await settle();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')).toBeNull();
     attempts[1]?.resolve();
     await settle();
@@ -120,6 +129,7 @@ describe(AsyncButton, () => {
     const fixture = await render(async () => {
       throw new Error('Server said no');
     });
+
     fixture.componentRef.setInput('describedBy', 'why');
     TestBed.tick();
     expect(button(fixture).getAttribute('aria-describedby')).toBe('why');

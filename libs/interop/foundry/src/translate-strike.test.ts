@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
@@ -30,7 +31,9 @@ describe('Strike from Foundry', () => {
     const { rules, untranslated } = translated(JAWS);
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.Strike,
         slug: 'jaws',

@@ -15,6 +15,7 @@ const SLUGS = ['bard', 'cleric', 'witch', 'wizard'] as const;
 const TRADITIONS = ['arcane', 'divine', 'occult', 'primal'] as const;
 const RANKS = ['trained', 'expert', 'master', 'legendary'] as const;
 const ELEMENTS_MAX = 12;
+
 /** Holds from 5th level, so fails for the 1st-level character these properties use. */
 const AT_FIFTH = [{ gte: ['self:level', 5] }];
 const facts = new PredicateFacts([RollOption.parse('self:level:1')], CORE_NAMESPACES);
@@ -37,12 +38,14 @@ const placed: Arbitrary<Placed> = record({
   gated: boolean(),
 });
 
-function rulesOf(elements: readonly Placed[]): RuleInPlay[] {
+function rulesOf(elements: ReadonlyArray<Placed>): Array<RuleInPlay> {
   return elements.map(({ entry, slug, tradition, rank, gated }, rule) => {
     const predicate = gated ? { predicate: AT_FIFTH } : {};
+
     const element = entry
       ? { key: 'SpellcastingEntry', slug, tradition, attribute: 'int', preparation: 'prepared', ...predicate }
       : { key: 'Proficiency', selector: 'spellcasting', rank, ...predicate };
+
     return inPlay(element, 'feature', { rule });
   });
 }
@@ -52,7 +55,7 @@ const RANK_MAX = 10;
 const VALUE_MAX = 5;
 
 /** An ungated entry of each slug. */
-const ENTRIES: readonly RuleInPlay[] = rulesOf(
+const ENTRIES: ReadonlyArray<RuleInPlay> = rulesOf(
   SLUGS.map((slug): Placed => ({ entry: true, slug, tradition: 'arcane', rank: 'trained', gated: false })),
 );
 
@@ -73,10 +76,11 @@ const placedSlots: Arbitrary<PlacedSlots> = record({
   gated: boolean(),
 });
 
-function slotRulesOf(elements: readonly PlacedSlots[]): RuleInPlay[] {
+function slotRulesOf(elements: ReadonlyArray<PlacedSlots>): Array<RuleInPlay> {
   return elements.map(({ entry, rank, value, pool, gated }, rule) => {
     const inPool = pool === undefined ? {} : { pool };
     const predicate = gated ? { predicate: AT_FIFTH } : {};
+
     return inPlay({ key: 'SpellSlots', entry, rank, value, ...inPool, ...predicate }, 'feature', { rule });
   });
 }
@@ -84,7 +88,7 @@ function slotRulesOf(elements: readonly PlacedSlots[]): RuleInPlay[] {
 /** Slots as the model writes them: cantrips when there are any, then counts by rank. */
 interface Modelled {
   readonly cantrips?: number;
-  readonly ranks: readonly { readonly rank: number; readonly count: number }[];
+  readonly ranks: ReadonlyArray<{ readonly rank: number; readonly count: number }>;
 }
 
 function slotsWith(cantrips: number | undefined, ranks: Modelled['ranks']): Modelled {
@@ -98,24 +102,31 @@ const OWN = '';
  * What an entry's ungated elements should give, worked out plainly: `highest` is the highest fixed own rank below
  * 10th, or nothing without one; counts add up per pool and rank.
  */
-function modelSlots(live: readonly PlacedSlots[]): Map<string, Modelled> {
-  const fixedOwn = live.flatMap(({ pool, rank }) => (pool === undefined && typeof rank === 'number' ? [rank] : []));
+function modelSlots(live: ReadonlyArray<PlacedSlots>): Map<string, Modelled> {
+  const fixedOwn = live.flatMap(({ pool, rank }) =>
+    pool === undefined && rank !== 'cantrip' && rank !== 'highest' ? [rank] : [],
+  );
+
   const belowTenth = fixedOwn.filter((rank) => rank < RANK_MAX);
   const highest = belowTenth.length === 0 ? undefined : Math.max(...belowTenth);
   const tallies = new Map<string, Map<number | 'cantrip', number>>();
+
   for (const { pool, rank, value } of live) {
     const resolved = rank === 'highest' ? highest : rank;
+
     if (resolved !== undefined) {
       const tally = tallies.get(pool ?? OWN) ?? new Map<number | 'cantrip', number>();
       tally.set(resolved, (tally.get(resolved) ?? 0) + value);
       tallies.set(pool ?? OWN, tally);
     }
   }
+
   return new Map(
     [...tallies].map(([pool, tally]): [string, Modelled] => {
       const ranks = [...tally]
         .flatMap(([rank, count]) => (rank === 'cantrip' ? [] : [{ rank, count }]))
         .toSorted((left, right) => left.rank - right.rank);
+
       return [pool, slotsWith(tally.get('cantrip'), ranks)];
     }),
   );
@@ -126,14 +137,16 @@ describe('spellcastingInPlay (properties)', () => {
     assert(
       property(array(placed, { maxLength: ELEMENTS_MAX }), (elements) => {
         const live = elements.filter(({ entry, gated }) => entry && !gated);
-        const expected = [...new Set(live.map(({ slug }) => slug))].toSorted().map((slug): string[] => {
+
+        const expected = [...new Set(live.map(({ slug }) => slug))].toSorted().map((slug): Array<string> => {
           const first = live.find((each) => each.slug === slug);
+
           return [slug, String(first?.tradition)];
         });
 
         const entries = spellcastingInPlay({ rules: rulesOf(elements), facts });
 
-        expect(entries.map(({ slug, tradition }): string[] => [slug, tradition])).toEqual(expected);
+        expect(entries.map(({ slug, tradition }): Array<string> => [slug, tradition])).toEqual(expected);
       }),
     );
   });
@@ -158,7 +171,7 @@ describe('spellcastingInPlay (properties)', () => {
           const expected = modelSlots(placedList.filter((each) => each.entry === slug && !each.gated));
 
           expect<Modelled>(slots).toEqual(expected.get(OWN) ?? { ranks: [] });
-          expect<[string, Modelled][]>(
+          expect<Array<[string, Modelled]>>(
             pools.map(({ pool, cantrips, ranks }) => [pool, slotsWith(cantrips, ranks)]),
           ).toEqual(
             [...expected].filter(([pool]) => pool !== OWN).toSorted(([left], [right]) => (left < right ? -1 : 1)),

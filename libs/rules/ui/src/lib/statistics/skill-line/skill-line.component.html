@@ -1,0 +1,39 @@
+<fr-stack direction="horizontal" justify="between" align="center" gap="xs">
+  @if (panel(); as link) {
+    <fr-link [to]="link.to" [queryParams]="link.queryParams">{{ name() }}</fr-link>
+  } @else {
+    <fr-text>{{ name() }}</fr-text>
+  }
+  <fr-stack direction="horizontal" gap="xs" align="center">
+    <pio-proficiency-badge [rank]="rank()" [sources]="rankSources()" [note]="rankNote()" />
+    @if (!rollable()) {
+      <fr-hover-card>
+        <fr-button [variant]="inline">
+          <pio-statistic-total
+            [total]="total()"
+            [computed]="computed()"
+            [adjusted]="adjusted()"
+            [fromForm]="fromForm()"
+          />
+        </fr-button>
+        <ng-template frHoverCardContent>
+          <pio-breakdown
+            [statistic]="statistic()"
+            [kind]="kind()"
+            [entryNames]="entryNames()"
+            [originNames]="originNames()"
+          />
+        </ng-template>
+      </fr-hover-card>
+    } @else {
+      <pio-statistic-roll
+        [name]="name()"
+        [kind]="kind()"
+        [statistic]="statistic()"
+        [flat]="flat()"
+        [entryNames]="entryNames()"
+        [originNames]="originNames()"
+      />
+    }
+  </fr-stack>
+</fr-stack>

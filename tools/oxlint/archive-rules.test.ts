@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
 import { archivableDeleteTarget } from './archive-rules.ts';
+import type { DeleteCallNode } from './archive-rules.ts';
 
 const TABLES: ReadonlySet<string> = new Set(['characters']);
 
-function call(method: string, table: string): unknown {
+function call(method: string, table: string): DeleteCallNode {
   return {
-    type: 'CallExpression',
     callee: { type: 'MemberExpression', property: { name: method } },
     arguments: [{ type: 'Identifier', name: table }],
   };
@@ -26,11 +26,11 @@ describe('archivableDeleteTarget', () => {
   });
 
   test('ignores a delete whose argument is not a plain table name', () => {
-    const map = {
-      type: 'CallExpression',
+    const map: DeleteCallNode = {
       callee: { type: 'MemberExpression', property: { name: 'delete' } },
       arguments: [{ type: 'Literal' }],
     };
+
     expect(archivableDeleteTarget(map, TABLES)).toBeUndefined();
   });
 });

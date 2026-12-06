@@ -12,20 +12,36 @@ import type { Mock } from 'vitest';
 import { AccountPreferences } from './account-preferences';
 import { SessionStore } from './session-store';
 
-const amiri = {
+/** The `/api/me` body of a signed-in user. */
+interface MeBody {
+  readonly id: string;
+  readonly displayName: string;
+  readonly emailVerified: boolean;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/** The `/api/me/preferences` body. */
+interface PreferencesBody {
+  readonly distanceUnit: string;
+}
+
+const amiri: MeBody = {
   id: '8f6d2c1a-0b3e-4f5a-9c7d-1e2f3a4b5c6d',
   displayName: 'Amiri',
   emailVerified: false,
   createdAt: '2026-10-09T08:00:00.000Z',
   updatedAt: '2026-10-09T08:00:00.000Z',
 };
+
 const unauthorized = {
   type: 'unauthorized',
   title: 'Unauthorized',
   status: 401,
   message: { key: 'problem.unauthorized' },
 };
-const metresOnly = { distanceUnit: 'metres' };
+
+const metresOnly: PreferencesBody = { distanceUnit: 'metres' };
 
 interface Harness {
   readonly preferences: AccountPreferences;
@@ -46,13 +62,15 @@ function setup(): Harness {
       { provide: LocalePreferences, useValue: { adopt, reset } },
     ],
   });
+
   return { preferences: TestBed.inject(AccountPreferences), http: TestBed.inject(HttpTestingController), adopt, reset };
 }
 
 /** Answers `/api/me`, then waits for the preferences request. */
-async function signedInAs(http: HttpTestingController, user: object | undefined): Promise<void> {
+async function signedInAs(http: HttpTestingController, user: MeBody | undefined): Promise<void> {
   await vi.waitFor(() => {
     const me = http.expectOne('/api/me');
+
     if (user === undefined) {
       me.flush(unauthorized, { status: 401, statusText: 'Unauthorized' });
     } else {
@@ -62,7 +80,11 @@ async function signedInAs(http: HttpTestingController, user: object | undefined)
 }
 
 /** Loads preferences for a signed-in user, answering with `answer`. */
-async function loadedAs(preferences: AccountPreferences, http: HttpTestingController, answer: object): Promise<void> {
+async function loadedAs(
+  preferences: AccountPreferences,
+  http: HttpTestingController,
+  answer: PreferencesBody,
+): Promise<void> {
   const loading = preferences.load();
   await signedInAs(http, amiri);
   await vi.waitFor(() => {
@@ -130,6 +152,7 @@ describe(AccountPreferences, () => {
   it('puts what the account saved back when it cannot save a change', async () => {
     const { preferences, http, adopt } = setup();
     await loadedAs(preferences, http, metresOnly);
+
     const answering = vi.waitFor(() => {
       http
         .expectOne({ method: 'PATCH', url: '/api/me/preferences' })
@@ -194,6 +217,7 @@ describe(AccountPreferences, () => {
     const { preferences, http, adopt, reset } = setup();
     await loadedAs(preferences, http, metresOnly);
     let adopted = 0;
+
     const answering = (async (): Promise<void> => {
       const request = await vi.waitFor(() => http.expectOne({ method: 'PATCH', url: '/api/me/preferences' }));
       await TestBed.inject(SessionStore).signedOut();
@@ -229,7 +253,7 @@ describe(AccountPreferences, () => {
 
   it('lets a locale switch under way finish before signing out resets it', async () => {
     const { preferences, http, adopt, reset } = setup();
-    const order: string[] = [];
+    const order: Array<string> = [];
     const { promise: switched, resolve: finishSwitch } = Promise.withResolvers<undefined>();
     adopt.mockImplementationOnce(async () => {
       await switched;

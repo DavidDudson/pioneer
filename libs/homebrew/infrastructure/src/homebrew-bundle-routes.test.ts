@@ -36,25 +36,33 @@ async function appWith(): Promise<Fixture> {
   const pack = new HomebrewPackBuilder().slug('table-rules').ownedBy(amiri).visibleTo(PackVisibility.Campaign).build();
   const packs = new InMemoryHomebrewPackRepository();
   await packs.insert(pack);
+
   const service = new HomebrewBundleService({
     directory: new InMemoryPackDirectory(packs),
     access: new PackAccessPolicy(new InMemoryPackEnablementDirectory().enable(pack.id, 'The Table', [ezren])),
     bundles: new InMemoryPackBundleSource([pack]),
   });
+
   const api = new Elysia().use(problemHandler).use(homebrewBundleRoutes(service, new FakeAuthenticator()));
+
   return { api, pack };
 }
 
-function post(as: UserId | undefined, packs: readonly string[]): Request {
+function post(as: UserId | undefined, packs: ReadonlyArray<string>): Request {
+  const headers = new Headers(as === undefined ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
   return new Request('http://localhost/content/homebrew/manifest', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', ...(as === undefined ? {} : actingAs(as)) },
+    headers,
     body: JSON.stringify({ packs }),
   });
 }
 
 function get(as: UserId | undefined, path: string): Request {
-  return new Request(`http://localhost${path}`, { headers: as === undefined ? {} : actingAs(as) });
+  const headers = new Headers(as === undefined ? undefined : actingAs(as));
+
+  return new Request(`http://localhost${path}`, { headers });
 }
 
 describe('homebrew bundle routes', () => {

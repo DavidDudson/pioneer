@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=390"
       }
     ],
     "description": [
@@ -70,7 +72,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=391"
       }
     ],
     "description": [
@@ -121,7 +125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 96,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=392"
       }
     ],
     "description": [
@@ -180,7 +186,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 89,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=387"
       }
     ],
     "description": [
@@ -214,7 +222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=388"
       }
     ],
     "description": [
@@ -248,7 +258,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=393"
       }
     ],
     "description": [
@@ -294,7 +306,8 @@
     },
     "data": {
       "dedication": "432f6751-95ab-55b0-976d-69bc495a52e4"
-    }
+    },
+    "supersedes": ["6df49d91-16f3-58b2-95b6-6c4d0584dd74"]
   },
   {
     "id": "ec353963-b82e-51a0-8714-f0fa03b87e6c",
@@ -307,7 +320,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=394"
       }
     ],
     "description": [
@@ -375,7 +390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=389"
       }
     ],
     "description": [
@@ -409,7 +426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=395"
       }
     ],
     "description": [
@@ -478,7 +497,13 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.4MVsdQXhDEGEO023"
     },
     "data": {
-      "dedication": "ca0cff8f-6517-588b-b4ab-a5f65a73eb73"
+      "dedication": "ca0cff8f-6517-588b-b4ab-a5f65a73eb73",
+      "additionalFeats": [
+        {
+          "feat": "cba72acf-f723-52e0-8ed7-71f0c4a0a9ae",
+          "level": 14
+        }
+      ]
     }
   },
   {
@@ -492,7 +517,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 106,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=396"
       }
     ],
     "description": [

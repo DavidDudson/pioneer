@@ -8,17 +8,23 @@
  * Inside frontier each native element that carries behaviour or semantics
  * has exactly one owning primitive: only `fr-button` renders `<button>`, only
  * the text controls render `<input>`, and so on. Everything else composes
- * those primitives (`<svg>` only in `fr-icon`, which draws Lucide icons).
+ * those primitives (`<svg>` only in `fr-icon`, which draws Lucide icons, and in `fr-character-avatar`, whose health arc is a path).
  * Structural elements (`div`, `span`, landmarks) stay free inside frontier.
  * Any other element must be in the map: one frontier has never classified
  * fails, so a new semantic element gets an owner before it ships.
  */
 import type { Rule } from 'eslint';
+import * as z from 'zod';
+
+import { Start } from './template-nodes.ts';
+import type { VisitedNode } from './template-nodes.ts';
 
 const FRONTIER = /(?:^|\/)libs\/frontier\/src\/lib\//u;
 const ALLOWED_OUTSIDE = /^(?:fr-|pio-)|^(?:ng-container|ng-template|ng-content|router-outlet)$/u;
+
 /** Angular names foreign elements `:svg:svg`, `:svg:path`: the outermost is classified by its namespace, its subtree comes with it. */
 const NAMESPACED = /^:(?<namespace>[a-z]+):/u;
+
 /** Free inside frontier: its own components, Angular's structural elements, and elements with no semantics of their own. */
 const STRUCTURAL =
   /^fr-|^(?:ng-container|ng-template|ng-content|div|span|header|footer|nav|main|section|article|aside)$/u;
@@ -28,7 +34,7 @@ const STRUCTURAL =
  * nobody yet (add a primitive first). Covers every element in the HTML
  * content model that carries semantics or behaviour.
  */
-const OWNERS: ReadonlyMap<string, readonly string[]> = new Map([
+const OWNERS: ReadonlyMap<string, ReadonlyArray<string>> = new Map([
   // Sections and headings
   ['h1', ['text/heading/']],
   ['h2', ['text/heading/']],
@@ -92,7 +98,7 @@ const OWNERS: ReadonlyMap<string, readonly string[]> = new Map([
   ['track', []],
   ['map', []],
   ['area', []],
-  ['svg', ['icon/']],
+  ['svg', ['icon/', 'media/character-avatar/']],
   ['math', []],
   ['canvas', []],
   ['tanstack-chart', ['data/chart/']],
@@ -108,22 +114,10 @@ const OWNERS: ReadonlyMap<string, readonly string[]> = new Map([
   ['th', ['data/table/']],
   ['td', ['data/table/']],
   // Forms
-  ['form', ['forms/form/', 'forms/async-form/']],
+  ['form', ['forms/async-form/']],
   ['label', ['forms/field/label/']],
-  [
-    'input',
-    [
-      'controls/text-input/',
-      'controls/number-input/',
-      'controls/optional-number-input/',
-      'controls/date-input/',
-      'controls/search-input/',
-      'actions/file-button/',
-      'controls/combobox/',
-      'controls/picker/',
-    ],
-  ],
-  ['button', ['actions/button/', 'controls/select/', 'controls/picker/']],
+  ['input', ['controls/input/', 'actions/file-button/', 'controls/combobox/', 'controls/picker/']],
+  ['button', ['actions/button/', 'actions/tab/', 'controls/select/', 'controls/picker/', 'data/table/header-menu/']],
   ['textarea', ['controls/text-area/']],
   ['datalist', []],
   ['optgroup', []],
@@ -131,13 +125,13 @@ const OWNERS: ReadonlyMap<string, readonly string[]> = new Map([
   ['output', []],
   ['progress', []],
   ['meter', ['feedback/meter/']],
-  ['fieldset', []],
-  ['legend', []],
+  ['fieldset', ['forms/field-set/']],
+  ['legend', ['forms/field-set/']],
   // Interactive
   ['details', ['layout/disclosure/']],
   ['summary', ['layout/disclosure/']],
-  // The one modal (ADR-0065): `fr-drawer` on narrow screens.
-  ['dialog', ['layout/drawer/']],
+  // The modals: `fr-drawer` on narrow screens (ADR-0065) and `fr-modal`.
+  ['dialog', ['layout/drawer/', 'layout/modal/']],
 ]);
 
 /** Elements no primitive may ever render → why, and what to use instead. */
@@ -154,10 +148,9 @@ const BANNED: ReadonlyMap<string, string> = new Map([
   ['dd', '`fr-description-item` renders its value as `role="definition"`'],
 ]);
 
-interface ElementNode {
-  readonly name?: unknown;
-  readonly startSourceSpan?: { readonly start: { readonly offset: number } };
-}
+const ElementNode = z.looseObject({ name: z.string(), startSourceSpan: Start });
+
+const ElementName = z.looseObject({ name: z.string() });
 
 interface Violation {
   readonly messageId: 'outside' | 'app' | 'owned' | 'unowned' | 'banned' | 'unknown';
@@ -169,17 +162,23 @@ function frontierViolation(name: string, local: string): Violation | undefined {
   if (STRUCTURAL.test(name)) {
     return undefined;
   }
+
   const reason = BANNED.get(name);
+
   if (reason !== undefined) {
     return { messageId: 'banned', data: { name, reason } };
   }
+
   const owners = OWNERS.get(name);
+
   if (owners === undefined) {
     return { messageId: 'unknown', data: { name } };
   }
+
   if (owners.some((owner) => local.startsWith(owner))) {
     return undefined;
   }
+
   return owners.length === 0
     ? { messageId: 'unowned', data: { name } }
     : { messageId: 'owned', data: { name, owners: owners.map((owner) => `frontier/${owner}`).join(', ') } };
@@ -190,9 +189,11 @@ function violation(name: string, local: string | undefined): Violation | undefin
   if (local === undefined) {
     return ALLOWED_OUTSIDE.test(name) ? undefined : { messageId: 'outside', data: { name } };
   }
+
   if (!STRUCTURAL.test(name) && ALLOWED_OUTSIDE.test(name)) {
     return { messageId: 'app', data: { name } };
   }
+
   return frontierViolation(name, local);
 }
 
@@ -213,27 +214,35 @@ export const noNativeElements: Rule.RuleModule = {
   },
   create(context) {
     const frontierPath = FRONTIER.exec(context.filename);
+
     const local =
       frontierPath === null ? undefined : context.filename.slice(frontierPath.index + frontierPath[0].length);
+
     // Foreign elements currently open: inside one, the outermost has already been classified.
     let foreignDepth = 0;
+
     return {
-      Element(node: unknown): void {
-        const { name: rawName, startSourceSpan } = node as ElementNode;
-        if (typeof rawName !== 'string' || startSourceSpan === undefined) {
+      Element(node: VisitedNode): void {
+        const element = ElementNode.safeParse(node);
+
+        if (!element.success) {
           return;
         }
+
+        const { name: rawName, startSourceSpan } = element.data;
+
         const namespace = NAMESPACED.exec(rawName)?.groups?.['namespace'];
         const nested = namespace !== undefined && foreignDepth > 0;
         foreignDepth += namespace === undefined ? 0 : 1;
         const found = nested ? undefined : violation(namespace ?? rawName, local);
+
         if (found !== undefined) {
           context.report({ loc: context.sourceCode.getLocFromIndex(startSourceSpan.start.offset), ...found });
         }
       },
-      'Element:exit'(node: unknown): void {
-        const { name: rawName } = node as ElementNode;
-        foreignDepth -= typeof rawName === 'string' && NAMESPACED.test(rawName) ? 1 : 0;
+      'Element:exit'(node: VisitedNode): void {
+        const element = ElementName.safeParse(node);
+        foreignDepth -= element.success && NAMESPACED.test(element.data.name) ? 1 : 0;
       },
     };
   },

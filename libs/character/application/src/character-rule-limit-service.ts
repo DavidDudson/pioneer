@@ -4,8 +4,8 @@ import {
   LIMIT_CEILINGS,
   PackAuthority,
   RULE_LIMIT_FIELDS,
-  RuleLimitSettingValue,
   RuleLimitOverridesSchema,
+  RuleLimitSettingValue,
   RuleLimitSource,
   sourceOf,
   withOverrides,
@@ -13,7 +13,6 @@ import {
 import type {
   Character,
   CharacterId,
-  CharacterItemApprovals,
   CharacterRuleLimitSettings,
   RuleLimitField,
   RuleLimitOverrides,
@@ -69,17 +68,8 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
   public override async of(character: Character): Promise<RuleLimits> {
     const campaign = await this.#campaigns.of(character.id);
     const [variant, set] = await Promise.all([this.#variantLimits.of(character), this.#setBy(character.id, campaign)]);
-    return withOverrides({ ...variant, ...set });
-  }
 
-  /**
-   * The rule-breaking lines the character's campaign approved; none outside a campaign, whose warnings stay (ADR-0064).
-   * Not the owner: 404.
-   */
-  public async itemApprovals(actor: UserId, id: CharacterId): Promise<CharacterItemApprovals> {
-    await this.#owned(actor, id);
-    const campaign = await this.#campaigns.of(id);
-    return { approvals: campaign?.approvals ?? [] };
+    return withOverrides({ ...variant, ...set });
   }
 
   /** The character's limits, and who decides them. Not the owner: 404. */
@@ -99,11 +89,13 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
   ): Promise<CharacterRuleLimitSettings> {
     const character = await this.#owned(actor, id);
     await this.#refuseIfCampaignDecides(id);
+
     if (value > LIMIT_CEILINGS[limit]) {
       throw new ValidationError([
         { path: ['value'], message: message(CharacterRuleLimitMessage.Ceiling, { maximum: LIMIT_CEILINGS[limit] }) },
       ]);
     }
+
     await this.#limits.set(actor, id, {
       id: CharacterRuleLimitId.parse(newId()),
       limit,
@@ -111,6 +103,7 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
       setBy: actor,
       setAt: this.#clock.now(),
     });
+
     return this.#view(character);
   }
 
@@ -119,20 +112,24 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
     const character = await this.#owned(actor, id);
     await this.#refuseIfCampaignDecides(id);
     await this.#limits.reset(actor, id, limit);
+
     return this.#view(character);
   }
 
   /** One of the actor's characters. Another user's is a 404, the same as a missing one (ADR-0007). */
   async #owned(actor: UserId, id: CharacterId): Promise<Character> {
     const character = await this.#characters.findById(id);
+
     if (character === undefined || !mayAccessCharacter(actor, character)) {
       throw new NotFoundError('Character', id);
     }
+
     return character;
   }
 
   async #refuseIfCampaignDecides(id: CharacterId): Promise<void> {
     const campaign = await this.#campaigns.of(id);
+
     if (campaign !== undefined) {
       throw new ConflictError(
         `Character ${id} is held to the table limits of its campaign`,
@@ -146,7 +143,9 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
     if (campaign !== undefined) {
       return campaign.limits ?? {};
     }
+
     const rows = await this.#limits.listForCharacter(id);
+
     return RuleLimitOverridesSchema.parse(Object.fromEntries(rows.map((row) => [row.limit, row.value])));
   }
 
@@ -156,9 +155,9 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
     const [variant, set] = await Promise.all([this.#variantLimits.of(character), this.#setBy(character.id, campaign)]);
     const inForce = withOverrides({ ...variant, ...set });
     const setter = manageable ? RuleLimitSource.Character : RuleLimitSource.Campaign;
-    return {
+
+    const result = {
       decidedBy: manageable ? PackAuthority.Character : PackAuthority.Campaign,
-      ...(campaign === undefined ? {} : { campaign: campaign.name }),
       manageable,
       limits: RULE_LIMIT_FIELDS.map((limit) => ({
         limit,
@@ -169,5 +168,11 @@ export class CharacterRuleLimitService extends EffectiveRuleLimits {
         source: sourceOf(limit, { set, variant, setter }),
       })),
     };
+
+    if (campaign !== undefined) {
+      Object.assign(result, { campaign: campaign.name });
+    }
+
+    return result;
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { anything, assert, property, string, webUrl } from 'fast-check';
+import { assert, property, string, webUrl } from 'fast-check';
 
 import { HOME_PATH, ReturnPath, returnPathOr } from './return-path';
 
@@ -10,6 +10,10 @@ describe('returnPathOr', () => {
     expect(returnPathOr('/')).toBe(HOME_PATH);
   });
 
+  test.each(['/!', '/a[0]', '/~user', '/a?x=[1]'])('keeps %p, whose edge characters are valid', (requested) => {
+    expect(returnPathOr(requested)).toBe(ReturnPath.parse(requested));
+  });
+
   test.each([
     'https://evil.example/',
     '//evil.example',
@@ -17,24 +21,24 @@ describe('returnPathOr', () => {
     'characters',
     '/characters\n',
     '/cha racters',
+    '/a\u007F',
+    '/é',
     '',
   ])('falls back home for %p', (requested) => {
     expect(returnPathOr(requested)).toBe(HOME_PATH);
   });
 
-  test('falls back home for anything that is not a string', () => {
-    assert(
-      property(
-        anything().filter((value) => typeof value !== 'string'),
-        (value) => returnPathOr(value) === HOME_PATH,
-      ),
-    );
+  test('falls back home when no path was requested', () => {
+    // oxlint-disable-next-line unicorn/no-null -- URLSearchParams.get returns null for a missing parameter, so the function takes it
+    expect(returnPathOr(null)).toBe(HOME_PATH);
+    expect(returnPathOr(undefined)).toBe(HOME_PATH);
   });
 
   test('every accepted path stays on this origin', () => {
     assert(
       property(string(), (requested) => {
         const path = returnPathOr(requested);
+
         return new URL(path, 'https://pioneer.example').origin === 'https://pioneer.example';
       }),
     );
@@ -44,6 +48,7 @@ describe('returnPathOr', () => {
     assert(
       property(webUrl({ withQueryParameters: true, withFragments: true }), (url) => {
         const path = returnPathOr(url.replace(/^https?:/u, ''));
+
         return new URL(path, 'https://pioneer.example').origin === 'https://pioneer.example';
       }),
     );

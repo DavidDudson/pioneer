@@ -1,5 +1,8 @@
 import { contentId, ContentKind, EntrySlug, PackId, SenseAcuity } from '@pioneer/rules/sdk';
 
+import { paragraph } from './example-json';
+import type { JsonObject } from './example-json';
+
 const PLAYER_CORE = PackId.parse('player-core');
 const GM_CORE = PackId.parse('gm-core');
 
@@ -7,11 +10,10 @@ const GM_CORE = PackId.parse('gm-core');
 const playerCorePage = { kind: 'book', book: 'player-core', page: 1 };
 const gmCorePage = { kind: 'book', book: 'gm-core', page: 1 };
 
-const paragraph = (text: string): unknown => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 const playerCoreId = (slug: string): string => contentId(PLAYER_CORE, EntrySlug.parse(slug));
 
 /** The envelope fields every Player Core example shares. */
-function playerCore(slug: string, name: string, description: string): object {
+function playerCore(slug: string, name: string, description: string): JsonObject {
   return {
     id: playerCoreId(slug),
     pack: PLAYER_CORE,
@@ -38,7 +40,20 @@ export const grabbed = {
     { key: 'GrantItem', item: offGuard },
     { key: 'GrantItem', item: immobilized },
   ],
-  data: { valued: false, overrides: [], implies: [offGuard, immobilized], recovery: {} },
+  data: { valued: false, overrides: [], implies: [offGuard, immobilized], recovery: [] },
+};
+
+export const underwater = {
+  ...playerCore('environment:underwater', 'Underwater', 'You are submerged in water deep enough to swim in.'),
+  kind: ContentKind.Environment,
+  rules: [],
+  data: {
+    restrictions: [
+      { id: 'speech', reason: "You can't speak underwater." },
+      { id: 'fire-effects', reason: 'Fire is put out underwater.' },
+    ],
+    consequences: [{ after: { count: 5, unit: 'round' }, applies: playerCoreId('condition:unconscious') }],
+  },
 };
 
 export const aid = {
@@ -69,6 +84,22 @@ export const darkvision = {
   kind: ContentKind.Sense,
   rules: [],
   data: { acuity: SenseAcuity.Precise, unlimitedRange: true },
+};
+
+export const wolf = {
+  ...playerCore('companion-species:wolf', 'Wolf', 'Your companion is a wolf or a similar canine.'),
+  kind: ContentKind.CompanionSpecies,
+  rules: [],
+  data: {
+    block: {
+      size: 'small',
+      attributes: { str: 2, dex: 2, con: 1, int: -4, wis: 1, cha: 0 },
+      ancestryHp: 8,
+      extraSkill: 'survival',
+      speed: 35,
+      attacks: [{ slug: 'jaws', attribute: 'str', damage: { dice: 1, die: 'd8', damageType: 'piercing' } }],
+    },
+  },
 };
 
 export const draconic = {

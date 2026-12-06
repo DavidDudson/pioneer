@@ -3,23 +3,25 @@ import { describe, expect, test } from 'bun:test';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { ranksInPlay } from './ranks-in-play';
 import { inPlay } from './testing';
 
-const proficiency = (selector: string, rank: string, predicate?: readonly unknown[]): object => ({
-  key: 'Proficiency',
-  selector,
-  rank,
-  ...(predicate === undefined ? {} : { predicate }),
-});
+const proficiency = (selector: string, rank: string, predicate?: ReadonlyArray<JsonValue>): RuleJson => {
+  const element = { key: 'Proficiency', selector, rank };
 
-function ranksOf(elements: readonly object[], options: readonly string[] = []): Record<string, string> {
+  return predicate === undefined ? element : { ...element, predicate };
+};
+
+function ranksOf(elements: ReadonlyArray<RuleJson>, options: ReadonlyArray<string> = []): Record<string, string> {
   const rules = elements.map((element, rule) => inPlay(element, 'cleric', { rule }));
+
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
+
   return Object.fromEntries(ranksInPlay({ rules, facts }));
 }
 

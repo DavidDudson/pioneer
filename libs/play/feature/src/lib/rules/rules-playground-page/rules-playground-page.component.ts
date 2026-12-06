@@ -1,28 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   Field,
   FieldError,
   FieldHint,
   Heading,
+  injectTranslate,
   Label,
   Page,
   PageBody,
   PageHeader,
-  Select,
   Skeleton,
   Stack,
   Surface,
   TextArea,
   TextInput,
 } from '@pioneer/frontier';
-import type { SelectOption } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
+import type { PickerSort } from '@pioneer/frontier/data';
 import { ContentKind, REGISTERED_KINDS } from '@pioneer/rules/sdk';
 import type { RegisteredKind } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
-import { filter, merge } from 'rxjs';
 
+import { RulesSchema } from '../rules-check';
 import {
   CheckStatus,
   checkTool,
@@ -48,11 +48,14 @@ import type { CoreRules } from '../statistic-sources';
 import type { StatisticProficiency } from '../statistics-check';
 import { TOOL_FIELDS } from '../tool-fields';
 import { ToolResult } from '../tool-result/tool-result.component';
+import { rulesPickerColumns, rulesRowLabel, rulesRowValue, shownRulesRows } from './rules-picker-table';
+import type { RulesPickerRow } from './rules-picker-table';
 
 const JSON_ROWS = 12;
 
 /** Where the statistics tool's definitions are: in place, still loading from a pack, or lost to a failed load. */
 const SourceLoad = { Idle: 'idle', Loading: 'loading', Failed: 'failed' } as const;
+
 type SourceLoad = ValueOf<typeof SourceLoad>;
 
 /**
@@ -73,7 +76,7 @@ type SourceLoad = ValueOf<typeof SourceLoad>;
     Page,
     PageBody,
     PageHeader,
-    Select,
+    Picker,
     Skeleton,
     Stack,
     Surface,
@@ -96,22 +99,46 @@ export class RulesPlaygroundPage {
   readonly #i18n = inject(TranslocoService);
   readonly #loadDefinitions = inject(STATISTIC_DEFINITIONS);
   readonly #loadCoreRules = inject(CORE_RULES);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Ticks when the locale changes or a message scope (`play`) finishes loading. */
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
-  protected readonly schemas = computed((): readonly SelectOption<RulesTool>[] => {
+  readonly #messages = injectTranslate();
+  /** Every schema and tool; the list is short, so the page searches and sorts it. */
+  readonly #schemas = computed((): ReadonlyArray<RulesPickerRow<RulesTool>> => {
     this.#messages();
+    const schemas: ReadonlyArray<string> = Object.values(RulesSchema);
+
     return Object.values(RulesTool).map((tool) => ({
       value: tool,
       label: this.#i18n.translate(RULES_TOOL_KEYS[tool]),
+      group: this.#i18n.translate(schemas.includes(tool) ? 'play.rules.group.schema' : 'play.rules.group.tool'),
     }));
   });
+  protected readonly schemaQuery = signal('');
+  protected readonly schemaSort = signal<PickerSort | undefined>(undefined);
+  protected readonly schemas = computed(() => shownRulesRows(this.#schemas(), this.schemaQuery(), this.schemaSort()));
+  protected readonly schemaColumns = computed(() =>
+    rulesPickerColumns<RulesTool>('play.rules.columns.name', 'play.rules.columns.group'),
+  );
 
   /** Example entries for the content entry mode, one per kind with a schema. */
-  protected readonly entryKinds = computed((): readonly SelectOption<RegisteredKind>[] => {
+  readonly #entryKinds = computed((): ReadonlyArray<RulesPickerRow<RegisteredKind>> => {
     this.#messages();
-    return REGISTERED_KINDS.map((kind) => ({ value: kind, label: this.#i18n.translate(CONTENT_KIND_KEYS[kind]) }));
+
+    return REGISTERED_KINDS.map((kind) => ({
+      value: kind,
+      label: this.#i18n.translate(CONTENT_KIND_KEYS[kind]),
+      group: kind,
+    }));
   });
+  protected readonly entryKindQuery = signal('');
+  protected readonly entryKindSort = signal<PickerSort | undefined>(undefined);
+  protected readonly entryKinds = computed(() =>
+    shownRulesRows(this.#entryKinds(), this.entryKindQuery(), this.entryKindSort()),
+  );
+  protected readonly entryKindColumns = computed(() =>
+    rulesPickerColumns<RegisteredKind>('play.rules.columns.name', 'play.rules.columns.kind'),
+  );
+  protected readonly rowValue = rulesRowValue;
+  protected readonly rowLabel = rulesRowLabel;
 
   /** The kind whose example the content entry mode last loaded. */
   protected readonly entryKind = signal<RegisteredKind>(ContentKind.Ancestry);
@@ -156,6 +183,7 @@ export class RulesPlaygroundPage {
   /** The proficiency rules in force: the pack's table, and the variant while it is on; undefined until loaded. */
   protected readonly proficiency = computed((): StatisticProficiency | undefined => {
     const rules = this.coreRules.hasValue() ? this.coreRules.value() : undefined;
+
     return rules === undefined
       ? undefined
       : { table: rules.table, variant: this.withoutLevel() ? rules.withoutLevel : undefined };
@@ -183,6 +211,7 @@ export class RulesPlaygroundPage {
     if (kind === undefined || kind === this.entryKind()) {
       return;
     }
+
     this.entryKind.set(kind);
     this.text.set(contentEntryExample(kind));
   }
@@ -196,9 +225,11 @@ export class RulesPlaygroundPage {
     if (source === this.statisticSource()) {
       return;
     }
+
     const previous = this.statisticSource();
     const request = this.#startLoading(source);
     const definitions = await this.#loadDefinitions(source).catch(() => undefined);
+
     if (this.#isLatest(request)) {
       this.#land(definitions, previous);
     }
@@ -209,6 +240,7 @@ export class RulesPlaygroundPage {
     this.#statisticRequest += 1;
     this.statisticSource.set(source);
     this.statisticLoad.set(SourceLoad.Loading);
+
     return this.#statisticRequest;
   }
 
@@ -217,8 +249,10 @@ export class RulesPlaygroundPage {
     if (definitions === undefined) {
       this.statisticSource.set(previous);
       this.statisticLoad.set(SourceLoad.Failed);
+
       return;
     }
+
     this.text.set(definitions);
     this.statisticLoad.set(SourceLoad.Idle);
   }
@@ -232,6 +266,7 @@ export class RulesPlaygroundPage {
     if (tool === undefined || tool === this.schema()) {
       return;
     }
+
     this.schema.set(tool);
     this.text.set(rulesExample(tool));
     this.entryKind.set(ContentKind.Ancestry);

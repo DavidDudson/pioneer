@@ -11,28 +11,31 @@ import { RovingOrientation } from './roving-keys';
 interface Rendered {
   readonly fixture: ComponentFixture<RovingFocusHost>;
   readonly group: HTMLElement;
-  readonly buttons: readonly HTMLButtonElement[];
+  readonly buttons: ReadonlyArray<HTMLButtonElement>;
 }
 
-const THREE: readonly RovingFocusHostItem[] = [{ label: 'A' }, { label: 'B' }, { label: 'C' }];
+const THREE: ReadonlyArray<RovingFocusHostItem> = [{ label: 'A' }, { label: 'B' }, { label: 'C' }];
 
 function render(
-  items: readonly RovingFocusHostItem[],
+  items: ReadonlyArray<RovingFocusHostItem>,
   orientation: RovingOrientation = RovingOrientation.Horizontal,
 ): Rendered {
   const fixture = TestBed.createComponent(RovingFocusHost);
   fixture.componentRef.setInput('items', items);
   fixture.componentRef.setInput('orientation', orientation);
   fixture.detectChanges();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = fixture.nativeElement as HTMLElement;
   const group = host.querySelector<HTMLElement>('[role="toolbar"]');
+
   if (group === null) {
     throw new Error('Roving focus host has no group');
   }
+
   return { fixture, group, buttons: [...host.querySelectorAll('button')] };
 }
 
-function tabIndexes(rendered: Rendered): (string | null)[] {
+function tabIndexes(rendered: Rendered): Array<string | null> {
   return rendered.buttons.map((button) => button.getAttribute('tabindex'));
 }
 
@@ -44,6 +47,8 @@ function keydown(key: string, modifiers: KeyboardEventInit = {}): KeyboardEvent 
 function press(rendered: Rendered, key: string, modifiers: KeyboardEventInit = {}): number {
   document.activeElement?.dispatchEvent(keydown(key, modifiers));
   rendered.fixture.detectChanges();
+
+  // SAFETY: the active element is only compared by identity against the rendered buttons, never used as a button; indexOf yields -1 for any other element.
   return rendered.buttons.indexOf(document.activeElement as HTMLButtonElement);
 }
 

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7337"
       }
     ],
     "description": [
@@ -89,7 +91,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7336"
       }
     ],
     "description": [
@@ -174,7 +178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7396"
       }
     ],
     "description": [
@@ -263,6 +269,108 @@
     }
   },
   {
+    "id": "44756a16-d68c-5acf-9233-cdd56f507a07",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:acrobats-calling",
+    "name": "Acrobat's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You feel a need to dance amid dangerous heights and soar across empty divides with nothing but your skill and reflexes to protect you. When you "
+          },
+          {
+            "type": "ref",
+            "id": "6fb6b45a-8b16-55e4-ba53-e23a62359b56"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "1ae0ccf4-979a-5abe-a4cd-c5ecef1e4232"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "11d6f0fd-b182-5043-8a26-973179a93617"
+          },
+          {
+            "type": "text",
+            "text": ", or attempt a "
+          },
+          {
+            "type": "ref",
+            "id": "a76317a3-de3d-58c2-8b3e-5a73b09657be"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on an Acrobatics check while Balancing, Maneuvering in Flight, or Tumbling Through during combat, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " leap without being sure you'll land unharmed, test your reflexes by maneuvering through the spaces of significantly more powerful enemies"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " maneuver around an enemy when tumbling through their space is a viable option, use safety measures to attempt acrobatic stunts"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.1FCu53hOTJrCF2iW"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "5b68290e-4ebc-508b-99df-ba0d9378cf33",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -274,7 +382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7167"
       }
     ],
     "description": [
@@ -324,7 +434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7229"
       }
     ],
     "description": [
@@ -388,7 +500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7332"
       }
     ],
     "description": [
@@ -590,7 +704,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7195"
       }
     ],
     "description": [
@@ -624,7 +740,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7214"
       }
     ],
     "description": [
@@ -718,7 +836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7203"
       }
     ],
     "description": [
@@ -795,7 +915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7209"
       }
     ],
     "description": [
@@ -1022,7 +1144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7219"
       }
     ],
     "description": [
@@ -1092,7 +1216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7222"
       }
     ],
     "description": [
@@ -1155,7 +1281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7304"
       }
     ],
     "description": [
@@ -1224,7 +1352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7141"
       }
     ],
     "description": [
@@ -1333,7 +1463,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7223"
       }
     ],
     "description": [
@@ -1379,7 +1511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7120"
       }
     ],
     "description": [
@@ -1438,7 +1572,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7130"
       }
     ],
     "description": [
@@ -1481,7 +1617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7127"
       }
     ],
     "description": [
@@ -1565,7 +1703,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7139"
       }
     ],
     "description": [
@@ -1665,7 +1805,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7135"
       }
     ],
     "description": [
@@ -1731,7 +1873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7290"
       }
     ],
     "description": [
@@ -1810,7 +1954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7320"
       }
     ],
     "description": [
@@ -1854,6 +2000,36 @@
       {
         "key": "GrantItem",
         "item": "9f43cfd0-de39-5c7e-8203-6e9ac6454e94"
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": "floor(@level / 2)",
+        "predicate": ["archfiend-dedication-realm-damage:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "floor(@level / 2)",
+        "predicate": ["archfiend-dedication-realm-damage:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "floor(@level / 2)",
+        "predicate": ["archfiend-dedication-realm-damage:electricity"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": "floor(@level / 2)",
+        "predicate": ["archfiend-dedication-realm-damage:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["poison"],
+        "value": "floor(@level / 2)",
+        "predicate": ["archfiend-dedication-realm-damage:poison"]
       }
     ],
     "externalIds": {
@@ -1875,7 +2051,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7215"
       }
     ],
     "description": [
@@ -1897,7 +2075,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.YryDlMt3zARg6j7T"
     },
@@ -1928,7 +2115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7270"
       }
     ],
     "description": [
@@ -1962,7 +2151,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7340"
       }
     ],
     "description": [
@@ -2010,6 +2201,16 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Ascended Celestial Dedication",
+          "predicate": ["feat:ascended-celestial-dedication"]
+        },
+        {
+          "text": "Celestial Armaments",
+          "predicate": ["feat:celestial-armaments"]
+        }
+      ],
       "action": {
         "cost": "three",
         "requirementsText": [
@@ -2027,6 +2228,92 @@
     }
   },
   {
+    "id": "515f785f-948a-5ebc-8ae5-772bb72516bf",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:artisans-calling",
+    "name": "Artisan's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You feel an urge that echoes throughout your being to create, and one day you know you shall craft an achievement surpassing anything the world has ever seen. When you "
+          },
+          {
+            "type": "ref",
+            "id": "cffa6a55-a0d3-5be2-8169-ba9cf4745e57"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "0c62b450-d8c6-5051-b961-b7ce1aeb349a"
+          },
+          {
+            "type": "text",
+            "text": " an object (including vehicles and structures), you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Repair an object, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " be the first to test an item or weapon crafted with your own hands, seek out or innovate formulas for evermore complex creations"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " destroy the creations of other artisans, refuse an earnest request to repair something that has been broken, use a weapon or item crafted by someone else, except for the purpose of learning its function so you can understand how to create it yourself"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.ADm8BpMlmoYUCyZy"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "30bf24b3-4945-5d4d-8cb6-925d3d67d120",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -2038,7 +2325,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7333"
       }
     ],
     "description": [
@@ -2120,7 +2409,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7331"
       }
     ],
     "description": [
@@ -2207,7 +2498,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7402"
       }
     ],
     "description": [
@@ -2291,7 +2584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7232"
       }
     ],
     "description": [
@@ -2353,7 +2648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7144"
       }
     ],
     "description": [
@@ -2398,7 +2695,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7220"
       }
     ],
     "description": [
@@ -2444,7 +2743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7227"
       }
     ],
     "description": [
@@ -2512,7 +2813,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7350"
       }
     ],
     "description": [
@@ -2576,7 +2879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7168"
       }
     ],
     "description": [
@@ -2724,7 +3029,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7196"
       }
     ],
     "description": [
@@ -2785,7 +3092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 118,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7345"
       }
     ],
     "description": [
@@ -2839,7 +3148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7297"
       }
     ],
     "description": [
@@ -2876,7 +3187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7277"
       }
     ],
     "description": [
@@ -2934,7 +3247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7305"
       }
     ],
     "description": [
@@ -2997,7 +3312,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7204"
       }
     ],
     "description": [
@@ -3042,7 +3359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7164"
       }
     ],
     "description": [
@@ -3124,7 +3443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7271"
       }
     ],
     "description": [
@@ -3188,7 +3509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7131"
       }
     ],
     "description": [
@@ -3326,7 +3649,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7358"
       }
     ],
     "description": [
@@ -3380,7 +3705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7240"
       }
     ],
     "description": [
@@ -3465,7 +3792,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7239"
       }
     ],
     "description": [
@@ -3569,7 +3898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7404"
       }
     ],
     "description": [
@@ -3606,6 +3937,84 @@
     }
   },
   {
+    "id": "22575b45-7c0d-5da9-8eea-b01e2d722862",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:bookkeepers-calling",
+    "name": "Bookkeeper's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your passion and destiny are both tied to the preservation of knowledge and a deep-seated love of instruments designed to preserve and propagate knowledge, such as books and scrolls. When you attempt a check to Recall Knowledge or "
+          },
+          {
+            "type": "ref",
+            "id": "b03a543f-4d12-5c6b-a4f9-6afe141aa651"
+          },
+          {
+            "type": "text",
+            "text": " using a Lore skill you're trained in, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Recall Knowledge while researching in a library or similar facility, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " educate others, record new knowledge so that others can share in your discoveries"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " destroy books, scrolls, or other instruments used to record information; refuse an opportunity to share your knowledge with an earnest knowledge-seeker"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.LoTFGTJCAGJFUFYs"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "ce6e8468-b064-5597-9cbf-0216eb355968",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -3617,7 +4026,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7188"
       }
     ],
     "description": [
@@ -3713,7 +4124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7327"
       }
     ],
     "description": [
@@ -3805,7 +4218,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7372"
       }
     ],
     "description": [
@@ -3881,7 +4296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7359"
       }
     ],
     "description": [
@@ -3939,7 +4356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7171"
       }
     ],
     "description": [
@@ -4021,7 +4440,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7364"
       }
     ],
     "description": [
@@ -4062,6 +4483,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target's attitude toward you improves by one step."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target's attitude toward you improves by two steps."
+                }
+              ]
             }
           },
           {
@@ -4154,7 +4595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7357"
       }
     ],
     "description": [
@@ -4235,7 +4678,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7423"
       }
     ],
     "description": [
@@ -4351,7 +4796,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7298"
       }
     ],
     "description": [
@@ -4457,7 +4904,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7260"
       }
     ],
     "description": [
@@ -4541,7 +4990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7205"
       }
     ],
     "description": [
@@ -4625,7 +5076,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7145"
       }
     ],
     "description": [
@@ -4648,6 +5101,108 @@
     }
   },
   {
+    "id": "008bd4e0-8f91-53ba-9e4c-e2e10fb4b659",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:caretakers-calling",
+    "name": "Caretaker's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have a deep-seated drive or divine directive to care for others, and your power might one day grow to allow you to heal an unimaginable wound. When you "
+          },
+          {
+            "type": "ref",
+            "id": "07fc0cb2-53f2-5552-82e6-5e43003875eb"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "1a89ca53-58a9-5dc9-913e-3dfa46e5e1b0"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "18c1b923-595b-5203-a0be-010205e51c44"
+          },
+          {
+            "type": "text",
+            "text": ", or use "
+          },
+          {
+            "type": "ref",
+            "id": "9848970b-02f3-562b-9a64-29e42647bbc1"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Treat Wounds, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " give aid to others, heal those who are wounded regardless of where they come from"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " deny care to the disadvantaged, refuse to heal the wounds of an enemy who has surrendered"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.wQ4VqAhhCbT5OC9k"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "e65bd20e-fda7-5b42-8e75-651ceddadd26",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -4659,7 +5214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7338"
       }
     ],
     "description": [
@@ -4776,7 +5333,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7344"
       }
     ],
     "description": [
@@ -4881,7 +5440,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7335"
       }
     ],
     "description": [
@@ -4975,7 +5536,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7217"
       }
     ],
     "description": [
@@ -5061,7 +5624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7128"
       }
     ],
     "description": [
@@ -5146,7 +5711,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7434"
       }
     ],
     "description": [
@@ -5193,7 +5760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7346"
       }
     ],
     "description": [
@@ -5281,7 +5850,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7121"
       }
     ],
     "description": [
@@ -5356,7 +5927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7393"
       }
     ],
     "description": [
@@ -5419,7 +5992,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7339"
       }
     ],
     "description": [
@@ -5481,7 +6056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7180"
       }
     ],
     "description": [
@@ -5580,7 +6157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7176"
       }
     ],
     "description": [
@@ -5684,7 +6263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 115,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7334"
       }
     ],
     "description": [
@@ -5795,7 +6376,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7315"
       }
     ],
     "description": [
@@ -5843,7 +6426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7284"
       }
     ],
     "description": [
@@ -5908,7 +6493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7199"
       }
     ],
     "description": [
@@ -5978,7 +6565,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7354"
       }
     ],
     "description": [
@@ -6122,6 +6711,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Beast Lord Dedication",
+          "predicate": ["feat:beast-lord-dedication"]
+        },
+        {
+          "text": "you have a united companion with a specialization"
+        }
       ]
     }
   },
@@ -6137,7 +6735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7183"
       }
     ],
     "description": [
@@ -6219,7 +6819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7365"
       }
     ],
     "description": [
@@ -6331,7 +6933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7278"
       }
     ],
     "description": [
@@ -6340,7 +6944,15 @@
         "content": [
           {
             "type": "text",
-            "text": "If words could kill, the poet might rule the world. Your words can. You gain the Bon Mot skill feat. You can spend a Mythic Point when rolling the Diplomacy check for Bon Mot to attempt the check at mythic proficiency. If the check succeeds, you can also deal "
+            "text": "If words could kill, the poet might rule the world. Your words can. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "3c6a1e09-f61a-52b5-9abb-5583226fa1d2"
+          },
+          {
+            "type": "text",
+            "text": " skill feat. You can spend a Mythic Point when rolling the Diplomacy check for Bon Mot to attempt the check at mythic proficiency. If the check succeeds, you can also deal "
           },
           {
             "type": "damage",
@@ -6359,7 +6971,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "3c6a1e09-f61a-52b5-9abb-5583226fa1d2"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.mg8yScrzlUVsoWJc"
     },
@@ -6390,7 +7007,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7192"
       }
     ],
     "description": [
@@ -6433,7 +7052,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7150"
       }
     ],
     "description": [
@@ -6509,7 +7130,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7380"
       }
     ],
     "description": [
@@ -6761,7 +7384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7412"
       }
     ],
     "description": [
@@ -6777,6 +7402,67 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "If the target is 14th level or lower, it drops to 1 Hit point. If the target is 15th level or higher, it takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "50",
+                      "damageType": "spirit"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "If the target is 14th level or lower, it dies instantly. If the target is 15th level or higher, it takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "50",
+                      "damageType": "spirit"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage; if this damage brings it to 0 Hit Points, it dies instantly. Otherwise, it gains weakness 20 to all damage for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but a target who survives the damage is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -6924,7 +7610,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7406"
       }
     ],
     "description": [
@@ -7010,7 +7698,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7413"
       }
     ],
     "description": [
@@ -7088,7 +7778,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7351"
       }
     ],
     "description": [
@@ -7153,6 +7845,100 @@
     }
   },
   {
+    "id": "e4369367-4edc-518c-b1ee-d02b1e007abe",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:demagogues-calling",
+    "name": "Demagogue's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Words flow freely from a font within your soul. When you attempt a check to "
+          },
+          {
+            "type": "ref",
+            "id": "ed0f3425-17f0-51f3-bb5d-1ca7475499a5"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "722e5346-27c0-5157-b5a9-e6018df94150"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Coerce a creature who isn't your ally, "
+          },
+          {
+            "type": "ref",
+            "id": "b905f68d-f05b-5179-8c61-b90a9c7d2bdb"
+          },
+          {
+            "type": "text",
+            "text": " using your words, or Make an Impression on an indifferent or unfriendly audience, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " tell stories to audiences who have never heard them before, use words rather than weapons to resolve conflicts"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " interrupt someone telling a story, resort to violent action without trying to defuse the situation with your words"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.sJzi16AkcZrfa7oo"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "0761a2f2-a3e1-54c2-96b3-3fb290126f63",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -7164,7 +7950,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7375"
       }
     ],
     "description": [
@@ -7267,7 +8055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7181"
       }
     ],
     "description": [
@@ -7375,7 +8165,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7285"
       }
     ],
     "description": [
@@ -7440,7 +8232,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7394"
       }
     ],
     "description": [
@@ -7528,7 +8322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7321"
       }
     ],
     "description": [
@@ -7577,7 +8373,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7272"
       }
     ],
     "description": [
@@ -7619,7 +8417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7376"
       }
     ],
     "description": [
@@ -7685,7 +8485,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7124"
       }
     ],
     "description": [
@@ -7735,7 +8537,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7154"
       }
     ],
     "description": [
@@ -7903,7 +8707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7152"
       }
     ],
     "description": [
@@ -7978,7 +8784,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7374"
       }
     ],
     "description": [
@@ -8045,7 +8853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7189"
       }
     ],
     "description": [
@@ -8151,7 +8961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7385"
       }
     ],
     "description": [
@@ -8228,7 +9040,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7226"
       }
     ],
     "description": [
@@ -8306,7 +9120,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7230"
       }
     ],
     "description": [
@@ -8389,6 +9205,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Exemplar Dedication",
+          "predicate": ["feat:exemplar-dedication"]
+        },
+        {
+          "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
+        }
+      ],
       "archetype": "5b645939-372d-57f0-adf4-36689f8d582a"
     }
   },
@@ -8404,7 +9229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7224"
       }
     ],
     "description": [
@@ -8441,6 +9268,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Animist Spellcasting",
+          "predicate": ["feat:basic-animist-spellcasting"]
+        },
+        {
+          "text": "master in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02"
     }
   },
@@ -8456,7 +9297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7419"
       }
     ],
     "description": [
@@ -8557,7 +9400,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7177"
       }
     ],
     "description": [
@@ -8658,7 +9503,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7210"
       }
     ],
     "description": [
@@ -8720,7 +9567,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7206"
       }
     ],
     "description": [
@@ -8802,7 +9651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7172"
       }
     ],
     "description": [
@@ -8892,7 +9743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7246"
       }
     ],
     "description": [
@@ -8949,6 +9802,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Surging Blood Magic",
+          "predicate": ["feat:surging-blood-magic"]
+        },
+        {
+          "text": "legendary in Arcana or Religion, depending on your chosen tradition"
+        }
       ]
     }
   },
@@ -8964,7 +9826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7299"
       }
     ],
     "description": [
@@ -9009,7 +9873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 116,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7341"
       }
     ],
     "description": [
@@ -9095,7 +9961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7414"
       }
     ],
     "description": [
@@ -9296,7 +10164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7197"
       }
     ],
     "description": [
@@ -9352,7 +10222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7273"
       }
     ],
     "description": [
@@ -9413,7 +10285,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7330"
       }
     ],
     "description": [
@@ -9565,7 +10439,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7389"
       }
     ],
     "description": [
@@ -9636,7 +10512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7390"
       }
     ],
     "description": [
@@ -9772,7 +10650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7173"
       }
     ],
     "description": [
@@ -9912,7 +10792,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7286"
       }
     ],
     "description": [
@@ -9946,7 +10828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7165"
       }
     ],
     "description": [
@@ -10018,6 +10902,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "hour"
@@ -10037,7 +10924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7140"
       }
     ],
     "description": [
@@ -10096,7 +10985,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7397"
       }
     ],
     "description": [
@@ -10157,7 +11048,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7146"
       }
     ],
     "description": [
@@ -10243,7 +11136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7429"
       }
     ],
     "description": [
@@ -10371,7 +11266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7184"
       }
     ],
     "description": [
@@ -10467,7 +11364,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7398"
       }
     ],
     "description": [
@@ -10521,7 +11420,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7211"
       }
     ],
     "description": [
@@ -10604,7 +11505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 131,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7392"
       }
     ],
     "description": [
@@ -10742,7 +11645,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7279"
       }
     ],
     "description": [
@@ -10796,7 +11701,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7125"
       }
     ],
     "description": [
@@ -10854,7 +11761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7132"
       }
     ],
     "description": [
@@ -10974,7 +11883,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7347"
       }
     ],
     "description": [
@@ -11034,6 +11945,100 @@
     }
   },
   {
+    "id": "241c4c65-ea10-5e00-a571-043175f74c99",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:guardians-calling",
+    "name": "Guardian's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your instinctive urge is always to protect others, pushing back aggressors and doing everything in your power to prevent them from harming your allies and charges. When you attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "ef57a555-f9e9-53cc-b09b-b7432156cbf1"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "2f5bb1a4-2a45-5c29-ad6a-7feba044cfaa"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "082b982f-3ed4-5d9c-9722-9ab10198523a"
+          },
+          {
+            "type": "text",
+            "text": " an opponent, you can spend a Mythic Point to make the check at mythic proficiency. You can attempt these maneuvers against a creature of any size when performing them at mythic proficiency. The first time each day that you critically succeed on a check to Disarm, Reposition, or Shove an opponent, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " place yourself in harm's way to protect your allies or innocent creatures under threat"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " retreat from a battle while your allies or innocent bystanders are in danger without taking every reasonable effort to rescue them first"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.Lc7PS4JDnO6SWmiS"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "3b10127d-830d-5c5f-a4e0-983b794195e9",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -11045,7 +12050,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7238"
       }
     ],
     "description": [
@@ -11139,7 +12146,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7237"
       }
     ],
     "description": [
@@ -11215,6 +12224,92 @@
     }
   },
   {
+    "id": "a1b851f8-3ca2-5c50-98b4-f9c5a1202ddf",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:handlers-calling",
+    "name": "Handler's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have an instinctive urge to care for wild creatures. When you attempt a check to "
+          },
+          {
+            "type": "ref",
+            "id": "dde5ff41-57b6-5d31-adf1-ef6cc8d92b87"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to "
+          },
+          {
+            "type": "ref",
+            "id": "722e5346-27c0-5157-b5a9-e6018df94150"
+          },
+          {
+            "type": "text",
+            "text": " on a wild animal or Command an Animal who isn't your pet or companion, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " care for dangerous animals or beasts in need, respect the habitats of wild creatures"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " initiate combat against an animal or beast encountered in its natural environment, kill an animal or beast when sparing it is a viable option"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.qRWnLtYNjz9z8Xe5"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "87d223f7-ffaa-5480-b0aa-1f3366525d8b",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -11226,7 +12321,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7274"
       }
     ],
     "description": [
@@ -11287,7 +12384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7244"
       }
     ],
     "description": [
@@ -11363,7 +12462,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7262"
       }
     ],
     "description": [
@@ -11466,7 +12567,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7306"
       }
     ],
     "description": [
@@ -11524,6 +12627,92 @@
     }
   },
   {
+    "id": "69e362e8-a22f-59f7-b00d-ab74c0d0ac2e",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:hunters-calling",
+    "name": "Hunter's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're the hunter, and somewhere, a legendary predator awaits as your ultimate challenge. When you attempt a check to "
+          },
+          {
+            "type": "ref",
+            "id": "d45207be-e539-50ce-9463-f4edc3671076"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "b81cfd58-ce40-526a-b3da-f3c218b5c566"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Seek or Track a hostile or unfriendly creature, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " be first in a group to scout an unknown and potentially dangerous area, seek out creatures that are causing imbalances in the natural world and correct the imbalance"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " leave an animal or beast you've wounded free to cause future harm, refuse a request to hunt a dangerous animal or beast"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.xuotWgnajtwcN7X7"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "1aec0f1c-2bf6-59da-94f9-da9db69b7346",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -11535,7 +12724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7158"
       }
     ],
     "description": [
@@ -11608,7 +12799,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7424"
       }
     ],
     "description": [
@@ -11692,7 +12885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7319"
       }
     ],
     "description": [
@@ -11814,7 +13009,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7378"
       }
     ],
     "description": [
@@ -11851,6 +13048,15 @@
               "text": "Eternal Legend Dedication; master in Fortitude or Reflex saves"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eternal Legend Dedication",
+          "predicate": ["feat:eternal-legend-dedication"]
+        },
+        {
+          "text": "master in Fortitude or Reflex saves"
         }
       ],
       "action": {
@@ -11965,7 +13171,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7328"
       }
     ],
     "description": [
@@ -11998,6 +13206,41 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is transported into a cell within your extradimensional dungeon for 1 minute. It is unable to leave or damage the cell in any way. Teleportation effects can't carry the target outside the cell unless they can also traverse the planes, such as interplanar teleport. At the end of each of its turns, it can attempt a new Will save to reduce the remaining duration it is imprisoned by 1 round or end it entirely on a critical success. When the duration ends, the target returns to the space it occupied when it was imprisoned, or to the nearest space if the original is now filled."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target is stunned for the first round it is imprisoned."
+                }
+              ]
             }
           },
           {
@@ -12120,7 +13363,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=9420"
       }
     ],
     "description": [
@@ -12165,7 +13410,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7182"
       }
     ],
     "description": [
@@ -12277,7 +13524,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7136"
       }
     ],
     "description": [
@@ -12375,7 +13624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7257"
       }
     ],
     "description": [
@@ -12499,7 +13750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7200"
       }
     ],
     "description": [
@@ -12579,7 +13832,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7420"
       }
     ],
     "description": [
@@ -12689,7 +13944,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7201"
       }
     ],
     "description": [
@@ -12733,7 +13990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7147"
       }
     ],
     "description": [
@@ -12798,7 +14057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 38,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7174"
       }
     ],
     "description": [
@@ -12894,7 +14155,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7307"
       }
     ],
     "description": [
@@ -12998,7 +14261,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7408"
       }
     ],
     "description": [
@@ -13165,7 +14430,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7265"
       }
     ],
     "description": [
@@ -13276,7 +14543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7212"
       }
     ],
     "description": [
@@ -13329,7 +14598,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7159"
       }
     ],
     "description": [
@@ -13410,7 +14681,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7381"
       }
     ],
     "description": [
@@ -13482,7 +14755,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7416"
       }
     ],
     "description": [
@@ -13527,7 +14802,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7386"
       }
     ],
     "description": [
@@ -13588,7 +14865,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7369"
       }
     ],
     "description": [
@@ -13691,7 +14970,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7391"
       }
     ],
     "description": [
@@ -13754,7 +15035,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7322"
       }
     ],
     "description": [
@@ -13803,7 +15086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7366"
       }
     ],
     "description": [
@@ -13903,7 +15188,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7430"
       }
     ],
     "description": [
@@ -13956,7 +15243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7323"
       }
     ],
     "description": [
@@ -14038,7 +15327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7185"
       }
     ],
     "description": [
@@ -14120,7 +15411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 111,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7324"
       }
     ],
     "description": [
@@ -14183,7 +15476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7225"
       }
     ],
     "description": [
@@ -14220,6 +15515,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Animist Spellcasting",
+          "predicate": ["feat:expert-animist-spellcasting"]
+        },
+        {
+          "text": "legendary in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 4]
+            }
+          ]
+        }
+      ],
       "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02"
     }
   },
@@ -14235,7 +15544,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7175"
       }
     ],
     "description": [
@@ -14368,7 +15679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7133"
       }
     ],
     "description": [
@@ -14422,7 +15735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7317"
       }
     ],
     "description": [
@@ -14438,6 +15753,54 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "For the next 3 rounds, if the target performs an activity that requires three or more actions, they take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "12d8",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "For the next 3 rounds, if the target performs an activity that requires two or more actions, they take 12d8 mental damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target is also "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " as its mind struggles to function."
+                }
+              ]
             }
           },
           {
@@ -14562,7 +15925,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7213"
       }
     ],
     "description": [
@@ -14655,7 +16020,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7407"
       }
     ],
     "description": [
@@ -14712,7 +16079,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7148"
       }
     ],
     "description": [
@@ -14835,7 +16204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7166"
       }
     ],
     "description": [
@@ -14917,7 +16288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7250"
       }
     ],
     "description": [
@@ -14939,7 +16312,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:manifest-will"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "multifaceted-will"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.LBfLDfLnCFn1iy5h"
     },
@@ -14970,7 +16351,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7409"
       }
     ],
     "description": [
@@ -15036,7 +16419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7425"
       }
     ],
     "description": [
@@ -15145,7 +16530,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7291"
       }
     ],
     "description": [
@@ -15184,6 +16571,14 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "ability to cast spells from slots"
+        },
+        {
+          "text": "at least one summon spell in your spellbook or repertoire"
+        }
       ]
     }
   },
@@ -15199,7 +16594,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7300"
       }
     ],
     "description": [
@@ -15253,7 +16650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7301"
       }
     ],
     "description": [
@@ -15350,7 +16749,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7431"
       }
     ],
     "description": [
@@ -15403,7 +16804,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7287"
       }
     ],
     "description": [
@@ -15451,6 +16854,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Quick Recognition",
+          "predicate": ["feat:quick-recognition"]
+        },
+        {
+          "text": "ability to cast spells from spell slots"
+        },
+        {
+          "text": "Sage's Calling",
+          "predicate": ["feat:sages-calling"]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -15479,7 +16895,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7421"
       }
     ],
     "description": [
@@ -15548,7 +16966,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7292"
       }
     ],
     "description": [
@@ -15599,7 +17019,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7293"
       }
     ],
     "description": [
@@ -15647,7 +17069,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7302"
       }
     ],
     "description": [
@@ -15684,7 +17108,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7387"
       }
     ],
     "description": [
@@ -15713,6 +17139,15 @@
               "text": "Eternal Legend Dedication; greater weapon specialization"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eternal Legend Dedication",
+          "predicate": ["feat:eternal-legend-dedication"]
+        },
+        {
+          "text": "greater weapon specialization"
         }
       ]
     }
@@ -15774,7 +17209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7310"
       }
     ],
     "description": [
@@ -15827,7 +17264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7410"
       }
     ],
     "description": [
@@ -15911,7 +17350,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7417"
       }
     ],
     "description": [
@@ -15956,7 +17397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7356"
       }
     ],
     "description": [
@@ -16033,7 +17476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7266"
       }
     ],
     "description": [
@@ -16078,7 +17523,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7161"
       }
     ],
     "description": [
@@ -16128,7 +17575,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7355"
       }
     ],
     "description": [
@@ -16184,7 +17633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7218"
       }
     ],
     "description": [
@@ -16491,7 +17942,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7255"
       }
     ],
     "description": [
@@ -16622,7 +18075,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7248"
       }
     ],
     "description": [
@@ -16684,7 +18139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7253"
       }
     ],
     "description": [
@@ -16762,7 +18219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7382"
       }
     ],
     "description": [
@@ -16795,6 +18254,40 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of its next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is blinded for as long as they are taking the persistent bleed damage and for 1 additional round thereafter."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the target also takes a –2 circumstance penalty to the flat check to remove the persistent bleed damage; a creature Administering First Aid to stop this persistent bleed damage takes a –2 circumstance penalty to the Medicine check."
+                }
+              ]
             }
           },
           {
@@ -16940,7 +18433,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7263"
       }
     ],
     "description": [
@@ -17052,7 +18547,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7280"
       }
     ],
     "description": [
@@ -17118,7 +18615,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 113,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7329"
       }
     ],
     "description": [
@@ -17235,7 +18734,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7403"
       }
     ],
     "description": [
@@ -17308,7 +18809,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7198"
       }
     ],
     "description": [
@@ -17350,7 +18853,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 136,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7411"
       }
     ],
     "description": [
@@ -17442,7 +18947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7309"
       }
     ],
     "description": [
@@ -17526,7 +19033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7169"
       }
     ],
     "description": [
@@ -17632,7 +19141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7178"
       }
     ],
     "description": [
@@ -17696,6 +19207,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "day"
@@ -17715,7 +19229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7426"
       }
     ],
     "description": [
@@ -17843,7 +19359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7267"
       }
     ],
     "description": [
@@ -17896,7 +19414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7193"
       }
     ],
     "description": [
@@ -17953,7 +19473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7281"
       }
     ],
     "description": [
@@ -18006,7 +19528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7325"
       }
     ],
     "description": [
@@ -18071,7 +19595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7370"
       }
     ],
     "description": [
@@ -18173,7 +19699,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7395"
       }
     ],
     "description": [
@@ -18257,7 +19785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7427"
       }
     ],
     "description": [
@@ -18313,7 +19843,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7160"
       }
     ],
     "description": [
@@ -18360,6 +19892,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature regains the full number of Hit Points that would be healed."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature regains only half the number of Hit Points as the contradictory energies swirl within it."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature doesn't regain any Hit Points."
+                }
+              ]
             }
           },
           {
@@ -18434,7 +19986,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 37,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7170"
       }
     ],
     "description": [
@@ -18693,7 +20247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7360"
       }
     ],
     "description": [
@@ -18825,7 +20381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 22,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7122"
       }
     ],
     "description": [
@@ -18924,6 +20482,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "selfEffect": "637a6261-8aab-59ea-a5c8-a7cc0506449d"
       }
     }
@@ -18940,7 +20501,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7194"
       }
     ],
     "description": [
@@ -19109,7 +20672,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7288"
       }
     ],
     "description": [
@@ -19185,7 +20750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7371"
       }
     ],
     "description": [
@@ -19246,7 +20813,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7207"
       }
     ],
     "description": [
@@ -19377,7 +20946,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7241"
       }
     ],
     "description": [
@@ -19447,7 +21018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7361"
       }
     ],
     "description": [
@@ -19459,8 +21032,8 @@
             "text": "You learn the "
           },
           {
-            "type": "text",
-            "text": "Freedom"
+            "type": "ref",
+            "id": "b2eed0d2-52b6-59e5-ae96-b331bc2a76cf"
           },
           {
             "type": "text",
@@ -19516,7 +21089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7134"
       }
     ],
     "description": [
@@ -19596,6 +21171,76 @@
     }
   },
   {
+    "id": "347b8d2c-9e90-5e19-817f-27799f66c142",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:sages-calling",
+    "name": "Sage's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're already an archive of knowledge, but you're driven to learn more with an unquenchable passion that might never be sated. When you attempt to Recall Knowledge, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a Recall Knowledge check against an enemy creature, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " preserve your knowledge for future generations, seek out lost knowledge in dangerous or forgotten places"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " destroy books or other repositories of knowledge, lie to hide knowledge from the world"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.LigU977wR6qt5Vx8"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "031e6f43-9c27-5a99-ab9c-b875c464cc75",
     "pack": "war-of-immortals",
     "kind": "feat",
@@ -19607,7 +21252,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7400"
       }
     ],
     "description": [
@@ -19661,7 +21308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7155"
       }
     ],
     "description": [
@@ -19736,7 +21385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7379"
       }
     ],
     "description": [
@@ -19761,6 +21412,58 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed 5 feet away from you."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed 10 feet away from you and takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "8d6",
+                      "damageType": "sonic"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is pushed 15 feet away from you and takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "16d6",
+                      "damageType": "sonic"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage."
+                }
+              ]
             }
           },
           {
@@ -19889,7 +21592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7343"
       }
     ],
     "description": [
@@ -20082,6 +21787,16 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Ascended Celestial Dedication",
+          "predicate": ["feat:ascended-celestial-dedication"]
+        },
+        {
+          "text": "Channel Divine Spark",
+          "predicate": ["feat:channel-divine-spark"]
+        }
       ]
     }
   },
@@ -20097,7 +21812,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 112,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7326"
       }
     ],
     "description": [
@@ -20180,7 +21897,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7231"
       }
     ],
     "description": [
@@ -20242,7 +21961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7249"
       }
     ],
     "description": [
@@ -20311,7 +22032,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7247"
       }
     ],
     "description": [
@@ -20380,7 +22103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7190"
       }
     ],
     "description": [
@@ -20476,7 +22201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7235"
       }
     ],
     "description": [
@@ -20529,7 +22256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7142"
       }
     ],
     "description": [
@@ -20643,7 +22372,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 117,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7342"
       }
     ],
     "description": [
@@ -20694,6 +22425,75 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": ", but can immediately Step as long it moves away from you."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and you are "
+                },
+                {
+                  "type": "ref",
+                  "id": "f410da96-b56a-5c7c-857b-7096defec0a1"
+                },
+                {
+                  "type": "text",
+                  "text": " to that creature while it has the frightened condition."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": " and you are "
+                },
+                {
+                  "type": "ref",
+                  "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa"
+                },
+                {
+                  "type": "text",
+                  "text": " to that creature while it has the frightened condition."
+                }
+              ]
             }
           },
           {
@@ -20850,7 +22650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7186"
       }
     ],
     "description": [
@@ -21058,7 +22860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7242"
       }
     ],
     "description": [
@@ -21143,7 +22947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7236"
       }
     ],
     "description": [
@@ -21282,7 +23088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7318"
       }
     ],
     "description": [
@@ -21349,7 +23157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 137,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7415"
       }
     ],
     "description": [
@@ -21425,7 +23235,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7268"
       }
     ],
     "description": [
@@ -21490,7 +23302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7264"
       }
     ],
     "description": [
@@ -21585,7 +23399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7422"
       }
     ],
     "description": [
@@ -21704,7 +23520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7243"
       }
     ],
     "description": [
@@ -21910,8 +23728,8 @@
             ],
             [
               {
-                "type": "text",
-                "text": "Impending Doom"
+                "type": "ref",
+                "id": "437df595-c36d-5c61-88b4-b4f78d3ca7a3"
               }
             ],
             []
@@ -22001,7 +23819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 23,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7123"
       }
     ],
     "description": [
@@ -22015,12 +23835,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8VvRnIQI2x9bmlmQ"
     },
@@ -22040,7 +23855,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7137"
       }
     ],
     "description": [
@@ -22120,7 +23937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7151"
       }
     ],
     "description": [
@@ -22215,7 +24034,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7221"
       }
     ],
     "description": [
@@ -22283,7 +24104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7126"
       }
     ],
     "description": [
@@ -22337,7 +24160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7251"
       }
     ],
     "description": [
@@ -22431,7 +24256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7149"
       }
     ],
     "description": [
@@ -22468,7 +24295,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7368"
       }
     ],
     "description": [
@@ -22532,7 +24361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7311"
       }
     ],
     "description": [
@@ -22642,7 +24473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7294"
       }
     ],
     "description": [
@@ -22687,7 +24520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7162"
       }
     ],
     "description": [
@@ -22769,7 +24604,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7275"
       }
     ],
     "description": [
@@ -22826,6 +24663,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Handler's Calling",
+          "predicate": ["feat:handlers-calling"]
+        },
+        {
+          "text": "you have an animal companion or pet"
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -22854,7 +24700,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7187"
       }
     ],
     "description": [
@@ -23014,7 +24862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7401"
       }
     ],
     "description": [
@@ -23101,7 +24951,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7202"
       }
     ],
     "description": [
@@ -23115,7 +24967,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "sublime-mobility",
+        "choices": [
+          {
+            "value": "climb",
+            "label": "Climb"
+          },
+          {
+            "value": "swim",
+            "label": "Swim"
+          }
+        ],
+        "prompt": "Select a movement type.",
+        "rollOption": "sublime-mobility"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.95DHxSO4TOP8W7qM"
     },
@@ -23135,7 +25004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7295"
       }
     ],
     "description": [
@@ -23193,7 +25064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7191"
       }
     ],
     "description": [
@@ -23297,7 +25170,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7245"
       }
     ],
     "description": [
@@ -23354,6 +25229,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Rising Blood Magic",
+          "predicate": ["feat:rising-blood-magic"]
+        },
+        {
+          "text": "master in Arcana or Religion, depending on your chosen tradition"
+        }
       ]
     }
   },
@@ -23369,7 +25253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7433"
       }
     ],
     "description": [
@@ -23461,7 +25347,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7352"
       }
     ],
     "description": [
@@ -23506,7 +25394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7383"
       }
     ],
     "description": [
@@ -23562,7 +25452,193 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eternal Legend Dedication",
+          "predicate": ["feat:eternal-legend-dedication"]
+        },
+        {
+          "text": "master in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 3]
+            }
+          ]
+        }
       ]
+    }
+  },
+  {
+    "id": "25ca68bb-b318-528a-8cff-0295b6807c34",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:thespians-calling",
+    "name": "Thespian's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "All the world is a stage, and you're no mere player, but a playwright whose story may change the course of history. When you use Performance to "
+          },
+          {
+            "type": "ref",
+            "id": "56d1e4d6-9708-5d3c-b2ac-5fe9f0cfb544"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "b03a543f-4d12-5c6b-a4f9-6afe141aa651"
+          },
+          {
+            "type": "text",
+            "text": ", you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Perform, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " master new performances, seek opportunities to perform in front of new audiences, support other performers"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " deny a call for an encore performance, refuse a request to perform in front of an audience, sabotage another performer"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.CPUunLbsBjRgfS10"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
+    "id": "6543196e-918c-568f-8d01-2dffe95875f6",
+    "pack": "war-of-immortals",
+    "kind": "feat",
+    "slug": "feat:thiefs-calling",
+    "name": "Thief's Calling",
+    "level": 1,
+    "rarity": "uncommon",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whether guildmaster or cutpurse, you covet something, or many things, that don't belong to you, and you're driven to ever greater heights of larceny. When you attempt to "
+          },
+          {
+            "type": "ref",
+            "id": "b5e569b6-685e-5957-96ef-b148bd98fab6"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "4722e9b3-995d-5553-8034-087950993837"
+          },
+          {
+            "type": "text",
+            "text": " an item, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Pick a Lock or Steal from a hostile creature, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " seek opportunities to overcome evermore dangerous and complex locks and mechanical defenses, steal things from dangerous creatures or places"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " leave unattended treasure where you found it, pass up opportunities for profit that challenge your skills"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.R1Ierj67voEOc6xu"
+    },
+    "data": {
+      "category": "calling"
     }
   },
   {
@@ -23577,7 +25653,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7163"
       }
     ],
     "description": [
@@ -23659,7 +25737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7428"
       }
     ],
     "description": [
@@ -23698,7 +25778,84 @@
           {
             "type": "check",
             "statistic": "flat",
-            "dc": 5
+            "dc": 5,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "Enemies within a "
+                },
+                {
+                  "type": "template",
+                  "shape": "burst",
+                  "size": 10
+                },
+                {
+                  "type": "text",
+                  "text": " centered on the target of the spell or within the spell's area of effect take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2*@level",
+                      "damageType": "sonic"
+                    }
+                  ],
+                  "label": "sonic damage"
+                },
+                {
+                  "type": "text",
+                  "text": " equal to twice your level ("
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:fortitude",
+                  "dc": {
+                    "against": "class-or-spell-dc"
+                  },
+                  "basic": true
+                },
+                {
+                  "type": "text",
+                  "text": " saving throw against your class DC or spell DC, whichever is higher). Those who fail the save are also knocked "
+                },
+                {
+                  "type": "ref",
+                  "id": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Enemies within a 10-foot radius burst centered on the target of the spell or within the spell's area of effect take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "@level",
+                      "damageType": "sonic"
+                    }
+                  ],
+                  "label": "sonic damage"
+                },
+                {
+                  "type": "text",
+                  "text": " equal to your level (basic Fortitude saving throw against your class DC or spell DC, whichever is higher). Those who critically fail the save are also knocked prone."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "All creatures within a 10-foot radius burst centered on you take sonic damage equal to your level (basic Fortitude saving throw against your class DC or spell DC, whichever is higher). Those who fail the save are also knocked prone."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -23859,7 +26016,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7312"
       }
     ],
     "description": [
@@ -23988,7 +26147,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7208"
       }
     ],
     "description": [
@@ -24067,7 +26228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7153"
       }
     ],
     "description": [
@@ -24101,7 +26264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7156"
       }
     ],
     "description": [
@@ -24158,7 +26323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7296"
       }
     ],
     "description": [
@@ -24223,7 +26390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7282"
       }
     ],
     "description": [
@@ -24289,7 +26458,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7303"
       }
     ],
     "description": [
@@ -24372,7 +26543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7283"
       }
     ],
     "description": [
@@ -24423,7 +26596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7353"
       }
     ],
     "description": [
@@ -24508,7 +26683,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7362"
       }
     ],
     "description": [
@@ -24561,7 +26738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7289"
       }
     ],
     "description": [
@@ -24626,7 +26805,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7254"
       }
     ],
     "description": [
@@ -24671,7 +26852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 129,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7388"
       }
     ],
     "description": [
@@ -24751,6 +26934,16 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eternal Legend Dedication",
+          "predicate": ["feat:eternal-legend-dedication"]
+        },
+        {
+          "text": "Immovable Object",
+          "predicate": ["feat:immovable-object"]
+        }
       ]
     }
   },
@@ -24766,7 +26959,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7256"
       }
     ],
     "description": [
@@ -24858,6 +27053,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Vindicator Dedication",
+          "predicate": ["feat:vindicator-dedication"]
+        },
+        {
+          "text": "warden spells"
+        }
       ]
     }
   },
@@ -24873,7 +27077,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7313"
       }
     ],
     "description": [
@@ -24930,7 +27136,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 35,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7157"
       }
     ],
     "description": [
@@ -25019,7 +27227,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7129"
       }
     ],
     "description": [
@@ -25095,7 +27305,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 39,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7179"
       }
     ],
     "description": [
@@ -25199,7 +27411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7261"
       }
     ],
     "description": [
@@ -25279,7 +27493,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7252"
       }
     ],
     "description": [
@@ -25327,7 +27543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7348"
       }
     ],
     "description": [
@@ -25367,6 +27585,12 @@
         "display": {
           "label": "We Are One — Make target Off-Guard against your Strike"
         }
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:we-are-one"]
       }
     ],
     "externalIds": {
@@ -25399,7 +27623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7384"
       }
     ],
     "description": [
@@ -25463,7 +27689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7276"
       }
     ],
     "description": [
@@ -25619,7 +27847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 139,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7418"
       }
     ],
     "description": [
@@ -25681,7 +27911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7138"
       }
     ],
     "description": [
@@ -25777,7 +28009,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7314"
       }
     ],
     "description": [
@@ -26026,7 +28260,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 119,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7349"
       }
     ],
     "description": [
@@ -26118,7 +28354,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7363"
       }
     ],
     "description": [
@@ -26233,7 +28471,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7373"
       }
     ],
     "description": [
@@ -26378,7 +28618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7233"
       }
     ],
     "description": [

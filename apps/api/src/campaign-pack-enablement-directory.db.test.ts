@@ -39,7 +39,7 @@ describe.skipIf(adminUrl === undefined)('CampaignPackEnablementDirectory (postgr
     readonly id: string;
     readonly name: string;
     readonly gm: UserId;
-    readonly players: readonly UserId[];
+    readonly players: ReadonlyArray<UserId>;
   }
 
   async function insertCampaign({ id, name, gm, players }: CampaignSeed): Promise<void> {
@@ -159,10 +159,12 @@ describe.skipIf(adminUrl === undefined)('HomebrewPackService over CampaignPackEn
       },
       clock,
     );
+
     const seeds = [
       [runelords, 'Rise of the Runelords', ezren],
       [kingmaker, 'Kingmaker', seoni],
     ] as const;
+
     await Promise.all(
       seeds.map(async ([id, name, gm]) => {
         await database.db.execute(
@@ -183,6 +185,7 @@ describe.skipIf(adminUrl === undefined)('HomebrewPackService over CampaignPackEn
     await service.setVisibility(amiri, pack.id, PackVisibility.Campaign);
     const error = await rejection(service.setVisibility(amiri, pack.id, PackVisibility.Private));
     expect(error).toBeInstanceOf(ConflictError);
+    // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
     expect((error as ConflictError).descriptor.params).toStrictEqual({
       campaigns: 'Kingmaker, Rise of the Runelords',
     });

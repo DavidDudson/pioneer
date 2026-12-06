@@ -1,0 +1,36 @@
+<fr-async-form [form]="form" [action]="save" [describeError]="describeError">
+  <fr-stack gap="sm">
+    @if (current(); as current) {
+      <fr-text tone="muted">{{ current }}</fr-text>
+    }
+    <fr-field>
+      <fr-label>{{ (isAdjust() ? Message.AmountAdjust : Message.AmountSet) | transloco }}</fr-label>
+      <fr-number-input [formField]="form.value" />
+      <fr-field-error />
+    </fr-field>
+    @if (isAdjust()) {
+      <fr-field>
+        <fr-label>{{ Message.Type | transloco }}</fr-label>
+        <fr-segmented [options]="types" [formField]="form.type" />
+        <fr-field-error />
+      </fr-field>
+    }
+    <fr-field>
+      <fr-label>{{ Message.Reason | transloco }}</fr-label>
+      <fr-text-area [rows]="3" [formField]="form.reason" />
+      <fr-field-hint>{{ Message.ReasonHint | transloco }}</fr-field-hint>
+      <fr-field-error>{{ reasonError() }}</fr-field-error>
+    </fr-field>
+    <fr-stack direction="horizontal" justify="start">
+      <fr-async-button
+        type="submit"
+        variant="primary"
+        [disabled]="form().invalid()"
+        [pendingLabel]="Message.Pending | transloco"
+        [successLabel]="Message.Done | transloco"
+      >
+        {{ (editing() ? Message.SubmitEdit : Message.Submit) | transloco }}
+      </fr-async-button>
+    </fr-stack>
+  </fr-stack>
+</fr-async-form>

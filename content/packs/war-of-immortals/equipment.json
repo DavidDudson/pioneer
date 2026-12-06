@@ -39,7 +39,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3514"
       }
     ],
     "description": [
@@ -103,7 +105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 150,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3507"
       }
     ],
     "description": [
@@ -422,7 +426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 151,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3508"
       }
     ],
     "description": [
@@ -732,7 +738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3514"
       }
     ],
     "description": [
@@ -951,7 +959,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3513"
       }
     ],
     "description": [
@@ -1125,7 +1135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 152,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3511"
       }
     ],
     "description": [

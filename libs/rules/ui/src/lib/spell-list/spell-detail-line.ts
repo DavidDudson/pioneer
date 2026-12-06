@@ -1,15 +1,23 @@
-import type { ActionCost, ContentId, SpellRank, TargetValue } from '@pioneer/rules/sdk';
+import type { ActionCost, ContentId, DamageNode, SpellRank, TargetValue } from '@pioneer/rules/sdk';
 
-/** What casting costs: action glyphs (a variable cost runs from `cost` to `upTo`), or a time counted in minutes or longer. */
-export type SpellCostLine =
+import type { Chip } from '../picker-cells/chip-list/chip-list.component';
+
+/** One way of casting: action glyphs (a variable cost runs from `cost` to `upTo`), or a time worded. */
+export type SingleSpellCostLine =
   | { readonly kind: 'actions'; readonly cost: ActionCost; readonly upTo: ActionCost | undefined }
   | { readonly kind: 'time'; readonly text: string };
+
+/** What casting costs: one way, or several the caster picks from ("2 actions or 2 rounds"). */
+export type SpellCostLine =
+  SingleSpellCostLine | { readonly kind: 'either'; readonly options: ReadonlyArray<SingleSpellCostLine> };
 
 /** One part of a spell's damage or healing, worded: "6d6 fire", "2d8 healing". */
 export interface SpellEffectLine {
   /** Unique among the spell's parts: the part's key. */
   readonly key: string;
   readonly text: string;
+  /** The part as damage or healing in text, which the roll button rolls on the sheet. */
+  readonly roll: DamageNode;
 }
 
 /** What a spell, or one of its variants, takes and does at the rank it is cast; a field the spell has none of is left out. */
@@ -21,7 +29,7 @@ export interface SpellFieldsLine {
   readonly defence: string | undefined;
   readonly duration: string | undefined;
   /** Its damage and healing at the cast rank. */
-  readonly effects: readonly SpellEffectLine[];
+  readonly effects: ReadonlyArray<SpellEffectLine>;
 }
 
 /** A variant of a spell (Heal's three versions), under its name. */
@@ -37,10 +45,14 @@ export interface SpellDetailLine extends SpellFieldsLine {
   /** The rank it is cast at: heightened to the slot's. */
   readonly rank: SpellRank;
   /** What it targets as the spell facets sort it: one target, several, allies, itself or nothing. */
-  readonly targetValues: readonly TargetValue[];
+  readonly targetValues: ReadonlyArray<TargetValue>;
   /** It counteracts (Dispel Magic). */
   readonly counteract: boolean;
   /** Badges, as message keys: "Cantrip", "Focus", "Signature". */
-  readonly tags: readonly string[];
-  readonly variants: readonly SpellVariantLine[];
+  readonly tags: ReadonlyArray<string>;
+  /** Its traits, named. */
+  readonly traits: ReadonlyArray<Chip>;
+  /** Where it comes from, worded ("Animist spellcasting", a feat or an item); absent when the list says so already. */
+  readonly source: string | undefined;
+  readonly variants: ReadonlyArray<SpellVariantLine>;
 }

@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 10,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=64"
       }
     ],
     "description": [
@@ -135,9 +137,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 9]
@@ -155,7 +156,25 @@
       },
       {
         "key": "GrantItem",
+        "item": "9c40dd14-87f0-5596-90ea-f542fe704c6e",
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
         "item": "06309e58-6c21-5d39-a500-3d0c961bdc5b",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -956,7 +975,8 @@
       "keyAttribute": ["wis"],
       "hitPoints": 8,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster", "healer"]
     }
   },
   {
@@ -970,7 +990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "war-of-immortals"
+        "book": "war-of-immortals",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=65"
       }
     ],
     "description": [
@@ -1131,9 +1153,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 9]
@@ -1999,7 +2020,8 @@
       "keyAttribute": ["dex", "str"],
       "hitPoints": 10,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["melee"]
     }
   }
 ]

@@ -28,7 +28,7 @@ const LANG_FILES = {
 const PAGE = { _id: 'pAgEfIgHtEr00001', name: 'Fighter', type: 'text', text: { content: '<p>Warfare.</p>' } };
 
 /** An archive of `files` beside the manifest and lang files, less the paths in `without`. */
-function release(files: Record<string, unknown>, without: readonly string[] = []): FoundryRelease {
+function release(files: Record<string, unknown>, without: ReadonlyArray<string> = []): FoundryRelease {
   return readFoundryRelease(
     new Map([
       [`${ROOT}/system.pf2e.json`, MANIFEST],
@@ -40,7 +40,7 @@ function release(files: Record<string, unknown>, without: readonly string[] = []
 }
 
 describe('readFoundryRelease', () => {
-  test('reads journals of journal packs beside the item documents, and no other pack types', () => {
+  test('reads journals of journal packs and actors of actor packs beside the item documents', () => {
     const read = release({
       'packs/pf2e/feats/sudden-charge.json': {
         _id: 'fEaT000000000002',
@@ -49,7 +49,7 @@ describe('readFoundryRelease', () => {
         system: {},
       },
       'packs/pf2e/journals/archetypes.json': { _id: 'vx5FGEG34AxI2dow', name: 'Archetypes', pages: [PAGE] },
-      'packs/pf2e/iconics/amiri.json': { _id: 'aCtOr00000000001', name: 'Amiri', type: 'character' },
+      'packs/pf2e/iconics/amiri.json': { _id: 'aCtOr00000000001', name: 'Amiri', type: 'character', system: {} },
     });
 
     expect(read.documents.map(({ document }) => document.name)).toEqual(['Sudden Charge']);
@@ -60,6 +60,25 @@ describe('readFoundryRelease', () => {
         journal: { _id: 'vx5FGEG34AxI2dow', name: 'Archetypes', pages: [PAGE] },
       },
     ]);
+    expect(read.actors.map(({ actor }) => actor.name)).toEqual(['Amiri']);
+    expect(read.unreadable).toEqual([]);
+  });
+
+  test('reads a release before 6.0, whose manifest is static/system.json and whose packs sit below packs/', () => {
+    const read = readFoundryRelease(
+      new Map([
+        ['5.16.1/static/system.json', MANIFEST],
+        ['5.16.1/static/lang/en.json', JSON.stringify(LANG_FILES['static/lang/en.json'])],
+        ['5.16.1/static/lang/re-en.json', JSON.stringify(LANG_FILES['static/lang/re-en.json'])],
+        ['5.16.1/static/lang/kingmaker-en.json', JSON.stringify(LANG_FILES['static/lang/kingmaker-en.json'])],
+        [
+          '5.16.1/packs/feats/sudden-charge.json',
+          JSON.stringify({ _id: 'fEaT000000000002', name: 'Sudden Charge', type: 'feat', system: {} }),
+        ],
+      ]),
+    );
+
+    expect(read.documents.map(({ document }) => document.name)).toEqual(['Sudden Charge']);
     expect(read.unreadable).toEqual([]);
   });
 

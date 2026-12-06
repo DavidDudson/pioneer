@@ -3,19 +3,11 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "action:time-reversal",
-      "foundry": "Compendium.pf2e.adventure-specific-actions.Item.nqvcehh10TCwADjE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Dark Archive (Remastered)"
-        }
-      ]
-    },
     {
       "type": "entry",
       "pack": "treasure-vault",
@@ -190,18 +182,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "consumable:bargainers-instrument",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.VFUOEkaCaSCJsu6U",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "consumable:burial-oil-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.UOt1kd4ccF9sX9bt",
       "gaps": [
@@ -369,7 +349,8 @@
             ],
             "flag": "dragon",
             "key": "ChoiceSet",
-            "requiresEquipped": false
+            "requiresEquipped": false,
+            "rollOption": "dragon-breath-scale-dragon"
           }
         },
         {
@@ -381,8 +362,106 @@
             "mode": "add",
             "property": "other-tags",
             "requiresEquipped": false,
-            "value": "{item|flags.system.rulesSelections.dragon}"
+            "value": "adamantine",
+            "predicate": ["dragon-breath-scale-dragon:adamantine"]
           }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "conspirator",
+            "predicate": ["dragon-breath-scale-dragon:conspirator"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "diabolic",
+            "predicate": ["dragon-breath-scale-dragon:diabolic"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "empyreal",
+            "predicate": ["dragon-breath-scale-dragon:empyreal"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "fortune",
+            "predicate": ["dragon-breath-scale-dragon:fortune"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "horned",
+            "predicate": ["dragon-breath-scale-dragon:horned"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "mirage",
+            "predicate": ["dragon-breath-scale-dragon:mirage"]
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{item|id}",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "other-tags",
+            "requiresEquipped": false,
+            "value": "omen",
+            "predicate": ["dragon-breath-scale-dragon:omen"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "effect",
+          "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Dragon Breath Scale"
         },
         {
           "type": "enricher",
@@ -1781,10 +1860,6 @@
       "pack": "treasure-vault",
       "slug": "effect:effect-ancestral-geometry",
       "foundry": "Compendium.pf2e.equipment-effects.Item.oI7DVO9uKNG4zGtZ",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
       "gaps": [
         {
           "type": "rule",
@@ -1796,79 +1871,8 @@
             "slug": "ancestral-geometry",
             "value": "@item.badge.value"
           }
-        },
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "badge.formula",
-          "raw": {
-            "category": "equipment",
-            "duration": {
-              "type": "time",
-              "count": 1,
-              "unit": "day",
-              "expiry": "turn-start"
-            },
-            "badge": {
-              "type": "formula",
-              "formula": "2d20kh1"
-            }
-          }
         }
-      ],
-      "document": {
-        "_id": "oI7DVO9uKNG4zGtZ",
-        "name": "Effect: Ancestral Geometry",
-        "type": "effect",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Treasure Vault (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 1
-          },
-          "traits": {
-            "value": []
-          },
-          "description": {
-            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.Ancestral Geometry]</p>\n<p>Roll 2d20 and record the highest result. Then roll 1d6 and note a type of saving throw: 1–2 Fortitude, 3–4 Reflex, and 5–6 Will.</p>"
-          },
-          "rules": [
-            {
-              "key": "GrantItem",
-              "uuid": "Compendium.pf2e.equipment-effects.Item.Effect: Ancestral Geometry (Save Type)"
-            },
-            {
-              "key": "SubstituteRoll",
-              "removeAfterRoll": "if-enabled",
-              "selector": "{actor|flags.system.ancestralGeometry}",
-              "slug": "ancestral-geometry",
-              "value": "@item.badge.value"
-            }
-          ],
-          "badge": {
-            "evaluate": true,
-            "reevaluate": null,
-            "type": "formula",
-            "value": "2d20kh1"
-          },
-          "duration": {
-            "expiry": "turn-start",
-            "sustained": false,
-            "unit": "days",
-            "value": 1
-          },
-          "start": {
-            "initiative": null,
-            "value": 0
-          },
-          "tokenIcon": {
-            "show": false
-          }
-        }
-      }
+      ]
     },
     {
       "type": "entry",
@@ -1907,230 +1911,6 @@
             "path": "flags.system.ancestralGeometry",
             "predicate": ["parent:badge:value:3"],
             "value": "will"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-beastmasters-sigil-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.M1HKNPpqkjFI9A4q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "beastmasters-sigil"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-beastmasters-sigil-melee-weapon",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.rdHzCYZEWpy2rTfI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "beastmasters-sigil"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-beastmasters-sigil-ranged-weapon",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.EPqnA5OlNpwr41Os",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:beastmasters-sigil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Beastmaster's Sigil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "beastmasters-sigil"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "predicate": ["item:ranged"],
-              "types": ["weapon"]
-            },
-            "flag": "effectBeastmastersSigilRangedWeapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": [
-              "adjacent-sigil-summon",
-              {
-                "or": ["beastmasters-sigil:beastmasters-sigil", "beastmasters-sigil:beastmasters-sigil-greater"]
-              }
-            ],
-            "selector": "{item|flags.system.rulesSelections.effectBeastmastersSigilRangedWeapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "hideIfDisabled": true,
-            "key": "DamageDice",
-            "predicate": ["adjacent-sigil-summon", "beastmasters-sigil:beastmasters-sigil-major"],
-            "selector": "{item|flags.system.rulesSelections.effectBeastmastersSigilRangedWeapon}-damage"
           }
         }
       ]
@@ -2232,92 +2012,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blade-byrnie",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blade Byrnie"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blade-byrnie-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blade Byrnie (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blade-byrnie-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blade Byrnie (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "blade-byrnie"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.BonusLabel.PlusOne",
-                "predicate": ["blade-byrnie:blade-byrnie"],
-                "value": 1
-              },
-              {
-                "label": "PF2E.SpecificRule.BonusLabel.PlusTwo",
-                "predicate": [
-                  {
-                    "or": ["blade-byrnie:blade-byrnie", "blade-byrnie:blade-byrnie-greater"]
-                  }
-                ],
-                "value": 2
-              },
-              {
-                "label": "PF2E.SpecificRule.BonusLabel.PlusThree",
-                "value": 3
-              }
-            ],
-            "flag": "bonus",
-            "key": "ChoiceSet",
-            "predicate": [
-              {
-                "not": "parent:origin:item"
-              }
-            ],
-            "prompt": "PF2E.SpecificRule.Prompt.Bonus"
-          }
-        },
-        {
-          "type": "rule",
           "key": "GrantItem",
           "raw": {
             "flag": "bladeByrnieDagger",
@@ -2351,10 +2045,45 @@
             "predicate": [
               {
                 "not": "parent:origin:item"
-              }
+              },
+              "effect-blade-byrnie-bonus:1"
             ],
             "property": "runes-potency",
-            "value": "@item.flags.system.rulesSelections.bonus"
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "not": "parent:origin:item"
+              },
+              "effect-blade-byrnie-bonus:2"
+            ],
+            "property": "runes-potency",
+            "value": 2
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemId": "{actor|flags.system.trackedItems.bladeByrnieDagger}",
+            "key": "ItemAlteration",
+            "mode": "upgrade",
+            "predicate": [
+              {
+                "not": "parent:origin:item"
+              },
+              "effect-blade-byrnie-bonus:3"
+            ],
+            "property": "runes-potency",
+            "value": 3
           }
         },
         {
@@ -2393,57 +2122,6 @@
       "slug": "effect:effect-blood-booster",
       "foundry": "Compendium.pf2e.equipment-effects.Item.LfhCO3rP5ImzPyNY",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blood-booster-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blood Booster (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blood-booster-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blood Booster (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:blood-booster-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Blood Booster (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "blood-booster"
-          }
-        },
         {
           "type": "rule",
           "key": "Resistance",
@@ -2501,48 +2179,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-book-of-warding-prayers",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.GqXIV46JqB8x8eEN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.resistance}",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-bracers-of-devotion",
       "foundry": "Compendium.pf2e.equipment-effects.Item.RwDdIlkzt8TpEjHD",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "predicate": ["feature:blessed-armament"],
-                "value": "Compendium.pf2e.classfeatures.Item.Blessed Armament"
-              },
-              {
-                "predicate": ["feature:blessed-shield"],
-                "value": "Compendium.pf2e.classfeatures.Item.Blessed Shield"
-              },
-              {
-                "predicate": ["feature:blessed-swiftness"],
-                "value": "Compendium.pf2e.classfeatures.Item.Blessed Swiftness"
-              }
-            ],
-            "key": "ChoiceSet",
-            "rollOption": "bracers-of-devotion"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -2560,130 +2199,6 @@
             "predicate": ["bracers-of-devotion:blessed-shield"],
             "toggleable": true,
             "value": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["bracers-of-devotion-resistance", "self:trait:unholy"],
-            "type": "holy",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["bracers-of-devotion-resistance", "self:trait:holy"],
-            "type": "unholy",
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": [
-              "bracers-of-devotion-resistance",
-              {
-                "nor": ["self:trait:holy", "self:trait:unholy"]
-              }
-            ],
-            "type": "unholy",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-chromatic-jellyfish-oil",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.YUj20zJ4bNAoc0nJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:chromatic-jellyfish-oil-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Chromatic Jellyfish Oil (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:chromatic-jellyfish-oil-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Chromatic Jellyfish Oil (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:chromatic-jellyfish-oil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Chromatic Jellyfish Oil (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "chromatic-jellyfish-oil"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-lesser"],
-            "type": ["critical-hits", "precision"],
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-moderate"],
-            "type": ["critical-hits", "precision"],
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-greater"],
-            "type": ["critical-hits", "precision"],
-            "value": 15
           }
         }
       ]
@@ -2703,82 +2218,6 @@
             "label": "PF2E.IWR.Custom.AllDamageFromDivineSpells",
             "type": "custom",
             "value": "@item.origin.flags.system.cloisterRobeResistance"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-desolation-locket-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.WJ9L6rgUTZVV7vEE",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:desolation-locket",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Desolation Locket"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:desolation-locket-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Desolation Locket (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:desolation-locket-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Desolation Locket (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "desolation-locket"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-energy-adaptive",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.RfRoAdN9r06xId6r",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.resistance}",
-            "value": 5
           }
         }
       ]
@@ -2917,110 +2356,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-greater",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.6lzmzeWRo6mv6g2C",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-greater:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-lesser",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.6Ao5NDu2J7qGwZxW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-lesser:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-fury-cocktail-moderate",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.QaiSmpjSUhORG800",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "predicate": ["fury-cocktail-moderate:titanic"],
-            "reach": {
-              "upgrade": 10
-            },
-            "resizeEquipment": true,
-            "value": "large"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-ghostcallers-planchette-armor",
       "foundry": "Compendium.pf2e.equipment-effects.Item.EjLVjt3GMeHM0Ai3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ghostcallers-planchette",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ghostcaller's Planchette"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ghostcallers-planchette-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ghostcaller's Planchette (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "ghostcallers-planchette"
-          }
-        },
         {
           "type": "rule",
           "key": "Resistance",
@@ -3063,44 +2401,6 @@
       "slug": "effect:effect-ghostcallers-planchette-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.grXFmNl8Zy3VRVpR",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ghostcallers-planchette",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ghostcaller's Planchette"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ghostcallers-planchette-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ghostcaller's Planchette (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "ghostcallers-planchette"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -3250,44 +2550,6 @@
           "type": "rule",
           "key": "ChoiceSet",
           "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:grudgestone",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Grudgestone"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:grudgestone-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Grudgestone (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "grudgestone"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
             "choices": {
               "includeHandwraps": true,
               "ownedItems": true,
@@ -3327,112 +2589,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-illuminated-folio",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.8YZX34sJOIH32VwI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["fire", "water"],
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-insight-coffee",
       "foundry": "Compendium.pf2e.equipment-effects.Item.2qHgwcYtCg4csC2w",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:insight-coffee-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Insight Coffee (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:insight-coffee-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Insight Coffee (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:insight-coffee-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Insight Coffee (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "insight-coffee"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.Skill.Arcana",
-                "value": "arcana"
-              },
-              {
-                "label": "PF2E.Skill.Medicine",
-                "value": "medicine"
-              },
-              {
-                "label": "PF2E.Skill.Nature",
-                "value": "nature"
-              },
-              {
-                "label": "PF2E.Skill.Occultism",
-                "value": "occultism"
-              },
-              {
-                "label": "PF2E.Skill.Religion",
-                "value": "religion"
-              },
-              {
-                "label": "PF2E.Skill.Society",
-                "value": "society"
-              }
-            ],
-            "flag": "insightCoffee",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Skill"
-          }
-        },
         {
           "type": "rule",
           "key": "DamageAlteration",
@@ -3456,42 +2615,6 @@
             "selectors": ["inline-damage"],
             "value": 8
           }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "predicate": ["action:recall-knowledge"],
-            "selector": "{item|flags.system.rulesSelections.insightCoffee}",
-            "slug": "insight-coffee-bonus",
-            "type": "item",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "predicate": ["insight-coffee:insight-coffee-moderate"],
-            "selector": "{item|flags.system.rulesSelections.insightCoffee}",
-            "slug": "insight-coffee-bonus",
-            "value": 3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "upgrade",
-            "predicate": ["insight-coffee:insight-coffee-greater"],
-            "selector": "{item|flags.system.rulesSelections.insightCoffee}",
-            "slug": "insight-coffee-bonus",
-            "value": 4
-          }
         }
       ]
     },
@@ -3501,83 +2624,6 @@
       "slug": "effect:effect-instinct-crown",
       "foundry": "Compendium.pf2e.equipment-effects.Item.1eoxVAx1z9AoNKTt",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:instinct-crown-animal",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.classfeatures.Item.Animal Instinct"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:instinct-crown-fury",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.classfeatures.Item.Fury Instinct"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:instinct-crown-giant",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.classfeatures.Item.Giant Instinct"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:instinct-crown-spirit",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.classfeatures.Item.Spirit Instinct"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:instinct-crown-superstition",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.classfeatures.Item.Superstition Instinct"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Barbarian.Instinct.Prompt",
-            "rollOption": "instinct-crown-boon"
-          }
-        },
         {
           "type": "rule",
           "key": "TempHP",
@@ -3637,119 +2683,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-jolt-coil-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.9mIS76oZkxXQ4g3T",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "jolt-coil"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-jolt-coil-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.mHIdEC7RX6isILiM",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jolt-coil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jolt Coil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "jolt-coil"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -3805,119 +2741,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-jyotis-feather-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.hozXQvKqp62DnawX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "jyotis-feather"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-jyotis-feather-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.KJXNLvJAl0mNnGvn",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:jyotis-feather-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Jyoti's Feather (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "jyotis-feather"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -3979,234 +2805,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-life-boosting-oil",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.49e80oS2x19jiGw9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-boosting-oil-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life-Boosting Oil (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-boosting-oil-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life-Boosting Oil (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-boosting-oil-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life-Boosting Oil (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-boosting-oil-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life-Boosting Oil (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "life-boosting-oil"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-life-shot",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.GPWMktaOERQIx83M",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-minor",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (Minor)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (Major)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:life-shot-true",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Life Shot (True)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "rollOption": "life-shot"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-lightweave-scarf-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.LqeLET7SuBja2ck9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:lightweave-scarf",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Lightweave Scarf"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:lightweave-scarf-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Lightweave Scarf (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:lightweave-scarf-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Lightweave Scarf (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "lightweave-scarf"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-merciful-balm",
       "foundry": "Compendium.pf2e.equipment-effects.Item.ycKxoeZwg7g9Ivh5",
       "gaps": [
@@ -4240,253 +2838,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-numbing-tonic",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.rmVyC6Xb8O9WPvZz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-minor",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (Minor)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (Major)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:numbing-tonic-true",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Numbing Tonic (True)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "numbing-tonic"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-minor"],
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-lesser"],
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-moderate"],
-            "value": 10
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-greater"],
-            "value": 15
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-major"],
-            "value": 20
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": true,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "predicate": ["numbing-tonic:numbing-tonic-true"],
-            "value": 25
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-ooze-ammunition",
       "foundry": "Compendium.pf2e.equipment-effects.Item.m77YnEX1T7bdk7Qa",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ooze-ammunition-lesser",
-                      "parent:origin:item:ammo:slug:ooze-ammunition-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ooze Ammunition (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ooze-ammunition-moderate",
-                      "parent:origin:item:ammo:slug:ooze-ammunition-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ooze Ammunition (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ooze-ammunition-greater",
-                      "parent:origin:item:ammo:slug:ooze-ammunition-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ooze Ammunition (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:ooze-ammunition-major",
-                      "parent:origin:item:ammo:slug:ooze-ammunition-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Ooze Ammunition (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "ooze-ammunition"
-          }
-        },
         {
           "type": "rule",
           "key": "GrantItem",
@@ -4568,167 +2922,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-ouroboros-buckles-swarm-of-snakes",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.MwOIzOn144wosWHQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "BattleForm",
-          "raw": {
-            "key": "BattleForm",
-            "overrides": {
-              "armorClass": {
-                "ignoreCheckPenalty": true,
-                "ignoreSpeedReduction": true,
-                "modifier": "16 + @actor.level"
-              },
-              "resistances": [
-                {
-                  "type": "physical",
-                  "value": 5
-                }
-              ],
-              "senses": {
-                "lowLightVision": {},
-                "scent": {
-                  "acuity": "imprecise",
-                  "range": 30
-                }
-              },
-              "size": "lg",
-              "speeds": {
-                "climb": 20,
-                "land": 20,
-                "swim": 20
-              },
-              "traits": ["large"],
-              "weaknesses": [
-                {
-                  "type": ["area-damage", "splash-damage"],
-                  "value": 5
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-phantasmal-doorknob-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.PBvLrztlLIfr2dlV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "phantasmal-doorknob"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-phantasmal-doorknob-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.5mQ51m1lqQlvfi8n",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:phantasmal-doorknob-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Phantasmal Doorknob (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "phantasmal-doorknob"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -4779,237 +2975,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-poison-fizz",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.AJNUrLJgTC0AdBhS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:poison-fizz-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Poison Fizz (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:poison-fizz-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Poison Fizz (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:poison-fizz-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Poison Fizz (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "poison-fizz"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-resonating-fork-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.Plga97M3LVFZqhiP",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:resonating-fork",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Resonating Fork"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:resonating-fork-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Resonating Fork (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:resonating-fork-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Resonating Fork (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "resonating-fork"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-rime-crystal-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.gAQaizpMbZLDbzg7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "rime-crystal"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-rime-crystal-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.IiDpW99zrh7zHxmQ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:rime-crystal-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Rime Crystal (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "rime-crystal"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -5068,119 +3036,9 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-sanguine-fang-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.mQgA7XmjVI6WG6oq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "sanguine-fang"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-sanguine-fang-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.bKEx53h6lrFOYvpu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:sanguine-fang-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Sanguine Fang (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "sanguine-fang"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -5239,144 +3097,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-saurian-spike-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.AYLthNtyUlWmKqhW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:saurian-spike",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Saurian Spike"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:saurian-spike-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Saurian Spike (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:saurian-spike-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Saurian Spike (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "saurian-spike"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-seventh-prism-pentagonal",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.19YECUFY5of8c0yl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["item:slug:dizzying-colors"],
-            "property": "area-size",
-            "value": 20
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-silver-crescent",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.KFq5wnjdzyrycEnB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:silver-crescent-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Silver Crescent (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:silver-crescent-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Silver Crescent (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:silver-crescent-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Silver Crescent (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "silver-crescent"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "effect:effect-soothing-toddy",
       "foundry": "Compendium.pf2e.equipment-effects.Item.kIzYHyIN6xzbocuh",
       "gaps": [
@@ -5388,83 +3108,44 @@
             "predicate": [
               {
                 "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
-              }
+              },
+              "effect-soothing-toddy-soothing:auditory"
             ],
             "selector": "saving-throw",
             "type": "item",
             "value": 1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-soothing-tonic",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.p5KpVsJVzhoJ4OrS",
-      "gaps": [
+        },
         {
           "type": "rule",
-          "key": "ChoiceSet",
+          "key": "FlatModifier",
           "raw": {
-            "adjustName": false,
-            "choices": [
+            "key": "FlatModifier",
+            "predicate": [
               {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:soothing-tonic-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Soothing Tonic (Lesser)"
+                "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
               },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:soothing-tonic-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Soothing Tonic (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:soothing-tonic-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Soothing Tonic (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:soothing-tonic-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Soothing Tonic (Major)"
-              }
+              "effect-soothing-toddy-soothing:olfactory"
             ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "soothing-tonic"
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": [
+              {
+                "or": ["item:trait:emotion", "item:trait:{item|flags.system.rulesSelections.soothing}"]
+              },
+              "effect-soothing-toddy-soothing:visual"
+            ],
+            "selector": "saving-throw",
+            "type": "item",
+            "value": 1
           }
         }
       ]
@@ -5528,62 +3209,7 @@
       "pack": "treasure-vault",
       "slug": "effect:effect-tome-of-restorative-cleansing",
       "foundry": "Compendium.pf2e.equipment-effects.Item.r1IsOaxM5tgVU29b",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:tome-of-restorative-cleansing-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:tome-of-restorative-cleansing-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:tome-of-restorative-cleansing-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "tome-of-restorative-cleansing"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -5616,140 +3242,8 @@
             "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-greater"],
             "value": 3
           }
-        },
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "badge.formula",
-          "raw": {
-            "category": "equipment",
-            "duration": {
-              "type": "time",
-              "count": 1,
-              "unit": "hour",
-              "expiry": "turn-start"
-            },
-            "badge": {
-              "type": "formula",
-              "formula": "(@actor.flags.system.spellheart.tomeOfRestorativeCleansing)d8"
-            }
-          }
         }
-      ],
-      "document": {
-        "_id": "r1IsOaxM5tgVU29b",
-        "name": "Effect: Tome of Restorative Cleansing",
-        "type": "effect",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Treasure Vault (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 5
-          },
-          "traits": {
-            "value": []
-          },
-          "description": {
-            "value": "<p>Granted by @UUID[Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Lesser)], @UUID[Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Moderate)], @UUID[Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Greater)]</p>\n<p>You gain temporary Hit Points.</p>"
-          },
-          "rules": [
-            {
-              "adjustName": false,
-              "choices": [
-                {
-                  "predicate": [
-                    {
-                      "or": [
-                        "parent:origin:item:slug:tome-of-restorative-cleansing-lesser",
-                        {
-                          "not": "parent:origin:item"
-                        }
-                      ]
-                    }
-                  ],
-                  "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Lesser)"
-                },
-                {
-                  "predicate": [
-                    {
-                      "or": [
-                        "parent:origin:item:slug:tome-of-restorative-cleansing-moderate",
-                        {
-                          "not": "parent:origin:item"
-                        }
-                      ]
-                    }
-                  ],
-                  "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Moderate)"
-                },
-                {
-                  "predicate": [
-                    {
-                      "or": [
-                        "parent:origin:item:slug:tome-of-restorative-cleansing-greater",
-                        {
-                          "not": "parent:origin:item"
-                        }
-                      ]
-                    }
-                  ],
-                  "value": "Compendium.pf2e.equipment-srd.Item.Tome of Restorative Cleansing (Greater)"
-                }
-              ],
-              "key": "ChoiceSet",
-              "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-              "rollOption": "tome-of-restorative-cleansing"
-            },
-            {
-              "key": "ActiveEffectLike",
-              "mode": "override",
-              "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
-              "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-lesser"],
-              "value": 1
-            },
-            {
-              "key": "ActiveEffectLike",
-              "mode": "override",
-              "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
-              "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-moderate"],
-              "value": 2
-            },
-            {
-              "key": "ActiveEffectLike",
-              "mode": "override",
-              "path": "flags.system.spellheart.tomeOfRestorativeCleansing",
-              "predicate": ["tome-of-restorative-cleansing:tome-of-restorative-cleansing-greater"],
-              "value": 3
-            },
-            {
-              "key": "TempHP",
-              "value": "@item.badge.value"
-            }
-          ],
-          "badge": {
-            "evaluate": true,
-            "reevaluate": null,
-            "type": "formula",
-            "value": "(@actor.flags.system.spellheart.tomeOfRestorativeCleansing)d8"
-          },
-          "duration": {
-            "expiry": "turn-start",
-            "sustained": false,
-            "unit": "hours",
-            "value": 1
-          },
-          "start": {
-            "initiative": null,
-            "value": 0
-          },
-          "tokenIcon": {
-            "show": true
-          }
-        }
-      }
+      ]
     },
     {
       "type": "entry",
@@ -5777,44 +3271,6 @@
       "slug": "effect:effect-warding-statuette-armor",
       "foundry": "Compendium.pf2e.equipment-effects.Item.Empv55xGFN2Mk3cu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:warding-statuette",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Warding Statuette"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:warding-statuette-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Warding Statuette (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "warding-statuette"
-          }
-        },
         {
           "type": "rule",
           "key": "Resistance",
@@ -5963,97 +3419,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "effect:effect-wounding-oil",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.2gRnUwzPylifTrUO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "effectWoundingOil",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.effectWoundingOil}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "property": "property-runes",
-            "value": "wounding"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-wyrm-spindle-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.C8LxBHncfvvofXfj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:wyrm-spindle",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Wyrm Spindle"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:wyrm-spindle-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Wyrm Spindle (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:wyrm-spindle-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Wyrm Spindle (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "wyrm-spindle"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:alchemists-flamethrower",
       "foundry": "Compendium.pf2e.equipment-srd.Item.gdaLHiWRhB1l2Xr3",
       "gaps": [
@@ -6064,22 +3429,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:ancestral-geometry",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.PSKFnWMq5daOJa1R",
-      "gaps": [
-        {
-          "type": "link",
-          "entry": "treasure-vault/effect:effect-ancestral-geometry",
-          "element": {
-            "type": "ref",
-            "id": "3d3c36b5-a1ad-5fe0-b45f-13a1baff2c4e"
-          }
         }
       ]
     },
@@ -6224,18 +3573,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:dawnflower-beads",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.rnhXFlynrb79chQ5",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:desolation-locket",
       "foundry": "Compendium.pf2e.equipment-srd.Item.mOOJwTOxEFYfi9LV",
       "gaps": [
@@ -6302,75 +3639,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:drums-of-war-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nXq9pxB3RVnGb0rB",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Dark Archive (Remastered)"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:dullahan-codex",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.1wrRaLsT6nuz8gj6",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder War of Immortals"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:eidolon-cape",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nxAMYJrG96yn9iBq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitArcane",
-                "value": "arcana"
-              },
-              {
-                "label": "PF2E.TraitDivine",
-                "value": "religion"
-              },
-              {
-                "label": "PF2E.TraitOccult",
-                "value": "occultism"
-              },
-              {
-                "label": "PF2E.TraitPrimal",
-                "value": "nature"
-              }
-            ],
-            "flag": "eidolonCapeSelection",
-            "key": "ChoiceSet",
-            "prompt": "Select your eidolon's tradition"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": "{item|flags.system.rulesSelections.eidolonCapeSelection}",
-            "type": "item",
-            "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:faith-tattoo",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rT93xVoebhCm9uVA",
       "gaps": [
@@ -6386,10 +3654,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
         }
       ]
     },
@@ -6411,10 +3675,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
         }
       ]
     },
@@ -6436,10 +3696,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
         }
       ]
     },
@@ -6461,10 +3717,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
         }
       ]
     },
@@ -7020,18 +4272,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:starfaring-cloak",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.oPZ2s4KmwaNXiUcc",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder War of Immortals"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:thunderblast-slippers",
       "foundry": "Compendium.pf2e.equipment-srd.Item.LV8nFuV3NiNYlxpo",
       "gaps": [
@@ -7058,54 +4298,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:tome-of-restorative-cleansing-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.m9v1YKUvQuFGVZ10",
-      "gaps": [
-        {
-          "type": "link",
-          "entry": "treasure-vault/effect:effect-tome-of-restorative-cleansing",
-          "element": {
-            "type": "ref",
-            "id": "e8d87e87-1a49-519c-bdca-d63b8df0a9a2"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:tome-of-restorative-cleansing-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.KqzTdCwrfoqfSR5b",
-      "gaps": [
-        {
-          "type": "link",
-          "entry": "treasure-vault/effect:effect-tome-of-restorative-cleansing",
-          "element": {
-            "type": "ref",
-            "id": "e8d87e87-1a49-519c-bdca-d63b8df0a9a2"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:tome-of-restorative-cleansing-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.NwyyVc5G6zUbcXRs",
-      "gaps": [
-        {
-          "type": "link",
-          "entry": "treasure-vault/effect:effect-tome-of-restorative-cleansing",
-          "element": {
-            "type": "ref",
-            "id": "e8d87e87-1a49-519c-bdca-d63b8df0a9a2"
-          }
         }
       ]
     },
@@ -7263,138 +4455,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrms-wingspan",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WgW14gY5SPxQuf78",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitArcane",
-                "value": "force"
-              },
-              {
-                "label": "PF2E.TraitDivine",
-                "value": "spirit"
-              },
-              {
-                "label": "PF2E.TraitOccult",
-                "value": "mental"
-              },
-              {
-                "label": "PF2E.TraitPrimal",
-                "value": "fire"
-              }
-            ],
-            "flag": "resistance",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.resistance}",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrms-wingspan-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.eBUWprW319xzAh5B",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitArcane",
-                "value": "force"
-              },
-              {
-                "label": "PF2E.TraitDivine",
-                "value": "spirit"
-              },
-              {
-                "label": "PF2E.TraitOccult",
-                "value": "mental"
-              },
-              {
-                "label": "PF2E.TraitPrimal",
-                "value": "fire"
-              }
-            ],
-            "flag": "resistance",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.resistance}",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrms-wingspan-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ngUqDJjNCbzS3rxX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitArcane",
-                "value": "force"
-              },
-              {
-                "label": "PF2E.TraitDivine",
-                "value": "spirit"
-              },
-              {
-                "label": "PF2E.TraitOccult",
-                "value": "mental"
-              },
-              {
-                "label": "PF2E.TraitPrimal",
-                "value": "fire"
-              }
-            ],
-            "flag": "resistance",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.resistance}",
-            "value": 15
-          }
         }
       ]
     },
@@ -7748,71 +4808,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "rune:flurrying",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GNX0BNOoCSOYPedi",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "etched-onto-melee-weapon-monk"
-        }
-      ],
-      "document": {
-        "_id": "GNX0BNOoCSOYPedi",
-        "name": "Flurrying",
-        "type": "equipment",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Treasure Vault (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 7
-          },
-          "traits": {
-            "value": ["magical"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>When you make a Flurry of Blows using the etched weapon and your first Strike reduces a creature to 0 Hit Points, you can make your second Strike with an echo of the weapon, increasing the reach to 30 feet.</p>\n<p><strong>Activate</strong> <span class=\"action-glyph\">2</span> (concentrate, force)</p>\n<p><strong>Frequency</strong> once per day</p><hr /><p><strong>Effect</strong> The weapon casts a @UUID[Compendium.pf2e.spells-srd.Item.Spiritual Armament] spell. The ghostly weapon looks like the etched weapon. Use your normal attack bonus and damage for the weapon instead of the damage listed in the spell, but use your Wisdom modifier instead of Strength when determining damage. You can choose to make a Flurry of Blows instead of a Strike when the <em>spiritual armament</em> attacks; this still counts as your flourish for the turn. You can Sustain this activation in the same manner as the spell.</p>"
-          },
-          "rules": [],
-          "baseItem": null,
-          "bulk": {
-            "value": 0
-          },
-          "containerId": null,
-          "hardness": 0,
-          "hp": {
-            "max": 0,
-            "value": 0
-          },
-          "material": {
-            "grade": null,
-            "type": null
-          },
-          "price": {
-            "value": {
-              "gp": 360
-            }
-          },
-          "quantity": 1,
-          "size": "med",
-          "usage": {
-            "value": "etched-onto-melee-weapon-monk"
-          }
-        }
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "shield:sapling-shield-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.QR7rqHMuU72NA47A",
       "gaps": [
@@ -8117,78 +5112,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.tRmoj42jniQOdjYS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.eIGcGgQDBihvJsEo",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:accursed-staff-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jHCPejseO01ki3lO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:curse"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Staff.AccursedStaff.Note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:alicorn-lance",
       "foundry": "Compendium.pf2e.equipment-srd.Item.FSIDKg5gYiXlr39j",
       "gaps": [
@@ -8296,30 +5219,6 @@
             "group": "club",
             "traits": ["finesse", "monk", "parry", "sweep"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:celestial-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.S1ALL8osqV1pOtf3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:chronomancer-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.XBn3aapPC0x7X13W",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Dark Archive (Remastered)"
         }
       ]
     },
@@ -8467,30 +5366,6 @@
             "group": "spear",
             "traits": ["critical-fusion", "reach"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:librarian-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.bh1Jr4YqfXQe7r9I",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Lost Omens Rival Academies"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:librarian-staff-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.QFvB2qgpWdeEa4fT",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Lost Omens Rival Academies"
         }
       ]
     },

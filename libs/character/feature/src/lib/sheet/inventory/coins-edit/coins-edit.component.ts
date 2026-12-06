@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CharacterPatchField, CoinAmount } from '@pioneer/character/domain';
 import type { InlineEdit } from '@pioneer/frontier';
-import { Grid, InlineField, LocaleFormat, NumberInput } from '@pioneer/frontier';
+import { Grid, InlineEditor, InlineField, LocaleFormat, NumberInput } from '@pioneer/frontier';
 import { Coin } from '@pioneer/rules/sdk';
 
 import { CharacterStore } from '../../../data/character-store';
@@ -26,7 +26,7 @@ interface CoinField {
 /** The character's coins, one inline edit per coin; a save sends the whole purse with that coin changed. */
 @Component({
   selector: 'pio-coins-edit',
-  imports: [Grid, InlineField, NumberInput, TranslocoPipe],
+  imports: [Grid, InlineField, NumberInput, TranslocoPipe, InlineEditor],
   templateUrl: './coins-edit.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,7 +34,7 @@ export class CoinsEdit {
   readonly #store = inject(CharacterStore);
   readonly #format = inject(LocaleFormat);
 
-  protected readonly fields: readonly CoinField[] = Object.values(Coin).map((coin) => ({
+  protected readonly fields: ReadonlyArray<CoinField> = Object.values(Coin).map((coin) => ({
     coin,
     label: COIN_LABELS[coin],
     edit: sheetField<number>(this.#store.selected, {
@@ -48,9 +48,11 @@ export class CoinsEdit {
 
   async #save(coin: Coin, value: number): Promise<void> {
     const purse = this.#store.selected()?.document.inventory.coins;
+
     if (purse === undefined) {
       return;
     }
+
     await this.#store.patch({
       field: CharacterPatchField.SetCoins,
       coins: { ...purse, [coin]: CoinAmount.parse(value) },

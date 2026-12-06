@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { CampaignRole } from '@pioneer/campaign/domain';
+import { CampaignPageQuery, CampaignRole } from '@pioneer/campaign/domain';
 import type { Campaign, CampaignMember } from '@pioneer/campaign/domain';
 import { CampaignBuilder, fixtureGmId } from '@pioneer/campaign/domain/testing';
 import { fixedClock, newId, UserId, VersionConflictError } from '@pioneer/shared/kernel';
-import { rejection } from '@pioneer/shared/kernel/testing';
+import { errorRejection, rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';
 import { sql } from 'drizzle-orm';
@@ -17,6 +17,7 @@ import { DrizzleCampaignRepository } from './drizzle-campaign-repository';
  */
 const adminUrl = testDatabaseUrl();
 const at = fixedClock('2026-10-10T10:00:00Z').now();
+const everything = CampaignPageQuery.parse({});
 
 /** A bare users row, written as SQL: identity's tables are outside this context's boundary. */
 async function insertUser(database: TestDatabase, id: UserId): Promise<void> {
@@ -28,9 +29,11 @@ async function insertUser(database: TestDatabase, id: UserId): Promise<void> {
 
 function memberOf(campaign: Campaign, userId: UserId): CampaignMember {
   const member = campaign.members.find((candidate) => candidate.userId === userId);
+
   if (member === undefined) {
     throw new Error(`No member ${userId}`);
   }
+
   return member;
 }
 
@@ -67,7 +70,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     await repository.insert(alkenstar);
     await repository.insert(strangers);
 
-    const listed = await repository.listForMember(seelah);
+    const { items: listed } = await repository.pageForMember(seelah, everything);
     expect(listed.map((campaign) => campaign.id)).toStrictEqual([alkenstar.id, kingmaker.id]);
     const [first] = listed;
     expect(first?.members.map((member) => [member.userId, member.role])).toStrictEqual([
@@ -75,38 +78,43 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
       [ezren, CampaignRole.Player],
     ]);
     const stranger = UserId.parse(newId());
-    expect(await repository.listForMember(stranger)).toStrictEqual([]);
+    const outsider = await repository.pageForMember(stranger, everything);
+    expect(outsider.items).toStrictEqual([]);
   });
 
   test('a user is a member of a campaign once', async () => {
     const gatewalkers = await repository.insert(new CampaignBuilder().named('Gatewalkers').build());
-    const error = await rejection(
+
+    const error = await errorRejection(
       database.db.execute(
         sql`insert into campaign_members (id, campaign_id, user_id, role, joined_at) values (${newId()}, ${gatewalkers.id}, ${fixtureGmId}, 'player', ${at.toString()})`,
       ),
     );
-    expect(String((error as Error).cause)).toContain('campaign_members_campaign_user_idx');
+
+    expect(String(error.cause)).toContain('campaign_members_campaign_user_idx');
   });
 
   test('a campaign has one GM member', async () => {
     const wardens = await repository.insert(new CampaignBuilder().named('Wardens of Wildwood').build());
-    const error = await rejection(
+
+    const error = await errorRejection(
       database.db.execute(
         sql`insert into campaign_members (id, campaign_id, user_id, role, joined_at) values (${newId()}, ${wardens.id}, ${ezren}, 'gm', ${at.toString()})`,
       ),
     );
-    expect(String((error as Error).cause)).toContain('campaign_members_one_gm_idx');
+
+    expect(String(error.cause)).toContain('campaign_members_one_gm_idx');
   });
 
   test('a GM and every member must be existing users', async () => {
     const orphanGm = new CampaignBuilder().named('Orphaned').ranBy(UserId.parse(newId())).build();
-    const gmError = await rejection(repository.insert(orphanGm));
-    expect(String((gmError as Error).cause)).toContain('campaigns_gm_id_users_id_fk');
+    const gmError = await errorRejection(repository.insert(orphanGm));
+    expect(String(gmError.cause)).toContain('campaigns_gm_id_users_id_fk');
     expect(await repository.findById(orphanGm.id)).toBeUndefined();
 
     const orphanPlayer = new CampaignBuilder().named('Stray').withPlayer(UserId.parse(newId())).build();
-    const playerError = await rejection(repository.insert(orphanPlayer));
-    expect(String((playerError as Error).cause)).toContain('campaign_members_user_id_users_id_fk');
+    const playerError = await errorRejection(repository.insert(orphanPlayer));
+    expect(String(playerError.cause)).toContain('campaign_members_user_id_users_id_fk');
     // The campaign and its members are written together or not at all.
     expect(await repository.findById(orphanPlayer.id)).toBeUndefined();
   });
@@ -135,10 +143,12 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     const party = await repository.insert(
       new CampaignBuilder().named('Rusthenge').withPlayer(ezren).withPlayer(seelah).build(),
     );
+
     const removed = party.withoutMember(memberOf(party, ezren).id);
     expect(await repository.updateMembers(removed, party.version)).toStrictEqual(removed);
     expect(await repository.findById(party.id)).toStrictEqual(removed);
-    expect(await repository.listForMember(ezren)).not.toContainEqual(expect.objectContaining({ id: party.id }));
+    const ezrens = await repository.pageForMember(ezren, everything);
+    expect(ezrens.items).not.toContainEqual(expect.objectContaining({ id: party.id }));
   });
 
   test('updateMembers hands the GM role over within the one-GM index', async () => {
@@ -154,6 +164,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     const party = await repository.insert(
       new CampaignBuilder().named('Night of the Gray Death').withPlayer(ezren).withPlayer(seelah).build(),
     );
+
     await repository.updateMembers(party.withoutMember(memberOf(party, seelah).id), party.version);
     const stale = party.withGm(memberOf(party, ezren).id);
     expect(await rejection(repository.updateMembers(stale, party.version))).toBeInstanceOf(VersionConflictError);
@@ -166,10 +177,11 @@ describe.skipIf(adminUrl === undefined)('DrizzleCampaignRepository (postgres)', 
     const party = await repository.insert(
       new CampaignBuilder().named('Fists of the Ruby Phoenix').withPlayer(ezren).build(),
     );
+
     const handed = party.withGm(memberOf(party, ezren).id);
     await repository.updateMembers(handed, party.version);
     await repository.updateMembers(handed.withoutMember(memberOf(party, fixtureGmId).id), handed.version);
-    await repository.listForMember(fixtureGmId);
+    await repository.pageForMember(fixtureGmId, everything);
     await repository.findById(new CampaignBuilder().named('Abomination Vaults').build().id);
     expect(await unindexedQueries(database.db, recorder)).toStrictEqual([]);
   });

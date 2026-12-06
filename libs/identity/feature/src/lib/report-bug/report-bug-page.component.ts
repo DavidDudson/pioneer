@@ -4,19 +4,23 @@ import { form, FormField, validateStandardSchema } from '@angular/forms/signals'
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
+  Alert,
+  AlertTone,
   AsyncButton,
   AsyncForm,
+  Field,
+  FieldError,
+  FieldHint,
   Heading,
-  Message,
-  MessageTone,
+  Label,
   Page,
   PageBody,
   PageHeader,
   Stack,
   Surface,
   Text,
-  TextAreaField,
-  ToggleButtonField,
+  TextArea,
+  ToggleButton,
 } from '@pioneer/frontier';
 import { BugReporter } from '@pioneer/identity/data-access';
 import { BugReportParam, HttpStatus, Uuid } from '@pioneer/shared/kernel';
@@ -53,19 +57,23 @@ interface AttachedCharacter {
 @Component({
   selector: 'pio-report-bug-page',
   imports: [
+    Alert,
     AsyncButton,
     AsyncForm,
+    Field,
+    FieldError,
+    FieldHint,
     FormField,
     Heading,
-    Message,
+    Label,
     Page,
     PageBody,
     PageHeader,
     Stack,
     Surface,
     Text,
-    TextAreaField,
-    ToggleButtonField,
+    TextArea,
+    ToggleButton,
     TranslocoPipe,
   ],
   templateUrl: './report-bug-page.component.html',
@@ -78,7 +86,7 @@ export class ReportBugPage {
     requireSync: true,
   });
 
-  protected readonly successTone = MessageTone.Success;
+  protected readonly successTone = AlertTone.Success;
   protected readonly sent = signal(false);
   /** Set when the reporter asked to share the character and the server could not copy it. */
   protected readonly sentWithoutCharacter = signal(false);
@@ -88,6 +96,7 @@ export class ReportBugPage {
     const params = this.#params();
     const id = Uuid.safeParse(params.get(BugReportParam.Character));
     const name = params.get(BugReportParam.CharacterName)?.trim();
+
     return id.success && name !== undefined && name !== '' ? { id: id.data, name } : undefined;
   });
 
@@ -101,18 +110,20 @@ export class ReportBugPage {
     const { shareCharacter, ...report } = ReportBugForm.parse(value);
     const characterId = this.character()?.id;
     const wanted = characterId !== undefined && shareCharacter;
+
     const receipt = await this.#reporter.submit({
       ...report,
       characterId,
       shareCharacter: wanted,
     });
+
     this.sentWithoutCharacter.set(wanted && !receipt.snapshotTaken);
     this.sent.set(true);
     // The form starts over, so a second tap can't file the same report twice.
     this.form().reset(EMPTY_REPORT);
   };
 
-  protected readonly describeError = (error: unknown): string =>
+  protected readonly describeError = (error: Error): string =>
     this.#i18n.translate(
       error instanceof ApiError && error.status === HttpStatus.TooManyRequests
         ? 'identity.reportBug.tooMany'

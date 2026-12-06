@@ -9,9 +9,14 @@ import * as z from 'zod';
 
 /** `entry` with `staff` on its data; a kind that holds no staff is returned as it is. */
 function withStaff(entry: ContentEntry, staff: StaffSpells): ContentEntry {
-  if (entry.kind === ContentKind.Weapon || entry.kind === ContentKind.Equipment) {
+  if (entry.kind === ContentKind.Weapon) {
     return { ...entry, data: { ...entry.data, staff } };
   }
+
+  if (entry.kind === ContentKind.Equipment) {
+    return { ...entry, data: { ...entry.data, staff } };
+  }
+
   return entry;
 }
 
@@ -20,15 +25,19 @@ function withStaff(entry: ContentEntry, staff: StaffSpells): ContentEntry {
  * entries are re-encoded; the rest are the file's own JSON.
  */
 export function enrichStaffFile(
-  file: readonly unknown[],
+  file: ReadonlyArray<unknown>,
   matches: ReadonlyMap<ContentKey, StaffSpells>,
-): readonly unknown[] | undefined {
+): ReadonlyArray<unknown> | undefined {
   const entries = ContentEntryFile.parse(file);
+
   const enriched = file.map((json, index) => {
     const entry = entries[index];
     const staff = entry === undefined ? undefined : matches.get(contentKey(entry.pack, entry.slug));
+
     return entry === undefined || staff === undefined ? json : z.encode(ContentEntry, withStaff(entry, staff));
   });
+
   const changed = enriched.some((json, index) => json !== file[index]);
+
   return changed ? enriched : undefined;
 }

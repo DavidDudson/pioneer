@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Button, ButtonVariant, Disclosure, LocaleFormat, Stack, Text } from '@pioneer/frontier';
+import { Alert, Button, ButtonVariant, Disclosure, LocaleFormat, Stack, Text } from '@pioneer/frontier';
 import { RollToggles } from '@pioneer/play/ui';
 import type { RollToggleChange, RollToggleView } from '@pioneer/play/ui';
 import { RuleId } from '@pioneer/rules/engine';
@@ -15,8 +15,8 @@ import { SheetState } from '../sheet-state';
 interface SetupDisplay {
   readonly name: string;
   readonly modifier: string;
-  readonly situations: readonly RollToggleView[];
-  readonly remembered: readonly RollToggleView[];
+  readonly situations: ReadonlyArray<RollToggleView>;
+  readonly remembered: ReadonlyArray<RollToggleView>;
 }
 
 /**
@@ -27,7 +27,7 @@ interface SetupDisplay {
  */
 @Component({
   selector: 'pio-sheet-roll-setup',
-  imports: [BreakdownView, Button, Disclosure, RollToggles, Stack, Text, TranslocoPipe],
+  imports: [Alert, BreakdownView, Button, Disclosure, RollToggles, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-roll-setup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -35,20 +35,25 @@ export class SheetRollSetup {
   protected readonly rolls = inject(SheetRolls);
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
-  protected readonly entryNames = inject(SheetState).picks.entryNames;
+  readonly #sheet = inject(SheetState);
+  protected readonly entryNames = this.#sheet.picks.entryNames;
+  protected readonly originNames = this.#sheet.originNames;
   protected readonly kind = StatisticKind.Check;
   protected readonly secondary = ButtonVariant.Secondary;
 
   protected readonly display = computed((): SetupDisplay | undefined => {
     const setup = this.rolls.setup();
+
     if (setup === undefined) {
       return undefined;
     }
+
     const words: ConditionWords = {
       i18n: this.#i18n,
       format: this.#format,
       names: { entries: this.entryNames() },
     };
+
     return {
       name: setup.name,
       modifier: this.#format.number(setup.statistic.total, numberStyle(this.kind)),
@@ -71,6 +76,7 @@ export class SheetRollSetup {
 
   protected async flipToggle({ id, on }: RollToggleChange): Promise<void> {
     const slot = this.rolls.setup()?.toggles.find(({ key }) => key === id);
+
     if (slot !== undefined) {
       await this.rolls.toggle(slot, on);
     }

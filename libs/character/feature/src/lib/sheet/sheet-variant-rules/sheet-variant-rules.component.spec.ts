@@ -2,10 +2,11 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, openSheet, present } from '../../testing/sheet-page-harness';
 import type { OpenSheet } from '../../testing/sheet-page-harness';
-import { textOf } from '../../testing/sheet-tabs-testing';
+import { openConfiguration, textOf } from '../../testing/sheet-tabs-testing';
 
 /** The core rules pack's Proficiency Without Level, as the character's list names it. */
 const withoutLevel = {
@@ -13,6 +14,7 @@ const withoutLevel = {
   name: 'Proficiency Without Level',
   packTitle: 'Core Rules',
 };
+
 /** A variant rule of a homebrew pack, which no registry here holds. */
 const gritty = {
   variantId: '3a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e11',
@@ -20,32 +22,50 @@ const gritty = {
   packTitle: 'Table Rules',
 };
 
-interface VariantRulesJson {
+interface VariantRulesJson extends JsonObject {
   readonly decidedBy: 'character' | 'campaign';
   readonly campaign?: string;
   readonly manageable: boolean;
-  readonly enabled: readonly object[];
-  readonly available: readonly object[];
+  readonly enabled: ReadonlyArray<JsonObject>;
+  readonly available: ReadonlyArray<JsonObject>;
 }
 
 const VARIANT_RULES_URL = `/api/characters/${id}/variant-rules`;
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => textOf(candidate).startsWith(label));
 }
 
-/** The vitals' headings: AC, the three saves and Perception, with their totals. */
-function vitalsOf(root: HTMLElement): readonly string[] {
-  return [...present(root.querySelector('pio-vitals')).querySelectorAll('summary')].map((summary) => textOf(summary));
+/** The statistics whose rows list a total outside the vitals' headings: the three saves, and Perception among the skills. */
+const ROWED = ['Fortitude', 'Reflex', 'Will', 'Perception'] as const;
+
+/** The Armor Class block's heading, then the totals of the saves' and Perception's rows, and the land Speed last. */
+function vitalsOf(root: HTMLElement): ReadonlyArray<string> {
+  const armor = present(root.querySelector('pio-armor-class'));
+  const speeds = textOf(present(root.querySelector('pio-sheet-speed-block')));
+  const speed = /Walk\s*(?<feet>\d+) ft/u.exec(speeds)?.groups?.['feet'];
+
+  const rows = ROWED.map((name) => {
+    const roll = present(root.querySelector(`button[aria-label^="Roll ${name}"]`));
+
+    return `${name} ${textOf(roll)}`;
+  });
+
+  const armorName = textOf(present(armor.querySelector('pio-proficiency-badge + fr-text')));
+  const armorTotal = textOf(present(armor.querySelector('fr-text[variant="display"]')));
+
+  return [`${armorName} ${armorTotal}`, ...rows, `Speed ${speed}`];
 }
 
-/** Opens the Plan tab, answering the character's variant rules with `rules`. */
+/** Opens the configuration drawer, answering the character's variant rules with `rules`. */
 async function open(rules: VariantRulesJson): Promise<OpenSheet> {
   const sheet = await openSheet(undefined, { characterVariantRules: rules });
+  await openConfiguration(sheet.root);
   await vi.waitFor(() => {
     expect(sheet.root.textContent).toContain('Proficiency Without Level');
   });
+
   return sheet;
 }
 
@@ -62,11 +82,14 @@ describe('SheetVariantRules', () => {
       enabled: [],
       available: [withoutLevel, gritty],
     });
+
     const section = present(root.querySelector('pio-sheet-variant-rules'));
     expect(section.textContent).toContain('Gritty Healing');
     expect(section.textContent).toContain('Table Rules');
     expect(section.textContent).toContain('Core Rules');
+    // SAFETY: querySelector found the pio-sheet-variant-rules host, an HTMLElement in the DOM; it is typed Element.
     expect(buttons(section as HTMLElement, 'Turn on')).toHaveLength(2);
+    // SAFETY: querySelector found the pio-sheet-variant-rules host, an HTMLElement in the DOM; it is typed Element.
     expect(buttons(section as HTMLElement, 'Turn off')).toHaveLength(0);
   });
 
@@ -78,6 +101,7 @@ describe('SheetVariantRules', () => {
       enabled: [withoutLevel],
       available: [],
     });
+
     const section = present(root.querySelector<HTMLElement>('pio-sheet-variant-rules'));
     expect(section.textContent).toContain('Abomination Vaults decides which variant rules this character uses.');
     expect(section.textContent).toContain('On');
@@ -92,9 +116,17 @@ describe('SheetVariantRules', () => {
       enabled: [],
       available: [withoutLevel],
     });
+
     const http = TestBed.inject(HttpTestingController);
     await vi.waitFor(() => {
-      expect(vitalsOf(root)).toStrictEqual(['Armor Class 12', 'Fortitude +1', 'Reflex +2', 'Will +1', 'Perception +1']);
+      expect(vitalsOf(root)).toStrictEqual([
+        'Armor Class 12',
+        'Fortitude +1',
+        'Reflex +2',
+        'Will +1',
+        'Perception +1',
+        'Speed 30',
+      ]);
     });
 
     present(buttons(root, 'Turn on')[0]).click();
@@ -114,6 +146,7 @@ describe('SheetVariantRules', () => {
         'Reflex +0',
         'Will -1',
         'Perception -1',
+        'Speed 30',
       ]);
     });
   });
@@ -125,6 +158,7 @@ describe('SheetVariantRules', () => {
       enabled: [withoutLevel],
       available: [],
     });
+
     const http = TestBed.inject(HttpTestingController);
 
     present(buttons(root, 'Turn off')[0]).click();
@@ -145,6 +179,7 @@ describe('SheetVariantRules', () => {
       enabled: [],
       available: [withoutLevel],
     });
+
     const http = TestBed.inject(HttpTestingController);
 
     present(buttons(root, 'Turn on')[0]).click();

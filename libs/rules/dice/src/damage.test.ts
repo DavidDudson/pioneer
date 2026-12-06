@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { DamageAdjustment, DamageGroup, DamageType, Immunity } from '@pioneer/rules/sdk';
+import { DamageAdjustment, DamageContext, DamageGroup, DamageType, Immunity } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import { applyDamage, NO_DEFENCES } from './damage';
@@ -76,6 +76,7 @@ describe('applyDamage', () => {
       roll('1d8[slashing]+1d6[fire]', [5, 4]),
       target({ immunities: [Immunity.parse('fire')] }),
     );
+
     expect(result.immediate[1]).toEqual(
       expectedInstance({
         type: DamageType.Fire,
@@ -93,12 +94,20 @@ describe('applyDamage', () => {
     expect(result.taken).toBe(amount(4));
   });
 
+  test('a term tagged ignore-resistance skips resistance, and its whole instance with it', () => {
+    const defences = target({ resistances: [adjustment(DamageType.Fire, 5)] });
+    const result = applyDamage(roll('1d6[fire]+1d6[fire,ignore-resistance]', [4, 3]), defences);
+    expect(result.taken).toBe(amount(7));
+    expect(applyDamage(roll('1d6[fire]+1d6[cold,ignore-resistance]', [4, 3]), defences).taken).toBe(amount(3));
+  });
+
   test('untyped damage ignores type immunities, weaknesses and resistances', () => {
     const defences = target({
       immunities: [Immunity.parse('slashing')],
       weaknesses: [adjustment(DamageType.Slashing, 5)],
       resistances: [adjustment(DamageGroup.Physical, 3)],
     });
+
     expect(applyDamage(roll('2d6+4', [3, 3]), defences).taken).toBe(amount(10));
   });
 
@@ -107,6 +116,7 @@ describe('applyDamage', () => {
       roll('1d6[cold]+1d6[cold]+1d6[fire]', [2, 3, 4]),
       target({ weaknesses: [adjustment(DamageType.Cold, 5)] }),
     );
+
     expect(result.immediate[0]).toEqual(
       expectedInstance({
         type: DamageType.Cold,
@@ -124,6 +134,7 @@ describe('applyDamage', () => {
       roll('1d8[slashing]', [4]),
       target({ weaknesses: [adjustment(DamageType.Slashing, 3), adjustment(DamageGroup.Physical, 5)] }),
     );
+
     expect(result.immediate[0]?.taken).toBe(amount(9));
     expect(result.immediate[0]?.lines).toEqual([
       message(DiceMessage.DamageWeakness, { value: 5, target: DamageGroup.Physical }),
@@ -135,6 +146,7 @@ describe('applyDamage', () => {
       roll('1d4[cold]-5[cold]', [1]),
       target({ weaknesses: [adjustment(DamageType.Cold, 5)] }),
     );
+
     expect(result.taken).toBe(amount(0));
   });
 
@@ -143,10 +155,11 @@ describe('applyDamage', () => {
       roll('1d4[cold]-5[cold]', [1]),
       target({ resistances: [adjustment(DamageType.Cold, 5)] }),
     );
+
     expect(result.immediate[0]?.lines).toEqual([]);
   });
 
-  test('an exception travels with a resistance but never matches until damage carries traits', () => {
+  test('an exception applies when the damage counts as nothing it names', () => {
     const resistance = DamageAdjustment.parse({ type: DamageGroup.Physical, value: 5, exceptions: ['adamantine'] });
     const result = applyDamage(roll('1d8[slashing]', [7]), target({ resistances: [resistance] }));
     expect(result.taken).toBe(amount(2));
@@ -157,6 +170,7 @@ describe('applyDamage', () => {
       roll('1d8[bludgeoning]+1d4[fire]', [6, 2]),
       target({ resistances: [adjustment(DamageGroup.Physical, 3), adjustment(DamageType.Fire, 5)] }),
     );
+
     expect(result.immediate).toEqual([
       expectedInstance({
         type: DamageType.Bludgeoning,
@@ -180,6 +194,7 @@ describe('applyDamage', () => {
       roll('1d6[fire]+1d6[cold]+3', [4, 4]),
       target({ resistances: [adjustment(DamageGroup.All, 2)] }),
     );
+
     expect(result.immediate.map((instance) => instance.taken)).toEqual([amount(2), amount(2), amount(1)]);
   });
 
@@ -188,6 +203,7 @@ describe('applyDamage', () => {
       roll('1d8[fire]', [8]),
       target({ resistances: [adjustment(DamageGroup.All, 2), adjustment(DamageGroup.Energy, 5)] }),
     );
+
     expect(result.taken).toBe(amount(3));
   });
 
@@ -196,6 +212,7 @@ describe('applyDamage', () => {
       roll('1d4[fire]', [1]),
       target({ weaknesses: [adjustment(DamageType.Fire, 5)], resistances: [adjustment(DamageGroup.All, 3)] }),
     );
+
     expect(result.taken).toBe(amount(3));
   });
 
@@ -209,6 +226,62 @@ describe('applyDamage', () => {
       immunities: [Immunity.parse('poison')],
       weaknesses: [adjustment(DamageType.Slashing, 5), adjustment(DamageType.Vitality, 5)],
     });
+
     expect(applyDamage(roll('1d8[slashing]+1d6[poison]', [3, 6]), zombie).taken).toBe(amount(8));
+  });
+
+  describe('weakness and resistance by source', () => {
+    const swarm = target({
+      weaknesses: [adjustment(DamageContext.AreaDamage, 4), adjustment(DamageContext.SplashDamage, 3)],
+      resistances: [adjustment(DamageType.Piercing, 4)],
+    });
+
+    test('a weakness to area damage applies to a roll from an area effect only', () => {
+      const area = applyDamage(roll('2d6[fire]', [3, 4]), swarm, { critical: false, area: true });
+      expect(area.taken).toBe(amount(11));
+      expect(area.immediate[0]?.lines).toEqual([
+        message(DiceMessage.DamageWeakness, { value: 4, target: 'areaDamage' }),
+      ]);
+      expect(applyDamage(roll('2d6[fire]', [3, 4]), swarm).taken).toBe(amount(7));
+    });
+
+    test('a weakness to splash damage applies once to an instance that has splash', () => {
+      const splashed = applyDamage(roll('1d8[acid]+2[splash,acid]', [3]), swarm);
+      expect(splashed.taken).toBe(amount(8));
+      expect(splashed.immediate[0]?.lines).toContainEqual(
+        message(DiceMessage.DamageWeakness, { value: 3, target: 'splashDamage' }),
+      );
+      expect(applyDamage(roll('1d8[acid]', [3]), swarm).taken).toBe(amount(3));
+    });
+
+    test('only the highest weakness of an instance counts, whatever it names', () => {
+      const result = applyDamage(roll('1d8[acid]+2[splash,acid]', [3]), swarm, { critical: false, area: true });
+      expect(result.taken).toBe(amount(9));
+    });
+
+    test('a resistance to area damage removes up to its value from an area roll only', () => {
+      const guarded = target({ resistances: [adjustment(DamageContext.AreaDamage, 5)] });
+      expect(applyDamage(roll('1d8[fire]', [7]), guarded, { critical: false, area: true }).taken).toBe(amount(2));
+      expect(applyDamage(roll('1d8[fire]', [7]), guarded).taken).toBe(amount(7));
+    });
+
+    test('a resistance to environmental damage removes up to its value from an environmental roll only', () => {
+      const sealed = target({ resistances: [adjustment(DamageContext.Environmental, 10)] });
+      expect(applyDamage(roll('2d6[fire]', [6, 6]), sealed, { critical: false, environmental: true }).taken).toBe(
+        amount(2),
+      );
+      expect(applyDamage(roll('2d6[fire]', [6, 6]), sealed).taken).toBe(amount(12));
+    });
+
+    test('a resistance to spells removes up to its value from a spell roll only', () => {
+      const warded = target({ resistances: [adjustment(DamageContext.Spells, 5)] });
+      expect(applyDamage(roll('1d8[fire]', [7]), warded, { critical: false, spell: true }).taken).toBe(amount(2));
+      expect(applyDamage(roll('1d8[fire]', [7]), warded).taken).toBe(amount(7));
+    });
+
+    test('a swarm still resists the types it names beside its weakness to area damage', () => {
+      const result = applyDamage(roll('1d8[piercing]', [7]), swarm, { critical: false, area: true });
+      expect(result.taken).toBe(amount(7));
+    });
   });
 });

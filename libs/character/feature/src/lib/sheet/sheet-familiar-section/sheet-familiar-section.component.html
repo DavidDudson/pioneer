@@ -1,0 +1,11 @@
+@if (view(); as familiar) {
+  <fr-stack>
+    <pio-familiar-card [familiar]="familiar" />
+    <pio-familiar-abilities [abilities]="abilities()" [spend]="spend" />
+    @if (id(); as companion) {
+      @if (maxHitPoints(); as max) {
+        <pio-sheet-familiar-controls [companion]="companion" [maxHitPoints]="max" />
+      }
+    }
+  </fr-stack>
+}

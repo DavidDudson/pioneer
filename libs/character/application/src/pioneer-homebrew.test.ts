@@ -9,7 +9,7 @@ import {
   STOWED,
 } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
-import { EmbeddedPack, HomebrewEntryOutcome, HomebrewPackStatus } from '@pioneer/interop/pioneer';
+import { EmbeddedPack, HomebrewEntryOutcome, HomebrewPackStatus, PioneerFileJson } from '@pioneer/interop/pioneer';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
 import { ContentLicense, ContentText, PackId } from '@pioneer/rules/sdk';
 import type { ContentEntry } from '@pioneer/rules/sdk';
@@ -29,7 +29,7 @@ const FEAT_SLOT = 'skill-feat:1';
 const one = ItemQuantity.parse(1);
 
 /** The feat and the item; the feat is a 1st-level one unless `featLevel` says otherwise, so two packs can differ. */
-function brewEntries(featLevel = 1): readonly ContentEntry[] {
+function brewEntries(featLevel = 1): ReadonlyArray<ContentEntry> {
   const { otherEntries } = new ContentPackBuilder()
     .withId(BREW)
     .withFeat('lunar-grace', { level: featLevel })
@@ -42,21 +42,22 @@ function brewEntries(featLevel = 1): readonly ContentEntry[] {
       usage: { type: 'held', hands: 'one' },
     })
     .build();
+
   return otherEntries;
 }
 
 const FEAT_AND_ITEM = ['feat:lunar-grace', 'weapon:moon-blade'];
 
 /** The slugs of `entries`, sorted. */
-function slugsOf(entries: readonly ContentEntry[] = []): string[] {
+function slugsOf(entries: ReadonlyArray<ContentEntry> = []): Array<string> {
   return entries.map((entry) => String(entry.slug)).toSorted();
 }
 
-function homebrewOf(file: PioneerCharacterFile): readonly EmbeddedPack[] {
+function homebrewOf(file: PioneerCharacterFile): ReadonlyArray<EmbeddedPack> {
   return file.homebrew ?? [];
 }
 
-function brewPack(entries: readonly ContentEntry[] = brewEntries()): EmbeddedPack {
+function brewPack(entries: ReadonlyArray<ContentEntry> = brewEntries()): EmbeddedPack {
   return EmbeddedPack.parse({
     pack: {
       id: BREW,
@@ -70,15 +71,18 @@ function brewPack(entries: readonly ContentEntry[] = brewEntries()): EmbeddedPac
 
 function entryOf(kind: string): ContentEntry {
   const entry = brewEntries().find((candidate) => candidate.kind === kind);
+
   if (entry === undefined) {
     throw new Error(`Expected a ${kind}`);
   }
+
   return entry;
 }
 
 /** A character of `owner` who picked the homebrew feat and carries the homebrew weapon. */
 function brewer(owner: UserId): Character {
   const picked = new CharacterBuilder().ownedBy(owner).picking(FEAT_SLOT, entryOf('feat').id).build();
+
   return new Character({
     document: {
       ...picked.document,
@@ -105,26 +109,33 @@ function server(): Server {
   const core = new ContentPackBuilder().withId('player-core').withAncestry('human').build();
   const repository = new InMemoryCharacterRepository();
   const service = new PioneerFileService({ repository, content: fixedContent(core), clock, homebrew });
+
   return { homebrew, repository, service };
 }
 
 describe('Pioneer files with embedded homebrew', () => {
   let origin: Server;
   let file: PioneerCharacterFile;
+  /** The file as it reaches the server: JSON. */
+  let upload: PioneerFileJson;
 
   beforeEach(async () => {
     origin = server();
     origin.homebrew.seed(amiri, brewPack());
     const repository = new InMemoryCharacterRepository();
     const core = new ContentPackBuilder().withId('player-core').withAncestry('human').build();
+
     const service = new PioneerFileService({
       repository,
       content: fixedContent(core),
       clock,
       homebrew: origin.homebrew,
     });
+
     const saved = await repository.insert(brewer(amiri), { actor: amiri, command: CharacterCommand.CreateCharacter });
     file = await service.export(amiri, saved.id);
+    const json = JSON.stringify(file);
+    upload = PioneerFileJson.parse(JSON.parse(json));
   });
 
   test('an export carries the homebrew feat and item the character uses, with the pack and its licence', () => {
@@ -144,12 +155,14 @@ describe('Pioneer files with embedded homebrew', () => {
     const stranger = server();
     const repository = new InMemoryCharacterRepository();
     const core = new ContentPackBuilder().withId('player-core').withAncestry('human').build();
+
     const service = new PioneerFileService({
       repository,
       content: fixedContent(core),
       clock,
       homebrew: stranger.homebrew,
     });
+
     const saved = await repository.insert(brewer(ezren), { actor: ezren, command: CharacterCommand.CreateCharacter });
 
     expect(await rejection(service.export(ezren, saved.id))).toBeInstanceOf(ValidationError);
@@ -158,11 +171,11 @@ describe('Pioneer files with embedded homebrew', () => {
   test('an import makes the pack for the importer, and exporting the result gives the same file', async () => {
     const target = server();
 
-    const preview = await target.service.preview(ezren, file);
+    const preview = await target.service.preview(ezren, upload);
     expect(preview.unmatched).toStrictEqual([]);
     expect(preview.homebrew.map((pack) => [pack.pack, pack.status])).toStrictEqual([[BREW, HomebrewPackStatus.New]]);
 
-    const imported = await target.service.import(ezren, file);
+    const imported = await target.service.import(ezren, upload);
 
     expect(slugsOf(target.homebrew.entriesOf(BREW))).toStrictEqual(FEAT_AND_ITEM);
     expect(await target.service.export(ezren, imported.id)).toStrictEqual(file);
@@ -170,14 +183,14 @@ describe('Pioneer files with embedded homebrew', () => {
 
   test('importing again reuses the identical entries', async () => {
     const target = server();
-    await target.service.import(ezren, file);
+    await target.service.import(ezren, upload);
 
-    const preview = await target.service.preview(ezren, file);
+    const preview = await target.service.preview(ezren, upload);
 
     expect(preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome)])).toStrictEqual([
       [HomebrewPackStatus.Own, [HomebrewEntryOutcome.Reuse, HomebrewEntryOutcome.Reuse]],
     ]);
-    await target.service.import(ezren, file);
+    await target.service.import(ezren, upload);
     expect(target.homebrew.entriesOf(BREW)).toHaveLength(2);
   });
 
@@ -185,19 +198,19 @@ describe('Pioneer files with embedded homebrew', () => {
     const target = server();
     target.homebrew.seed(amiri, brewPack(brewEntries(3)));
 
-    const preview = await target.service.preview(ezren, file);
+    const preview = await target.service.preview(ezren, upload);
 
     expect(
       preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome).toSorted()]),
     ).toStrictEqual([[HomebrewPackStatus.Taken, [HomebrewEntryOutcome.Clash, HomebrewEntryOutcome.Reuse]]]);
     const before = target.homebrew.entriesOf(BREW);
-    await target.service.import(ezren, file);
+    await target.service.import(ezren, upload);
     expect(target.homebrew.entriesOf(BREW)).toStrictEqual(before);
     expect(await target.repository.listForOwner(ezren, CharacterListQuery.parse({}))).toHaveLength(1);
   });
 
   test('does not list embedded entries as unmatched content', async () => {
-    const preview = await server().service.preview(ezren, file);
+    const preview = await server().service.preview(ezren, upload);
 
     expect(preview.unmatched).toStrictEqual([]);
   });

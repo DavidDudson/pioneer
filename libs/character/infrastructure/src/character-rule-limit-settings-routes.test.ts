@@ -34,6 +34,7 @@ function fixture(): Fixture {
   const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
   const repository = new InMemoryCharacterRepository();
   const campaigns = new InMemoryAttachedCampaignPacks();
+
   const limits = new CharacterRuleLimitService(
     {
       characters: repository,
@@ -43,11 +44,14 @@ function fixture(): Fixture {
     },
     clock,
   );
+
   const auth = new FakeAuthenticator();
+
   const api = new Elysia()
     .use(problemHandler)
     .use(characterRoutes(new CharacterService(repository, content, clock), auth))
     .use(characterRuleLimitRoutes(limits, auth));
+
   return { api, campaigns };
 }
 
@@ -57,17 +61,25 @@ interface Init {
 }
 
 function request(path: string, as: UserId, { method = 'GET', body }: Init = {}): Request {
-  return new Request(`http://localhost${path}`, {
+  const init: RequestInit = {
     method,
     headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 async function createdBy(api: AnyElysia, owner: UserId): Promise<CharacterId> {
   const response = await api.handle(
     request('/characters', owner, { method: 'POST', body: { name: 'Seelah', ancestry: humanAncestryId } }),
   );
+
+  // SAFETY: Response.json() is typed any.
+  // This route's body has the shape its contract gives, and the test reads only the fields named here.
   return ((await response.json()) as { id: CharacterId }).id;
 }
 
@@ -79,19 +91,25 @@ describe('character rule-limit settings routes', () => {
 
     const set = await api.handle(request(`${path}/investedMax`, ezren, { method: 'POST', body: { value: 12 } }));
     expect(set.status).toBe(200);
-    expect(((await set.json()) as { limits: { value: number }[] }).limits[0]?.value).toBe(12);
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
+    expect(((await set.json()) as { limits: Array<{ value: number }> }).limits[0]?.value).toBe(12);
 
     const reset = await api.handle(request(`${path}/investedMax`, ezren, { method: 'DELETE' }));
-    const settings = (await reset.json()) as { limits: { value: number; custom: boolean }[] };
+    // SAFETY: Response.json() is typed any.
+    // This route's body has the shape its contract gives, and the test reads only the fields named here.
+    const settings = (await reset.json()) as { limits: Array<{ value: number; custom: boolean }> };
     expect(settings.limits[0]).toMatchObject({ value: CORE_RULE_LIMITS.investedMax, custom: false });
   });
 
   test('a number past the ceiling is a 422', async () => {
     const { api } = fixture();
     const id = await createdBy(api, ezren);
+
     const response = await api.handle(
       request(`/characters/${id}/rule-limit-settings/handsMax`, ezren, { method: 'POST', body: { value: 11 } }),
     );
+
     expect(response.status).toBe(422);
   });
 
@@ -108,9 +126,11 @@ describe('character rule-limit settings routes', () => {
     const { api, campaigns } = fixture();
     const id = await createdBy(api, ezren);
     campaigns.attach(id, { name: AttachedCampaignName.parse('Abomination Vaults'), packs: [], variants: [] });
+
     const response = await api.handle(
       request(`/characters/${id}/rule-limit-settings/itemsMax`, ezren, { method: 'POST', body: { value: 9 } }),
     );
+
     expect(response.status).toBe(409);
   });
 });

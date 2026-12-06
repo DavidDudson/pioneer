@@ -3,7 +3,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { DescriptionItem, DescriptionList, Glyph, Stack, Text } from '@pioneer/frontier';
 
 import { ACTION_COST_MESSAGES } from '../rich-text/rich-text-messages';
-import type { SpellFieldsLine } from './spell-detail-line';
+import type { SingleSpellCostLine, SpellFieldsLine } from './spell-detail-line';
 import { SpellFieldLabel, SpellListMessage } from './spell-list-messages';
 
 /** One labelled value: the term is a message key. */
@@ -14,12 +14,12 @@ interface FieldRow {
 }
 
 /** The row for a field, none when the spell has none. */
-function present(key: string, term: string, text: string | undefined): FieldRow[] {
+function present(key: string, term: string, text: string | undefined): Array<FieldRow> {
   return text === undefined ? [] : [{ key, term, text }];
 }
 
 /** The fields the spell has, in the order a stat block lists them; damage is "Effect". */
-function rowsOf(fields: SpellFieldsLine): readonly FieldRow[] {
+function rowsOf(fields: SpellFieldsLine): ReadonlyArray<FieldRow> {
   return [
     ...present('range', SpellFieldLabel.Range, fields.range),
     ...present('area', SpellFieldLabel.Area, fields.area),
@@ -45,5 +45,11 @@ export class SpellFields {
 
   protected readonly Message = SpellListMessage;
   protected readonly costs = ACTION_COST_MESSAGES;
-  protected readonly rows = computed((): readonly FieldRow[] => rowsOf(this.fields()));
+  /** The ways of casting the caster picks from; one for most spells. */
+  protected readonly costOptions = computed((): ReadonlyArray<SingleSpellCostLine> => {
+    const { cost } = this.fields();
+
+    return cost.kind === 'either' ? cost.options : [cost];
+  });
+  protected readonly rows = computed((): ReadonlyArray<FieldRow> => rowsOf(this.fields()));
 }

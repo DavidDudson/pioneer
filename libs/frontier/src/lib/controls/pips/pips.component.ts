@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { cva } from 'class-variance-authority';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
@@ -23,7 +24,7 @@ const groupVariants = cva('flex flex-wrap items-center gap-xs', {
  */
 @Component({
   selector: 'fr-pips',
-  imports: [Button, RovingFocus, RovingFocusItem],
+  imports: [Button, RovingFocus, RovingFocusItem, TranslocoPipe],
   templateUrl: './pips.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -38,18 +39,14 @@ export class Pips extends Control {
   protected readonly size = Size.Sm;
   protected readonly groupClasses = computed(() => groupVariants({ invalid: this.ariaInvalid() }));
   /** The places of the pips, from 1. */
-  protected readonly places = computed((): readonly number[] => {
+  protected readonly places = computed((): ReadonlyArray<number> => {
     const count = Math.max(Math.floor(this.max()), 0);
+
     return Array.from({ length: count }, (_unused, index) => index + 1);
   });
 
   protected press(place: number): void {
     this.value.set(place === this.value() ? place - 1 : place);
     this.committed.emit();
-  }
-
-  /** The label of the pip at `place`: the group's, then its place. */
-  protected labelOf(place: number): string {
-    return `${this.ariaLabel() ?? ''} ${place}`.trim();
   }
 }

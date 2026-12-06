@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=280"
       }
     ],
     "description": [
@@ -105,7 +107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=281"
       }
     ],
     "description": [
@@ -200,7 +204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=249"
       }
     ],
     "description": [
@@ -295,7 +301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=267"
       }
     ],
     "description": [
@@ -390,7 +398,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=268"
       }
     ],
     "description": [
@@ -485,7 +495,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=282"
       }
     ],
     "description": [
@@ -580,7 +592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=250"
       }
     ],
     "description": [
@@ -675,7 +689,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=251"
       }
     ],
     "description": [
@@ -770,7 +786,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=252"
       }
     ],
     "description": [
@@ -865,7 +883,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=269"
       }
     ],
     "description": [
@@ -950,6 +970,71 @@
     }
   },
   {
+    "id": "9f7dd5f5-2818-5737-a926-21cd156e01b1",
+    "pack": "guns-and-gears",
+    "kind": "background",
+    "slug": "background:discarded-duplicate",
+    "name": "Discarded Duplicate",
+    "rarity": "rare",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=262"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Someone created you for a specific purpose. Some important person, be they a storied royal, a contentious politician, or a stark military leader, needed a body double for their most dangerous appearances. Using a mixture of fringe science and magic, you were commissioned and trained to emulate this person in every way, and have stood in for them in countless deadly circumstances. You may or may not know the reason behind your decommissioning, but whoever discarded you didn't finish you off. Now, the world is yours to explore—but \"you\" may have a bold or brutish reputation, or the individual you were duplicating may be long dead. Regardless of the fate of this individual, your way of life has changed drastically."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You and the GM can work out how to incorporate your previous life into your story. The GM can keep this knowledge "
+          },
+          {
+            "type": "ref",
+            "id": "d851e3ca-be0d-55a7-a4d1-d7ed8b7ecafa"
+          },
+          {
+            "type": "text",
+            "text": " even from you, or you or another character know what happened. You and the GM can also leave the information unspecified and fill it in later."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain three free attribute boosts. You choose two, and the GM chooses one based on the attributes of the character you were built to duplicate."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.7fCZTzmv5I2dI4sr"
+    },
+    "data": {
+      "boosts": [
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
     "id": "8a46845c-827a-5bb7-8647-634db3eb5f40",
     "pack": "guns-and-gears",
     "kind": "background",
@@ -960,7 +1045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=253"
       }
     ],
     "description": [
@@ -1050,7 +1137,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=254"
       }
     ],
     "description": [
@@ -1140,7 +1229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=273"
       }
     ],
     "description": [
@@ -1235,7 +1326,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=270"
       }
     ],
     "description": [
@@ -1330,7 +1423,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=283"
       }
     ],
     "description": [
@@ -1425,7 +1520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=271"
       }
     ],
     "description": [
@@ -1520,7 +1617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=272"
       }
     ],
     "description": [
@@ -1615,7 +1714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=255"
       }
     ],
     "description": [
@@ -1710,7 +1811,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=274"
       }
     ],
     "description": [
@@ -1800,7 +1903,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=256"
       }
     ],
     "description": [
@@ -1890,7 +1995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=257"
       }
     ],
     "description": [
@@ -1985,7 +2092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=263"
       }
     ],
     "description": [
@@ -2171,7 +2280,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=258"
       }
     ],
     "description": [
@@ -2266,7 +2377,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=286"
       }
     ],
     "description": [
@@ -2344,7 +2457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=284"
       }
     ],
     "description": [
@@ -2439,7 +2554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=259"
       }
     ],
     "description": [
@@ -2534,7 +2651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=287"
       }
     ],
     "description": [
@@ -2617,7 +2736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=275"
       }
     ],
     "description": [
@@ -2707,7 +2828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=264"
       }
     ],
     "description": [
@@ -2791,7 +2914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=285"
       }
     ],
     "description": [
@@ -2886,7 +3011,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=276"
       }
     ],
     "description": [
@@ -2981,7 +3108,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=288"
       }
     ],
     "description": [
@@ -3079,7 +3208,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=265"
       }
     ],
     "description": [
@@ -3185,7 +3316,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=261"
       }
     ],
     "description": [
@@ -3253,6 +3386,46 @@
         "key": "Proficiency",
         "selector": "skill:lore:mercantile",
         "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "cf2fb4e9-9adb-5092-9f78-5dd9b3192301",
+        "choices": {
+          "specialty-crafting": {
+            "choice": "toymaker"
+          }
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "toymaker",
+        "choices": [
+          {
+            "value": "artistry",
+            "label": "Artistry"
+          },
+          {
+            "value": "blacksmithing",
+            "label": "Blacksmithing"
+          },
+          {
+            "value": "glassmaking",
+            "label": "Glassmaking"
+          },
+          {
+            "value": "leatherworking",
+            "label": "Leatherworking"
+          },
+          {
+            "value": "tailoring",
+            "label": "Tailoring"
+          },
+          {
+            "value": "woodworking",
+            "label": "Woodworking"
+          }
+        ],
+        "prompt": "Select a specialty."
       }
     ],
     "externalIds": {
@@ -3276,7 +3449,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=277"
       }
     ],
     "description": [
@@ -3366,7 +3541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=278"
       }
     ],
     "description": [
@@ -3456,7 +3633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=279"
       }
     ],
     "description": [
@@ -3551,7 +3730,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=266"
       }
     ],
     "description": [

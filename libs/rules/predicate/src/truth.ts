@@ -9,6 +9,7 @@ export const Truth = {
   False: 'false',
   Unknown: 'unknown',
 } as const;
+
 export type Truth = ValueOf<typeof Truth>;
 
 export function truthOf(value: boolean): Truth {
@@ -19,35 +20,42 @@ export function not(truth: Truth): Truth {
   if (truth === Truth.Unknown) {
     return Truth.Unknown;
   }
+
   return truthOf(truth === Truth.False);
 }
 
 /** False if any is false, otherwise unknown if any is unknown. Empty is true. */
-export function all(truths: readonly Truth[]): Truth {
+export function all(truths: ReadonlyArray<Truth>): Truth {
   if (truths.includes(Truth.False)) {
     return Truth.False;
   }
+
   return truths.includes(Truth.Unknown) ? Truth.Unknown : Truth.True;
 }
 
 /** True if any is true, otherwise unknown if any is unknown. Empty is false. */
-export function any(truths: readonly Truth[]): Truth {
+export function any(truths: ReadonlyArray<Truth>): Truth {
   if (truths.includes(Truth.True)) {
     return Truth.True;
   }
+
   return truths.includes(Truth.Unknown) ? Truth.Unknown : Truth.False;
 }
 
 /** Exactly one is true. Unknown while the unknowns could still make it one, or make it more than one. */
-export function exactlyOne(truths: readonly Truth[]): Truth {
+export function exactlyOne(truths: ReadonlyArray<Truth>): Truth {
   const trueCount = truths.filter((truth) => truth === Truth.True).length;
+
   if (trueCount > 1) {
     return Truth.False;
   }
+
   const unknownCount = truths.filter((truth) => truth === Truth.Unknown).length;
+
   if (unknownCount > 0) {
     return Truth.Unknown;
   }
+
   return truthOf(trueCount === 1);
 }
 
@@ -55,13 +63,15 @@ export function exactlyOne(truths: readonly Truth[]): Truth {
  * All true or all false. One statement on its own is always the same as itself; otherwise false as soon as one is
  * true and another false, and unknown while any is.
  */
-export function allSame(truths: readonly Truth[]): Truth {
+export function allSame(truths: ReadonlyArray<Truth>): Truth {
   if (truths.length <= 1) {
     return Truth.True;
   }
+
   if (truths.includes(Truth.True) && truths.includes(Truth.False)) {
     return Truth.False;
   }
+
   return truths.includes(Truth.Unknown) ? Truth.Unknown : Truth.True;
 }
 

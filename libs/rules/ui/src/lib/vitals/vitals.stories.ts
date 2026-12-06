@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { ENTRY_NAMES } from '../testing/breakdown-fixtures';
 import { FIGHTER_VITALS, UNARMORED_VITALS } from '../testing/vitals-fixtures';
@@ -12,6 +12,7 @@ const meta: Meta<VitalsView> = {
   component: VitalsView,
   args: { entryNames: ENTRY_NAMES },
 };
+
 export default meta;
 
 /** While the engine's inputs load: a placeholder tile per vital. */
@@ -29,6 +30,12 @@ export const Expanded: VitalsStory = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText('20'));
-    await expect(canvas.getByText('Breastplate counts instead.')).toBeVisible();
+    // The card opens in the overlay container on the body, not in the canvas.
+    const overlay = within(canvasElement.ownerDocument.body);
+    const note = await overlay.findByText('Breastplate counts instead.');
+    // The card fades in: visible once the enter motion has started, not the instant it mounts.
+    await waitFor(async () => {
+      await expect(note).toBeVisible();
+    });
   },
 };

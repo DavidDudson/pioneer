@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Origin, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { Attribute, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
 
 import { CharacterLevel } from './character-fields';
 import { CountDelta, slotCountKey, slotMaxima, spentAfter } from './counted-resources';
@@ -13,27 +13,28 @@ import type { ResourcesSpent } from './resources';
 import { spellContent } from './spell-content';
 import { chargesHeld, StaffChargesSchema } from './staff-charges';
 import {
-  StaffCastProblem,
-  StaffCommandField,
   staffCantripRank,
   staffCastCost,
   staffCastOptions,
+  StaffCastProblem,
   staffCastProblem,
+  StaffCommandField,
   staffResourcesAfter,
 } from './staff-commands';
 import type { StaffCommand, StaffSlots } from './staff-commands';
 import { staffSources } from './staff-sources';
 import type { StaffSource } from './staff-sources';
-import { ItemFixture, itemFixtureContent, itemFixtureId, itemFixtureRegistry, staffSpellId } from './testing';
+import {
+  casterEntry,
+  ItemFixture,
+  itemFixtureContent,
+  itemFixtureId,
+  itemFixtureRegistry,
+  staffSpellId,
+} from './testing';
 
 const items = itemFixtureContent();
 const spells = spellContent(itemFixtureRegistry());
-
-const ORIGIN = Origin.parse({
-  hops: [],
-  entry: staffSpellId('ignition'),
-  sources: [{ kind: 'web', url: 'https://example.com/' }],
-});
 
 const STAFF_ID = InventoryItemId.parse('11111111-1111-4111-8111-111111111111');
 const HELD = { state: 'held', hands: 1 } as const;
@@ -44,27 +45,15 @@ const FIRST = staffSpellId('breathe-fire');
 const THIRD = staffSpellId('fireball');
 
 /** An entry that casts from `ranks`, one slot each, of the arcane tradition. */
-interface EntryShape {
+interface EntryInput {
   readonly slug: string;
   readonly preparation: SpellPreparation;
-  readonly ranks: readonly number[];
+  readonly ranks: ReadonlyArray<number>;
   readonly tradition?: 'arcane' | 'primal';
 }
 
-function entry({ slug, preparation, ranks, tradition = 'arcane' }: EntryShape): SpellcastingInPlay {
-  return {
-    slug,
-    tradition,
-    attribute: 'cha',
-    preparation,
-    origin: ORIGIN,
-    slots: { ranks: ranks.map((rank) => ({ rank, count: 1 })) },
-    pools: [],
-    signatures: false,
-    focusSpells: [],
-    innateSpells: [],
-    deitySpells: false,
-  } as unknown as SpellcastingInPlay;
+function entry({ slug, preparation, ranks, tradition = 'arcane' }: EntryInput): SpellcastingInPlay {
+  return casterEntry({ slug, tradition, attribute: Attribute.Charisma, preparation, ranks });
 }
 
 const SORCERER = entry({ slug: 'sorcerer', preparation: SpellPreparation.Spontaneous, ranks: [1, 2, 3, 4] });
@@ -72,13 +61,14 @@ const WIZARD = entry({ slug: 'wizard', preparation: SpellPreparation.Prepared, r
 
 /** What a character with `entries` has: the staff prepared with `max` charges (none when undefined), and the slots counted. */
 interface Table {
-  readonly entries: readonly SpellcastingInPlay[];
+  readonly entries: ReadonlyArray<SpellcastingInPlay>;
   readonly counted: CountedMaxima;
   readonly resources: ResourcesSpent;
 }
 
-function table(entries: readonly SpellcastingInPlay[], max: number | undefined): Table {
+function table(entries: ReadonlyArray<SpellcastingInPlay>, max: number | undefined): Table {
   const charges = StaffChargesSchema.parse(max === undefined ? {} : { [STAFF_ID]: { max, spent: 0 } });
+
   return {
     entries,
     counted: { slots: slotMaxima(entries), uses: new Map() },
@@ -94,10 +84,13 @@ function sourceOf({ entries, resources }: Table): StaffSource {
     quantity: ItemQuantity.parse(1),
     carry: HELD,
   });
+
   const [source] = staffSources({ inventory: [inventory], items, spells, entries, charges: resources.staff });
+
   if (source === undefined) {
     throw new TypeError('The fixture staff is a source');
   }
+
   return source;
 }
 
@@ -111,6 +104,7 @@ function command(
   field: StaffCommand['field'] = StaffCommandField.CastStaff,
 ): StaffCommand {
   const base = { field, item: STAFF_ID, spell };
+
   return slotRank === undefined
     ? base
     : { ...base, slot: slotCountKey(SORCERER.slug, undefined, SpellRank.parse(slotRank)) };
@@ -130,14 +124,17 @@ function problemOf(at: Table, edit: StaffCommand): StaffCastProblem | undefined 
 
 function costOf(at: Table, edit: StaffCommand): ResourceCount {
   const spell = sourceOf(at).spells.find(({ id }) => id === edit.spell);
+
   if (spell === undefined) {
     throw new TypeError('The fixture staff holds the spell');
   }
+
   return staffCastCost(edit, spell);
 }
 
 function apply(at: Table, edit: StaffCommand): Table {
   const { resources, counted } = at;
+
   return { ...at, resources: staffResourcesAfter({ resources, counted, command: edit, cost: costOf(at, edit) }) };
 }
 
@@ -145,7 +142,7 @@ function chargesLeft({ resources }: Table): number {
   return chargesHeld(resources.staff, STAFF_ID);
 }
 
-function optionsFor(at: Table, spell: typeof CANTRIP): readonly StaffCommand[] {
+function optionsFor(at: Table, spell: typeof CANTRIP): ReadonlyArray<StaffCommand> {
   return staffCastOptions(sourceOf(at), spell, slotsOf(at));
 }
 
@@ -186,6 +183,7 @@ describe('a staff cast', () => {
       ranks: [1, 2, 3],
       tradition: 'primal',
     });
+
     expect(problemOf(table([druid], 4), cast(CANTRIP))).toBe(StaffCastProblem.NotOnList);
   });
 

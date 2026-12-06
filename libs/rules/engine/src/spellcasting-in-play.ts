@@ -28,7 +28,7 @@ export interface RankSlots {
 export interface SpellSlots {
   /** Absent when there are none. */
   readonly cantrips?: SlotCount;
-  readonly ranks: readonly RankSlots[];
+  readonly ranks: ReadonlyArray<RankSlots>;
 }
 
 /** Slots kept apart from an entry's own, because only some spells go in them: a divine font, a curriculum. */
@@ -37,14 +37,14 @@ export interface SlotPool extends SpellSlots {
   /** The entry whose `SpellSlots` element first added to the pool, and how it got on the character. */
   readonly origin: Origin;
   /** The spells its slots take, from the `PoolSpells` elements in play for it, each once in the order they name them. */
-  readonly spells: readonly ContentId[];
+  readonly spells: ReadonlyArray<ContentId>;
 }
 
 /** An entry's slots: its own, from its class's table or the feats that grant them, and its other pools. */
 interface EntrySlots {
   readonly slots: SpellSlots;
   /** In pool order. */
-  readonly pools: readonly SlotPool[];
+  readonly pools: ReadonlyArray<SlotPool>;
 }
 
 /** Whether a `SignatureSpells` element in play names the entry (ADR-0047). */
@@ -55,27 +55,27 @@ interface EntrySignatures {
 /** The focus spells the `FocusSpells` elements in play give a focus entry, each once in the order they name them; none
  * for any other entry (ADR-0050). */
 interface EntryFocusSpells {
-  readonly focusSpells: readonly ContentId[];
+  readonly focusSpells: ReadonlyArray<ContentId>;
 }
 
 /** The spells the `RepertoireSpells` elements in play give a spontaneous entry, each once; none for another (ADR-0062). */
 /** The spells the `InnateSpells` elements in play give an innate entry, each rank and spell once; none for another (ADR-0067). */
 interface EntryInnateSpells {
-  readonly innateSpells: readonly GrantedSpell[];
+  readonly innateSpells: ReadonlyArray<GrantedSpell>;
 }
 
 interface EntryGrantedSpells {
-  readonly grantedSpells: readonly GrantedSpell[];
+  readonly grantedSpells: ReadonlyArray<GrantedSpell>;
 }
 
 /** The repertoire spells the `RepertoireCount` elements in play add to a spontaneous entry, by rank; none for another (ADR-0063). */
 interface EntryRepertoireCounts {
-  readonly repertoireCounts: readonly RankSlots[];
+  readonly repertoireCounts: ReadonlyArray<RankSlots>;
 }
 
 /** The deity spells the `RepertoireDeitySpells` elements in play let a spontaneous entry add; none for another (ADR-0063). */
 interface EntryDeityRepertoire {
-  readonly deityRepertoire: readonly DeityRepertoire[];
+  readonly deityRepertoire: ReadonlyArray<DeityRepertoire>;
 }
 
 /** An entry as its `SpellcastingEntry` element gives it, before its slots are counted. */
@@ -104,12 +104,14 @@ export interface SpellcastingInPlay
 }
 
 /** `items` in the code-unit order of their slugs, so a result never depends on the host's locale. */
-function bySlug<Item>(items: readonly Item[], slugOf: (item: Item) => Slug): readonly Item[] {
+function bySlug<Item>(items: ReadonlyArray<Item>, slugOf: (item: Item) => Slug): ReadonlyArray<Item> {
   return items.toSorted((left, right) => {
     const [leftSlug, rightSlug] = [slugOf(left), slugOf(right)];
+
     if (leftSlug === rightSlug) {
       return 0;
     }
+
     return leftSlug < rightSlug ? -1 : 1;
   });
 }
@@ -127,9 +129,11 @@ function add(tally: Tally, rank: CountedRank, value: SlotCount): void {
 
 function slotsOf(tally: Tally): SpellSlots {
   const cantrips = tally.get(SlotRank.Cantrip);
+
   const ranks = [...tally]
-    .flatMap(([rank, count]): RankSlots[] => (rank === SlotRank.Cantrip ? [] : [{ rank, count }]))
+    .flatMap(([rank, count]): Array<RankSlots> => (rank === SlotRank.Cantrip ? [] : [{ rank, count }]))
     .toSorted((left, right) => left.rank - right.rank);
+
   return cantrips === undefined ? { ranks } : { cantrips, ranks };
 }
 
@@ -141,6 +145,7 @@ function highestRank(tally: Tally): SpellRank | undefined {
   const ranks = [...tally.keys()]
     .filter((rank): rank is SpellRank => rank !== SlotRank.Cantrip)
     .filter((rank) => rank < SPELL_RANK_MAX);
+
   return ranks.length === 0 ? undefined : SpellRank.parse(Math.max(...ranks));
 }
 
@@ -155,18 +160,20 @@ interface PoolTally {
 }
 
 /** The entry's own slots of a fixed rank and its cantrips, counted before `highest` is known. */
-function fixedOwnSlots(placed: readonly PlacedSlots[]): Tally {
+function fixedOwnSlots(placed: ReadonlyArray<PlacedSlots>): Tally {
   const own: Tally = new Map();
+
   for (const { element } of placed) {
     if (element.pool === undefined && element.rank !== SlotRank.Highest) {
       add(own, element.rank, element.value);
     }
   }
+
   return own;
 }
 
 /** The spells each of an entry's pools takes, by pool. */
-type PoolSpells = ReadonlyMap<RuleSlug, readonly ContentId[]>;
+type PoolSpells = ReadonlyMap<RuleSlug, ReadonlyArray<ContentId>>;
 
 const NO_POOL_SPELLS: PoolSpells = new Map();
 
@@ -175,12 +182,14 @@ const NO_POOL_SPELLS: PoolSpells = new Map();
  * gives it. Counts add up per pool and rank; `highest` is the highest rank below 10th its own fixed slots reach, so it
  * is read once those are counted, and adds nothing to an entry with none.
  */
-function entrySlots(placed: readonly PlacedSlots[], poolSpells: PoolSpells): EntrySlots {
+function entrySlots(placed: ReadonlyArray<PlacedSlots>, poolSpells: PoolSpells): EntrySlots {
   const own = fixedOwnSlots(placed);
   const highest = highestRank(own);
   const pools = new Map<RuleSlug, PoolTally>();
+
   for (const { element, origin } of placed) {
     const rank = element.rank === SlotRank.Highest ? highest : element.rank;
+
     if (rank !== undefined && element.pool !== undefined) {
       const pool = pools.get(element.pool) ?? { origin, tally: new Map() };
       add(pool.tally, rank, element.value);
@@ -189,6 +198,7 @@ function entrySlots(placed: readonly PlacedSlots[], poolSpells: PoolSpells): Ent
       add(own, highest, element.value);
     }
   }
+
   return {
     slots: slotsOf(own),
     pools: bySlug(
@@ -210,16 +220,20 @@ function holds(rule: RuleInPlay, facts: PredicateFacts): boolean {
  */
 function gather(gathered: Gathered, rule: RuleInPlay, facts: PredicateFacts): void {
   const { element, origin } = rule;
+
   if (!holds(rule, facts)) {
     return;
   }
+
   if (element.key === RuleElementKey.SpellcastingEntry && !gathered.entries.has(element.slug)) {
     const { slug, tradition, attribute, preparation } = element;
     gathered.entries.set(slug, { slug, tradition, attribute, preparation, origin });
   }
+
   if (element.key === RuleElementKey.SpellSlots) {
     gathered.slots.set(element.entry, [...(gathered.slots.get(element.entry) ?? []), { element, origin }]);
   }
+
   gatherSpells(gathered, element);
 }
 
@@ -233,7 +247,7 @@ function gather(gathered: Gathered, rule: RuleInPlay, facts: PredicateFacts): vo
  * A focus entry has the spells the `FocusSpells` elements in play name it (ADR-0050); any other entry has none. A spontaneous entry's repertoire spells are those of its `RepertoireSpells` elements (ADR-0062).
  * An innate entry has the spells the `InnateSpells` elements in play name it (ADR-0067).
  */
-export function spellcastingInPlay({ rules, facts }: ModifierInputs): readonly SpellcastingInPlay[] {
+export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyArray<SpellcastingInPlay> {
   const gathered: Gathered = {
     entries: new Map(),
     slots: new Map(),
@@ -246,9 +260,11 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): readonly S
     repertoireCounts: new Map(),
     deityRepertoire: new Map(),
   };
+
   for (const rule of rules) {
     gather(gathered, rule, facts);
   }
+
   const {
     entries,
     slots,
@@ -261,11 +277,13 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): readonly S
     repertoireCounts,
     deityRepertoire,
   } = gathered;
+
   return bySlug(
     [...entries.values()].map((entry): SpellcastingInPlay => {
       const spontaneous = entry.preparation === SpellPreparation.Spontaneous;
       const counted = entrySlots(slots.get(entry.slug) ?? [], poolSpells.get(entry.slug) ?? NO_POOL_SPELLS);
       const focus = entry.preparation === SpellPreparation.Focus ? (focusSpells.get(entry.slug) ?? []) : [];
+
       return Object.assign(counted, entry, {
         deitySpells: deitySpells.has(entry.slug),
         signatures: spontaneous && signatures.has(entry.slug),

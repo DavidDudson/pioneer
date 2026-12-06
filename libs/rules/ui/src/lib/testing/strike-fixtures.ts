@@ -3,14 +3,14 @@ import type { ExtraDice, RuleId, StatisticValue, Strike, StrikeDamage, WeaponInp
 import { TextPosition } from '@pioneer/rules/formula';
 import {
   ContentId,
-  ContentText,
   contentId,
+  ContentText,
   DamageAmount,
   DiceCount,
+  EntrySlug,
   Feet,
   ItemCount,
   ModifierType,
-  EntrySlug,
   PackId,
   RichText,
   RuneGrade,
@@ -24,6 +24,8 @@ import { message } from '@pioneer/shared/kernel';
 
 import type { NamedStrike, StrikesShield } from '../strikes/strikes.component';
 import { GLOOM_WALKER, IN_DARKNESS, line, origin, ruleId, statistic, term } from './breakdown-fixtures';
+import { criticalsFrom } from './strike-critical-fixtures';
+import { traitChipsOf } from './trait-chip-fixtures';
 
 const PLAYER_CORE = PackId.parse('player-core');
 const STRENGTH = 4;
@@ -34,7 +36,7 @@ const STRIKING = RuneGrade.parse(1);
 /** A weapon of the fixtures: martial, in the Player Core pack, with the traits and damage it names. */
 interface FixtureWeapon {
   readonly slug: string;
-  readonly traits: readonly string[];
+  readonly traits: ReadonlyArray<string>;
   readonly damage: object;
   readonly striking?: RuneGrade;
   readonly splash?: number;
@@ -44,6 +46,7 @@ interface FixtureWeapon {
 
 function weapon({ slug, traits, damage, striking, splash, range, quantity }: FixtureWeapon): WeaponInputs {
   const entry = ContentId.parse(contentId(PLAYER_CORE, EntrySlug.parse(`weapon:${slug}`)));
+
   return {
     slug: Slug.parse(slug),
     category: WeaponCategory.Martial,
@@ -62,13 +65,14 @@ function results(slug: string, damageBonus: number): ReadonlyMap<Selector, Stati
   const attack = `strike:${slug}`;
   const damage = `strike-damage:${slug}`;
   const attackTerms = [term('@weapon.attr', STRENGTH), term('@weapon.prof', EXPERT_AT_FIRST)];
+
   return new Map([
     [Selector.parse(attack), statistic(attack, { base: attackTerms })],
     [Selector.parse(damage), statistic(damage, { base: [term('@weapon.damage', damageBonus)] })],
   ]);
 }
 
-const WEAPONS: readonly WeaponInputs[] = [
+const WEAPONS: ReadonlyArray<WeaponInputs> = [
   weapon({ slug: 'longsword', traits: [], damage: { dice: 1, die: 'd8', damageType: 'slashing' } }),
   weapon({
     slug: 'dagger',
@@ -108,17 +112,22 @@ const DERIVED = deriveStrikes(
 
 function strikeOf(index: number): Strike {
   const strike = DERIVED[index];
+
   if (strike === undefined) {
     throw new Error(`No Strike fixture at ${index}`);
   }
+
   return strike;
 }
 
 /** A longsword, and an agile dagger with a striking rune: 1d8+4 slashing; 2d4 piercing, and the smaller penalty. */
-export const FIGHTER_STRIKES: readonly NamedStrike[] = [
+export const FIGHTER_STRIKES: ReadonlyArray<NamedStrike> = [
   { name: 'Longsword', traits: [], strike: strikeOf(0) },
-  { name: 'Dagger', traits: ['Agile', 'Finesse'], strike: strikeOf(1) },
+  { name: 'Dagger', traits: traitChipsOf('Agile', 'Finesse'), strike: strikeOf(1) },
 ];
+
+/** The reach of an extended weapon in the element Strike. */
+const REACH = Feet.parse(60);
 
 const FAILED_ATTACK = {
   ok: false,
@@ -128,7 +137,7 @@ const FAILED_ATTACK = {
 } as const;
 
 /** A Strike whose attack the engine could not derive: marked failed, with why. */
-export const FAILED_STRIKE: readonly NamedStrike[] = [
+export const FAILED_STRIKE: ReadonlyArray<NamedStrike> = [
   { name: 'Longsword', traits: [], strike: { ...strikeOf(0), attack: FAILED_ATTACK } },
 ];
 
@@ -139,12 +148,15 @@ const LONGSWORD_DAMAGE_ROLL = {
   extra: [],
   persistent: undefined,
   splash: undefined,
+  ruleSplash: [],
+  counts: [],
 } as const;
+
 const DARKNESS_ATTACK_BONUS = 1;
 const DARKNESS_DAMAGE_BONUS = 2;
 
 /** A longsword whose attack and flat damage each carry a line that holds only in darkness. */
-export const CONDITIONAL_STRIKE: readonly NamedStrike[] = [
+export const CONDITIONAL_STRIKE: ReadonlyArray<NamedStrike> = [
   {
     name: 'Longsword',
     traits: [],
@@ -168,15 +180,15 @@ export const CONDITIONAL_STRIKE: readonly NamedStrike[] = [
 ];
 
 /** A weapon that rolls no damage says so. */
-export const NO_DAMAGE_STRIKE: readonly NamedStrike[] = [{ name: 'Glue bomb', traits: [], strike: strikeOf(2) }];
+export const NO_DAMAGE_STRIKE: ReadonlyArray<NamedStrike> = [{ name: 'Glue bomb', traits: [], strike: strikeOf(2) }];
 
 const FIRE_AT = 3;
 const WATER_AT = 4;
 
 /** Thrown consumables: a stack of 3 alchemist's fire with persistent damage and splash, and one holy water. */
-export const THROWN_STRIKES: readonly NamedStrike[] = [
-  { name: "Alchemist's fire", traits: ['Bomb', 'Consumable', 'Splash'], strike: strikeOf(FIRE_AT) },
-  { name: 'Holy water', traits: ['Consumable', 'Splash', 'Thrown'], strike: strikeOf(WATER_AT) },
+export const THROWN_STRIKES: ReadonlyArray<NamedStrike> = [
+  { name: "Alchemist's fire", traits: traitChipsOf('Bomb', 'Consumable', 'Splash'), strike: strikeOf(FIRE_AT) },
+  { name: 'Holy water', traits: traitChipsOf('Consumable', 'Splash', 'Thrown'), strike: strikeOf(WATER_AT) },
 ];
 
 /** A steel shield held beside the weapons. */
@@ -195,8 +207,9 @@ const DARKNESS_LINE = line(GLOOM_WALKER, {
  * A longsword whose attack offers Gloom Walker's situation for claiming, as the sheet derives it: with it claimed the
  * line applies and the attack is +1.
  */
-export function claimableStrike(claimed: boolean): readonly NamedStrike[] {
+export function claimableStrike(claimed: boolean): ReadonlyArray<NamedStrike> {
   const applied = { ...DARKNESS_LINE, status: { kind: LineStatusKind.Applied } } as const;
+
   return [
     {
       name: 'Longsword',
@@ -219,11 +232,12 @@ const FLAME_DICE: ExtraDice = {
   damageType: 'fire',
   category: 'precision',
   critical: false,
+  ignoresResistance: false,
   origin: origin(GLOOM_WALKER),
 };
 
-/** A longsword with a precision die of fire damage, a critical-hit-only die of cold, and notes on each roll. */
-export const ELEMENT_STRIKE: readonly NamedStrike[] = [
+/** A longsword with a precision die of fire damage, a critical-hit-only die of cold, a weakness on a critical hit, and notes on each roll. */
+export const ELEMENT_STRIKE: ReadonlyArray<NamedStrike> = [
   {
     name: 'Longsword',
     traits: [],
@@ -233,6 +247,8 @@ export const ELEMENT_STRIKE: readonly NamedStrike[] = [
         ...longswordDamage(),
         extra: [FLAME_DICE, { ...FLAME_DICE, damageType: 'cold', category: undefined, critical: true }],
       },
+      ...criticalsFrom(origin(GLOOM_WALKER)),
+      weapon: { ...strikeOf(0).weapon, reach: REACH },
       notes: [
         {
           roll: NoteRoll.Attack,
@@ -255,17 +271,19 @@ export const ELEMENT_STRIKE: readonly NamedStrike[] = [
 
 function longswordDamage(): StrikeDamage {
   const { damage } = strikeOf(0);
+
   if (damage === undefined) {
     throw new Error('The longsword fixture has no damage');
   }
+
   return damage;
 }
 
 /** A longsword that item alterations made of cold iron, with the flaming rune and the agile trait. */
-export const ALTERED_STRIKE: readonly NamedStrike[] = [
+export const ALTERED_STRIKE: ReadonlyArray<NamedStrike> = [
   {
     name: 'Longsword',
-    traits: ['Agile'],
+    traits: traitChipsOf('Agile'),
     strike: {
       ...strikeOf(0),
       weapon: {

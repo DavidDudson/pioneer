@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8474"
       }
     ],
     "description": [
@@ -20,7 +22,15 @@
         "content": [
           {
             "type": "text",
-            "text": "When the curse within you spills out, you can lay curses on others and claim them for yourself with ease. You can cast Claim Curse. At 10th level, you can also cast "
+            "text": "When the curse within you spills out, you can lay curses on others and claim them for yourself with ease. You can cast "
+          },
+          {
+            "type": "ref",
+            "id": "dd9e973d-5244-5646-8f88-de487ad2824f"
+          },
+          {
+            "type": "text",
+            "text": ". At 10th level, you can also cast "
           },
           {
             "type": "ref",
@@ -28,7 +38,15 @@
           },
           {
             "type": "text",
-            "text": ", and at 12th level, you can also cast Inevitable Disaster. You can cast these spells once per day as occult innate spells, but only while within your curse maelstrom state. If you couldn't already cast occult spells, these spells use Wisdom as your spellcasting attribute, and you become trained in the spell attack modifier and spell DC statistics."
+            "text": ", and at 12th level, you can also cast "
+          },
+          {
+            "type": "ref",
+            "id": "42a945f7-e04c-5687-8b3b-91b811876129"
+          },
+          {
+            "type": "text",
+            "text": ". You can cast these spells once per day as occult innate spells, but only while within your curse maelstrom state. If you couldn't already cast occult spells, these spells use Wisdom as your spellcasting attribute, and you become trained in the spell attack modifier and spell DC statistics."
           }
         ]
       }
@@ -57,7 +75,8 @@
         }
       ],
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["cc1e163a-483f-5c1f-9c10-4e05e3359074"]
   },
   {
     "id": "1c985152-fade-579c-88dd-d8fac1f432fb",
@@ -130,7 +149,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["ecca3bb4-17e1-5355-ae40-61d0d19c4280"]
   },
   {
     "id": "88d3142e-2900-5bef-b7e5-4a2102c4f418",
@@ -144,7 +164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8400"
       }
     ],
     "description": [
@@ -194,6 +216,71 @@
       ],
       "maxTakable": "unlimited",
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
+    },
+    "supersedes": ["bc71af36-84d5-5f64-b8ce-b0fff761739f"]
+  },
+  {
+    "id": "be260d47-e6b4-56b0-93c0-43920edc12c4",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:advanced-thoughtform",
+    "name": "Advanced Thoughtform",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain one psychic feat. For the purpose of meeting its prerequisites, your psychic level is equal to half your character level."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Special",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can select this feat more than once. Each time you select it, you gain another psychic feat."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.BxO5l9tH9y1xNzzi"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Basic Thoughtform"
+            }
+          ]
+        }
+      ],
+      "maxTakable": "unlimited",
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -208,7 +295,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8346"
       }
     ],
     "description": [
@@ -275,7 +364,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f276213a-60ba-559d-b93e-0eee3460b4b5"]
   },
   {
     "id": "d252e299-73d8-53eb-bd76-817e0d04fd36",
@@ -289,7 +379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8448"
       }
     ],
     "description": [
@@ -348,7 +440,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["f7428fa8-bf49-553b-b5ef-b2cbf6ed98a1"]
   },
   {
     "id": "4d85b709-bcb9-58f7-98d2-59ad733c6257",
@@ -362,7 +455,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8353"
       }
     ],
     "description": [
@@ -382,7 +477,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["18bdd273-1ba3-5ed4-a7ce-1430944f2488"]
   },
   {
     "id": "aa101683-6653-5c7e-8b05-9d6f6d3a8ad4",
@@ -396,7 +492,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8336"
       }
     ],
     "description": [
@@ -430,7 +528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8310"
       }
     ],
     "description": [
@@ -450,7 +550,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["94a961f4-2b8b-5a29-959c-259cd2d88235"]
   },
   {
     "id": "19a28dce-04c4-5dee-8c20-859a7effbd47",
@@ -464,7 +565,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8317"
       }
     ],
     "description": [
@@ -504,7 +607,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["c34b1859-45b4-55d7-a29e-1df2d0c8eed3"]
   },
   {
     "id": "9b1a8f92-c41b-5ccf-8be0-11be6163f92d",
@@ -518,7 +622,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8425"
       }
     ],
     "description": [
@@ -628,7 +734,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["1e8d1941-f95d-5789-b9df-c0df2b1c1c2a"]
   },
   {
     "id": "1bf45c52-3d96-5ed8-a558-6cbfab1603e7",
@@ -642,7 +749,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8426"
       }
     ],
     "description": [
@@ -701,7 +810,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["8f8976bf-1a02-5109-a659-0404ae7bbbfb"]
   },
   {
     "id": "38e9e083-d2fa-5630-b1df-a90dd8454bb1",
@@ -762,7 +872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8024"
       }
     ],
     "description": [
@@ -793,13 +905,201 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "awakened-power",
+        "choices": [
+          {
+            "value": "blasting-beams-line",
+            "label": "Blasting Beams: 60-Foot Line",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-line"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "blasting-beams-agile",
+            "label": "Blasting Beams: Agile Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-agile"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "consume-energy-range",
+            "label": "Consume Energy: Enhance Range",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-range"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "consume-energy-strikes",
+            "label": "Consume Energy: Enhance Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-strikes"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "bone-spikes-reach",
+            "label": "Bone Spikes: Reach",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-reach"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "bone-spikes-poison",
+            "label": "Bone Spikes: Poisoned",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-poison"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "titan-swing-prone",
+            "label": "Titan Swing: Knockback",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-prone"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "titan-swing-bleed",
+            "label": "Titan Swing: Bleed",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-bleed"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "eerie-flicker-terrify",
+            "label": "Eerie Flicker: Terrifying Form",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-terrify"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "eerie-flicker-compress",
+            "label": "Eerie Flicker: Compress Flicker",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-compress"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-grab",
+            "label": "Ghostly Grasp: Grab",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-grab"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-push",
+            "label": "Ghostly Grasp: Push",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-push"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          }
+        ],
+        "prompt": "Select an awakening for a deviant feat.",
+        "rollOption": "awakening"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.mXp6G4YWCXGvp7Qd"
     },
     "data": {
       "category": "class",
       "maxTakable": "unlimited"
+    },
+    "supersedes": ["62f86c18-0436-538b-8af8-f4d732d2f4be"]
+  },
+  {
+    "id": "d5dce31e-370f-51cb-b976-86177f80d3c7",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:basic-psychic-spellcasting",
+    "name": "Basic Psychic Spellcasting",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Basic Spellcasting Feat benefits. When you gain a spell slot of a new rank from the psychic archetype, add a spell of the appropriate spell rank to your repertoire: a common occult spell, one of the granted spells from your conscious mind, or another spell you've learned or discovered."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.ePKe13FzKWaQqLo6"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -814,7 +1114,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8399"
       }
     ],
     "description": [
@@ -868,6 +1170,75 @@
         }
       ],
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
+    },
+    "supersedes": ["37e4c318-883a-548d-9a14-d4bd8676cddc"]
+  },
+  {
+    "id": "e1ead414-8833-51c5-8143-0a9b99b7680c",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:basic-thoughtform",
+    "name": "Basic Thoughtform",
+    "level": 4,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a 1st- or 2nd-level psychic feat of your choice."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "basic-thoughtform",
+        "choices": {
+          "kind": "feat",
+          "filter": [
+            "item:category:class",
+            "item:trait:psychic",
+            {
+              "lte": ["item:level", 2]
+            }
+          ]
+        },
+        "prompt": "Select a 1st or 2nd-level class feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "basic-thoughtform"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.sHS5LQfBHdCsv6vZ"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -882,7 +1253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8348"
       }
     ],
     "description": [
@@ -966,7 +1339,8 @@
           "per": "year"
         }
       }
-    }
+    },
+    "supersedes": ["1e9201a1-2a43-5c55-bf27-3db078a3d5e0"]
   },
   {
     "id": "192442bb-89fb-5b48-98e4-9569d5ab014d",
@@ -980,7 +1354,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8424"
       }
     ],
     "description": [
@@ -1011,7 +1387,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:untamed-form"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast Untamed Form, you can change the damage type of a single unarmed attack granted by the "
+              },
+              {
+                "type": "text",
+                "text": "untamed form",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " form to one of the following: acid, bludgeoning, cold, electricity, fire, poison, piercing, or slashing. The chosen attack gains the appropriate trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:bizarre-transformation"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AV6KZvUed7GdhHzc"
     },
@@ -1031,7 +1435,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["6e6ed441-5874-5a04-9357-321d7fe2bed6"]
   },
   {
     "id": "02f3bd33-ab1e-5451-9ebd-1f0c41a32aff",
@@ -1045,7 +1450,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8026"
       }
     ],
     "description": [
@@ -1162,7 +1569,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["65904360-4e82-5cf6-9731-3a2b68571ffc"]
   },
   {
     "id": "a893b6f0-ef72-58d6-bc2d-c399f70580bd",
@@ -1176,7 +1584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8038"
       }
     ],
     "description": [
@@ -1254,7 +1664,8 @@
         "cost": "one",
         "selfEffect": "4733d610-4873-57eb-b8bf-1a5487240ea2"
       }
-    }
+    },
+    "supersedes": ["6172a637-9e18-5d6f-b7cf-7e37ae0c6690"]
   },
   {
     "id": "e2f649da-704d-55f5-ac58-2c26282b7c7e",
@@ -1268,7 +1679,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8455"
       }
     ],
     "description": [
@@ -1326,7 +1739,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["20a2a553-bb36-5dfc-a020-9da8bcb64cc8"]
   },
   {
     "id": "1cbeca09-4a1b-55fd-8a90-323d02367725",
@@ -1340,7 +1754,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8494"
       }
     ],
     "description": [
@@ -1406,6 +1822,7 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6IrNSD0G5AAXPTJq"
     },
+    "supersedes": ["6cbbe01b-189d-5526-b9d5-ae4e85c23269"],
     "data": {
       "category": "class",
       "prerequisites": [
@@ -1432,6 +1849,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "minute"
@@ -1452,7 +1872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8326"
       }
     ],
     "description": [
@@ -1466,7 +1888,45 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "options": ["inflicts:stupefied"]
+            "options": ["inflicts:stupefied"],
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute, and you regain 1 Focus Point, up to your normal maximum. You can't use Brain Drain again until after the next time you make your daily preparations."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1547,7 +2007,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["3b2e81b6-8d92-5cc3-adf4-b1c25c4f7a40"]
   },
   {
     "id": "71119371-4b84-5f08-898e-dfacf95d7602",
@@ -1561,7 +2022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8363"
       }
     ],
     "description": [
@@ -1617,7 +2080,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["bdbc85cc-4deb-58a4-8578-df990a584088"]
   },
   {
     "id": "4d93c0f5-92e1-5bdb-a5d2-76b064fdd6a5",
@@ -1631,7 +2095,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8359"
       }
     ],
     "description": [
@@ -1693,7 +2159,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3060110a-cc58-5206-a44c-b464bf8405d5"]
   },
   {
     "id": "622f1365-e249-5d46-a37d-ec201a1a204c",
@@ -1707,7 +2174,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8418"
       }
     ],
     "description": [
@@ -1762,8 +2231,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "expert in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 2]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["524f1cbd-c40e-50cd-9335-e65261cb451e"]
   },
   {
     "id": "299c28e1-e79e-5e38-a5e2-5c350a3da277",
@@ -1777,7 +2265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 126,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8449"
       }
     ],
     "description": [
@@ -1817,7 +2307,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["5abaf161-c644-5d71-a30e-107905255744"]
   },
   {
     "id": "b748c42e-def0-5df0-8a52-ae9d6dbdc913",
@@ -1831,7 +2322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8427"
       }
     ],
     "description": [
@@ -1991,7 +2484,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["8201be92-dbeb-5a8d-9d1c-ef60674ec179"]
   },
   {
     "id": "d71dfc20-4977-5780-8a43-4921c29282be",
@@ -2005,7 +2499,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8482"
       }
     ],
     "description": [
@@ -2071,7 +2567,8 @@
       ],
       "maxTakable": 2,
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["c778122c-1205-5e76-90b0-1912b74c8f68"]
   },
   {
     "id": "357df960-cfe0-5ee8-a534-b6498d7f4817",
@@ -2085,7 +2582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8489"
       }
     ],
     "description": [
@@ -2200,7 +2699,8 @@
     "data": {
       "category": "class",
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["23fb504d-4e4e-56b3-80a6-37abc5a87741"]
   },
   {
     "id": "3c90bc19-a6bf-532a-a3d2-9f5a0f35eb93",
@@ -2214,7 +2714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8433"
       }
     ],
     "description": [
@@ -2247,7 +2749,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["fa3bd180-71e3-5b30-9cfd-3afe1a77912f"]
   },
   {
     "id": "b47baa0f-1e7b-59a4-8f6d-186113a24892",
@@ -2261,7 +2764,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8496"
       }
     ],
     "description": [
@@ -2302,7 +2807,8 @@
         }
       ],
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["b836ffa9-dd90-506a-9706-58294745de88"]
   },
   {
     "id": "5c61673e-9a63-5b8c-a4f1-6e9c64071e6e",
@@ -2316,7 +2822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8340"
       }
     ],
     "description": [
@@ -2336,7 +2844,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c90117d4-a586-507b-9610-b4c8562e792a"]
   },
   {
     "id": "9c4bb406-9e98-548f-818c-3e171ad8808c",
@@ -2350,7 +2859,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8343"
       }
     ],
     "description": [
@@ -2386,7 +2897,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d3a3c2bd-5831-5d72-b6de-f0f9d83f5ccb"]
   },
   {
     "id": "342e5447-dbbf-533f-a7ce-4ddf462e8e91",
@@ -2400,7 +2912,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8027"
       }
     ],
     "description": [
@@ -2494,7 +3008,19 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "fbdc5091-68a7-5f5f-9a5d-0a9a869a0c69",
+        "flag": "dragon-deviant-classification",
+        "allowDuplicate": false,
+        "predicate": [
+          {
+            "not": "feature:dragon-deviant-classification"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9Jbl71C5C6MnOqxV"
     },
@@ -2514,7 +3040,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["afea97f3-9715-5cef-a0cc-7be96b9c2c38"]
   },
   {
     "id": "c7a20ccd-8d01-5bab-9cb5-d8874809a76c",
@@ -2528,7 +3055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8475"
       }
     ],
     "description": [
@@ -2616,7 +3145,8 @@
         ]
       },
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["1985217a-1f69-5b63-bf9d-da7943d40f6c"]
   },
   {
     "id": "492d093a-261c-5640-a9b6-7fc3265f13f6",
@@ -2630,7 +3160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8311"
       }
     ],
     "description": [
@@ -2706,7 +3238,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["c3243cb9-1067-55b8-b67f-374e7e0af24a"]
   },
   {
     "id": "b30cb628-d0eb-5637-ba4b-e85ed3a823a8",
@@ -2720,7 +3253,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8347"
       }
     ],
     "description": [
@@ -2820,7 +3355,8 @@
           "per": "round"
         }
       }
-    }
+    },
+    "supersedes": ["d5b37f1f-996b-55d9-b9a6-ed6b465e392b"]
   },
   {
     "id": "1d1eee90-7f61-50ad-90ef-0225b78c6bd5",
@@ -2834,7 +3370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8416"
       }
     ],
     "description": [
@@ -2874,7 +3412,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you take is to Cast a Spell, attempt a Nature check against all observers' Perception DCs. If you succeed at your check against an observer's Perception DC, that observer doesn't notice that you're Casting a Spell, even though verbal, somatic, and material components are usually noticeable, and spells normally have sensory manifestations that would make spellcasting obvious to those nearby. All of these are instead hidden in the natural sights and sounds of the environment. This ability hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see you transform into a giant bear."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:cryptic-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.6oObLoUn3MjmwbaW"
     },
@@ -2894,7 +3451,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4f62e21e-8ad1-5db2-82e6-6873914cb2ec"]
   },
   {
     "id": "7d9f660d-816d-5df5-b03f-a2775c4b334d",
@@ -2908,7 +3466,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8428"
       }
     ],
     "description": [
@@ -2983,7 +3543,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["c6579b96-02ca-5826-a768-ba67bbf86404"]
   },
   {
     "id": "7b305a7c-8405-5049-ad5f-c5338019cb96",
@@ -2997,7 +3558,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 168,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8470"
       }
     ],
     "description": [
@@ -3082,7 +3645,8 @@
         }
       ],
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["43c7368b-8f81-53be-9961-a20362786f61"]
   },
   {
     "id": "059e7847-37ac-5a24-8fe4-18b6539257ff",
@@ -3096,7 +3660,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8370"
       }
     ],
     "description": [
@@ -3174,7 +3740,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["498a8e8e-92b1-551e-ace6-67ed87c4c953"]
   },
   {
     "id": "0164f468-e924-5741-b2cd-60a03b37e131",
@@ -3188,7 +3755,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8327"
       }
     ],
     "description": [
@@ -3246,7 +3815,60 @@
           {
             "type": "check",
             "statistic": "save:will",
-            "options": ["inflicts:frightened"]
+            "options": ["inflicts:frightened"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3379,7 +4001,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["da00f834-ed1d-5e4f-90b6-e1d731b30bf9"]
   },
   {
     "id": "d5b873a0-8338-5338-aff9-25087f0e4324",
@@ -3393,7 +4016,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8341"
       }
     ],
     "description": [
@@ -3441,6 +4066,37 @@
         "key": "RollOption",
         "option": "option:imposes-controlled",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Cast a Spell that imposes the controlled condition or otherwise forces the target to take certain actions (such as Command), you can choose one target that critically failed its save. When that target finishes fulfilling any commands issued by your spell, or when the spell is dispelled or counteracted, the target takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(@item.level)d6",
+                    "damageType": "mental"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:imposes-controlled"]
       }
     ],
     "externalIds": {
@@ -3448,7 +4104,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["8e8ab005-07c4-550d-b13d-f60867453f3a"]
   },
   {
     "id": "0c3b2019-20f5-5b2b-9273-fb9baebefaed",
@@ -3462,7 +4119,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8404"
       }
     ],
     "description": [
@@ -3506,7 +4165,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["c1f4da7e-65a2-5982-9404-779f99377207"]
   },
   {
     "id": "ae513184-a60b-5ece-8662-320887da22c3",
@@ -3520,7 +4180,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8045"
       }
     ],
     "description": [
@@ -3679,7 +4341,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["60253afc-4ffa-58e0-b72f-5d808a1da527"]
   },
   {
     "id": "8da596ca-8f58-5979-a63a-61c504f2f1a4",
@@ -3693,7 +4356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8354"
       }
     ],
     "description": [
@@ -3721,7 +4386,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["fd891e95-0a23-50a4-8b32-53cd5a6d88f5"]
   },
   {
     "id": "e4f2d761-66a7-596f-a496-7703a792ffbd",
@@ -3735,7 +4401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8355"
       }
     ],
     "description": [
@@ -3756,7 +4424,29 @@
           },
           {
             "type": "check",
-            "statistic": "skill:intimidation"
+            "statistic": "skill:intimidation",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " to your attacks until the end of your next turn."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is off-guard to your attacks until the end of your current turn."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -3832,7 +4522,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["13e002b4-4ac9-562a-8629-e631bed023e4"]
   },
   {
     "id": "7681dd3a-cdb5-5697-a9ee-ea1fec281fa3",
@@ -3846,7 +4537,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8332"
       }
     ],
     "description": [
@@ -3898,7 +4591,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["a73c4f41-0ad6-5443-acd9-5e745d1ff411"]
   },
   {
     "id": "11993017-5c92-562a-99f4-bc028526e947",
@@ -3912,7 +4606,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8522"
       }
     ],
     "description": [
@@ -3964,7 +4660,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["201e90fc-6a43-592d-9f08-9d661a4a21e0"]
   },
   {
     "id": "a08f37cb-42e3-5f14-bdbc-40cf1dbd917f",
@@ -3978,7 +4675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8518"
       }
     ],
     "description": [
@@ -4044,11 +4743,6 @@
     ],
     "rules": [
       {
-        "key": "Proficiency",
-        "selector": "spellcasting",
-        "rank": "trained"
-      },
-      {
         "key": "SpellcastingEntry",
         "slug": "dream-magic",
         "tradition": "occult",
@@ -4058,8 +4752,6 @@
       {
         "key": "ChoiceSet",
         "flag": "dream-magic",
-        "rollOption": "dream-magic",
-        "prompt": "Select a spell.",
         "choices": [
           {
             "value": "dream-message",
@@ -4069,7 +4761,9 @@
             "value": "sleep",
             "label": "Sleep"
           }
-        ]
+        ],
+        "prompt": "Select a spell.",
+        "rollOption": "dream-magic"
       },
       {
         "key": "InnateSpells",
@@ -4092,6 +4786,11 @@
           }
         ],
         "predicate": ["dream-magic:sleep"]
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "trained"
       }
     ],
     "externalIds": {
@@ -4112,7 +4811,8 @@
       ],
       "maxTakable": 2,
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["53aa4281-0741-50c3-abdd-3467ddfb3fd3"]
   },
   {
     "id": "eac08362-a7c3-5014-b098-e99da039740a",
@@ -4126,7 +4826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8501"
       }
     ],
     "description": [
@@ -4215,7 +4917,8 @@
         }
       ],
       "archetype": "cda22ae5-8615-5c97-b350-d8103a53acf0"
-    }
+    },
+    "supersedes": ["8418cbf1-716f-533a-9376-f1d6a1c82ddc"]
   },
   {
     "id": "2784f255-c38c-57c2-8331-f195eb7f9353",
@@ -4229,7 +4932,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8405"
       }
     ],
     "description": [
@@ -4273,7 +4978,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["5144ceea-6008-5558-9377-4268223eb9d2"]
   },
   {
     "id": "6f26b10c-b274-5948-aeba-a926a07bc9e1",
@@ -4287,7 +4993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8419"
       }
     ],
     "description": [
@@ -4325,8 +5033,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "trained in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 1]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["9adf3c33-9e0a-54cb-9c38-70f427655d50"]
   },
   {
     "id": "51d8eefa-3437-5bbe-bf63-8cdf7aa476d5",
@@ -4340,7 +5067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8042"
       }
     ],
     "description": [
@@ -4477,7 +5206,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3a85b1e3-3d6d-52dc-8177-bdb82f560241"]
   },
   {
     "id": "be6c79a6-1da8-5957-9074-70e4e76b13c8",
@@ -4491,7 +5221,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8422"
       }
     ],
     "description": [
@@ -4714,6 +5446,24 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "expert in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 2]
+            }
+          ]
+        },
+        {
+          "text": "expert in Survival",
+          "predicate": [
+            {
+              "gte": ["skill:survival:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -4732,7 +5482,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["036a14ef-3934-53fb-963a-539502b6030a"]
   },
   {
     "id": "934c8fe7-ffec-581a-b36d-7798d508f6c5",
@@ -4746,7 +5497,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8420"
       }
     ],
     "description": [
@@ -4836,8 +5589,27 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "trained in Survival",
+          "predicate": [
+            {
+              "gte": ["skill:survival:rank", 1]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["79488f67-52a1-5b12-90b0-f7442a04c0c0"]
   },
   {
     "id": "a2fcaa19-3d53-5261-9bb9-b08fe4c0b910",
@@ -4851,7 +5623,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8375"
       }
     ],
     "description": [
@@ -4882,7 +5656,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["17db0537-2eae-53cc-9353-d553f3d80172"]
   },
   {
     "id": "4edbd2dd-28a3-538a-8f7b-6a6c6679216d",
@@ -4896,7 +5671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8371"
       }
     ],
     "description": [
@@ -4945,7 +5722,8 @@
         }
       ],
       "maxTakable": 2
-    }
+    },
+    "supersedes": ["34da37b2-06b9-5f01-9499-69a6930a11de"]
   },
   {
     "id": "6c9f35e9-a13f-5a62-919d-8b8fc537eac0",
@@ -4959,7 +5737,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8407"
       }
     ],
     "description": [
@@ -5019,7 +5799,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["6a0a0a50-ccdf-5ce5-b9b0-502909aeb9e0"]
   },
   {
     "id": "662dc98d-01e1-586c-bd47-944dddeebfda",
@@ -5033,7 +5814,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8333"
       }
     ],
     "description": [
@@ -5068,7 +5851,8 @@
         "cost": "one",
         "selfEffect": "c1f1bcf2-b348-578f-a44c-b5396d8e1e85"
       }
-    }
+    },
+    "supersedes": ["67ba1559-5f99-5ff1-a60a-39e6bab4a8fb"]
   },
   {
     "id": "97862e42-0607-5453-b95d-95134d38ef92",
@@ -5082,7 +5866,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8044"
       }
     ],
     "description": [
@@ -5226,7 +6012,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["bb6d32cf-13fc-5c54-a397-05bba9da8d60"]
   },
   {
     "id": "fec45d15-b3a3-5660-b888-ef2a8e931a80",
@@ -5240,7 +6027,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8457"
       }
     ],
     "description": [
@@ -5272,7 +6061,8 @@
         }
       ],
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["d444a84f-0465-538c-8226-60f89435df7c"]
   },
   {
     "id": "1f9f5f79-c924-5b1f-9c6b-0de6fcee010d",
@@ -5286,7 +6076,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8497"
       }
     ],
     "description": [
@@ -5335,6 +6127,7 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.INqBWbbDHF4DIg8i"
     },
+    "supersedes": ["a4a2ddf1-501f-5a99-be9b-a059869abd67"],
     "data": {
       "category": "class",
       "prerequisites": [
@@ -5361,6 +6154,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "day"
@@ -5381,7 +6177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8379"
       }
     ],
     "description": [
@@ -5412,7 +6210,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["5bed59d1-bd22-58c1-9127-13eb906a0f0f"]
   },
   {
     "id": "53636dbb-7097-5573-b503-43f40e1348bc",
@@ -5426,7 +6225,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8360"
       }
     ],
     "description": [
@@ -5466,7 +6267,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b8f2b5b8-a228-5f0b-8e77-d34b508f8612"]
   },
   {
     "id": "e481beb4-92d3-5232-a18a-e52dd261205e",
@@ -5480,7 +6282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8524"
       }
     ],
     "description": [
@@ -5553,6 +6357,59 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
+    },
+    "supersedes": ["b63c2ea9-a662-5b26-93e1-d151b99bad43"]
+  },
+  {
+    "id": "0631b970-0c1a-5174-8621-d3b9614f99b9",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:expert-psychic-spellcasting",
+    "name": "Expert Psychic Spellcasting",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Expert Spellcasting Feat benefits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "expert"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.RJmnFuaGLXfhX3It"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Basic Psychic Spellcasting; master in Occultism"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -5567,7 +6424,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8459"
       }
     ],
     "description": [
@@ -5640,6 +6499,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Living Vessel Dedication",
+          "predicate": ["feat:living-vessel-dedication"]
+        },
+        {
+          "text": "your entity is a demon"
+        }
+      ],
       "action": {
         "cost": "one"
       },
@@ -5658,7 +6526,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8450"
       }
     ],
     "description": [
@@ -5690,7 +6560,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["322caf5b-0c16-50a3-858d-e842003bf4ff"]
   },
   {
     "id": "10880ac1-437a-563b-88eb-8e5faefdaadc",
@@ -5704,7 +6575,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8471"
       }
     ],
     "description": [
@@ -5751,8 +6624,30 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Curse Maelstrom Dedication",
+          "predicate": ["feat:curse-maelstrom-dedication"]
+        },
+        {
+          "text": "trained in Occultism or Curse Lore",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:occultism:rank", 1]
+                },
+                {
+                  "gte": ["skill:lore:curse:rank", 1]
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["09f8e133-f27f-555f-946b-07ae50568e72"]
   },
   {
     "id": "7462291b-0cc7-580b-837a-50852e339509",
@@ -5766,7 +6661,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8414"
       }
     ],
     "description": [
@@ -5852,8 +6749,17 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "You helped to save a fey from a terrible fate"
+        },
+        {
+          "text": "You're not a fey."
+        }
       ]
-    }
+    },
+    "supersedes": ["26472906-6331-5c05-9c87-adf53c388472"]
   },
   {
     "id": "6423cfab-9faa-5ad3-bb73-4afa6bc4a13c",
@@ -5867,7 +6773,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8460"
       }
     ],
     "description": [
@@ -5923,6 +6831,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Living Vessel Dedication",
+          "predicate": ["feat:living-vessel-dedication"]
+        },
+        {
+          "text": "your entity is a fey"
+        }
+      ],
       "action": {
         "cost": "two",
         "frequency": {
@@ -5931,7 +6848,8 @@
         }
       },
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["cfab13fa-4a95-5108-9e82-bf9833bab502"]
   },
   {
     "id": "785af4b5-2ae0-5346-a94b-329abee6cb4f",
@@ -5945,7 +6863,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8429"
       }
     ],
     "description": [
@@ -6001,7 +6921,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3d1adea3-897b-5887-b944-52ae0036094c"]
   },
   {
     "id": "ca5ad955-9522-51cf-9ca7-1fc91f26eeb2",
@@ -6015,7 +6936,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8337"
       }
     ],
     "description": [
@@ -6084,7 +7007,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["39f6037e-72c7-53d2-84e0-6b7974b3836f"]
   },
   {
     "id": "79ddd410-abec-560b-b705-e72fea91f7f2",
@@ -6098,7 +7022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8421"
       }
     ],
     "description": [
@@ -6134,7 +7060,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5511ad22-8c10-5688-928a-dbeb710fd228"]
   },
   {
     "id": "503c4843-efbc-52a3-abfc-7764c1544f67",
@@ -6148,7 +7075,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8483"
       }
     ],
     "description": [
@@ -6165,7 +7094,15 @@
           },
           {
             "type": "text",
-            "text": ", Cast into Time, "
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "0fd979d6-a692-5b61-842e-2d91df3d51cc"
+          },
+          {
+            "type": "text",
+            "text": ", "
           },
           {
             "type": "ref",
@@ -6228,7 +7165,8 @@
         }
       ],
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["17893427-4282-518d-ab93-07d815334aff"]
   },
   {
     "id": "9459026f-b18f-5006-a339-7824815fd940",
@@ -6242,7 +7180,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8506"
       }
     ],
     "description": [
@@ -6306,7 +7246,8 @@
         }
       },
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["8e63d29e-ce39-599b-bce6-22e511555a48"]
   },
   {
     "id": "67784e17-650c-5c6c-a602-22c6b0c979e7",
@@ -6320,7 +7261,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 102,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8043"
       }
     ],
     "description": [
@@ -6403,7 +7346,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["1ac17282-b583-5337-a7b1-9902728a7606"]
   },
   {
     "id": "30034a8d-7414-5195-99db-90617ffd697c",
@@ -6417,7 +7361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8409"
       }
     ],
     "description": [
@@ -6456,7 +7402,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ba34e2a1-d9c7-5de5-887c-dbb38c50b4d0"]
   },
   {
     "id": "32e38035-da3e-5b2b-9be9-e14f95116c3a",
@@ -6470,7 +7417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8385"
       }
     ],
     "description": [
@@ -6501,7 +7450,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["2adc3609-4194-57f3-ab21-10db283105dc"]
   },
   {
     "id": "b4b84630-b369-540e-9c6b-56a12df371c9",
@@ -6515,7 +7465,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8380"
       }
     ],
     "description": [
@@ -6554,7 +7506,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["fcadde44-bcb8-5587-85fc-8c7dabe6ca57"]
   },
   {
     "id": "86231d26-904a-5c33-9556-060dd203eff0",
@@ -6568,7 +7521,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8025"
       }
     ],
     "description": [
@@ -6599,14 +7554,288 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "greater-awakened-power",
+        "choices": [
+          {
+            "value": "blasting-beams-line",
+            "label": "Blasting Beams: 60-Foot Line",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-line"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "blasting-beams-agile",
+            "label": "Blasting Beams: Agile Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:blasting-beams-agile"
+              },
+              "feat:blasting-beams"
+            ]
+          },
+          {
+            "value": "consume-energy-range",
+            "label": "Consume Energy: Enhance Range",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-range"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "consume-energy-strikes",
+            "label": "Consume Energy: Enhance Strikes",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:consume-energy-strikes"
+              },
+              "feat:consume-energy"
+            ]
+          },
+          {
+            "value": "storming-breath-prone",
+            "label": "Storming Breath: Knock Prone",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:storming-breath-prone"
+              },
+              "feat:storming-breath"
+            ]
+          },
+          {
+            "value": "storming-breath-escape",
+            "label": "Storming Breath: Speedy Escape",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:storming-breath-escape"
+              },
+              "feat:storming-breath"
+            ]
+          },
+          {
+            "value": "propulsive-leap-speed",
+            "label": "Propulsive Leap: Speed Increase",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:propulsive-leap-speed"
+              },
+              "feat:propulsive-leap"
+            ]
+          },
+          {
+            "value": "propulsive-leap-weapon",
+            "label": "Propulsive Leap: Makeshift Weapon",
+            "predicate": [
+              "feature:dragon-deviant-classification",
+              {
+                "not": "awakening:propulsive-leap-weapon"
+              },
+              "feat:propulsive-leap"
+            ]
+          },
+          {
+            "value": "bone-spikes-reach",
+            "label": "Bone Spikes: Reach",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-reach"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "bone-spikes-poison",
+            "label": "Bone Spikes: Poisoned",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:bone-spikes-poison"
+              },
+              "feat:bone-spikes"
+            ]
+          },
+          {
+            "value": "titan-swing-prone",
+            "label": "Titan Swing: Knockback",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-prone"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "titan-swing-bleed",
+            "label": "Titan Swing: Bleed",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:titan-swing-bleed"
+              },
+              "feat:titan-swing"
+            ]
+          },
+          {
+            "value": "high-speed-regeneration-recovery",
+            "label": "High-Speed Regeneration: Emergency Regeneration",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:high-speed-regeneration-recovery"
+              },
+              "feat:high-speed-regeneration"
+            ]
+          },
+          {
+            "value": "high-speed-regeneration-speed",
+            "label": "High-Speed Regeneration: Speed Boost",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:high-speed-regeneration-speed"
+              },
+              "feat:high-speed-regeneration"
+            ]
+          },
+          {
+            "value": "tectonic-stomp-stone",
+            "label": "Tectonic Stomp: Stone Cover",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:tectonic-stomp-stone"
+              },
+              "feat:tectonic-stomp"
+            ]
+          },
+          {
+            "value": "tectonic-stomp-stun",
+            "label": "Tectonic Stomp: Stun Foes",
+            "predicate": [
+              "feature:troll-deviant-classification",
+              {
+                "not": "awakening:tectonic-stomp-stun"
+              },
+              "feat:tectonic-stomp"
+            ]
+          },
+          {
+            "value": "eerie-flicker-terrify",
+            "label": "Eerie Flicker: Terrifying Form",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-terrify"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "eerie-flicker-compress",
+            "label": "Eerie Flicker: Compress Flicker",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:eerie-flicker-compress"
+              },
+              "feat:eerie-flicker"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-grab",
+            "label": "Ghostly Grasp: Grab",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-grab"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "ghostly-grasp-push",
+            "label": "Ghostly Grasp: Push",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:ghostly-grasp-push"
+              },
+              "feat:ghostly-grasp-deviant"
+            ]
+          },
+          {
+            "value": "enervating-wail-silent",
+            "label": "Enervating Wail: Silent Wail",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:enervating-wail-silent"
+              },
+              "feat:enervating-wail"
+            ]
+          },
+          {
+            "value": "enervating-wail-enfeebling",
+            "label": "Enervating Wail: Enfeebling Wail",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:enervating-wail-enfeebling"
+              },
+              "feat:enervating-wail"
+            ]
+          },
+          {
+            "value": "distant-wandering-fly",
+            "label": "Distant Wandering: Flight",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:distant-wandering-fly"
+              },
+              "feat:distant-wandering"
+            ]
+          },
+          {
+            "value": "distant-wandering-quick",
+            "label": "Distant Wandering: Quickened",
+            "predicate": [
+              "feature:wraith-deviant-classification",
+              {
+                "not": "awakening:distant-wandering-quick"
+              },
+              "feat:distant-wandering"
+            ]
+          }
+        ],
+        "prompt": "Select an awakening for a deviant feat.",
+        "rollOption": "awakening"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Km6YO7Ky2bEwhAFD"
     },
     "data": {
       "category": "class",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["1ca04a12-5c02-57ce-af48-b05491626cf3"]
   },
   {
     "id": "327ec849-41ed-5e2d-9748-9c3ebc567db3",
@@ -6620,7 +7849,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8491"
       }
     ],
     "description": [
@@ -6696,7 +7927,8 @@
         }
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["c34cf396-c3b9-5abf-8fd6-e906cc4b96ab"]
   },
   {
     "id": "0159b64f-6392-53c5-8f44-ba89974200bb",
@@ -6710,7 +7942,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8356"
       }
     ],
     "description": [
@@ -6739,7 +7973,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c7d8be4a-e9d5-53cf-99b3-142bda09c33e"]
   },
   {
     "id": "1996dcc4-2ba9-58f3-8959-437d3ba62da1",
@@ -6753,7 +7988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8040"
       }
     ],
     "description": [
@@ -6856,6 +8093,7 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.xDTjr415ZZM8x2WW"
     },
+    "supersedes": ["b8455cf1-da19-52f7-a4e1-715e678cdb20"],
     "data": {
       "category": "class",
       "action": {
@@ -6870,7 +8108,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       }
     }
   },
@@ -6886,7 +8127,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8318"
       }
     ],
     "description": [
@@ -6933,13 +8176,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one creature hit by the spell (if the spell has a spell attack roll) or that fails its save against the spell (if the spell requires a save). A psychic beacon emits from the creature's location, making it easier to notice the creature as the mind and attention of onlookers is subtly drawn to it. For 1 minute, if the target would be Invisible, it's instead merely Concealed, and if it would be concealed, it's no longer concealed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:homing-beacon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MU9qS0QuBdcyLkza"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["872564cb-b4eb-5b77-9ecd-66b30d960983"]
   },
   {
     "id": "8c83f1e3-56f8-5397-a320-c3ab99f0c03b",
@@ -6953,7 +8216,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8401"
       }
     ],
     "description": [
@@ -7001,7 +8266,8 @@
         }
       ],
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
-    }
+    },
+    "supersedes": ["33af985e-fa16-5526-b49f-9d521e6e6e26"]
   },
   {
     "id": "2fb827b7-ff6b-52e1-b4fe-722c33f72dcf",
@@ -7015,7 +8281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8386"
       }
     ],
     "description": [
@@ -7066,7 +8334,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["7ab6efe6-7eda-5353-8048-0041488029ac"]
   },
   {
     "id": "d0560ce6-142d-5e83-9996-fab0757a7314",
@@ -7080,7 +8349,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8382"
       }
     ],
     "description": [
@@ -7108,7 +8379,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c467c333-a6f1-58da-9cd9-69a33ca5d683"]
   },
   {
     "id": "c1471e6e-420f-56f2-8214-8f175c89ab76",
@@ -7122,7 +8394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8334"
       }
     ],
     "description": [
@@ -7156,7 +8430,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["1ff93a4f-2ba0-5296-ad39-0d90e2dd80a3"]
   },
   {
     "id": "0e9b134d-023c-5516-bab3-54e56d32e7e6",
@@ -7170,7 +8445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8451"
       }
     ],
     "description": [
@@ -7210,7 +8487,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["bd95d0f1-46b7-58ed-9203-51b36fd15f0a"]
   },
   {
     "id": "358736dc-32dc-548d-a8b6-4c22ee09c0ca",
@@ -7224,7 +8502,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8322"
       }
     ],
     "description": [
@@ -7264,13 +8544,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You or one target of the spell gains resistance to physical damage equal to 2 + the spell's rank until the start of your next turn."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Inertial Barrier"
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:inertial-barrier"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Nm4yeoJVXRy0Wyth"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3498f940-e6db-5a9c-8303-f5aaef2199e9"]
   },
   {
     "id": "85b0e0f4-94bd-5db1-b4c9-0674cd9ede05",
@@ -7284,7 +8593,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8516"
       }
     ],
     "description": [
@@ -7306,7 +8617,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:occultism"
+            "statistic": "skill:occultism",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You learn a piece of information directly relevant to the topic unless the target would want to hide it. If so, you learn something related to the topic but not a direct answer."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "You receive a hint or clue about the topic. This clue won't be inaccurate, but it's cryptic, vague, or might be understandable only with additional information."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The dreams mislead you, and you learn an erroneous piece of information."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -7378,7 +8709,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["1a789075-33d1-5bef-af48-75b2f2744a14"]
   },
   {
     "id": "ab2c400c-4eb7-576e-b9cb-43ded5b8f016",
@@ -7392,7 +8724,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8503"
       }
     ],
     "description": [
@@ -7425,6 +8759,32 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The two of you enter a psychic duel, but it ends automatically at the end of your next turn. As normal for a psychic duel, the duel ends if one participant is knocked out, as well as under any other conditions to which both participants agree. If you're in initiative when you Instigate the Psychic Duel, you keep the same initiative positions. You can each choose a psychic center for any skill in which you're trained, as you would if you were using that skill to roll initiative for the duel."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As a success, except instead of ending at the end of your next turn, the target can attempt a new save to end the duel at the end of each of your turns, starting with your next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As a success, except the duel doesn't end until it reaches one of the normal end conditions for a psychic duel."
+                }
+              ]
             }
           },
           {
@@ -7518,7 +8878,8 @@
         }
       },
       "archetype": "cda22ae5-8615-5c97-b350-d8103a53acf0"
-    }
+    },
+    "supersedes": ["c6142aa3-664f-565b-a6eb-eca1c47a88c5"]
   },
   {
     "id": "321c0e23-f244-5709-999e-260c3d24c9f8",
@@ -7532,7 +8893,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8387"
       }
     ],
     "description": [
@@ -7552,7 +8915,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["818547d1-6021-5395-b1a9-b2e2574fae35"]
   },
   {
     "id": "e904e5f1-1b36-5b72-b900-85c255c6fef8",
@@ -7566,7 +8930,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8376"
       }
     ],
     "description": [
@@ -7616,7 +8982,8 @@
           "per": "ten-minutes"
         }
       }
-    }
+    },
+    "supersedes": ["e33628bd-ecee-5955-b966-78328092d2c2"]
   },
   {
     "id": "0671491c-250b-55ca-886b-191c2c7b5dd4",
@@ -7630,7 +8997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8485"
       }
     ],
     "description": [
@@ -7652,7 +9021,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "lte": ["item:cast:actions", 2]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that takes 1 or 2 actions to cast, the spell's effects occur 1 round later, at the beginning of your next turn, rather than immediately. Targets and choices about the spell must be determined when the spell is cast, and requirements, such as line of sight and line of effect, must be valid both when the spell is cast and when its effects occur. Consequences for the action of Casting the Spell itself, such as an Attack of Opportunity reaction or ending a foe's Fascinated condition by taking a hostile action, aren't delayed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:into-the-future"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.wuMa6iJyZ83LYJXH"
     },
@@ -7673,7 +9066,8 @@
         "cost": "one"
       },
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["c8f07d32-718f-53a3-842e-eef90958b9ea"]
   },
   {
     "id": "23df2a3d-15dd-5ed9-bc0d-13f4efd25232",
@@ -7687,7 +9081,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8408"
       }
     ],
     "description": [
@@ -7709,7 +9105,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": "@level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MROG87PQmuBTdCaB"
     },
@@ -7726,7 +9128,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3ff50d1a-a25c-5ef0-a1f0-7f4b765d3b48"]
   },
   {
     "id": "10367f3b-1b08-52ba-bb35-825bacd741f3",
@@ -7740,7 +9143,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8507"
       }
     ],
     "description": [
@@ -7775,7 +9180,8 @@
         "cost": "one"
       },
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["f86e9e31-2182-5056-9878-094762c43e9d"]
   },
   {
     "id": "d4a5cb1a-0c9f-514f-89fd-d6007a067acf",
@@ -7861,7 +9267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 55,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8406"
       }
     ],
     "description": [
@@ -7905,8 +9313,10 @@
             }
           ]
         }
-      ]
-    }
+      ],
+      "prerequisitePredicate": ["feature:enigma"]
+    },
+    "supersedes": ["bf5eb54e-867d-5f43-b5f9-116f730983de"]
   },
   {
     "id": "32447860-488a-55da-9ad7-e38e607834fc",
@@ -7920,7 +9330,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8456"
       }
     ],
     "description": [
@@ -7998,7 +9410,8 @@
     "data": {
       "category": "class",
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["eb2b2ab9-a3f5-5703-95b6-a8fbb7097795"]
   },
   {
     "id": "155c7be8-62aa-5985-8cc5-254f1e8598a3",
@@ -8012,7 +9425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8402"
       }
     ],
     "description": [
@@ -8043,8 +9458,18 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thaumaturge Dedication",
+          "predicate": ["feat:thaumaturge-dedication"]
+        },
+        {
+          "text": "trained in at least one of Arcana, Nature, Occultism, or Religion and expert in at least one other"
+        }
+      ],
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
-    }
+    },
+    "supersedes": ["e742ff2a-fb91-5f7b-aa99-176e16088558"]
   },
   {
     "id": "422d9ea9-3595-5d51-ad2b-10e07b4eb9d3",
@@ -8058,7 +9483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8445"
       }
     ],
     "description": [
@@ -8120,7 +9547,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ba62bc97-f308-55eb-85d4-614a53df794c"]
   },
   {
     "id": "64e04b30-a6b2-5925-97ec-d17661fd1d52",
@@ -8134,7 +9562,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8510"
       }
     ],
     "description": [
@@ -8166,7 +9596,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["4665e89a-5577-549f-8bba-2f8a91f7ea0c"]
   },
   {
     "id": "535a19dd-6b5e-5124-ba88-ebec0d6c3b5a",
@@ -8180,7 +9611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8505"
       }
     ],
     "description": [
@@ -8228,6 +9661,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mind Smith Dedication",
+          "predicate": ["feat:mind-smith-dedication"]
+        },
+        {
+          "text": "expert in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "free",
         "trigger": [
@@ -8243,6 +9690,59 @@
         ]
       },
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
+    },
+    "supersedes": ["21dcd6cd-34c5-595f-b6eb-ed700d3f0e99"]
+  },
+  {
+    "id": "9d6430a2-c266-50af-a676-d4665b782486",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:master-psychic-spellcasting",
+    "name": "Master Psychic Spellcasting",
+    "level": 18,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the Master Spellcasting Feat benefits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "master"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.PzbfpOQXOjpUWKkL"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Expert Psychic Spellcasting; legendary in Occultism"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -8257,7 +9757,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8314"
       }
     ],
     "description": [
@@ -8288,13 +9790,42 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You or one ally within 30 feet gains a +2 status bonus to Will saves against emotion effects for 1 minute. You can also have the amped psi cantrip attempt to counteract one effect imposing the frightened condition on yourself or the chosen ally, or an effect imposing the stupefied condition that has a duration of 1 hour or less. If you successfully counteract the effect, you remove only the frightened and stupefied conditions, not any other part of the effect."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Mental Balm"
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:mental-balm"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.pEFcWRYiWLSjxvkW"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["13f3f146-09bc-5676-aa7e-0da38cb0bef5"]
   },
   {
     "id": "e2caef24-97ab-5ef1-8fc2-86d604ccd698",
@@ -8308,7 +9839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8312"
       }
     ],
     "description": [
@@ -8340,7 +9873,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["961ce3e4-68db-52d9-8e46-0a845b7f93c8"]
   },
   {
     "id": "3d91a495-1afe-50ee-a64f-2c07f499b3c0",
@@ -8354,7 +9888,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8508"
       }
     ],
     "description": [
@@ -8386,7 +9922,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["ed098274-1f51-51c0-9775-bdf508560321"]
   },
   {
     "id": "8bb0b01e-4d3a-5e58-80c0-14885445de15",
@@ -8400,7 +9937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8513"
       }
     ],
     "description": [
@@ -8432,7 +9971,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["ed339f18-d7e6-56a1-8fae-9e8f413d71e6"]
   },
   {
     "id": "72e66b48-09b2-5139-bc16-4d61d8a39431",
@@ -8446,7 +9986,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8349"
       }
     ],
     "description": [
@@ -8466,7 +10008,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d595aac7-a58c-534f-8d63-74707d733b38"]
   },
   {
     "id": "9723f4c8-bd72-5091-8b6d-ea758f82c74c",
@@ -8480,7 +10023,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8511"
       }
     ],
     "description": [
@@ -8547,7 +10092,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["5ceee20f-bca7-5bf3-b798-1dbda4789784"]
   },
   {
     "id": "a338989e-9502-59da-ae72-6b03abca48bf",
@@ -8561,7 +10107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8509"
       }
     ],
     "description": [
@@ -8630,7 +10178,8 @@
         "cost": "two"
       },
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["4fbf503b-dde8-53c8-8a63-2d3365a34f4c"]
   },
   {
     "id": "9951de90-0e3f-5e19-bfc3-178a2c1dc83d",
@@ -8644,7 +10193,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8504"
       }
     ],
     "description": [
@@ -8751,7 +10302,8 @@
     "data": {
       "category": "class",
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["33de3365-145a-50c2-993a-3ebae0a5aebf"]
   },
   {
     "id": "16933584-1305-54a7-92f5-bc17f65d0764",
@@ -8765,7 +10317,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8442"
       }
     ],
     "description": [
@@ -8865,7 +10419,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["f158f3b2-7c1c-5c3a-aa45-ace29b8ac436"]
   },
   {
     "id": "52c02800-8f87-510c-af95-a5894f395b2c",
@@ -8879,7 +10434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8434"
       }
     ],
     "description": [
@@ -8912,7 +10469,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["3ae91b95-5556-5761-84db-2c6cd37e20dd"]
   },
   {
     "id": "a2132bcb-614d-559b-9eaf-196aa5b17b2b",
@@ -8926,7 +10484,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8438"
       }
     ],
     "description": [
@@ -9004,7 +10564,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["c1aefd4b-fe3d-5657-9f67-2d07e8dceea3"]
   },
   {
     "id": "6a97a96f-1f27-51df-b76c-c632024aa893",
@@ -9018,7 +10579,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8435"
       }
     ],
     "description": [
@@ -9063,7 +10626,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["b9394b24-fbcc-5602-ae70-4ce145339270"]
   },
   {
     "id": "8145ea08-1134-5dbc-969e-7332069a930e",
@@ -9077,7 +10641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8430"
       }
     ],
     "description": [
@@ -9116,7 +10682,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["149067e8-b271-5efe-9735-2bb947d673cd"]
   },
   {
     "id": "17b18694-c8b6-5564-9011-55085ad77745",
@@ -9130,7 +10697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8453"
       }
     ],
     "description": [
@@ -9218,6 +10787,28 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Alter Ego Dedication",
+          "predicate": ["feat:alter-ego-dedication"]
+        },
+        {
+          "text": "trained in Athletics",
+          "predicate": [
+            {
+              "gte": ["skill:athletics:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "master in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -9233,7 +10824,8 @@
         ]
       },
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["d72ec802-51a8-58d1-9dca-f0476ac703a0"]
   },
   {
     "id": "1801d18c-cf7e-5f83-830e-07bd7815cf53",
@@ -9247,7 +10839,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8338"
       }
     ],
     "description": [
@@ -9306,7 +10900,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["fc440c1a-810c-580f-b5f3-a967c0b3da14"]
   },
   {
     "id": "d5acd549-9c4c-58d0-9bb9-82d051ce69e6",
@@ -9320,7 +10915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8423"
       }
     ],
     "description": [
@@ -9376,7 +10973,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["9b7e3802-63fc-58d0-9c67-6de5f7e4ea74"]
   },
   {
     "id": "61a072c5-75ad-5aa0-9ad2-7877fed9ef6b",
@@ -9390,7 +10988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 189,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8527"
       }
     ],
     "description": [
@@ -9491,7 +11091,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8367"
       }
     ],
     "description": [
@@ -9511,7 +11113,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["17e03f7c-5188-54be-a71e-3838cfdce1a9"]
   },
   {
     "id": "8eebc240-f24f-5937-9aac-cb420a6085d5",
@@ -9525,7 +11128,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8520"
       }
     ],
     "description": [
@@ -9585,7 +11190,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["bb65b79f-cf05-56ed-a43a-f7a1b6cc91aa"]
   },
   {
     "id": "d9434d56-9880-529c-a102-119eb7f6f20b",
@@ -9599,7 +11205,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8466"
       }
     ],
     "description": [
@@ -9653,7 +11261,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["4b173b08-9841-5d32-9b5b-d257bcc10c03"]
   },
   {
     "id": "3affc6cc-b286-5fc7-a67a-7cc3e2b666bc",
@@ -9667,7 +11276,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8469"
       }
     ],
     "description": [
@@ -9733,7 +11344,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["27d9863b-0b16-5e21-a360-de3d46954ce5"]
   },
   {
     "id": "a071e684-bb65-5572-9b6f-c72df6e5017d",
@@ -9747,7 +11359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8465"
       }
     ],
     "description": [
@@ -9796,7 +11410,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["2cd7929b-18f1-5fe3-9121-d72291202b5f"]
   },
   {
     "id": "3c910a77-f53f-52c9-a5d5-946288bde42e",
@@ -9810,7 +11425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8467"
       }
     ],
     "description": [
@@ -9900,7 +11517,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["be937c71-8374-5bb0-ac46-f02679b8beb6"]
   },
   {
     "id": "07a94001-9df1-5f12-8751-87a6faf20247",
@@ -9914,7 +11532,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 167,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8468"
       }
     ],
     "description": [
@@ -9995,7 +11615,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["d0e291e6-8a45-55ff-a213-727eb3fe201f"]
   },
   {
     "id": "fbbec3c9-19e0-5fdd-8264-8a8ab7b0ba77",
@@ -10009,7 +11630,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8463"
       }
     ],
     "description": [
@@ -10081,6 +11704,10 @@
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "expert"
+      },
+      {
+        "key": "GrantItem",
+        "item": "f48ea172-d66f-5fde-a403-e4aebca284da"
       }
     ],
     "externalIds": {
@@ -10100,7 +11727,8 @@
         }
       ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["40e35e88-ea03-55d4-bfd1-80812090580a"]
   },
   {
     "id": "947380b5-b4ca-52f6-b54e-aa6909265474",
@@ -10114,7 +11742,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8365"
       }
     ],
     "description": [
@@ -10134,7 +11764,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["671aba0f-dfb6-538c-916b-e0caee2eacc0"]
   },
   {
     "id": "a87ccccc-acd7-5aca-a38a-009f1ff35b1b",
@@ -10148,7 +11779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8323"
       }
     ],
     "description": [
@@ -10168,7 +11801,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["697310a4-1e53-5004-a04e-053f54491664"]
   },
   {
     "id": "2fa7913c-65bc-5939-ac42-1856a124eb06",
@@ -10182,7 +11816,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8411"
       }
     ],
     "description": [
@@ -10258,7 +11894,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3a08aeae-e8ab-51e4-97da-b2d8ac302395"]
   },
   {
     "id": "89fb939d-17d2-5282-b7d8-8f949b2299c0",
@@ -10272,7 +11909,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8436"
       }
     ],
     "description": [
@@ -10303,7 +11942,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["485094e8-d5a5-5112-9225-0cc88d495e3b"]
   },
   {
     "id": "560aad35-5271-5252-b456-7c17f1bf95e9",
@@ -10317,7 +11957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8029"
       }
     ],
     "description": [
@@ -10398,7 +12040,19 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "fbdc5091-68a7-5f5f-9a5d-0a9a869a0c69",
+        "flag": "dragon-deviant-classification",
+        "allowDuplicate": false,
+        "predicate": [
+          {
+            "not": "feature:dragon-deviant-classification"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.q8c0LINVNcJrdK91"
     },
@@ -10408,7 +12062,8 @@
         "cost": "one",
         "selfEffect": "7ead10f8-8863-5d6e-a3f7-7c3fd02b82c9"
       }
-    }
+    },
+    "supersedes": ["695a5b75-cf58-516c-9888-5e8f99a75cef"]
   },
   {
     "id": "cee8852b-9346-5c55-80ce-a56401b472ff",
@@ -10422,7 +12077,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8315"
       }
     ],
     "description": [
@@ -10488,7 +12145,8 @@
           "per": "round"
         }
       }
-    }
+    },
+    "supersedes": ["7fc4856c-6ae8-5e4a-af33-35afd2bb5aaa"]
   },
   {
     "id": "77dbed3c-136f-5b3d-9bea-ce3e112ea187",
@@ -10502,7 +12160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 28,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8339"
       }
     ],
     "description": [
@@ -10557,6 +12217,70 @@
       "action": {
         "cost": "two"
       }
+    },
+    "supersedes": ["d85f2947-1c72-53ad-8709-f10dbfa4691a"]
+  },
+  {
+    "id": "014c5993-124e-56ec-8b6b-046261a66691",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:psi-development",
+    "name": "Psi Development",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["archetype"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've found a new mental form. You gain another psi cantrip from your conscious mind: either the standard cantrip you didn't take with Psychic Dedication, or the unique surface psi cantrip. You gain the psychic benefits for this second psi cantrip. You gain the ability to amp your psi cantrips. If you don't have one, you gain a focus pool of 1 Focus Point, which you can use to amp your psi cantrips, and you can Refocus by meditating on your new powers."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:amp-spell",
+        "toggleable": true,
+        "display": {
+          "label": "Amp Psi Cantrips"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "amped",
+        "predicate": ["option:amp-spell"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.HkbP5zbN2meRiP7w"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Psychic Dedication"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -10571,7 +12295,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8319"
       }
     ],
     "description": [
@@ -10659,6 +12385,111 @@
         },
         "selfEffect": "341c3aed-cd1b-58d3-b59a-c3c2be8b2afb"
       }
+    },
+    "supersedes": ["9481a40a-03f3-51d4-869c-b52ac45691ad"]
+  },
+  {
+    "id": "60f5fc30-348a-58b3-bd8c-dedbde45b0e7",
+    "pack": "dark-archive-remastered",
+    "kind": "feat",
+    "slug": "feat:psychic-dedication",
+    "name": "Psychic Dedication",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["archetype", "dedication", "multiclass"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "dark-archive-remastered"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You feel something awaken within your mind. You become trained in Occultism; if you were already trained in Occultism, you become trained in a skill of your choice."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You cast spells like a psychic and gain the Cast a Spell activity; as you don't have a subconscious mind class feature, your thoughtforms are simple intentions. Choose a conscious mind. You gain a spell repertoire with one standard psi cantrip of your choice from your conscious mind, which you cast as a psi cantrip."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the normal benefits for this psi cantrip, but not any other benefits from the conscious mind. You're trained in the spell attack modifier and spell DC statistics. Your key spellcasting attribute for psychic archetype spells is the attribute you used to qualify for the archetype, and they are occult psychic spells."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Psychic"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:occultism",
+        "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "conscious-mind",
+        "choices": {
+          "kind": "class-feature",
+          "filter": [
+            "item:tag:psychic-conscious-mind",
+            {
+              "not": "item:tag:class-archetype"
+            }
+          ]
+        },
+        "prompt": "Select a conscious mind."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "conscious-mind"
+        }
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "trained"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.OW3W2vMARiojda7e"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Intelligence +2 or Charisma +2"
+            }
+          ]
+        }
+      ],
+      "archetype": "b34b1663-0046-5200-a4f2-d258beb3d639"
     }
   },
   {
@@ -10673,7 +12504,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8500"
       }
     ],
     "description": [
@@ -10759,8 +12592,22 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Occultism",
+          "predicate": [
+            {
+              "gte": ["skill:occultism:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "you have been in a psychic duel"
+        }
+      ],
       "archetype": "cda22ae5-8615-5c97-b350-d8103a53acf0"
-    }
+    },
+    "supersedes": ["1f95ea28-10e2-58cd-9700-04f71c90babb"]
   },
   {
     "id": "3b266132-c638-5aa0-b357-7f6ffb5ef88b",
@@ -10774,7 +12621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8313"
       }
     ],
     "description": [
@@ -10797,13 +12646,41 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:mental"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After you Cast a Spell with the mental trait, until the start of your next turn, you gain a +1 circumstance bonus to Deception, Diplomacy, and Intimidation checks, and to Perception checks to sense-motive."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Psychic Rapport"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9oKtrUzXixj58hOg"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c53bb647-11f2-56b2-975c-542d58119377"]
   },
   {
     "id": "d9df661b-b630-5275-9a74-ed76aa518113",
@@ -10817,7 +12694,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8487"
       }
     ],
     "description": [
@@ -10873,7 +12752,8 @@
         }
       },
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["0b1e8ff1-3f16-5f72-8aac-bf28a330ba1b"]
   },
   {
     "id": "c76dbc85-c92b-55bb-856e-b57e9a53c8da",
@@ -10887,7 +12767,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8431"
       }
     ],
     "description": [
@@ -10931,7 +12813,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["02da93e4-9b65-5e16-b4c8-d465c4172335"]
   },
   {
     "id": "051d4906-6cda-5e8f-9695-34b6772ea15a",
@@ -10945,7 +12828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8446"
       }
     ],
     "description": [
@@ -10965,7 +12850,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["09b4eded-c0b3-5592-95dd-f26a2d02e90e"]
   },
   {
     "id": "32cd922b-3cfd-5b1c-9ebb-1773686a4d89",
@@ -10979,7 +12865,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8447"
       }
     ],
     "description": [
@@ -11010,13 +12898,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:duplicate-foe"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:duplicate-foe"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reflection",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.zSJ0Ke8HWzG1krlq"
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["6fa6d0a4-b0bc-550f-8258-d4594bebd02f"]
   },
   {
     "id": "f91ae3b4-4438-53c1-a98c-ed6030ba0208",
@@ -11030,7 +12936,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8439"
       }
     ],
     "description": [
@@ -11070,7 +12978,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["dd6362b7-913b-5165-b6d8-ad47ac5f72ea"]
   },
   {
     "id": "ce1c786a-c26c-55a8-b833-db9c2de38aee",
@@ -11084,7 +12993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8329"
       }
     ],
     "description": [
@@ -11141,13 +13052,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one target of the spell or one creature in its area. If that enemy fails its save or the spell hits it, you become undetected by that creature, disappearing from its senses for 1 minute or until you use a hostile action. This is similar to being Invisible, but effects like see the unseen don't reveal you—you're affecting the target's mind, not its vision. _Truesight_ can still see through this illusion if the counteract check succeeds."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:remove-presence"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.c1QTcMtI9957gQoB"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["2adbf2d3-4c27-59c2-9b65-43db8dc3825e"]
   },
   {
     "id": "23592ef9-a8e1-5604-a4e9-76a793c93d29",
@@ -11161,7 +13092,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8440"
       }
     ],
     "description": [
@@ -11183,7 +13116,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reflection",
+        "predicate": ["spellcasting:innate"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.bZGCOKLtCzMnrVwk"
     },
@@ -11200,7 +13150,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["75e8661c-5a97-5369-a608-4b3dc4e6b6b9"]
   },
   {
     "id": "c3816ada-17cf-559e-b549-c6fd28ca71ff",
@@ -11214,7 +13165,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8499"
       }
     ],
     "description": [
@@ -11270,7 +13223,8 @@
         }
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["63963470-4a49-5db1-9153-839547c61a6c"]
   },
   {
     "id": "bfaeb908-37e5-5a68-946d-1066448967ce",
@@ -11284,7 +13238,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8403"
       }
     ],
     "description": [
@@ -11321,8 +13277,18 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Thaumaturge Dedication",
+          "predicate": ["feat:thaumaturge-dedication"]
+        },
+        {
+          "text": "expert in Will"
+        }
+      ],
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
-    }
+    },
+    "supersedes": ["198357a6-1b81-5d80-9a6a-f4d654ff8dfd"]
   },
   {
     "id": "47d21e14-7f71-5e99-bf19-0c470dbd764e",
@@ -11336,7 +13302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8477"
       }
     ],
     "description": [
@@ -11376,7 +13344,8 @@
         }
       ],
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["7f8fc44d-6194-523b-9bd1-bee8a6e25ef2"]
   },
   {
     "id": "3b6b26c2-c4b1-56d9-a5a3-163fe624eb56",
@@ -11390,7 +13359,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8492"
       }
     ],
     "description": [
@@ -11425,7 +13396,8 @@
         "cost": "two"
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["e5a26f04-6565-5e2f-a54c-98ce40de65e6"]
   },
   {
     "id": "82ffca83-3367-5c40-9580-887325031eb8",
@@ -11439,7 +13411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8357"
       }
     ],
     "description": [
@@ -11507,7 +13481,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["801e6a6c-ff69-5032-9485-c8f3d8276637"]
   },
   {
     "id": "96b360d0-5240-50cd-8522-9eb08ebefaa8",
@@ -11521,7 +13496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8512"
       }
     ],
     "description": [
@@ -11607,7 +13584,8 @@
         }
       ],
       "archetype": "694e3901-695f-591f-8679-1bc6e978cc6a"
-    }
+    },
+    "supersedes": ["ccb9d77d-2217-5bde-90e7-51a9695e896d"]
   },
   {
     "id": "e8829de8-604e-58fe-a101-a3189d82e8fc",
@@ -11621,7 +13599,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 177,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8478"
       }
     ],
     "description": [
@@ -11712,7 +13692,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["566e0f51-ac84-55a5-b4d1-76ae08ce85a5"]
   },
   {
     "id": "d335ae98-6411-5975-8314-c8423e6e030b",
@@ -11726,7 +13707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 177,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8479"
       }
     ],
     "description": [
@@ -11743,7 +13726,15 @@
           },
           {
             "type": "text",
-            "text": " and Inevitable Disaster as innate divine spells, each once per day."
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "42a945f7-e04c-5687-8b3b-91b811876129"
+          },
+          {
+            "type": "text",
+            "text": " as innate divine spells, each once per day."
           }
         ]
       }
@@ -11764,8 +13755,30 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Sacral Lord",
+          "predicate": ["feat:sacral-lord"]
+        },
+        {
+          "text": "master in Occultism or Religion",
+          "predicate": [
+            {
+              "or": [
+                {
+                  "gte": ["skill:occultism:rank", 3]
+                },
+                {
+                  "gte": ["skill:religion:rank", 3]
+                }
+              ]
+            }
+          ]
+        }
       ]
-    }
+    },
+    "supersedes": ["96602d8b-8290-5467-b04f-4f0ee654f914"]
   },
   {
     "id": "4c45eeef-38ac-5d93-a680-a9ff38b49a83",
@@ -11779,7 +13792,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8335"
       }
     ],
     "description": [
@@ -11813,7 +13828,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["027b8536-9872-55ae-8ada-4ed9db358dd7"]
   },
   {
     "id": "ea301a22-000d-533e-a2c6-76add19aeb52",
@@ -11827,7 +13843,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 44,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8368"
       }
     ],
     "description": [
@@ -11867,7 +13885,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b696d095-27cb-5353-a843-a928b9f851c7"]
   },
   {
     "id": "3cc11d06-b442-509a-aead-9a65c172c172",
@@ -11881,7 +13900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8358"
       }
     ],
     "description": [
@@ -11901,7 +13922,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1e2f0966-ab99-564f-b86d-21eaed97d2de"]
   },
   {
     "id": "2cfbb630-c220-5444-bc47-b790488f9ee4",
@@ -11915,7 +13937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8383"
       }
     ],
     "description": [
@@ -11954,7 +13978,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["0f8c4ec3-e2ae-5fa8-b6bd-bee88ce417aa"]
   },
   {
     "id": "fcd31e90-db70-5a37-acb3-25b1f8756984",
@@ -11968,7 +13993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8384"
       }
     ],
     "description": [
@@ -12019,7 +14046,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2f9798a0-279f-57e0-8336-1911144109d3"]
   },
   {
     "id": "32e9c960-7060-5fbf-a722-bc7066bf97db",
@@ -12033,7 +14061,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8473"
       }
     ],
     "description": [
@@ -12096,7 +14126,8 @@
         ]
       },
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["e377e593-a8cb-5025-9058-febc118d171b"]
   },
   {
     "id": "d87530d8-04b4-5dd3-ae21-fbb42e4278b6",
@@ -12110,7 +14141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8372"
       }
     ],
     "description": [
@@ -12166,6 +14199,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Exploit Vulnerability"
+        },
+        {
+          "text": "mortal weakness"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -12180,7 +14221,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["fbc78c0b-2147-5229-bdff-3e74602b8688"]
   },
   {
     "id": "65c59086-e147-5b74-a6c6-e3c6cfa0901f",
@@ -12194,7 +14236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8523"
       }
     ],
     "description": [
@@ -12234,7 +14278,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["1fcac05b-d2c7-5f5c-9439-f888762a4565"]
   },
   {
     "id": "78cea537-410a-5dba-8671-26c307b325f4",
@@ -12248,7 +14293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8377"
       }
     ],
     "description": [
@@ -12287,7 +14334,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["58dc067c-37f4-5c05-95ee-6e0391c72721"]
   },
   {
     "id": "97a31c51-0bb7-5af5-a79f-31f89a1711a0",
@@ -12321,7 +14369,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["e8057773-d4f1-5b45-95e2-1a3291711c55"]
   },
   {
     "id": "f047c636-d97f-5cba-9b74-b05061226768",
@@ -12335,7 +14384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 57,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8413"
       }
     ],
     "description": [
@@ -12387,7 +14438,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["c8fb00f5-f921-52c4-b1a2-2444e55f5ef4"]
   },
   {
     "id": "da4b8e80-db5a-5dd8-b5aa-d17757981587",
@@ -12401,7 +14453,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8410"
       }
     ],
     "description": [
@@ -12507,7 +14561,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["0e1bebef-3d5f-583e-a699-d74ea7c37391"]
   },
   {
     "id": "93fb3726-430c-5d46-9f34-0570dd1472d5",
@@ -12521,7 +14576,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8324"
       }
     ],
     "description": [
@@ -12593,7 +14650,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["22d1c436-1613-5a0e-9b9e-2fe49df86506"]
   },
   {
     "id": "19ff3b5b-9aef-56fa-890b-5573f3f9ae9d",
@@ -12607,7 +14665,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8432"
       }
     ],
     "description": [
@@ -12704,7 +14764,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["a4b496ab-c67d-547d-9301-fdbd64ac2c73"]
   },
   {
     "id": "94a24572-9c00-5aaf-b1d0-4c409725946c",
@@ -12718,7 +14779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8515"
       }
     ],
     "description": [
@@ -12772,7 +14835,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["795128c0-6771-59fb-ace9-8e613f11ca49"]
   },
   {
     "id": "031c98ad-d696-5038-adf3-ddd88fde8362",
@@ -12786,7 +14850,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 166,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8464"
       }
     ],
     "description": [
@@ -12800,7 +14866,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:binding-vow"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.NADqgn78Rvl7TUG8"
     },
@@ -12817,8 +14901,23 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Pactbinder Dedication",
+          "predicate": ["feat:pactbinder-dedication"]
+        },
+        {
+          "text": "expert in Diplomacy",
+          "predicate": [
+            {
+              "gte": ["skill:diplomacy:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "f4109a54-751b-5769-847a-39c88db7951c"
-    }
+    },
+    "supersedes": ["eec97bba-456c-5443-831c-c2558e3de3d0"]
   },
   {
     "id": "fca5e9b0-0591-596f-be82-b1a6577fc240",
@@ -12832,7 +14931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8452"
       }
     ],
     "description": [
@@ -12894,7 +14995,8 @@
         }
       ],
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["96f21e40-fb59-550b-9078-85427cb0d4b1"]
   },
   {
     "id": "c7147317-9841-5146-8ab3-e5a4410ae315",
@@ -12908,7 +15010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8498"
       }
     ],
     "description": [
@@ -12957,6 +15061,7 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.5kua1Kf5Ca85lbzb"
     },
+    "supersedes": ["6c3c87a9-94b0-5ab3-b818-9d19ce3e5691"],
     "data": {
       "category": "class",
       "prerequisites": [
@@ -12983,6 +15088,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "ten-minutes"
@@ -13003,7 +15111,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8486"
       }
     ],
     "description": [
@@ -13069,7 +15179,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8495"
       }
     ],
     "description": [
@@ -13144,7 +15256,8 @@
         }
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["10f660bc-7ed1-5755-9072-2fb16dba74cb"]
   },
   {
     "id": "b9a299bb-7f9a-5951-9999-f13df91dfd4b",
@@ -13158,7 +15271,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8028"
       }
     ],
     "description": [
@@ -13247,7 +15362,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "fbdc5091-68a7-5f5f-9a5d-0a9a869a0c69",
+        "flag": "dragon-deviant-classification",
+        "predicate": [
+          {
+            "not": "feature:dragon-deviant-classification"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.EBmZyzDWhFSLydlM"
     },
@@ -13256,7 +15382,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["5e473645-d4d9-5c12-bf50-202719fc7066"]
   },
   {
     "id": "1010886e-084f-5f0c-aa9e-7659ca2d92b8",
@@ -13270,7 +15397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 26,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8325"
       }
     ],
     "description": [
@@ -13334,6 +15463,33 @@
         "key": "RollOption",
         "option": "option:strain-mind",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You add an amp that costs 1 Focus Point to the spell. Instead of paying the normal Focus Point cost, you lose Hit Points equal to four times the spell rank of the amped psi cantrip as you bleed from your nose or suffer some other visible sign of strain."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Strain Mind"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:strain-mind", "option:amp-spell"]
       }
     ],
     "externalIds": {
@@ -13370,7 +15526,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["6fcd741d-1ca0-52f8-a2dc-94dd70d2e75b"]
   },
   {
     "id": "bb3e58ad-e2af-5a3d-bb34-39e1801436e1",
@@ -13384,7 +15541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8493"
       }
     ],
     "description": [
@@ -13448,7 +15607,8 @@
         }
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["981a1936-9aff-5995-a232-7efb931ddcfc"]
   },
   {
     "id": "c2a47d0a-2912-5390-b21b-65a2a6f4a08c",
@@ -13462,7 +15622,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8502"
       }
     ],
     "description": [
@@ -13533,7 +15695,8 @@
         ]
       },
       "archetype": "cda22ae5-8615-5c97-b350-d8103a53acf0"
-    }
+    },
+    "supersedes": ["5f263193-a249-5516-9b2a-85c0a5cc7d7e"]
   },
   {
     "id": "21482a54-328f-54e5-b3b6-cdc99aceb419",
@@ -13547,7 +15710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 127,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8454"
       }
     ],
     "description": [
@@ -13580,6 +15745,32 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The spell has no effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "You swap positions with your target or arrive adjacent to your target, whichever your target prefers."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "You swap positions with your target or arrive adjacent to your target, whichever you prefer."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "You instantaneously swap positions with your target, and the target becomes trapped in its own reflection for 1 minute. Once on each of its turns, the target can spend 1 action to attempt another Will save to escape. If the save succeeds, the effect ends early."
+                }
+              ]
             }
           },
           {
@@ -13673,7 +15864,8 @@
         }
       },
       "archetype": "54c4bbf9-8c89-5670-a0c2-5fffd4e0325a"
-    }
+    },
+    "supersedes": ["79f5eb2c-516f-55be-8f6a-6d79bd5c164a"]
   },
   {
     "id": "925279b1-28a2-59a8-9a97-3f40d614c732",
@@ -13687,7 +15879,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8369"
       }
     ],
     "description": [
@@ -13735,8 +15929,17 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Exploit Vulnerability"
+        },
+        {
+          "text": "mortal weakness or personal antithesis"
+        }
       ]
-    }
+    },
+    "supersedes": ["5c3b82ed-4a51-5d2b-bfed-44c396447e68"]
   },
   {
     "id": "e35f2a55-4b6f-572e-9212-86cc0456693a",
@@ -13750,7 +15953,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8361"
       }
     ],
     "description": [
@@ -13779,7 +15984,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["61256e22-54bd-5b39-b1bc-6ea0ef018afd"]
   },
   {
     "id": "51242ad6-37f7-51c0-82f6-45a28bf79ba0",
@@ -13793,7 +15999,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8458"
       }
     ],
     "description": [
@@ -13880,7 +16088,8 @@
         }
       },
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["cd0943a8-8678-5bb0-b929-885a4ca0ec02"]
   },
   {
     "id": "e51cf305-44b0-562f-b28e-798efef45aff",
@@ -13894,7 +16103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8344"
       }
     ],
     "description": [
@@ -13942,13 +16153,55 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one target of the spell. Psychic phenomena turn themselves on the target—typically, objects fling themselves at the creature. At the beginning of each of the target's turns, it takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(@item.level)d4",
+                    "damageType": "bludgeoning"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage, with a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:reflex",
+                "basic": true
+              },
+              {
+                "type": "text",
+                "text": " save. The target remains marked by psychic ire for 3 rounds. The effect persists even if you fall Unconscious or leave the area."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:target-of-psychic-ire", "option:amp-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.wwvz79Hwp9qx96lL"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["89b889ff-6391-5f60-8877-a44a397c70ec"]
   },
   {
     "id": "41aa92eb-920d-5d2a-857c-8def07712898",
@@ -13962,7 +16215,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8041"
       }
     ],
     "description": [
@@ -14090,7 +16345,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["5f64f6b2-a797-53d2-b870-cbb489c0fc65"]
   },
   {
     "id": "71d42745-aea8-52ab-ac5e-22c61f4b3766",
@@ -14104,7 +16360,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 49,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8398"
       }
     ],
     "description": [
@@ -14210,7 +16468,8 @@
         }
       ],
       "archetype": "842ef1b4-53d2-5df6-8635-58874594d89b"
-    }
+    },
+    "supersedes": ["aa54055c-c7c0-5f71-9a89-e2610a3d95bb"]
   },
   {
     "id": "f04e4622-093f-5fd5-a245-5bbd0f72adbe",
@@ -14224,7 +16483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 46,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8378"
       }
     ],
     "description": [
@@ -14259,7 +16520,15 @@
           },
           {
             "type": "text",
-            "text": " ritual, and one object in the area gains an elemental sentinel, as a successful Elemental Sentinel ritual."
+            "text": " ritual, and one object in the area gains an elemental sentinel, as a successful "
+          },
+          {
+            "type": "ref",
+            "id": "48f38e7c-9e4e-5364-9fe0-aebf3dd0e20e"
+          },
+          {
+            "type": "text",
+            "text": " ritual."
           }
         ]
       }
@@ -14270,7 +16539,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d5c40107-b4e7-523b-b621-b89a3c07a7f1"]
   },
   {
     "id": "fe5fcadd-9dcd-5a8c-9a52-d90b49ffced7",
@@ -14284,7 +16554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8373"
       }
     ],
     "description": [
@@ -14320,7 +16592,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b03db4d7-ff8d-5a28-8a20-2546c6a55c75"]
   },
   {
     "id": "caa42888-e382-59de-8b03-07a9d4b61fb2",
@@ -14334,7 +16607,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8320"
       }
     ],
     "description": [
@@ -14365,13 +16640,41 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Whenever you summon a creature, you can choose to instead create a psychic construct of that creature. This grants it resistance to physical damage equal to half its level, weakness 5 to force and mental damage, and the ability to pass through enemies' spaces without needing to Tumble Through (though it can't end its turn in an occupied space)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Thoughtform Summoning"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.pqVG9mRKcXg5Rsjc"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["98bc4168-b8fd-5789-b8e2-6e9f092ce3da"]
   },
   {
     "id": "a0cd6cf4-4e74-51fe-8645-7a492b6c003a",
@@ -14385,7 +16688,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8330"
       }
     ],
     "description": [
@@ -14436,7 +16741,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["f7480c25-36d0-58ae-af66-6bb006a1786c"]
   },
   {
     "id": "50f5e5ac-5021-58c9-a66c-0448bd339b9f",
@@ -14450,7 +16756,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 184,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8480"
       }
     ],
     "description": [
@@ -14524,7 +16832,8 @@
         }
       ],
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["4eb6d17e-0062-58cd-a96d-0223f5e05dbc"]
   },
   {
     "id": "17af0290-0250-5117-b3c5-ce9b7991dc0d",
@@ -14538,7 +16847,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8488"
       }
     ],
     "description": [
@@ -14594,7 +16905,8 @@
         }
       },
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["bbabef34-692a-5331-ba0e-2fb251f95744"]
   },
   {
     "id": "27342688-b096-5217-adf2-1e9d39625f4c",
@@ -14608,7 +16920,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 101,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8039"
       }
     ],
     "description": [
@@ -14684,7 +16998,7 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:titan-swing", "item:melee", "awakening:titan-swing:bleed"]
+        "predicate": ["option:titan-swing", "item:melee", "awakening:titan-swing-bleed"]
       },
       {
         "key": "Note",
@@ -14774,7 +17088,7 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:titan-swing", "awakening:titan-swing:prone", "item:melee"]
+        "predicate": ["option:titan-swing", "awakening:titan-swing-prone", "item:melee"]
       },
       {
         "key": "GrantItem",
@@ -14794,7 +17108,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["421be9c1-bc03-521f-ab1c-118f8499f547"]
   },
   {
     "id": "64bb40bc-2414-5fc0-a895-8f7db8a2b7a9",
@@ -14808,7 +17123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 189,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8526"
       }
     ],
     "description": [
@@ -14882,7 +17199,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8381"
       }
     ],
     "description": [
@@ -14969,7 +17288,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["9f3825ea-fae2-5b28-ae16-6c723afd1699"]
   },
   {
     "id": "e3e246ef-ba27-5abe-adad-a159f80897d3",
@@ -14983,7 +17303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8362"
       }
     ],
     "description": [
@@ -15042,7 +17364,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6e25413b-a162-5398-81f6-712e9b6c0cf1"]
   },
   {
     "id": "fec0c079-c5f5-59b8-b3cc-9c2404a23d34",
@@ -15056,7 +17379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 186,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8490"
       }
     ],
     "description": [
@@ -15138,7 +17463,8 @@
         "selfEffect": "0813e2ae-beec-5f0e-912a-d9d14d3ba713"
       },
       "archetype": "4f70fa72-5f6b-5b85-a3e4-f7f2f3d50d7e"
-    }
+    },
+    "supersedes": ["0244229c-743f-51dd-abee-fb9d907ba629"]
   },
   {
     "id": "7bf338ed-acd7-5820-b9ba-11db7e736ca3",
@@ -15152,7 +17478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8350"
       }
     ],
     "description": [
@@ -15172,7 +17500,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["2fb9b4b0-797e-52a9-81d5-d83ffca29925"]
   },
   {
     "id": "a1ea56e4-925b-5dc1-9e06-cef8b178e52b",
@@ -15186,7 +17515,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 45,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8374"
       }
     ],
     "description": [
@@ -15248,7 +17579,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["60b2fbed-e99e-50c4-84d7-41418f7f6f88"]
   },
   {
     "id": "d352eeed-e0c7-5511-92b4-527f1cfe4cd2",
@@ -15304,7 +17636,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["659a01d2-c3c8-5e9f-b751-ac42b9b90842"]
   },
   {
     "id": "883bb4e9-3b7e-5589-aeed-985334690377",
@@ -15318,7 +17651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8388"
       }
     ],
     "description": [
@@ -15357,7 +17692,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e53d4519-045c-5c9a-9600-85f502cbd4fc"]
   },
   {
     "id": "6cb6984c-c727-52ed-9328-7728292ed4f2",
@@ -15371,7 +17707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8389"
       }
     ],
     "description": [
@@ -15410,7 +17748,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["d851a068-89f7-52b5-a1b6-924c345757db"]
   },
   {
     "id": "887f45e0-1d6a-5add-aca6-3d9aadd34699",
@@ -15424,7 +17763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8351"
       }
     ],
     "description": [
@@ -15463,7 +17804,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 5]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell of 5th level or lower that has no duration, you don't expend the prepared spell as you cast it."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "spellshape:unlimited-potential",
+          {
+            "not": "option:cantrip"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.lQpY6E5Zvc1kRnyC"
     },
@@ -15476,7 +17847,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["4fb4ce1e-944d-5f51-ae5d-729babf3e308"]
   },
   {
     "id": "74e01e9b-7c61-5068-8152-b74a500bbf3a",
@@ -15490,7 +17862,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 169,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8472"
       }
     ],
     "description": [
@@ -15533,7 +17907,8 @@
         "cost": "one"
       },
       "archetype": "4cdcde91-1753-56e6-be7a-e42b900678a7"
-    }
+    },
+    "supersedes": ["07322cde-1561-59aa-b632-8d51c813e57c"]
   },
   {
     "id": "3d89f48e-4c57-5952-a183-7fb16a71e975",
@@ -15547,7 +17922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8444"
       }
     ],
     "description": [
@@ -15603,7 +17980,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["640e5ca5-b4cd-54e9-b7fc-b003ce66133e"]
   },
   {
     "id": "4a465b05-e1e1-5e50-b844-9eaf71ccb27c",
@@ -15617,7 +17995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8462"
       }
     ],
     "description": [
@@ -15809,7 +18189,8 @@
         }
       },
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["8e745e48-3a1d-5c24-bf3d-02f8de8c4683"]
   },
   {
     "id": "e434e76e-e5ef-5bda-8773-c20214297887",
@@ -15823,7 +18204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 25,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8321"
       }
     ],
     "description": [
@@ -15912,7 +18295,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["0152acf7-6c71-5801-a5e5-bb54f1931695"]
   },
   {
     "id": "1d94b87d-ae4d-514e-88dc-216fb9be9124",
@@ -15926,7 +18310,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8517"
       }
     ],
     "description": [
@@ -15997,7 +18383,8 @@
         ]
       },
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["77865313-8e7e-5db0-8424-8ad2eb23079a"]
   },
   {
     "id": "fae348be-cbe3-5ac8-834f-261f8cbede87",
@@ -16011,7 +18398,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8519"
       }
     ],
     "description": [
@@ -16065,7 +18454,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["b026d587-7d06-572b-b2da-1a4ccd24a06e"]
   },
   {
     "id": "aeb7692b-6568-5a8f-99d3-d7298ced4501",
@@ -16079,7 +18469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 29,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8345"
       }
     ],
     "description": [
@@ -16156,7 +18548,8 @@
           "per": "round"
         }
       }
-    }
+    },
+    "supersedes": ["56a7996f-fc5b-5aa0-aa40-c16f9ce38983"]
   },
   {
     "id": "56e5c571-9bb8-58cd-a3ee-965dd1033a79",
@@ -16170,7 +18563,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8521"
       }
     ],
     "description": [
@@ -16210,7 +18605,8 @@
         }
       ],
       "archetype": "729f6514-302f-5856-8332-19ce843c97de"
-    }
+    },
+    "supersedes": ["72fff1ec-cd85-5b13-acf3-014fea999ba4"]
   },
   {
     "id": "d0f96ee1-da2a-58a4-a13e-4a38a8982554",
@@ -16224,7 +18620,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 121,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8441"
       }
     ],
     "description": [
@@ -16271,6 +18669,59 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target resists the effect but its form twists in the process. It's "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of its next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target's body briefly warps to resemble yours. It's clumsy 1 until the end of its next turn and "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target's body warps to resemble yours for a significant time. It's clumsy 1 for 1 minute and "
+                },
+                {
+                  "type": "ref",
+                  "id": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+                  "label": "Sickened 2"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -16401,7 +18852,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["89d773e8-f6d4-5226-b906-8c2aa9aecc2f"]
   },
   {
     "id": "035c3559-0ea2-5188-a726-8606ce9603eb",
@@ -16415,7 +18867,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 24,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8316"
       }
     ],
     "description": [
@@ -16446,13 +18900,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose a square within 30 feet to which you have line of effect and line of sight. Determine your spell's line of effect and line of sight from there, as well as whether creatures have cover against the spell. The spell can exceed its normal range as measured from you, as long as it's within its normal range from the square you chose."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:warp-space"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.eJPu2Sj7XYCM0h0R"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1562698f-693a-504b-b6df-0beb3339f1ae"]
   },
   {
     "id": "3046f47d-7ad5-51fe-b2b6-8f87916cbdd6",
@@ -16466,7 +18940,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8461"
       }
     ],
     "description": [
@@ -16530,6 +19006,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Living Vessel Dedication",
+          "predicate": ["feat:living-vessel-dedication"]
+        },
+        {
+          "text": "your entity is an aberration or outer entity"
+        }
+      ],
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -16545,7 +19030,8 @@
         ]
       },
       "archetype": "87db4f0e-9cc3-5f53-9e69-27991b1db6a3"
-    }
+    },
+    "supersedes": ["3ece4822-e58d-534d-b8a4-2f828af950d9"]
   },
   {
     "id": "ba09d6b8-fcbc-5a29-8af1-430973b3dd4d",
@@ -16559,7 +19045,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 120,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8437"
       }
     ],
     "description": [
@@ -16641,7 +19129,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["c0eb773c-8368-5dbc-a073-9407a6288e4d"]
   },
   {
     "id": "7fb94d4e-fc93-5497-9755-03123c019ebe",
@@ -16655,7 +19144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 185,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8484"
       }
     ],
     "description": [
@@ -16677,7 +19168,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that summons a creature, that creature is another version of you. This creature remains the type of creature you summoned and has largely the same abilities (plus the following adjustments), but it clearly resembles you, likely sharing some distinguishing features, such as mannerisms, speech patterns, tattoos, or clothing. The summoned creature gains a +1 status bonus to any skill check in which you're trained, a +2 status bonus if you're an expert, a +3 status bonus if you're a master, or a +4 status bonus if you're legendary. The creature also takes a –2 penalty to all skills in which you're untrained."
+              }
+            ]
+          }
+        ],
+        "predicate": ["spellshape:what-could-have-been"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.TDaf3DbWymxPmHrO"
     },
@@ -16698,7 +19208,8 @@
         "cost": "free"
       },
       "archetype": "a5995921-8e20-5b23-b313-7ce85b430c08"
-    }
+    },
+    "supersedes": ["7238a70c-0d6b-573f-a04f-53b87318db32"]
   },
   {
     "id": "cf7f1e06-4868-57aa-b1fa-7d541c922809",
@@ -16712,7 +19223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8331"
       }
     ],
     "description": [
@@ -16751,13 +19264,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one enemy who is a target of the spell. If that enemy fails its save or the spell hits it, you whisper in the creature's mind, forcing it to Stride up to half its Speed in a direction of your choosing; as this is forced movement, you can't force the creature to move into hazardous terrain, off a ledge, or the like. After it moves, the creature becomes temporarily immune to this amp for 24 hours."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:whispering-steps"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nwcsv54Vs4YBGFs9"
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["58de13ea-0029-5d51-802e-dbf1ca62eeda"]
   },
   {
     "id": "09ad4f4a-8c11-5916-a172-72c88a9040ee",
@@ -16771,7 +19304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 64,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8417"
       }
     ],
     "description": [
@@ -16810,7 +19345,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["088f2ede-5889-5c31-99ad-6bed21a8d88c"]
   },
   {
     "id": "b191b7c6-134f-5386-b8c3-3d4d17be2cdc",
@@ -16824,7 +19360,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "dark-archive-remastered"
+        "book": "dark-archive-remastered",
+        "page": 47,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8390"
       }
     ],
     "description": [
@@ -16855,6 +19393,7 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["82b7cc00-a469-50e9-b9d8-f43c3c8e2d3d"]
   }
 ]

@@ -7,58 +7,9 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-experimental-augmented",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.UsWJ13sDyOgOGWvm",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Augmented.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-experimental-clobber",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.uDjn2b2ZrZycQQyv",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Clobber.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "action:cryptid-experimental-energy-wave",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qYVKpytVx46oBVox",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.EnergyWave.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -84,17 +35,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.xxI7QpVWLiGjdu4B",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.OperationalFlaw.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }
@@ -106,17 +46,6 @@
       "slug": "action:cryptid-experimental-power-surge",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.uQ7cI0oerU7lDLhT",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.PowerSurge.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "DamageDice",
@@ -137,17 +66,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.cfqRc4clMniqQNsl",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.ExplosiveEnd.Name"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "deathNote",
@@ -165,17 +83,6 @@
       "slug": "action:cryptid-mutant-marrowlance",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.WLmFKSzR6Xz9RqAu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Marrowlance.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "Strike",
@@ -208,17 +115,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.ShiftingIridescence.Name"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Resistance",
           "raw": {
             "key": "Resistance",
@@ -232,39 +128,9 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-mutant-unusual-bane",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SEU4K3QRAUHEMRl2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.UnusualBane.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "action:cryptid-primeval-grasp-for-life",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.R0tsWv6QHd2jbQON",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.GraspForLife.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -280,17 +146,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.l5FyTQQ0OfICCS1c",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Shockwave.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
@@ -302,17 +157,6 @@
       "slug": "action:cryptid-primeval-stench",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7llQJrvVuCh7KjZO",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Stench.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -326,156 +170,12 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-burning-eyes",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bqnh5wiXVymfDgTw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.BurningEyes.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-creature-obscura",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qfDwBrCXeIYp0W8T",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.CreatureObscura.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "action:cryptid-rumored-howl",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.KLMdplDgOfXSLh6g",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Howl.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-hybrid-form",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.a7SNHoP22SBoOAmA",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.HybridForm.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-obscura-vulnerability",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.l2ov5uPpfOAoyXAL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.ObscuraVulnerability.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-shifting-form",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.K0scCV18j5FzM2ei",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.ShiftingForm.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-stalk",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.XpGCN9KJN0CCIlzU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.Stalk.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-rumored-vanishing-escape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.N9OUII3LfRr6hNP8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Cryptid.VanishingEscape.Name"
-          }
         }
       ]
     },
@@ -564,57 +264,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9w9hhvqGhrxdAzMH",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.Connected.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-get-out-of-jail",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3oajfAIPSf77dSBL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.GetOutOfJail.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-not-today",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.gSXxJ2FYEGrX1Psy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.NotToday.Name"
-          }
         }
       ]
     },
@@ -624,17 +275,6 @@
       "slug": "action:secret-society-prepared-diversion",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.vX0CRZWok5ghasb3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.PreparedDiversion.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]]"
@@ -648,17 +288,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.L6EypYQTdK4XPldM",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.PreparedTrap.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
         }
@@ -671,57 +300,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YELSFD2oTNMFkPJ2",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.Shibboleth.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-skill-savvy",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.XWtIvqCWmg8Tfr1N",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.SkillSavvy.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-tag-team",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ndN9zEIheRZGOEUW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.SecretSociety.TagTeam.Name"
-          }
         }
       ]
     },
@@ -736,17 +316,6 @@
           "enricher": "@Damage[options]"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "archetype:psychic",
-      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.ygzv72IJNmjh0SPB",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/class:psychic"
-      },
-      "gaps": []
     },
     {
       "type": "entry",
@@ -766,26 +335,6 @@
               "label": "PF2E.SpecificRule.Thaumaturge.Implement.Amulet.Label",
               "value": "Compendium.pf2e.classfeatures.Item.Paragon Benefit (Amulet)"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Adept.Label",
-            "mode": "add",
-            "predicate": ["item:slug:amulets-abeyance"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Thaumaturge.Implement.Amulet.Adept.Description"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Amulet's Abeyance (Adept)]"
-              }
-            ]
           }
         }
       ]
@@ -809,23 +358,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Paragon Benefit (Bell)"
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Adept.Label",
-            "mode": "add",
-            "predicate": ["item:slug:ring-bell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -847,35 +379,6 @@
               "label": "PF2E.SpecificRule.Thaumaturge.Implement.Chalice.Label",
               "value": "Compendium.pf2e.classfeatures.Item.Paragon Benefit (Chalice)"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Adept.Label",
-            "mode": "add",
-            "predicate": ["item:slug:drink-from-the-chalice"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Thaumaturge.Implement.Chalice.Adept.DescriptionAlteration"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:drink-from-the-chalice"],
-            "property": "other-tags",
-            "value": "chalice-adept-benefit"
           }
         }
       ]
@@ -1123,15 +626,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Amulet Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1173,15 +667,6 @@
       "slug": "class-feature:bell",
       "foundry": "Compendium.pf2e.classfeatures.Item.DK1LCE5pd0YCY11c",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Bell Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1398,243 +883,6 @@
         },
         {
           "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BlastingBeamsLine",
-              "predicate": [
-                {
-                  "not": "awakening:blasting-beams:line"
-                },
-                "feat:blasting-beams"
-              ],
-              "value": "blasting-beams:line"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BlastingBeamsAgile",
-              "predicate": [
-                {
-                  "not": "awakening:blasting-beams:agile"
-                },
-                "feat:blasting-beams"
-              ],
-              "value": "blasting-beams:agile"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BlastingBeamsLine",
-              "predicate": [
-                {
-                  "not": "awakening:blasting-beams:line"
-                },
-                "feat:blasting-beams"
-              ],
-              "value": "blasting-beams:line"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BlastingBeamsAgile",
-              "predicate": [
-                {
-                  "not": "awakening:blasting-beams:agile"
-                },
-                "feat:blasting-beams"
-              ],
-              "value": "blasting-beams:agile"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.ConsumeEnergyRange",
-              "predicate": [
-                {
-                  "not": "awakening:consume-energy:range"
-                },
-                "feat:consume-energy"
-              ],
-              "value": "consume-energy:range"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.ConsumeEnergyStrikes",
-              "predicate": [
-                {
-                  "not": "awakening:consume-energy:strikes"
-                },
-                "feat:consume-energy"
-              ],
-              "value": "consume-energy:strikes"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.ConsumeEnergyRange",
-              "predicate": [
-                {
-                  "not": "awakening:consume-energy:range"
-                },
-                "feat:consume-energy"
-              ],
-              "value": "consume-energy:range"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.ConsumeEnergyStrikes",
-              "predicate": [
-                {
-                  "not": "awakening:consume-energy:strikes"
-                },
-                "feat:consume-energy"
-              ],
-              "value": "consume-energy:strikes"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.StormingBreathProne",
-              "predicate": [
-                {
-                  "not": "awakening:storming-breath:prone"
-                },
-                "feat:storming-breath"
-              ],
-              "value": "storming-breath:prone"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.StormingBreathEscape",
-              "predicate": [
-                {
-                  "not": "awakening:storming-breath:escape"
-                },
-                "feat:storming-breath"
-              ],
-              "value": "storming-breath:escape"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.PropulsiveLeapSpeed",
-              "predicate": [
-                {
-                  "not": "awakening:propulsive-leap:speed"
-                },
-                "feat:propulsive-leap"
-              ],
-              "value": "propulsive-leap:speed"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.PropulsiveLeapWeapon",
-              "predicate": [
-                {
-                  "not": "awakening:propulsive-leap:weapon"
-                },
-                "feat:propulsive-leap"
-              ],
-              "value": "propulsive-leap:weapon"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.classfeatures.Item.Energetic Meltdown"
-          }
-        },
-        {
-          "type": "rule",
           "key": "SpecialStatistic",
           "raw": {
             "extends": "class-spell",
@@ -1643,10 +891,6 @@
             "slug": "deviant",
             "type": "attack-roll"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[classfeatures] Gatewalkers Player's Guide (Remastered)"
         }
       ]
     },
@@ -1696,10 +940,6 @@
             "priority": 10,
             "value": []
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[classfeatures] Pathfinder Battlecry!"
         }
       ]
     },
@@ -2094,15 +1334,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Lantern Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -2141,30 +1372,9 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "class-feature:lesson-of-favors",
-      "foundry": "Compendium.pf2e.classfeatures.Item.2IhZbkx889pATIjq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "class-feature:mirror",
       "foundry": "Compendium.pf2e.classfeatures.Item.N6KvTbaRsphc0Ymb",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Mirror Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -2205,31 +1415,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "class-feature:paragon-benefit-bell",
-      "foundry": "Compendium.pf2e.classfeatures.Item.Mu6lZ0H7hmsgKDKH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Paragon.Label",
-            "mode": "add",
-            "predicate": ["item:slug:ring-bell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "class-feature:paragon-benefit-lantern",
       "foundry": "Compendium.pf2e.classfeatures.Item.k9d3rDhYnHwLI8XF",
       "gaps": [
@@ -2242,31 +1427,6 @@
             "path": "flags.system.thaumaturge.lantern",
             "priority": 51,
             "value": 40
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "class-feature:paragon-benefit-mirror",
-      "foundry": "Compendium.pf2e.classfeatures.Item.jyfTDSYuzXaNuJ2r",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Paragon.Label",
-            "mode": "add",
-            "predicate": ["item:slug:mirrors-reflection"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]
@@ -2335,31 +1495,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "class-feature:paragon-benefit-wand",
-      "foundry": "Compendium.pf2e.classfeatures.Item.jVW6185zu3VlWHot",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Paragon.Label",
-            "mode": "add",
-            "predicate": ["item:slug:fling-magic"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Thaumaturge.Implement.Wand.Paragon.Description"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "class-feature:psi-cantrips-and-amps",
       "foundry": "Compendium.pf2e.classfeatures.Item.1tyNn9sduyexXLfL",
       "gaps": [
@@ -2372,31 +1507,6 @@
             "path": "system.resources.focus.max",
             "priority": 10,
             "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:cantrip", "item:trait:psychic"],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["amp-spell", "item:tag:psi-cantrip"],
-            "property": "other-tags",
-            "value": "amped"
           }
         },
         {
@@ -2419,15 +1529,6 @@
       "slug": "class-feature:regalia",
       "foundry": "Compendium.pf2e.classfeatures.Item.DhdLzrcMvB93Rjmt",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Regalia Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -2497,25 +1598,6 @@
       "slug": "class-feature:the-distant-grasp",
       "foundry": "Compendium.pf2e.classfeatures.Item.1rlBo3LcwIuPDCvz",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:telekinetic-hand", "item:slug:telekinetic-projectile"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -2831,25 +1913,6 @@
             "itemType": "spell",
             "key": "ItemAlteration",
             "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:detect-magic", "item:slug:guidance"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
             "predicate": ["item:slug:detect-magic", "item:tag:psi-cantrip"],
             "property": "description",
             "value": [
@@ -3087,25 +2150,6 @@
             "itemType": "spell",
             "key": "ItemAlteration",
             "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:frostbite", "item:slug:ignition"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
             "predicate": ["item:slug:frostbite", "item:tag:psi-cantrip"],
             "property": "description",
             "value": [
@@ -3242,24 +2286,6 @@
                 "title": "PF2E.SpecificRule.Psychic.Amp.AmpHeightenedLabel.AmpHeightenedPlusOne"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": [
-              "item:slug:redistribute-potential",
-              "item:tag:amped",
-              {
-                "not": "alternate-amp"
-              }
-            ],
-            "property": "area-size",
-            "value": 10
           }
         },
         {
@@ -3507,10 +2533,6 @@
             "priority": 70,
             "value": "fire"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Battlecry!"
         }
       ]
     },
@@ -3520,25 +2542,6 @@
       "slug": "class-feature:the-silent-whisper",
       "foundry": "Compendium.pf2e.classfeatures.Item.rdWWlqvxXgfWDaSO",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:daze", "item:slug:message"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -3805,25 +2808,6 @@
             "itemType": "spell",
             "key": "ItemAlteration",
             "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:figment", "item:slug:shield"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
             "predicate": ["item:slug:figment", "item:tag:psi-cantrip"],
             "property": "description",
             "value": [
@@ -4055,25 +3039,6 @@
       "slug": "class-feature:the-unbound-step",
       "foundry": "Compendium.pf2e.classfeatures.Item.FaSY47siV1x6CAQp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "class:psychic",
-              "spellcasting:tradition:occult",
-              {
-                "or": ["item:slug:phase-bolt", "item:slug:warp-step"]
-              }
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -4321,15 +3286,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Tome Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -4384,234 +3340,6 @@
               "lesser": []
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesReach",
-              "predicate": [
-                {
-                  "not": "awakening:bone-spikes:reach"
-                },
-                "feat:bone-spikes"
-              ],
-              "value": "bone-spikes:reach"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesPoison",
-              "predicate": [
-                {
-                  "not": "awakening:bone-spikes:poison"
-                },
-                "feat:bone-spikes"
-              ],
-              "value": "bone-spikes:poison"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesReach",
-              "predicate": [
-                {
-                  "not": "awakening:bone-spikes:reach"
-                },
-                "feat:bone-spikes"
-              ],
-              "value": "bone-spikes:reach"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesPoison",
-              "predicate": [
-                {
-                  "not": "awakening:bone-spikes:poison"
-                },
-                "feat:bone-spikes"
-              ],
-              "value": "bone-spikes:poison"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TitanSwingProne",
-              "predicate": [
-                {
-                  "not": "awakening:titan-swing:prone"
-                },
-                "feat:titan-swing"
-              ],
-              "value": "titan-swing:prone"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TitanSwingBleed",
-              "predicate": [
-                {
-                  "not": "awakening:titan-swing:bleed"
-                },
-                "feat:titan-swing"
-              ],
-              "value": "titan-swing:bleed"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TitanSwingProne",
-              "predicate": [
-                {
-                  "not": "awakening:titan-swing:prone"
-                },
-                "feat:titan-swing"
-              ],
-              "value": "titan-swing:prone"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TitanSwingBleed",
-              "predicate": [
-                {
-                  "not": "awakening:titan-swing:bleed"
-                },
-                "feat:titan-swing"
-              ],
-              "value": "titan-swing:bleed"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.HighSpeedRegenerationRecovery",
-              "predicate": [
-                {
-                  "not": "awakening:high-speed-regeneration:recovery"
-                },
-                "feat:high-speed-regeneration"
-              ],
-              "value": "high-speed-regeneration:recovery"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.HighSpeedRegenerationSpeed",
-              "predicate": [
-                {
-                  "not": "awakening:high-speed-regeneration:speed"
-                },
-                "feat:high-speed-regeneration"
-              ],
-              "value": "high-speed-regeneration:speed"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TectonicStompStone",
-              "predicate": [
-                {
-                  "not": "awakening:tectonic-stomp:stone"
-                },
-                "feat:tectonic-stomp"
-              ],
-              "value": "tectonic-stomp:stone"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.TectonicStompStun",
-              "predicate": [
-                {
-                  "not": "awakening:tectonic-stomp:stun"
-                },
-                "feat:tectonic-stomp"
-              ],
-              "value": "tectonic-stomp:stun"
-            }
-          }
         }
       ]
     },
@@ -4621,15 +3349,6 @@
       "slug": "class-feature:wand",
       "foundry": "Compendium.pf2e.classfeatures.Item.pDxdE8S8QJV2PGiB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Wand Implement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -4797,243 +3516,6 @@
         },
         {
           "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EerieFlickerTerrify",
-              "predicate": [
-                {
-                  "not": "awakening:eerie-flicker:terrify"
-                },
-                "feat:eerie-flicker"
-              ],
-              "value": "eerie-flicker:terrify"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EerieFlickerCompress",
-              "predicate": [
-                {
-                  "not": "awakening:eerie-flicker:compress"
-                },
-                "feat:eerie-flicker"
-              ],
-              "value": "eerie-flicker:compress"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EerieFlickerTerrify",
-              "predicate": [
-                {
-                  "not": "awakening:eerie-flicker:terrify"
-                },
-                "feat:eerie-flicker"
-              ],
-              "value": "eerie-flicker:terrify"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EerieFlickerCompress",
-              "predicate": [
-                {
-                  "not": "awakening:eerie-flicker:compress"
-                },
-                "feat:eerie-flicker"
-              ],
-              "value": "eerie-flicker:compress"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.GhostlyGraspGrab",
-              "predicate": [
-                {
-                  "not": "awakening:ghostly-grasp:grab"
-                },
-                "feat:ghostly-grasp-deviant"
-              ],
-              "value": "ghostly-grasp:grab"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.GhostlyGraspPush",
-              "predicate": [
-                {
-                  "not": "awakening:ghostly-grasp:push"
-                },
-                "feat:ghostly-grasp-deviant"
-              ],
-              "value": "ghostly-grasp:push"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.GhostlyGraspGrab",
-              "predicate": [
-                {
-                  "not": "awakening:ghostly-grasp:grab"
-                },
-                "feat:ghostly-grasp-deviant"
-              ],
-              "value": "ghostly-grasp:grab"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.GhostlyGraspPush",
-              "predicate": [
-                {
-                  "not": "awakening:ghostly-grasp:push"
-                },
-                "feat:ghostly-grasp-deviant"
-              ],
-              "value": "ghostly-grasp:push"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EnervatingWailSilent",
-              "predicate": [
-                {
-                  "not": "awakening:enervating-wail:silent"
-                },
-                "feat:enervating-wail"
-              ],
-              "value": "enervating-wail:silent"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.EnervatingWailEnfeebling",
-              "predicate": [
-                {
-                  "not": "awakening:enervating-wail:enfeebling"
-                },
-                "feat:enervating-wail"
-              ],
-              "value": "enervating-wail:enfeebling"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.DistantWanderingFly",
-              "predicate": [
-                {
-                  "not": "awakening:distant-wandering:fly"
-                },
-                "feat:distant-wandering"
-              ],
-              "value": "distant-wandering:fly"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "value": {
-              "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.DistantWanderingQuick",
-              "predicate": [
-                {
-                  "not": "awakening:distant-wandering:quick"
-                },
-                "feat:distant-wandering"
-              ],
-              "value": "distant-wandering:quick"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.classfeatures.Item.Encroaching Presence"
-          }
-        },
-        {
-          "type": "rule",
           "key": "SpecialStatistic",
           "raw": {
             "extends": "class-spell",
@@ -5042,208 +3524,8 @@
             "slug": "deviant",
             "type": "attack-roll"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[classfeatures] Gatewalkers Player's Guide (Remastered)"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "class:psychic",
-      "foundry": "Compendium.pf2e.classes.Item.Inq4gH3P5PYjSQbD",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "keyAttribute",
-          "raw": {
-            "keyAttribute": [],
-            "hitPoints": 6,
-            "additionalSkills": 3,
-            "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[journals]"
-        }
-      ],
-      "document": {
-        "_id": "Inq4gH3P5PYjSQbD",
-        "name": "Psychic",
-        "type": "class",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p><em>The mind can perceive truths hidden to fine-tuned instruments, house more secrets than any tome, and move objects and hearts more deftly than any lever. By delving into both the conscious and subconscious aspects of your inner self, you have awoken to the might of psychic magic, allowing you to cast spells not through incantations or gestures but by the power of your will alone. While the thin line between your mind and reality means that a single errant thought could have unintended consequences for yourself and your companions, you know that anything is possible, if you can imagine it.</em></p>\n<p><em>@UUID[Compendium.pf2e.journals.JournalEntry.kzxu2dI7tFxv6Ix6.JournalEntryPage.KVoEUJBAbAFUJTqw]{Psychic}</em></p>"
-          },
-          "rules": [],
-          "ancestryFeatLevels": {
-            "value": [1, 5, 9, 13, 17]
-          },
-          "attacks": {
-            "advanced": 0,
-            "martial": 0,
-            "other": {
-              "name": "",
-              "rank": 0
-            },
-            "simple": 1,
-            "unarmed": 1
-          },
-          "classFeatLevels": {
-            "value": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-          },
-          "defenses": {
-            "heavy": 0,
-            "light": 0,
-            "medium": 0,
-            "unarmored": 1
-          },
-          "generalFeatLevels": {
-            "value": [3, 7, 11, 15, 19]
-          },
-          "hp": 6,
-          "items": {
-            "0x9ff": {
-              "level": 1,
-              "name": "Psychic Spellcasting",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Psychic Spellcasting"
-            },
-            "2EiQN": {
-              "level": 11,
-              "name": "Weapon Expertise",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Weapon Expertise"
-            },
-            "362nc": {
-              "level": 1,
-              "name": "Psi Cantrips and Amps",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Psi Cantrips and Amps"
-            },
-            "4aeg4": {
-              "level": 1,
-              "name": "Unleash Psyche",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Unleash Psyche"
-            },
-            "5iq7q": {
-              "level": 1,
-              "name": "Subconscious Mind",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Subconscious Mind"
-            },
-            "62vs3": {
-              "level": 1,
-              "name": "Conscious Mind",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Conscious Mind"
-            },
-            "azay0": {
-              "level": 3,
-              "name": "Signature Spells",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Signature Spells"
-            },
-            "b90rt": {
-              "level": 5,
-              "name": "Clarity of Focus",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Clarity of Focus"
-            },
-            "czyth": {
-              "level": 5,
-              "name": "Precognitive Reflexes",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Precognitive Reflexes"
-            },
-            "dyf7k": {
-              "level": 7,
-              "name": "Expert Spellcaster",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Expert Spellcaster"
-            },
-            "f5qsu": {
-              "level": 11,
-              "name": "Extrasensory Perception",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Extrasensory Perception"
-            },
-            "gshsr": {
-              "level": 11,
-              "name": "Walls of Will",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Walls of Will"
-            },
-            "i827f": {
-              "level": 13,
-              "name": "Personal Barrier",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Personal Barrier"
-            },
-            "iqtpM": {
-              "level": 9,
-              "name": "Fortitude Expertise",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Fortitude Expertise"
-            },
-            "jl328": {
-              "level": 13,
-              "name": "Psychic Weapon Specialization",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Psychic Weapon Specialization"
-            },
-            "kb1jw": {
-              "level": 15,
-              "name": "Master Spellcaster",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Master Spellcaster"
-            },
-            "l1k6k": {
-              "level": 17,
-              "name": "Fortress of Will",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Fortress of Will"
-            },
-            "my3iq": {
-              "level": 19,
-              "name": "Infinite Mind",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Infinite Mind"
-            },
-            "n84cn": {
-              "level": 19,
-              "name": "Legendary Spellcaster",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Legendary Spellcaster"
-            },
-            "vM8ge": {
-              "level": 1,
-              "name": "Spell Repertoire",
-              "uuid": "Compendium.pf2e.classfeatures.Item.Spell Repertoire"
-            }
-          },
-          "keyAbility": {
-            "value": []
-          },
-          "perception": 1,
-          "savingThrows": {
-            "fortitude": 1,
-            "reflex": 1,
-            "will": 2
-          },
-          "skillFeatLevels": {
-            "value": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-          },
-          "skillIncreaseLevels": {
-            "value": [3, 5, 7, 9, 11, 13, 15, 17, 19]
-          },
-          "spellcasting": 1,
-          "trainedSkills": {
-            "additional": 3,
-            "custom": "",
-            "value": ["occultism"]
-          }
-        }
-      }
     },
     {
       "type": "entry",
@@ -5256,12 +3538,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Compendium.pf2e.classfeatures.Item.Second Implement"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "items",
-          "raw": "Compendium.pf2e.classfeatures.Item.Weapon Specialization"
         },
         {
           "type": "enricher",
@@ -5278,6 +3554,118 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "creature:amalgamite",
+      "foundry": "Compendium.pf2e.pathfinder-dark-archive.Actor.3Oz62UCZeqwG6BzE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 0,
+              "value": 0
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "Regeneration 10 (deactivated by piercing)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "creature:k-h-w-s-echo",
+      "foundry": "Compendium.pf2e.pathfinder-dark-archive.Actor.wmKvVsfc6Hg1Bj8I",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "destabilized form"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess"],
+            "selector": "rope-dart-attack",
+            "text": "If he critically succeeds at a rope dart Strike, overwhelming thoughts and figments flow down the thread into the target's mind. The target becomes @UUID[Compendium.pf2e.conditionitems.Item.Confused] for 1 round.",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "creature:mother-mitera",
+      "foundry": "Compendium.pf2e.pathfinder-dark-archive.Actor.WiFzLguamOR69IcD",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "crystal vitality link"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Ceremonial Robes"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Crystal Flower Crown"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "creature:quartz-spawned-shadow",
+      "foundry": "Compendium.pf2e.pathfinder-dark-archive.Actor.q9R4hKHeErDOaFJu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "creature:verdures-moonflower",
+      "foundry": "Compendium.pf2e.pathfinder-dark-archive.Actor.q9q6ag5sSEEefgUs",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "fast healing 10"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 1 mile (other moonflowers only)"
         }
       ]
     },
@@ -5317,23 +3705,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "effect:effect-amulets-abeyance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.90dTxPhFtbhK6Nv4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "all-damage",
-            "value": "2 + @item.origin.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "effect:effect-bone-spikes",
       "foundry": "Compendium.pf2e.feat-effects.Item.ZsO5juyylVoxUkXh",
       "gaps": [
@@ -5348,43 +3719,6 @@
             "key": "DamageDice",
             "predicate": ["awakening:bone-spikes:poison"],
             "selector": "{item|_id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "effect:effect-chalice-adept-benefit-self",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Sq558879cgEc1lGC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:drink-from-the-chalice"],
-            "property": "other-tags",
-            "value": "chalice-adept-benefit"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Thaumaturge.Implement.Adept.Label",
-            "mode": "add",
-            "predicate": ["item:slug:drink-from-the-chalice"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Thaumaturge.Implement.Chalice.Adept.DescriptionAlteration"
-              }
-            ]
           }
         }
       ]
@@ -5509,32 +3843,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "effect:effect-drink-from-the-chalice",
-      "foundry": "Compendium.pf2e.feat-effects.Item.gjxSQgN3MopLxM35",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "key": "TempHP",
-            "predicate": ["drink-from-the-chalice-temp-hp:initiate"],
-            "value": "max(3,@item.origin.level)"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "key": "TempHP",
-            "predicate": ["drink-from-the-chalice-temp-hp:adept"],
-            "value": "2*@item.origin.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "effect:effect-energetic-meltdown",
       "foundry": "Compendium.pf2e.feat-effects.Item.0AD7BiKjT8a6Uh92",
       "gaps": [
@@ -5551,10 +3859,6 @@
             "type": "{actor|flags.system.deviantAbilities.dragon.damageType}",
             "value": "floor(@actor.level/3)"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[classfeatures] Gatewalkers Player's Guide (Remastered)"
         }
       ]
     },
@@ -6098,68 +4402,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:accursed-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fhwO3N3VoZ0ZpfjU",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:advanced-thoughtform",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BxO5l9tH9y1xNzzi",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [],
-      "document": {
-        "_id": "BxO5l9tH9y1xNzzi",
-        "name": "Advanced Thoughtform",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 6
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You gain one psychic feat. For the purpose of meeting its prerequisites, your psychic level is equal to half your character level.</p>\n<hr />\n<p><strong>Special</strong> You can select this feat more than once. Each time you select it, you gain another psychic feat.</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "maxTakable": null,
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Basic Thoughtform"
-              }
-            ]
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:alter-ego-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.3r4v6W4abJnLg7dv",
       "gaps": [
@@ -6212,168 +4454,9 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:awakened-power",
-      "foundry": "Compendium.pf2e.feats-srd.Item.mXp6G4YWCXGvp7Qd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.deviantAbilities.awakenedChoices.lesser",
-            "flag": "awakenedPower",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.Prompt",
-            "rollOption": "awakening"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:basic-psychic-spellcasting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ePKe13FzKWaQqLo6",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[journals]"
-        }
-      ],
-      "document": {
-        "_id": "ePKe13FzKWaQqLo6",
-        "name": "Basic Psychic Spellcasting",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 4
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You gain the @UUID[Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.DOc3Pf8wmVxanTIv#basic-spellcasting-feat]{Basic Spellcasting Feat} benefits. When you gain a spell slot of a new rank from the psychic archetype, add a spell of the appropriate spell rank to your repertoire: a common occult spell, one of the granted spells from your conscious mind, or another spell you've learned or discovered.</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Psychic Dedication"
-              }
-            ]
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:basic-thoughtform",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sHS5LQfBHdCsv6vZ",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [],
-      "document": {
-        "_id": "sHS5LQfBHdCsv6vZ",
-        "name": "Basic Thoughtform",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 4
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You gain a 1st- or 2nd-level psychic feat of your choice.</p>"
-          },
-          "rules": [
-            {
-              "adjustName": false,
-              "choices": {
-                "filter": [
-                  "item:category:class",
-                  "item:trait:psychic",
-                  {
-                    "lte": ["item:level", 2]
-                  }
-                ],
-                "itemType": "feat"
-              },
-              "flag": "basicThoughtform",
-              "key": "ChoiceSet",
-              "prompt": "PF2E.SpecificRule.Prompt.LevelOneOrTwoClassFeat"
-            },
-            {
-              "key": "GrantItem",
-              "uuid": "{item|flags.system.rulesSelections.basicThoughtform}"
-            }
-          ],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Psychic Dedication"
-              }
-            ]
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:bizarre-transformation",
       "foundry": "Compendium.pf2e.feats-srd.Item.AV6KZvUed7GdhHzc",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:bizarre-transformation", "item:untamed-form"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.BizzareTransformation"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -6518,21 +4601,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.9Jbl71C5C6MnOqxV",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "flag": "dragonDeviantClassification",
-            "key": "GrantItem",
-            "predicate": [
-              {
-                "not": "feature:dragon-deviant-classification"
-              }
-            ],
-            "uuid": "Compendium.pf2e.classfeatures.Item.Dragon Deviant Classification"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[type:deviant]"
         },
@@ -6585,22 +4653,6 @@
       "slug": "feat:cryptic-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.6oObLoUn3MjmwbaW",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:cryptic-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CrypticSpell"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -6678,30 +4730,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:deep-roots",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jhNkuXg8vJ29GSUJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["imposes-controlled"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.SpellModification.DeepRoots"
-              }
-            ]
-          }
         }
       ]
     },
@@ -6835,70 +4863,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:expert-psychic-spellcasting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RJmnFuaGLXfhX3It",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[journals]"
-        }
-      ],
-      "document": {
-        "_id": "RJmnFuaGLXfhX3It",
-        "name": "Expert Psychic Spellcasting",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 12
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You gain the @UUID[Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.DOc3Pf8wmVxanTIv#expert-spellcasting-feat]{Expert Spellcasting Feat} benefits.</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Basic Psychic Spellcasting"
-              },
-              {
-                "value": "master in Occultism"
-              }
-            ]
-          },
-          "subfeatures": {
-            "proficiencies": {
-              "spellcasting": {
-                "rank": 2
-              }
-            }
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:exude-demonic-corruption",
       "foundry": "Compendium.pf2e.feats-srd.Item.9LvJo3K2AjKcVvTc",
       "gaps": [
@@ -6919,43 +4883,12 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:future-spell-learning",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yg1ZTjHuSiQJFO0i",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:ghostly-grasp-deviant",
       "foundry": "Compendium.pf2e.feats-srd.Item.C3ukUk4Js10o5IBA",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[type:deviant]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:greater-awakened-power",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Km6YO7Ky2bEwhAFD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.deviantAbilities.awakenedChoices.greater",
-            "flag": "greaterAwakenedPower",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.Prompt",
-            "rollOption": "awakening"
-          }
         }
       ]
     },
@@ -6988,22 +4921,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:homing-beacon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.HomingBeacon"
-              }
-            ]
           }
         }
       ]
@@ -7053,25 +4970,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:inertial-barrier"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.InertialBarrier"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Inertial Barrier]"
-              }
-            ]
           }
         },
         {
@@ -7160,44 +5058,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:into-the-future",
-              {
-                "lte": ["item:cast:actions", 2]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.IntoTheFuture"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:jelly-body",
-      "foundry": "Compendium.pf2e.feats-srd.Item.MROG87PQmuBTdCaB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["critical-hits", "precision"],
-            "value": "@actor.level"
-          }
         }
       ]
     },
@@ -7269,70 +5129,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:master-psychic-spellcasting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PzbfpOQXOjpUWKkL",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[journals]"
-        }
-      ],
-      "document": {
-        "_id": "PzbfpOQXOjpUWKkL",
-        "name": "Master Psychic Spellcasting",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 18
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You gain the @UUID[Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.DOc3Pf8wmVxanTIv#master-spellcasting-feat]{Master Spellcasting Feat} benefits.</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Expert Psychic Spellcasting"
-              },
-              {
-                "value": "legendary in Occultism"
-              }
-            ]
-          },
-          "subfeatures": {
-            "proficiencies": {
-              "spellcasting": {
-                "rank": 3
-              }
-            }
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:mental-balm",
       "foundry": "Compendium.pf2e.feats-srd.Item.pEFcWRYiWLSjxvkW",
       "gaps": [
@@ -7359,25 +5155,6 @@
               }
             ],
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:mental-balm"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.MentalBalm"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Mental Balm]"
-              }
-            ]
           }
         }
       ]
@@ -7443,14 +5220,6 @@
       "slug": "feat:pactbinder-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.uD8J9wAE3KB2w0Cf",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Binding Vow"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Dark Archive"
@@ -8391,21 +6160,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.q8c0LINVNcJrdK91",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "flag": "dragonDeviantClassification",
-            "key": "GrantItem",
-            "predicate": [
-              {
-                "not": "feature:dragon-deviant-classification"
-              }
-            ],
-            "uuid": "Compendium.pf2e.classfeatures.Item.Dragon Deviant Classification"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -8484,285 +6238,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:psi-development",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HkbP5zbN2meRiP7w",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "system.resources.focus.max",
-            "priority": 10,
-            "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": "flags.system.psychic.dedication.psiCantrips",
-            "flag": "dedicationCantrip",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.PsiCantrip",
-            "rollOption": "selected-psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "feat:psychic-dedication",
-              "spellcasting:tradition:occult",
-              "item:slug:{item|flags.system.rulesSelections.dedicationCantrip}"
-            ],
-            "priority": 19,
-            "property": "other-tags",
-            "value": "psi-cantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["amp-spell", "item:tag:psi-cantrip"],
-            "property": "other-tags",
-            "value": "amped"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:amped"],
-            "property": "focus-point-cost",
-            "value": 1
-          }
-        }
-      ],
-      "document": {
-        "_id": "HkbP5zbN2meRiP7w",
-        "name": "Psi Development",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 6
-          },
-          "traits": {
-            "value": ["archetype"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>You've found a new mental form. You gain another psi cantrip from your conscious mind: either the standard cantrip you didn't take with Psychic Dedication, or the unique surface psi cantrip. You gain the psychic benefits for this second psi cantrip. You gain the ability to amp your psi cantrips. If you don't have one, you gain a focus pool of 1 Focus Point, which you can use to amp your psi cantrips, and you can Refocus by meditating on your new powers.</p>"
-          },
-          "rules": [
-            {
-              "key": "ActiveEffectLike",
-              "mode": "add",
-              "path": "system.resources.focus.max",
-              "priority": 10,
-              "value": 1
-            },
-            {
-              "adjustName": false,
-              "choices": "flags.system.psychic.dedication.psiCantrips",
-              "flag": "dedicationCantrip",
-              "key": "ChoiceSet",
-              "prompt": "PF2E.SpecificRule.Prompt.PsiCantrip",
-              "rollOption": "selected-psi-cantrip"
-            },
-            {
-              "itemType": "spell",
-              "key": "ItemAlteration",
-              "mode": "add",
-              "predicate": [
-                "feat:psychic-dedication",
-                "spellcasting:tradition:occult",
-                "item:slug:{item|flags.system.rulesSelections.dedicationCantrip}"
-              ],
-              "priority": 19,
-              "property": "other-tags",
-              "value": "psi-cantrip"
-            },
-            {
-              "key": "RollOption",
-              "label": "PF2E.SpecificRule.Psychic.Amp.Toggle",
-              "option": "amp-spell",
-              "placement": "spellcasting",
-              "toggleable": true
-            },
-            {
-              "itemType": "spell",
-              "key": "ItemAlteration",
-              "mode": "add",
-              "predicate": ["amp-spell", "item:tag:psi-cantrip"],
-              "property": "other-tags",
-              "value": "amped"
-            },
-            {
-              "itemType": "spell",
-              "key": "ItemAlteration",
-              "mode": "add",
-              "predicate": ["item:tag:amped"],
-              "property": "focus-point-cost",
-              "value": 1
-            }
-          ],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Psychic Dedication"
-              }
-            ]
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:psychic-dedication",
-      "foundry": "Compendium.pf2e.feats-srd.Item.OW3W2vMARiojda7e",
-      "leftOut": {
-        "reason": "unresolved-reference",
-        "detail": "dark-archive-remastered/archetype:psychic"
-      },
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "filter": [
-                "item:tag:psychic-conscious-mind",
-                {
-                  "not": "item:tag:class-archetype"
-                }
-              ]
-            },
-            "flag": "consciousMind",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.ConsciousMind"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.consciousMind}"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[journals]"
-        }
-      ],
-      "document": {
-        "_id": "OW3W2vMARiojda7e",
-        "name": "Psychic Dedication",
-        "type": "feat",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 2
-          },
-          "traits": {
-            "value": ["archetype", "dedication", "multiclass"],
-            "rarity": "common",
-            "otherTags": ["spellcasting-multiclass-archetype"]
-          },
-          "description": {
-            "value": "<p>You feel something awaken within your mind. You become trained in Occultism; if you were already trained in Occultism, you become trained in a skill of your choice.</p>\n<p>You cast spells like a psychic and gain the Cast a Spell activity; as you don't have a subconscious mind class feature, your thoughtforms are simple intentions. Choose a conscious mind. You gain a spell repertoire with one standard psi cantrip of your choice from your conscious mind, which you cast as a psi cantrip.</p>\n<p>You gain the normal benefits for this psi cantrip, but not any other benefits from the conscious mind. You're trained in the spell attack modifier and spell DC statistics. Your key spellcasting attribute for psychic archetype spells is the attribute you used to qualify for the archetype, and they are occult psychic spells.</p>\n<p>@UUID[Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.ygzv72IJNmjh0SPB]{Psychic}</p>"
-          },
-          "rules": [
-            {
-              "key": "ActiveEffectLike",
-              "mode": "upgrade",
-              "path": "system.skills.occultism.rank",
-              "value": 1
-            },
-            {
-              "adjustName": false,
-              "choices": {
-                "filter": [
-                  "item:tag:psychic-conscious-mind",
-                  {
-                    "not": "item:tag:class-archetype"
-                  }
-                ]
-              },
-              "flag": "consciousMind",
-              "key": "ChoiceSet",
-              "prompt": "PF2E.SpecificRule.Prompt.ConsciousMind"
-            },
-            {
-              "key": "GrantItem",
-              "uuid": "{item|flags.system.rulesSelections.consciousMind}"
-            }
-          ],
-          "actionType": {
-            "value": "passive"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "class",
-          "prerequisites": {
-            "value": [
-              {
-                "value": "Intelligence +2 or Charisma +2"
-              }
-            ]
-          },
-          "subfeatures": {
-            "proficiencies": {
-              "spellcasting": {
-                "rank": 1
-              }
-            }
-          }
-        },
-        "folder": "vSRvcWOl4kuKhLnp"
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:psychic-duelist-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.xKKyS9nEQqolJ0SF",
       "gaps": [
@@ -8791,59 +6266,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.9oKtrUzXixj58hOg",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:mental"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.SpellModification.PsychicRapport"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Psychic Rapport]"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] Pathfinder Dark Archive"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:reflect-foe",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zSJ0Ke8HWzG1krlq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:duplicate-foe", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:duplicate-foe", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:reflection"
-          }
         }
       ]
     },
@@ -8877,54 +6301,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:remove-presence"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.RemovePresence"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:replicate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bZGCOKLtCzMnrVwk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:reflection"
-          }
         }
       ]
     },
@@ -8937,18 +6313,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:sacral-monarch",
-      "foundry": "Compendium.pf2e.feats-srd.Item.psr9lxsnj9aOiqlK",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
         }
       ]
     },
@@ -8992,22 +6356,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.NADqgn78Rvl7TUG8",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:binding-vow"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Dark Archive"
         },
@@ -9042,20 +6390,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.EBmZyzDWhFSLydlM",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "flag": "dragonDeviantClassification",
-            "key": "GrantItem",
-            "predicate": [
-              {
-                "not": "feature:dragon-deviant-classification"
-              }
-            ],
-            "uuid": "Compendium.pf2e.classfeatures.Item.Dragon Deviant Classification"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -9082,25 +6416,6 @@
             "priority": 151,
             "property": "focus-point-cost",
             "value": 0
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["strain-mind", "amp-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.SpellModification.StrainMind"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Strain Mind]"
-              }
-            ]
           }
         }
       ]
@@ -9158,22 +6473,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:target-of-psychic-ire", "amp-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.TargetOfPsychicIre"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against:occult]"
         }
@@ -9216,18 +6515,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:thaumaturges-demesne",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rHV8GUqqt8WLgTJp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:thaumaturges-investiture",
       "foundry": "Compendium.pf2e.feats-srd.Item.nx7UPAwAyno2rM9f",
       "gaps": [
@@ -9239,33 +6526,6 @@
             "mode": "upgrade",
             "path": "system.resources.investiture.max",
             "value": "ternary(gte(@actor.system.abilities.cha.mod,7),20,ternary(gte(@actor.system.abilities.cha.mod,6),18,ternary(gte(@actor.system.abilities.cha.mod,5),16,ternary(gte(@actor.system.abilities.cha.mod,4),14,12))))"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:thoughtform-summoning",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pqVG9mRKcXg5Rsjc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:summon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.SpellModification.ThoughtformSummoning"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Thoughtform Summoning]"
-              }
-            ]
           }
         }
       ]
@@ -9300,31 +6560,6 @@
       "slug": "feat:unlimited-potential",
       "foundry": "Compendium.pf2e.feats-srd.Item.lQpY6E5Zvc1kRnyC",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:unlimited-potential",
-              "item:duration:0",
-              {
-                "lte": ["item:rank", 5]
-              },
-              {
-                "not": "cantrip"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.UnlimitedPotential"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -9412,22 +6647,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:warp-space"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.WarpSpace"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9437,22 +6656,6 @@
       "slug": "feat:what-could-have-been",
       "foundry": "Compendium.pf2e.feats-srd.Item.TDaf3DbWymxPmHrO",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:summon", "spellshape:what-could-have-been"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.WhatCouldHaveBeen"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -9503,22 +6706,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:psi-cantrip", "alternate-amp:whispering-steps"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Psychic.Amp.WhisperingSteps"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9544,79 +6731,14 @@
       "pack": "dark-archive-remastered",
       "slug": "ritual:mindscape-door",
       "foundry": "Compendium.pf2e.spells-srd.Item.8MAHUK6jphbME4BR",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
       "gaps": [
         {
           "type": "field",
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "yourself and up to 5 willing creatures"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "ritual.secondary.checks",
-          "raw": "Arcana or Occultism, Deception or Diplomacy, Perception"
         }
-      ],
-      "document": {
-        "_id": "8MAHUK6jphbME4BR",
-        "name": "Mindscape Door",
-        "type": "spell",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 3
-          },
-          "traits": {
-            "value": ["illusion"],
-            "rarity": "uncommon",
-            "traditions": []
-          },
-          "description": {
-            "value": "<p>You project the targets into an immersive mindscape or cause them to exit one. You must be aware the mindscape exists, though you don't need to know specifics. The casters must be in physical contact with one another in a circle for the duration of the casting and all targets must be selected from these casters. Your bodies typically remain behind in stasis when you enter a mindscape, though some mindscapes pull you entirely into them upon entrance. If you enter a mindscape, you can leave only by using another mindscape door ritual, finding an exit within the nature of the mindscape, or when the mindscape ceases to exist. When exiting a mindscape, you typically return to your bodies or to the location where you entered the mindscape. If the mindscape's creator wants to prevent anyone from entering or exiting, the DC of the primary check is the creator's Will DC if that would be higher than the ritual's normal DC.</p><hr /><p><strong>Critical Success</strong> You transport the creatures as you intended and can leave a portal that lasts for an unlimited duration. It typically looks like an ordinary door or passage appropriate to the mindscape. Any target of the spell can enter or exit through this portal as they would an ordinary door. If you wish, you can make the door passable by anyone.</p>\n<p><strong>Success</strong> You transport the creatures as you intended.</p>\n<p><strong>Failure</strong> You fail to enter or exit the mindscape.</p>\n<p><strong>Critical Failure</strong> Something goes horribly wrong. The GM decides whether mental feedback deals @Damage[9d6[mental]] damage to all ritual casters (@Check[will|dc:26|basic]) or 1d4 casters are unwillingly pulled into the mindscape (or ejected from it).</p><hr /><p><strong>Heightened (8th)</strong> The ritual targets up to 100 willing creatures, the critical failure damage increases to 20d6, and the critical failure save DC increases to 40.</p>"
-          },
-          "rules": [],
-          "area": null,
-          "cost": {
-            "value": "incense and focusing diagrams worth a total value of the target's level (minimum 1) × 1 gp, for each target"
-          },
-          "counteraction": false,
-          "damage": {},
-          "defense": null,
-          "duration": {
-            "sustained": false,
-            "value": ""
-          },
-          "range": {
-            "value": "touch"
-          },
-          "requirements": "",
-          "ritual": {
-            "primary": {
-              "check": "Arcana or Occultism (expert)"
-            },
-            "secondary": {
-              "casters": 3,
-              "checks": "Arcana or Occultism, Deception or Diplomacy, Perception"
-            }
-          },
-          "target": {
-            "value": "yourself and up to 5 willing creatures"
-          },
-          "time": {
-            "value": "1 hour"
-          }
-        },
-        "folder": "6JF73zNhT8zbp1qC"
-      }
+      ]
     },
     {
       "type": "entry",
@@ -9633,10 +6755,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-family-ability-glossary] Pathfinder Monster Core"
         }
       ]
     },
@@ -9657,79 +6775,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "ritual:vital-singularity",
-      "foundry": "Compendium.pf2e.spells-srd.Item.KkimKrhDxEJVm6TH",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "ritual.secondary.checks",
-          "raw": "Fortitude, Society, Will"
-        }
-      ],
-      "document": {
-        "_id": "KkimKrhDxEJVm6TH",
-        "name": "Vital Singularity",
-        "type": "spell",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Dark Archive (Remastered)",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 9
-          },
-          "traits": {
-            "value": [],
-            "rarity": "uncommon",
-            "traditions": []
-          },
-          "description": {
-            "value": "<p>When several companions or followers have reached a point of undying love and trust in you, they might be willing to die to save your life. You can grant them that wish. The secondary casters must be living creatures willing to sacrifice their energy to you, by allowing their life essence to drain out of them to protect you whenever you're in danger. If you're undead, the secondary casters must be undead instead, and if you're neither living nor undead, you can't cast vital singularity. Whenever you take damage, after calculating the total amount of damage, including immunities, resistances, weaknesses, and any other increases or mitigation, divide the amount by 4, rounding down. You and each of the secondary casters lose that many Hit Points. If a secondary caster doesn't have enough Hit Points to give before dropping to 0 Hit Points, you take any remaining damage for them as well. When a secondary caster reaches 0 Hit Points in this way, their skin dries out like leather as the last of their life leaves their bodies; this is a death effect.</p>\n<hr />\n<p><strong>Critical Success</strong> The light from your secondary casters envelops you in a warm radiance. In addition to the effects described above, you're healed to full Hit Points upon completion of the ritual.</p>\n<p><strong>Success</strong> The secondary casters channel their energies to you, protecting you as described above.</p>\n<p><strong>Failure</strong> The secondary casters cry out in sorrow, reaching out to you to feel your embrace, then they grow sad that they couldn't live up to your expectations. Nothing else happens.</p>\n<p><strong>Critical Failure</strong> The secondary casters' attempts to unite with you become desperate, but ultimately, the only function of the link was to disorient all of you, making your bodies feel like they aren't your own. You and all secondary casters become @UUID[Compendium.pf2e.conditionitems.Item.Clumsy]{Clumsy 3} for 3 days.</p>"
-          },
-          "rules": [],
-          "area": null,
-          "cost": {
-            "value": "crushed rubies worth 2,000 gp"
-          },
-          "counteraction": false,
-          "damage": {},
-          "defense": null,
-          "duration": {
-            "sustained": false,
-            "value": "3 hours"
-          },
-          "range": {
-            "value": ""
-          },
-          "requirements": "",
-          "ritual": {
-            "primary": {
-              "check": "Occultism or Religion (legendary)"
-            },
-            "secondary": {
-              "casters": 3,
-              "checks": "Fortitude, Society, Will"
-            }
-          },
-          "target": {
-            "value": ""
-          },
-          "time": {
-            "value": "1 hour"
-          }
-        },
-        "folder": "6JF73zNhT8zbp1qC"
-      }
     },
     {
       "type": "entry",
@@ -10081,6 +7126,126 @@
       "slug": "untyped",
       "reason": "unmapped-value",
       "detail": "untyped"
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "class:psychic",
+      "foundry": "Compendium.pf2e.classes.Item.Inq4gH3P5PYjSQbD",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "feat:basic-psychic-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ePKe13FzKWaQqLo6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "feat:expert-psychic-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.RJmnFuaGLXfhX3It",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "feat:master-psychic-spellcasting",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PzbfpOQXOjpUWKkL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "feat:psi-development",
+      "foundry": "Compendium.pf2e.feats-srd.Item.HkbP5zbN2meRiP7w",
+      "gaps": [
+        {
+          "type": "rule",
+          "key": "ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "add",
+            "path": "system.resources.focus.max",
+            "priority": 10,
+            "value": 1
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ChoiceSet",
+          "raw": {
+            "adjustName": false,
+            "choices": "flags.system.psychic.dedication.psiCantrips",
+            "flag": "dedicationCantrip",
+            "key": "ChoiceSet",
+            "prompt": "PF2E.SpecificRule.Prompt.PsiCantrip",
+            "rollOption": "selected-psi-cantrip"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": [
+              "feat:psychic-dedication",
+              "spellcasting:tradition:occult",
+              "item:slug:{item|flags.system.rulesSelections.dedicationCantrip}"
+            ],
+            "priority": 19,
+            "property": "other-tags",
+            "value": "psi-cantrip"
+          }
+        },
+        {
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "predicate": ["item:tag:amped"],
+            "property": "focus-point-cost",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "dark-archive-remastered",
+      "slug": "feat:psychic-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.OW3W2vMARiojda7e",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
     }
   ]
 }

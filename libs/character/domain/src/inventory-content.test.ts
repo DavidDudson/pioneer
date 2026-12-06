@@ -26,6 +26,7 @@ const withBackpack = addItem(EMPTY_INVENTORY, {
   quantity: one,
   container: undefined,
 });
+
 const carried: Inventory = addItem(withBackpack, {
   id: ropeId,
   item: itemFixtureId(ItemFixture.Rope),
@@ -80,7 +81,7 @@ const TWO = Hands.parse(2);
 const WORN: Carry = { state: CarryState.Worn };
 
 /** The ids and fixtures `kitted` adds: leather and hide armour, a greatsword and a cloak. */
-const KIT: readonly (readonly [InventoryItemId, ItemFixture])[] = [
+const KIT: ReadonlyArray<readonly [InventoryItemId, ItemFixture]> = [
   [armorId, ItemFixture.LeatherArmor],
   [hideId, ItemFixture.HideArmor],
   [greatswordId, ItemFixture.Greatsword],
@@ -90,11 +91,14 @@ const KIT: readonly (readonly [InventoryItemId, ItemFixture])[] = [
 /** `carried` with leather and hide armour, a greatsword and a cloak, all stowed loose. */
 function kitted(): Inventory {
   let stock = carried;
+
   for (const [id, name] of KIT) {
     stock = addItem(stock, { id, item: itemFixtureId(name), quantity: one, container: undefined });
   }
+
   return stock;
 }
+
 const kit = kitted();
 
 describe('itemRefusal: carrying', () => {
@@ -163,13 +167,13 @@ describe('handsNeeded', () => {
 });
 
 function line(name: ItemFixture, carry: Carry, invested?: true): InventoryItem {
-  return {
-    id: ropeId,
-    item: itemFixtureId(name),
-    quantity: one,
-    carry,
-    ...(invested === undefined ? {} : { invested }),
-  };
+  const item: InventoryItem = { id: ropeId, item: itemFixtureId(name), quantity: one, carry };
+
+  if (invested !== undefined) {
+    item.invested = invested;
+  }
+
+  return item;
 }
 
 function held(hands: Hands): Carry {

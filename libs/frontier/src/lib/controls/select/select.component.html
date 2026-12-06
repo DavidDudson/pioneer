@@ -7,20 +7,22 @@
   [class]="triggerClasses"
   [attr.id]="id() ?? null"
   [disabled]="disabled()"
-  [attr.aria-label]="ariaLabel() ?? null"
+  [attr.aria-label]="label() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
+  [attr.aria-required]="ariaRequired() || null"
   [(expanded)]="expanded"
-  (keydown.escape)="cancelled.emit()"
+  (keydown.escape)="escape()"
 >
   <span [class]="labelClasses()">{{ selectedLabel() ?? ('frontier.select.placeholder' | transloco) }}</span>
-  <span aria-hidden="true" [class]="caretClasses">▾</span>
+  <fr-icon [icon]="caret" [tone]="caretTone" />
 </button>
 
 <ng-template
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="origin"
   [cdkConnectedOverlayOpen]="expanded()"
+  [cdkConnectedOverlayPositions]="positions"
   [cdkConnectedOverlayMinWidth]="origin.elementRef.nativeElement.offsetWidth"
 >
   <ng-template ngComboboxPopup [combobox]="combobox">

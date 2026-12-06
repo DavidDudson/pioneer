@@ -38,17 +38,22 @@ export function staffSlotKey({ entry, rank }: StaffSlot): SlotCountKey {
  */
 export function staffLimits(
   resolution: GrantResolution,
-  inventory: readonly InventoryItem[],
+  inventory: ReadonlyArray<InventoryItem>,
   content: ItemContent,
 ): StaffLimits {
   const entries = characterSpellcasting(resolution);
+
   const ranks = entries.flatMap((entry) => [
     ...entry.slots.ranks.map(({ rank }) => rank),
     ...entry.pools.flatMap(({ ranks: pooled }) => pooled.map(({ rank }) => rank)),
   ]);
+
   return {
     staves: new Set(
-      inventory.filter((item) => item.carry.state !== CarryState.Dropped && isStaff(item, content)).map(({ id }) => id),
+      inventory
+        .values()
+        .filter((item) => item.carry.state !== CarryState.Dropped && isStaff(item, content))
+        .map(({ id }) => id),
     ),
     highestRank: ranks.length === 0 ? undefined : SpellRank.parse(Math.max(...ranks)),
     expendable: new Set(
@@ -68,6 +73,7 @@ export const StaffProblem = {
   /** Only the own slots of a prepared entry can be expended. */
   SlotNotExpendable: 'slot-not-expendable',
 } as const;
+
 export type StaffProblem = ValueOf<typeof StaffProblem>;
 
 /** Why the staff and slot chosen can't be prepared, or undefined when they can. */
@@ -75,8 +81,10 @@ export function staffProblem({ staff, slot }: StaffChoice, limits: StaffLimits):
   if (staff === undefined) {
     return slot === undefined ? undefined : StaffProblem.SlotWithoutStaff;
   }
+
   if (!limits.staves.has(staff)) {
     return StaffProblem.NotAStaff;
   }
+
   return slot === undefined || limits.expendable.has(staffSlotKey(slot)) ? undefined : StaffProblem.SlotNotExpendable;
 }

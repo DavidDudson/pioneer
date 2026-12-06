@@ -5,6 +5,7 @@ import type { ChartDefinition } from '@tanstack/charts/angular';
 import { scaleLinear } from '@tanstack/charts/scales/linear';
 import { describe, expect, it } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { Chart, ChartAspect } from './chart.component';
 
 const DAMAGE: ChartDefinition = defineChart({
@@ -25,22 +26,28 @@ interface Rendered {
   readonly host: HTMLElement;
 }
 
-async function render(inputs: Readonly<Record<string, unknown>> = {}): Promise<Rendered> {
+async function render(inputs: ComponentInputs<Chart> = {}): Promise<Rendered> {
   const fixture = TestBed.createComponent(Chart);
   fixture.componentRef.setInput('definition', DAMAGE);
   fixture.componentRef.setInput('label', 'Damage per round');
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return { fixture, host: fixture.nativeElement as HTMLElement };
 }
 
 function svg(host: HTMLElement): SVGSVGElement {
   const element = host.querySelector('svg');
+
   if (element === null) {
     throw new Error('Expected a rendered chart');
   }
+
   return element;
 }
 
@@ -48,6 +55,7 @@ function svg(host: HTMLElement): SVGSVGElement {
 function aspectRatio(host: HTMLElement): number | undefined {
   const style = host.querySelector('tanstack-chart [style*="aspect-ratio"]')?.getAttribute('style') ?? '';
   const ratio = /aspect-ratio:\s*(?<ratio>[\d.]+)/u.exec(style)?.groups?.['ratio'];
+
   return ratio === undefined ? undefined : Number(ratio);
 }
 

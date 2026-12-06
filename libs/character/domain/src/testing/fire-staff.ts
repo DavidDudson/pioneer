@@ -1,4 +1,4 @@
-import { contentId, ContentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { MagicItemFields } from '@pioneer/rules/sdk/testing';
 
 import { ITEM_PACK } from './condition-fixture-ids';
@@ -19,7 +19,7 @@ export const FIRE_STAFF_SPELLS = {
   fireball: { rank: 3, traditions: ['arcane', 'primal'] },
 } as const;
 
-export const FIRE_STAFF: MagicItemFields & { readonly kind: ContentKind } = {
+const FIRE_STAFF: MagicItemFields & { readonly kind: ContentKind } = {
   kind: ContentKind.Weapon,
   level: FIRE_STAFF_LEVEL,
   data: {
@@ -41,7 +41,7 @@ const FIREBALL_WAND_LEVEL = 5;
 const FIREBALL_RANK = 3;
 
 /** A wand of Fireball (3rd rank): cast once a day, and kept when spent. */
-export const FIREBALL_WAND: MagicItemFields & { readonly kind: ContentKind } = {
+const FIREBALL_WAND: MagicItemFields & { readonly kind: ContentKind } = {
   kind: ContentKind.Consumable,
   level: FIREBALL_WAND_LEVEL,
   data: {
@@ -53,3 +53,22 @@ export const FIREBALL_WAND: MagicItemFields & { readonly kind: ContentKind } = {
   },
   traits: ['magical', 'wand'],
 };
+
+/** A scroll of Fireball (3rd rank): the spell cast once, and the scroll gone. */
+const FIREBALL_SCROLL: MagicItemFields & { readonly kind: ContentKind } = {
+  kind: ContentKind.Consumable,
+  level: FIREBALL_WAND_LEVEL,
+  data: {
+    bulk: 'light',
+    category: 'scroll',
+    spell: { spell: staffSpellId('fireball'), rank: FIREBALL_RANK },
+  },
+  traits: ['magical', 'scroll'],
+};
+
+/** The staff, wand and scroll fixtures by the item fixture they are. */
+export const FIRE_ITEMS = {
+  'fire-staff': FIRE_STAFF,
+  'fireball-wand': FIREBALL_WAND,
+  'fireball-scroll': FIREBALL_SCROLL,
+} as const;

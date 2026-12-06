@@ -1,22 +1,39 @@
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
-import type { ContentLookup, GrantResolution, RootSlotDefinition } from '@pioneer/rules/grants';
+import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { Level, SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry, RollOption, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { LEGACY_CONTENT_VARIANT, Level, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
+import type {
+  AttributeModifiers,
+  ChoiceValue,
+  CompanionKind,
+  ContentRegistry,
+  RollOption,
+  VariantRuleEntry,
+} from '@pioneer/rules/sdk';
 
-import { boostContent } from './attribute-boosts';
+import { attributeModifiers, boostContent, boostSets } from './attribute-boosts';
 import type { BoostContent } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
-import { characterRootSlots } from './character-slots';
-import { featContent } from './feat-content';
+import { characterRootSlots, variantGrantRoots } from './character-slots';
+import { documentSkills } from './custom-lore';
+import { familiarAbilityContent } from './familiar-ability-content';
+import type { FamiliarAbilityContent } from './familiar-ability-content';
+import { companionTiersOfPicks, featContent } from './feat-content';
 import type { FeatContent } from './feat-content';
+import { itemContent } from './inventory-content';
+import type { ItemContent } from './inventory-content';
+import { runeContent } from './item-runes';
+import type { RuneContent } from './item-runes';
 import { languageContent } from './language-content';
 import type { LanguageContent } from './language-content';
 import type { LanguageReads } from './language-levels';
+import { masterAbilityRoots } from './master-ability-roots';
+import { ownedItems } from './owned-items';
 import type { PreparedReads } from './prepared-spells';
 import { skillContent } from './skill-content';
 import type { SkillContent } from './skill-content';
-import type { GrantsAt, SkillReads } from './skill-training';
+import type { GrantsAt } from './skill-grants';
+import type { SkillReads } from './skill-training';
 import { spellContent } from './spell-content';
 import type { SpellContent } from './spell-content';
 
@@ -29,44 +46,103 @@ export interface SlotContent {
   readonly lookup: ContentLookup;
   readonly namespaces: NamespaceTable;
   /** The slots the character has itself: the second class's too while Dual Class is in force. */
-  readonly rootSlots: readonly RootSlotDefinition[];
+  readonly rootSlots: ReadonlyArray<RootSlotDefinition>;
+  /** The variant rules in force that add slots of their own (Free Archetype's feat slots), as grant roots. */
+  readonly variantRoots: ReadonlyArray<GrantRoot>;
   readonly boosts: BoostContent;
   readonly skills: SkillContent;
   readonly languages: LanguageContent;
   readonly spells: SpellContent;
   readonly feats: FeatContent;
   /** The roll options a roll supplies (an initiative roll's), which the facts every predicate reads include. */
-  readonly situation?: readonly RollOption[] | undefined;
+  readonly situation?: ReadonlyArray<RollOption> | undefined;
+  /** The kinds of companion the character has live (ADR-0079). */
+  readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The kinds whose companion is present and active, when the caller knows play state; each live kind otherwise. */
+  readonly presentCompanions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The familiar and master abilities the loaded packs offer, which the day's ability slots take. */
+  readonly familiarAbilities?: FamiliarAbilityContent | undefined;
+  /** The items the loaded packs offer, which the character's inventory is read against; none when absent. */
+  readonly items?: ItemContent | undefined;
+  /** The runes the loaded packs offer, which a shifting weapon's property runes are read against; none when absent. */
+  readonly runes?: RuneContent | undefined;
 }
 
-/** The slot content a registry gives, for a character with `variants` in force. */
-export function slotContent(registry: ContentRegistry, variants: readonly VariantRuleEntry[] = []): SlotContent {
+/** Whether a variant in force declares `structure`: the free boosts a level at a time, the apex increase. */
+function hasStructure(variants: ReadonlyArray<VariantRuleEntry>, structure: VariantStructure): boolean {
+  return variants.some(({ definition }) => definition.structure?.includes(structure) === true);
+}
+
+/**
+ * The slot content a registry gives, for a character with `variants` in force. Legacy content is on while its variant
+ * rule is in force, or when `legacyContent` says so: an import reads a build for what it holds, whatever the table allows.
+ */
+export function slotContent(
+  registry: ContentRegistry,
+  variants: ReadonlyArray<VariantRuleEntry> = [],
+  legacyContent = variants.some((variant) => variant.id === LEGACY_CONTENT_VARIANT),
+): SlotContent {
   const rootSlots = characterRootSlots(variants);
+  const lookup = grantLookup(registry, legacyContent);
+
   return {
-    lookup: grantLookup(registry),
+    lookup,
     namespaces: registry.rollOptionNamespaces(),
     rootSlots,
-    boosts: boostContent(registry, rootSlots),
+    variantRoots: variantGrantRoots(variants),
+    boosts: boostContent(registry, {
+      rootSlots,
+      lookup: () => lookup,
+      gradual: hasStructure(variants, VariantStructure.GradualBoosts),
+      apex: hasStructure(variants, VariantStructure.ApexBoost),
+    }),
     skills: skillContent(registry),
     languages: languageContent(registry),
     spells: spellContent(registry),
     feats: featContent(registry),
+    familiarAbilities: familiarAbilityContent(registry),
+    items: itemContent(registry),
+    runes: runeContent(registry),
   };
 }
 
 /** What slots are read against: the character's picks and the content. */
 export interface SlotContext extends SlotContent {
   readonly picks: ReadonlyMap<SlotKey, ChoiceValue>;
+  /** The items the character owns, which a `ChoiceSet` over owned items offers. */
+  readonly owned?: ReadonlyArray<OwnedItem> | undefined;
+  /** The character's attribute modifiers at a level, which the engine sets `attribute:str:mod:2` from. */
+  readonly modifiersAt?: ((level: Level) => AttributeModifiers) | undefined;
 }
 
 /** The character's grants at `level` over `picks`, with its own slots as roots. */
-export function resolveSlotsAt(level: Level, { picks, lookup, namespaces, rootSlots }: SlotContext): GrantResolution {
+export function resolveSlotsAt(
+  level: Level,
+  {
+    picks,
+    lookup,
+    namespaces,
+    rootSlots,
+    variantRoots,
+    modifiersAt,
+    companions,
+    presentCompanions,
+    familiarAbilities,
+    owned = [],
+  }: SlotContext,
+): GrantResolution {
+  const masterAbilities = masterAbilityRoots({ picks, familiarAbilities, companions, present: presentCompanions });
+
   return resolveGrants({
-    roots: [],
+    roots: [...variantRoots, ...masterAbilities],
     lookup,
     level,
+    attributes: modifiersAt?.(level),
+    companions,
+    companionTiers: companionTiersOfPicks(picks),
     situation: [],
     picks,
+    owned,
     toggles: new Map(),
     rootSlots,
     namespaces,
@@ -78,6 +154,58 @@ export function picksOf(document: CharacterDocument): ReadonlyMap<SlotKey, Choic
   return new Map(Object.entries(document.build.choices).map(([key, value]) => [SlotKey.parse(key), value]));
 }
 
+/**
+ * The character's attribute modifiers at each level, each worked out once for the boost sets in play there: the
+ * modifiers change only at the levels a set of boosts comes in.
+ */
+export function attributesAt(document: CharacterDocument, content: SlotContent): (level: Level) => AttributeModifiers {
+  const setLevels = boostSets(document, content.boosts).map((set) => set.level);
+  const bySetCount = new Map<number, AttributeModifiers>();
+
+  return (level) => {
+    const setCount = setLevels.filter((each) => each <= level).length;
+    const known = bySetCount.get(setCount) ?? attributeModifiers({ ...document, level }, content.boosts);
+    bySetCount.set(setCount, known);
+
+    return known;
+  };
+}
+
+/**
+ * `content` read for a character that has a live companion of each of `companions` (ADR-0079); `present` names those
+ * that are with the character and active, each one when the caller has no play state to read.
+ */
+export function withCompanions(
+  content: SlotContent,
+  companions: ReadonlyArray<CompanionKind>,
+  present?: ReadonlyArray<CompanionKind>,
+): SlotContent {
+  if (companions.length === 0) {
+    return content;
+  }
+
+  return present === undefined ? { ...content, companions } : { ...content, companions, presentCompanions: present };
+}
+
+/** `content` over `picks` (the character's own unless given) with its attribute modifiers, which the engine sets facts from. */
+export function slotContextOf(
+  document: CharacterDocument,
+  content: SlotContent,
+  picks: ReadonlyMap<SlotKey, ChoiceValue> = picksOf(document),
+): SlotContext {
+  return {
+    ...content,
+    picks,
+    modifiersAt: attributesAt(document, content),
+    owned: ownedItems(document.inventory, content.items ?? new Map()),
+  };
+}
+
+/** The character's grants at `level` over every pick it holds, with its attribute modifiers there. */
+function resolveWithAttributes(document: CharacterDocument, content: SlotContent, level: Level): GrantResolution {
+  return resolveSlotsAt(level, slotContextOf(document, content));
+}
+
 /** Grants already resolved, by content, document and level: documents and content are never changed in place. */
 const RESOLVED = new WeakMap<SlotContent, WeakMap<CharacterDocument, Map<Level, GrantResolution>>>();
 
@@ -86,6 +214,7 @@ function resolvedFor(document: CharacterDocument, content: SlotContent): Map<Lev
   RESOLVED.set(content, byDocument);
   const resolved = byDocument.get(document) ?? new Map<Level, GrantResolution>();
   byDocument.set(document, resolved);
+
   return resolved;
 }
 
@@ -94,14 +223,16 @@ function resolvedFor(document: CharacterDocument, content: SlotContent): Map<Lev
  * for the same content and document, however many reads ask.
  */
 export function skillReads(document: CharacterDocument, content: SlotContent): SkillReads {
-  const context: SlotContext = { ...content, picks: picksOf(document) };
   const resolved = resolvedFor(document, content);
+
   const grantsAt: GrantsAt = (level) => {
-    const resolution = resolved.get(level) ?? resolveSlotsAt(level, context);
+    const resolution = resolved.get(level) ?? resolveWithAttributes(document, content, level);
     resolved.set(level, resolution);
+
     return resolution;
   };
-  return { skills: content.skills, boosts: content.boosts, grantsAt };
+
+  return { skills: documentSkills(document, content.skills), boosts: content.boosts, grantsAt };
 }
 
 /** What language slots read: the languages content and namespaces, and the skill reads, grants resolved once. */
@@ -119,7 +250,8 @@ export function preparedReads(
   at: Level = Level.parse(document.level),
 ): PreparedReads {
   const resolved = resolvedFor(document, content);
-  const resolution = resolved.get(at) ?? resolveSlotsAt(at, { ...content, picks: picksOf(document) });
+  const resolution = resolved.get(at) ?? resolveWithAttributes(document, content, at);
   resolved.set(at, resolution);
+
   return { spells: content.spells, resolution, lookup: content.lookup };
 }

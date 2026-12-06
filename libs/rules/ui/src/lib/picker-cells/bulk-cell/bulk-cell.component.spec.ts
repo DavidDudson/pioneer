@@ -11,7 +11,7 @@ describe(BulkCell, () => {
     [BulkWeight.Negligible, '—'],
     [undefined, '—'],
   ])('shows %s as "%s"', async (bulk, text) => {
-    const host = await renderCell(BulkCell, { bulk });
+    const host = await renderCell(BulkCell, { value: bulk });
     expect(host.textContent.trim()).toBe(text);
   });
 });

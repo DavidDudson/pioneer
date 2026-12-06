@@ -1,14 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry } from './content-entry';
 import { contentId, EntrySlug, PackId, slugName } from './content-id';
+import { itemCosts } from './equipment-facet-values';
 import { EQUIPMENT_FACETS } from './equipment-facets';
 import { facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
 import { facetCounts, filterEntries } from './facet-filter';
-import { filterFromQuery } from './filter-query';
+import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import type { RegisteredKind } from './kind-data';
 import { facetsFor } from './kind-facets';
+import { Bulk, BulkWeight, Price } from './physical-item';
+import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';
 const prose = [{ type: 'paragraph', content: [{ type: 'text', text: 'An item.' }] }];
@@ -18,12 +20,12 @@ interface ItemFields {
   readonly kind: string;
   readonly slug: string;
   readonly data: object;
-  readonly traits?: readonly string[];
+  readonly traits?: ReadonlyArray<string>;
 }
 
 /** A Player Core item at level 0; a kit has no level. */
 function item({ traits = [], ...fields }: ItemFields): ContentEntry {
-  return ContentEntry.parse({
+  const base = {
     id: idOf(fields.slug),
     pack: PACK,
     name: fields.slug,
@@ -32,9 +34,9 @@ function item({ traits = [], ...fields }: ItemFields): ContentEntry {
     sources: [{ kind: 'book', book: 'player-core', page: 1 }],
     description: prose,
     rules: [],
-    ...(fields.kind === 'kit' ? {} : { level: 0 }),
-    ...fields,
-  });
+  };
+
+  return ContentEntry.parse({ ...(fields.kind === 'kit' ? base : { ...base, level: 0 }), ...fields });
 }
 
 const longsword = item({
@@ -50,6 +52,7 @@ const longsword = item({
     usage: { type: 'held', hands: 'one' },
   },
 });
+
 const alchemistsFire = item({
   kind: 'weapon',
   slug: 'weapon:alchemists-fire',
@@ -68,32 +71,38 @@ const alchemistsFire = item({
     usage: { type: 'held', hands: 'one' },
   },
 });
+
 const leatherArmor = item({
   kind: 'armor',
   slug: 'armor:leather-armor',
   data: { price: { coins: { gp: 2 } }, bulk: 1, category: 'light', group: 'leather', acBonus: 1 },
 });
+
 const steelShield = item({
   kind: 'shield',
   slug: 'shield:steel-shield',
   data: { price: { coins: { gp: 2 } }, bulk: 1, acBonus: 2, hardness: 5, hitPoints: 20 },
 });
+
 const backpack = item({
   kind: 'equipment',
   slug: 'equipment:backpack',
   data: { price: { coins: { sp: 1 } }, bulk: 'negligible', usage: { type: 'worn', slot: 'backpack' } },
 });
+
 const healingPotion = item({
   kind: 'consumable',
   slug: 'consumable:minor-healing-potion',
   traits: ['consumable', 'healing', 'magical', 'potion'],
   data: { price: { coins: { gp: 4 } }, bulk: 'light', category: 'potion', usage: { type: 'held', hands: 'one' } },
 });
+
 const arrows = item({
   kind: 'consumable',
   slug: 'consumable:arrows',
   data: { price: { coins: { sp: 1 }, per: 10 }, bulk: 'light', bulkPer: 10, category: 'ammunition' },
 });
+
 const striking = item({
   kind: 'rune',
   slug: 'rune:striking',
@@ -107,16 +116,19 @@ const striking = item({
     etchedOnto: { item: 'weapon' },
   },
 });
+
 const diamond = item({
   kind: 'treasure',
   slug: 'treasure:diamond',
   data: { price: { coins: { pp: 1, gp: 5 } }, bulk: 'negligible', category: 'gem' },
 });
+
 const adventurersPack = item({
   kind: 'kit',
   slug: 'kit:adventurers-pack',
   data: { price: { coins: { sp: 15 } }, items: [{ item: idOf('equipment:backpack'), quantity: 1 }] },
 });
+
 const fireball = ContentEntry.parse({
   id: idOf('spell:fireball'),
   slug: 'spell:fireball',
@@ -151,28 +163,32 @@ const ITEMS = [
 ];
 
 /** Every equipment facet's values for `subject`, keyed by facet id. */
-function valuesOf(subject: ContentEntry): Record<string, readonly string[]> {
+function valuesOf(subject: ContentEntry): Record<string, ReadonlyArray<string>> {
   return Object.fromEntries(EQUIPMENT_FACETS.map((facet: FacetDefinition) => [facet.id, facetValues(subject, facet)]));
 }
 
 /** The values `subject` gives the equipment facet `id`. */
-function valueOf(subject: ContentEntry, id: string): readonly string[] {
+function valueOf(subject: ContentEntry, id: string): ReadonlyArray<string> {
   const facet = EQUIPMENT_FACETS.find((each) => each.id === id);
+
   return facet === undefined ? [] : facetValues(subject, facet);
 }
 
 /** The ids of the facets a list of one kind gets. */
-const facetIds = (kind: RegisteredKind): readonly string[] => facetsFor([kind]).map((facet) => facet.id);
+const facetIds = (kind: RegisteredKind): ReadonlyArray<string> => facetsFor([kind]).map((facet) => facet.id);
 
-const slugs = (entries: readonly ContentEntry[]): readonly string[] => entries.map((each) => slugName(each.slug));
+const slugs = (entries: ReadonlyArray<ContentEntry>): ReadonlyArray<string> =>
+  entries.map((each) => slugName(each.slug));
 
-function filter(entries: readonly ContentEntry[], query: Record<string, string>): readonly string[] {
+function filter(entries: ReadonlyArray<ContentEntry>, query: Record<string, string>): ReadonlyArray<string> {
   const facets = facetsFor([...new Set(entries.map((each) => each.kind))]);
+
   return slugs(filterEntries(entries, facets, filterFromQuery(query, facets)));
 }
 
 /** The items of `ITEMS` a filter left out. */
-const dropped = (kept: readonly string[]): readonly string[] => slugs(ITEMS).filter((slug) => !kept.includes(slug));
+const dropped = (kept: ReadonlyArray<string>): ReadonlyArray<string> =>
+  slugs(ITEMS).filter((slug) => !kept.includes(slug));
 
 describe('equipment facet values', () => {
   test('a weapon gives every facet, its persistent damage among its damage types', () => {
@@ -201,6 +217,7 @@ describe('equipment facet values', () => {
       traits: ['consumable', 'divine', 'holy', 'splash'],
       data: { bulk: 'light', category: 'other' },
     });
+
     expect(valuesOf(healingPotion)).toMatchObject({ consumable: ['yes'], magical: ['yes'] });
     expect(valuesOf(striking)).toMatchObject({ consumable: ['no'], magical: ['yes'] });
     expect(valuesOf(alchemistsFire)).toMatchObject({ consumable: ['yes'], magical: ['no'] });
@@ -248,12 +265,29 @@ describe('equipment facet values', () => {
   });
 });
 
+describe('the costs a table of items shows', () => {
+  test('an item gives its price and Bulk as printed', () => {
+    expect(itemCosts(arrows)).toEqual({ price: Price.parse({ coins: { sp: 1 }, per: 10 }), bulk: BulkWeight.Light });
+    expect(itemCosts(longsword)).toEqual({ price: Price.parse({ coins: { gp: 1 } }), bulk: Bulk.parse(1) });
+  });
+
+  test('a kit has no Bulk of its own, its contents carrying it', () => {
+    expect(itemCosts(adventurersPack)).toEqual({ price: Price.parse({ coins: { sp: 15 } }), bulk: undefined });
+  });
+
+  test('an entry that is not an item gives none', () => {
+    expect(itemCosts(fireball)).toBeUndefined();
+  });
+});
+
 describe('filtering equipment', () => {
   test('every equipment kind gets the one shared facet set', () => {
     const weapon = facetIds('weapon');
+
     for (const kind of ['armor', 'shield', 'equipment', 'consumable', 'rune', 'treasure', 'kit'] as const) {
       expect(facetIds(kind)).toEqual(weapon);
     }
+
     expect(weapon).toContain('weapon-group');
     expect(weapon).toContain('armor-category');
   });

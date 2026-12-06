@@ -2,11 +2,13 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { frontierMessages, Select } from '@pioneer/frontier';
+import { frontierMessages } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
 import { campaignRoutes } from '../../campaign.routes';
+import type { JsonObject } from '../../testing/json-fixture';
 import { provideServerStateTesting } from '../../testing/provide-server-state-testing';
 
 const id = '6b1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e6f';
@@ -19,12 +21,14 @@ const gmMember = {
   role: 'gm',
   joinedAt: '2026-10-10T10:00:00.000Z',
 };
+
 const playerMember = {
   id: '0d9f7c1e-3b7a-4c55-9d1f-2a8f2b9c6e11',
   userId: playerId,
   role: 'player',
   joinedAt: '2026-10-11T10:00:00.000Z',
 };
+
 const campaign = {
   id,
   version: 1,
@@ -33,6 +37,7 @@ const campaign = {
   members: [gmMember, playerMember],
   createdAt: '2026-10-10T10:00:00.000Z',
 };
+
 const named = [
   { ...gmMember, displayName: 'Amiri' },
   { ...playerMember, displayName: 'Ezren' },
@@ -43,36 +48,38 @@ const merisiel = { characterId: '2a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e61', name: 'M
 const kyra = { characterId: '2a1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e62', name: 'Kyra', level: 2 };
 
 /** `character` in the party, played by Ezren. */
-function inParty(character: typeof valeros, detachable: boolean): object {
+function inParty(character: typeof valeros, detachable: boolean): JsonObject {
   return {
     ...character,
     ownerId: playerId,
     ownerName: 'Ezren',
     attachedAt: '2026-10-12T10:00:00.000Z',
+    vitals: { dying: 0, conditions: [] },
     detachable,
     archived: false,
   };
 }
 
 interface PartyJson {
-  readonly characters: readonly object[];
-  readonly attachable: readonly (typeof valeros)[];
+  readonly characters: ReadonlyArray<JsonObject>;
+  readonly attachable: ReadonlyArray<typeof valeros>;
 }
 
 function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
 /** Opens the campaign home as Ezren, a player, answering its loads with `party`. */
-async function open(party: PartyJson): Promise<RouterTestingHarness> {
+async function open(party: PartyJson, viewerRole: 'gm' | 'player' = 'player'): Promise<RouterTestingHarness> {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'campaigns', children: campaignRoutes }], withComponentInputBinding()),
@@ -83,24 +90,31 @@ async function open(party: PartyJson): Promise<RouterTestingHarness> {
   const harness = await RouterTestingHarness.create(`/campaigns/${id}`);
   const http = TestBed.inject(HttpTestingController);
   http.expectOne(`/api/campaigns/${id}`).flush(campaign);
-  http.expectOne(`/api/campaigns/${id}/members`).flush({ viewerRole: 'player', members: named });
+  http.expectOne(`/api/campaigns/${id}/members`).flush({ viewerRole, members: named });
   http.expectOne(`/api/campaigns/${id}/party`).flush(party);
   await harness.fixture.whenStable();
   const root = present(harness.routeNativeElement);
   await vi.waitFor(() => {
     expect(root.textContent).toContain('Bring a character');
   });
+
   return harness;
 }
 
+/** What the spec reads of a row. */
+interface AttachRowFields {
+  readonly characterId: string;
+}
+
 /** The picker's control. */
-function picker(harness: RouterTestingHarness): Select<string> {
-  return harness.fixture.debugElement.query((element) => element.componentInstance instanceof Select)
-    .componentInstance as Select<string>;
+function picker(harness: RouterTestingHarness): Picker<string, AttachRowFields> {
+  // SAFETY: the query matches only `Picker` instances, so the component is one; its type arguments are the ones the host template instantiates it with, which the erased instance cannot show.
+  return harness.fixture.debugElement.query((element) => element.componentInstance instanceof Picker)
+    .componentInstance as Picker<string, AttachRowFields>;
 }
 
 /** The text of every badge, in document order. */
-function badges(root: HTMLElement): string[] {
+function badges(root: HTMLElement): Array<string> {
   return [...root.querySelectorAll('fr-badge')].map((badge) => badge.textContent.trim());
 }
 
@@ -116,6 +130,7 @@ describe('CampaignPartyPanel', () => {
       characters: [inParty(valeros, true), { ...inParty(kyra, false), ownerName: 'Seelah' }],
       attachable: [merisiel],
     });
+
     const root = present(harness.routeNativeElement);
     expect(root.textContent).toContain('Level 3, played by Ezren');
     expect(root.textContent).toContain('Level 2, played by Seelah');
@@ -127,9 +142,18 @@ describe('CampaignPartyPanel', () => {
       characters: [{ ...inParty(valeros, true), archived: true }],
       attachable: [],
     });
+
     const root = present(harness.routeNativeElement);
     expect(root.textContent).toContain('Archived character');
     expect(root.textContent).not.toContain('Valeros');
+  });
+
+  it.each(['player', 'gm'] as const)('shows the GM as a plain GM circle to a %s', async (viewerRole) => {
+    const harness = await open({ characters: [], attachable: [] }, viewerRole);
+    const gm = present(present(harness.routeNativeElement).querySelector('fr-character-avatar'));
+    expect(gm.textContent).toContain('Amiri');
+    expect(present(gm.querySelector('.clip-circle')).textContent.trim()).toBe('GM');
+    expect(gm.querySelector('svg')).toBeNull();
   });
 
   it('says when the party is empty', async () => {
@@ -156,8 +180,8 @@ describe('CampaignPartyPanel', () => {
     });
     expect(
       picker(harness)
-        .options()
-        .map((option) => option.value),
+        .rows()
+        .map((row) => row.characterId),
     ).toStrictEqual([merisiel.characterId]);
     expect(picker(harness).value()).toBe('');
   });

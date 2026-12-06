@@ -2,17 +2,17 @@ import { CharacterLevel, CharacterName } from '@pioneer/character/domain';
 import { Attribute, AttributeModifier, AttributeModifiers, Proficiency } from '@pioneer/rules/sdk';
 import type { AttributeModifiersWire } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
-import type * as z from 'zod';
+import * as z from 'zod';
 
 import { ImportKind, PathbuilderName } from './import-kind';
 import type { ImportedName } from './import-kind';
-import { PathbuilderBuild, PathbuilderExport } from './pathbuilder-export';
+import { PathbuilderBuild, PathbuilderExport, PathbuilderFileJson } from './pathbuilder-export';
 import { readBoosts, readFlaws } from './read-boosts';
 import type { ImportedBoosts } from './read-boosts';
 import { importedFeats } from './read-feats';
 import type { ImportedFeat } from './read-feats';
-import { importedCoins, importedItems } from './read-items';
-import type { ImportedCoins, ImportedItem } from './read-items';
+import { importedCoins, importedContainers, importedItems } from './read-items';
+import type { ImportedCoins, ImportedContainer, ImportedItem } from './read-items';
 import { importedCasters } from './read-spells';
 import type { ImportedCaster } from './read-spells';
 
@@ -23,6 +23,7 @@ export const PathbuilderProblem = {
   /** Pathbuilder wrote `success: false`: its own export failed. */
   ExportFailed: 'export-failed',
 } as const;
+
 export type PathbuilderProblem = ValueOf<typeof PathbuilderProblem>;
 
 /** A lore skill and its rank. Lores are skills, not content entries, so they are carried, not matched. */
@@ -37,15 +38,16 @@ export interface PathbuilderIdentity {
   readonly heritage: PathbuilderName | undefined;
   readonly background: PathbuilderName | undefined;
   /** Class first, then the dual class when the build has one. */
-  readonly classes: readonly PathbuilderName[];
+  readonly classes: ReadonlyArray<PathbuilderName>;
 }
+
 /**
  * Values Pathbuilder computed. Kept apart and never imported (ADR-0004): the discrepancy report (#312) compares
  * them with the engine's.
  */
 export type PathbuilderReported = Pick<
   PathbuilderBuild,
-  'acTotal' | 'attributes' | 'focus' | 'focusPoints' | 'mods' | 'proficiencies'
+  'acTotal' | 'attributes' | 'focus' | 'focusPoints' | 'keyability' | 'mods' | 'proficiencies'
 >;
 
 /** A Pathbuilder export read into Pioneer's terms, before any content is matched. */
@@ -54,22 +56,24 @@ export interface PathbuilderImport {
   readonly level: CharacterLevel;
   /** Pathbuilder's modifiers, from its scores: compared with what the boosts give, never stored (ADR-0004). */
   readonly attributes: AttributeModifiers;
-  readonly boosts: readonly ImportedBoosts[];
+  readonly boosts: ReadonlyArray<ImportedBoosts>;
   /** The attributes Pathbuilder flawed: voluntary flaws, and possibly the ancestry's own. */
-  readonly flaws: readonly Attribute[];
+  readonly flaws: ReadonlyArray<Attribute>;
   readonly identity: PathbuilderIdentity;
   /** Every reference to a content entry, in export order, repeats kept. */
-  readonly names: readonly ImportedName[];
-  readonly lores: readonly ImportedLore[];
+  readonly names: ReadonlyArray<ImportedName>;
+  readonly lores: ReadonlyArray<ImportedLore>;
   /** The ranks Pathbuilder gives its skills, by the lower-case names it uses ("athletics"), untrained ones too. */
   readonly skills: Readonly<Record<string, Proficiency>>;
   /** Equipment, then weapons, then armour, in export order. */
-  readonly items: readonly ImportedItem[];
+  readonly items: ReadonlyArray<ImportedItem>;
+  /** Pathbuilder's gear containers, which equipment rows in `items` name. */
+  readonly containers: ReadonlyArray<ImportedContainer>;
   /** Every feat row in export order, awarded and heritage feats too. */
-  readonly feats: readonly ImportedFeat[];
+  readonly feats: ReadonlyArray<ImportedFeat>;
   readonly coins: ImportedCoins;
   /** Every `spellCasters` row, in export order. */
-  readonly casters: readonly ImportedCaster[];
+  readonly casters: ReadonlyArray<ImportedCaster>;
   readonly reported: PathbuilderReported;
 }
 
@@ -81,7 +85,7 @@ export interface PathbuilderRead {
 export interface PathbuilderReadFailure {
   readonly ok: false;
   readonly problem: PathbuilderProblem;
-  readonly issues: readonly z.core.$ZodIssue[];
+  readonly issues: ReadonlyArray<z.core.$ZodIssue>;
 }
 
 export type PathbuilderReadResult = PathbuilderRead | PathbuilderReadFailure;
@@ -92,20 +96,25 @@ const UNSET_NAMES: ReadonlySet<string> = new Set(['', 'Not set', 'None']);
 const SCORE_BASE = 10;
 const SCORE_STEP = 2;
 
-export const RANK_BY_NUMBER: Readonly<Record<number, Proficiency>> = {
-  0: Proficiency.Untrained,
-  2: Proficiency.Trained,
-  4: Proficiency.Expert,
-  6: Proficiency.Master,
-  8: Proficiency.Legendary,
-};
+const EXPERT_SCORE = 4;
+const MASTER_SCORE = 6;
+const LEGENDARY_SCORE = 8;
 
-function failure(problem: PathbuilderProblem, issues: readonly z.core.$ZodIssue[] = []): PathbuilderReadFailure {
+export const RANK_BY_NUMBER: ReadonlyMap<number, Proficiency> = new Map([
+  [0, Proficiency.Untrained],
+  [SCORE_STEP, Proficiency.Trained],
+  [EXPERT_SCORE, Proficiency.Expert],
+  [MASTER_SCORE, Proficiency.Master],
+  [LEGENDARY_SCORE, Proficiency.Legendary],
+]);
+
+function failure(problem: PathbuilderProblem, issues: ReadonlyArray<z.core.$ZodIssue> = []): PathbuilderReadFailure {
   return { ok: false, problem, issues };
 }
 
 function chosen(name: string | null | undefined): PathbuilderName | undefined {
   const trimmed = name?.trim() ?? '';
+
   return UNSET_NAMES.has(trimmed) ? undefined : PathbuilderName.parse(trimmed);
 }
 
@@ -116,6 +125,7 @@ function modifier(score: number): AttributeModifier {
 
 function attributeModifiers(build: PathbuilderBuild): AttributeModifiers {
   const { abilities } = build;
+
   const wire: AttributeModifiersWire = {
     [Attribute.Strength]: modifier(abilities.str),
     [Attribute.Dexterity]: modifier(abilities.dex),
@@ -124,23 +134,26 @@ function attributeModifiers(build: PathbuilderBuild): AttributeModifiers {
     [Attribute.Wisdom]: modifier(abilities.wis),
     [Attribute.Charisma]: modifier(abilities.cha),
   };
+
   return new AttributeModifiers(wire);
 }
 
-function named(kind: ImportKind, names: readonly (string | null | undefined)[]): ImportedName[] {
+function named(kind: ImportKind, names: ReadonlyArray<string | null | undefined>): Array<ImportedName> {
   return names.flatMap((raw) => {
     const name = chosen(raw);
+
     return name === undefined ? [] : [{ kind, name }];
   });
 }
 
-function spellNames(build: PathbuilderBuild): (string | undefined)[] {
+function spellNames(build: PathbuilderBuild): Array<string | undefined> {
   const casters = build.spellCasters.flatMap((caster) => caster.spells.flatMap((rank) => rank.list));
   const focus = Object.values(build.focus).flatMap((byAttribute) => Object.values(byAttribute));
+
   return [...casters, ...focus.flatMap((entry) => entry.focusCantrips), ...focus.flatMap((entry) => entry.focusSpells)];
 }
 
-function contentNames(build: PathbuilderBuild): ImportedName[] {
+function contentNames(build: PathbuilderBuild): Array<ImportedName> {
   return [
     ...named(ImportKind.Ancestry, [build.ancestry]),
     ...named(ImportKind.Heritage, [build.heritage]),
@@ -162,10 +175,11 @@ function contentNames(build: PathbuilderBuild): ImportedName[] {
   ];
 }
 
-function lores(build: PathbuilderBuild): ImportedLore[] {
+function lores(build: PathbuilderBuild): Array<ImportedLore> {
   return build.lores.flatMap(([raw, number]) => {
     const name = chosen(raw);
-    const rank = RANK_BY_NUMBER[number];
+    const rank = RANK_BY_NUMBER.get(number);
+
     return name === undefined || rank === undefined ? [] : [{ name, rank }];
   });
 }
@@ -173,7 +187,8 @@ function lores(build: PathbuilderBuild): ImportedLore[] {
 function skillRanks(build: PathbuilderBuild): Record<string, Proficiency> {
   return Object.fromEntries(
     Object.entries(build.proficiencies).flatMap(([name, number]) => {
-      const rank = RANK_BY_NUMBER[number];
+      const rank = RANK_BY_NUMBER.get(number);
+
       return rank === undefined ? [] : [[name, rank]];
     }),
   );
@@ -191,12 +206,14 @@ function identity(build: PathbuilderBuild, ancestry: PathbuilderName): Pathbuild
 function toImport(build: PathbuilderBuild): PathbuilderReadResult {
   const name = CharacterName.safeParse(build.name);
   const ancestry = chosen(build.ancestry);
+
   if (!name.success) {
     return failure(
       PathbuilderProblem.Malformed,
       name.error.issues.map((issue) => ({ ...issue, path: ['build', 'name', ...issue.path] })),
     );
   }
+
   if (ancestry === undefined) {
     const issue: z.core.$ZodIssue = {
       code: 'custom',
@@ -204,9 +221,12 @@ function toImport(build: PathbuilderBuild): PathbuilderReadResult {
       message: 'Pathbuilder export has no ancestry',
       input: build.ancestry,
     };
+
     return failure(PathbuilderProblem.Malformed, [issue]);
   }
+
   const classes = identity(build, ancestry);
+
   const value: PathbuilderImport = {
     name: name.data,
     level: CharacterLevel.parse(build.level),
@@ -218,6 +238,7 @@ function toImport(build: PathbuilderBuild): PathbuilderReadResult {
     lores: lores(build),
     skills: skillRanks(build),
     items: importedItems(build),
+    containers: importedContainers(build),
     feats: importedFeats(build),
     coins: importedCoins(build),
     casters: importedCasters(build),
@@ -226,42 +247,68 @@ function toImport(build: PathbuilderBuild): PathbuilderReadResult {
       attributes: build.attributes,
       focus: build.focus,
       focusPoints: build.focusPoints,
+      keyability: build.keyability,
       mods: build.mods,
       proficiencies: build.proficiencies,
     },
   };
+
   return { ok: true, value };
 }
 
+/** An export as it arrives: its text, or JSON already parsed. */
+export type PathbuilderInput =
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | ReadonlyArray<PathbuilderInput>
+  | { readonly [key: string]: PathbuilderInput };
+
 const NOT_JSON = Symbol('not JSON');
 
-function parseJson(text: string): unknown {
+function parseJson(text: string): PathbuilderInput | typeof NOT_JSON {
   try {
-    return JSON.parse(text) as unknown;
+    return PathbuilderFileJson.parse(JSON.parse(text));
   } catch {
     return NOT_JSON;
   }
+}
+
+/** The export's JSON: a string is its text, parsed; anything else is JSON already. */
+function jsonOf(input: PathbuilderInput): PathbuilderInput | typeof NOT_JSON {
+  const text = z.string().safeParse(input);
+
+  return text.success ? parseJson(text.data) : input;
 }
 
 /**
  * Read a Pathbuilder 2e export: the parsed JSON object, or its text. Never throws; a file that isn't a usable
  * export comes back as a problem with the zod issues that explain it.
  */
-export function readPathbuilderExport(input: unknown): PathbuilderReadResult {
-  const json = typeof input === 'string' ? parseJson(input) : input;
+export function readPathbuilderExport(input: PathbuilderInput): PathbuilderReadResult {
+  const json = jsonOf(input);
+
   if (json === NOT_JSON) {
     return failure(PathbuilderProblem.Malformed);
   }
+
   const parsed = PathbuilderExport.safeParse(json);
+
   if (!parsed.success) {
     return failure(PathbuilderProblem.Malformed, parsed.error.issues);
   }
+
   const { success, build } = parsed.data;
+
   if (!success) {
     return failure(PathbuilderProblem.ExportFailed);
   }
+
   if (build === undefined) {
     return failure(PathbuilderProblem.Malformed, PathbuilderBuild.safeParse(undefined).error?.issues ?? []);
   }
+
   return toImport(build);
 }

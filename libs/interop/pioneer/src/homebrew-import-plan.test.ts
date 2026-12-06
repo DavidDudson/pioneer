@@ -11,6 +11,7 @@ import type { ExistingPacks } from './homebrew-import-plan';
 installRulesFakes();
 
 const PACK = PackId.parse('my-homebrew');
+
 const built = new ContentPackBuilder()
   .withId(PACK)
   .withFeat('sharpshooter')
@@ -23,18 +24,21 @@ const built = new ContentPackBuilder()
     usage: { type: 'held', hands: 'one' },
   })
   .build();
+
 function builtEntry(index: number): ContentEntry {
   const entry = built.otherEntries[index];
+
   if (entry === undefined) {
     throw new Error('Expected the builder to make a feat and an item');
   }
+
   return entry;
 }
 
 const feat = builtEntry(0);
 const item = builtEntry(1);
 
-function embedded(entries: readonly ContentEntry[]): EmbeddedPack {
+function embedded(entries: ReadonlyArray<ContentEntry>): EmbeddedPack {
   return EmbeddedPack.parse({
     pack: {
       id: PACK,
@@ -46,14 +50,15 @@ function embedded(entries: readonly ContentEntry[]): EmbeddedPack {
   });
 }
 
-function held(ownedByImporter: boolean, ...entries: ContentEntry[]): ExistingPacks {
+function held(ownedByImporter: boolean, ...entries: Array<ContentEntry>): ExistingPacks {
   return new Map([
     [PACK, { ownedByImporter, entries: new Map(entries.map((entry) => [EntrySlug.parse(entry.slug), entry])) }],
   ]);
 }
 
-function outcomes(existing: ExistingPacks): (string | undefined)[] {
+function outcomes(existing: ExistingPacks): Array<string | undefined> {
   const [plan] = planHomebrewImport([embedded([feat, item])], existing);
+
   return plan?.report.entries.map((entry) => entry.outcome) ?? [];
 }
 
@@ -97,6 +102,7 @@ describe('planHomebrewImport', () => {
   });
 
   test('treats entries with the same content as identical whatever the key order', () => {
+    // SAFETY: reversing the key order keeps every field of the entry; only the order differs.
     const reordered = Object.fromEntries(Object.entries(feat).toReversed()) as ContentEntry;
     const [plan] = planHomebrewImport([embedded([feat])], held(false, reordered));
 

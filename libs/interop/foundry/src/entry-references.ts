@@ -1,10 +1,10 @@
-import { ContentId, contentId, EntrySlug } from '@pioneer/rules/sdk';
-import type { ContentKind, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentKind, EntrySlug } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 
 import { documentKind } from './entry-slugs';
 import type { FoundryItemType } from './foundry-document';
 import type { PackDocument } from './foundry-release';
-import { asciiSlug } from './foundry-slug';
+import { asciiNameSlug, asciiSlug } from './foundry-slug';
 import type { SelectedEntry } from './select-entries';
 
 /**
@@ -54,16 +54,18 @@ interface Addressed {
   readonly id: ContentId;
 }
 
-function addressed(pack: PackId, slugs: ReadonlyMap<SelectedEntry, string>): Addressed[] {
+function addressed(pack: PackId, slugs: ReadonlyMap<SelectedEntry, string>): Array<Addressed> {
   return [...slugs].flatMap(([entry, text]) => {
     const slug = EntrySlug.safeParse(text);
+
     return slug.success ? [{ entry, slug: slug.data, id: ContentId.parse(contentId(pack, slug.data)) }] : [];
   });
 }
 
 /** Both UUIDs Foundry links a document by: its id and its name. */
-function uuidsOf({ pack, document }: PackDocument, id: ContentId): [string, ContentId][] {
+function uuidsOf({ pack, document }: PackDocument, id: ContentId): Array<[string, ContentId]> {
   const { _id: documentId, name } = document;
+
   return [
     [compendiumKey(pack.name, documentId), id],
     [compendiumKey(pack.name, name), id],
@@ -76,9 +78,9 @@ function kindOf({ entry, id }: Addressed): [ContentId, ContentKind] {
 
 /** What references may land on besides the import's own documents. */
 export interface ReferenceSources {
-  readonly known: readonly KnownEntry[];
+  readonly known: ReadonlyArray<KnownEntry>;
   /** The release's item documents, for links to entries an earlier import made of them. */
-  readonly release?: readonly PackDocument[];
+  readonly release?: ReadonlyArray<PackDocument>;
 }
 
 /**
@@ -86,13 +88,18 @@ export interface ReferenceSources {
  * deity's Player Core spells. A document matches by its compendium UUID alone, never by name or slug, so a Monster
  * Core ability never lands on a Player Core action of the same name.
  */
-function knownUuids(release: readonly PackDocument[], known: readonly KnownEntry[]): [string, ContentId][] {
+function knownUuids(
+  release: ReadonlyArray<PackDocument>,
+  known: ReadonlyArray<KnownEntry>,
+): Array<[string, ContentId]> {
   const byFoundry = new Map(
     known.flatMap(({ foundry, id }) => (foundry === undefined ? [] : [[foundry, id] as const])),
   );
+
   return release.flatMap((each) => {
     const { _id: documentId } = each.document;
     const id = byFoundry.get(compendiumKey(each.pack.name, documentId));
+
     return id === undefined ? [] : uuidsOf(each, id);
   });
 }
@@ -109,6 +116,7 @@ export function entryReferences(
   { known, release = [] }: ReferenceSources,
 ): EntryReferences {
   const documents = addressed(pack, slugs);
+
   return {
     byUuid: new Map([...knownUuids(release, known), ...documents.flatMap(({ entry, id }) => uuidsOf(entry, id))]),
     byFoundrySlug: new Map(documents.map(({ entry, id }) => [typedKey(entry.type, asciiSlug(entry.document)), id])),
@@ -131,12 +139,58 @@ export const NO_REFERENCES: EntryReferences = {
 /** The id of the known entry or selected document of `kind` with Foundry's slug (`language:dwarven`). */
 export function resolveSlug(references: EntryReferences, kind: ContentKind, slug: string): ContentId | undefined {
   const parsed = EntrySlug.safeParse(`${kind}:${slug}`);
+
   return parsed.success ? references.bySlug.get(parsed.data) : undefined;
 }
 
-/** The id a compendium UUID names, if it is a selected document. */
+/**
+ * The kinds of entry each Foundry pack's documents become, for a UUID that names its document by name when no entry
+ * keeps that document's UUID (a hand-authored entry has none). A pack that maps to no kind, or to one that a name can
+ * share with another (the bestiary glossary's abilities, which a Player Core action must never answer), is absent.
+ */
+const PACK_KINDS: ReadonlyMap<string, ReadonlyArray<ContentKind>> = new Map([
+  ['actionspf2e', [ContentKind.Action]],
+  ['ancestryfeatures', [ContentKind.AncestryFeature]],
+  ['classfeatures', [ContentKind.ClassFeature]],
+  ['conditionitems', [ContentKind.Condition]],
+  ['equipment-effects', [ContentKind.Effect]],
+  ['feat-effects', [ContentKind.Effect]],
+  ['feats-srd', [ContentKind.Feat]],
+  ['spell-effects', [ContentKind.Effect]],
+  [
+    'equipment-srd',
+    [
+      ContentKind.Armor,
+      ContentKind.Consumable,
+      ContentKind.Equipment,
+      ContentKind.Kit,
+      ContentKind.Shield,
+      ContentKind.Treasure,
+      ContentKind.Weapon,
+    ],
+  ],
+]);
+
+const NAMED_UUID = /^Compendium\.pf2e\.(?<pack>[^.]+)\.Item\.(?<name>.+)$/u;
+
+/** The one entry whose kind the pack makes and whose slug is the name's, when there is exactly one. */
+function resolveByName(references: EntryReferences, uuid: string): ContentId | undefined {
+  const { pack, name } = NAMED_UUID.exec(uuid)?.groups ?? {};
+  const kinds = pack === undefined ? undefined : PACK_KINDS.get(pack);
+
+  if (kinds === undefined || name === undefined) {
+    return undefined;
+  }
+
+  const slug = asciiNameSlug(name);
+  const found = new Set(kinds.flatMap((kind) => resolveSlug(references, kind, slug) ?? []));
+
+  return found.size === 1 ? [...found][0] : undefined;
+}
+
+/** The id a compendium UUID names: a selected document or known entry by UUID, else the one entry its pack and name fit. */
 export function resolveUuid(references: EntryReferences, uuid: string): ContentId | undefined {
-  return references.byUuid.get(uuid);
+  return references.byUuid.get(uuid) ?? resolveByName(references, uuid);
 }
 
 /** The id of the selected document of a Foundry type with a Foundry slug (a condition's `overrides`). */

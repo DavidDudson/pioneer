@@ -1,12 +1,12 @@
 import { computed, inject } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 import { CLASS_SLOT, SECOND_CLASS_SLOT } from '@pioneer/character/domain';
+import { injectTranslate } from '@pioneer/frontier';
 import { AttributeModifiers } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
-import { filter, merge } from 'rxjs';
+import type { MessageParams } from '@pioneer/shared/kernel';
 
 import { classRows, keyAttributeRows, subclassRows } from '../data/class-rows';
 import type { ClassPicks } from './sheet-build-picks';
@@ -16,9 +16,9 @@ import type { SheetState } from './sheet-state';
 export interface SheetClassRows {
   /** The content is still loading, so the pickers show their loading state. */
   readonly loading: Signal<boolean>;
-  readonly classes: Signal<readonly ClassPickerRow[]>;
-  readonly subclasses: Signal<readonly SubclassPickerRow[]>;
-  readonly keyAttributes: Signal<readonly KeyAttributePickerRow[]>;
+  readonly classes: Signal<ReadonlyArray<ClassPickerRow>>;
+  readonly subclasses: Signal<ReadonlyArray<SubclassPickerRow>>;
+  readonly keyAttributes: Signal<ReadonlyArray<KeyAttributePickerRow>>;
 }
 
 /**
@@ -29,15 +29,16 @@ export function injectClassRows(sheet: SheetState, second: () => boolean = () =>
   const slot = (): SlotKey => (second() ? SECOND_CLASS_SLOT : CLASS_SLOT);
   const picks = (): ClassPicks => (second() ? sheet.picks.second : sheet.picks);
   const i18n = inject(TranslocoService);
-  const loaded = i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Changes when the language changes or the messages load, so the rows' words are read again. */
-  const messages = toSignal(merge(i18n.langChanges$, loaded));
-  const reads = { translate: (key: string, params?: object): string => i18n.translate(key, params) };
+  const messages = injectTranslate();
+  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params) };
+
   return {
     loading: computed(() => sheet.registry.data() === undefined),
     classes: computed(() => {
       messages();
       const registry = sheet.registry.data();
+
       return registry === undefined ? [] : classRows(registry, sheet.character(), { ...reads, slot: slot() });
     }),
     subclasses: computed(() => {
@@ -45,6 +46,7 @@ export function injectClassRows(sheet: SheetState, second: () => boolean = () =>
       const registry = sheet.registry.data();
       const character = sheet.character();
       const subclass = picks().subclass();
+
       return registry === undefined || character === undefined || subclass === undefined
         ? []
         : subclassRows(registry, character, { subclass, translate: reads.translate });
@@ -52,6 +54,7 @@ export function injectClassRows(sheet: SheetState, second: () => boolean = () =>
     keyAttributes: computed(() => {
       messages();
       const keyAttribute = picks().keyAttribute();
+
       return keyAttribute === undefined
         ? []
         : keyAttributeRows(keyAttribute, sheet.picks.attributes()?.modifiers ?? AttributeModifiers.none, reads);

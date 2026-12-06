@@ -3928,7 +3928,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["weapon-damage"],
+        "slug": "runic-optimization",
+        "mode": "multiply",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.CjNCG9BNXFCoXbBy"
     },
@@ -4090,8 +4098,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Aloof Firmament"
+                  "type": "ref",
+                  "id": "32414127-6014-5107-96b9-cb43d601bdca"
                 }
               ]
             }
@@ -4156,8 +4164,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Unfurling Brocade"
+                  "type": "ref",
+                  "id": "fa80ec30-f4a4-5a45-907d-6b80422c2ff1"
                 }
               ]
             }
@@ -4167,8 +4175,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Resurgent Maelstrom"
+                  "type": "ref",
+                  "id": "239da238-f88b-5d6c-b820-f554aa594269"
                 }
               ]
             }
@@ -4352,7 +4360,47 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:enlarge",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:earthbind",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:planar-tether",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ZslXrvYRxHBXc1Ds"
     },
@@ -4394,7 +4442,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:manifest-eidolon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.H0iWhiyP0QqgmAKs"
     },
@@ -4555,6 +4621,45 @@
           "target:condition:off-guard",
           {
             "gte": ["hands-free:but-really", 1]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:blur",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:ghostly-weapon",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:translocate",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -5037,6 +5142,24 @@
         "mode": "override",
         "value": "void",
         "predicate": ["item:damage:type:vitality", "option:mastery-of-life-and-death"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:mastery-of-life-and-death"]
       }
     ],
     "externalIds": {
@@ -5753,6 +5876,32 @@
             "statistic": "save:reflex",
             "dc": {
               "against": "spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The enemy is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes no damage, but takes a –10 foot circumstance penalty to its Speeds."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The enemy takes half damage, takes a –10-foot circumstance penalty to its Speeds, and at the end of each of its turns, takes half damage again."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The enemy is immobilized, takes full damage, and at the end of each of its turns, takes full damage again."
+                }
+              ]
             }
           },
           {
@@ -5839,6 +5988,10 @@
         "key": "Proficiency",
         "selector": "skill:survival",
         "rank": "trained"
+      },
+      {
+        "key": "Language",
+        "grant": ["f6a1c7b4-1f8f-516e-ac51-c5582b80d463"]
       }
     ],
     "externalIds": {
@@ -5900,6 +6053,26 @@
       {
         "key": "GrantItem",
         "item": "d8f484c9-62d2-5b0e-8506-a9e498916380"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Once per round when you cast _create thrall_, you can create one additional thrall in range."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Thrall Proliferation"
+        }
       }
     ],
     "externalIds": {
@@ -5993,6 +6166,26 @@
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "trained"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Once per round after you cast _create thrall_, you can make a melee Strike as a free action against a creature within your melee reach that is adjacent to at least one of your thralls."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Thrall Teamwork"
+        }
       }
     ],
     "externalIds": {
@@ -7629,7 +7822,19 @@
                 },
                 {
                   "type": "text",
-                  "text": ": Phase Bolt, Warp Step"
+                  "text": ": "
+                },
+                {
+                  "type": "ref",
+                  "id": "f7179b2f-5ab4-5bf5-aadc-b69b1c8d762f"
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "ref",
+                  "id": "46614709-2c6f-5766-8466-6bfaf222442b"
                 }
               ]
             }
@@ -7921,6 +8126,8 @@
         "entry": "wizard",
         "pool": "curriculum",
         "spells": [
+          "f7179b2f-5ab4-5bf5-aadc-b69b1c8d762f",
+          "46614709-2c6f-5766-8466-6bfaf222442b",
           "37cbee1f-5e9a-5b6e-b6bf-60d122467a65",
           "bfa44087-d752-52c8-951b-61d6b396836b",
           "1061f43a-5cb3-5717-952b-c7fedf6e0df1",
@@ -8702,6 +8909,45 @@
         "key": "GrantItem",
         "item": "4333cbb5-7f4c-5c8e-bbad-afa6b6f2043b",
         "allowDuplicate": false
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:resist-energy",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:warding-aggression",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:mountain-resilience",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9138,6 +9384,45 @@
           }
         ],
         "predicate": ["self:effect:arcane-cascade", "target:cover-level:lesser"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:telekinetic-maneuver",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:wall-of-wind",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:unfettered-movement",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9214,7 +9499,67 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              "item:slug:gecko-grip",
+              {
+                "and": [
+                  "item:slug:haste",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:fly",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:studious-spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast a studious spell, you can use Arcane Cascade as a free action as your next action this turn."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stance: Arcane Cascade"
+              }
+            ]
+          }
+        ],
+        "priority": 130
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.6HCI2iHyBZAr7a4P"
     },
@@ -9494,6 +9839,45 @@
         "property": "traits",
         "mode": "add",
         "value": "trip"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:oaken-resilience",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:slow",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:flicker",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9598,7 +9982,47 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:blur",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:gravity-well",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:unfettered-movement",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.h6WJ9Se8ahvOG3XB"
     },
@@ -9821,7 +10245,51 @@
             "dc": {
               "against": "spell-dc"
             },
-            "options": ["inflicts:drained"]
+            "options": ["inflicts:drained"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "No effect."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains a small amount of life force. The enemy takes additional void damage equal to half your level."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains enough life force to satisfy itself. The enemy takes additional void damage equal to half your level and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 1"
+                },
+                {
+                  "type": "text",
+                  "text": ". Your eidolon gains temporary Hit Points equal to the enemy's level, which last for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Your eidolon drains an incredible amount of life force and is thoroughly glutted with energy. As failure, but the enemy is "
+                },
+                {
+                  "type": "ref",
+                  "id": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+                  "label": "Drained 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and the temporary Hit Points are equal to double the enemy's level."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -10222,7 +10690,47 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "studious-spell",
+        "predicate": [
+          "spellcasting:category:prepared",
+          "spellcasting:tradition:arcane",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:slug:entangling-flora",
+                  {
+                    "gte": ["self:level", 7]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:earthbind",
+                  {
+                    "gte": ["self:level", 11]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "item:slug:seal-fate",
+                  {
+                    "gte": ["self:level", 13]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.aRDNtB0mh6MMRSKf"
     },

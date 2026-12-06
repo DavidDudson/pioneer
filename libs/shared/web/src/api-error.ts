@@ -29,24 +29,25 @@ export class ApiError extends Error {
     if (this.problem !== undefined) {
       return this.problem.message;
     }
+
     return message(this.status === NO_RESPONSE ? ProblemMessage.Unreachable : ProblemMessage.Internal);
   }
 
   /** Per-field validation issues from a 422, empty otherwise. */
-  public get issues(): readonly FieldIssue[] {
+  public get issues(): ReadonlyArray<FieldIssue> {
     return this.problem?.issues ?? [];
   }
 
-  public static isUnauthorized(error: unknown): boolean {
+  public static isUnauthorized(error: Error): boolean {
     return error instanceof ApiError && error.isUnauthorized;
   }
 
-  public static isConflict(error: unknown): boolean {
+  public static isConflict(error: Error): boolean {
     return error instanceof ApiError && error.isConflict;
   }
 
   /** The viewer-facing descriptor for any failure; non-API errors read as internal. */
-  public static describe(error: unknown): MessageDescriptor {
+  public static describe(error: Error): MessageDescriptor {
     return error instanceof ApiError ? error.descriptor : message(ProblemMessage.Internal);
   }
 }

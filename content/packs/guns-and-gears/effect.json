@@ -290,6 +290,59 @@
     }
   },
   {
+    "id": "718901d6-2443-5874-9c82-18f19c05d12e",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-arboreals-revenge-speed-penalty",
+    "name": "Effect: Arboreal's Revenge (Speed Penalty)",
+    "level": 6,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The targets take a -10-foot circumstance penalty to their Speeds as roots rapidly sprout from their wounds, which lasts until they "
+          },
+          {
+            "type": "ref",
+            "id": "2ae74030-e87a-55ee-955c-fb9870392d44"
+          },
+          {
+            "type": "text",
+            "text": " (DC 20)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["speed"],
+        "type": "circumstance",
+        "value": -10
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Hx4MOTujp5z6SlQu"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
     "id": "c6942cfa-2f84-5430-bd95-5d9582aee0a2",
     "pack": "guns-and-gears",
     "kind": "effect",
@@ -557,6 +610,89 @@
         "type": "time",
         "count": 1,
         "unit": "hour",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "115e532a-91c9-5f72-931c-6e94a1868c80",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-blast-boots-major",
+    "name": "Effect: Blast Boots (Major)",
+    "level": 17,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by Blast Boots (Major)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "For 1 minute, the "
+          },
+          {
+            "type": "text",
+            "text": "major blast boots",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " remain active, allowing you to clumsily fly through the air for the duration. You gain a 30-foot Fly speed for the duration, but any time you "
+          },
+          {
+            "type": "ref",
+            "id": "825ea55f-742d-5046-af5a-8a5ae80f2e79"
+          },
+          {
+            "type": "text",
+            "text": ", you are "
+          },
+          {
+            "type": "ref",
+            "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " until the start of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 30
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.oiO3cQfqp8MuxR82"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
         "expiry": "turn-start"
       }
     }
@@ -1005,6 +1141,56 @@
         "key": "GrantItem",
         "item": "547b02a2-94d4-5880-8199-0d10b3c1f61a",
         "predicate": ["clockwork-goggles:clockwork-goggles-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-clockwork-goggles",
+        "choices": [
+          {
+            "value": "9f0350f6-9a86-523e-a077-d048bcdedbe1",
+            "label": "Clockwork Goggles",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "3446e9fe-90ab-5f9e-b6e3-cb0a73dc99a6",
+            "label": "Clockwork Goggles (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "68a15330-79ea-5e20-810a-27c20f1cf690",
+            "label": "Clockwork Goggles (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:clockwork-goggles-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "clockwork-goggles"
       }
     ],
     "externalIds": {
@@ -1134,6 +1320,51 @@
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-core-cannon",
+        "choices": [
+          {
+            "value": "82afe015-7220-56b4-8094-e59d1adb1ba1",
+            "label": "Weapon Potency (+1)"
+          },
+          {
+            "value": "d6f4e7dd-2622-5f32-b443-a928c2f293ec",
+            "label": "Weapon Potency (+2)"
+          },
+          {
+            "value": "8a080291-0d9a-5ed1-b2d1-f98bd7eb4c55",
+            "label": "Weapon Potency (+3)"
+          }
+        ],
+        "prompt": "Select a Rune.",
+        "rollOption": "core-cannon:potency-rune",
+        "optional": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 1,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-1"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 2,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-2"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "property": "potency",
+        "mode": "upgrade",
+        "value": 3,
+        "predicate": ["core-cannon:potency-rune:weapon-potency-3"]
       }
     ],
     "externalIds": {
@@ -1504,7 +1735,117 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "energy",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-energized-cartridge-energy"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": [
+            {
+              "or": ["item:group:firearm", "item:group:crossbow"]
+            }
+          ]
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "override": {
+          "damageType": "acid"
+        },
+        "predicate": ["effect-energized-cartridge-energy:acid"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "override": {
+          "damageType": "cold"
+        },
+        "predicate": ["effect-energized-cartridge-energy:cold"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "override": {
+          "damageType": "electricity"
+        },
+        "predicate": ["effect-energized-cartridge-energy:electricity"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "override": {
+          "damageType": "fire"
+        },
+        "predicate": ["effect-energized-cartridge-energy:fire"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "acid",
+        "category": "persistent",
+        "critical": true,
+        "predicate": ["effect-energized-cartridge-energy:acid"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "cold",
+        "category": "persistent",
+        "critical": true,
+        "predicate": ["effect-energized-cartridge-energy:cold"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "electricity",
+        "category": "persistent",
+        "critical": true,
+        "predicate": ["effect-energized-cartridge-energy:electricity"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire",
+        "category": "persistent",
+        "critical": true,
+        "predicate": ["effect-energized-cartridge-energy:fire"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.UjXwDvLoSe9infGg"
     },
@@ -1653,6 +1994,53 @@
     }
   },
   {
+    "id": "23989a68-f673-5895-a57a-2cd866cf5711",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-exsanguinating-ammunition",
+    "name": "Effect: Exsanguinating Ammunition",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "For 1 minute after you deal damage to a creature with an activated exsanguinating ammunition that creature gains weakness 1 to persistent bleed damage. In addition, the DC of any flat checks to end persistent bleed damage increases from 15 to 17 (from 10 to 12 when receiving particularly effective assistance) for the duration."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["bleed"],
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.Fz3cSffzDAxhCh2D"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "f0489e78-7863-54e2-9d9d-69a45481f1a4",
     "pack": "guns-and-gears",
     "kind": "effect",
@@ -1691,7 +2079,84 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "fulminating-shot",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-fulminating-shot-fulminating-shot"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
+        "dieSize": "d6",
+        "damageType": "acid",
+        "predicate": [
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          },
+          "effect-fulminating-shot-fulminating-shot:acid"
+        ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
+        "dieSize": "d6",
+        "damageType": "cold",
+        "predicate": [
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          },
+          "effect-fulminating-shot-fulminating-shot:cold"
+        ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
+        "dieSize": "d6",
+        "damageType": "electricity",
+        "predicate": [
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          },
+          "effect-fulminating-shot-fulminating-shot:electricity"
+        ]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["strike-damage"],
+        "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
+        "dieSize": "d6",
+        "damageType": "fire",
+        "predicate": [
+          {
+            "or": ["item:group:firearm", "item:group:crossbow"]
+          },
+          "effect-fulminating-shot-fulminating-shot:fire"
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.UE0yky6aW0WCF0Qg"
     },
@@ -2024,6 +2489,149 @@
     }
   },
   {
+    "id": "e075f826-b5a9-51ec-bb15-d557f1e348da",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-hyldarfs-fang",
+    "name": "Effect: Hyldarf's Fang",
+    "level": 15,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by Hyldarf's Fang"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You call upon Hyldarf's power to gain the magic of a linnorm for a brief time. For 1 minute, you gain the effects of "
+          },
+          {
+            "type": "ref",
+            "id": "5ff17619-93b1-5680-ad41-5f66ad9a8c0b"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "3f76db0d-3598-5ec4-bdd4-9f568f4f8973"
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "ref",
+            "id": "ec6df711-1ab8-5f9d-8e01-6827c947eeff"
+          },
+          {
+            "type": "text",
+            "text": " as well as fire resistance 20."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": 20
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.wacGBDbbQ1HaNZbX"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "4992a997-180a-568c-8469-161f69132834",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-immolation-clan-pistol",
+    "name": "Effect: Immolation Clan Pistol",
+    "level": 10,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "For 1 minute, you look like a flaming corpse. During this time, you gain a +2 status bonus to Intimidation checks and the "
+          },
+          {
+            "type": "text",
+            "text": "immolation hand cannon",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " becomes a "
+          },
+          {
+            "type": "text",
+            "text": "+2 striking flaming hand cannon",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:intimidation"],
+        "type": "status",
+        "value": 2
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.bri7UVNCfHhCIvXN"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
     "id": "1dffbd07-b1f7-5e69-9a84-a5cd80e94199",
     "pack": "guns-and-gears",
     "kind": "effect",
@@ -2062,7 +2670,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "2",
+            "label": "Yes"
+          },
+          {
+            "value": "1",
+            "label": "No"
+          }
+        ],
+        "prompt": "Does your weapon have the parry trait?",
+        "rollOption": "effect-living-fortification-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["effect-living-fortification-bonus:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": ["effect-living-fortification-bonus:1"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.fRlvmul3LbLo2xvR"
     },
@@ -2113,7 +2752,49 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "number",
+        "choices": [
+          {
+            "value": "2",
+            "label": "One Action"
+          },
+          {
+            "value": "3",
+            "label": "Two Actions"
+          },
+          {
+            "value": "4",
+            "label": "Two Actions (Legendary)"
+          }
+        ],
+        "prompt": "Select the number of actions",
+        "rollOption": "effect-lock-on-number"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack-roll"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["target:mark:lock-on", "effect-lock-on-number:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack-roll"],
+        "type": "circumstance",
+        "value": 3,
+        "predicate": ["target:mark:lock-on", "effect-lock-on-number:3"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack-roll"],
+        "type": "circumstance",
+        "value": 4,
+        "predicate": ["target:mark:lock-on", "effect-lock-on-number:4"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.xtqOIXCe0Nsd0QCt"
     },
@@ -2124,6 +2805,53 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "11674fd5-dfff-577d-80e8-e86cf48294fc",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-offensive-boost",
+    "name": "Effect: Offensive Boost",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by Offensive Boost"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your improvements make any Strikes that rely on your innovation deal an additional 1d6 damage, with a type determined by the boost you choose. If your innovation is armor, the boost applies to your melee Strikes with one weapon you choose during daily preparations; if your innovation is a construct, the boost applies to your construct companion's Strikes."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.ut5SVyCSXel69nnd"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -2257,6 +2985,56 @@
         "type": "time",
         "count": 1,
         "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "564b1dce-3912-589a-aee1-f9b1ad45a9f9",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-overdrive-ally",
+    "name": "Effect: Overdrive Ally",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by Overdrive Ally"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Until the end of their next turn, that ally's Strikes deal additional damage equal to half your Intelligence modifier, or your full Intelligence modifier if you were in critical overdrive."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.a4C89wVlcwV6Uxx4"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
         "expiry": "turn-start"
       }
     }
@@ -2540,11 +3318,302 @@
         "mode": "upgrade",
         "value": 2,
         "predicate": ["camouflage-suit:camouflage-suit-superb"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-prepared-camouflage-suit",
+        "choices": [
+          {
+            "value": "91b78267-79da-5fb5-b836-ecf0da3435f7",
+            "label": "Camouflage Suit",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:camouflage-suit",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "b4284b21-a887-53e8-aa77-6abef74dc975",
+            "label": "Camouflage Suit (Superb)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:camouflage-suit-superb",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "camouflage-suit"
       }
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.jgaDboqENQJaS1sW"
     },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "day",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "88587d5a-37a2-5c24-a195-d8a44e81d457",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-protective-barrier",
+    "name": "Effect: Protective Barrier",
+    "level": 17,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by Vonthos's Golden Bridge"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "While the swirling rings of the vehicle don't fully cover the pilot, they offer incredible protection, magically maintaining the temperature within and ablating physical attacks. The pilot is protected from severe cold, severe heat, extreme cold, and extreme heat. The pilot also gains resistance 10 to all physical damage (except adamantine)."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["all"],
+        "value": 10,
+        "exceptions": ["adamantine"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.exwQF6E1FWmuxwBc"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "9298b21d-9289-535e-b382-fb72eb1007a8",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-rowan-rifle-cold",
+    "name": "Effect: Rowan Rifle (Cold)",
+    "level": 16,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "'s damage type changes from its current damage type to cold. On the next sunrise, the "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " returns to dealing fire damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["rowan-rifle-damage"],
+        "override": {
+          "damageType": "cold"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.1tweTwYQuQUV45wJ"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "day",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "635e4810-f553-5323-b0d3-ef40f86b90fa",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-rowan-rifle-electricity",
+    "name": "Effect: Rowan Rifle (Electricity)",
+    "level": 16,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "'s damage type changes from its current damage type to electricity. On the next sunrise, the "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " returns to dealing fire damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["rowan-rifle-damage"],
+        "override": {
+          "damageType": "electricity"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.9kOgG7BPEfIyWyqm"
+    },
+    "license": "OGL",
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "day",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "8ff46331-0f57-5a6f-bcfe-92aa45b6bbf9",
+    "pack": "guns-and-gears",
+    "kind": "effect",
+    "slug": "effect:effect-rowan-rifle-sonic",
+    "name": "Effect: Rowan Rifle (Sonic)",
+    "level": 16,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "'s damage type changes from its current damage type to sonic. On the next sunrise, the "
+          },
+          {
+            "type": "text",
+            "text": "Rowan Rifle",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " returns to dealing fire damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["rowan-rifle-damage"],
+        "override": {
+          "damageType": "sonic"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.KiurLemTV8GV7OyM"
+    },
+    "license": "OGL",
     "data": {
       "category": "equipment",
       "duration": {
@@ -2861,7 +3930,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-weapon-tampered-with-critical-success",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "picked:effect-weapon-tampered-with-critical-success-attack",
+          "picked:effect-weapon-tampered-with-critical-success-damage"
+        ],
+        "type": "circumstance",
+        "value": -2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.o7qm13OmaYOMwgib"
     },
@@ -2919,7 +4007,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-weapon-tampered-with-success",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": [
+          "picked:effect-weapon-tampered-with-success-attack",
+          "picked:effect-weapon-tampered-with-success-damage"
+        ],
+        "type": "circumstance",
+        "value": -2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.4QWayYR3JSL9bk2T"
     },
@@ -2972,7 +4079,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "63654336-d4d5-5e82-90fa-e73e02134461"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.6ctQFQfSZ6o1uyyZ"
     },

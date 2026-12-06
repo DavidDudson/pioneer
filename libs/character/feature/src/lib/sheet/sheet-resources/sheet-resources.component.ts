@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { currentResource, PlayCommandField, Resource, ResourceCount } from '@pioneer/character/domain';
 import type { PlayCommand, ResourceMaxima, ResourcesSpent } from '@pioneer/character/domain';
-import { AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text } from '@pioneer/frontier';
+import { Alert, AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text } from '@pioneer/frontier';
 
 import { PlayStore } from '../../data/play-store';
 import { describeSaveError } from '../sheet-field';
@@ -25,7 +25,7 @@ interface ResourceView {
 }
 
 /** The pools that hold anything, with what is held in each. */
-function viewsOf(spent: ResourcesSpent, maxima: ResourceMaxima): readonly ResourceView[] {
+function viewsOf(spent: ResourcesSpent, maxima: ResourceMaxima): ReadonlyArray<ResourceView> {
   return Object.values(Resource)
     .filter((resource) => maxima[resource] > 0)
     .map((resource): ResourceView => ({
@@ -37,14 +37,15 @@ function viewsOf(spent: ResourcesSpent, maxima: ResourceMaxima): readonly Resour
 }
 
 /**
- * Hero points and focus points for the sheet header (#345, #633), each a row of pips, one per point, filled for the points
- * held: a press fills up to a pip or empties the last filled one. Hero points always show; the focus pool shows once the
- * character's focus spells give one.
+ * Hero points and focus points (#345, #633), each a row of pips, one per point, filled for the points held: a press
+ * fills up to a pip or empties the last filled one. Hero points always show; the focus pool shows once the character's
+ * focus spells give one. `pool` shows only that one: the Spells tab's resources panel shows focus points, the skills rail hero
+ * points.
  * Spending the last hero point of a dying character is Heroic Recovery, which the server applies.
  */
 @Component({
   selector: 'pio-sheet-resources',
-  imports: [AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [Alert, AsyncData, AsyncPending, AsyncRegion, Pips, Skeleton, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-resources.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -56,10 +57,17 @@ export class SheetResources {
   protected readonly playQuery = this.#play.play;
   protected readonly engineQuery = this.#sheet.engineQuery;
 
-  protected readonly rows = computed((): readonly ResourceView[] | undefined => {
+  /** The one pool to show; all of them when unset. */
+  public readonly pool = input<Resource | undefined>();
+
+  protected readonly rows = computed((): ReadonlyArray<ResourceView> | undefined => {
     const maxima = this.#sheet.resourceMaxima();
     const read = this.#play.play.data();
-    return maxima === undefined || read === undefined ? undefined : viewsOf(read.play.resources, maxima);
+    const only = this.pool();
+
+    return maxima === undefined || read === undefined
+      ? undefined
+      : viewsOf(read.play.resources, maxima).filter(({ resource }) => only === undefined || resource === only);
   });
 
   /** Whether an edit is in flight: they share one revision, so a second would meet a conflict nothing caused. */
@@ -81,10 +89,13 @@ export class SheetResources {
   protected readonly set = async (row: ResourceView, value: number): Promise<void> => {
     const asked = ResourceCount.parse(Math.max(value, 0));
     const step = asked - row.current;
+
     if (step === 0) {
       return;
     }
+
     const { resource } = row;
+
     const command: PlayCommand =
       Math.abs(step) === 1
         ? {
@@ -93,23 +104,27 @@ export class SheetResources {
             amount: ONE,
           }
         : { field: PlayCommandField.SetResource, resource, current: asked };
+
     this.#asked.update((now) => ({ ...now, [resource]: asked }));
     await this.#send(command, resource);
   };
 
   /** The server's reason (a conflict), else the sheet's own wording. */
-  #describe(error: unknown): string {
+  #describe(error: Error): string {
     const { key, params } = describeSaveError(error);
+
     return this.#i18n.translate(key, params);
   }
 
   async #send(command: PlayCommand, resource: Resource): Promise<void> {
     this.busy.set(true);
     this.error.set(undefined);
+
     try {
       await this.#play.send(command);
-    } catch (error: unknown) {
-      this.error.set(this.#describe(error));
+    } catch (error) {
+      const failure = error instanceof Error ? error : new Error(String(error));
+      this.error.set(this.#describe(failure));
     } finally {
       this.#asked.update(({ [resource]: _answered, ...rest }) => rest);
       this.busy.set(false);

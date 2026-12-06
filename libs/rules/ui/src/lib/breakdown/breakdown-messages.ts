@@ -5,9 +5,13 @@ import { ModifierType } from '@pioneer/rules/sdk';
 export const BreakdownMessage = {
   /** "Base 13": the value the base formula's terms and `Change`s give, before modifiers. */
   Base: 'rules.breakdown.base',
-  /** "gives 3": what one term of the base formula adds. */
+  /** "= 3": what one term of the base formula adds. */
   TermValue: 'rules.breakdown.termValue',
   Rounding: 'rules.breakdown.rounding',
+  /** "Armor Class Proficiency": a `@prof` reference, worded from the statistic it reads. */
+  ReferenceProficiencyBonus: 'rules.breakdown.reference.proficiencyBonus',
+  /** "Armor Class Proficiency Rank": a `@rank` reference, worded from the statistic it reads. */
+  ReferenceProficiencyRank: 'rules.breakdown.reference.proficiencyRank',
   /** A `@prof` term whose bonus a variant rule sets. */
   TermVariant: 'rules.breakdown.termVariant',
   Modifiers: 'rules.breakdown.modifiers',
@@ -18,6 +22,7 @@ export const BreakdownMessage = {
   SuppressedBy: 'rules.breakdown.suppressedBy',
   /** A line an `AdjustModifier` removed. */
   RemovedBy: 'rules.breakdown.removedBy',
+  AdjustedBy: 'rules.breakdown.adjustedBy',
   AppliesWhen: 'rules.breakdown.appliesWhen',
   /** A conditional line that could never count: an applied one of its type is at least as large. */
   ConditionalBeatenBy: 'rules.breakdown.conditionalBeatenBy',
@@ -51,7 +56,7 @@ export const LINE_STATUS_TONES = {
 } as const satisfies Readonly<Record<MarkedLineStatus, string>>;
 
 /** The order lines are listed in: what counts first, then what might, then what does not. */
-export const LINE_STATUS_ORDER: readonly LineStatusKind[] = [
+export const LINE_STATUS_ORDER: ReadonlyArray<LineStatusKind> = [
   LineStatusKind.Applied,
   LineStatusKind.Conditional,
   LineStatusKind.Suppressed,

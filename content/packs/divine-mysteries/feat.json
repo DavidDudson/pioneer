@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7576",
+        "page": 293
       }
     ],
     "description": [
@@ -58,7 +60,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7506",
+        "page": 274
       }
     ],
     "description": [
@@ -88,7 +92,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:empowered-onslaught"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "aura-enhancement"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.o1Bj8xvco9MtBVkl"
     },
@@ -120,7 +132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 275,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7514"
       }
     ],
     "description": [
@@ -181,7 +195,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       }
     }
   },
@@ -197,7 +214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7589",
+        "page": 295
       }
     ],
     "description": [
@@ -244,7 +263,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7505",
+        "page": 274
       }
     ],
     "description": [
@@ -326,7 +347,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7525",
+        "page": 277
       }
     ],
     "description": [
@@ -373,7 +396,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:holy"]
-    }
+    },
+    "supersedes": ["6e33f87d-a539-5205-b8a5-301fd4b1efc3"]
   },
   {
     "id": "d30fbce9-e211-52ad-9c37-3ea690dcaf31",
@@ -387,7 +411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7562",
+        "page": 289
       }
     ],
     "description": [
@@ -525,7 +551,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7535",
+        "page": 280
       }
     ],
     "description": [
@@ -541,6 +569,74 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "2",
+                      "damageType": "spirit",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage. The first time the creature fails their flat check to recover from this, the persistent spirit damage doubles."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "4",
+                      "damageType": "spirit",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage. The first time the creature fails their flat check to recover from this, the persistent spirit damage doubles."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "6",
+                      "damageType": "spirit",
+                      "category": "persistent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage. The first time the creature fails their flat check to recover from this, the persistent spirit damage doubles."
+                }
+              ]
             }
           },
           {
@@ -687,7 +783,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7577",
+        "page": 293
       }
     ],
     "description": [
@@ -793,7 +891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7510",
+        "page": 274
       }
     ],
     "description": [
@@ -839,7 +939,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7563",
+        "page": 289
       }
     ],
     "description": [
@@ -942,7 +1044,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7536",
+        "page": 280
       }
     ],
     "description": [
@@ -1098,7 +1202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7585",
+        "page": 294
       }
     ],
     "description": [
@@ -1176,7 +1282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7543",
+        "page": 281
       }
     ],
     "description": [
@@ -1247,7 +1355,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 281,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7537"
       }
     ],
     "description": [
@@ -1338,6 +1448,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mortal Herald Dedication",
+          "predicate": ["feat:mortal-herald-dedication"]
+        },
+        {
+          "text": "fly Speed of at least 20 feet"
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -1367,7 +1486,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7544",
+        "page": 281
       }
     ],
     "description": [
@@ -1418,7 +1539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7529",
+        "page": 279
       }
     ],
     "description": [
@@ -1480,7 +1603,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7573",
+        "page": 292
       }
     ],
     "description": [
@@ -1545,7 +1670,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7551",
+        "page": 283
       }
     ],
     "description": [
@@ -1732,7 +1859,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7572",
+        "page": 292
       }
     ],
     "description": [
@@ -1768,15 +1897,6 @@
         "key": "GrantItem",
         "item": "f71d7de3-e812-5b9b-a5b8-873248b692de",
         "predicate": ["self:has-familiar"]
-      },
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d",
-        "predicate": [
-          {
-            "not": "self:has-familiar"
-          }
-        ]
       }
     ],
     "externalIds": {
@@ -1811,7 +1931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7512",
+        "page": 275
       }
     ],
     "description": [
@@ -1915,7 +2037,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7522",
+        "page": 277
       }
     ],
     "description": [
@@ -2005,7 +2129,8 @@
         },
         "selfEffect": "c5967b66-33ae-58ce-aeb3-30c0b51f9697"
       }
-    }
+    },
+    "supersedes": ["58ad44f9-5193-5231-8fd5-ce969b4ede4f"]
   },
   {
     "id": "8a62515c-73ad-5808-a2e3-015537e92132",
@@ -2019,7 +2144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7552",
+        "page": 283
       }
     ],
     "description": [
@@ -2066,7 +2193,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7558",
+        "page": 288
       }
     ],
     "description": [
@@ -2130,7 +2259,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7524",
+        "page": 277
       }
     ],
     "description": [
@@ -2276,7 +2407,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["787d3fb0-6fa0-5f88-bc90-36db01e46e84"]
   },
   {
     "id": "889451e8-1b51-5cd1-b801-8e6964b20b86",
@@ -2290,7 +2422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7508",
+        "page": 274
       }
     ],
     "description": [
@@ -2336,7 +2470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7595",
+        "page": 9
       }
     ],
     "description": [
@@ -2382,7 +2518,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 295,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7591"
       }
     ],
     "description": [
@@ -2425,6 +2563,20 @@
           "gte": ["skill:religion:rank", 3]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Rivethun Spellcasting",
+          "predicate": ["feat:basic-rivethun-spellcasting"]
+        },
+        {
+          "text": "master in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
   },
@@ -2440,7 +2592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7545",
+        "page": 282
       }
     ],
     "description": [
@@ -2504,7 +2658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 280,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7530"
       }
     ],
     "description": [
@@ -2572,6 +2728,20 @@
           "gte": ["skill:intimidation:rank", 2]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mortal Herald Dedication",
+          "predicate": ["feat:mortal-herald-dedication"]
+        },
+        {
+          "text": "expert in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "free",
         "trigger": [
@@ -2605,7 +2775,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7526",
+        "page": 277
       }
     ],
     "description": [
@@ -2648,7 +2820,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:unholy"]
-    }
+    },
+    "supersedes": ["89c4cd49-6f2c-50d8-8752-9ca53ccf297c"]
   },
   {
     "id": "ac46ceb4-86dd-5f11-8b13-f1b12ff01018",
@@ -2723,7 +2896,10 @@
               }
             ]
           }
-        ]
+        ],
+        "triggerEvent": {
+          "event": "turn-start"
+        }
       },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
@@ -2740,7 +2916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7531",
+        "page": 280
       }
     ],
     "description": [
@@ -2822,7 +3000,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7546",
+        "page": 282
       }
     ],
     "description": [
@@ -2900,7 +3080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7538",
+        "page": 281
       }
     ],
     "description": [
@@ -3106,7 +3288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7539",
+        "page": 281
       }
     ],
     "description": [
@@ -3192,7 +3376,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 282,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7547"
       }
     ],
     "description": [
@@ -3328,6 +3514,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mortal Herald Dedication",
+          "predicate": ["feat:mortal-herald-dedication"]
+        },
+        {
+          "text": "fly Speed of at least 20 feet"
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -3346,7 +3541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7515",
+        "page": 275
       }
     ],
     "description": [
@@ -3392,7 +3589,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7564",
+        "page": 289
       }
     ],
     "description": [
@@ -3462,7 +3661,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 282,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7548"
       }
     ],
     "description": [
@@ -3542,6 +3743,20 @@
           "gte": ["skill:diplomacy:rank", 3]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mortal Herald Dedication",
+          "predicate": ["feat:mortal-herald-dedication"]
+        },
+        {
+          "text": "master in Diplomacy",
+          "predicate": [
+            {
+              "gte": ["skill:diplomacy:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "one",
         "frequency": {
@@ -3564,7 +3779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7511",
+        "page": 275
       }
     ],
     "description": [
@@ -3628,7 +3845,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7509",
+        "page": 274
       }
     ],
     "description": [
@@ -3680,7 +3899,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7540",
+        "page": 281
       }
     ],
     "description": [
@@ -3736,7 +3957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7541",
+        "page": 281
       }
     ],
     "description": [
@@ -3807,7 +4030,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7554",
+        "page": 283
       }
     ],
     "description": [
@@ -3966,7 +4191,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7532",
+        "page": 280
       }
     ],
     "description": [
@@ -4038,7 +4265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 281,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7542"
       }
     ],
     "description": [
@@ -4084,6 +4313,20 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Mortal Herald Dedication",
+          "predicate": ["feat:mortal-herald-dedication"]
+        },
+        {
+          "text": "master in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -4099,7 +4342,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7584",
+        "page": 294
       }
     ],
     "description": [
@@ -4203,7 +4448,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7586",
+        "page": 294
       }
     ],
     "description": [
@@ -4282,7 +4529,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7582",
+        "page": 294
       }
     ],
     "description": [
@@ -4386,7 +4635,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7574",
+        "page": 293
       }
     ],
     "description": [
@@ -4523,7 +4774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7583",
+        "page": 294
       }
     ],
     "description": [
@@ -4632,7 +4885,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7516",
+        "page": 275
       }
     ],
     "description": [
@@ -4702,7 +4957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 291,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7570"
       }
     ],
     "description": [
@@ -4812,6 +5069,20 @@
           "gte": ["skill:crafting:rank", 4]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Razmiran Priest Dedication",
+          "predicate": ["feat:razmiran-priest-dedication"]
+        },
+        {
+          "text": "legendary in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 4]
+            }
+          ]
+        }
+      ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
     }
   },
@@ -4827,7 +5098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7578",
+        "page": 293
       }
     ],
     "description": [
@@ -4885,7 +5158,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7549",
+        "page": 282
       }
     ],
     "description": [
@@ -4935,7 +5210,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 291,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7568"
       }
     ],
     "description": [
@@ -5051,6 +5328,20 @@
           "gte": ["skill:crafting:rank", 2]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Razmiran Priest Dedication",
+          "predicate": ["feat:razmiran-priest-dedication"]
+        },
+        {
+          "text": "expert in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
     }
   },
@@ -5066,7 +5357,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 291,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7569"
       }
     ],
     "description": [
@@ -5177,6 +5470,20 @@
           "gte": ["skill:crafting:rank", 3]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Razmiran Priest Dedication",
+          "predicate": ["feat:razmiran-priest-dedication"]
+        },
+        {
+          "text": "master in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
     }
   },
@@ -5192,7 +5499,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 295,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7593"
       }
     ],
     "description": [
@@ -5235,6 +5544,20 @@
           "gte": ["skill:religion:rank", 4]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Rivethun Spellcasting",
+          "predicate": ["feat:expert-rivethun-spellcasting"]
+        },
+        {
+          "text": "legendary in Religion",
+          "predicate": [
+            {
+              "gte": ["skill:religion:rank", 4]
+            }
+          ]
+        }
+      ],
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
   },
@@ -5250,7 +5573,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7555",
+        "page": 283
       }
     ],
     "description": [
@@ -5297,7 +5622,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7533",
+        "page": 280
       }
     ],
     "description": [
@@ -5351,7 +5678,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 279,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7528"
       }
     ],
     "description": [
@@ -5661,6 +5990,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "worshipper of a specific deity"
+        },
+        {
+          "text": "master in Religion or your deity's divine skill"
+        }
+      ],
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -5676,7 +6013,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7517",
+        "page": 276
       }
     ],
     "description": [
@@ -5764,7 +6103,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["f9b1067a-3881-5fe2-ac4d-2d236ff71031"]
   },
   {
     "id": "3a5ba6f2-d449-5d3c-917e-6930f4445651",
@@ -5778,7 +6118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7518",
+        "page": 276
       }
     ],
     "description": [
@@ -5859,7 +6201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7519",
+        "page": 276
       }
     ],
     "description": [
@@ -5942,7 +6286,14 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": [
+      "d925826d-4865-5093-ab90-03fa2b915bcc",
+      "9e53e3d2-0069-5f76-9927-367b13a69b7e",
+      "b5351c3b-120f-5377-85c2-0f3b68d54138",
+      "29c5cc7e-1b0c-55e1-bfc3-e844b95665b7",
+      "4b0656c5-cfde-5190-9bd6-6f67a6fafc09"
+    ]
   },
   {
     "id": "ab3777b0-6fbd-5367-b4eb-fcffd2385b8e",
@@ -5956,7 +6307,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7587",
+        "page": 294
       }
     ],
     "description": [
@@ -6062,7 +6415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7565",
+        "page": 289
       }
     ],
     "description": [
@@ -6141,7 +6496,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7557",
+        "page": 288
       }
     ],
     "description": [
@@ -6197,7 +6554,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7560",
+        "page": 289
       }
     ],
     "description": [
@@ -6259,7 +6618,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7561",
+        "page": 289
       }
     ],
     "description": [
@@ -6320,7 +6681,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 277,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7523"
       }
     ],
     "description": [
@@ -6359,8 +6722,19 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Faithful Steed",
+          "predicate": ["feat:faithful-steed"]
+        },
+        {
+          "text": "unholy",
+          "predicate": ["self:trait:unholy"]
+        }
       ]
-    }
+    },
+    "supersedes": ["e3b4c99b-62a2-5c91-89a3-20fbcece1016"]
   },
   {
     "id": "bd682c73-d97d-5b7c-a644-393241959058",
@@ -6374,7 +6748,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7567",
+        "page": 290
       }
     ],
     "description": [
@@ -6455,7 +6831,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 290,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7566"
       }
     ],
     "description": [
@@ -6513,7 +6891,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "86a5abb0-03ff-5694-a6c6-dcfccb62724a"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.uyWVFB0mHDhajYeT"
     },
@@ -6538,6 +6921,24 @@
           "gte": ["skill:deception:rank", 1]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Crafting",
+          "predicate": [
+            {
+              "gte": ["skill:crafting:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "trained in Deception",
+          "predicate": [
+            {
+              "gte": ["skill:deception:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
     }
   },
@@ -6553,7 +6954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7527",
+        "page": 277
       }
     ],
     "description": [
@@ -6647,7 +7050,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7579",
+        "page": 293
       }
     ],
     "description": [
@@ -6702,7 +7107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7575",
+        "page": 293
       }
     ],
     "description": [
@@ -6767,7 +7174,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7571",
+        "page": 292
       }
     ],
     "description": [
@@ -6873,7 +7282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7581",
+        "page": 294
       }
     ],
     "description": [
@@ -6980,7 +7391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7588",
+        "page": 295
       }
     ],
     "description": [
@@ -7076,7 +7489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7520",
+        "page": 277
       }
     ],
     "description": [
@@ -7119,7 +7534,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:unholy"]
-    }
+    },
+    "supersedes": ["fc6453c8-4ca3-5268-a8f6-82268fb63e01"]
   },
   {
     "id": "d6b3a388-a6f3-5855-9b3e-9455158d0a71",
@@ -7133,7 +7549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7521",
+        "page": 277
       }
     ],
     "description": [
@@ -7176,7 +7594,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:holy"]
-    }
+    },
+    "supersedes": ["42f76c5f-e798-57fd-ad09-8ff8ac2db360"]
   },
   {
     "id": "e4d35743-698e-54d0-98b1-5470719822a9",
@@ -7190,7 +7609,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7534",
+        "page": 280
       }
     ],
     "description": [
@@ -7284,7 +7705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7556",
+        "page": 283
       }
     ],
     "description": [
@@ -7331,7 +7754,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 295,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7592"
       }
     ],
     "description": [
@@ -7399,6 +7824,20 @@
           "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Spirit Companion",
+          "predicate": ["feat:spirit-companion"]
+        },
+        {
+          "text": "Incredible Companion",
+          "predicate": [
+            {
+              "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
+            }
+          ]
+        }
+      ],
       "maxTakable": 3,
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
@@ -7415,7 +7854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7590",
+        "page": 295
       }
     ],
     "description": [
@@ -7462,7 +7903,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7596",
+        "page": 9
       }
     ],
     "description": [
@@ -7522,7 +7965,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7550",
+        "page": 282
       }
     ],
     "description": [
@@ -7612,7 +8057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7513",
+        "page": 275
       }
     ],
     "description": [
@@ -7658,7 +8105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7507",
+        "page": 274
       }
     ],
     "description": [
@@ -7704,7 +8153,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7559",
+        "page": 289
       }
     ],
     "description": [

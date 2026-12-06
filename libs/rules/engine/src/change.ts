@@ -36,12 +36,12 @@ export interface ChangeSource {
 
 /** The `Change`s in play by selector: those for the base phase, and set overrides for the total. */
 export interface ChangeRules {
-  readonly base: ReadonlyMap<Selector, readonly ChangeSource[]>;
-  readonly set: ReadonlyMap<Selector, readonly ChangeSource[]>;
+  readonly base: ReadonlyMap<Selector, ReadonlyArray<ChangeSource>>;
+  readonly set: ReadonlyMap<Selector, ReadonlyArray<ChangeSource>>;
 }
 
 /** Foundry's order for `Change` modes: add, multiply, upgrade, downgrade, override. */
-const MODE_ORDER: readonly ChangeMode[] = [
+const MODE_ORDER: ReadonlyArray<ChangeMode> = [
   ChangeMode.Add,
   ChangeMode.Multiply,
   ChangeMode.Upgrade,
@@ -69,11 +69,13 @@ function isSetOverride(source: ChangeSource): boolean {
   return source.mode === ChangeMode.Override && source.origin.hops.some(({ kind }) => kind === OriginHopKind.Override);
 }
 
-function bySelector(sources: readonly ChangeSource[]): ReadonlyMap<Selector, readonly ChangeSource[]> {
-  const grouped = new Map<Selector, ChangeSource[]>();
+function bySelector(sources: ReadonlyArray<ChangeSource>): ReadonlyMap<Selector, ReadonlyArray<ChangeSource>> {
+  const grouped = new Map<Selector, Array<ChangeSource>>();
+
   for (const source of sources) {
     grouped.set(source.selector, [...(grouped.get(source.selector) ?? []), source]);
   }
+
   return grouped;
 }
 
@@ -81,10 +83,11 @@ function bySelector(sources: readonly ChangeSource[]): ReadonlyMap<Selector, rea
  * The `Change`s among the rules, by selector. Base changes run in mode order (add, multiply, upgrade, downgrade,
  * override), then priority, then id; set overrides in priority order, then id, so the last one wins.
  */
-export function changeRules(rules: readonly RuleInPlay[]): ChangeRules {
+export function changeRules(rules: ReadonlyArray<RuleInPlay>): ChangeRules {
   const sources = rules.flatMap((rule) =>
     rule.element.key === RuleElementKey.Change ? [changeSource(rule, rule.element)] : [],
   );
+
   const base = sources
     .filter((source) => !isSetOverride(source))
     .toSorted(
@@ -93,20 +96,24 @@ export function changeRules(rules: readonly RuleInPlay[]): ChangeRules {
         left.priority - right.priority ||
         Number(left.id > right.id) - Number(left.id < right.id),
     );
+
   const set = sources
     .filter((source) => isSetOverride(source))
     .toSorted(
       (left, right) => left.priority - right.priority || Number(left.id > right.id) - Number(left.id < right.id),
     );
+
   return { base: bySelector(base), set: bySelector(set) };
 }
 
 /** Whether a change applies: undefined when its predicate holds, or the status that says why it does not. */
 function gate(source: ChangeSource, context: RuleContext): OverrideStatus | undefined {
   const truth = truthOf(source.predicate, context.facts);
+
   if (truth === Truth.True || source.predicate === undefined) {
     return undefined;
   }
+
   return truth === Truth.False
     ? { kind: OverrideStatusKind.Inactive, reason: InactiveReason.Predicate }
     : {
@@ -135,14 +142,19 @@ function lineFor({ source, current, phase }: Acting, context: RuleContext): Over
   const common = { id, label, origin, phase, mode, replaced: current };
   const blocked = gate(source, context);
   const outcome = valueOf(source.value, context.resolve(source.item));
+
   if (!outcome.ok) {
     const failure = { kind: OverrideStatusKind.Failed, error: outcome.error, position: outcome.position } as const;
+
     return { ...common, value: undefined, result: current, status: blocked ?? failure };
   }
+
   if (blocked !== undefined) {
     return { ...common, value: outcome.value, result: current, status: blocked };
   }
+
   const result = changed(mode, current, outcome.value);
+
   return result === undefined
     ? { ...common, value: outcome.value, result: current, status: OUT_OF_RANGE }
     : { ...common, value: outcome.value, result, status: { kind: OverrideStatusKind.Applied } };
@@ -151,21 +163,27 @@ function lineFor({ source, current, phase }: Acting, context: RuleContext): Over
 /** A value and the override lines that led to it. */
 export interface Overridden {
   readonly value: FormulaValue;
-  readonly lines: readonly OverrideLine[];
+  readonly lines: ReadonlyArray<OverrideLine>;
 }
 
 /**
  * The base phase's changes on one statistic, each acting on the value the one before left. A change whose
  * predicate does not hold, depends on the situation, or whose formula fails leaves the value as it was.
  */
-export function applyChanges(start: FormulaValue, changes: readonly ChangeSource[], context: RuleContext): Overridden {
+export function applyChanges(
+  start: FormulaValue,
+  changes: ReadonlyArray<ChangeSource>,
+  context: RuleContext,
+): Overridden {
   let value = start;
-  const lines: OverrideLine[] = [];
+  const lines: Array<OverrideLine> = [];
+
   for (const source of changes) {
     const line = lineFor({ source, current: value, phase: OverridePhase.Base }, context);
     lines.push(line);
     value = line.result;
   }
+
   return { value, lines };
 }
 
@@ -183,12 +201,14 @@ export interface Pinned extends Overridden {
  * Set overrides on one statistic's total. The last one that applies, by priority and then id, pins the total;
  * the others that applied are listed as replaced by it. The computed total stays in each line's `replaced`.
  */
-export function pinTotal(computed: FormulaValue, sets: readonly ChangeSource[], context: RuleContext): Pinned {
+export function pinTotal(computed: FormulaValue, sets: ReadonlyArray<ChangeSource>, context: RuleContext): Pinned {
   const lines = sets.map((source) => lineFor({ source, current: computed, phase: OverridePhase.Total }, context));
   const winner = lines.findLast((line) => line.status.kind === OverrideStatusKind.Applied);
+
   if (winner === undefined) {
     return { value: computed, lines, pinnedBy: undefined };
   }
+
   return {
     value: winner.result,
     lines: lines.map((line) =>

@@ -3,6 +3,10 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
     {
       "type": "entry",
@@ -227,34 +231,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.ActorSizeMedium",
-                "value": "medium"
-              },
-              {
-                "label": "PF2E.ActorSizeSmall",
-                "value": "small"
-              }
-            ],
-            "flag": "size",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.CreatureSize"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CreatureSize",
-          "raw": {
-            "key": "CreatureSize",
-            "value": "{item|flags.system.rulesSelections.size}"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -338,67 +314,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "background:discarded-duplicate",
-      "foundry": "Compendium.pf2e.backgrounds.Item.7fCZTzmv5I2dI4sr",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "boosts",
-          "raw": {
-            "boosts": [
-              ["cha", "con", "dex", "int", "str", "wis"],
-              ["cha", "con", "dex", "int", "str", "wis"],
-              ["cha", "con", "dex", "int", "str", "wis"]
-            ]
-          }
-        }
-      ],
-      "document": {
-        "_id": "7fCZTzmv5I2dI4sr",
-        "name": "Discarded Duplicate",
-        "type": "background",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Guns & Gears",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "rare"
-          },
-          "description": {
-            "value": "<p>Someone created you for a specific purpose. Some important person, be they a storied royal, a contentious politician, or a stark military leader, needed a body double for their most dangerous appearances. Using a mixture of fringe science and magic, you were commissioned and trained to emulate this person in every way, and have stood in for them in countless deadly circumstances. You may or may not know the reason behind your decommissioning, but whoever discarded you didn't finish you off. Now, the world is yours to explore—but \"you\" may have a bold or brutish reputation, or the individual you were duplicating may be long dead. Regardless of the fate of this individual, your way of life has changed drastically.</p>\n<p>You and the GM can work out how to incorporate your previous life into your story. The GM can keep this knowledge @UUID[Compendium.pf2e.conditionitems.Item.Hidden] even from you, or you or another character know what happened. You and the GM can also leave the information unspecified and fill it in later.</p>\n<p>You gain three free attribute boosts. You choose two, and the GM chooses one based on the attributes of the character you were built to duplicate.</p>"
-          },
-          "rules": [],
-          "boosts": {
-            "0": {
-              "value": ["cha", "con", "dex", "int", "str", "wis"]
-            },
-            "1": {
-              "value": ["cha", "con", "dex", "int", "str", "wis"]
-            },
-            "2": {
-              "selected": null,
-              "value": ["cha", "con", "dex", "int", "str", "wis"]
-            }
-          },
-          "items": {},
-          "trainedSkills": {
-            "lore": [],
-            "value": []
-          }
-        }
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "background:mechanical-symbiosis",
       "foundry": "Compendium.pf2e.backgrounds.Item.wGB222d5UIBGYWsK",
       "gaps": [
@@ -452,61 +367,6 @@
             "mode": "override",
             "path": "system.attributes.hp.negativeHealing",
             "value": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "background:toymaker",
-      "foundry": "Compendium.pf2e.backgrounds.Item.Sj91CUyEUeWoPh2R",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Artistry",
-                "value": "artistry"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Blacksmithing",
-                "value": "blacksmithing"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Glassmaking",
-                "value": "glassmaking"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Leatherworking",
-                "value": "leatherworking"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Tailoring",
-                "value": "tailoring"
-              },
-              {
-                "label": "PF2E.SpecificRule.SpecialtyCrafting.Woodworking",
-                "value": "woodworking"
-              }
-            ],
-            "flag": "toymaker",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.SpecialtyCrafting.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "preselectChoices": {
-              "specialtyCrafting": "{item|flags.system.rulesSelections.toymaker}"
-            },
-            "uuid": "Compendium.pf2e.feats-srd.Item.Specialty Crafting"
           }
         }
       ]
@@ -1118,64 +978,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "class-feature:deadly-strike",
-      "foundry": "Compendium.pf2e.classfeatures.Item.KcK3d8zw0bCEoaEG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitDeadlyD8",
-                "predicate": [
-                  {
-                    "or": [
-                      "weapon-innovation:trait:deadly-d4",
-                      {
-                        "not": "weapon-innovation:trait:deadly"
-                      }
-                    ]
-                  }
-                ],
-                "value": "deadly-d8"
-              },
-              {
-                "label": "PF2E.TraitDeadlyD10",
-                "predicate": ["weapon-innovation:trait:deadly-d6"],
-                "value": "deadly-d10"
-              },
-              {
-                "label": "PF2E.TraitDeadlyD12",
-                "predicate": [
-                  {
-                    "or": ["weapon-innovation:trait:deadly-d8", "weapon-innovation:trait:deadly-d10"]
-                  }
-                ],
-                "value": "deadly-d12"
-              }
-            ],
-            "flag": "trait",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{actor|flags.system.trackedItems.weaponInnovation}",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "property": "traits",
-            "value": "{item|flags.system.rulesSelections.trait}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "class-feature:dense-plating",
       "foundry": "Compendium.pf2e.classfeatures.Item.svGLZdD4PF7miAKA",
       "gaps": [
@@ -1299,34 +1101,6 @@
       "slug": "class-feature:enhanced-resistance",
       "foundry": "Compendium.pf2e.classfeatures.Item.T3742fu7oIM3W6Gz",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": ["feature:harmonic-oscillator"],
-                "value": "Compendium.pf2e.classfeatures.Item.Harmonic Oscillator"
-              },
-              {
-                "predicate": ["feature:metallic-reactance"],
-                "value": "Compendium.pf2e.classfeatures.Item.Metallic Reactance"
-              },
-              {
-                "predicate": ["feature:otherworldly-protection"],
-                "value": "Compendium.pf2e.classfeatures.Item.Otherworldly Protection"
-              },
-              {
-                "predicate": ["feature:phlogistonic-regulator"],
-                "value": "Compendium.pf2e.classfeatures.Item.Phlogistonic Regulator"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Inventor.Modification.Breakthrough.EnhancedResistancePrompt",
-            "rollOption": "enhanced-resistance"
-          }
-        },
         {
           "type": "rule",
           "key": "Resistance",
@@ -1529,58 +1303,6 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.pEm1RTNuzzQVKkR0",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Explode"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
         }
@@ -1639,18 +1361,6 @@
             "mode": "upgrade",
             "path": "system.proficiencies.attacks.martial-firearms-crossbows.rank",
             "value": 3
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": [
-              {
-                "or": ["item:group:firearm", "item:group:crossbow"]
-              }
-            ]
           }
         }
       ]
@@ -3312,21 +3022,6 @@
             "selector": "gunslinger",
             "type": "ability"
           }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "flag": "spellshotDedication",
-            "key": "GrantItem",
-            "predicate": [
-              {
-                "gte": ["self:level", 2]
-              }
-            ],
-            "reevaluateOnUpdate": true,
-            "uuid": "Compendium.pf2e.feats-srd.Item.Spellshot Dedication"
-          }
         }
       ]
     },
@@ -3795,6 +3490,12 @@
       "slug": "consumable:blast-boots-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.sK2zEyhxxP6UnhQk",
       "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "effect",
+          "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Blast Boots (Major)"
+        },
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
@@ -4333,125 +4034,8 @@
       "foundry": "Compendium.pf2e.equipment-effects.Item.oaR6YGiZKg8a2971",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:clockwork-goggles-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Clockwork Goggles (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "clockwork-goggles"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Guns & Gears"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-core-cannon",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Ljrx4N5XACKSk1Ks",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "allowNoSelection": true,
-            "choices": [
-              {
-                "value": "Compendium.pf2e.equipment-srd.Item.Weapon Potency (+1)"
-              },
-              {
-                "value": "Compendium.pf2e.equipment-srd.Item.Weapon Potency (+2)"
-              },
-              {
-                "value": "Compendium.pf2e.equipment-srd.Item.Weapon Potency (+3)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Rune",
-            "rollOption": "core-cannon:potency-rune"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-1", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-2", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["core-cannon:potency-rune:weapon-potency-3", "item:slug:core-cannon"],
-            "property": "runes-potency",
-            "value": 3
-          }
         }
       ]
     },
@@ -4535,84 +4119,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "effect:effect-energized-cartridge",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.UjXwDvLoSe9infGg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "predicate": [
-                {
-                  "or": ["item:group:firearm", "item:group:crossbow"]
-                }
-              ],
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitAcid",
-                "value": "acid"
-              },
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitElectricity",
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              }
-            ],
-            "flag": "energy",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EnergyType"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "key": "DamageDice",
-            "override": {
-              "damageType": "{item|flags.system.rulesSelections.energy}"
-            },
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "persistent",
-            "critical": true,
-            "damageType": "{item|flags.system.rulesSelections.energy}",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "effect:effect-energy-shot",
       "foundry": "Compendium.pf2e.feat-effects.Item.zocU4IYIlWwRKUuE",
       "gaps": [
@@ -4624,57 +4130,6 @@
             "key": "FlatModifier",
             "selector": ["crossbow-weapon-group-damage", "firearm-weapon-group-damage"],
             "value": "@weapon.system.damage.dice"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-fulminating-shot",
-      "foundry": "Compendium.pf2e.feat-effects.Item.UE0yky6aW0WCF0Qg",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitAcid",
-                "value": "acid"
-              },
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitElectricity",
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              }
-            ],
-            "flag": "fulminatingShot",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EnergyType"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "{item|flags.system.rulesSelections.fulminatingShot}",
-            "diceNumber": "ternary(gte(@actor.level,18),3,ternary(gte(@actor.level,12),2,1))",
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": [
-              {
-                "or": ["item:group:firearm", "item:group:crossbow"]
-              }
-            ],
-            "selector": "strike-damage"
           }
         }
       ]
@@ -4748,87 +4203,6 @@
             "dieSize": "d6",
             "key": "DamageDice",
             "selector": "{item|flags.system.rulesSelections.helpfulTinkeringWeapon}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-living-fortification",
-      "foundry": "Compendium.pf2e.feat-effects.Item.fRlvmul3LbLo2xvR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.YesLabel",
-                "value": 2
-              },
-              {
-                "label": "PF2E.UI.RuleElements.ChoiceSet.NoLabel",
-                "value": 1
-              }
-            ],
-            "flag": "bonus",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Parry.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": ["ac"],
-            "type": "circumstance",
-            "value": "@item.flags.system.rulesSelections.bonus"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-lock-on",
-      "foundry": "Compendium.pf2e.feat-effects.Item.xtqOIXCe0Nsd0QCt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.Actions.OneAction",
-                "value": 2
-              },
-              {
-                "label": "PF2E.SpecificRule.Actions.TwoActions",
-                "value": 3
-              },
-              {
-                "label": "PF2E.SpecificRule.Inventor.LockOn.TwoActionsLegendary",
-                "value": 4
-              }
-            ],
-            "flag": "number",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Actions.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "predicate": ["target:mark:lock-on"],
-            "selector": "attack-roll",
-            "type": "circumstance",
-            "value": "@item.flags.system.rulesSelections.number"
           }
         }
       ]
@@ -4939,52 +4313,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "effect:effect-prepared-camouflage-suit",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.jgaDboqENQJaS1sW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:camouflage-suit",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Camouflage Suit"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:camouflage-suit-superb",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Camouflage Suit (Superb)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "camouflage-suit"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "effect:effect-sniping-duo-dedication",
       "foundry": "Compendium.pf2e.feat-effects.Item.zQHF2kkhZRAcrQvR",
       "gaps": [
@@ -5048,242 +4376,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-weapon-tampered-with-critical-success",
-      "foundry": "Compendium.pf2e.feat-effects.Item.o7qm13OmaYOMwgib",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "effectWeaponTamperedWithCriticalSuccess",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": [
-              "{item|flags.system.rulesSelections.effectWeaponTamperedWithCriticalSuccess}-attack",
-              "{item|flags.system.rulesSelections.effectWeaponTamperedWithCriticalSuccess}-damage"
-            ],
-            "type": "circumstance",
-            "value": -2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:effect-weapon-tampered-with-success",
-      "foundry": "Compendium.pf2e.feat-effects.Item.4QWayYR3JSL9bk2T",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "effectWeaponTamperedWithSuccess",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": [
-              "{item|flags.system.rulesSelections.effectWeaponTamperedWithSuccess}-attack",
-              "{item|flags.system.rulesSelections.effectWeaponTamperedWithSuccess}-damage"
-            ],
-            "type": "circumstance",
-            "value": -2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "effect:stance-bullet-dancer-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.6ctQFQfSZ6o1uyyZ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Flurry of Blows"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "equipment:blazons-of-shared-power",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.P8hf8WT6oRxYmfLB",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "usage.slot",
-          "raw": {
-            "price": {
-              "coins": {
-                "gp": 52
-              }
-            },
-            "bulk": "negligible",
-            "usage": {
-              "type": "worn",
-              "slot": "-and-attached-to-two-weapons"
-            }
-          }
-        }
-      ],
-      "document": {
-        "_id": "P8hf8WT6oRxYmfLB",
-        "name": "Blazons of Shared Power",
-        "type": "equipment",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Guns & Gears",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 3
-          },
-          "traits": {
-            "value": ["invested", "magical"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>These brass emblems come in a variety of designs, usually customized to the purchaser to reflect the heraldry of a family or guild. <em>Blazons of shared power</em> come in sets of three. When you invest the blazons, you wear one of the three on your chest, and you attach the others to a pair of one-handed weapons, choosing one as the primary weapon and one as the secondary weapon. These weapons can be either melee weapons or ranged weapons. As long as you're wielding both the primary weapon and the secondary weapon, the secondary weapon gains the benefit of the fundamental runes on the primary weapon. A weapon can only have a single blazon of shared power attached to it at a time.</p>"
-          },
-          "rules": [],
-          "baseItem": null,
-          "bulk": {
-            "value": 0
-          },
-          "containerId": null,
-          "hardness": 0,
-          "hp": {
-            "max": 0,
-            "value": 0
-          },
-          "material": {
-            "grade": null,
-            "type": null
-          },
-          "price": {
-            "value": {
-              "gp": 52
-            }
-          },
-          "quantity": 1,
-          "size": "med",
-          "usage": {
-            "value": "worn-and-attached-to-two-weapons"
-          }
-        }
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "equipment:blazons-of-shared-power-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZR3Kekd3hrWmAv6d",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "usage.slot",
-          "raw": {
-            "price": {
-              "coins": {
-                "gp": 1350
-              }
-            },
-            "bulk": "negligible",
-            "usage": {
-              "type": "worn",
-              "slot": "-and-attached-to-two-weapons"
-            }
-          }
-        }
-      ],
-      "document": {
-        "_id": "ZR3Kekd3hrWmAv6d",
-        "name": "Blazons of Shared Power (Greater)",
-        "type": "equipment",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Guns & Gears",
-            "license": "ORC",
-            "remaster": true
-          },
-          "level": {
-            "value": 11
-          },
-          "traits": {
-            "value": ["invested", "magical"],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>These brass emblems come in a variety of designs, usually customized to the purchaser to reflect the heraldry of a family or guild. <em>Blazons of shared power</em> come in sets of three. When you invest the blazons, you wear one of the three on your chest, and you attach the others to a pair of one-handed weapons, choosing one as the primary weapon and one as the secondary weapon. These weapons can be either melee weapons or ranged weapons. As long as you're wielding both the primary weapon and the secondary weapon, the secondary weapon gains the benefit of the fundamental runes on the primary weapon. A weapon can only have a single blazon of shared power attached to it at a time.</p>\n<p>A set of <em>greater blazons of shared power</em> also replicates property runes from the primary weapon, so long as the secondary weapon meets all the prerequisites for a given rune and isn't a specific weapon. The secondary weapon gains the benefits of those runes. All of its own runes are suppressed. When you invest the blazons, you can elect for them to transfer only fundamental runes, in which case they function as standard <em>blazons of shared power</em>.</p>"
-          },
-          "rules": [],
-          "baseItem": null,
-          "bulk": {
-            "value": 0
-          },
-          "containerId": null,
-          "hardness": 0,
-          "hp": {
-            "max": 0,
-            "value": 0
-          },
-          "material": {
-            "grade": null,
-            "type": null
-          },
-          "price": {
-            "value": {
-              "gp": 1350
-            }
-          },
-          "quantity": 1,
-          "size": "med",
-          "usage": {
-            "value": "worn-and-attached-to-two-weapons"
-          }
-        }
-      }
     },
     {
       "type": "entry",
@@ -5397,18 +4489,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "equipment:paper-shredder",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.e011UgQLOJtdUqoW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Player Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "equipment:storm-chair",
       "foundry": "Compendium.pf2e.equipment-srd.Item.RBlbAZSGAJOBsmjv",
       "gaps": [
@@ -5477,40 +4557,6 @@
               "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.ArcaneCamouflage",
               "value": "arcane-camouflage"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blur", "item:slug:invisiblity"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:blur", "item:slug:invisiblity"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
           }
         }
       ]
@@ -5599,30 +4645,6 @@
               ],
               "value": "arcane-eye"
             }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:see-the-unseen", "spellcasting:innate", "enhancement:arcane-eye"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:see-the-unseen", "spellcasting:innate", "enhancement:arcane-eye"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
           }
         }
       ]
@@ -5778,30 +4800,6 @@
               "value": "astral-blink"
             }
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
-          }
         }
       ]
     },
@@ -5913,38 +4911,6 @@
               "label": "PF2E.SpecificRule.Automaton.EnhanceableFeats.AutomatonLore",
               "value": "automaton-lore"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:axial-recall",
-      "foundry": "Compendium.pf2e.feats-srd.Item.h9b5CId7S7gV7j2t",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:automaton"
           }
         }
       ]
@@ -6065,14 +5031,6 @@
       "slug": "feat:clan-pistol",
       "foundry": "Compendium.pf2e.feats-srd.Item.LvVg83ZDj8mabcWF",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Clan Pistol"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -6436,25 +5394,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "fire",
-                "dice": 1,
-                "die": "d4"
-              }
-            },
-            "key": "Strike",
-            "range": {
-              "increment": 20
-            },
-            "traits": ["unarmed"]
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "critical": true,
@@ -6573,14 +5512,6 @@
       "slug": "feat:explosion",
       "foundry": "Compendium.pf2e.feats-srd.Item.nluD4gFLWePrBK5f",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.actionspf2e.Item.Explode"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
@@ -6732,37 +5663,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:greater-augmentation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5FHLom2tpC0X3nbf",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.greater",
-            "flag": "greaterAugmentation",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.lesser",
-            "flag": "greaterAugmentation",
-            "key": "ChoiceSet",
-            "predicate": ["enhancement:lesser-augmentation"],
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:gunpowder-gauntlet",
       "foundry": "Compendium.pf2e.feats-srd.Item.FbzbZc4LGUTcz9tA",
       "gaps": [
@@ -6778,32 +5678,6 @@
       "slug": "feat:gunslinger-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.USt0jwK8XI5loG4E",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "filter": [
-                "item:tag:gunslinger-way",
-                {
-                  "not": "item:tag:class-archetype"
-                }
-              ]
-            },
-            "flag": "way",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Gunslinger.Way.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.way}"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -6850,12 +5724,6 @@
       "slug": "feat:i-meant-to-do-that",
       "foundry": "Compendium.pf2e.feats-srd.Item.aVzkG1UhNjQr22pE",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][statistic]"
@@ -6918,32 +5786,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": {
-              "filter": [
-                "item:tag:inventor-innovation",
-                {
-                  "not": "item:tag:class-archetype"
-                }
-              ]
-            },
-            "flag": "innovation",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Inventor.Innovation.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "{item|flags.system.rulesSelections.innovation}"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -6951,50 +5793,6 @@
             "path": "flags.system.inventor.explode",
             "priority": 49,
             "value": "fire"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.TraitUnstable",
-            "mode": "add",
-            "predicate": [
-              "item:trait:unstable",
-              {
-                "not": "self:effect:unstable-check-failure"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Inventor.Unstable.Note"
-              }
-            ]
           }
         },
         {
@@ -7016,44 +5814,9 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:leap-and-fire",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8YLCu791osZNFKN2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hit-the-dirt"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:lesser-augmentation",
       "foundry": "Compendium.pf2e.feats-srd.Item.AQvtqj2h2n5n8YYg",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.automaton.enhancements.lesser",
-            "flag": "lesserAugmentation",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Automaton.Enhancement.AugmentationPrompt",
-            "rollOption": "enhancement"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -7066,20 +5829,6 @@
               "value": "lesser-augmentation"
             }
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:lucky-escape",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Xb8CyW9sYS27ElcC",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -7548,20 +6297,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:no-hard-feelings",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LgpATqbuTIfB4o6G",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:overdrive-ally",
       "foundry": "Compendium.pf2e.feats-srd.Item.NBvhmNqneeok7ZOr",
       "gaps": [
@@ -7637,18 +6372,6 @@
       "slug": "feat:persistent-boost",
       "foundry": "Compendium.pf2e.feats-srd.Item.LbMPCAyUrLRHykGA",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:offensive-boost"],
-            "property": "other-tags",
-            "value": "persistent-boost"
-          }
-        },
         {
           "type": "rule",
           "key": "DamageDice",
@@ -7781,31 +6504,6 @@
       "slug": "feat:reinforced-chassis",
       "foundry": "Compendium.pf2e.feats-srd.Item.cilZUszwjSGB4p1W",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "flag": "reinforcedChassis",
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Reinforced Chassis"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|flags.system.itemGrants.reinforcedChassis.id}",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "gte": ["self:level", 5]
-              }
-            ],
-            "property": "ac-bonus",
-            "value": "ternary(gte(@actor.level,10),2,1)"
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -8047,12 +6745,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.KP5VugClDb7I8enS",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][statistic]"
         },
@@ -8138,12 +6830,38 @@
             "property": "frequency-per",
             "value": "PT1H"
           }
-        },
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:unbelievable-luck",
+      "foundry": "Compendium.pf2e.feats-srd.Item.QQCxSQaX8UEZHfUz",
+      "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
+          "type": "rule",
+          "key": "ItemAlteration",
+          "raw": {
+            "itemType": "action",
+            "key": "ItemAlteration",
+            "mode": "override",
+            "predicate": ["item:slug:accidental-shot"],
+            "property": "frequency-per",
+            "value": "PT1H"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:unexpected-sharpshooter-dedication",
+      "foundry": "Compendium.pf2e.feats-srd.Item.lotpVdFhxNsNP0Ru",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
         }
       ]
     },
@@ -8471,16 +7189,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.CriticalSpecialization"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Note",
           "raw": {
             "key": "Note",
@@ -8527,16 +7235,6 @@
       "slug": "weapon:drake-rifle-cold",
       "foundry": "Compendium.pf2e.equipment-srd.Item.5TOdQaW1XEjDhTP0",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.CriticalSpecialization"
-          }
-        },
         {
           "type": "rule",
           "key": "Note",
@@ -8587,16 +7285,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.CriticalSpecialization"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Note",
           "raw": {
             "key": "Note",
@@ -8645,16 +7333,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.CriticalSpecialization"
-          }
-        },
-        {
-          "type": "rule",
           "key": "Note",
           "raw": {
             "key": "Note",
@@ -8701,16 +7379,6 @@
       "slug": "weapon:drake-rifle-poison",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ywUMtG1viqbnDFYT",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.SpecificRule.Equipment.DrakeRifle.CriticalSpecialization"
-          }
-        },
         {
           "type": "rule",
           "key": "Note",
@@ -9249,24 +7917,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "weapon:spike-launcher",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3qn56dTO5TYJHjbF",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "alternate": true,
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|_id}"],
-            "text": "PF2E.Item.Weapon.CriticalSpecialization.bow"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "weapon:three-peaked-tree",
       "foundry": "Compendium.pf2e.equipment-srd.Item.6mgB6Wv8X65pFMRL",
       "gaps": [
@@ -9311,6 +7961,13 @@
       "slug": "untyped",
       "reason": "unmapped-value",
       "detail": "untyped"
+    },
+    {
+      "type": "vocabulary",
+      "kind": "trait",
+      "slug": "spellshot",
+      "reason": "missing-description",
+      "detail": "PF2E.TraitDescriptionSpellshot"
     }
   ]
 }

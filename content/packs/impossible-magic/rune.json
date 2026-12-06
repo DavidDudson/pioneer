@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4986"
       }
     ],
     "description": [
@@ -49,7 +51,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["b8352471-7edf-5437-81eb-f66d111262f1"]
   },
   {
     "id": "2db3be9c-1a5b-54a2-aaf7-275f8d6d55bc",
@@ -63,7 +66,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4987"
       }
     ],
     "description": [
@@ -118,7 +123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4987"
       }
     ],
     "description": [
@@ -173,7 +180,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4987"
       }
     ],
     "description": [
@@ -228,7 +237,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4988"
       }
     ],
     "description": [
@@ -359,7 +370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4989"
       }
     ],
     "description": [
@@ -402,7 +415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4989"
       }
     ],
     "description": [
@@ -445,7 +460,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4990"
       }
     ],
     "description": [
@@ -468,7 +485,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "force"
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Impactful",
+        "outcome": ["criticalSuccess"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can choose to force the target to succeed at a save or be pushed 5 feet away from you."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.H9qYN48voa2ZDy3i"
     },
@@ -497,7 +539,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4990"
       }
     ],
     "description": [
@@ -520,7 +564,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "force"
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Impactful",
+        "outcome": ["criticalSuccess"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can choose to force the target to succeed at a save or be pushed 10 feet away from you."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ri9QkRCD6cAbQ6t3"
     },
@@ -535,7 +604,8 @@
       "etchedOnto": {
         "item": "weapon"
       }
-    }
+    },
+    "supersedes": ["fdabde55-c55e-5875-ba15-9c435fab2462"]
   },
   {
     "id": "f2a9ef15-7651-5cf1-8406-ab3c20498510",
@@ -549,7 +619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4991"
       }
     ],
     "description": [
@@ -563,7 +635,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["step-distance"],
+        "type": "item",
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.DDdYXpxPtjvnJLJH"
     },
@@ -592,7 +671,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4992"
       }
     ],
     "description": [
@@ -619,7 +700,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "HealingBonus",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.PV2TxKcs09x9BfCc"
     },
@@ -648,7 +734,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4992"
       }
     ],
     "description": [
@@ -675,7 +763,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "HealingBonus",
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Lf4j51ICwt4zgxnj"
     },
@@ -704,7 +797,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4992"
       }
     ],
     "description": [
@@ -731,7 +826,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "HealingBonus",
+        "value": 10
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.2SeX2vfTta5EL8x4"
     },
@@ -760,7 +860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 204,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4993"
       }
     ],
     "description": [
@@ -880,7 +982,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4994"
       }
     ],
     "description": [
@@ -894,7 +998,22 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:self-sealing-sealed",
+        "toggleable": true,
+        "display": {
+          "label": "Sealed: resistance 10 to environmental damage, and 1 minute of air"
+        }
+      },
+      {
+        "key": "Resistance",
+        "type": ["environmental"],
+        "value": 10,
+        "predicate": ["option:self-sealing-sealed"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.48tdInl0iSnUA5JA"
     },
@@ -923,7 +1042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4995"
       }
     ],
     "description": [
@@ -1038,7 +1159,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4996"
       }
     ],
     "description": [
@@ -1165,7 +1288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4996"
       }
     ],
     "description": [
@@ -1292,7 +1417,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4996"
       }
     ],
     "description": [
@@ -1419,7 +1546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 205,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4997"
       }
     ],
     "description": [

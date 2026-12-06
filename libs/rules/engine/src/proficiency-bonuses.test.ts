@@ -11,6 +11,7 @@ import {
   Selector,
 } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { BaseTermKind } from './base-term';
 import { deriveStatistics } from './derive-statistics';
@@ -34,20 +35,25 @@ const content = { definitions: [ac, perception], proficiencyBonus: PLAYER_CORE_P
 const WITHOUT_LEVEL = { untrained: '-2', trained: '2', expert: '4', master: '6', legendary: '8' };
 const FLAT_TEN = { untrained: '10', trained: '10', expert: '10', master: '10', legendary: '10' };
 
-function replacing(table: object, entry: string, fields: object = {}): RuleInPlay {
+function replacing(table: JsonObject, entry: string, fields: JsonObject = {}): RuleInPlay {
   return inPlay({ key: 'ProficiencyBonus', table, ...fields }, entry);
 }
 
-function derived(rules: readonly RuleInPlay[], ...options: readonly string[]): ReadonlyMap<Selector, StatisticResult> {
+function derived(
+  rules: ReadonlyArray<RuleInPlay>,
+  ...options: ReadonlyArray<string>
+): ReadonlyMap<Selector, StatisticResult> {
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
+
   return deriveStatistics(content, inputs, { rules, facts });
 }
 
 function total(results: ReadonlyMap<Selector, StatisticResult>, selector: string): number | undefined {
   const result = results.get(Selector.parse(selector));
+
   return result?.ok === true ? result.total : undefined;
 }
 
@@ -55,9 +61,10 @@ function total(results: ReadonlyMap<Selector, StatisticResult>, selector: string
 function termOrigins(
   results: ReadonlyMap<Selector, StatisticResult>,
   selector: string,
-): readonly (Origin | undefined)[] {
+): ReadonlyArray<Origin | undefined> {
   const result = results.get(Selector.parse(selector));
   const terms = result?.ok === true ? result.base : [];
+
   return terms.flatMap((term) => (term.kind === BaseTermKind.Term ? [term.origin] : []));
 }
 

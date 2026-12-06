@@ -24,8 +24,11 @@ export const DiceMessage = {
   DegreeNatural1: 'dice.degree.natural1',
   DamageCritical: 'dice.damage.critical',
   DamageCriticalImmune: 'dice.damage.criticalImmune',
+  DamageBasicSave: 'dice.damage.basicSave',
   DamageSplash: 'dice.damage.splash',
   DamageImmune: 'dice.damage.immune',
   DamageWeakness: 'dice.damage.weakness',
   DamageResistance: 'dice.damage.resistance',
+  DamageWeaknessMaterial: 'dice.damage.weaknessMaterial',
+  DamageResistanceMaterial: 'dice.damage.resistanceMaterial',
 } as const;

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LocaleFormat, Message, Text } from '@pioneer/frontier';
+import { Alert, LocaleFormat, Text } from '@pioneer/frontier';
 
 import type { FormulaCheck } from '../formula-check';
 import { CheckStatus } from '../rules-check';
@@ -11,7 +11,7 @@ import { CheckStatus } from '../rules-check';
  */
 @Component({
   selector: 'pio-formula-result',
-  imports: [Message, Text, TranslocoPipe],
+  imports: [Alert, Text, TranslocoPipe],
   templateUrl: './formula-result.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -23,6 +23,7 @@ export class FormulaResult {
   protected readonly value = computed((): string => {
     const check = this.check();
     const valued = check.status === CheckStatus.Valid && check.evaluation.status === CheckStatus.Valid;
+
     return valued ? this.#format.number(check.evaluation.value) : '';
   });
 }

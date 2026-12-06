@@ -11,7 +11,6 @@ import { tableSchema } from '../data/table/table-schema';
 import { Meter } from '../feedback/meter/meter.component';
 import { Skeleton } from '../feedback/skeleton/skeleton.component';
 import { Stack } from '../layout/stack/stack.component';
-import { Surface } from '../layout/surface/surface.component';
 import { emulateForcedColors, paintedAcross, systemColour } from '../testing/story-forced-colors';
 import { pressKeys } from '../testing/story-keyboard';
 import { hover } from '../testing/story-pointer';
@@ -29,7 +28,10 @@ interface Ancestry {
 const FILLED_AT = 0.2;
 const TRACK_AT = 0.9;
 
-const ANCESTRIES: readonly Ancestry[] = [
+/** The meter is 8px tall and its fill reaches only part of that; sample the upper quarter, which the fill always covers. */
+const ROW_AT = 0.25;
+
+const ANCESTRIES: ReadonlyArray<Ancestry> = [
   { value: 'dwarf', label: 'Dwarf' },
   { value: 'elf', label: 'Elf' },
   { value: 'gnome', label: 'Gnome' },
@@ -58,7 +60,7 @@ const meta: Meta = {
   title: 'Accessibility/Forced Colours',
   decorators: [
     moduleMetadata({
-      imports: [Badge, Button, Meter, Picker, Segmented, Select, Skeleton, Stack, Surface, Text, ToggleButton],
+      imports: [Badge, Button, Meter, Picker, Segmented, Select, Skeleton, Stack, Text, ToggleButton],
     }),
   ],
   parameters: { layout: 'padded' },
@@ -92,17 +94,12 @@ const meta: Meta = {
         </fr-stack>
         <fr-meter label="Hero points" variant="segmented" [value]="2" [max]="3" />
         <fr-meter label="Hit points" [value]="28" [max]="40" />
-        <fr-surface variant="sunken" padding="sm">
-          <fr-text element="p">A sunken panel</fr-text>
-        </fr-surface>
-        <fr-surface variant="base" padding="sm">
-          <fr-text element="p">A base panel</fr-text>
-        </fr-surface>
         <fr-skeleton />
       </fr-stack>
     `,
   }),
 };
+
 export default meta;
 
 function style(element: Element | null | undefined): CSSStyleDeclaration | undefined {
@@ -112,6 +109,7 @@ function style(element: Element | null | undefined): CSSStyleDeclaration | undef
 /** Whether a box draws a border at top and bottom. */
 function bordered(element: Element | null | undefined): boolean {
   const box = style(element);
+
   return (
     box !== undefined &&
     box.borderTopStyle !== 'none' &&
@@ -124,7 +122,6 @@ function bordered(element: Element | null | undefined): boolean {
 async function expectEdgesAndFocus(root: HTMLElement): Promise<void> {
   const canvas = within(root);
   await expect(globalThis.matchMedia('(forced-colors: active)').matches).toBe(true);
-  await expect(style(canvas.getByText('A sunken panel'))?.color).toBe(systemColour('CanvasText'));
   const buttons = ['Secondary', 'Primary', 'Ghost', 'Danger'].map((name) => canvas.getByRole('button', { name }));
   await expect(buttons.map((button) => bordered(button))).toEqual([true, true, true, true]);
   await pressKeys('{Tab}');
@@ -144,13 +141,18 @@ async function expectHighlightedWhenHovered(button: HTMLElement): Promise<void> 
 async function expectPressed(root: HTMLElement): Promise<void> {
   const canvas = within(root);
   await expectHighlightedWhenHovered(canvas.getByRole('button', { name: 'Fortune', pressed: true }));
-  await expectHighlightedWhenHovered(canvas.getByRole('button', { name: 'Feet', pressed: true }));
+  await expectHighlightedWhenHovered(canvas.getByRole('radio', { name: 'Feet', checked: true }));
   const highlight = systemColour('Highlight');
-  const unpressed = ['Misfortune', 'Metres'].map((name) => canvas.getByRole('button', { name, pressed: false }));
+
+  const unpressed = [
+    canvas.getByRole('button', { name: 'Misfortune', pressed: false }),
+    canvas.getByRole('radio', { name: 'Metres', checked: false }),
+  ];
+
   await expect(unpressed.map((button) => style(button)?.backgroundColor === highlight)).toEqual([false, false]);
 }
 
-/** A solid badge inverts the palette; meter fills, a skeleton and base and sunken panels stay visible. */
+/** A solid badge inverts the palette; meter fills and a skeleton stay visible. */
 async function expectFills(root: HTMLElement): Promise<void> {
   const canvas = within(root);
   const solid = style(canvas.getByText('Solid'));
@@ -159,8 +161,6 @@ async function expectFills(root: HTMLElement): Promise<void> {
   const highlight = systemColour('Highlight');
   await expect(segments.map((segment) => style(segment)?.backgroundColor === highlight)).toEqual([true, true, false]);
   await expect(style(root.querySelector('fr-skeleton'))?.backgroundColor).toBe(systemColour('GrayText'));
-  const panels = [...root.querySelectorAll('fr-surface')];
-  await expect(panels.map((panel) => bordered(panel))).toEqual([true, true]);
 }
 
 /**
@@ -169,7 +169,7 @@ async function expectFills(root: HTMLElement): Promise<void> {
  */
 async function expectBarFilled(root: HTMLElement): Promise<void> {
   const bar = within(root).getByRole('meter', { name: 'Hit points' });
-  const [filled, track] = await paintedAcross(bar, [FILLED_AT, TRACK_AT]);
+  const [filled, track] = await paintedAcross(bar, [FILLED_AT, TRACK_AT], ROW_AT);
   await expect(filled).not.toBe(track);
 }
 
@@ -198,13 +198,17 @@ async function expectPickerRows(root: HTMLElement): Promise<void> {
   await userEvent.click(canvas.getByRole('button', { name: /^Heritage/u }));
   const elf = await canvas.findByRole('gridcell', { name: 'Elf', selected: true });
   await pressKeys('{ArrowDown}');
+
   const active = await waitFor(() => {
     const cell = root.querySelector<HTMLElement>('[role="gridcell"][data-active="true"]');
+
     if (cell === null) {
       throw new Error('Expected a highlighted cell');
     }
+
     return cell;
   });
+
   await expect([style(active)?.backgroundColor, style(active)?.color]).toEqual([
     systemColour('Highlight'),
     systemColour('HighlightText'),

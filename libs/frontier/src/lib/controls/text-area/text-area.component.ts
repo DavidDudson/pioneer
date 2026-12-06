@@ -1,5 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import type { FormValueControl } from '@angular/forms/signals';
 
+import { provideInlineEditable } from '../../inline-edit/inline-editable';
 import { Control } from '../control';
 import { controlVariants } from '../control.variants';
 
@@ -12,10 +14,11 @@ const DEFAULT_ROWS = 6;
 @Component({
   selector: 'fr-text-area',
   templateUrl: './text-area.component.html',
+  providers: [provideInlineEditable(() => TextArea)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class TextArea extends Control {
+export class TextArea extends Control implements FormValueControl<string> {
   public readonly value = model('');
   public readonly placeholder = input('');
   /** Visible lines before it scrolls; the user can drag it taller. */

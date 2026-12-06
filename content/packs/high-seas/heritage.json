@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=435",
+        "page": 19
       }
     ],
     "description": [
@@ -58,7 +60,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=434",
+        "page": 18
       }
     ],
     "description": [
@@ -96,7 +100,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=437",
+        "page": 21
       }
     ],
     "description": [
@@ -137,7 +143,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "high-seas"
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=436",
+        "page": 20
       }
     ],
     "description": [

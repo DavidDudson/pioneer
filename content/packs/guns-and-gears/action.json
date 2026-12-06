@@ -86,7 +86,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=903"
       }
     ],
     "description": [
@@ -120,7 +122,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8533"
       }
     ],
     "description": [
@@ -158,6 +162,26 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature must use an additional action on the triggering action or activity, or it's disrupted."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The triggering action is disrupted."
+                }
+              ]
             }
           },
           {
@@ -240,7 +264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 132,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3235"
       }
     ],
     "description": [
@@ -308,7 +334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3269"
       }
     ],
     "description": [
@@ -347,7 +375,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=904"
       }
     ],
     "description": [
@@ -418,7 +448,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=918"
       }
     ],
     "description": [
@@ -488,7 +520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 32,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3632"
       }
     ],
     "description": [
@@ -512,6 +546,67 @@
     }
   },
   {
+    "id": "0f685662-e5a4-5bb7-a359-f98fd07f396d",
+    "pack": "guns-and-gears",
+    "kind": "action",
+    "slug": "action:conjure-bullet",
+    "name": "Conjure Bullet",
+    "rarity": "common",
+    "traits": ["magical"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per round"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You conjure an ordinary level-0 bolt or bullet out of thin air and then immediately Interact to load it into your weapon. If the bolt or bullet isn't fired before the end of your turn, the effect is wasted."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.KC6o1cvbr45xnMei"
+    },
+    "license": "OGL",
+    "data": {
+      "cost": "one",
+      "category": "interaction",
+      "frequency": {
+        "max": 1,
+        "per": "round"
+      }
+    }
+  },
+  {
     "id": "3467883d-5148-5c72-a9f4-7aebd0703836",
     "pack": "guns-and-gears",
     "kind": "action",
@@ -522,7 +617,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8529"
       }
     ],
     "description": [
@@ -573,7 +670,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=914"
       }
     ],
     "description": [
@@ -639,7 +738,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=925"
       }
     ],
     "description": [
@@ -673,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=909"
       }
     ],
     "description": [
@@ -707,7 +810,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=923"
       }
     ],
     "description": [
@@ -764,7 +869,99 @@
             }
           ]
         }
-      ]
+      ],
+      "triggerEvent": {
+        "event": "initiative"
+      }
+    }
+  },
+  {
+    "id": "02245549-3e32-5749-8d4b-9d23596f3d40",
+    "pack": "guns-and-gears",
+    "kind": "action",
+    "slug": "action:explode",
+    "name": "Explode",
+    "rarity": "common",
+    "traits": ["fire", "inventor", "manipulate", "unstable"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You intentionally take your innovation beyond normal safety limits, making it explode and damage nearby creatures without damaging the innovation... hopefully. The explosion deals max(2, @actor.level)d6[@actor.flags.pf2e.inventor.explode] damage with a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:reflex",
+            "basic": true
+          },
+          {
+            "type": "text",
+            "text": " to all creatures in a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 5
+          },
+          {
+            "type": "text",
+            "text": " around you (if you're wearing or holding the innovation) or around your innovation (if your innovation is a minion)."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 3rd level, and every level thereafter, increase your explosion's damage by 1d6."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you have the breakthrough innovation class feature, you can choose either a 5-foot or "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 10
+          },
+          {
+            "type": "text",
+            "text": " for the area when you use Explode; if you have the revolutionary innovation class feature, you can choose a 5-foot, 10-foot, or "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 15
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.naKVqd8POxcnGclz"
+    },
+    "license": "OGL",
+    "data": {
+      "cost": "two",
+      "category": "interaction"
     }
   },
   {
@@ -778,7 +975,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=908"
       }
     ],
     "description": [
@@ -840,7 +1039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=917"
       }
     ],
     "description": [
@@ -906,7 +1107,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8532"
       }
     ],
     "description": [
@@ -949,7 +1152,57 @@
             "dc": {
               "against": "class-or-spell-dc"
             },
-            "options": ["inflicts:blinded", "inflicts:dazzled", "inflicts:deafened"]
+            "options": ["inflicts:blinded", "inflicts:dazzled", "inflicts:deafened"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "943dfd55-ad09-5abf-9138-95a6149d3302"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "4271da2e-7225-5aa7-9807-c499d8af6a5a"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of its next turn and takes half damage."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is dazzled and deafened for 1 minute and takes full damage."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "5d63458a-cde5-5d64-8fea-b920f04f36b7"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round, dazzled and deafened for 1 minute, and takes double damage."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1070,7 +1323,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=913"
       }
     ],
     "description": [
@@ -1214,7 +1469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=907"
       }
     ],
     "description": [
@@ -1262,7 +1519,10 @@
             }
           ]
         }
-      ]
+      ],
+      "triggerEvent": {
+        "event": "initiative"
+      }
     }
   },
   {
@@ -1276,7 +1536,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 135,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8531"
       }
     ],
     "description": [
@@ -1318,7 +1580,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 134,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8528"
       }
     ],
     "description": [
@@ -1535,7 +1799,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=919"
       }
     ],
     "description": [
@@ -1584,6 +1850,9 @@
           ]
         }
       ],
+      "triggerEvent": {
+        "event": "initiative"
+      },
       "selfEffect": "1dffbd07-b1f7-5e69-9a84-a5cd80e94199"
     }
   },
@@ -1598,7 +1867,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=915"
       }
     ],
     "description": [
@@ -1667,7 +1938,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 16,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=901"
       }
     ],
     "description": [
@@ -1975,7 +2248,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=910"
       }
     ],
     "description": [
@@ -2009,7 +2284,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=924"
       }
     ],
     "description": [
@@ -2071,7 +2348,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=906"
       }
     ],
     "description": [
@@ -2133,7 +2412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=905"
       }
     ],
     "description": [
@@ -2216,7 +2497,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 133,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3240"
       }
     ],
     "description": [
@@ -2292,7 +2575,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=921"
       }
     ],
     "description": [
@@ -2422,7 +2707,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 141,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7437"
       }
     ],
     "description": [
@@ -2489,7 +2776,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 130,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=3229"
       }
     ],
     "description": [
@@ -2581,7 +2870,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=920"
       }
     ],
     "description": [
@@ -2711,7 +3002,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=911"
       }
     ],
     "description": [
@@ -2773,7 +3066,10 @@
             }
           ]
         }
-      ]
+      ],
+      "triggerEvent": {
+        "event": "initiative"
+      }
     }
   },
   {
@@ -2787,7 +3083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 140,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=922"
       }
     ],
     "description": [
@@ -2821,7 +3119,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "guns-and-gears"
+        "book": "guns-and-gears",
+        "page": 110,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=916"
       }
     ],
     "description": [

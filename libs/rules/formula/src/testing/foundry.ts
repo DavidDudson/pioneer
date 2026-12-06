@@ -18,6 +18,9 @@ export type Bindings = ReadonlyMap<ReferencePath, FormulaValue>;
  * The `Math` functions formulas call, with the helpers pf2e adds to it (`src/scripts/hooks/load.ts`) as
  * written there: comparisons give booleans, and `ternary` takes both branches already evaluated.
  */
+/** What pf2e's helpers take: numbers, and the booleans its comparisons give. */
+type Operand = number | boolean;
+
 const PF2E_MATH = {
   min: Math.min,
   max: Math.max,
@@ -30,14 +33,15 @@ const PF2E_MATH = {
    * Pf2e compares strictly, so `eq(0, lt(1, 0))` is `0 === false`, false. Pioneer's comparisons give 1 or 0,
    * so it reads that as 0 = 0; the model coerces the same way, a divergence the rules-engine doc lists.
    */
-  eq: (left: unknown, right: unknown): boolean => Number(left) === Number(right),
-  ne: (left: unknown, right: unknown): boolean => Number(left) !== Number(right),
+  eq: (left: Operand, right: Operand): boolean => Number(left) === Number(right),
+  ne: (left: Operand, right: Operand): boolean => Number(left) !== Number(right),
   gt: (left: number, right: number): boolean => left > right,
   gte: (left: number, right: number): boolean => left >= right,
   lt: (left: number, right: number): boolean => left < right,
   lte: (left: number, right: number): boolean => left <= right,
-  ternary: (condition: unknown, ifTrue: unknown, ifFalse: unknown): unknown => {
+  ternary: (condition: Operand, ifTrue: Operand, ifFalse: Operand): Operand => {
     const holds = Boolean(condition);
+
     return holds ? ifTrue : ifFalse;
   },
 } as const;
@@ -52,19 +56,24 @@ function javascript(node: FormulaNode, values: Bindings): string {
     case NodeKind.Number: {
       return String(node.value);
     }
+
     case NodeKind.Reference: {
       return `(${String(values.get(node.path))})`;
     }
+
     case NodeKind.Negate: {
       return `(-${javascript(node.operand, values)})`;
     }
+
     case NodeKind.Binary: {
       // Through `Watch.op`, which does the same arithmetic and flags zero divisors and unsafe values.
       return `Watch.op("${node.operator}", ${javascript(node.left, values)}, ${javascript(node.right, values)})`;
     }
+
     case NodeKind.Call: {
       return `Math.${node.name}(${node.args.map((arg) => javascript(arg, values)).join(', ')})`;
     }
+
     default: {
       return unhandledNode(node);
     }
@@ -82,7 +91,7 @@ export interface FoundryOutcome {
 
 interface Watch {
   /** Operands may be booleans from pf2e's comparisons; JavaScript arithmetic reads them as 1 and 0. */
-  op: (operator: string, left: unknown, right: unknown) => number;
+  op: (operator: string, left: Operand, right: Operand) => number;
 }
 
 /**
@@ -92,26 +101,32 @@ interface Watch {
 export function foundryOutcome(node: FormulaNode, values: Bindings): FoundryOutcome {
   let dividedByZero = false;
   let leftSafeRange = false;
+
   const watch: Watch = {
     op: (operator, leftOperand, rightOperand) => {
       const left = Number(leftOperand);
       const right = Number(rightOperand);
-      const results: Readonly<Record<string, number>> = {
-        '+': left + right,
-        '-': left - right,
-        '*': left * right,
-        '/': left / right,
-      };
-      const result = results[operator] ?? Number.NaN;
+
+      const results = new Map([
+        ['+', left + right],
+        ['-', left - right],
+        ['*', left * right],
+        ['/', left / right],
+      ]);
+
+      const result = results.get(operator) ?? Number.NaN;
       dividedByZero ||= operator === '/' && right === 0;
       leftSafeRange ||= Math.abs(result) > Number.MAX_SAFE_INTEGER;
+
       return result;
     },
   };
+
   // oxlint-disable-next-line typescript/no-implied-eval, no-new-func -- this models Foundry's own eval of the text; test only, and the text is printed from a tree
   const run = new Function('Math', 'Watch', `"use strict"; return (${javascript(node, values)});`);
-  const result: unknown = Reflect.apply(run, undefined, [PF2E_MATH, watch]);
+  const result: unknown = run.call(globalThis, PF2E_MATH, watch);
   const floored = Math.floor(Number(result));
   const value = FormulaValue.safeParse(floored === 0 ? 0 : floored);
+
   return { value: value.success ? value.data : undefined, dividedByZero, leftSafeRange };
 }

@@ -11,8 +11,9 @@ import {
   RichText,
   TriggerEvent,
 } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
-import { matchTrigger, triggerMatches } from './trigger-matcher';
+import { matchTrigger, triggerMatches, triggerPhrasing } from './trigger-matcher';
 import type { RefNames } from './trigger-matcher';
 
 const PACK = 'player-core';
@@ -20,17 +21,19 @@ const idOf = (slug: string): ContentId => ContentId.parse(contentId(PackId.parse
 const STRIKE = idOf('action:strike');
 const NAMES: RefNames = new Map([[STRIKE, ContentText.parse('Strike')]]);
 
-const text = (words: string): object => ({ type: 'text', text: words });
-const paragraph = (...content: readonly object[]): object => ({ type: 'paragraph', content });
-const trigger = (...blocks: readonly object[]): RichText => RichText.parse(blocks);
+const text = (words: string): JsonObject => ({ type: 'text', text: words });
+const paragraph = (...content: ReadonlyArray<JsonObject>): JsonObject => ({ type: 'paragraph', content });
+const trigger = (...blocks: ReadonlyArray<JsonObject>): RichText => RichText.parse(blocks);
 const prose = (words: string): RichText => trigger(paragraph(text(words)));
-const ref = (id: ContentId, label?: string): object => ({ type: 'ref', id, ...(label === undefined ? {} : { label }) });
+
+const ref = (id: ContentId, label?: string): JsonObject =>
+  label === undefined ? { type: 'ref', id } : { type: 'ref', id, label };
 
 const OTHER = idOf('action:other');
 const TWO_PARAGRAPHS = trigger(paragraph(text('Your turn begins.')), paragraph(text('Your turn ends.')));
 const WITH_GLYPH = trigger(paragraph(text('You cast a spell '), { type: 'action-cost', cost: 'one' }));
 
-const event = (value: object): TriggerEvent => TriggerEvent.parse(value);
+const event = (value: JsonObject): TriggerEvent => TriggerEvent.parse(value);
 
 describe('trigger matcher', () => {
   test.each([
@@ -50,6 +53,13 @@ describe('trigger matcher', () => {
     ['You make a Strike.', { event: 'strike' }],
     ['You attempt a Strike.', { event: 'strike' }],
     ['You take damage.', { event: 'damage-taken' }],
+    ['You are dealt damage.', { event: 'damage-taken' }],
+    ['You roll for initiative.', { event: 'initiative' }],
+    ['You start your turn.', { event: 'turn-start' }],
+    ['Your turn starts.', { event: 'turn-start' }],
+    ['You finish your turn.', { event: 'turn-end' }],
+    ['You are damaged.', { event: 'damage-taken' }],
+    ['Your turn begins .', { event: 'turn-start' }],
   ])('reads "%s"', (words, expected) => {
     expect(matchTrigger(prose(words), NAMES)).toStrictEqual(event(expected));
   });
@@ -81,6 +91,9 @@ describe('trigger matcher', () => {
 
   test.each([
     ['a condition the event cannot carry', prose('You Strike a creature that is off-guard.')],
+    ['a hit rather than a Strike', prose('You are hit by a Strike.')],
+    ['a condition on the damage', prose('You take damage from a Strike or spell.')],
+    ['a condition on the spell', prose('You cast a non-cantrip spell that targets only your animal companion.')],
     ['another creature’s action', prose('A creature within your reach uses a move action.')],
     ['an unknown wording', prose('constructor')],
     ['more than one paragraph', TWO_PARAGRAPHS],
@@ -91,9 +104,10 @@ describe('trigger matcher', () => {
 });
 
 /** A Player Core entry of `kind` with `data`. */
-function entry(name: string, kind: string, data: object): ContentEntry {
+function entry(name: string, kind: string, data: JsonObject): ContentEntry {
   const slug = `${kind}:${name}`;
-  return ContentEntry.parse({
+
+  const fields = {
     id: idOf(slug),
     pack: PACK,
     slug,
@@ -104,12 +118,14 @@ function entry(name: string, kind: string, data: object): ContentEntry {
     description: [],
     rules: [],
     kind,
-    ...(kind === 'action' ? {} : { level: 1 }),
     data,
-  });
+  };
+
+  return ContentEntry.parse(kind === 'action' ? fields : { ...fields, level: 1 });
 }
 
-const triggered = (words: string, extra: object = {}): object => ({
+/** An action's trigger fields. */
+const triggered = (words: string, extra: JsonObject = {}): JsonObject => ({
   cost: 'reaction',
   trigger: prose(words),
   ...extra,
@@ -147,5 +163,22 @@ describe('trigger matches', () => {
     ];
 
     expect(triggerMatches(entries, NAMES)).toStrictEqual([]);
+  });
+});
+
+describe('trigger phrasing', () => {
+  test('normalises case, spacing and the full stop, and names links', () => {
+    const linked = trigger(paragraph(text('  You  USE '), ref(STRIKE), text('.')));
+
+    expect(triggerPhrasing(linked, NAMES)).toBe('you use strike');
+    expect(triggerPhrasing(prose('Your turn begins .'), NAMES)).toBe('your turn begins');
+  });
+
+  test('marks what is not words, and joins paragraphs', () => {
+    const unnamed = trigger(paragraph(text('You use '), ref(OTHER)));
+
+    expect(triggerPhrasing(WITH_GLYPH, NAMES)).toBe('you cast a spell <…>');
+    expect(triggerPhrasing(unnamed, NAMES)).toBe('you use <…>');
+    expect(triggerPhrasing(TWO_PARAGRAPHS, NAMES)).toBe('your turn begins / your turn ends');
   });
 });

@@ -1,32 +1,47 @@
 import { spellAtRank } from '@pioneer/rules/engine';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SpellData, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, ContentRegistry, SpellData, SpellRank, Trait } from '@pioneer/rules/sdk';
 import { spellDetailLine } from '@pioneer/rules/ui';
 import type { SpellDetailLine, Translate } from '@pioneer/rules/ui';
+
+import { traitChips } from './sheet-build';
 
 /** The spell the list details: which one, at the rank it is cast, and the badges its row carries as message keys. */
 export interface SpellOnSheet {
   readonly id: ContentId;
   readonly name: string;
   readonly rank: SpellRank;
-  readonly tags: readonly string[];
+  readonly tags: ReadonlyArray<string>;
+  /** Where it comes from, worded, for the second row of its item. */
+  readonly source?: string | undefined;
 }
 
-const SPELL_DATA = new WeakMap<ContentRegistry, ReadonlyMap<ContentId, SpellData>>();
+/** A spell's data with the traits of its entry. */
+interface SpellEntry {
+  readonly data: SpellData;
+  readonly traits: ReadonlyArray<Trait>;
+}
+
+const SPELL_DATA = new WeakMap<ContentRegistry, ReadonlyMap<ContentId, SpellEntry>>();
 
 /** Every spell's data in the registry's packs by id; a later pack's entry with the same id wins. */
-function spellDataIn(registry: ContentRegistry): ReadonlyMap<ContentId, SpellData> {
+function spellDataIn(registry: ContentRegistry): ReadonlyMap<ContentId, SpellEntry> {
   const cached = SPELL_DATA.get(registry);
+
   if (cached !== undefined) {
     return cached;
   }
-  const all = new Map<ContentId, SpellData>();
+
+  const all = new Map<ContentId, SpellEntry>();
+
   for (const entry of registry.packs.flatMap((pack) => pack.otherEntries)) {
     if (entry.kind === ContentKind.Spell) {
-      all.set(entry.id, entry.data);
+      all.set(entry.id, { data: entry.data, traits: entry.traits });
     }
   }
+
   SPELL_DATA.set(registry, all);
+
   return all;
 }
 
@@ -40,8 +55,15 @@ export function sheetSpellDetail(
   spell: SpellOnSheet,
   translate: Translate,
 ): SpellDetailLine | undefined {
-  const data = spellDataIn(registry).get(spell.id);
-  return data === undefined
-    ? undefined
-    : spellDetailLine(spell, spellAtRank(data, spell.rank < data.rank ? data.rank : spell.rank), translate);
+  const found = spellDataIn(registry).get(spell.id);
+
+  if (found === undefined) {
+    return undefined;
+  }
+
+  const { data, traits } = found;
+  const chips = traitChips(registry, traits);
+  const cast = spellAtRank(data, spell.rank < data.rank ? data.rank : spell.rank);
+
+  return spellDetailLine({ ...spell, traits: chips }, cast, translate);
 }

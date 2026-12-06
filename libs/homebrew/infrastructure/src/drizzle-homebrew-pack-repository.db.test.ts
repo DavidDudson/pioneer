@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { fixtureOwnerId, HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
 import { seedContentPacks } from '@pioneer/rules/infrastructure';
-import { ContentText, contentPackId, PackId, packContentsFromFiles, PackVisibility } from '@pioneer/rules/sdk';
+import { contentPackId, ContentText, packContentsFromFiles, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
@@ -71,11 +71,13 @@ describe.skipIf(adminUrl === undefined)('DrizzleHomebrewPackRepository (postgres
 
   test('list returns only the owner’s packs, newest first', async () => {
     const older = new HomebrewPackBuilder().slug('list-older').ownedBy(ezren).build();
+
     const newer = new HomebrewPackBuilder()
       .slug('list-newer')
       .ownedBy(ezren)
       .updatedAt(clock.now().add({ minutes: 1 }))
       .build();
+
     await repository.insert(older);
     await repository.insert(newer);
     const owned = await repository.listOwnedBy(ezren);
@@ -113,16 +115,16 @@ describe.skipIf(adminUrl === undefined)('DrizzleHomebrewPackRepository (postgres
     const shared = pack.withVisibility(PackVisibility.Campaign, pack.updatedAt.add({ minutes: 1 }));
     const refusal = new Error('refused');
     let lockedWhileChecking = false;
+
     const outcome = repository.updateVisibility(shared, async () => {
       const probe = sql`select id from content_packs where id = ${pack.id} for update nowait`;
       lockedWhileChecking = await database.db
         .transaction(async (tx) => tx.execute(probe))
-        .then(
-          () => false,
-          () => true,
-        );
+        .then(() => false)
+        .catch(() => true);
       throw refusal;
     });
+
     expect(await rejection(outcome)).toBe(refusal);
     expect(lockedWhileChecking).toBe(true);
     expect(await repository.findById(pack.id)).toStrictEqual(pack);

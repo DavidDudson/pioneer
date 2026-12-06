@@ -1,18 +1,30 @@
 <fr-stack gap="sm">
   <fr-heading variant="label" [level]="3">{{ 'campaign.party.attachHeading' | transloco }}</fr-heading>
   @if (attachable().length === 0) {
-    <fr-empty-state [icon]="emptyIcon" [title]="'campaign.party.noneToAttach' | transloco">
+    <fr-empty-state
+      ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
+        'campaign.party.noneToAttach' | transloco
+      }}</fr-empty-state-title>
       <fr-link [to]="['/characters']">{{ 'campaign.party.toCharacters' | transloco }}</fr-link>
     </fr-empty-state>
   }
   @if (showForm()) {
     <fr-async-form [form]="form" [action]="attach" [describeError]="describeAttachError">
       <fr-stack gap="sm">
-        <fr-select-field
-          [label]="'campaign.party.characterLabel' | transloco"
-          [options]="options()"
-          [formField]="form.characterId"
-        />
+        <fr-field>
+          <fr-label>{{ 'campaign.party.characterLabel' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="shown()"
+            [columns]="columns()"
+            [rowValue]="rowValue"
+            [rowLabel]="rowLabel"
+            [loading]="loading()"
+            [formField]="form.characterId"
+            (searched)="query.set($event)"
+            (sorted)="sorting.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
         <fr-stack direction="horizontal" justify="start">
           <fr-async-button
             type="submit"

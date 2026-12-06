@@ -5,7 +5,7 @@ import type { Character, PlayCommand } from '@pioneer/character/domain';
 import { HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, StatisticKind } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import { fixedClock, FIRST_VERSION, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { CharacterService } from './character-service';
@@ -26,12 +26,15 @@ const builder = new ContentPackBuilder()
     kind: StatisticKind.Value,
   })
   .withProficiencyBonus(PLAYER_CORE_PROFICIENCY_BONUS);
+
 builder.withItem(ContentKind.Action, 'avoid-notice', {
   universal: true,
   modes: ['exploration'],
   skills: ['skill:stealth'],
 });
+
 builder.withItem(ContentKind.Action, 'strike', { cost: 'one', universal: true });
+
 const content = fixedContent(builder.build());
 
 const avoidNotice = ContentId.parse(builder.idOf(ContentKind.Action, 'avoid-notice'));

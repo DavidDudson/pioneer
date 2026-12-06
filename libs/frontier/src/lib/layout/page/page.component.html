@@ -1,9 +1,8 @@
-<fr-box width="page" padding="lg" gutter>
+<fr-box paddingBlock="lg" paddingInline="gutter" [width]="width()">
   <fr-stack gap="xl">
     <ng-content select="fr-page-header" />
     <fr-stack horizontalFrom="lg" gap="xl">
       <ng-content select="fr-page-body" />
-      <ng-content select="fr-page-aside" />
       <ng-content select="fr-drawer" />
     </fr-stack>
   </fr-stack>

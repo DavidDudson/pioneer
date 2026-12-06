@@ -24,18 +24,19 @@ function toCampaignVariantRule(row: CampaignVariantRuleRow): CampaignVariantRule
 }
 
 export class DrizzleCampaignVariantRepository extends CampaignVariantRepository {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async listForCampaign(campaignId: CampaignId): Promise<readonly CampaignVariantRule[]> {
+  public override async listForCampaign(campaignId: CampaignId): Promise<ReadonlyArray<CampaignVariantRule>> {
     const rows = await this.#db
       .select()
       .from(campaignVariantRules)
       .where(eq(campaignVariantRules.campaignId, campaignId));
+
     // Sorted here so no query needs an index for it; a campaign enables few variant rules.
     return rows
       .map((row) => toCampaignVariantRule(row))

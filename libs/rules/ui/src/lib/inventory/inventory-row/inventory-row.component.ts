@@ -3,14 +3,19 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import type { TemplateRef } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { List, ListItem, LocaleFormat, Stack, Text, Tone } from '@pioneer/frontier';
+import { BulkWeight } from '@pioneer/rules/sdk';
 import type { Bulk } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import { EntryHover } from '../../entry-preview/entry-hover.component';
+import { ContentPreview } from '../../entry-preview/content-preview.component';
 import { InventoryBreaks } from '../inventory-breaks/inventory-breaks.component';
 import type { InventoryLine } from '../inventory-line';
-import { BULK_WEIGHT_MESSAGES, InventoryMessage } from '../inventory-messages';
+import { InventoryLoad } from '../inventory-load/inventory-load.component';
+import { BULK_WEIGHT_MESSAGES, InventoryMessage, RESIZED_MESSAGES } from '../inventory-messages';
+import { InventoryNote } from '../inventory-note/inventory-note.component';
+import type { LineNote } from '../inventory-note/inventory-note.component';
+import { RuneBadges } from '../rune-badge/rune-badges.component';
 import { injectRunedName } from '../rune-name';
 
 /** What the caller shows beside each line: the line's edits. */
@@ -34,7 +39,7 @@ interface ShownLine {
   readonly quantity: string;
   readonly bulk: ShownBulk | undefined;
   /** How it is carried, when that says more than its group: the hands it is held in, and whether it is invested. */
-  readonly notes: readonly MessageDescriptor[];
+  readonly notes: ReadonlyArray<LineNote>;
 }
 
 /**
@@ -43,7 +48,19 @@ interface ShownLine {
  */
 @Component({
   selector: 'pio-inventory-row',
-  imports: [EntryHover, InventoryBreaks, List, ListItem, NgTemplateOutlet, Stack, Text, TranslocoPipe],
+  imports: [
+    ContentPreview,
+    InventoryBreaks,
+    InventoryLoad,
+    InventoryNote,
+    List,
+    ListItem,
+    NgTemplateOutlet,
+    RuneBadges,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './inventory-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -56,8 +73,23 @@ export class InventoryRow {
   readonly #runedName = injectRunedName();
   protected readonly Message = InventoryMessage;
   protected readonly shown = computed((): ShownLine => {
-    const { name, contentName, runes, quantity, bulk, bulkPer, hands, invested } = this.line();
+    const {
+      name,
+      contentName,
+      runes,
+      quantity,
+      bulk,
+      bulkPer,
+      hands,
+      invested,
+      melded,
+      resizedTo,
+      keyItem,
+      keyItemLink,
+    } = this.line();
+
     const named = this.#runedName();
+
     return {
       name: name === undefined || contentName !== undefined ? name : named(name, runes),
       nameTone: name === undefined ? Tone.Subtle : Tone.Default,
@@ -65,17 +97,21 @@ export class InventoryRow {
       quantity: this.#format.number(quantity),
       bulk: bulk === undefined ? undefined : this.#bulk(bulk, bulkPer),
       notes: [
-        ...(hands === undefined ? [] : [message(InventoryMessage.Hands, { count: hands })]),
-        ...(invested ? [message(InventoryMessage.Invested)] : []),
+        ...(hands === undefined ? [] : [{ message: message(InventoryMessage.Hands, { count: hands }) }]),
+        ...(invested ? [{ message: message(InventoryMessage.Invested) }] : []),
+        ...(melded === true ? [{ message: message(InventoryMessage.Melded) }] : []),
+        ...(resizedTo === undefined ? [] : [{ message: message(RESIZED_MESSAGES[resizedTo]) }]),
+        ...(keyItem ? [{ message: message(InventoryMessage.KeyItem), link: keyItemLink }] : []),
       ],
     };
   });
 
   #bulk(bulk: Bulk, per: number | undefined): ShownBulk {
     const value =
-      typeof bulk === 'number'
-        ? message(InventoryMessage.BulkCount, { count: this.#format.number(bulk) })
-        : message(BULK_WEIGHT_MESSAGES[bulk]);
+      bulk === BulkWeight.Negligible || bulk === BulkWeight.Light
+        ? message(BULK_WEIGHT_MESSAGES[bulk])
+        : message(InventoryMessage.BulkCount, { count: this.#format.number(bulk) });
+
     return per === undefined
       ? { key: InventoryMessage.Bulk, value, per: undefined }
       : { key: InventoryMessage.BulkPer, value, per: this.#format.number(per) };

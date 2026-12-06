@@ -3,24 +3,29 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { Size } from '../../tokens';
 import { Avatar } from './avatar.component';
 
 const PORTRAIT = 'https://example.test/seelah.webp';
 
-async function render(inputs: Readonly<Record<string, unknown>>): Promise<ComponentFixture<Avatar>> {
+async function render(inputs: ComponentInputs<Avatar>): Promise<ComponentFixture<Avatar>> {
   TestBed.configureTestingModule({
     imports: [TranslocoTestingModule.forRoot({ langs: { en: {} }, translocoConfig: { defaultLang: 'en' } })],
   });
   const fixture = TestBed.createComponent(Avatar);
+
   for (const [name, value] of Object.entries({ name: 'Seelah of the Dawn', ...inputs })) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+
   return fixture;
 }
 
 function host(fixture: ComponentFixture<Avatar>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
@@ -31,6 +36,13 @@ describe(Avatar, () => {
     expect(img?.getAttribute('src')).toBe(PORTRAIT);
     expect(img?.alt).toBe('Seelah of the Dawn');
     expect(host(fixture).querySelector('[role="img"]')).toBeNull();
+  });
+
+  it('shows the given text instead of the initials, still named for the person', async () => {
+    const fixture = await render({ text: 'GM' });
+    const circle = host(fixture).querySelector('[role="img"]');
+    expect(circle?.textContent.trim()).toBe('GM');
+    expect(circle?.getAttribute('aria-label')).toBe('Seelah of the Dawn');
   });
 
   it('shows initials, named for the person, without a picture', async () => {

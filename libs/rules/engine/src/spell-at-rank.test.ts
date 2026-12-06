@@ -1,13 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
 import { SpellData, SpellRank } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { spellAtRank } from './spell-at-rank';
 import type { SpellAtRank, SpellCast } from './spell-at-rank';
 
 const TIME = { type: 'actions', cost: 'two' };
 
-function spell(fields: object): SpellData {
+function spell(fields: JsonObject): SpellData {
   return SpellData.parse({ rank: 1, time: TIME, traditions: ['arcane'], damage: [], ...fields });
 }
 
@@ -19,12 +20,12 @@ const FIREBALL = {
 };
 
 /** `data` cast at `rank`. */
-function castAt(data: object, rank: number): SpellAtRank {
+function castAt(data: JsonObject, rank: number): SpellAtRank {
   return spellAtRank(spell(data), SpellRank.parse(rank));
 }
 
 /** The damage formulas of `data` cast at `rank`, as text. */
-function formulasAt(data: object, rank: number): string[] {
+function formulasAt(data: JsonObject, rank: number): Array<string> {
   return castAt(data, rank).damage.map(({ formula }) => String(formula));
 }
 
@@ -54,6 +55,19 @@ describe('spellAtRank', () => {
     expect(formulasAt(wide, 5)).toEqual(['8d6']);
   });
 
+  test('counts every digit of a die size, so d10 and d12 dice still add up', () => {
+    const tens = {
+      ...FIREBALL,
+      damage: [{ key: '0', formula: '2d10', damageType: 'fire', kinds: ['damage'] }],
+      heightening: { type: 'interval', interval: 1, damage: [{ key: '0', formula: '1d10' }] },
+    };
+
+    const mixed = { ...tens, heightening: { ...tens.heightening, damage: [{ key: '0', formula: '1d12' }] } };
+
+    expect(formulasAt(tens, 4)).toEqual(['3d10']);
+    expect(formulasAt(mixed, 4)).toEqual(['2d10 + 1d12']);
+  });
+
   test('a step that is not the base die is added as a term', () => {
     const mixed = { ...FIREBALL, heightening: { ...FIREBALL.heightening, damage: [{ key: '0', formula: '1d4' }] } };
 
@@ -66,6 +80,7 @@ describe('spellAtRank', () => {
       damage: [{ key: '0', formula: '1d4+1', damageType: 'force', kinds: ['damage'] }],
       heightening: { type: 'interval', interval: 2, damage: [{ key: '0', formula: '1d4+1' }] },
     };
+
     const attr = { ...FIREBALL, damage: [{ key: '0', formula: '2d6 + @spellcasting.attr', kinds: ['damage'] }] };
 
     expect(formulasAt(flat, 7)).toEqual(['3d4+3']);

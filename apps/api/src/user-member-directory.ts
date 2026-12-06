@@ -10,21 +10,23 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
  * neither context may import the other.
  */
 export class UserMemberDirectory extends MemberDirectory {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
-  public override async displayNames(userIds: readonly UserId[]): Promise<ReadonlyMap<UserId, MemberName>> {
+  public override async displayNames(userIds: ReadonlyArray<UserId>): Promise<ReadonlyMap<UserId, MemberName>> {
     if (userIds.length === 0) {
       return new Map();
     }
+
     const rows = await this.#db
       .select({ id: users.id, displayName: users.displayName })
       .from(users)
       .where(inArray(users.id, [...userIds]));
+
     return new Map(rows.map((row) => [row.id, MemberName.parse(row.displayName)]));
   }
 }

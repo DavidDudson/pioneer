@@ -7,6 +7,7 @@ import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
 import { campaignRoutes } from '../../campaign.routes';
+import type { JsonObject } from '../../testing/json-fixture';
 import { provideServerStateTesting } from '../../testing/provide-server-state-testing';
 
 const id = '6b1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e6f';
@@ -18,6 +19,7 @@ const gmMember = {
   role: 'gm',
   joinedAt: '2026-10-10T10:00:00.000Z',
 };
+
 const campaign = {
   id,
   version: 1,
@@ -28,8 +30,9 @@ const campaign = {
 };
 
 /** The four limits at the core rules' numbers, with `invested` set to `value` when it is not the core number. */
-function limits(manageable: boolean, invested: number, source = invested === 10 ? 'core' : 'campaign'): object {
+function limits(manageable: boolean, invested: number, source = invested === 10 ? 'core' : 'campaign'): JsonObject {
   const base = { custom: false, source: 'core' };
+
   return {
     manageable,
     limits: [
@@ -45,16 +48,17 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
 /** Every button whose text starts with `label`, in document order. */
-function buttons(root: HTMLElement, label: string): HTMLButtonElement[] {
+function buttons(root: HTMLElement, label: string): Array<HTMLButtonElement> {
   return [...root.querySelectorAll('button')].filter((candidate) => candidate.textContent.trim().startsWith(label));
 }
 
 /** Opens the campaign home as its GM or as a player, answering its loads with `rules`. */
-async function open(rules: object, gm: boolean): Promise<HTMLElement> {
+async function open(rules: JsonObject, gm: boolean): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'campaigns', children: campaignRoutes }], withComponentInputBinding()),
@@ -77,15 +81,18 @@ async function open(rules: object, gm: boolean): Promise<HTMLElement> {
     expect(root.textContent).toContain('Table limits');
     expect(root.textContent).toContain('Items invested');
   });
+
   return root;
 }
 
 describe('CampaignRuleLimitsPanel', () => {
   it('lists the four limits with the core rules’ number beside each', async () => {
     const root = await open(limits(true, 10), true);
+
     for (const name of ['Items invested', 'Hands to hold things in', 'Property runes per potency rune grade']) {
       expect(root.textContent).toContain(name);
     }
+
     expect(root.textContent).toContain('Core rules: 500');
     expect(root.textContent).toContain('From the core rules');
     expect(buttons(root, 'Reset')).toHaveLength(0);

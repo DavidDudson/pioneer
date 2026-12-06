@@ -11,6 +11,7 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
 import type { ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import type { JsonValue } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
@@ -44,23 +45,29 @@ interface Server {
 function serverOver(repository: InMemoryCharacterRepository, pack = 'player-core'): Server {
   const auth = new FakeAuthenticator();
   const characters = new CharacterService(repository, contentOf(pack), clock);
+
   const files = new PioneerFileService({
     repository,
     content: contentOf(pack),
     clock,
     homebrew: new InMemoryEmbeddedHomebrew(),
   });
+
   const app = new Elysia()
     .use(problemHandler)
     .use(characterRoutes(characters, auth))
     .use(pioneerFileRoutes(files, auth));
+
   return { characters, files, app };
 }
 
-function request(path: string, body: unknown, as?: UserId): Request {
+function request(path: string, body: JsonValue, as?: UserId): Request {
+  const headers = new Headers(as === undefined ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
   return new Request(`http://localhost${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', ...(as === undefined ? {} : actingAs(as)) },
+    headers,
     body: JSON.stringify(body),
   });
 }
@@ -69,6 +76,7 @@ function request(path: string, body: unknown, as?: UserId): Request {
 async function exportedKyra(): Promise<PioneerCharacterFile> {
   const { characters, files } = serverOver(new InMemoryCharacterRepository());
   const { id } = await characters.create(amiri, { name: kyra, ancestry: humanAncestryId });
+
   return files.export(amiri, id);
 }
 
@@ -90,6 +98,7 @@ describe('POST /characters/import/pioneer', () => {
     const response = await serverOver(new InMemoryCharacterRepository()).app.handle(
       request('/characters/import/pioneer', await exportedKyra()),
     );
+
     expect(response.status).toBe(401);
   });
 
@@ -99,6 +108,7 @@ describe('POST /characters/import/pioneer', () => {
 
     const response = await app.handle(request('/characters/import/pioneer', file, ezren));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.issues?.[0]?.message.key).toBe('character.import.pioneer.problem.newerFormat');
     expect(await characters.list(ezren, everything)).toStrictEqual([]);
@@ -108,7 +118,9 @@ describe('POST /characters/import/pioneer', () => {
     const response = await serverOver(new InMemoryCharacterRepository()).app.handle(
       request('/characters/import/pioneer', { hello: 'world' }, ezren),
     );
+
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.issues?.[0]?.message.key).toBe('character.import.pioneer.problem.malformed');
   });

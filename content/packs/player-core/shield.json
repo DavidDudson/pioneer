@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 274,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=17"
       }
     ],
     "description": [
@@ -107,7 +109,8 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2827"
       }
     ],
     "description": [
@@ -216,7 +219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 274,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=19"
       }
     ],
     "description": [
@@ -304,7 +309,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 274,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=20"
       }
     ],
     "description": [
@@ -401,7 +408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 274,
+        "aon": "https://2e.aonprd.com/Shields.aspx?ID=18"
       }
     ],
     "description": [

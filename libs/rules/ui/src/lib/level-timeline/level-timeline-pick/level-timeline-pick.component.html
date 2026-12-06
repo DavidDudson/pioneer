@@ -3,29 +3,24 @@
 @switch (current.kind) {
   @case (Kind.Skill) {
     <fr-inline-field [label]="label" [edit]="current.field">
-      <pio-skill-picker
+      <pio-table-picker
         frInlineEditor
-        [ariaLabel]="label"
+        [properties]="skillProperties"
+        [columns]="skillColumns"
+        [typedRow]="loreRow(current.rows)"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }
   @case (Kind.Boost) {
     <fr-inline-field [label]="label" [edit]="current.field">
-      <pio-attribute-picker
+      <pio-table-picker
         frInlineEditor
-        [ariaLabel]="label"
+        [properties]="attributeProperties"
+        [columns]="attributeColumns"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }
@@ -36,15 +31,12 @@
       [edit]="current.field"
       [notice]="reason === undefined ? undefined : (reason.key | transloco: reason.params)"
     >
-      <pio-feat-picker
+      <pio-table-picker
         frInlineEditor
-        [ariaLabel]="label"
+        [properties]="featProperties"
+        [columns]="featColumns"
         [placeholder]="Message.Search | transloco"
         [rows]="current.rows()"
-        [value]="current.field.draft()"
-        (valueChange)="current.field.change($event)"
-        (committed)="current.field.flushSoon()"
-        (cancelled)="current.field.cancel()"
       />
     </fr-inline-field>
   }

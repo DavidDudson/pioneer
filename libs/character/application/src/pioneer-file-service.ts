@@ -10,6 +10,7 @@ import {
 import type {
   HomebrewPackPlan,
   PioneerCharacterFile,
+  PioneerFileJson,
   PioneerImportPreview,
   ReferenceNamer,
 } from '@pioneer/interop/pioneer';
@@ -37,6 +38,7 @@ export interface PioneerFileDeps {
 function namerFor(content: ContentRegistry, file: PioneerCharacterFile): ReferenceNamer {
   const loaded = registryNamer(content);
   const carried = embeddedNamer(file.homebrew ?? []);
+
   return (id) => loaded(id) ?? carried(id);
 }
 
@@ -58,15 +60,19 @@ export class PioneerFileService {
    */
   public async export(actor: UserId, id: CharacterId): Promise<PioneerCharacterFile> {
     const character = await this.#deps.repository.findById(id);
+
     if (character === undefined || !mayAccessCharacter(actor, character)) {
       throw new NotFoundError('Character', id);
     }
+
     const content = contentOfCharacter(this.#deps.content, character);
     const loaded = registryNamer(await content.registry());
     const firstTry = exportPioneerCharacter(character.document, loaded);
+
     const exported = firstTry.ok
       ? firstTry
       : exportPioneerCharacter(character.document, loaded, await this.#deps.homebrew.holding(actor, firstTry.unnamed));
+
     if (!exported.ok) {
       throw new ValidationError([
         {
@@ -75,6 +81,7 @@ export class PioneerFileService {
         },
       ]);
     }
+
     return exported.file;
   }
 
@@ -83,10 +90,11 @@ export class PioneerFileService {
    * homebrew entry, and the content the file names that neither a loaded pack nor the file has. Refused when the file
    * can't be read.
    */
-  public async preview(actor: UserId, raw: unknown): Promise<PioneerImportPreview> {
+  public async preview(actor: UserId, raw: PioneerFileJson): Promise<PioneerImportPreview> {
     const { file, document } = readPioneerFile(raw, actor);
     const content = await this.#deps.content.registry();
     const plans = await this.#plans(actor, file);
+
     return {
       name: document.name,
       level: document.level,
@@ -101,21 +109,24 @@ export class PioneerFileService {
    * reused when identical, and never written over. The file is read again here, never taken from the client's
    * preview. Refused, with nothing saved, when it can't be read.
    */
-  public async import(actor: UserId, raw: unknown): Promise<Character> {
+  public async import(actor: UserId, raw: PioneerFileJson): Promise<Character> {
     const { file, document } = readPioneerFile(raw, actor);
     await this.#deps.homebrew.apply(actor, await this.#plans(actor, file));
     const now = this.#deps.clock.now();
     const character = new Character({ document, version: FIRST_VERSION, createdAt: now, updatedAt: now });
+
     return this.#deps.repository.insert(character, { actor, command: CharacterCommand.ImportPioneer });
   }
 
   /** What importing `file`'s embedded homebrew does, given the packs this server has. */
-  async #plans(actor: UserId, file: PioneerCharacterFile): Promise<HomebrewPackPlan[]> {
+  async #plans(actor: UserId, file: PioneerCharacterFile): Promise<Array<HomebrewPackPlan>> {
     const embedded = file.homebrew ?? [];
+
     const existing = await this.#deps.homebrew.existing(
       actor,
       embedded.map(({ pack }) => pack.id),
     );
+
     return planHomebrewImport(embedded, existing);
   }
 }

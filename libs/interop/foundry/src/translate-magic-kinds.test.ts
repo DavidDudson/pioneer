@@ -8,7 +8,6 @@ import { contentEntry, FOUNDRY_NULL, gapsOf } from './testing/kind-fixtures';
 import {
   BLESS_EFFECT,
   COMMAND,
-  CONSECRATE,
   effectOfNoTime,
   FIREBALL,
   HEAL,
@@ -80,6 +79,7 @@ describe('translateKindData: spells', () => {
       area: { type: 'hexagon', value: 5, details: 'hexes with plants' },
       overlays: { a1: { overlayType: 'override', system: { traits: { value: ['concentrate'] } } } },
     });
+
     const result = translate([odd]);
 
     expect(dataIn(result, 'odd')).toEqual({
@@ -103,16 +103,19 @@ describe('translateKindData: spells', () => {
       time: { value: '3' },
       area: { type: 'burst', value: 20, details: 'all squares in a 20-foot-radius burst that contain plants' },
     });
+
     const storm = spell('sToRm00000000001', 'Storm', {
       level: { value: 4 },
       time: { value: '2' },
       area: { type: 'burst', value: 20, details: '20-foot-radius burst' },
     });
+
     const flame = spell('fLaMe00000000001', 'Flame', {
       level: { value: 2 },
       time: { value: '2' },
       area: { type: 'square', value: 5, details: '' },
     });
+
     const result = translate([flora, storm, flame]);
     const narrowed = 'all squares in a 20-foot-radius burst that contain plants';
 
@@ -132,11 +135,28 @@ describe('translateKindData: spells', () => {
 
   test('a casting time that does not map leaves the spell without data', () => {
     const result = translate([
-      spell('tImE000000000001', 'Timeless', { level: { value: 1 }, time: { value: '2 to 2 rounds' } }),
+      spell('tImE000000000001', 'Timeless', { level: { value: 1 }, time: { value: 'varies' } }),
     ]);
 
     expect(dataIn(result, 'timeless')).toBeUndefined();
     expect(gapKeys(result)).toEqual(['unmapped-value time.value']);
+  });
+
+  test('a casting time of actions or rounds maps to a choice', () => {
+    const result = translate([
+      spell('eItHeR0000000001', 'Either', { level: { value: 1 }, time: { value: '2 to 2 rounds' } }),
+    ]);
+
+    expect(dataIn(result, 'either')).toMatchObject({
+      time: {
+        type: 'either',
+        options: [
+          { type: 'actions', cost: 'two' },
+          { type: 'time', count: 2, unit: 'round' },
+        ],
+      },
+    });
+    expect(gapKeys(result)).toEqual([]);
   });
 
   test('a passive defence is `against` it; a save DC is its save selector', () => {
@@ -145,6 +165,7 @@ describe('translateKindData: spells', () => {
       time: { value: '2' },
       defense: { passive: { statistic: 'ac' }, save: FOUNDRY_NULL },
     });
+
     const dc = spell('dC00000000000001', 'Dc', {
       level: { value: 1 },
       time: { value: '2' },
@@ -162,6 +183,7 @@ describe('translateKindData: spells', () => {
       requirements: 'You have a free hand.',
       cost: { value: 'a @UUID[Compendium.pf2e.equipment-srd.Item.Diamond]' },
     });
+
     const result = translate([costly]);
 
     expect(dataIn(result, 'costly')).toMatchObject({
@@ -229,23 +251,6 @@ describe('translateKindData: rituals', () => {
 
   test("a Lore a ritual checks gets its statistic, as a background's does", () => {
     expect(translation.vocabulary.map(({ envelope }) => envelope.id)).toContain(coreRulesId('statistic:legal-lore'));
-  });
-
-  test('checks that do not map are reported and leave the ritual without data', () => {
-    const vague = {
-      ...CONSECRATE,
-      system: {
-        ...CONSECRATE.system,
-        ritual: {
-          primary: { check: 'Religion (expert)' },
-          secondary: { casters: 1, checks: 'Religion (you must be a demon)' },
-        },
-      },
-    };
-    const result = translate([vague]);
-
-    expect(dataIn(result, 'consecrate')).toBeUndefined();
-    expect(gapKeys(result)).toEqual(['unmapped-value ritual.secondary.checks']);
   });
 });
 

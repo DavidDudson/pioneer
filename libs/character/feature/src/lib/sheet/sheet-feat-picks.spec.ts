@@ -1,32 +1,35 @@
 import { signal } from '@angular/core';
+import type { Signal, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PrerequisiteStatus } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import { PackId, packContentsFromFiles } from '@pioneer/rules/sdk';
-import type { ContentRegistry, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { FacetId, packContentsFromFiles, PackId, RangeBound, SelectionKind } from '@pioneer/rules/sdk';
+import type { ContentRegistry, PackContents, PackContentsLoader, QueryParams } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { classFeatSlotKey } from '../testing/class-feat-slots';
+import type { JsonObject } from '../testing/json-fixture';
 import {
   PREBUILD_TIMEOUT,
   prebuildServerStateTesting,
   provideServerStateTesting,
 } from '../testing/provide-server-state-testing';
 import { cutTo } from '../testing/test-packs';
-import { featFieldsOf, plannedFeatFieldsOf } from './sheet-feat-picks';
-import type { FeatPickSources } from './sheet-feat-picks';
+import { plannedFeatFieldsOf } from './sheet-feat-picks';
+import type { FeatField, FeatPickSources } from './sheet-feat-picks';
 import { FEAT_CONTENT_KINDS, sheetFeats } from './sheet-feats';
 import type { SheetFeats } from './sheet-feats';
 
 const FIGHTER = ['fighter'];
 const FEAT_PACKS = cutTo(FEAT_CONTENT_KINDS);
-const FIGHTER_FEAT_1 = `${playerCoreClassId('fighter')}:27`;
+const FIGHTER_FEAT_1 = await classFeatSlotKey('fighter', 1);
 
-const prerequisites = (text: string): object[] => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
+const prerequisites = (text: string): Array<JsonObject> => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
 
-function keysOf(read: readonly { readonly key: string }[] | undefined): readonly string[] {
+function keysOf(read: ReadonlyArray<{ readonly key: string }> | undefined): ReadonlyArray<string> {
   return (read ?? []).map((each) => each.key);
 }
 
@@ -54,8 +57,8 @@ const GATED_FEATS: PackContentsLoader = {
 };
 
 /** The fighter's 2nd- and 4th-level class feat slots: the class and the rule index of each `ChoiceSet`. */
-const FIGHTER_FEAT_2 = `${playerCoreClassId('fighter')}:29`;
-const FIGHTER_FEAT_4 = `${playerCoreClassId('fighter')}:31`;
+const FIGHTER_FEAT_2 = await classFeatSlotKey('fighter', 2);
+const FIGHTER_FEAT_4 = await classFeatSlotKey('fighter', 4);
 
 /** A fighter at `level`. */
 function fighterAt(level: number): Character {
@@ -64,6 +67,7 @@ function fighterAt(level: number): Character {
 
 async function gatedRegistry(): Promise<ContentRegistry> {
   TestBed.configureTestingModule({ providers: provideServerStateTesting([], [...FEAT_PACKS, GATED_FEATS]) });
+
   return TestBed.inject(ContentLoader).registry(FEAT_CONTENT_KINDS);
 }
 
@@ -78,17 +82,13 @@ describe(sheetFeats, () => {
     await prebuildServerStateTesting([], [...FEAT_PACKS, GATED_FEATS]);
   }, PREBUILD_TIMEOUT);
 
-  it('reads the slots above the character’s level as the plan, and the rest as its feats', async () => {
+  it('reads every slot as the plan, whatever the character’s level', async () => {
     const registry = await gatedRegistry();
 
     const atOne = sheetFeats(registry, fighterAt(1), []);
-    const atTwo = sheetFeats(registry, fighterAt(2), []);
 
-    expect(atOne.slots.map((slot) => slot.key)).toContain(FIGHTER_FEAT_1);
+    expect(atOne.planned.map((slot) => slot.key)).toContain(FIGHTER_FEAT_1);
     expect(atOne.planned.map((slot) => slot.key)).toContain(FIGHTER_FEAT_2);
-    expect(atOne.slots.map((slot) => slot.key)).not.toContain(FIGHTER_FEAT_2);
-    expect(atTwo.slots.map((slot) => slot.key)).toContain(FIGHTER_FEAT_2);
-    expect(atTwo.planned.map((slot) => slot.key)).not.toContain(FIGHTER_FEAT_2);
   });
 
   it('holds a feat back in a planned slot below the level it needs, and offers it from that level', async () => {
@@ -106,9 +106,10 @@ describe('feat pickers across a level change', () => {
     await prebuildServerStateTesting([], [...FEAT_PACKS, GATED_FEATS]);
   }, PREBUILD_TIMEOUT);
 
-  it('moves a slot from the planned pickers to the feats once the level reaches it', async () => {
+  it('keeps a slot in the planned pickers across a level change', async () => {
     const registry = await gatedRegistry();
     const character = signal<Character | undefined>(fighterAt(1));
+
     const sources: FeatPickSources = {
       registry: signal(registry),
       character,
@@ -116,21 +117,106 @@ describe('feat pickers across a level change', () => {
       select: async () => undefined,
       clear: async () => undefined,
       translate: (key) => key,
-      showGrantOnly: signal(false),
       messages: signal(undefined),
     };
-    const { fields, planned } = TestBed.runInInjectionContext(() => ({
-      fields: featFieldsOf(sources),
-      planned: plannedFeatFieldsOf(sources),
-    }));
 
-    expect(keysOf(fields()?.fields)).toContain(FIGHTER_FEAT_1);
+    const planned = TestBed.runInInjectionContext(() => plannedFeatFieldsOf(sources));
+
+    expect(keysOf(planned())).toContain(FIGHTER_FEAT_1);
     expect(keysOf(planned())).toContain(FIGHTER_FEAT_2);
 
     character.set(fighterAt(2));
 
-    expect(keysOf(fields()?.fields)).toContain(FIGHTER_FEAT_2);
-    expect(keysOf(planned())).not.toContain(FIGHTER_FEAT_2);
+    expect(keysOf(planned())).toContain(FIGHTER_FEAT_2);
     expect(keysOf(planned())).toContain(FIGHTER_FEAT_4);
+  });
+});
+
+interface Filtered {
+  readonly fields: Signal<ReadonlyArray<FeatField>>;
+  readonly params: WritableSignal<QueryParams>;
+  readonly writes: Array<Record<string, string | undefined>>;
+}
+
+/** A fighter at 4th level whose pickers filter, with the URL's params and what was written to them. */
+async function filtered(params: QueryParams = {}): Promise<Filtered> {
+  const registry = await gatedRegistry();
+  const url = signal<QueryParams>(params);
+  const writes: Array<Record<string, string | undefined>> = [];
+
+  const sources: FeatPickSources = {
+    registry: signal(registry),
+    character: signal<Character | undefined>(fighterAt(4)),
+    slots: signal([]),
+    select: async () => undefined,
+    clear: async () => undefined,
+    translate: (key) => key,
+    messages: signal(undefined),
+    filters: {
+      params: url,
+      write: async (changes) => {
+        writes.push({ ...changes });
+        url.update((now) => {
+          const named = new Set(Object.keys(changes));
+          const kept = Object.entries(now).filter(([name]) => !named.has(name));
+          const set = Object.entries(changes).filter((change) => change[1] !== undefined);
+
+          return Object.fromEntries([...kept, ...set]);
+        });
+        await Promise.resolve();
+      },
+    },
+  };
+
+  return { fields: TestBed.runInInjectionContext(() => plannedFeatFieldsOf(sources)), params: url, writes };
+}
+
+const fieldAt = (read: Filtered, key: string): FeatField | undefined =>
+  read.fields().find((field) => field.key === key);
+
+const namesAt = (read: Filtered, key: string): ReadonlyArray<string> =>
+  (fieldAt(read, key)?.rows() ?? []).map((row) => row.name);
+
+describe('feat picker filters', () => {
+  beforeAll(async () => {
+    await prebuildServerStateTesting([], [...FEAT_PACKS, GATED_FEATS]);
+  }, PREBUILD_TIMEOUT);
+
+  it('opens on Available to you: a feat the character does not meet at the slot is left out, then offered from its level', async () => {
+    const read = await filtered();
+
+    expect(namesAt(read, FIGHTER_FEAT_2)).not.toContain('Veteran-stance');
+    expect(namesAt(read, FIGHTER_FEAT_4)).toContain('Veteran-stance');
+    expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(true);
+  });
+
+  it('shows every feat the slot offers once everything is asked for, and puts that in the slot’s param', async () => {
+    const read = await filtered();
+
+    await fieldAt(read, FIGHTER_FEAT_2)?.filter?.showEverything(true);
+
+    expect(namesAt(read, FIGHTER_FEAT_2)).toContain('Veteran-stance');
+    expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(false);
+    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_2}`]: 'all' });
+    expect(read.params()).toMatchObject({ [`f.${FIGHTER_FEAT_2}`]: 'all' });
+  });
+
+  it('takes the filters in the URL for the preset, for its own slot alone', async () => {
+    const read = await filtered({ [`f.${FIGHTER_FEAT_2}`]: 'level:..1' });
+
+    expect(fieldAt(read, FIGHTER_FEAT_2)?.filter?.preset()).toBe(false);
+    expect(namesAt(read, FIGHTER_FEAT_2)).toContain('Veteran-stance');
+    expect(fieldAt(read, FIGHTER_FEAT_4)?.filter?.preset()).toBe(true);
+  });
+
+  it('writes a changed filter under the slot', async () => {
+    const read = await filtered();
+    const filter = fieldAt(read, FIGHTER_FEAT_4)?.filter;
+
+    await filter?.apply(
+      new Map([[FacetId.parse('level'), { kind: SelectionKind.Range, min: undefined, max: RangeBound.parse(1) }]]),
+    );
+
+    expect(read.writes.at(-1)).toMatchObject({ [`f.${FIGHTER_FEAT_4}`]: 'level:..1' });
   });
 });

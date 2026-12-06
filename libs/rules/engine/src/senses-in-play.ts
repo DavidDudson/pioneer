@@ -14,7 +14,9 @@ export interface SenseInPlay {
   /** Absent when the sense reaches as far as the character can perceive. */
   readonly range?: Feet;
   /** Every ancestry vision and `Sense` element that gives it with this acuity and range, in the order found. */
-  readonly origins: readonly Origin[];
+  readonly origins: ReadonlyArray<Origin>;
+  /** Set when a battle form gives the sense: the sheet marks it as from the form. */
+  readonly fromForm?: true;
 }
 
 /** The vision an ancestry's data gives (darkvision, low-light vision): precise, with no range. */
@@ -30,15 +32,17 @@ interface SenseGrant {
   readonly acuity: SenseAcuity;
   readonly range: Feet | undefined;
   readonly origin: Origin;
+  readonly fromForm?: true;
 }
 
-const ACUITY_ORDER: readonly SenseAcuity[] = [SenseAcuity.Vague, SenseAcuity.Imprecise, SenseAcuity.Precise];
+const ACUITY_ORDER: ReadonlyArray<SenseAcuity> = [SenseAcuity.Vague, SenseAcuity.Imprecise, SenseAcuity.Precise];
 
 /** Whether `left` reaches at least as far as `right`, where no range is unlimited. */
 function reachesAsFar(left: Feet | undefined, right: Feet | undefined): boolean {
   if (left === undefined) {
     return true;
   }
+
   return right !== undefined && left >= right;
 }
 
@@ -57,7 +61,7 @@ function sameReading(left: SenseGrant, right: SenseGrant): boolean {
 }
 
 /** Whether another grant of its sense covers `grant` and is better in acuity or range. */
-function isBeaten(grant: SenseGrant, grants: readonly SenseGrant[]): boolean {
+function isBeaten(grant: SenseGrant, grants: ReadonlyArray<SenseGrant>): boolean {
   return grants.some((other) => other.sense === grant.sense && !sameReading(other, grant) && covers(other, grant));
 }
 
@@ -66,31 +70,38 @@ function precedes(left: SenseInPlay, right: SenseInPlay): boolean {
   if (left.sense !== right.sense) {
     return left.sense < right.sense;
   }
+
   if (left.acuity !== right.acuity) {
     return asAcute(left.acuity, right.acuity);
   }
+
   return reachesAsFar(left.range, right.range);
 }
 
 /** The grants of `elements` whose predicate holds, after the ancestry's vision. */
-function grantsOf({ rules, facts }: ModifierInputs, vision: AncestryVision | undefined): SenseGrant[] {
+function grantsOf({ rules, facts }: ModifierInputs, vision: AncestryVision | undefined): Array<SenseGrant> {
   const form = battleFormInPlay({ rules, facts });
+
   if (form?.form.senses !== undefined) {
     return form.form.senses.map(({ sense, acuity = SenseAcuity.Precise, range }) => ({
       sense,
       acuity,
       range,
       origin: form.origin,
+      fromForm: true,
     }));
   }
-  const grants: SenseGrant[] =
+
+  const grants: Array<SenseGrant> =
     vision === undefined ? [] : [{ ...vision, acuity: SenseAcuity.Precise, range: undefined }];
+
   for (const { element, origin } of rules) {
     if (element.key === RuleElementKey.Sense && truthOf(element.predicate, facts) === Truth.True) {
       const { sense, acuity = SenseAcuity.Precise, range } = element;
       grants.push({ sense, acuity, range, origin });
     }
   }
+
   return grants;
 }
 
@@ -103,21 +114,26 @@ function grantsOf({ rules, facts }: ModifierInputs, vision: AncestryVision | und
  * alone remains; grants neither beats (imprecise scent 30 feet, vague scent unlimited) both remain. Grants that read
  * alike are one sense with each origin. In order of sense id, then the more acute and the farther first.
  */
-export function sensesInPlay(inputs: ModifierInputs, vision?: AncestryVision): readonly SenseInPlay[] {
+export function sensesInPlay(inputs: ModifierInputs, vision?: AncestryVision): ReadonlyArray<SenseInPlay> {
   const grants = grantsOf(inputs, vision);
-  const senses: SenseInPlay[] = [];
+  const senses: Array<SenseInPlay> = [];
+
   for (const grant of grants.filter((each) => !isBeaten(each, grants))) {
     const index = senses.findIndex(
       (held) => held.sense === grant.sense && held.acuity === grant.acuity && held.range === grant.range,
     );
+
     const held = senses[index];
+
     if (held === undefined) {
       const { origin, range, ...rest } = grant;
-      senses.push({ ...rest, ...(range === undefined ? {} : { range }), origins: [origin] });
+      const sense: SenseInPlay = { ...rest, origins: [origin] };
+      senses.push(range === undefined ? sense : { ...sense, range });
     } else {
       senses[index] = { ...held, origins: [...held.origins, grant.origin] };
     }
   }
+
   // Readings that match are merged above, so no two senses tie.
   return senses.toSorted((left, right) => (precedes(left, right) ? -1 : 1));
 }

@@ -21,23 +21,25 @@ function press(key: string, from: number, overrides: Partial<RovingKey> = {}): n
 }
 
 /** No move, or a move to a different, enabled item. */
-function landsElsewhereEnabled(to: number | undefined, from: number, enabled: readonly boolean[]): boolean {
+function landsElsewhereEnabled(to: number | undefined, from: number, enabled: ReadonlyArray<boolean>): boolean {
   return to === undefined || (to !== from && enabled[to] === true);
 }
 
 /** The items focus visits pressing Right from `from` in a wrapping row, sorted. */
-function stepAround(enabled: readonly boolean[], from: number): number[] {
+function stepAround(enabled: ReadonlyArray<boolean>, from: number): Array<number> {
   const visited = new Set<number>();
   let at: number | undefined = from;
+
   for (let presses = 0; presses < enabled.length && at !== undefined; presses += 1) {
     visited.add(at);
     at = press('ArrowRight', at, { enabled, wrap: true });
   }
+
   return [...visited].toSorted((left, right) => left - right);
 }
 
 /** Every enabled item, plus the starting one. */
-function enabledOrStart(enabled: readonly boolean[], from: number): number[] {
+function enabledOrStart(enabled: ReadonlyArray<boolean>, from: number): Array<number> {
   return enabled.flatMap((on, index) => (on || index === from ? [index] : []));
 }
 
@@ -145,7 +147,9 @@ describe(rovingTarget, () => {
     const groups = integer({ min: 1, max: 8 }).chain((count) =>
       tuple(array(boolean(), { minLength: count, maxLength: count }), integer({ min: 0, max: count - 1 })),
     );
+
     const keys = constantFrom('ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End');
+
     const setups = record({
       orientation: constantFrom(...Object.values(RovingOrientation)),
       wrap: boolean(),

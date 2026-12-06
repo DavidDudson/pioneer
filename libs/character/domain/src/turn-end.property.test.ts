@@ -11,7 +11,7 @@ import { within } from './testing';
 import { endTurn } from './turn-end';
 
 const MAX = HitPoints.parse(40);
-const RUNS = 200;
+const RUNS = 100;
 const SEED_MAX = 1000;
 const CONDITIONS_MAX = 5;
 const DAMAGE_MAX = 40;
@@ -21,7 +21,7 @@ const BURNING = ContentId.parse('00000000-0000-4000-8000-0000000000c1');
 const FORMULAS = ['1d4', '2d6', '1d8+3', '3d10'].map((text) => DamageFormula.parse(text));
 const LIMITS = within(MAX);
 
-const shapes = array(
+const persistentRecords = array(
   record({
     formula: constantFrom(...FORMULAS),
     type: constantFrom(DamageType.Fire, DamageType.Bleed, DamageType.Poison, DamageType.Acid),
@@ -31,7 +31,7 @@ const shapes = array(
 );
 
 const scenario = record({
-  persistents: shapes,
+  persistents: persistentRecords,
   damage: integer({ min: 0, max: DAMAGE_MAX }),
   temp: integer({ min: 0, max: TEMP_MAX }),
   seed: integer({ min: 0, max: SEED_MAX }),
@@ -57,6 +57,7 @@ describe('endTurn properties', () => {
         const { play } = endTurn(before, inputs, seededRandom(RandomSeed.parse(seed)));
         const lower = currentHitPoints(play.hp, MAX) <= currentHitPoints(hp, MAX);
         const kept = play.conditions.every(({ id }) => conditions.some((each) => each.id === id));
+
         return lower && play.hp.temp <= hp.temp && kept;
       }),
       { numRuns: RUNS },

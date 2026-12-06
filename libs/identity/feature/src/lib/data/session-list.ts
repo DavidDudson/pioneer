@@ -19,7 +19,7 @@ export class SessionList {
 
   public readonly list = injectQuery(() => ({
     queryKey: sessionListKey,
-    queryFn: async (): Promise<SessionSummary[]> =>
+    queryFn: async (): Promise<Array<SessionSummary>> =>
       this.#api.call(IdentityContract.sessions, { params: {}, body: undefined }),
     enabled: this.#session.user() !== undefined,
   }));
@@ -28,12 +28,15 @@ export class SessionList {
     await this.#api.call(IdentityContract.revokeSession, { params: { id: session.id }, body: undefined });
     // An in-flight refetch could otherwise bring the revoked row back.
     await this.#client.cancelQueries({ queryKey: sessionListKey });
+
     if (session.current) {
       this.#client.removeQueries({ queryKey: sessionListKey });
       await this.#session.signedOut();
+
       return;
     }
-    this.#client.setQueryData<SessionSummary[]>(sessionListKey, (sessions) =>
+
+    this.#client.setQueryData<Array<SessionSummary>>(sessionListKey, (sessions) =>
       sessions?.filter((each) => each.id !== session.id),
     );
   }

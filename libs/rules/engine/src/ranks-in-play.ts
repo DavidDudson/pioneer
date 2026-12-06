@@ -5,7 +5,7 @@ import type { RuleElement } from '@pioneer/rules/sdk';
 import type { ModifierInputs } from './rule-in-play';
 import { truthOf } from './rule-value';
 
-const RANK_ORDER: readonly Proficiency[] = Object.values(Proficiency);
+const RANK_ORDER: ReadonlyArray<Proficiency> = Object.values(Proficiency);
 
 function higher(left: Proficiency | undefined, right: Proficiency): Proficiency {
   return left === undefined || RANK_ORDER.indexOf(right) > RANK_ORDER.indexOf(left) ? right : left;
@@ -27,14 +27,19 @@ interface Raise {
 function raiseOf(element: RuleElement): Raise | undefined {
   if (element.key === RuleElementKey.Proficiency) {
     // A selector still waiting on its pick raises nothing (ADR-0053); `resolvedRules` replaces the ones with a pick.
-    if (typeof element.selector !== 'string') {
+    const selector = Selector.safeParse(element.selector);
+
+    if (!selector.success) {
       return undefined;
     }
-    return { selector: element.selector, rank: element.rank };
+
+    return { selector: selector.data, rank: element.rank };
   }
+
   if (element.key === RuleElementKey.SpellcastingEntry) {
     return { selector: SPELLCASTING, rank: Proficiency.Trained };
   }
+
   return undefined;
 }
 
@@ -46,11 +51,14 @@ function raiseOf(element: RuleElement): Raise | undefined {
  */
 export function ranksInPlay({ rules, facts }: ModifierInputs): ReadonlyMap<Selector, Proficiency> {
   const ranks = new Map<Selector, Proficiency>();
+
   for (const { element } of rules) {
     const raise = raiseOf(element);
+
     if (raise !== undefined && truthOf(element.predicate, facts) === Truth.True) {
       ranks.set(raise.selector, higher(ranks.get(raise.selector), raise.rank));
     }
   }
+
   return ranks;
 }

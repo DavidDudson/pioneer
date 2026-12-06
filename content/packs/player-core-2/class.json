@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=56"
       }
     ],
     "description": [
@@ -127,6 +129,15 @@
       },
       {
         "key": "GrantItem",
+        "item": "ba805be4-5be4-569a-9f7b-6f7def5b7fca",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
         "item": "094fc0e4-f1e9-53a4-b6c3-20ffe90d5c06",
         "predicate": [
           {
@@ -144,9 +155,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 9]
@@ -183,6 +193,15 @@
       {
         "key": "GrantItem",
         "item": "75ad50e6-33e7-5e7f-a46b-6fbeddffe3e0",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -1012,7 +1031,8 @@
       "keyAttribute": ["int"],
       "hitPoints": 8,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["ranged"]
     }
   },
   {
@@ -1026,7 +1046,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 70,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=57"
       }
     ],
     "description": [
@@ -1144,6 +1166,15 @@
       {
         "key": "GrantItem",
         "item": "ef512500-0ff3-5c27-85f4-c2328b3a2c7a",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 7]
@@ -2036,7 +2067,8 @@
       "keyAttribute": ["str"],
       "hitPoints": 12,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["melee"]
     }
   },
   {
@@ -2050,7 +2082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=58"
       }
     ],
     "description": [
@@ -2191,6 +2225,15 @@
       },
       {
         "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
         "item": "309fc5cf-4cf6-5298-b692-6d93ccec7132",
         "predicate": [
           {
@@ -2244,9 +2287,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 11]
@@ -3085,7 +3127,8 @@
       "keyAttribute": ["dex", "str"],
       "hitPoints": 10,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["tank", "melee"]
     }
   },
   {
@@ -3099,7 +3142,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=59"
       }
     ],
     "description": [
@@ -3226,6 +3271,15 @@
       {
         "key": "GrantItem",
         "item": "2cb487a6-08e7-51fc-8dcc-4e29ff632745",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 7]
@@ -4388,7 +4442,8 @@
       "keyAttribute": ["int"],
       "hitPoints": 8,
       "additionalSkills": 4,
-      "skillIncreaseLevels": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      "skillIncreaseLevels": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "roles": ["melee"]
     }
   },
   {
@@ -4402,7 +4457,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 114,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=60"
       }
     ],
     "description": [
@@ -4504,9 +4561,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 5]
@@ -4516,6 +4572,15 @@
       {
         "key": "GrantItem",
         "item": "abddbe82-6e56-578f-ac42-2bee968ceeb5",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 7]
@@ -5390,7 +5455,8 @@
       "keyAttribute": ["dex", "str"],
       "hitPoints": 10,
       "additionalSkills": 4,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["melee"]
     }
   },
   {
@@ -5404,7 +5470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 128,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=61"
       }
     ],
     "description": [
@@ -5589,6 +5657,15 @@
       {
         "key": "GrantItem",
         "item": "9207b045-fbee-54ae-a6c7-b7d5f982e108",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -6398,7 +6475,8 @@
       "keyAttribute": ["cha"],
       "hitPoints": 8,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster"]
     }
   },
   {
@@ -6412,7 +6490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=62"
       }
     ],
     "description": [
@@ -6540,9 +6620,8 @@
         ]
       },
       {
-        "key": "Proficiency",
-        "selector": "perception",
-        "rank": "expert",
+        "key": "GrantItem",
+        "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
         "predicate": [
           {
             "gte": ["self:level", 11]
@@ -6561,6 +6640,15 @@
       {
         "key": "GrantItem",
         "item": "a8282014-e198-5b6c-af1f-3c6a24bd30e9",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -7361,7 +7449,8 @@
       "keyAttribute": ["cha"],
       "hitPoints": 6,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster"]
     }
   },
   {
@@ -7375,7 +7464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core-2"
+        "book": "player-core-2",
+        "page": 158,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=63"
       }
     ],
     "description": [
@@ -7524,6 +7615,15 @@
       {
         "key": "GrantItem",
         "item": "3331b001-c794-567e-a6b8-00eb89cccaaa",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 7]
@@ -8506,7 +8606,8 @@
       "keyAttribute": ["dex"],
       "hitPoints": 10,
       "additionalSkills": 4,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["melee"]
     }
   }
 ]

@@ -26,7 +26,15 @@ import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
-import { itemApprovalService, packService, ruleLimitService, variantService } from './testing/campaign-pack-fixtures';
+import {
+  itemApprovalService,
+  itemTransferService,
+  keyItemService,
+  packService,
+  partyStashService,
+  ruleLimitService,
+  variantService,
+} from './testing/campaign-pack-fixtures';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -45,6 +53,7 @@ function table(): Table {
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
   const inviteRepository = new InMemoryCampaignInviteRepository();
   const flagged = new InMemoryFlaggedItems();
+
   const services = {
     campaigns: new CampaignService({ campaigns, invites: inviteRepository, directory }, clock),
     invites: new CampaignInviteService(campaigns, inviteRepository, clock),
@@ -61,7 +70,11 @@ function table(): Table {
     variants: variantService(campaigns, clock),
     ruleLimits: ruleLimitService(campaigns, clock),
     itemApprovals: itemApprovalService(campaigns, clock, flagged),
+    keyItems: keyItemService(campaigns, clock),
+    itemTransfers: itemTransferService(campaigns, clock),
+    partyStash: partyStashService(campaigns),
   };
+
   return { handler: new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator())), flagged };
 }
 
@@ -71,11 +84,13 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  return new Request(`http://localhost${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface Approved {
@@ -86,16 +101,18 @@ interface Approved {
 
 interface ReviewJson {
   readonly manageable: boolean;
-  readonly needsReview: readonly { readonly item: string; readonly rule: string }[];
-  readonly approved: readonly Approved[];
+  readonly needsReview: ReadonlyArray<{ readonly item: string; readonly rule: string }>;
+  readonly approved: ReadonlyArray<Approved>;
 }
 
 async function statusOf(handler: AnyElysia, call: Request): Promise<number> {
   const response = await handler.handle(call);
+
   return response.status;
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
   return (await response.json()) as TBody;
 }
 
@@ -104,6 +121,7 @@ async function campaign({ handler, flagged }: Table): Promise<string> {
   const created = await handler.handle(
     request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
   );
+
   const { id } = await json<{ readonly id: string }>(created);
   const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
   const { token } = await json<{ readonly token: string }>(issued);
@@ -118,6 +136,7 @@ async function campaign({ handler, flagged }: Table): Promise<string> {
       count: ReviewedCount.parse(7),
     }),
   ]);
+
   return id;
 }
 
@@ -127,14 +146,17 @@ describe('item approval routes', () => {
   test('the GM sees what needs review, approves it, and revokes it; a player sees the approved item', async () => {
     const { handler, flagged } = table();
     const id = await campaign({ handler, flagged });
+
     const before = await json<ReviewJson>(
       await handler.handle(request('GET', `/campaigns/${id}/item-approvals`, { as: amiri })),
     );
+
     expect(before.needsReview.map(({ item }) => item)).toStrictEqual([caliburn]);
 
     const approved = await handler.handle(
       request('POST', `/campaigns/${id}/item-approvals`, { as: amiri, body: approving }),
     );
+
     expect(approved.status).toBe(200);
     const review = await json<ReviewJson>(approved);
     expect([review.needsReview, review.approved.map(({ approvedCount }) => approvedCount)]).toStrictEqual([[], [7]]);
@@ -142,6 +164,7 @@ describe('item approval routes', () => {
     const seen = await json<ReviewJson>(
       await handler.handle(request('GET', `/campaigns/${id}/item-approvals`, { as: ezren })),
     );
+
     expect([seen.manageable, seen.needsReview, seen.approved.map(({ item }) => item)]).toStrictEqual([
       false,
       [],
@@ -149,9 +172,11 @@ describe('item approval routes', () => {
     ]);
 
     const approval = review.approved.map((each) => each.approval).join(',');
+
     const revoked = await handler.handle(
       request('DELETE', `/campaigns/${id}/item-approvals/${approval}`, { as: amiri }),
     );
+
     const after = await json<ReviewJson>(revoked);
     expect(after.needsReview.map(({ item }) => item)).toStrictEqual([caliburn]);
   });
@@ -161,6 +186,7 @@ describe('item approval routes', () => {
     const id = await campaign({ handler, flagged });
     const path = `/campaigns/${id}/item-approvals`;
     const revoking = `${path}/${newId()}`;
+
     const statuses = await Promise.all(
       [
         request('POST', path, { as: ezren, body: approving }),
@@ -170,6 +196,7 @@ describe('item approval routes', () => {
         new Request(`http://localhost${path}`),
       ].map(async (each) => statusOf(handler, each)),
     );
+
     expect(statuses).toStrictEqual([403, 403, 404, 404, 401]);
   });
 
@@ -177,6 +204,7 @@ describe('item approval routes', () => {
     const { handler, flagged } = table();
     const id = await campaign({ handler, flagged });
     const path = `/campaigns/${id}/item-approvals`;
+
     const statuses = await Promise.all(
       [
         { ...approving, item: newId() },
@@ -184,6 +212,7 @@ describe('item approval routes', () => {
         { ...approving, rule: 'spoons' },
       ].map(async (body) => statusOf(handler, request('POST', path, { as: amiri, body }))),
     );
+
     expect(statuses).toStrictEqual([404, 404, 422]);
   });
 });

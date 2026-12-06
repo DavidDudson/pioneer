@@ -10,13 +10,14 @@ import type { MutationStatus } from '@tanstack/angular-query-experimental';
 export const AsyncStatus = {
   /** Not started, or back to rest after a success. */
   Idle: 'idle',
-  /** In flight: show a spinner in place, block a second press. */
+  /** In flight: turn the border in place, block a second press. */
   Pending: 'pending',
-  /** Just succeeded: show a tick for `SUCCESS_FLASH`, then return to idle. */
+  /** Just succeeded: flash the border green for `SUCCESS_FLASH`, then return to idle. */
   Success: 'success',
   /** Failed: show the message inline until the next attempt. */
   Error: 'error',
 } as const satisfies Record<string, MutationStatus>;
+
 export type AsyncStatus = ValueOf<typeof AsyncStatus>;
 
 /** How long a success tick shows before the action returns to idle. */
@@ -26,7 +27,7 @@ export interface AsyncActionOptions<TData> {
   /** Return false when the run did nothing (e.g. an invalid form): the action goes straight back to idle. */
   readonly accept?: (data: TData) => boolean;
   /** Turns a failure into the inline message. */
-  readonly describeError?: (error: unknown) => string;
+  readonly describeError?: (error: Error) => string;
   readonly onSuccess?: (data: TData) => void;
 }
 
@@ -58,6 +59,7 @@ function injectFlash(): Flash {
     destroyed = true;
     clearTimeout(timer);
   });
+
   return {
     start: (done) => {
       // DOM timer (a number id): Storybook's types bring in @types/node, whose global setTimeout returns a Timeout.
@@ -85,12 +87,15 @@ export function injectAsyncAction<TData, TVariables = void>(
   options: AsyncActionOptions<TData> = {},
 ): AsyncAction<TVariables> {
   const i18n = inject(TranslocoService);
+
   const {
     accept = (): boolean => true,
     describeError = (): string => i18n.translate('frontier.async.actionFailed'),
     onSuccess,
   } = options;
+
   const flash = injectFlash();
+
   const mutation = injectMutation(() => ({
     mutationFn: async (variables: TVariables): Promise<TData> => action()(variables),
     onMutate: flash.stop,
@@ -98,10 +103,13 @@ export function injectAsyncAction<TData, TVariables = void>(
       if (flash.destroyed()) {
         return;
       }
+
       if (!accept(data)) {
         mutation.reset();
+
         return;
       }
+
       onSuccess?.(data);
       flash.start(() => {
         mutation.reset();
@@ -110,13 +118,18 @@ export function injectAsyncAction<TData, TVariables = void>(
   }));
 
   const status = computed<AsyncStatus>(() => mutation.status());
+
   return {
     status,
     isIdle: computed(() => status() === AsyncStatus.Idle),
     isPending: computed(() => status() === AsyncStatus.Pending),
     isSuccess: computed(() => status() === AsyncStatus.Success),
     isError: computed(() => status() === AsyncStatus.Error),
-    errorMessage: computed(() => (status() === AsyncStatus.Error ? describeError(mutation.error()) : undefined)),
+    errorMessage: computed(() => {
+      const failure = mutation.error();
+
+      return status() === AsyncStatus.Error && failure !== null ? describeError(failure) : undefined;
+    }),
     run: (variables) => {
       if (status() !== AsyncStatus.Pending) {
         mutation.mutate(variables);

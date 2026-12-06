@@ -1,14 +1,7 @@
-import {
-  deriveStatistics,
-  LineStatusKind,
-  NO_SITUATION,
-  rollSituation,
-  statisticContent,
-  variantRulesInPlay,
-  vitalsInPlay,
-} from '@pioneer/rules/engine';
+import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
+  RollContext,
   RuleId,
   StatisticContent,
   StatisticInputs,
@@ -18,35 +11,42 @@ import type {
   VitalsInPlay,
 } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import { predicateOptions } from '@pioneer/rules/predicate';
-import { AncestryId, HitPoints, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Predicate, RollOption, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { AncestryId } from '@pioneer/rules/sdk';
+import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
+import { rulesInPlay } from './character-rules-in-play';
+import type { RulesSources } from './character-rules-in-play';
 import { ANCESTRY_SLOT } from './character-slots';
 import { buildRanks, characterGrants, classContent, classInputs } from './class-build';
-import { buildRules, equippedInputs, equippedRules } from './equipped';
+import { characterStatisticContent } from './custom-lore';
+import { equippedRules, shiftedDocument } from './equipped';
 import type { EquippedRules } from './equipped';
+import { equippedInputs } from './equipped-inputs';
 import { favoredWeapons } from './favored-weapons';
 import { grantedStrikes } from './granted-strikes';
-import { contentRolledAs } from './initiative-roll';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
+import type { ItemContent } from './inventory-content';
+import { offerFor } from './roll-offer';
 import type { SlotContent } from './slot-offer';
 import { characterSpellcasting } from './spellcasting-build';
+import { rolledWithSpecial } from './with-special-statistics';
 
-/** The statistic the engine derives a character's maximum Hit Points as. */
-export const MAX_HP_SELECTOR = Selector.parse('hp:max');
+export { MAX_HP_SELECTOR, maxHitPoints, rulesInPlay } from './character-rules-in-play';
 
 /** What the ancestry gives: `@ancestry.hp` and `@ancestry.speed`. Nothing while it is unpicked or not loaded. */
 function ancestryInputs(registry: ContentRegistry, document: CharacterDocument): Pick<StatisticInputs, 'ancestry'> {
   const picked = AncestryId.safeParse(document.build.choices[ANCESTRY_SLOT]);
   const ancestry = picked.success ? registry.ancestry(picked.data) : undefined;
+
   if (ancestry === undefined) {
     return {};
   }
+
   const { hitPoints, speed } = ancestry.definition;
+
   return { ancestry: { hitPoints, speed } };
 }
 
@@ -57,29 +57,54 @@ function classInputsOf(
   slots: SlotContent,
 ): Pick<StatisticInputs, 'class'> {
   const inputs = classInputs(document, slots, classContent(registry));
+
   return inputs === undefined ? {} : { class: inputs };
 }
 
+/** `equipped` with the rules of the `variants` in force after its own, as `rulesInPlay` puts them. */
+function withVariants(equipped: EquippedRules, variants: ReadonlyArray<VariantRuleEntry>): EquippedRules {
+  return variants.length === 0
+    ? equipped
+    : { ...equipped, rules: [...equipped.rules, ...variantRulesInPlay(variants)] };
+}
+
+/** The rules the character's gear puts in play with those of the `variants` in force after them, as its Strikes read them. */
+export function equippedRulesWithVariants(
+  document: CharacterDocument,
+  items: ItemContent,
+  { slots, variants = [] }: StatisticInputContent,
+): EquippedRules {
+  return withVariants(equippedRules(document, items, slots), variants);
+}
+
+/** The content `characterStatisticInputs` reads a character against: its slots, and the variant rules in force. */
+export interface StatisticInputContent {
+  readonly slots: SlotContent;
+  readonly variants?: ReadonlyArray<VariantRuleEntry>;
+}
+
 /**
- * What the engine reads of a character so far: level, the modifiers its boosts give, the ranks its class, background,
- * features and skill picks raise, what its ancestry and class give, the spellcasting entries its spell attacks and DCs
- * are derived for, its worn armour and held weapons when the registry holds the item kinds, and the Strikes its features
- * give (a fist).
+ * What the engine reads of a character so far: level, its boosts, ranks, ancestry and class, the spellcasting entries
+ * its spell attacks and DCs are derived for, its worn armour and held weapons (a shifted weapon as its new shape) when
+ * the registry holds the item kinds, and the Strikes its features give (a fist). The rune grades of its items are read
+ * after the alterations of the `variants` in force (Automatic Bonus Progression).
  */
 export function characterStatisticInputs(
   registry: ContentRegistry,
   document: CharacterDocument,
-  slots: SlotContent,
+  { slots, variants = [] }: StatisticInputContent,
 ): StatisticInputs {
   const grants = characterGrants(document, slots);
   const favored = favoredWeapons(grants);
   const items = itemContent(registry);
-  const equipped = equippedInputs(document.inventory, items, {
-    favored,
-    rules: () => equippedRules(document, items, slots),
-  });
+
+  const memo: Array<EquippedRules> = [];
+  const rules = (): EquippedRules => (memo[0] ??= equippedRulesWithVariants(document, items, { slots, variants }));
+
+  const equipped = equippedInputs(shiftedDocument(document, items, slots).inventory, items, { favored, rules });
   const held = new Set(equipped.weapons.map(({ slug }) => slug));
-  const granted = grantedStrikes(grants, favored).filter(({ slug }) => !held.has(slug));
+  const granted = grantedStrikes(grants, favored, rules).filter(({ slug }) => !held.has(slug));
+
   return {
     level: document.level,
     attributes: attributeModifiers(document, slots.boosts),
@@ -96,28 +121,7 @@ export function characterStatisticInputs(
  * What a character's statistics are derived from: the registry, the slot content read from it, its inputs, and the
  * variant rules enabled for it, whose rule elements are in play beside those of its items.
  */
-export interface StatisticSources {
-  readonly registry: ContentRegistry;
-  readonly slots: SlotContent;
-  readonly inputs: StatisticInputs;
-  readonly variants: readonly VariantRuleEntry[];
-  /** What the statistics are derived as, when not as plain checks: initiative (#506). */
-  readonly as?: RollAs | undefined;
-}
-
-/** The rules the character's items, conditions and build put in play, with those of its enabled variant rules first. */
-function rulesInPlay(
-  document: CharacterDocument,
-  { registry, slots: read, variants, as }: Pick<StatisticSources, 'registry' | 'slots' | 'variants' | 'as'>,
-): EquippedRules {
-  const slots = { ...read, situation: as?.options };
-  const items = itemContent(registry);
-  const equipped = equippedRules(document, items, slots);
-  return {
-    ...equipped,
-    rules: [...variantRulesInPlay(variants), ...buildRules(document, items, slots), ...equipped.rules],
-  };
-}
+export type StatisticSources = RulesSources;
 
 /**
  * Every statistic the engine derives for a character, with the rule elements of the items it wears, holds or has
@@ -130,24 +134,15 @@ export function characterStatistics(
   sources: StatisticSources,
   situation: ReadonlySet<RuleId> = NO_SITUATION,
 ): ReadonlyMap<Selector, StatisticResult> {
-  const content = statisticContent(sources.registry);
+  const content = characterStatisticContent(sources.registry, document);
+
   if (content === undefined) {
     return new Map();
   }
-  const rolled = contentRolledAs(content, sources.as);
-  return deriveStatistics(rolled, sources.inputs, { ...rulesInPlay(document, sources), situation });
-}
 
-/**
- * The character's maximum Hit Points as the engine derives `hp:max`; undefined while it can't be (no ancestry or class
- * yet, or no statistic for it loaded). A negative total, as a low Constitution at level 1 could give in theory, is 0.
- */
-export function maxHitPoints(statistics: ReadonlyMap<Selector, StatisticResult>): HitPoints | undefined {
-  const result = statistics.get(MAX_HP_SELECTOR);
-  if (result === undefined || !result.ok) {
-    return undefined;
-  }
-  return HitPoints.parse(Math.max(0, result.total));
+  const inPlay = rulesInPlay(document, sources);
+
+  return deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, { ...inPlay, situation });
 }
 
 /** What a roll of one statistic offers, and what it makes of the choices so far (rules-engine.md, "Conditional lines"). */
@@ -155,9 +150,9 @@ export interface RollSetup {
   /** The statistic with the situation chosen counted, and the `RollOption` toggles as the character has them. */
   readonly statistic: StatisticValue;
   /** The conditional lines the roll may claim the situation of, as the sheet shows them, whatever is chosen. */
-  readonly conditional: readonly BreakdownLine[];
+  readonly conditional: ReadonlyArray<BreakdownLine>;
   /** The character's `RollOption` toggles that move a line of the statistic, with their state. */
-  readonly toggles: readonly ToggleSlot[];
+  readonly toggles: ReadonlyArray<ToggleSlot>;
 }
 
 /** The statistic a roll is for, and the rules whose situation it has claimed. */
@@ -166,6 +161,8 @@ export interface RollRequest {
   readonly chosen: ReadonlySet<RuleId>;
   /** What the roll is made as, when not a plain check: initiative (#506). */
   readonly as?: RollAs | undefined;
+  /** What the roll is made against, when it is made against something. */
+  readonly context?: RollContext | undefined;
 }
 
 /**
@@ -177,11 +174,12 @@ export interface RollRequest {
 export function rollSetup(
   document: CharacterDocument,
   sources: StatisticSources,
-  { selector, chosen, as }: RollRequest,
+  { selector, chosen, as, context }: RollRequest,
 ): RollSetup | undefined {
   const rolled = { ...sources, as };
   const derived = characterStatistics(document, rolled);
-  return rollSetups(document, rolled, { derived, claims: new Map([[selector, chosen]]) }).get(selector);
+
+  return rollSetups(document, rolled, { derived, claims: new Map([[selector, chosen]]), context }).get(selector);
 }
 
 /** The sheet's own derivation, and the situations claimed for each statistic's roll. */
@@ -189,6 +187,8 @@ export interface RollSetupsRequest {
   /** The character's statistics as `characterStatistics` returns them. */
   readonly derived: ReadonlyMap<Selector, StatisticResult>;
   readonly claims: ReadonlyMap<Selector, ReadonlySet<RuleId>>;
+  /** What the rolls are made against: its traits count as roll options on every line. None when absent. */
+  readonly context?: RollContext | undefined;
 }
 
 /** What a statistic is derived again from when a roll claims a situation. */
@@ -196,6 +196,7 @@ interface Rederivation {
   readonly content: StatisticContent;
   readonly inputs: StatisticInputs;
   readonly rules: EquippedRules;
+  readonly context: RollContext | undefined;
 }
 
 /**
@@ -205,18 +206,29 @@ interface Rederivation {
 export function rollSetups(
   document: CharacterDocument,
   sources: StatisticSources,
-  { derived, claims }: RollSetupsRequest,
+  { derived, claims, context }: RollSetupsRequest,
 ): ReadonlyMap<Selector, RollSetup> {
-  const content = statisticContent(sources.registry);
+  const content = characterStatisticContent(sources.registry, document);
+
   if (content === undefined) {
     return new Map();
   }
+
   const rules = rulesInPlay(document, sources);
-  const rederivation = { content: contentRolledAs(content, sources.as), inputs: sources.inputs, rules };
-  const setups = [...claims].flatMap(([selector, chosen]): [Selector, RollSetup][] => {
+
+  const rederivation = {
+    content: rolledWithSpecial(content, sources.as, rules),
+    inputs: sources.inputs,
+    rules,
+    context,
+  };
+
+  const setups = [...claims].flatMap(([selector, chosen]): Array<[Selector, RollSetup]> => {
     const setup = setupFor(derived.get(selector), chosen, rederivation);
+
     return setup === undefined ? [] : [[selector, setup]];
   });
+
   return new Map(setups);
 }
 
@@ -224,37 +236,29 @@ export function rollSetups(
 function setupFor(
   sheet: StatisticResult | undefined,
   chosen: ReadonlySet<RuleId>,
-  { content, inputs, rules }: Rederivation,
+  { content, inputs, rules, context }: Rederivation,
 ): RollSetup | undefined {
   if (sheet?.ok !== true) {
     return undefined;
   }
-  const { conditional, toggles } = offerFor(sheet, rules);
+
+  // Against a source, the lines its traits settle are offered as they stand there, not as the sheet shows them.
+  const offered =
+    context === undefined ? sheet : deriveStatistics(content, inputs, { ...rules, context }).get(sheet.selector);
+
+  if (offered?.ok !== true) {
+    return undefined;
+  }
+
+  const { conditional, toggles } = offerFor(offered, rules);
   const claimed = new Set(conditional.map(({ modifier }) => modifier.id).filter((id) => chosen.has(id)));
+
   const statistic =
     claimed.size === 0
-      ? sheet
-      : deriveStatistics(content, inputs, { ...rules, situation: claimed }).get(sheet.selector);
+      ? offered
+      : deriveStatistics(content, inputs, { ...rules, situation: claimed, context }).get(sheet.selector);
+
   return statistic?.ok === true ? { statistic, conditional, toggles } : undefined;
-}
-
-/** What a roll of a statistic offers on the sheet's own derivation of it: the lines to claim and the toggles to flip. */
-function offerFor(sheet: StatisticValue, rules: EquippedRules): Pick<RollSetup, 'conditional' | 'toggles'> {
-  const { conditional, options } = rollSituation(sheet);
-  const toggles = rules.toggles.filter(({ option }) => options.has(option));
-  const stood = new Set(toggles.map(({ option }) => option));
-  return {
-    toggles,
-    conditional: conditional.filter(
-      ({ status }) => status.kind === LineStatusKind.Conditional && !standsFor(status.when, stood),
-    ),
-  };
-}
-
-/** Whether every option `when` reads has a toggle of its own, so a toggle on the line would only repeat it. */
-function standsFor(when: Predicate, stood: ReadonlySet<RollOption>): boolean {
-  const read = predicateOptions(when);
-  return read.size > 0 && [...read].every((option) => stood.has(option));
 }
 
 /**
@@ -266,12 +270,14 @@ export function characterVitals(
   { registry, slots, inputs }: StatisticSources,
   document: CharacterDocument,
 ): VitalsInPlay | undefined {
-  const content = statisticContent(registry);
+  const content = characterStatisticContent(registry, document);
   const picked = AncestryId.safeParse(document.build.choices[ANCESTRY_SLOT]);
   const ancestry = picked.success ? registry.ancestry(picked.data) : undefined;
+
   if (content === undefined || ancestry === undefined) {
     return undefined;
   }
+
   return vitalsInPlay(equippedRules(document, itemContent(registry), slots), {
     statistics: content,
     character: inputs,
@@ -287,7 +293,8 @@ export function characterStrikeRules(
   { registry, slots, inputs }: StatisticSources,
   document: CharacterDocument,
 ): StrikeRulesInput | undefined {
-  const content = statisticContent(registry);
+  const content = characterStatisticContent(registry, document);
+
   return content === undefined
     ? undefined
     : {

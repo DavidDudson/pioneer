@@ -1,7 +1,7 @@
-import { inject } from '@angular/core';
+import { effect, inject } from '@angular/core';
 import type { CharacterPacks, CharacterVariantRules } from '@pioneer/character/domain';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import { ContentKind } from '@pioneer/rules/sdk';
+import { ContentKind, putUnsupportedPacks } from '@pioneer/rules/sdk';
 import type { ContentPackId, ContentRegistry, VariantRuleId } from '@pioneer/rules/sdk';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';
@@ -9,18 +9,20 @@ import type { CreateQueryResult } from '@tanstack/angular-query-experimental';
 import { CharacterPackStore } from './character-pack-store';
 import { CharacterVariantStore } from './character-variant-store';
 import { putVariantsInForce } from './registry-variants';
+import { SheetContentGate } from './sheet-content-gate';
 
 /**
  * The kinds every character page's registry holds: ancestries, heritages and backgrounds for the options and the
- * engine, the ancestry features they grant, languages for the names an ancestry lists, backgrounds and classes for
- * their boosts, classes and class features for the builder, deities for their picker and the options they set,
+ * engine, the ancestry features they grant, languages for the names an ancestry lists, senses for the names of what
+ * the character perceives, backgrounds and classes for their boosts, classes and class features for the builder, deities for their picker and the options they set,
  * statistics for the sheet and traits for the names of the character's own. One list, so the pages share one query and the registry loads once a session.
  */
-export const CHARACTER_CONTENT_KINDS: readonly ContentKind[] = [
+export const CHARACTER_CONTENT_KINDS: ReadonlyArray<ContentKind> = [
   ContentKind.Ancestry,
   ContentKind.AncestryFeature,
   ContentKind.Heritage,
   ContentKind.Language,
+  ContentKind.Sense,
   ContentKind.Background,
   ContentKind.Class,
   ContentKind.ClassFeature,
@@ -38,9 +40,10 @@ export interface ContentRegistryQuery {
   readonly queryKey: readonly [
     'content',
     'registry',
-    readonly ContentKind[],
-    readonly ContentPackId[],
-    readonly VariantRuleId[],
+    ReadonlyArray<ContentKind>,
+    ReadonlyArray<ContentPackId>,
+    ReadonlyArray<ContentPackId>,
+    ReadonlyArray<VariantRuleId>,
   ];
   readonly queryFn: () => Promise<ContentRegistry>;
   readonly staleTime: number;
@@ -49,12 +52,14 @@ export interface ContentRegistryQuery {
 /** The packs and variant rules a character's registry is built over. */
 export interface CharacterContentSet {
   /** The homebrew packs the character uses. */
-  readonly homebrew: readonly ContentPackId[];
+  readonly homebrew: ReadonlyArray<ContentPackId>;
+  /** The homebrew packs it holds content from that are not in force: loaded so what it holds resolves, and flagged. */
+  readonly unsupported: ReadonlyArray<ContentPackId>;
   /** The variant rules enabled for it. */
-  readonly variants: readonly VariantRuleId[];
+  readonly variants: ReadonlyArray<VariantRuleId>;
 }
 
-const NO_CONTENT: CharacterContentSet = { homebrew: [], variants: [] };
+const NO_CONTENT: CharacterContentSet = { homebrew: [], unsupported: [], variants: [] };
 
 /**
  * A registry of `kinds` from the content bundles, which `loader` keeps in the browser: only those kinds are fetched,
@@ -63,14 +68,23 @@ const NO_CONTENT: CharacterContentSet = { homebrew: [], variants: [] };
  */
 export function contentRegistryQuery(
   loader: ContentLoader,
-  kinds: readonly ContentKind[],
-  { homebrew, variants }: CharacterContentSet = NO_CONTENT,
+  kinds: ReadonlyArray<ContentKind>,
+  { homebrew, unsupported, variants }: CharacterContentSet = NO_CONTENT,
 ): ContentRegistryQuery {
   return {
-    queryKey: ['content', 'registry', kinds.toSorted(), homebrew.toSorted(), variants.toSorted()],
+    queryKey: [
+      'content',
+      'registry',
+      kinds.toSorted(),
+      homebrew.toSorted(),
+      unsupported.toSorted(),
+      variants.toSorted(),
+    ],
     queryFn: async (): Promise<ContentRegistry> => {
-      const registry = await loader.registry(kinds, homebrew);
+      const registry = await loader.registry(kinds, [...homebrew, ...unsupported]);
+      putUnsupportedPacks(registry, unsupported);
       putVariantsInForce(registry, variants);
+
       return registry;
     },
     staleTime: Number.POSITIVE_INFINITY,
@@ -78,36 +92,69 @@ export function contentRegistryQuery(
 }
 
 /** The homebrew packs a character uses: the ones in its pack list that are not official. */
-function homebrewOf(packs: CharacterPacks | undefined): readonly ContentPackId[] {
+export function homebrewOf(packs: CharacterPacks | undefined): ReadonlyArray<ContentPackId> {
   return (packs?.enabled ?? []).filter((pack) => !pack.official).map((pack) => pack.packId);
 }
 
+/** The homebrew packs a character holds content from that are not in force. */
+function unsupportedOf(packs: CharacterPacks | undefined): ReadonlyArray<ContentPackId> {
+  return (packs?.unsupported ?? []).map((pack) => pack.packId);
+}
+
 /** The variant rules enabled for a character: the ones in its list. */
-function variantsOf(rules: CharacterVariantRules | undefined): readonly VariantRuleId[] {
+function variantsOf(rules: CharacterVariantRules | undefined): ReadonlyArray<VariantRuleId> {
   return (rules?.enabled ?? []).map((rule) => rule.variantId);
 }
 
+/** Whether a registry is what the sheet's header waits on, or a section's, which the sheet's content gate holds back. */
+export const ContentPriority = {
+  /** The registry the engine reads: it loads at once. */
+  Engine: 'engine',
+  /** A section's registry: on the sheet it loads once the engine's has settled. */
+  Section: 'section',
+} as const;
+
+export type ContentPriority = (typeof ContentPriority)[keyof typeof ContentPriority];
+
 /**
  * The registry of `kinds` as a query, in an injection context: the loader and the query in one call. It loads only
- * while `enabled` says so, read reactively: the sheet loads the item kinds once a character has equipment. On the
+ * while `enabled` says so, read reactively: the sheet loads the item kinds once a character has equipment. A `Section`
+ * registry on the sheet also waits for the sheet's content gate to release. On the
  * sheet it holds the homebrew packs the character uses (its campaign's, else its own) and the variant rules enabled for
  * it, so its kinds include variant rules.
  */
 export function injectContentRegistry(
-  kinds: readonly ContentKind[],
+  kinds: ReadonlyArray<ContentKind>,
   enabled: () => boolean = (): boolean => true,
+  priority: ContentPriority = ContentPriority.Section,
 ): CreateQueryResult<ContentRegistry> {
   const loader = inject(ContentLoader);
+  const gate = inject(SheetContentGate, { optional: true });
+  const mayLoad = (): boolean => enabled() && (priority === ContentPriority.Engine || gate?.released() !== false);
   const packs = inject(CharacterPackStore, { optional: true });
   const variants = inject(CharacterVariantStore, { optional: true });
+  const loaded = variants === null ? kinds : [...new Set([...kinds, ContentKind.VariantRule])];
+  // The official content does not depend on the character: fetch it now, and the build joins it in flight.
+  effect(() => {
+    if (mayLoad()) {
+      // oxlint-disable-next-line typescript/no-floating-promises -- warm catches every error, so it never rejects
+      loader.warm(loaded);
+    }
+  });
+
   return injectQuery(() => {
     // Off the sheet nothing is homebrew and no variant rule is on. On it the registry waits for both lists.
     // It then builds once, over the right packs and variant rules.
     const listing = packs?.packs;
     const enabledVariants = variants?.rules;
     const waiting = listing?.isPending() === true || enabledVariants?.isPending() === true;
-    const content = { homebrew: homebrewOf(listing?.data()), variants: variantsOf(enabledVariants?.data()) };
-    const loaded = variants === null ? kinds : [...new Set([...kinds, ContentKind.VariantRule])];
-    return { ...contentRegistryQuery(loader, loaded, content), enabled: enabled() && !waiting };
+
+    const content = {
+      homebrew: homebrewOf(listing?.data()),
+      unsupported: unsupportedOf(listing?.data()),
+      variants: variantsOf(enabledVariants?.data()),
+    };
+
+    return { ...contentRegistryQuery(loader, loaded, content), enabled: mayLoad() && !waiting };
   });
 }

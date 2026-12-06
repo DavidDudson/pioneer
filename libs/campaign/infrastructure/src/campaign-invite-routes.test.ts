@@ -20,7 +20,15 @@ import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
-import { packService, itemApprovalService, ruleLimitService, variantService } from './testing/campaign-pack-fixtures';
+import {
+  itemApprovalService,
+  itemTransferService,
+  keyItemService,
+  packService,
+  partyStashService,
+  ruleLimitService,
+  variantService,
+} from './testing/campaign-pack-fixtures';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -32,6 +40,7 @@ function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia 
   const inviteRepository = new InMemoryCampaignInviteRepository();
   const service = new CampaignService({ campaigns, invites: inviteRepository, directory }, clock);
   const invites = new CampaignInviteService(campaigns, inviteRepository, clock);
+
   const partyService = new CampaignPartyService(
     {
       campaigns,
@@ -41,6 +50,7 @@ function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia 
     },
     clock,
   );
+
   return new Elysia().use(problemHandler).use(
     campaignRoutes(
       {
@@ -51,6 +61,9 @@ function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia 
         variants: variantService(campaigns, clock),
         ruleLimits: ruleLimitService(campaigns, clock),
         itemApprovals: itemApprovalService(campaigns, clock),
+        keyItems: keyItemService(campaigns, clock),
+        itemTransfers: itemTransferService(campaigns, clock),
+        partyStash: partyStashService(campaigns),
       },
       new FakeAuthenticator(),
     ),
@@ -63,11 +76,13 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  return new Request(`http://localhost${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface IssuedJson {
@@ -77,10 +92,11 @@ interface IssuedJson {
 
 interface RosterJson {
   readonly viewerRole: string;
-  readonly members: readonly { readonly displayName: string; readonly role: string }[];
+  readonly members: ReadonlyArray<{ readonly displayName: string; readonly role: string }>;
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
   return (await response.json()) as TBody;
 }
 
@@ -94,6 +110,7 @@ async function campaignWithInvite(api: AnyElysia): Promise<CampaignWithInvite> {
   const created = await api.handle(request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }));
   const { id } = await json<{ readonly id: string }>(created);
   const issued = await json<IssuedJson>(await api.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri })));
+
   return { id, issued };
 }
 
@@ -158,9 +175,11 @@ describe('invite routes', () => {
 
   test('an unknown token is a 404 with its own message; a malformed one is a 422', async () => {
     const api = app();
+
     const unknown = await api.handle(
       request('POST', '/campaigns/join', { as: ezren, body: { token: 'A'.repeat(43) } }),
     );
+
     expect(unknown.status).toBe(404);
     const unknownProblem = await json<Problem>(unknown);
     expect(unknownProblem.message).toStrictEqual({ key: 'campaign.join.unknownInvite' });
@@ -175,9 +194,11 @@ describe('invite routes', () => {
 
     const asPlayer = await api.handle(request('POST', `/campaigns/${id}/invites`, { as: ezren }));
     expect(asPlayer.status).toBe(403);
+
     const playerRevoke = await api.handle(
       request('DELETE', `/campaigns/${id}/invites/${issued.invite.id}`, { as: ezren }),
     );
+
     expect(playerRevoke.status).toBe(403);
 
     const asStranger = await api.handle(request('GET', `/campaigns/${id}/invites`, { as: seelah }));

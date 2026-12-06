@@ -1,9 +1,12 @@
 import type { ValueOf } from '@pioneer/shared/kernel';
+import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { ActionData, Skills, Uses } from './action';
 import { AttributeBoost } from './attribute';
+import { removesConditions } from './condition';
 import { ContentId, Slug } from './content-id';
+import { ContentText } from './content-text';
 import { Predicate } from './predicate';
 import { RichText } from './rich-text';
 import { uniqueItems } from './unique-items';
@@ -15,14 +18,35 @@ export const FeatCategory = {
   General: 'general',
   Skill: 'skill',
   Bonus: 'bonus',
+  DeityBoon: 'deity-boon',
+  Calling: 'calling',
+  Curse: 'curse',
 } as const;
+
 export type FeatCategory = ValueOf<typeof FeatCategory>;
+
 const FeatCategorySchema = z.enum(FeatCategory);
 
 const TAGS_MAX = 16;
 
+/** Which time a character takes a feat, counting from 1: the second Domain Initiate is take 2. */
+export const Take = Pg.smallint().positive().brand<'Take'>();
+
+export type Take = z.infer<typeof Take>;
+
 /** `maxTakable` for a feat a character can take any number of times (Foundry pf2e stores `null`). */
 export const UNLIMITED = 'unlimited';
+
+/**
+ * One `;`-separated clause of a feat's printed prerequisites (`trained in Athletics`) with the predicate it reads as.
+ * A clause without one can't be checked, so it reads as unknown (ADR-0002).
+ */
+export const PrerequisiteClause = z.strictObject({
+  text: ContentText,
+  predicate: Predicate.optional(),
+});
+
+export type PrerequisiteClause = z.infer<typeof PrerequisiteClause>;
 
 /**
  * A feat's `data` on the `ContentEntry` envelope. What it does is in `rules`; this is how it is taken and used. Its
@@ -38,6 +62,11 @@ export const FeatData = z.strictObject({
    * unknown, never as met (ADR-0002).
    */
   prerequisitePredicate: Predicate.optional(),
+  /**
+   * Each clause of `prerequisites` with its own predicate, so a picker can say which clause is unmet; the clauses in
+   * the order printed. Absent where the text isn't plain clauses, so the feat reads as one unknown prerequisite.
+   */
+  prerequisiteClauses: z.array(PrerequisiteClause).min(1).readonly().optional(),
   /** It can only be taken at 1st level (an ancestry's lineage feats). */
   onlyLevel1: z.boolean().optional(),
   /** How many times a character can take it, or `unlimited` (Additional Lore); absent for once, as in Foundry. */
@@ -48,7 +77,9 @@ export const FeatData = z.strictObject({
   skills: Skills.optional(),
   /** The `archetype` entry it belongs to, for a feat with the `archetype` trait (Fighter Dedication). */
   archetype: ContentId.optional(),
+  ...removesConditions,
 });
+
 export type FeatData = z.infer<typeof FeatData>;
 
 /**
@@ -68,7 +99,9 @@ export const ClassFeatureData = z.strictObject({
    * Ruffian, so a ruffian rogue may key Dexterity or Strength.
    */
   keyAttributeOptions: AttributeBoost.optional(),
+  ...removesConditions,
 });
+
 export type ClassFeatureData = z.infer<typeof ClassFeatureData>;
 
 /**
@@ -80,4 +113,5 @@ export const AncestryFeatureData = z.strictObject({
   /** How it is used when the feature is itself an action. */
   action: ActionData.optional(),
 });
+
 export type AncestryFeatureData = z.infer<typeof AncestryFeatureData>;

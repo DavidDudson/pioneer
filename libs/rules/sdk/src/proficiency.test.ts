@@ -7,10 +7,12 @@ import type * as z from 'zod';
 import { ContentId, contentId, EntrySlug, PackId } from './content-id';
 import { ContentPack, ContentPackSchema } from './content-pack';
 import { ContentRegistry } from './content-registry';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { ProficiencyBonusTable } from './proficiency';
 import { RuleElement } from './rule-element';
 import { ContentPackBuilder } from './testing';
+import type { JsonObject } from './testing/json-value';
 import { VariantRuleId } from './variant-rule';
 
 const PLAYER_CORE = {
@@ -21,8 +23,9 @@ const PLAYER_CORE = {
   legendary: '8 + @level',
 };
 
-function issuesFrom(schema: z.ZodType, json: unknown): readonly FieldIssue[] {
+function issuesFrom(schema: z.ZodType, json: JsonValue): ReadonlyArray<FieldIssue> {
   const result = schema.safeParse(json);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
@@ -76,8 +79,15 @@ describe('ProficiencyBonus element', () => {
   });
 });
 
+/** A pack as JSON. */
+interface PackFixture {
+  readonly manifest: JsonObject;
+  readonly ancestries: ReadonlyArray<unknown>;
+  readonly creatures: ReadonlyArray<unknown>;
+}
+
 /** A pack as JSON with `overrides` added. */
-function pack(overrides: object, id = 'variant-test'): object {
+function pack(overrides: JsonObject, id = 'variant-test'): PackFixture {
   return {
     manifest: { id, title: 'Variant test', publisher: 'Pioneer', license: 'homebrew' },
     ancestries: [],
@@ -98,7 +108,17 @@ describe('variant rules in packs', () => {
     const paths = issuesFrom(ContentPackSchema, pack({ variantRules: [{ ...variant, sources: [] }] })).map(
       ({ path }) => path,
     );
+
     expect(paths).toStrictEqual([['variantRules', 0, 'sources']]);
+  });
+
+  test("a variant rule's rule elements are parsed in full", () => {
+    const paths = issuesFrom(
+      ContentPackSchema,
+      pack({ variantRules: [{ ...variant, rules: [{ key: 'GrantItem' }] }] }),
+    ).map(({ path }) => path);
+
+    expect(paths).toStrictEqual([['variantRules', 0, 'rules', 0, 'item']]);
   });
 
   test('variant rule slugs are unique within a pack', () => {
@@ -109,22 +129,28 @@ describe('variant rules in packs', () => {
     const registry = new ContentRegistry();
     registry.register(new ContentPackBuilder().withId('first').build());
     expect(registry.proficiencyBonus()).toBeUndefined();
+
     const withVariant = ContentPack.define(
       ContentPackSchema.parse(pack({ proficiencyBonus: PLAYER_CORE, variantRules: [variant] })),
     );
+
     registry.register(withVariant);
     expect(registry.proficiencyBonus()).toStrictEqual(withVariant.proficiencyBonus);
     // A pack without a table leaves the one in force; a later one with a table restates it.
     registry.register(new ContentPackBuilder().withId('no-table').build());
     expect(registry.proficiencyBonus()).toStrictEqual(withVariant.proficiencyBonus);
+
     const homebrew = ContentPack.define(
       ContentPackSchema.parse(pack({ proficiencyBonus: { ...PLAYER_CORE, untrained: '1' } }, 'homebrew')),
     );
+
     registry.register(homebrew);
     expect(registry.proficiencyBonus()).toStrictEqual(homebrew.proficiencyBonus);
+
     const id = VariantRuleId.parse(
       contentId(PackId.parse('variant-test'), EntrySlug.parse('variant-rule:without-level')),
     );
+
     expect(registry.variantRule(id)?.definition.name).toBe(withVariant.variantRules[0]?.name);
     expect(registry.variantRules().map((entry) => ContentId.parse(entry.id))).toStrictEqual([ContentId.parse(id)]);
   });

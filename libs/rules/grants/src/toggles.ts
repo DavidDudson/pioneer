@@ -1,6 +1,6 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { Domain, RuleElementKey, RuleIndex, ToggleKey } from '@pioneer/rules/sdk';
+import { Domain, parentOptions, RuleElementKey, RuleIndex, ToggleKey } from '@pioneer/rules/sdk';
 import type {
   ContentId,
   Origin,
@@ -32,19 +32,26 @@ export interface ToggleSlot {
   readonly option: RollOption;
   readonly on: boolean;
   /** The suboptions whose predicates hold, in rule order. */
-  readonly suboptions: readonly Slug[];
+  readonly suboptions: ReadonlyArray<Slug>;
   /** The suboption in force: the one picked if it is offered, else the first offered. */
   readonly suboption: Slug | undefined;
 }
 
 /** The roll options one entry's `RollOption` elements set, and its toggles. */
 export interface EntryOptions {
-  readonly options: readonly RollOption[];
-  readonly toggles: readonly ToggleSlot[];
+  readonly options: ReadonlyArray<RollOption>;
+  readonly toggles: ReadonlyArray<ToggleSlot>;
 }
 
 /** The domain every roll sees; options in any other domain only reach rolls in it, never grant predicates. */
 const ALL_DOMAIN = Domain.parse('all');
+
+/** The facts an entry's own elements are read against: the round's, and what an effect was cast with (its rank and tradition). */
+function factsFor(origin: Origin, facts: PredicateFacts): PredicateFacts {
+  const parent = parentOptions(origin);
+
+  return parent.length === 0 ? facts : facts.plus(parent);
+}
 
 /**
  * The toggle of rule `rule` on entry `entry`. The entry is on the character once, so the pair names one toggle
@@ -66,12 +73,12 @@ class OptionReader {
   readonly #origin: Origin;
   readonly #facts: PredicateFacts;
   readonly #states: ToggleStates;
-  readonly #options: RollOption[] = [];
-  readonly #toggles: ToggleSlot[] = [];
+  readonly #options: Array<RollOption> = [];
+  readonly #toggles: Array<ToggleSlot> = [];
 
   public constructor(origin: Origin, facts: PredicateFacts, states: ToggleStates) {
     this.#origin = origin;
-    this.#facts = facts;
+    this.#facts = factsFor(origin, facts);
     this.#states = states;
   }
 
@@ -82,9 +89,11 @@ class OptionReader {
   /** Sets the element's option if it reaches every roll and its predicate holds; a toggle only while it is on. */
   public element(element: RollOptionElement, rule: RuleIndex): void {
     const domain = element.domain ?? ALL_DOMAIN;
+
     if (domain !== ALL_DOMAIN || !holds(element.predicate, this.#facts)) {
       return;
     }
+
     if (element.toggleable === true) {
       this.#toggle(element, rule);
     } else if (element.value !== false) {
@@ -97,16 +106,21 @@ class OptionReader {
     const key = toggleKeyOf(this.#origin.entry, rule);
     const state = this.#states.get(key);
     const on = state?.on ?? element.value === true;
+
     const suboptions = (element.suboptions ?? [])
       .filter((suboption) => holds(suboption.predicate, this.#facts))
       .map((suboption) => suboption.value);
+
     const suboption = suboptions.find((offered) => offered === state?.suboption) ?? suboptions[0];
     this.#toggles.push({ key, origin: this.#origin, rule, option: element.option, on, suboptions, suboption });
+
     if (!on) {
       return;
     }
+
     this.#options.push(element.option);
     const withSuboption = suboption === undefined ? undefined : optionOf(element.option, suboption);
+
     if (withSuboption !== undefined) {
       this.#options.push(withSuboption);
     }
@@ -130,10 +144,12 @@ export function entryOptions(
   states: ToggleStates,
 ): EntryOptions {
   const reader = new OptionReader(origin, facts, states);
+
   for (const [index, element] of entry.rules.entries()) {
     if (isRollOption(element)) {
       reader.element(element, RuleIndex.parse(index));
     }
   }
+
   return reader.read;
 }

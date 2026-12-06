@@ -1,9 +1,8 @@
 <div
-  role="toolbar"
+  role="group"
   frRovingFocus="horizontal"
   [class]="groupClasses()"
-  [attr.id]="id() ?? null"
-  [attr.aria-label]="ariaLabel() ?? null"
+  [attr.aria-label]="label() ?? null"
   [attr.aria-labelledby]="labelledBy() ?? null"
   [attr.aria-describedby]="describedBy() ?? null"
   [attr.aria-invalid]="ariaInvalid() || null"
@@ -11,12 +10,13 @@
   @for (place of places(); track place) {
     <fr-button
       frRovingFocusItem
+      [controlId]="$first ? id() : undefined"
       [rovingSelected]="place === value() || (value() === 0 && place === 1)"
       [variant]="variant"
       [size]="size"
       [disabled]="disabled()"
       [toggled]="place <= value()"
-      [ariaLabel]="labelOf(place)"
+      [ariaLabel]="label() ? ('frontier.pips.place' | transloco: { label: label(), place }) : undefined"
       (pressed)="press(place)"
       >{{ place }}</fr-button
     >

@@ -1,0 +1,274 @@
+{
+  "pages": {
+    "https://2e.aonprd.com/Actions.aspx?ID=3274": 109,
+    "https://2e.aonprd.com/Actions.aspx?ID=3275": 109,
+    "https://2e.aonprd.com/Actions.aspx?ID=3276": 109,
+    "https://2e.aonprd.com/Actions.aspx?ID=3277": 109,
+    "https://2e.aonprd.com/Actions.aspx?ID=3278": 109,
+    "https://2e.aonprd.com/Actions.aspx?ID=3279": 110,
+    "https://2e.aonprd.com/Actions.aspx?ID=3280": 110,
+    "https://2e.aonprd.com/Actions.aspx?ID=3281": 110,
+    "https://2e.aonprd.com/Actions.aspx?ID=3282": 110,
+    "https://2e.aonprd.com/Articles.aspx?ID=115": 101,
+    "https://2e.aonprd.com/Equipment.aspx?ID=3783": 109,
+    "https://2e.aonprd.com/Equipment.aspx?ID=3784": 109,
+    "https://2e.aonprd.com/Equipment.aspx?ID=3785": 109,
+    "https://2e.aonprd.com/Equipment.aspx?ID=3786": 110,
+    "https://2e.aonprd.com/Equipment.aspx?ID=3787": 110,
+    "https://2e.aonprd.com/Feats.aspx?ID=7742": 110,
+    "https://2e.aonprd.com/Feats.aspx?ID=7743": 110,
+    "https://2e.aonprd.com/Feats.aspx?ID=7744": 111,
+    "https://2e.aonprd.com/Feats.aspx?ID=7745": 111,
+    "https://2e.aonprd.com/Feats.aspx?ID=7746": 111,
+    "https://2e.aonprd.com/Feats.aspx?ID=7747": 111,
+    "https://2e.aonprd.com/Feats.aspx?ID=7748": 111,
+    "https://2e.aonprd.com/Feats.aspx?ID=7749": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7750": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7751": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7752": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7753": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7754": 112,
+    "https://2e.aonprd.com/Feats.aspx?ID=7755": 113,
+    "https://2e.aonprd.com/Feats.aspx?ID=7756": 113,
+    "https://2e.aonprd.com/Feats.aspx?ID=7757": 113,
+    "https://2e.aonprd.com/Feats.aspx?ID=7758": 13,
+    "https://2e.aonprd.com/Feats.aspx?ID=7759": 113,
+    "https://2e.aonprd.com/Feats.aspx?ID=7760": 113,
+    "https://2e.aonprd.com/Hazards.aspx?ID=267": 67,
+    "https://2e.aonprd.com/Hazards.aspx?ID=299": 67,
+    "https://2e.aonprd.com/Hazards.aspx?ID=514": 28,
+    "https://2e.aonprd.com/Hazards.aspx?ID=515": 33,
+    "https://2e.aonprd.com/Hazards.aspx?ID=516": 35,
+    "https://2e.aonprd.com/Hazards.aspx?ID=517": 48,
+    "https://2e.aonprd.com/Hazards.aspx?ID=518": 48,
+    "https://2e.aonprd.com/Hazards.aspx?ID=521": 49,
+    "https://2e.aonprd.com/Hazards.aspx?ID=522": 49,
+    "https://2e.aonprd.com/Hazards.aspx?ID=523": 51,
+    "https://2e.aonprd.com/Hazards.aspx?ID=524": 57,
+    "https://2e.aonprd.com/Hazards.aspx?ID=525": 67,
+    "https://2e.aonprd.com/Hazards.aspx?ID=526": 68,
+    "https://2e.aonprd.com/Hazards.aspx?ID=527": 68,
+    "https://2e.aonprd.com/Hazards.aspx?ID=528": 70,
+    "https://2e.aonprd.com/Hazards.aspx?ID=529": 74,
+    "https://2e.aonprd.com/Hazards.aspx?ID=530": 99,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3823": 114,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3824": 115,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3825": 116,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3826": 117,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3827": 118,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3828": 119,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3829": 120,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3830": 121,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3833": 24,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3834": 27,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3835": 29,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3836": 32,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3838": 44,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3839": 44,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3840": 45,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3841": 67,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3842": 71,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3844": 73,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3845": 77,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3846": 85,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3848": 95,
+    "https://2e.aonprd.com/Monsters.aspx?ID=3849": 96,
+    "https://2e.aonprd.com/NPCs.aspx?ID=3831": 122,
+    "https://2e.aonprd.com/NPCs.aspx?ID=3832": 125,
+    "https://2e.aonprd.com/NPCs.aspx?ID=3837": 36,
+    "https://2e.aonprd.com/NPCs.aspx?ID=3843": 73,
+    "https://2e.aonprd.com/NPCs.aspx?ID=3847": 93
+  },
+  "entries": [
+    {
+      "type": "Action",
+      "name": "(manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3274"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3275"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3276"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate, manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3277"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3278"
+    },
+    {
+      "type": "Action",
+      "name": "(auditory, emotion, incapacitation, mental)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3279"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3280"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3281"
+    },
+    {
+      "type": "Action",
+      "name": "(concentrate, manipulate)",
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=3282"
+    },
+    {
+      "type": "Hazard",
+      "name": "Collapsing Bridge",
+      "url": "https://2e.aonprd.com/Hazards.aspx?ID=267"
+    },
+    {
+      "type": "Hazard",
+      "name": "Collapsing Bridge",
+      "url": "https://2e.aonprd.com/Hazards.aspx?ID=299"
+    },
+    {
+      "type": "Creature",
+      "name": "Engerra",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3823"
+    },
+    {
+      "type": "Creature",
+      "name": "Mirmicette",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3825"
+    },
+    {
+      "type": "Creature",
+      "name": "Moldering Steed",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3826"
+    },
+    {
+      "type": "Creature",
+      "name": "Raised Cavalry",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3827"
+    },
+    {
+      "type": "Creature",
+      "name": "Splinter Officer",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3828"
+    },
+    {
+      "type": "Creature",
+      "name": "Stelemora",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3829"
+    },
+    {
+      "type": "Creature",
+      "name": "Tallusian",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3830"
+    },
+    {
+      "type": "Creature",
+      "name": "Corpselight",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3833"
+    },
+    {
+      "type": "Creature",
+      "name": "Skeletal Rat Swarm",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3834"
+    },
+    {
+      "type": "Creature",
+      "name": "Zombie Bear",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3835"
+    },
+    {
+      "type": "Creature",
+      "name": "Undead Murder",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3836"
+    },
+    {
+      "type": "Creature",
+      "name": "Chernasardo Ranger",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3838"
+    },
+    {
+      "type": "Creature",
+      "name": "Knight Reclaimant",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3839"
+    },
+    {
+      "type": "Creature",
+      "name": "Priests Of Iomedae",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3840"
+    },
+    {
+      "type": "Creature",
+      "name": "Ossuary Warden",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3841"
+    },
+    {
+      "type": "Creature",
+      "name": "Divine Warden Of Iomedae",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3842"
+    },
+    {
+      "type": "Creature",
+      "name": "Divine Warden Of Arazni",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3844"
+    },
+    {
+      "type": "Creature",
+      "name": "Last Guard",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3845"
+    },
+    {
+      "type": "Creature",
+      "name": "Zombie Desecrator",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3846"
+    },
+    {
+      "type": "Creature",
+      "name": "Radiant Veranallia",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3848"
+    },
+    {
+      "type": "Creature",
+      "name": "Chained Norn",
+      "url": "https://2e.aonprd.com/Monsters.aspx?ID=3849"
+    },
+    {
+      "type": "Creature",
+      "name": "Commander Arsiella Dei",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=3831"
+    },
+    {
+      "type": "Creature",
+      "name": "Seldeg Bhedlis (Claws of the Tyrant)",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=3832"
+    },
+    {
+      "type": "Creature",
+      "name": "Omelia",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=3837"
+    },
+    {
+      "type": "Creature",
+      "name": "Oceanius And Glory Arcely",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=3843"
+    },
+    {
+      "type": "Creature",
+      "name": "Lady Siccale",
+      "url": "https://2e.aonprd.com/NPCs.aspx?ID=3847"
+    },
+    {
+      "type": "Source",
+      "name": "Claws of the Tyrant",
+      "url": "https://2e.aonprd.com/Sources.aspx?ID=266"
+    }
+  ]
+}

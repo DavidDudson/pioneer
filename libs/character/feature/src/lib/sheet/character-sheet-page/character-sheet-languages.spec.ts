@@ -3,12 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SheetMode } from '@pioneer/character/domain';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import { LanguagePicker } from '@pioneer/rules/ui';
+import { TablePicker } from '@pioneer/rules/ui';
 import { describe, expect, it, vi } from 'vitest';
+import * as z from 'zod';
 
+import type { JsonValue } from '../../testing/json-fixture';
 import { harnessOf, id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
 
-const openSheet = openerAt(SheetMode.Exploration);
+const openSheet = openerAt(SheetMode.Exploration, 'languages');
 
 function language(name: string): string {
   return contentId(PackId.parse('core-rules'), EntrySlug.parse(`language:${name}`));
@@ -24,7 +26,7 @@ function languagesSection(root: HTMLElement): HTMLElement {
 }
 
 /** Each language row's name and where it came from. */
-function rows(root: HTMLElement): string[][] {
+function rows(root: HTMLElement): Array<Array<string>> {
   return [...languagesSection(root).querySelectorAll('fr-list-item')].map((item) =>
     [...item.querySelectorAll('fr-text')].map((text) => text.textContent.trim()),
   );
@@ -36,11 +38,12 @@ function buttonIn(root: HTMLElement, label: string): HTMLElement | undefined {
   );
 }
 
-async function patchBody(): Promise<unknown> {
+async function patchBody(): Promise<JsonValue> {
   const request = await vi.waitFor(() =>
     TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
   );
-  return request.request.body;
+
+  return z.json().parse(request.request.body);
 }
 
 describe('CharacterSheetPage languages', () => {
@@ -63,10 +66,12 @@ describe('CharacterSheetPage languages', () => {
 
     const add = await vi.waitFor(() => present(buttonIn(root, 'Add language')));
     add.click();
+
     // The table renders no rows in the page harness (#734), so the pick is made on the picker: its own specs press rows.
     const picker = await vi.waitFor(() =>
-      harnessOf(root).fixture.debugElement.query(By.directive(LanguagePicker)).injector.get(LanguagePicker),
+      harnessOf(root).fixture.debugElement.query(By.directive(TablePicker)).injector.get(TablePicker),
     );
+
     picker.value.set(language('draconic'));
 
     await expect(patchBody()).resolves.toMatchObject({
@@ -88,6 +93,7 @@ describe('CharacterSheetPage languages', () => {
     const remove = await vi.waitFor(() => present(buttonIn(root, 'Remove Goblin')));
     remove.focus();
     remove.click();
+
     const request = await vi.waitFor(() =>
       TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
     );

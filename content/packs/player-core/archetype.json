@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 216,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=211"
       }
     ],
     "description": [
@@ -44,7 +46,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 217,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=212"
       }
     ],
     "description": [
@@ -78,7 +82,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 218,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=213"
       }
     ],
     "description": [
@@ -112,7 +118,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=214"
       }
     ],
     "description": [
@@ -146,7 +154,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 220,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=215"
       }
     ],
     "description": [
@@ -180,7 +190,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 221,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=216"
       }
     ],
     "description": [
@@ -214,7 +226,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 222,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=217"
       }
     ],
     "description": [
@@ -248,7 +262,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 223,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=218"
       }
     ],
     "description": [

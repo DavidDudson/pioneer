@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { CharacterName, PlayCommandField, untypedDamage } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
-import { HUMAN_HIT_POINTS, hitPointsContent, humanAncestryId } from '@pioneer/character/domain/testing';
+import { hitPointsContent, HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentLicense, ContentPack, ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
 import type { VariantRuleEntry } from '@pioneer/rules/sdk';
-import { fixedClock, FIRST_VERSION, newId, UserId } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import type { CharacterContentSource } from './character-content';
 import { CharacterService } from './character-service';
@@ -20,7 +20,9 @@ const TOUGHER = 4;
 const MORE_THAN_ANY_MAXIMUM = 100;
 
 const registry = new ContentRegistry();
+
 registry.register(hitPointsContent());
+
 registry.register(
   ContentPack.define({
     manifest: { id: 'tougher', title: 'Tougher', publisher: 'Pioneer', license: ContentLicense.Homebrew },
@@ -38,7 +40,7 @@ registry.register(
 );
 
 /** Content whose variant rules in force are whatever `enabled` holds. */
-function content(enabled: readonly VariantRuleEntry[]): CharacterContentSource {
+function content(enabled: ReadonlyArray<VariantRuleEntry>): CharacterContentSource {
   return { registry: async () => registry, variantRules: async () => enabled };
 }
 
@@ -54,12 +56,14 @@ describe('PlayService with variant rules', () => {
     });
   });
 
-  async function damageTaken(enabled: readonly VariantRuleEntry[]): Promise<HitPoints> {
+  async function damageTaken(enabled: ReadonlyArray<VariantRuleEntry>): Promise<HitPoints> {
     const play = new PlayService(repository, content(enabled), clock);
+
     const saved = await play.patch(amiri, kyra.id, {
       expectedRevision: FIRST_VERSION,
       command: { field: PlayCommandField.Damage, damage: untypedDamage(HitPoints.parse(MORE_THAN_ANY_MAXIMUM)) },
     });
+
     return saved.play.hp.damage;
   }
 

@@ -1,5 +1,5 @@
 import { contentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
-import { derivedId, FixtureNamespace, fixedClock, UserId } from '@pioneer/shared/kernel';
+import { derivedId, fixedClock, FixtureNamespace, UserId } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';
 
 import { HomebrewPack } from '../homebrew-pack';
@@ -23,26 +23,31 @@ export class HomebrewPackBuilder {
 
   public slug(slug: string): this {
     this.#slug = PackId.parse(slug);
+
     return this;
   }
 
   public titled(title: string): this {
     this.#title = ContentText.parse(title);
+
     return this;
   }
 
   public ownedBy(ownerId: UserId): this {
     this.#ownerId = ownerId;
+
     return this;
   }
 
   public visibleTo(visibility: PackVisibility): this {
     this.#visibility = visibility;
+
     return this;
   }
 
   public updatedAt(instant: Temporal.Instant): this {
     this.#at = instant;
+
     return this;
   }
 

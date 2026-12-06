@@ -22,9 +22,9 @@ import {
  * variant rule set it; each modifier line as `<type> <value> <status> (<item>)`; each override line; and the total.
  */
 interface Checked {
-  readonly base: readonly string[];
-  readonly lines: readonly string[];
-  readonly overrides: readonly string[];
+  readonly base: ReadonlyArray<string>;
+  readonly lines: ReadonlyArray<string>;
+  readonly overrides: ReadonlyArray<string>;
   readonly total: number;
 }
 
@@ -47,6 +47,7 @@ function termText(line: BaseTerm): string {
   if (line.kind === BaseTermKind.Rounding) {
     return `rounding = ${line.value}`;
   }
+
   return `${line.sign} ${line.formula} = ${line.value}${originText(line.origin)}`;
 }
 
@@ -55,6 +56,7 @@ function labelText(label: ModifierLabel): string {
   if ('entry' in label) {
     return itemNames.get(String(label.entry)) ?? String(label.entry);
   }
+
   return 'text' in label ? String(label.text) : label.message.key;
 }
 
@@ -67,13 +69,15 @@ function overrideText({ phase, mode, value, result, status }: OverrideLine): str
 }
 
 /** Every statistic, as checked; a statistic that fails throws with its error key. */
-function checked(results: ReadonlyMap<Selector, StatisticResult>): Record<string, Checked> {
-  return Object.fromEntries(
+function checked(results: ReadonlyMap<Selector, StatisticResult>): ReadonlyMap<string, Checked> {
+  return new Map(
     [...results].map(([selector, result]): [string, Checked] => {
       if (!result.ok) {
         throw new Error(`${selector} failed: ${result.error.key}`);
       }
+
       const { base, lines, overrides, total } = result;
+
       return [
         selector,
         {
@@ -107,6 +111,7 @@ const WITHOUT_LEVEL: ProficiencyTable = {
 
 /** The fighter's attribute modifiers, as `level1Fighter` gives them. */
 const ATTRIBUTES = { str: 4, dex: 1, con: 2, int: 0, wis: 1, cha: 1 } as const;
+
 type AttributeSlug = keyof typeof ATTRIBUTES;
 
 /** A base term as checked, with the value it adds. */
@@ -124,21 +129,25 @@ function attribute(slug: AttributeSlug, formula = `@attr.${slug}`): Term {
 }
 
 /** A statistic with `terms` as its base and `lines` adding `added` to it. */
-function statistic(terms: readonly Term[], lines: readonly string[] = [], added = 0): Checked {
+function statistic(terms: ReadonlyArray<Term>, lines: ReadonlyArray<string> = [], added = 0): Checked {
   const base = terms.reduce((sum, { value }) => sum + value, 0);
+
   return { base: terms.map(({ text }) => text), lines, overrides: [], total: base + added };
 }
 
 /** The fighter's breakdowns, with proficiency bonuses from `table`. */
-function golden({ bonus, mark }: ProficiencyTable): Record<string, Checked> {
+function golden({ bonus, mark }: ProficiencyTable): ReadonlyMap<string, Checked> {
   const prof = (formula: string, rank: Proficiency): Term => term(formula, bonus[rank], mark);
   // Scale mail's check penalty is inactive on the Strength- and Dexterity-based skills: its Strength is met.
   const checkPenalty = [`item ${SCALE_MAIL_CHECK_PENALTY} inactive (scale-mail)`];
+
   const skill = (slug: string, key: AttributeSlug, rank: Proficiency): Checked =>
     statistic([attribute(key), prof(`@prof.skill.${slug}`, rank)], key === 'str' || key === 'dex' ? checkPenalty : []);
+
   const ten = term('10', AC_BASE);
   const { Untrained, Trained, Expert } = Proficiency;
-  return {
+
+  const breakdowns = {
     // Dexterity +1 is under scale mail's +2 cap. Scale mail's bonus applies; the shield is not raised.
     ac: statistic(
       [ten, attribute('dex', '@attr.dex.capped'), prof('@prof.ac', Trained)],
@@ -160,8 +169,9 @@ function golden({ bonus, mark }: ProficiencyTable): Record<string, Checked> {
         statistic([term('0', 0)], [`item ${SCALE_MAIL_SPEED_PENALTY} inactive (scale-mail)`]),
       ]),
     ),
-    // Reach and the dying limit are plain numbers, there for a Change to move.
+    // Reach, the Step distance and the dying limit are plain numbers, there for a Change to move.
     reach: statistic([term('5', 5)]),
+    'step-distance': statistic([term('5', 5)]),
     'dying-max': statistic([term('4', 4)]),
     'class-dc': statistic([ten, attribute('str', '@attr.key'), prof('@prof.class-dc', Trained)]),
     // Melee with Strength; the javelin has a range increment, so it attacks with Dexterity.
@@ -170,6 +180,10 @@ function golden({ bonus, mark }: ProficiencyTable): Record<string, Checked> {
     // Strength damage on a melee or thrown weapon, whatever it attacks with.
     'strike-damage:longsword': statistic([attribute('str', '@weapon.damage')]),
     'strike-damage:javelin': statistic([attribute('str', '@weapon.damage')]),
+    ...Object.fromEntries(
+      // SAFETY: ATTRIBUTES is keyed by attribute slugs; Object.keys types keys as string.
+      (Object.keys(ATTRIBUTES) as Array<AttributeSlug>).map((key) => [`attribute:${key}`, statistic([attribute(key)])]),
+    ),
     'skill:acrobatics': skill('acrobatics', 'dex', Trained),
     'skill:arcana': skill('arcana', 'int', Untrained),
     'skill:athletics': skill('athletics', 'str', Trained),
@@ -194,10 +208,12 @@ function golden({ bonus, mark }: ProficiencyTable): Record<string, Checked> {
       ]),
     ),
   };
+
+  return new Map(Object.entries(breakdowns));
 }
 
-function totals(sheet: Record<string, Checked>): Record<string, number> {
-  return Object.fromEntries(Object.entries(sheet).map(([selector, { total }]) => [selector, total]));
+function totals(sheet: ReadonlyMap<string, Checked>): Record<string, number> {
+  return Object.fromEntries([...sheet].map(([selector, { total }]) => [selector, total]));
 }
 
 const facts = level1FighterFacts();
@@ -223,12 +239,19 @@ describe('Level 1 Fighter (golden)', () => {
       'speed:climb': 0,
       'speed:burrow': 0,
       reach: 5,
+      'step-distance': 5,
       'dying-max': 4,
       'class-dc': 17,
       'strike:longsword': 9,
       'strike:javelin': 6,
       'strike-damage:longsword': 4,
       'strike-damage:javelin': 4,
+      'attribute:str': 4,
+      'attribute:dex': 1,
+      'attribute:con': 2,
+      'attribute:int': 0,
+      'attribute:wis': 1,
+      'attribute:cha': 1,
       'skill:acrobatics': 4,
       'skill:arcana': 0,
       'skill:athletics': 7,
@@ -258,15 +281,15 @@ describe('Level 1 Fighter (golden)', () => {
     const unmet = checked(deriveStatistics(core, level1Fighter, { rules: level1FighterRules, facts: noFacts() }));
     const checkPenalty = [`item ${SCALE_MAIL_CHECK_PENALTY} applied (scale-mail)`];
     // Each total is the sheet's less 2; land Speed is 25 less 5.
-    expect(unmet['skill:acrobatics']).toMatchObject({ lines: checkPenalty, total: 2 });
-    expect(unmet['skill:athletics']).toMatchObject({ lines: checkPenalty, total: 5 });
-    expect(unmet['skill:stealth']).toMatchObject({ lines: checkPenalty, total: -1 });
-    expect(unmet['skill:thievery']).toMatchObject({ lines: checkPenalty, total: -1 });
-    expect(unmet['speed:land']).toMatchObject({
+    expect(unmet.get('skill:acrobatics')).toMatchObject({ lines: checkPenalty, total: 2 });
+    expect(unmet.get('skill:athletics')).toMatchObject({ lines: checkPenalty, total: 5 });
+    expect(unmet.get('skill:stealth')).toMatchObject({ lines: checkPenalty, total: -1 });
+    expect(unmet.get('skill:thievery')).toMatchObject({ lines: checkPenalty, total: -1 });
+    expect(unmet.get('speed:land')).toMatchObject({
       lines: [`item ${SCALE_MAIL_SPEED_PENALTY} applied (scale-mail)`],
       total: 20,
     });
     // Skills keyed to other attributes take no check penalty.
-    expect(unmet['skill:medicine']).toStrictEqual(derived['skill:medicine']);
+    expect(unmet.get('skill:medicine')).toStrictEqual(derived.get('skill:medicine'));
   });
 });

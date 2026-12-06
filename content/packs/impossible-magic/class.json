@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 9,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=74"
       }
     ],
     "description": [
@@ -142,6 +144,15 @@
       {
         "key": "GrantItem",
         "item": "2472d2a0-97af-59b2-a463-002e4cded932",
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 7]
@@ -987,7 +998,8 @@
       "keyAttribute": ["dex", "str"],
       "hitPoints": 8,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["melee", "spellcaster"]
     }
   },
   {
@@ -1001,7 +1013,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 27,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=75"
       }
     ],
     "description": [
@@ -1172,6 +1186,15 @@
       {
         "key": "GrantItem",
         "item": "2ae6e607-5b49-5a8d-aaeb-88ddfcf18a4e",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -1972,7 +1995,8 @@
       "keyAttribute": ["int"],
       "hitPoints": 8,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster"]
     }
   },
   {
@@ -1986,7 +2010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 43,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=76"
       }
     ],
     "description": [
@@ -3010,7 +3036,8 @@
       "keyAttribute": ["int"],
       "hitPoints": 8,
       "additionalSkills": 2,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster"]
     }
   },
   {
@@ -3024,7 +3051,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-magic"
+        "book": "impossible-magic",
+        "page": 63,
+        "aon": "https://2e.aonprd.com/Classes.aspx?ID=77"
       }
     ],
     "description": [
@@ -3217,6 +3246,15 @@
       {
         "key": "GrantItem",
         "item": "60a52ad4-ba9d-5f3e-a7fc-c0f5bfadd414",
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
         "predicate": [
           {
             "gte": ["self:level", 13]
@@ -4035,7 +4073,8 @@
       "keyAttribute": ["cha"],
       "hitPoints": 10,
       "additionalSkills": 3,
-      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19]
+      "skillIncreaseLevels": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "roles": ["spellcaster"]
     }
   }
 ]

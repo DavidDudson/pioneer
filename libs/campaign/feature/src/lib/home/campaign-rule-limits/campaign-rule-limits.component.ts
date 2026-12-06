@@ -1,6 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { AsyncData, AsyncPending, AsyncRegion, Heading, List, Skeleton, Stack, Surface, Text } from '@pioneer/frontier';
+import {
+  AsyncData,
+  AsyncPending,
+  AsyncRegion,
+  Card,
+  CardContent,
+  List,
+  Skeleton,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 
 import { CampaignRuleLimitStore } from '../../data/campaign-rule-limit-store';
 import { CampaignRuleLimitRow } from '../campaign-rule-limit-row/campaign-rule-limit-row.component';
@@ -20,11 +30,11 @@ const PLACEHOLDERS = ['first', 'second', 'third', 'fourth'] as const;
     AsyncPending,
     AsyncRegion,
     CampaignRuleLimitRow,
-    Heading,
+    Card,
+    CardContent,
     List,
     Skeleton,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],

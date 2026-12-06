@@ -2,35 +2,40 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CharacterId } from '@pioneer/character/domain';
-import {
-  AsyncData,
-  AsyncPending,
-  AsyncRegion,
-  DateDisplay,
-  Page,
-  PageBody,
-  PageHeader,
-  Skeleton,
-  Stack,
-  Tab,
-  Tabs,
-  Text,
-} from '@pioneer/frontier';
-import { VitalsView } from '@pioneer/rules/ui';
+import { DateDisplay, Page, PageBody, PageHeader, Skeleton, Stack, Tab, TabList, Tabs, Text } from '@pioneer/frontier';
 
-import { FeatDisplayStore } from '../../data/feat-display-store';
-import { CHARACTER_CONTENT_PROVIDERS } from '../../data/source-packs';
-import { SheetConditions } from '../sheet-conditions/sheet-conditions.component';
-import { SheetCounted } from '../sheet-counted/sheet-counted.component';
-import { SheetDeathTrack } from '../sheet-death-track/sheet-death-track.component';
+import { SheetContentGate } from '../../data/sheet-content-gate';
+import { SheetDrawers } from '../sheet-drawers/sheet-drawers.component';
+import { SheetFormPicker } from '../sheet-form-picker/sheet-form-picker.component';
+import { SheetForm } from '../sheet-form/sheet-form.component';
 import { SheetHeaderActions } from '../sheet-header-actions/sheet-header-actions.component';
-import { SheetHitPoints } from '../sheet-hit-points/sheet-hit-points.component';
+import { SheetHeaderRow } from '../sheet-header-row/sheet-header-row.component';
 import { SheetLastRoll } from '../sheet-last-roll/sheet-last-roll.component';
-import { SheetResources } from '../sheet-resources/sheet-resources.component';
-import { SHEET_ROLLS_PROVIDERS } from '../sheet-rolls';
+import { SheetPanels } from '../sheet-panels/sheet-panels.component';
 import { SHEET_TABS } from '../sheet-sections';
-import { SHEET_PLAY_PROVIDERS } from '../sheet-spender';
+import { SheetSidePanelHost } from '../sheet-side-panel/sheet-side-panel.component';
 import { SheetState } from '../sheet-state';
+import { CHARACTER_SHEET_PAGE_PROVIDERS } from './character-sheet-page-providers';
+
+/** Set when the character's header can show: the sheet bundle has arrived and been read. */
+const SHEET_HEADER_MARK = 'sheet:header';
+
+/** Set when the engine's numbers (the vitals) can show: the content the sheet derives them from has loaded too. */
+const SHEET_READY_MARK = 'sheet:ready';
+
+/**
+ * Marks the page's performance timeline once, the first time `reached` holds, so a measurement (`tools/sheet-waterfall.ts`)
+ * reads when the sheet painted without depending on its text. Must run in an injection context.
+ */
+function markOnce(name: string, reached: () => boolean): void {
+  let marked = false;
+  effect(() => {
+    if (!marked && reached()) {
+      marked = true;
+      performance.mark(name);
+    }
+  });
+}
 
 /**
  * Character sheet: one character under four tabs (play-and-campaigns.md, Sheet modes), each its own route below the
@@ -41,37 +46,29 @@ import { SheetState } from '../sheet-state';
 @Component({
   selector: 'pio-character-sheet-page',
   imports: [
-    AsyncData,
-    AsyncPending,
-    AsyncRegion,
     DateDisplay,
     Page,
     PageBody,
     PageHeader,
     RouterOutlet,
-    SheetDeathTrack,
-    SheetConditions,
-    SheetCounted,
+    SheetDrawers,
+    SheetForm,
+    SheetFormPicker,
     SheetHeaderActions,
-    SheetResources,
-    SheetHitPoints,
+    SheetHeaderRow,
     SheetLastRoll,
+    SheetPanels,
+    SheetSidePanelHost,
     Skeleton,
     Stack,
     Tab,
+    TabList,
     Tabs,
     Text,
     TranslocoPipe,
-    VitalsView,
   ],
   templateUrl: './character-sheet-page.component.html',
-  providers: [
-    SheetState,
-    ...SHEET_PLAY_PROVIDERS,
-    FeatDisplayStore,
-    ...CHARACTER_CONTENT_PROVIDERS,
-    ...SHEET_ROLLS_PROVIDERS,
-  ],
+  providers: [SheetContentGate, ...CHARACTER_SHEET_PAGE_PROVIDERS],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CharacterSheetPage {
@@ -87,5 +84,14 @@ export class CharacterSheetPage {
     effect(() => {
       this.sheet.store.select(this.id());
     });
+    // The sections load once the engine's content has settled, and not before the character is open: until then it reads the registry without items.
+    const gate = inject(SheetContentGate);
+    effect(() => {
+      if (this.character() !== undefined && !this.sheet.engineQuery().isPending()) {
+        gate.release();
+      }
+    });
+    markOnce(SHEET_HEADER_MARK, () => this.character() !== undefined);
+    markOnce(SHEET_READY_MARK, () => this.sheet.vitals() !== undefined);
   }
 }

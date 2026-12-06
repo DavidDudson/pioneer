@@ -1,12 +1,11 @@
-import { ApplicationRef, createComponent, EnvironmentInjector, signal } from '@angular/core';
-import type { ComponentRef, WritableSignal } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
+import type { WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import * as z from 'zod';
 
-import { TextInput } from '../../controls/text-input/text-input.component';
-import { projectBySelector } from '../../testing/project-by-selector';
+import { InlineFieldHost } from '../../testing/inline-field-host';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { toneVariants } from '../../tokens';
 import { InlineEdit, InlineEditStatus } from '../inline-edit';
@@ -31,23 +30,23 @@ interface Options {
   readonly save?: (value: string) => Promise<void>;
   /** A warning about the value as it stands. */
   readonly notice?: string;
+  /** A button ahead of the editor, in the same projected element, the editor marked `data-autofocus`. */
+  readonly leading?: boolean;
 }
 
-/**
- * Renders `fr-inline-field` labelled "Name" with an `fr-text-input` editor wired to the edit the way the
- * component's docs show, in the document so focus moves.
- */
-async function render({ loading = false, save, notice }: Options = {}): Promise<Rendered> {
+/** Renders the host in the document, so focus moves. */
+async function render({ loading = false, save, notice, leading = false }: Options = {}): Promise<Rendered> {
   TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
-  const environmentInjector = TestBed.inject(EnvironmentInjector);
   const appRef = TestBed.inject(ApplicationRef);
   const source = signal<string | undefined>(loading ? undefined : 'Valeros');
+
   const saveMock = vi.fn<(value: string) => Promise<void>>(
     save ??
       (async (value): Promise<void> => {
         source.set(value);
       }),
   );
+
   const edit = new InlineEdit<string>({
     source,
     empty: '',
@@ -56,41 +55,27 @@ async function render({ loading = false, save, notice }: Options = {}): Promise<
     isConflict: (error): boolean => error instanceof ConflictError,
   });
 
-  const editor: ComponentRef<TextInput> = createComponent(TextInput, { environmentInjector });
-  const editorHost = editor.location.nativeElement as HTMLElement;
-  editorHost.setAttribute('frInlineEditor', '');
-  editor.setInput('ariaLabel', 'Name');
-  editor.setInput('value', edit.draft());
-  editor.instance.value.subscribe((value) => {
-    edit.change(value);
-  });
-  editor.instance.committed.subscribe(() => {
-    edit.flushSoon();
-  });
-  editor.instance.cancelled.subscribe(() => {
-    edit.cancel();
+  const fixture = TestBed.createComponent(InlineFieldHost);
+  fixture.componentRef.setInput('edit', edit);
+  fixture.componentRef.setInput('notice', notice);
+  fixture.componentRef.setInput('leading', leading);
+  onTestFinished(() => {
+    fixture.destroy();
   });
 
-  const field = createComponent(InlineField<string>, {
-    environmentInjector,
-    projectableNodes: projectBySelector(InlineField, [editorHost]),
-  });
-  field.setInput('label', 'Name');
-  field.setInput('edit', edit);
-  field.setInput('notice', notice);
-  const host = field.location.nativeElement as HTMLElement;
-  document.body.append(host);
-  appRef.attachView(editor.hostView);
-  appRef.attachView(field.hostView);
-  onTestFinished(() => {
-    field.destroy();
-    editor.destroy();
-    host.remove();
-  });
   const stable = async (): Promise<void> => {
     await appRef.whenStable();
   };
+
   await stable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+  const host = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('fr-inline-field');
+
+  if (host === null) {
+    throw new Error('Expected the field to render');
+  }
+
   return { host, edit, source, save: saveMock, stable };
 }
 
@@ -105,32 +90,36 @@ function editorInput(rendered: Rendered): HTMLInputElement | null {
 async function open(rendered: Rendered): Promise<HTMLInputElement> {
   readButton(rendered)?.click();
   await rendered.stable();
-  const input = editorInput(rendered);
-  if (input === null) {
+  const editor = editorInput(rendered);
+
+  if (editor === null) {
     throw new Error('Expected the editor to open');
   }
-  return input;
+
+  return editor;
 }
 
-async function type(rendered: Rendered, input: HTMLInputElement, text: string): Promise<void> {
-  input.value = text;
-  input.dispatchEvent(new Event('input'));
+async function type(rendered: Rendered, editor: HTMLInputElement, text: string): Promise<void> {
+  editor.value = text;
+  editor.dispatchEvent(new Event('input'));
   await rendered.stable();
 }
 
-async function press(rendered: Rendered, input: HTMLInputElement, key: 'Enter' | 'Escape'): Promise<void> {
-  input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+async function press(rendered: Rendered, editor: HTMLInputElement, key: 'Enter' | 'Escape'): Promise<void> {
+  editor.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
   await rendered.edit.settled();
   await rendered.stable();
 }
 
 function revertButton(rendered: Rendered): HTMLButtonElement {
   const button = [...rendered.host.querySelectorAll('button')].find(
-    (element) => element.textContent.trim() === 'Revert',
+    (element) => element.getAttribute('aria-label') === 'Revert',
   );
+
   if (button === undefined) {
     throw new Error('Expected Revert');
   }
+
   return button;
 }
 
@@ -160,17 +149,23 @@ describe(InlineField, () => {
 
   it('swaps the read view for the projected editor on a press, and focuses it', async () => {
     const rendered = await render();
-    const input = await open(rendered);
+    const editor = await open(rendered);
     expect(readButton(rendered)).toBeNull();
-    expect(input.value).toBe('Valeros');
-    expect(document.activeElement).toBe(input);
+    expect(editor.value).toBe('Valeros');
+    expect(document.activeElement).toBe(editor);
+  });
+
+  it('focuses the control marked data-autofocus, not the first one ahead of it', async () => {
+    const rendered = await render({ leading: true });
+    const editor = await open(rendered);
+    expect(document.activeElement).toBe(editor);
   });
 
   it('saves a typed change at once on Enter, then shows it saved', async () => {
     const rendered = await render();
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    await press(rendered, input, 'Enter');
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    await press(rendered, editor, 'Enter');
     expect(rendered.save).toHaveBeenCalledExactlyOnceWith('Seelah');
     expect(rendered.edit.status()).toBe(InlineEditStatus.Success);
     expect(rendered.host.querySelector('[role="status"]')?.textContent.trim()).toBe('Saved');
@@ -178,9 +173,9 @@ describe(InlineField, () => {
 
   it('drops an unsaved change on Escape and goes back to the read view', async () => {
     const rendered = await render();
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    await press(rendered, input, 'Escape');
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    await press(rendered, editor, 'Escape');
     expect(rendered.save).not.toHaveBeenCalled();
     expect(editorInput(rendered)).toBeNull();
     expect(readButton(rendered)?.textContent.trim()).toBe('Valeros');
@@ -188,9 +183,9 @@ describe(InlineField, () => {
 
   it('saves and closes when focus leaves the field', async () => {
     const rendered = await render();
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
     await rendered.edit.settled();
     await rendered.stable();
     expect(rendered.save).toHaveBeenCalledExactlyOnceWith('Seelah');
@@ -199,10 +194,10 @@ describe(InlineField, () => {
 
   it('stays open when focus moves to Revert, inside the field', async () => {
     const rendered = await render();
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    await press(rendered, input, 'Enter');
-    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: revertButton(rendered) }));
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    await press(rendered, editor, 'Enter');
+    editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: revertButton(rendered) }));
     await rendered.stable();
     expect(rendered.edit.open()).toBe(true);
     expect(editorInput(rendered)).not.toBeNull();
@@ -210,12 +205,12 @@ describe(InlineField, () => {
 
   it('shows a validation problem inline and keeps an invalid draft open and unsaved', async () => {
     const rendered = await render();
-    const input = await open(rendered);
-    await type(rendered, input, ' ');
+    const editor = await open(rendered);
+    await type(rendered, editor, ' ');
     expect(alertText(rendered)).not.toBe('');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.danger);
-    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
-    await press(rendered, input, 'Enter');
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.danger);
+    editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    await press(rendered, editor, 'Enter');
     expect(rendered.save).not.toHaveBeenCalled();
     expect(editorInput(rendered)).not.toBeNull();
   });
@@ -226,11 +221,12 @@ describe(InlineField, () => {
         throw new Error('Offline');
       },
     });
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    await press(rendered, input, 'Enter');
+
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    await press(rendered, editor, 'Enter');
     expect(alertText(rendered)).toBe('Could not save. Try again.');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.danger);
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.danger);
   });
 
   it('reports a conflict inline as a warning', async () => {
@@ -239,24 +235,27 @@ describe(InlineField, () => {
         throw new ConflictError();
       },
     });
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    await press(rendered, input, 'Enter');
+
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    await press(rendered, editor, 'Enter');
     expect(alertText(rendered)).toBe('Changed elsewhere. Showing the latest version.');
-    expect(rendered.host.querySelector('[role="alert"]')?.classList).toContain(toneVariants.warning);
+    expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.warning);
   });
 
   it('is busy while a save is in flight', async () => {
     const gate = Promise.withResolvers<undefined>();
+
     const rendered = await render({
       save: async (value) => {
         await gate.promise;
         rendered.source.set(value);
       },
     });
-    const input = await open(rendered);
-    await type(rendered, input, 'Seelah');
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+
+    const editor = await open(rendered);
+    await type(rendered, editor, 'Seelah');
+    editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     await rendered.stable();
     expect(rendered.host.getAttribute('aria-busy')).toBe('true');
     gate.resolve(undefined);
@@ -267,15 +266,43 @@ describe(InlineField, () => {
 
   it('shows a notice under the value, read out with the edit button', async () => {
     const rendered = await render({ notice: 'Counts for nothing' });
-    const message = rendered.host.querySelector('fr-message');
+    const message = rendered.host.querySelector('fr-alert');
     expect(message?.textContent.trim()).toBe('Counts for nothing');
     const describedBy = readButton(rendered)?.getAttribute('aria-describedby');
-    expect(describedBy).toBe(message?.querySelector('span')?.id);
+    expect(describedBy).toBe(message?.querySelector('[role]')?.id);
     expect(document.querySelector(`#${String(describedBy)}`)?.textContent.trim()).toBe('Counts for nothing');
   });
 
   it('leaves the edit button undescribed without a notice', async () => {
     const rendered = await render();
     expect(readButton(rendered)?.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('names the editor with the label and sets it as the label target', async () => {
+    const rendered = await render();
+    const editor = await open(rendered);
+    const label = rendered.host.querySelector('label');
+    expect(label?.textContent.trim()).toBe('Name');
+    expect(label?.getAttribute('for')).toBe(editor.id);
+    expect(editor.getAttribute('aria-label')).toBe('Name');
+  });
+
+  it('describes the editor by the notice and marks it invalid with a problem showing', async () => {
+    const rendered = await render({ notice: 'This name is taken.' });
+    const editor = await open(rendered);
+    const noticeId = String(editor.getAttribute('aria-describedby'));
+    expect(rendered.host.querySelector(`[id="${noticeId}"]`)?.textContent.trim()).toBe('This name is taken.');
+    expect(editor.getAttribute('aria-invalid')).toBeNull();
+    await type(rendered, editor, ' ');
+    expect(editor.getAttribute('aria-invalid')).toBe('true');
+    expect(editor.getAttribute('aria-describedby')).toMatch(/message.*notice|notice.*message/u);
+  });
+
+  it('shows the draft in the editor as the edit changes it', async () => {
+    const rendered = await render();
+    const editor = await open(rendered);
+    rendered.edit.change('Seelah');
+    await rendered.stable();
+    expect(editor.value).toBe('Seelah');
   });
 });

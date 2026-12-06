@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocaleFormat, Text } from '@pioneer/frontier';
+import { BulkWeight } from '@pioneer/rules/sdk';
 import type { Bulk } from '@pioneer/rules/sdk';
 
 import { BULK_WEIGHT_MESSAGES, InventoryMessage } from '../../inventory/inventory-messages';
@@ -15,7 +16,7 @@ interface ShownBulk {
  * An item's Bulk as the rules print it: a number, "L" for light, "—" for negligible. No Bulk shows a dash.
  *
  * ```html
- * <pio-bulk-cell [bulk]="item.bulk" />
+ * <pio-bulk-cell [value]="item.bulk" />
  * ```
  */
 @Component({
@@ -26,17 +27,19 @@ interface ShownBulk {
 })
 export class BulkCell {
   /** Undefined for a kit, whose Bulk is its contents'. */
-  public readonly bulk = input.required<Bulk | undefined>();
+  public readonly value = input.required<Bulk | undefined>();
 
   readonly #format = inject(LocaleFormat);
 
   protected readonly shown = computed((): ShownBulk => {
-    const bulk = this.bulk();
+    const bulk = this.value();
+
     if (bulk === undefined) {
       return { key: PickerCellMessage.None, params: {} };
     }
-    return typeof bulk === 'number'
-      ? { key: InventoryMessage.BulkCount, params: { count: this.#format.number(bulk) } }
-      : { key: BULK_WEIGHT_MESSAGES[bulk], params: {} };
+
+    return bulk === BulkWeight.Negligible || bulk === BulkWeight.Light
+      ? { key: BULK_WEIGHT_MESSAGES[bulk], params: {} }
+      : { key: InventoryMessage.BulkCount, params: { count: this.#format.number(bulk) } };
   });
 }

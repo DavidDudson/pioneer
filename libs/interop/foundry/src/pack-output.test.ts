@@ -8,10 +8,11 @@ import { packFiles, packOutput } from './pack-output';
 import { coreRules, idOf, known, translate } from './testing/import-fixtures';
 import type { DocumentFixture } from './testing/import-fixtures';
 import { AID, RAISE_A_SHIELD, SHIELD_RAISED } from './testing/kind-fixtures';
+import type { Fields } from './translate-choice-reads';
 import { EnvelopeFailureReason } from './translate-envelope';
 import type { ImportTranslation } from './translate-import';
 
-function feat(id: string, name: string, system: object = {}): DocumentFixture {
+function feat(id: string, name: string, system: Fields = {}): DocumentFixture {
   return {
     id,
     name,
@@ -22,6 +23,7 @@ function feat(id: string, name: string, system: object = {}): DocumentFixture {
 
 const GRANTED = feat('grantedFeat00001', 'Granted');
 const GRANT = { key: 'GrantItem', uuid: 'Compendium.pf2e.feats-srd.Item.grantedFeat00001' };
+
 const GRANTER = feat('granterFeat00001', 'Granter', {
   rules: [GRANT],
   description: { value: '<p>See @UUID[Compendium.pf2e.feats-srd.Item.grantedFeat00001].</p>' },
@@ -29,7 +31,7 @@ const GRANTER = feat('granterFeat00001', 'Granter', {
 
 const context = { known };
 
-function slugsOf(translation: ImportTranslation): readonly string[] {
+function slugsOf(translation: ImportTranslation): ReadonlyArray<string> {
   return packOutput(translation, context).entries.map(({ pack, slug }) => `${pack}/${slug}`);
 }
 
@@ -50,17 +52,19 @@ function unsourced(translation: ImportTranslation): ImportTranslation {
     entries: translation.entries.map((entry) => {
       const copy = structuredClone(entry);
       Object.assign(copy.envelope, { sources: [] });
+
       return copy;
     }),
   };
 }
 
-function entryItem(backlog: readonly BacklogItem[], slug: string): BacklogItem | undefined {
+function entryItem(backlog: ReadonlyArray<BacklogItem>, slug: string): BacklogItem | undefined {
   return backlog.find((item) => item.type === BacklogItemType.Entry && item.slug === slug);
 }
 
-function gapsOf(backlog: readonly BacklogItem[], slug: string): readonly BacklogGap[] {
+function gapsOf(backlog: ReadonlyArray<BacklogItem>, slug: string): ReadonlyArray<BacklogGap> {
   const item = entryItem(backlog, slug);
+
   return item?.type === BacklogItemType.Entry ? item.gaps : [];
 }
 

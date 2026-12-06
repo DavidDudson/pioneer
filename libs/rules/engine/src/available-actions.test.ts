@@ -4,6 +4,7 @@ import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ActionData, ActionMode, ContentId, Origin, Proficiency, RollOption, Selector } from '@pioneer/rules/sdk';
 import type { Predicate } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { ActionOriginKind, ActionStatus, availableActions } from './available-actions';
 import type { ActionCandidate, ActionOrigin, AvailableAction, AvailableActionsInput } from './available-actions';
@@ -24,14 +25,15 @@ let counter = 0;
 
 function nextId(): ContentId {
   counter += 1;
+
   return ContentId.parse(`00000000-0000-4000-8000-${String(counter).padStart(ID_DIGITS, '0')}`);
 }
 
-function candidate(data: object, origin: ActionOrigin = BASIC): ActionCandidate {
+function candidate(data: JsonObject, origin: ActionOrigin = BASIC): ActionCandidate {
   return { id: nextId(), action: ActionData.parse(data), origin };
 }
 
-function factsOf(...options: readonly RollOption[]): PredicateFacts {
+function factsOf(...options: ReadonlyArray<RollOption>): PredicateFacts {
   return new PredicateFacts(options, CORE_NAMESPACES);
 }
 
@@ -47,13 +49,15 @@ function weigh(action: ActionCandidate, situation: Situation = {}): AvailableAct
     statistics: new Map(),
     ...situation,
   });
+
   if (first === undefined || rest.length > 0) {
     throw new Error('Expected one action');
   }
+
   return first;
 }
 
-function reasonKeys({ reasons }: AvailableAction): readonly string[] {
+function reasonKeys({ reasons }: AvailableAction): ReadonlyArray<string> {
   return reasons.map(({ key }) => key);
 }
 
@@ -68,6 +72,7 @@ function athleticsStatistics(): ReadonlyMap<Selector, StatisticResult> {
     definitions: [statistic('skill:athletics', '@attr.str')],
     proficiencyBonus: PLAYER_CORE_PROFICIENCY_BONUS,
   };
+
   return deriveStatistics(content, statisticInputs, { rules: [], facts: factsOf() });
 }
 
@@ -165,6 +170,7 @@ describe('availableActions frequency', () => {
     const action = candidate({ cost: 'reaction', trigger: WORDING, frequency: { max: 1, per: 'round' } });
 
     expect(weigh(action).status).toBe(ActionStatus.Available);
+    expect(weigh(action).recharge).toBeUndefined();
   });
 
   test('a frequency with no uses left makes the action unavailable for the period', () => {
@@ -174,6 +180,7 @@ describe('availableActions frequency', () => {
 
     expect(result.status).toBe(ActionStatus.Unavailable);
     expect(result.reasons).toStrictEqual([{ key: EngineMessage.ActionFrequencySpent, params: { per: 'round' } }]);
+    expect(result.recharge).toBe('round');
   });
 
   test('every reason that blocks an action is listed', () => {

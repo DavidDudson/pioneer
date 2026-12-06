@@ -2,6 +2,7 @@ import { computed } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character } from '@pioneer/character/domain';
 import { InlineEdit } from '@pioneer/frontier';
+import type { InlineEditOptions } from '@pioneer/frontier';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { ApiError } from '@pioneer/shared/web';
@@ -20,11 +21,13 @@ export interface FieldSpec<TValue> {
 }
 
 /** A rejected save: the server's field issue when it sent one, else the sheet's own wording. */
-export function describeSaveError(error: unknown): MessageDescriptor {
+export function describeSaveError(error: Error): MessageDescriptor {
   if (ApiError.isConflict(error)) {
     return message('character.sheet.conflict');
   }
+
   const [issue] = error instanceof ApiError ? error.issues : [];
+
   return issue?.message ?? message('character.sheet.saveFailed');
 }
 
@@ -33,9 +36,10 @@ export function sheetField<TValue>(
   character: Signal<Character | undefined>,
   { read, empty, schema, save, format }: FieldSpec<TValue>,
 ): InlineEdit<TValue> {
-  return new InlineEdit<TValue>({
+  const options: InlineEditOptions<TValue> = {
     source: computed(() => {
       const current = character();
+
       return current === undefined ? undefined : read(current);
     }),
     empty,
@@ -43,6 +47,7 @@ export function sheetField<TValue>(
     save,
     isConflict: (error) => ApiError.isConflict(error),
     describeError: describeSaveError,
-    ...(format === undefined ? {} : { format }),
-  });
+  };
+
+  return new InlineEdit<TValue>(format === undefined ? options : { ...options, format });
 }

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { BoostSource, CLASS_SLOT, SECOND_CLASS_SLOT } from '@pioneer/character/domain';
 import type { Character, CharacterVariantRule } from '@pioneer/character/domain';
-import { Occurrences, PathbuilderName, ImportKind, UnmatchedReason } from '@pioneer/interop/pathbuilder';
+import { ImportKind, Occurrences, PathbuilderName, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, UnmatchedName } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
 import { Attribute, ChoiceValue, ContentKind, SlotKey, VariantRuleId, VariantStructure } from '@pioneer/rules/sdk';
@@ -17,21 +17,23 @@ const amiri = UserId.parse(newId());
 const clock = fixedClock('2026-10-07T10:00:00Z');
 
 /** Mordred's human changeling, with the champion and oracle his dual class names loaded, and the Dual Class variant. */
-function mordredPack(classes: readonly string[]): ContentPackBuilder {
+function mordredPack(classes: ReadonlyArray<string>): ContentPackBuilder {
   const all = Object.values(Attribute);
+
   const pack = new ContentPackBuilder()
     .withId('player-core')
     .withAncestry('human', { boosts: [all] })
     .withHeritage('changeling', 'human')
     .withBackground('cursed', [['cha', 'str'], all])
     .withVariantRule('dual-class', [VariantStructure.SecondClass]);
+
   return classes.includes('champion') ? pack.withClass('champion', ['str', 'dex']).withClass('oracle', ['cha']) : pack;
 }
 
 const oracle = PathbuilderName.parse('Oracle');
 
 /** The class names an import left behind, if any. */
-function unmatchedClasses(report: CharacterImportReport): readonly UnmatchedName[] | undefined {
+function unmatchedClasses(report: CharacterImportReport): ReadonlyArray<UnmatchedName> | undefined {
   return report.unmatched.find((group) => group.kind === ImportKind.Class)?.names;
 }
 
@@ -39,7 +41,7 @@ function unmatchedClasses(report: CharacterImportReport): readonly UnmatchedName
 interface MordredImport {
   readonly character: Character;
   readonly report: CharacterImportReport;
-  readonly enabled: readonly CharacterVariantRule[];
+  readonly enabled: ReadonlyArray<CharacterVariantRule>;
 }
 
 /** Mordred imported over `pack`. */
@@ -48,6 +50,7 @@ async function importMordred(pack: ContentPackBuilder): Promise<MordredImport> {
   const characters = new InMemoryCharacterRepository();
   const importer = new PathbuilderImportService({ characters, content: fixedContent(pack.build()), variants }, clock);
   const { character, report } = await importer.importPathbuilder(amiri, mordredExport);
+
   return { character, report, enabled: await variants.listForCharacter(character.id) };
 }
 
@@ -73,6 +76,7 @@ describe('PathbuilderImportService.importPathbuilder: a dual class', () => {
       .withBackground('cursed', [['cha', 'str']])
       .withClass('champion', ['str', 'dex'])
       .withClass('oracle', ['cha']);
+
     const { character, report, enabled } = await importMordred(bare);
     expect(Object.keys(character.document.build.choices)).not.toContain(SECOND_CLASS_SLOT);
     expect(unmatchedClasses(report)).toStrictEqual([

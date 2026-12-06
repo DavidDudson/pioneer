@@ -1,11 +1,20 @@
 import { PredicateFacts, withKnown } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
 import { OriginHopKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentText, Level, OriginHop, RollOption } from '@pioneer/rules/sdk';
+import type {
+  AttributeModifiers,
+  CompanionKind,
+  CompanionTier,
+  ContentId,
+  ContentText,
+  Level,
+  OriginHop,
+  RollOption,
+} from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import { characterFacts, levelOptions } from './character-facts';
+import { characterFacts, inputOptions } from './character-facts';
 import type { CharacterFacts, FactState } from './character-facts';
 import type { AnsweredSlot, ChoicePicks, ChoiceSlot } from './choices';
 import type { ContentLookup, GrantError, GrantRoot } from './grant-entry';
@@ -13,6 +22,7 @@ import { walkGrants } from './grant-walk';
 import type { ConditionalGrant, GrantedItem } from './grant-walk';
 import { GrantsMessage } from './messages';
 import { byCodeUnit } from './order';
+import type { OwnedItem } from './owned-items';
 import { readRootSlots } from './root-slots';
 import type { RootSlot, RootSlotDefinition } from './root-slots';
 import { RoundLog } from './round-log';
@@ -20,15 +30,23 @@ import type { Round } from './round-log';
 import type { ToggleSlot, ToggleStates } from './toggles';
 
 export interface GrantInputs {
-  readonly roots: readonly GrantRoot[];
+  readonly roots: ReadonlyArray<GrantRoot>;
   readonly lookup: ContentLookup;
   /** The character's level, read as `self:level:<level>`. */
   readonly level: Level;
+  /** The character's attribute modifiers, read as `attribute:str:mod:2`; none when the caller has no boosts to give. */
+  readonly attributes?: AttributeModifiers | undefined;
+  /** The kinds of companion the character has live (ADR-0079). */
+  readonly companions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The tiers the animal companion has reached, each read as `self:companion:animal-companion:tier:<tier>`. */
+  readonly companionTiers?: ReadonlySet<CompanionTier> | undefined;
   /** What the caller knows of the moment (`terrain:forest`), on top of what the character's entries set. */
-  readonly situation: readonly RollOption[];
+  readonly situation: ReadonlyArray<RollOption>;
   readonly picks: ChoicePicks;
+  /** The items the character owns, which a `ChoiceSet` over them offers; none when the caller has no inventory. */
+  readonly owned?: ReadonlyArray<OwnedItem>;
   /** The slots the character has itself (its ancestry); their picks are roots too. */
-  readonly rootSlots: readonly RootSlotDefinition[];
+  readonly rootSlots: ReadonlyArray<RootSlotDefinition>;
   readonly toggles: ToggleStates;
   /** Which namespaces are known: the registry's merged table (`ContentRegistry.rollOptionNamespaces`). */
   readonly namespaces: NamespaceTable;
@@ -40,24 +58,24 @@ export interface GrantInputs {
  * to make, the toggles, the facts the set derives, and what failed.
  */
 export interface GrantResolution {
-  readonly items: readonly GrantedItem[];
+  readonly items: ReadonlyArray<GrantedItem>;
   /** Grants of an entry already on the character, without `allowDuplicate`. */
-  readonly duplicates: readonly GrantedItem[];
-  readonly conditional: readonly ConditionalGrant[];
+  readonly duplicates: ReadonlyArray<GrantedItem>;
+  readonly conditional: ReadonlyArray<ConditionalGrant>;
   /** `ChoiceSet` slots the player has yet to answer, or whose pick is not on offer. An open root slot is in `rootSlots`, with no `pick`. */
-  readonly open: readonly ChoiceSlot[];
-  readonly answered: readonly AnsweredSlot[];
+  readonly open: ReadonlyArray<ChoiceSlot>;
+  readonly answered: ReadonlyArray<AnsweredSlot>;
   /** Each root slot, open or answered, with what it offers. */
-  readonly rootSlots: readonly RootSlot[];
-  readonly toggles: readonly ToggleSlot[];
+  readonly rootSlots: ReadonlyArray<RootSlot>;
+  readonly toggles: ReadonlyArray<ToggleSlot>;
   /**
    * What the set says of the character, sorted: its level, the option each entry's kind sets (`feat:shield-block`),
    * its `RollOption` elements and the toggles that are on, and its picks' `rollOption`s.
    */
-  readonly rollOptions: readonly RollOption[];
+  readonly rollOptions: ReadonlyArray<RollOption>;
   /** `rollOptions` and the situation, with the namespaces the picks write known: what every predicate read last. */
   readonly facts: PredicateFacts;
-  readonly errors: readonly GrantError[];
+  readonly errors: ReadonlyArray<GrantError>;
 }
 
 /** A resolution before its root slots are added: what the rounds of walking produce. */
@@ -68,6 +86,7 @@ type Walked = Omit<GrantResolution, 'rootSlots'>;
  * settles in a handful, so reaching this means a chain of dependencies no character has.
  */
 const ROUNDS_MAX = 32;
+
 /** When rounds run out, the last two are compared to name what was still changing. */
 const LAST_ROUNDS = 2;
 const LIST_SEPARATOR = ', ';
@@ -83,14 +102,15 @@ function fingerprintOf({ options, known }: FactState): string {
 }
 
 /** The values found in every list, in the first list's order. */
-function common<Value>(lists: readonly (readonly Value[])[]): Value[] {
+function common<Value>(lists: ReadonlyArray<ReadonlyArray<Value>>): Array<Value> {
   const [first = [], ...rest] = lists;
   const others = rest.map((list) => new Set(list));
+
   return first.filter((value) => others.every((other) => other.has(value)));
 }
 
 /** The entries that set an option outside `kept`. */
-function settersOutside(derived: CharacterFacts, kept: ReadonlySet<RollOption>): ContentId[] {
+function settersOutside(derived: CharacterFacts, kept: ReadonlySet<RollOption>): Array<ContentId> {
   return [...derived.setBy].flatMap(([option, setBy]) => (kept.has(option) ? [] : setBy));
 }
 
@@ -104,8 +124,9 @@ type Kept = Omit<Walked, 'rollOptions' | 'facts'>;
 
 /** The parts of `round` every entry behind which is in `core`. */
 function keptOf({ walk, derived }: Round, core: ReadonlySet<ContentId>): Kept {
-  const inCore = (hops: readonly OriginHop[]): boolean =>
+  const inCore = (hops: ReadonlyArray<OriginHop>): boolean =>
     hops.every((hop) => hop.kind !== OriginHopKind.Grant || core.has(hop.by));
+
   return {
     items: walk.items.filter((item) => core.has(item.entry.id)),
     duplicates: walk.duplicates.filter((item) => inCore(item.origin.hops)),
@@ -122,21 +143,25 @@ function keptOf({ walk, derived }: Round, core: ReadonlySet<ContentId>): Kept {
  * at least one, since its rounds differ in an entry or in an option an entry set.
  */
 function involvedNames(
-  rounds: readonly Round[],
+  rounds: ReadonlyArray<Round>,
   core: ReadonlySet<ContentId>,
   kept: ReadonlySet<RollOption>,
-): string[] {
+): Array<string> {
   const names = new Map<ContentId, ContentText>();
   const involved = new Set<ContentId>();
+
   for (const { walk, derived } of rounds) {
     for (const { entry } of walk.items) {
       names.set(entry.id, entry.name);
     }
+
     const coming = walk.items.map((item) => item.entry.id).filter((id) => !core.has(id));
+
     for (const id of [...coming, ...settersOutside(derived, kept)]) {
       involved.add(id);
     }
   }
+
   return [...involved].flatMap((id) => names.get(id) ?? []).toSorted(byCodeUnit);
 }
 
@@ -149,7 +174,7 @@ class Fixpoint {
   }
 
   public resolve(): Walked {
-    return this.#settle({ options: levelOptions(this.#inputs.level), known: [] }, new RoundLog());
+    return this.#settle({ options: this.#initialOptions(), known: [] }, new RoundLog());
   }
 
   /** Walks against `state`; done once the set derives `state` again, else walks against what it derives. */
@@ -158,18 +183,23 @@ class Fixpoint {
     const round = this.#round(state);
     log.add(fingerprint, round);
     const next = fingerprintOf(round.derived);
+
     if (next === fingerprint) {
       return settled(round);
     }
+
     const loop = log.since(next);
+
     if (loop !== undefined) {
       return this.#unsettled(round, loop, (entries, count) => message(GrantsMessage.Oscillates, { entries, count }));
     }
+
     if (log.size === ROUNDS_MAX) {
       return this.#unsettled(round, log.latest(LAST_ROUNDS), (entries, count) =>
         message(GrantsMessage.TooManyRounds, { entries, count, maximum: ROUNDS_MAX }),
       );
     }
+
     return this.#settle(round.derived, log);
   }
 
@@ -177,8 +207,21 @@ class Fixpoint {
   #round(state: FactState): Round {
     const facts = this.#factsOf(state);
     const walk = walkGrants({ ...this.#inputs, facts });
-    const derived = characterFacts(walk, { level: this.#inputs.level, facts, toggles: this.#inputs.toggles });
+
+    const derived = characterFacts(walk, {
+      level: this.#inputs.level,
+      attributes: this.#inputs.attributes,
+      companions: this.#inputs.companions,
+      companionTiers: this.#inputs.companionTiers,
+      facts,
+      toggles: this.#inputs.toggles,
+    });
+
     return { walk, facts, derived };
+  }
+
+  #initialOptions(): Array<RollOption> {
+    return inputOptions(this.#inputs).toSorted(byCodeUnit);
   }
 
   #factsOf({ options, known }: FactState): PredicateFacts {
@@ -189,13 +232,14 @@ class Fixpoint {
    * Rounds that never settle: only what every one of them agrees on stays, taken from `last`. The entries that come
    * and go, or that set options that come and go, are named in an error.
    */
-  #unsettled(last: Round, rounds: readonly Round[], error: UnsettledError): Walked {
+  #unsettled(last: Round, rounds: ReadonlyArray<Round>, error: UnsettledError): Walked {
     const core = new Set(common(rounds.map(({ walk }) => walk.items.map((item) => item.entry.id))));
     const options = common(rounds.map(({ derived }) => derived.options));
     const known = common(rounds.map(({ derived }) => derived.known));
     const names = involvedNames(rounds, core, new Set(options));
     const failed: GrantError = { error: error(names.join(LIST_SEPARATOR), names.length), hops: [] };
     const kept = keptOf(last, core);
+
     return {
       ...kept,
       rollOptions: options,
@@ -220,5 +264,6 @@ class Fixpoint {
 export function resolveGrants(inputs: GrantInputs): GrantResolution {
   const root = readRootSlots(inputs.rootSlots, inputs.picks, inputs.lookup);
   const walked = new Fixpoint({ ...inputs, roots: [...inputs.roots, ...root.roots] }).resolve();
+
   return { ...walked, rootSlots: root.slots, errors: [...root.errors, ...walked.errors] };
 }

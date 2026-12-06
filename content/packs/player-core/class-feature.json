@@ -602,7 +602,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.x5jaCJxsmD5sx3KB"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["8eebcefa-8a75-5452-8efd-24d418862322"]
   },
   {
     "id": "8980a377-cef2-528d-abde-830a902fe55f",
@@ -4575,12 +4576,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.yksPhweBZYVCsE1A"
     },
@@ -4642,7 +4638,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "3094544c-ebbb-538b-9281-28aa546ed805",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "18a90f60-1221-56c3-8839-9bb833a2b5c3",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Zb7DuGbFoLEp0H1K"
     },
@@ -4795,7 +4802,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["item:proficiency:rank", 3]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.gApJtAdNb9ST4Ms9"
     },
@@ -4857,7 +4873,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "8d135d23-e339-5cfa-9dfc-1f69d299dbbd",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "557e5e59-f70f-5425-a1c4-ce2cdc17099c",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.urBGOPrUwBmkixAo"
     },
@@ -5000,7 +5027,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "01bccd1e-341a-5e65-afd2-806bff6c77db",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "663e3e43-67a9-5b9c-bbc3-8de585de2c57",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Qejo7FUWQtPTpgWH"
     },
@@ -5179,7 +5217,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": ["item:trait:agile", "target:mark:hunted-prey"]
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -3,
+        "predicate": [
+          "target:mark:hunted-prey",
+          {
+            "not": "item:trait:agile"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.6v4Rj7wWfOH1882r"
     },
@@ -5270,7 +5326,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.F57Na5VxfBp56kke"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["af8d349a-90fd-5ffb-9064-8bad395e8678"]
   },
   {
     "id": "3513178b-78d7-59da-aac8-d5ce3e8f6654",
@@ -5328,7 +5385,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "02e4f8f8-91f3-507c-b925-7e76f61571c0",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "384198f5-fa8a-5570-8dff-e9c35d2f0d0b",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.o8nHreMyiLi64rZz"
     },
@@ -5375,6 +5443,10 @@
         "key": "Proficiency",
         "selector": "attack:favored-weapon",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:deity-favored"]
       }
     ],
     "externalIds": {
@@ -7644,7 +7716,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -2,
+        "predicate": [
+          "target:mark:hunted-prey",
+          {
+            "gte": ["item:proficiency:rank", 3]
+          },
+          {
+            "not": "item:trait:agile"
+          }
+        ],
+        "display": {
+          "label": "Flurry"
+        }
+      },
+      {
+        "key": "MultipleAttackPenalty",
+        "selectors": ["attack"],
+        "value": -1,
+        "predicate": [
+          "item:trait:agile",
+          "target:mark:hunted-prey",
+          {
+            "gte": ["item:proficiency:rank", 3]
+          }
+        ],
+        "display": {
+          "label": "Flurry"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.JhLncIB10GSQowWL"
     },
@@ -7865,6 +7970,37 @@
         "key": "Proficiency",
         "selector": "skill:society",
         "rank": "trained"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "mastermind",
+        "choices": [
+          {
+            "value": "arcana",
+            "label": "Arcana"
+          },
+          {
+            "value": "nature",
+            "label": "Nature"
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism"
+          },
+          {
+            "value": "religion",
+            "label": "Religion"
+          }
+        ],
+        "prompt": "Select a skill to become trained in."
+      },
+      {
+        "key": "Proficiency",
+        "selector": {
+          "choice": "mastermind",
+          "prefix": "skill"
+        },
+        "rank": "trained"
       }
     ],
     "externalIds": {
@@ -7993,7 +8129,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.cGMSYAErbUG5E8X2"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["30fb0c4e-21ea-5a07-9916-a5ac9abf2796"]
   },
   {
     "id": "0de23384-d182-5d66-8d0e-7fc768ec25ac",
@@ -8553,7 +8690,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.nLwPMPLRne1HnL00"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6515cc94-5bf2-56b3-84f9-6332015a1a81"]
   },
   {
     "id": "2cb487a6-08e7-51fc-8dcc-4e29ff632745",
@@ -9026,6 +9164,15 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "target:mark:hunted-prey",
+          {
+            "or": ["item:category:simple", "item:category:martial", "item:category:unarmed"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9373,6 +9520,47 @@
         "selector": "defense:medium",
         "rank": "master",
         "predicate": ["feature:light-armor-mastery"]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "item:tag:sneak-attack",
+          "target:condition:off-guard",
+          {
+            "not": "item:category:unarmed"
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:weapon",
+          {
+            "or": [
+              {
+                "and": [
+                  "item:category:simple",
+                  {
+                    "lte": ["item:damage:die:faces", 8]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": ["item:category:martial", "item:category:advanced"]
+                  },
+                  {
+                    "lte": ["item:damage:die:faces", 6]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "sneak-attack"
       }
     ],
     "externalIds": {
@@ -12746,7 +12934,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "281fa16b-978a-5417-b6df-c4755dadcd4e",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "2da25522-53aa-572d-8a71-fcf05c0ccede",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.OnfrrwCfDFCFw0tc"
     },
@@ -13167,7 +13366,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:weapon",
+          {
+            "or": [
+              "item:trait:agile",
+              "item:trait:finesse",
+              {
+                "and": [
+                  "item:ranged",
+                  {
+                    "not": "item:thrown-melee"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "sneak-attack"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.j1JE61quDxdge4mg"
     },
@@ -14114,7 +14337,22 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": [
+          "encounter:round:1",
+          {
+            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+          },
+          {
+            "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.w6rMqmGzhUahdnA7"
     },
@@ -14617,7 +14855,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "cff1c9a4-2335-5fab-a390-39ec88ca587f",
+        "predicate": ["feature:warpriest"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "8092ca68-c354-5f1a-9e25-30a5cc3db2ba",
+        "predicate": ["feature:cloistered-cleric"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.gxNxfN9OBlQ1icus"
     },
@@ -14707,6 +14956,10 @@
         "key": "Proficiency",
         "selector": "attack:favored-weapon",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:deity-favored"]
       }
     ],
     "externalIds": {
@@ -15032,7 +15285,50 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "voice-of-nature",
+        "choices": [
+          {
+            "value": "e6799b06-142e-5f77-8d25-4f7c94a3fad6",
+            "label": "Animal Empathy"
+          },
+          {
+            "value": "8f39d3b1-bedb-5ed6-8fc1-f43753c4f8ad",
+            "label": "Plant Empathy"
+          }
+        ],
+        "prompt": "Select a druid feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "voice-of-nature"
+        }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "feat",
+        "choices": [
+          {
+            "value": "e6799b06-142e-5f77-8d25-4f7c94a3fad6",
+            "label": "Animal Empathy"
+          },
+          {
+            "value": "8f39d3b1-bedb-5ed6-8fc1-f43753c4f8ad",
+            "label": "Plant Empathy"
+          }
+        ],
+        "prompt": "Select a 1st-level class feat."
+      },
+      {
+        "key": "GrantItem",
+        "item": {
+          "choice": "feat"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.d5BFFHXFJYKs5LXr"
     },
@@ -15548,6 +15844,18 @@
             ]
           }
         ]
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["item:proficiency:rank", 2]
+          },
+          "class:swashbuckler",
+          {
+            "not": "item:category:unarmed"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -15666,6 +15974,15 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          "target:condition:off-guard",
+          {
+            "or": ["item:trait:agile", "item:trait:finesse"]
+          }
+        ]
       }
     ],
     "externalIds": {

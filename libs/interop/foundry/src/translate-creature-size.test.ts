@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
@@ -21,7 +22,9 @@ describe('CreatureSize from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       { key: RuleElementKey.CreatureSize, reach: { override: 0 }, resizeEquipment: true, value: 'tiny' },
     ]);
   });
@@ -49,6 +52,23 @@ describe('CreatureSize from Foundry', () => {
     expect(rules).toMatchObject([{ value: size }]);
   });
 
+  test('a reach written as text is read as feet, and an upgraded reach carries over', () => {
+    const { rules, untranslated } = translated({
+      key: 'CreatureSize',
+      reach: { override: '10' },
+      resizeEquipment: true,
+      value: 'large',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([{ reach: { override: 10 }, value: 'large' }]);
+
+    const upgrade = translated({ key: 'CreatureSize', reach: { upgrade: 15 }, value: 'huge' });
+
+    expect(upgrade.untranslated).toEqual([]);
+    expect(upgrade.rules).toMatchObject([{ reach: { upgrade: 15 }, value: 'huge' }]);
+  });
+
   test('a size read from a pick is kept for the backlog', () => {
     const { rules, untranslated } = translated({
       key: 'CreatureSize',
@@ -67,7 +87,9 @@ describe('ActorTraits from Foundry', () => {
     const { rules, untranslated } = translated({ add: ['plant'], key: 'ActorTraits', predicate: ['self:level'] });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       { key: RuleElementKey.ActorTraits, add: ['plant'], predicate: ['self:level'] },
     ]);
   });

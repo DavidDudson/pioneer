@@ -17,12 +17,15 @@ async function render(open: number, add: AddLanguage = async () => undefined): P
   fixture.componentRef.setInput('rows', DWARF_LANGUAGE_ROWS);
   fixture.componentRef.setInput('open', open);
   fixture.componentRef.setInput('add', add);
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   document.body.append(fixture.nativeElement as HTMLElement);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function host(fixture: ComponentFixture<LanguageAdd>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
@@ -31,15 +34,17 @@ function addButton(fixture: ComponentFixture<LanguageAdd>): HTMLButtonElement | 
 }
 
 function searchBox(fixture: ComponentFixture<LanguageAdd>): HTMLElement | null {
-  return host(fixture).querySelector<HTMLElement>('pio-language-picker input');
+  return host(fixture).querySelector<HTMLElement>('pio-table-picker input');
 }
 
 async function choose(fixture: ComponentFixture<LanguageAdd>, label: string): Promise<void> {
   const cell = await vi.waitFor(() => {
     const found = nameCells(host(fixture)).find((each) => each.textContent.trim() === label);
     expect(found).toBeDefined();
+
     return found;
   });
+
   cell?.click();
   await fixture.whenStable();
 }
@@ -100,14 +105,15 @@ describe(LanguageAdd, () => {
     const fixture = await render(1, async () => {
       throw new Error('offline');
     });
+
     addButton(fixture)?.click();
     await fixture.whenStable();
 
     await choose(fixture, 'Elven');
     await vi.waitFor(() => {
-      expect(host(fixture).querySelector('fr-message')).not.toBeNull();
+      expect(host(fixture).querySelector('fr-alert')).not.toBeNull();
     });
-    expect(host(fixture).querySelector('pio-language-picker')).not.toBeNull();
+    expect(host(fixture).querySelector('pio-table-picker')).not.toBeNull();
   });
 
   it('closes on Escape and returns focus to Add language', async () => {

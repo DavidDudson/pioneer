@@ -7,39 +7,9 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-broken-mindscape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.7RxVsRFGtZX9eIxq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.BrokenMindscape.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "action:failed-prophet-greedy-grab",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YXaiRbK6LFSHP5fV",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.GreedyGrab.Name"
-          }
-        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -49,18 +19,30 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-taboos",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.33PtgISC92HeTzRr",
+      "slug": "creature:aurosrath",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.JBqs1ubClFxHETSa",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
           "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
+            "key": "Note",
+            "predicate": ["item:damage:fire"],
+            "selector": "damage-received",
+            "text": "{item|description}",
+            "title": "{item|name}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
             "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.Taboos.Name"
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
           }
         }
       ]
@@ -68,18 +50,82 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-this-is-my-reality",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.QKzMfQLBrD48eTLq",
+      "slug": "creature:beiran-frosthunt",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.5arJo93OwqfLB3AY",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "(4 segments); Thresholds 36 (3 segments), 18 (2 segments)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "area-damage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "splash-damage"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:bibliodaemon",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.kfxdeVTJONSMfJbG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Gavel"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:corbayrant",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.TRmzCBwEeJFqiQ3D",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "blindsight (precise) 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
           "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.ThisIsMyReality.Name"
+            "key": "Note",
+            "selector": "damage-received",
+            "text": "{item|description}",
+            "title": "{item|name}"
           }
         }
       ]
@@ -87,77 +133,144 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-wealthsense",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8uOu4L083uOru5yi",
+      "slug": "creature:failed-prophet",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.37kLxtNV11aIPPja",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FailedProphet.Wealthsense.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "effect:effect-crimson-godsblood-serum",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.m942gdWRO19p0QS8",
-      "gaps": [
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "wealthsense (imprecise) 60 feet"
+        },
         {
-          "type": "rule",
-          "key": "ChoiceSet",
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
           "raw": {
-            "adjustName": false,
-            "choices": [
+            "exceptions": [
               {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:crimson-godsblood-serum-lesser",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Crimson Godsblood Serum (Lesser)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:crimson-godsblood-serum-moderate",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Crimson Godsblood Serum (Moderate)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:crimson-godsblood-serum-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Crimson Godsblood Serum (Greater)"
+                "definition": ["item:magical", "item:damage:type:bludgeoning"],
+                "label": "magical bludgeoning"
               }
             ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "crimson-godsblood-serum"
+            "key": "Resistance",
+            "type": "physical",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:lamp-blighter",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.9DeZiBTu0jJNLyN3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. magic"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "cold-iron"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:shroudwing",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.hqcLqrv4W6QBSgAa",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:torn-quartet",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.olc4TteO0olHUkCi",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "void healing"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:vorvorak",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.pdlOJpeKtLDMKjJY",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "canal walker"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "creature:walcofinde",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.0vbjFotLwkIoPy2m",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "Wall Glide"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.hp.negativeHealing",
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
+            "option": "target:condition:off-guard",
+            "toggleable": "totm"
           }
         }
       ]
@@ -215,43 +328,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "effect:effect-lost-in-the-crowd",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Jt7NnE7WeR7e9V6Q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.LostInTheCrowd.CrowdSize.Ten",
-                "value": 2
-              },
-              {
-                "label": "PF2E.SpecificRule.LostInTheCrowd.CrowdSize.Hundred",
-                "value": 4
-              }
-            ],
-            "flag": "crowdSizeBonus",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.LostInTheCrowd.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": "stealth",
-            "type": "circumstance",
-            "value": "@item.flags.system.rulesSelections.crowdSizeBonus"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "effect:effect-soul-well",
       "foundry": "Compendium.pf2e.feat-effects.Item.9YO84RSGcq3XcA0E",
       "gaps": [
@@ -269,52 +345,6 @@
             "predicate": ["self:signature:{item|origin.signature}"],
             "radius": 30,
             "traits": ["occult"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "effect:effect-trudds-strength",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.cB5nrsadZxDaxFjz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:trudds-strength",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Trudd's Strength"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:trudds-strength-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Trudd's Strength (Greater)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "trudds-strength"
           }
         }
       ]
@@ -464,34 +494,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "effect:spell-effect-veil-of-spirits",
-      "foundry": "Compendium.pf2e.spell-effects.Item.0L9LAkGW2FtmZOgb",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["veil-of-spirits:failure"],
-            "type": "spirit",
-            "value": "(@item.origin.level / 2)"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["veil-of-spirits:critical-failure"],
-            "type": "spirit",
-            "value": "@item.origin.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "equipment:shawl-of-seasons",
       "foundry": "Compendium.pf2e.equipment-srd.Item.o8l0mvCHAnQUfD6o",
       "gaps": [
@@ -604,22 +606,6 @@
       "slug": "feat:eagle-knight-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.2shqQYK6l3RUEqiQ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": [
-              "encounter:round:1",
-              {
-                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-              },
-              "self:participant:initiative:stat:diplomacy"
-            ],
-            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
@@ -745,30 +731,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "feat:immediate-rebuke",
-      "foundry": "Compendium.pf2e.feats-srd.Item.i5mNsZjIXfLAaoP8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:reactive-strike"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "feat:inflame-crowd",
       "foundry": "Compendium.pf2e.feats-srd.Item.YRjv9cxUAkeOiNAM",
       "gaps": [
@@ -802,22 +764,6 @@
       "slug": "feat:instrument-of-death",
       "foundry": "Compendium.pf2e.feats-srd.Item.d2InKGKNEdVnPfNf",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:lethal-edge"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",
@@ -932,24 +878,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "feat:opportune-opening",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3q7uo810lJJ09ghv",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["opportune-opening"],
-            "selectors": "strike-attack-roll",
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "feat:prophet-of-kalistrade-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.OGCb4N1RL0w6JkR8",
       "gaps": [
@@ -1050,14 +978,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.ZbK0WZRDjm1sfOKD",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.equipment-srd.Item.Spectral Dagger"
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",
@@ -1071,22 +991,6 @@
       "slug": "feat:stalwart-chant",
       "foundry": "Compendium.pf2e.feats-srd.Item.GcpMP7vMAuewyWUJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:stalwart-song"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",

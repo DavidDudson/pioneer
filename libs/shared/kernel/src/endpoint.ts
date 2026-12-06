@@ -5,15 +5,22 @@ import type { ValueOf } from './value-of';
 export const HttpMethod = {
   Get: 'GET',
   Post: 'POST',
+  Put: 'PUT',
   Patch: 'PATCH',
   Delete: 'DELETE',
 } as const;
+
 export type HttpMethod = ValueOf<typeof HttpMethod>;
+
+/** A param that serialises to the URL as text: the string or number it was encoded to. */
+const WireValue = z.union([z.string(), z.number()]);
 
 /** Schema for endpoints that take no path params. */
 export const NoParams = z.object({});
+
 /** Schema for endpoints that take no query string. Strict: unknown parameters are rejected. */
 export const NoQuery = z.strictObject({});
+
 /** Schema for endpoints that take no request body. */
 export const NoBody = z.undefined();
 
@@ -63,32 +70,45 @@ export class Endpoint<
 
   /** Resolve the path with encoded params and query, e.g. `/characters?sort=name`. */
   public url(params: z.output<TParams>, query?: z.output<TQuery>): string {
-    const wire: Readonly<Record<string, unknown>> = z.encode(this.params, params);
+    const wire = Object.entries(z.encode(this.params, params));
+
     const path = this.path.replaceAll(/:(?<name>\w+)/gu, (_match, name: string) => {
-      const value = wire[name];
-      if (typeof value !== 'string' && typeof value !== 'number') {
+      const value = WireValue.safeParse(wire.find(([key]) => key === name)?.[1]);
+
+      if (!value.success) {
         throw new TypeError(`Missing path param "${name}" for ${this.path}`);
       }
-      return encodeURIComponent(String(value));
+
+      return encodeURIComponent(String(value.data));
     });
+
     if (query === undefined) {
       return path;
     }
-    const encoded: Readonly<Record<string, unknown>> = z.encode(this.query, query);
+
+    const encoded = Object.entries(z.encode(this.query, query));
     const search = new URLSearchParams();
-    for (const [key, value] of Object.entries(encoded)) {
-      if (typeof value === 'string' || typeof value === 'number') {
-        search.append(key, String(value));
+
+    for (const [key, value] of encoded) {
+      const text = WireValue.safeParse(value);
+
+      if (text.success) {
+        search.append(key, String(text.data));
       }
     }
+
     const queryString = search.toString();
+
     return queryString === '' ? path : `${path}?${queryString}`;
   }
 }
 
 export type EndpointParams<TEndpoint> = TEndpoint extends Endpoint<infer TParams> ? z.output<TParams> : never;
+
 export type EndpointBody<TEndpoint> = TEndpoint extends Endpoint<z.ZodObject, infer TBody> ? z.output<TBody> : never;
+
 export type EndpointQuery<TEndpoint> =
   TEndpoint extends Endpoint<z.ZodObject, z.ZodType, z.ZodType, infer TQuery> ? z.output<TQuery> : never;
+
 export type EndpointResponse<TEndpoint> =
   TEndpoint extends Endpoint<z.ZodObject, z.ZodType, infer TResponse> ? z.output<TResponse> : never;

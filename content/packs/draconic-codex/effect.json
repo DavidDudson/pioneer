@@ -52,6 +52,16 @@
             "affects": "enemies"
           }
         ]
+      },
+      {
+        "key": "Weakness",
+        "type": ["area-damage"],
+        "value": 5
+      },
+      {
+        "key": "Weakness",
+        "type": ["splash-damage"],
+        "value": 5
       }
     ],
     "externalIds": {
@@ -183,7 +193,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": [
+            "item:equipped",
+            {
+              "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
+            }
+          ]
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["blood-and-spirit:holy"],
+        "property": "traits",
+        "mode": "add",
+        "value": "holy"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.tu36I5HWaqOjaLVu"
     },
@@ -322,7 +355,8 @@
         "unit": "round",
         "expiry": "turn-end"
       }
-    }
+    },
+    "supersedes": ["36f45c60-359d-5627-a24c-d03929c67ddd"]
   },
   {
     "id": "3c67725a-38a5-54f5-b122-277fee21723b",
@@ -375,7 +409,8 @@
         "unit": "round",
         "expiry": "turn-end"
       }
-    }
+    },
+    "supersedes": ["f4d44a7a-6e35-5fe2-a0d9-e2dd9e5eafea"]
   },
   {
     "id": "dbd7108b-de91-58bb-b855-bee5b786ffb3",
@@ -572,6 +607,11 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 1
+      },
+      {
+        "key": "Resistance",
+        "type": ["bludgeoning"],
+        "value": "floor(@item.origin.level / 2)"
       }
     ],
     "externalIds": {
@@ -674,6 +714,38 @@
         "property": "traits",
         "mode": "add",
         "value": "mental"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:slug:breathe-fire",
+          {
+            "gte": ["item:rank", 3]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you cast _breathe fire_ at 3rd-rank or higher, creatures in the spell's area must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:will",
+                "basic": true
+              },
+              {
+                "type": "text",
+                "text": " save instead of a basic Reflex save, and in addition to taking the spell's normal damage on a failure, they're Frightened 1. This adds the emotion, fear, and mental traits to the spell."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -955,7 +1027,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["134488de-39c1-5075-b39f-ed8aecd1ad62"]
   },
   {
     "id": "2a057261-7df8-5ebb-ac8d-2dbeefd858b9",
@@ -1182,7 +1255,8 @@
         "unit": "round",
         "expiry": "turn-end"
       }
-    }
+    },
+    "supersedes": ["955c3ad8-97ec-523b-8aaf-cf46e9b27545"]
   },
   {
     "id": "6027dc76-dc65-5e7a-b594-92ec18b73249",
@@ -1448,6 +1522,89 @@
         ],
         "prompt": "Granted Effect",
         "rollOption": "inspire-envoy"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus-value",
+        "choices": [
+          {
+            "value": "1",
+            "label": "Adult Sovereign Dragon"
+          },
+          {
+            "value": "2",
+            "label": "Ancient Sovereign Dragon"
+          },
+          {
+            "value": "3",
+            "label": "Sovereign Archdragon"
+          }
+        ],
+        "prompt": "Dragon Granting the Effect",
+        "rollOption": "effect-inspire-envoy-bonus-value"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:1"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack"],
+        "type": "status",
+        "value": 2,
+        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack"],
+        "type": "status",
+        "value": 3,
+        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:3"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:1"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 2,
+        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 3,
+        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:3"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["cha-based", "perception", "save:will"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:1"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["cha-based", "perception", "save:will"],
+        "type": "status",
+        "value": 2,
+        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["cha-based", "perception", "save:will"],
+        "type": "status",
+        "value": 3,
+        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:3"]
       }
     ],
     "externalIds": {
@@ -1461,7 +1618,8 @@
         "unit": "day",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["9f220ed6-7918-52a3-aae5-96e69e2ef488"]
   },
   {
     "id": "b7a3b2ff-b302-522c-b7b4-e7c3a74c1cd2",
@@ -1708,6 +1866,123 @@
           }
         ],
         "prompt": "Select an unarmed attack."
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "material",
+        "choices": [
+          {
+            "value": "cold-iron",
+            "label": "Cold Iron"
+          },
+          {
+            "value": "silver",
+            "label": "Silver"
+          },
+          {
+            "value": "adamantine",
+            "label": "Adamantine",
+            "predicate": [
+              {
+                "gte": ["self:level", 17]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a material.",
+        "rollOption": "effect-mineral-deposits-material"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "attack",
+        "choices": [
+          {
+            "value": "claw",
+            "label": "Claw"
+          },
+          {
+            "value": "jaws",
+            "label": "Jaws"
+          },
+          {
+            "value": "tail",
+            "label": "Tail"
+          }
+        ],
+        "prompt": "Select an unarmed attack.",
+        "rollOption": "effect-mineral-deposits-attack"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:claw"],
+        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:claw"],
+        "property": "materials",
+        "mode": "add",
+        "value": "cold-iron"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:jaws"],
+        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:jaws"],
+        "property": "materials",
+        "mode": "add",
+        "value": "cold-iron"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:tail"],
+        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:tail"],
+        "property": "materials",
+        "mode": "add",
+        "value": "cold-iron"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:claw"],
+        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:claw"],
+        "property": "materials",
+        "mode": "add",
+        "value": "silver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:jaws"],
+        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:jaws"],
+        "property": "materials",
+        "mode": "add",
+        "value": "silver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:tail"],
+        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:tail"],
+        "property": "materials",
+        "mode": "add",
+        "value": "silver"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:claw"],
+        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:claw"],
+        "property": "materials",
+        "mode": "add",
+        "value": "adamantine"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:jaws"],
+        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:jaws"],
+        "property": "materials",
+        "mode": "add",
+        "value": "adamantine"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:base:tail"],
+        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:tail"],
+        "property": "materials",
+        "mode": "add",
+        "value": "adamantine"
       }
     ],
     "externalIds": {
@@ -1981,7 +2256,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-effects.Item.eFb1PU15j7t7wxqp"
     },
@@ -2176,7 +2456,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-effects.Item.SrUJbUErv3pjBRCw"
     },
@@ -2233,7 +2518,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["9be13afd-07d4-5bb0-b6f5-3fb15d97e2a2"]
   },
   {
     "id": "55278072-8138-5807-86bc-0c7f4332b437",

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8148"
       }
     ],
     "description": [
@@ -56,7 +58,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8149"
       }
     ],
     "description": [
@@ -89,6 +93,68 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is so distracted by the visions that they are "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is slowed 1 and "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "ref",
+                  "id": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+                  "label": "Stupefied 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute. In addition, the creature suffers the effects of the spell nightmare the next time it rests. If the creature fails or critically fails against this effect, the effect repeats each time the creature attempts to sleep until it succeeds on its save or 6 days have passed. You do not need to know the creature's name or remain on the same planet for the creature to experience these nightmares."
+                }
+              ]
             }
           },
           {
@@ -231,7 +297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8179"
       }
     ],
     "description": [
@@ -347,7 +415,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8145"
       }
     ],
     "description": [
@@ -389,6 +459,15 @@
               "text": "Avenging Runelord Dedication; expert proficiency in a spear or polearm"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Avenging Runelord Dedication",
+          "predicate": ["feat:avenging-runelord-dedication"]
+        },
+        {
+          "text": "expert proficiency in a spear or polearm"
         }
       ]
     }
@@ -695,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 72,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8139"
       }
     ],
     "description": [
@@ -848,7 +929,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8152"
       }
     ],
     "description": [
@@ -925,7 +1008,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8167"
       }
     ],
     "description": [
@@ -1008,7 +1093,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8172"
       }
     ],
     "description": [
@@ -1066,7 +1153,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8150"
       }
     ],
     "description": [
@@ -1249,7 +1338,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8158"
       }
     ],
     "description": [
@@ -1398,7 +1489,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8184"
       }
     ],
     "description": [
@@ -1548,6 +1641,162 @@
     }
   },
   {
+    "id": "39ef3105-2ea6-535c-a414-03fa20cae17b",
+    "pack": "revenge-of-the-runelords",
+    "kind": "feat",
+    "slug": "feat:doomsayers-calling",
+    "name": "Doomsayer's Calling",
+    "level": 1,
+    "rarity": "rare",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "revenge-of-the-runelords"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "As long as people have dwelt in the world, there have been those who foresaw, feared, or worked toward that world's end. You know all things must end and have long felt that at some point in your life, you would stand on the precipice of Golarion's final fate—not to usher it along, but to deny the agents of this doomsday the satisfaction of seeing your world end. Until then, you'll do your best to keep the world and your allies in shape to face these ultimate threats. When you attempt a check to Repair, Administer First Aid, or Treat Wounds (but not when you use "
+          },
+          {
+            "type": "ref",
+            "id": "9848970b-02f3-562b-9a64-29e42647bbc1"
+          },
+          {
+            "type": "text",
+            "text": "), you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed on a check to Repair or Administer First Aid, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " help to prevent (or at least forestall) doomsday by keeping allies (and their gear) in good health (or repair), console those who are despondent"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " knowingly aid in any plot to end the world, mock or deride those who predict the end of the world"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.Gsltv71YQJc55XSS"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
+    "id": "317d8448-25da-529a-8c3e-8bcd170288bd",
+    "pack": "revenge-of-the-runelords",
+    "kind": "feat",
+    "slug": "feat:dreamers-calling",
+    "name": "Dreamer's Calling",
+    "level": 1,
+    "rarity": "rare",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "revenge-of-the-runelords"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your dreams have always felt more real than reality itself, and upon learning of the Dimension of Dreams you weren't surprised—indeed, you've often found yourself entering these Dreamlands when you sleep. You've long felt that something in the Dreamlands has been calling to you, and that some great rescue or revelation awaits in a dream you've yet to experience. In the meantime, your dreams remain a potent source of inspiration and power, and the ability to draw from them to affect the waking world is something you've always been able to do. When you attempt an Arcana, Nature, Religion, or Occultism check to "
+          },
+          {
+            "type": "ref",
+            "id": "3c873e49-a1c4-53b5-9694-66b860d94d43"
+          },
+          {
+            "type": "text",
+            "text": ", or when you attempt a check to Craft any work of art, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed at a check to Craft or at a Recall Knowledge check about a subject associated with dreaming or the Dreamlands, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " share your dreams with your friends and take interest if they share their dreams with you, take inspiration from your dreams when you create"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " deny a creature (including yourself) the chance to sleep long enough to dream, deride those who have ambitions that they're unlikely to ever achieve"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.HnUzQqmAphx9nXDt"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "b650869d-c0d7-5e83-8320-e20d8fc11bfa",
     "pack": "revenge-of-the-runelords",
     "kind": "feat",
@@ -1559,7 +1808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8173"
       }
     ],
     "description": [
@@ -1604,7 +1855,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8165"
       }
     ],
     "description": [
@@ -1658,7 +1911,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8140"
       }
     ],
     "description": [
@@ -1719,7 +1974,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8187"
       }
     ],
     "description": [
@@ -1820,7 +2077,60 @@
             "dc": {
               "against": "class-or-spell-dc"
             },
-            "options": ["inflicts:slowed", "inflicts:stunned"]
+            "options": ["inflicts:slowed", "inflicts:stunned"],
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected by the fractured timeflow."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 round."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 3"
+                },
+                {
+                  "type": "text",
+                  "text": ", then slowed 2 for 1 round after they recover from being stunned."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1946,7 +2256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8151"
       }
     ],
     "description": [
@@ -2075,7 +2387,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8189"
       }
     ],
     "description": [
@@ -2198,7 +2512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8185"
       }
     ],
     "description": [
@@ -2286,7 +2602,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8154"
       }
     ],
     "description": [
@@ -2380,7 +2698,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8153"
       }
     ],
     "description": [
@@ -2483,7 +2803,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8159"
       }
     ],
     "description": [
@@ -2541,7 +2863,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8180"
       }
     ],
     "description": [
@@ -2599,7 +2923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8168"
       }
     ],
     "description": [
@@ -2691,6 +3017,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-start"
+        },
         "frequency": {
           "max": 1,
           "per": "minute"
@@ -2710,7 +3039,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8160"
       }
     ],
     "description": [
@@ -2794,7 +3125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8155"
       }
     ],
     "description": [
@@ -2847,7 +3180,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8176"
       }
     ],
     "description": [
@@ -2880,6 +3215,32 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The spell or ability affects you normally."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature's attempt to target you is slightly hindered. If your AC is being targeted, you gain a +2 circumstance bonus to your AC. If you need to attempt a saving throw, you gain a +2 circumstance bonus to the save."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature's attempt to target you is significantly hindered. If your AC is being targeted, you gain a +2 circumstance bonus to your AC, and a critical hit against you becomes a normal hit. If you need to attempt a saving throw, you gain a +2 circumstance bonus to the save, and if you critically fail, you fail instead."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature's attempt to target you fails, and the actions it used to make the attempt are wasted."
+                }
+              ]
             }
           },
           {
@@ -2992,7 +3353,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 81,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8169"
       }
     ],
     "description": [
@@ -3056,7 +3419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8162"
       }
     ],
     "description": [
@@ -3184,7 +3549,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8186"
       }
     ],
     "description": [
@@ -3285,7 +3652,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8174"
       }
     ],
     "description": [
@@ -3382,6 +3751,9 @@
             ]
           }
         ],
+        "triggerEvent": {
+          "event": "turn-end"
+        },
         "frequency": {
           "max": 1,
           "per": "day"
@@ -3401,7 +3773,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8156"
       }
     ],
     "description": [
@@ -3431,6 +3805,15 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Heroic Scion Dedication",
+          "predicate": ["feat:heroic-scion-dedication"]
+        },
+        {
+          "text": "familiar or nimble or savage animal companion"
+        }
       ]
     }
   },
@@ -3446,7 +3829,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8141"
       }
     ],
     "description": [
@@ -3498,6 +3883,146 @@
     }
   },
   {
+    "id": "2c0cb1f9-afcc-5007-85b9-cc1eee082150",
+    "pack": "revenge-of-the-runelords",
+    "kind": "feat",
+    "slug": "feat:runelords-calling",
+    "name": "Runelord's Calling",
+    "level": 1,
+    "rarity": "rare",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "revenge-of-the-runelords"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Even before Karzoug rose, you felt something tugging to you from beyond. Strange memories, sudden insights, vivid dreams, or wild hunches that lead to discoveries or unexpected successes have been the norm for you. Once knowledge of the legacies of Thassilon began to spread anew into the modern world after Karzoug rose from slumber, you've increasingly come to realize these visions and inspirations come to you from the past—maybe even one of your past lives—and that something from the time before Earthfall in ancient Thassilon is linked to your soul. When you attempt a check to Identify Magic, Learn a Spell, or cast a ritual, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed at an Arcana, Nature, Occultism, or Religion check to Identify Magic, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " seek out rare magic spells and items from ancient Thassilon, learn knowledge about Thassilon that has been forgotten"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " willingly destroy ancient texts or other forms of written knowledge without first preserving that lore in some way, treat another's convictions or beliefs as fantasy or delusion"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.5M7ybjAyttZHAdtT"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
+    "id": "681f4fb8-2c56-5271-9542-1eb8fd02419b",
+    "pack": "revenge-of-the-runelords",
+    "kind": "feat",
+    "slug": "feat:sagas-calling",
+    "name": "Saga's Calling",
+    "level": 1,
+    "rarity": "rare",
+    "traits": ["calling", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "revenge-of-the-runelords"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The Saga Lands do not come by that appellation lightly, for the storied legacies of this region predate Earthfall and have roots in worlds far beyond Golarion. Whether you were born in these lands or drawn there, those storied legacies have resonated with you on a supernatural level. It seems like each time you learn of some new legend or tale of this land passed down through the generations, there's something in it that directly applies to your life. You've taken to relying upon these legends—be they ancient or modern—as guideposts for your own life's course, knowing full well that they're calling to you and that you're destined to be the focus of one yourself. When you attempt a Performance check or a check to Gather Information, you can spend a Mythic Point to attempt the check at mythic proficiency. The first time each day that you critically succeed at a check to Gather Information, you regain a Mythic Point."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Edicts",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " do what you can to protect the people of the Saga Lands, preserve legends and myths in writing or other forms of art for future generations to enjoy and learn from"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Anathema",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " allow those in the Saga Lands who need aid to suffer if there's something you can do to help them, regard your own saga as more important than anyone else's, since your tale has yet to be fully told—and not even you know its ending"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd9c6ece-e891-5dd9-8e17-2ccbb1a76e18"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.BJQt9j4HAwic5AST"
+    },
+    "data": {
+      "category": "calling"
+    }
+  },
+  {
     "id": "38894294-d0a7-576c-84bb-a734c8931558",
     "pack": "revenge-of-the-runelords",
     "kind": "feat",
@@ -3509,7 +4034,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8170"
       }
     ],
     "description": [
@@ -3596,7 +4123,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8142"
       }
     ],
     "description": [
@@ -3619,7 +4148,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "gte": ["item:cast:actions", 2]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are Concealed until the beginning of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.OZmR9ZSAZyPoJuDj"
     },
@@ -3650,7 +4202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8181"
       }
     ],
     "description": [
@@ -3711,7 +4265,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8146"
       }
     ],
     "description": [
@@ -3727,6 +4283,49 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " as it fights off your runelord's influence. You gain awareness of its abilities and weaknesses as if you achieved a critical success on a "
+                },
+                {
+                  "type": "ref",
+                  "id": "3c873e49-a1c4-53b5-9694-66b860d94d43"
+                },
+                {
+                  "type": "text",
+                  "text": " check to identify the creature."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature relinquishes control of its faculties and abilities. You gain awareness of its abilities and weaknesses as success. You control the creature until the end of its next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but you control the creature for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -3846,7 +4445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8163"
       }
     ],
     "description": [
@@ -3911,7 +4512,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8171"
       }
     ],
     "description": [
@@ -3967,7 +4570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8188"
       }
     ],
     "description": [
@@ -4043,7 +4648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 83,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8177"
       }
     ],
     "description": [
@@ -4105,7 +4712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 80,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8166"
       }
     ],
     "description": [
@@ -4170,7 +4779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8164"
       }
     ],
     "description": [
@@ -4257,7 +4868,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 78,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8157"
       }
     ],
     "description": [
@@ -4333,7 +4946,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8182"
       }
     ],
     "description": [
@@ -4378,7 +4993,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 79,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8161"
       }
     ],
     "description": [
@@ -4463,7 +5080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8147"
       }
     ],
     "description": [
@@ -4564,7 +5183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8183"
       }
     ],
     "description": [
@@ -4609,7 +5230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8178"
       }
     ],
     "description": [
@@ -4692,7 +5315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 73,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8143"
       }
     ],
     "description": [
@@ -4776,7 +5401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "revenge-of-the-runelords"
+        "book": "revenge-of-the-runelords",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8144"
       }
     ],
     "description": [

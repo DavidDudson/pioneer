@@ -2,8 +2,9 @@ import { describe, expect, test } from 'bun:test';
 
 import { FormulaValue } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { DamageType, NumericItemProperty, RollOption, RollOptionTail, Slug, Trait } from '@pioneer/rules/sdk';
+import { DamageType, NumericItemProperty, RichText, RollOption, RollOptionTail, Slug, Trait } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { alterItem } from './item-alterations';
 import type { AlterableItem, AlteredItem } from './item-alterations';
@@ -11,7 +12,7 @@ import { inPlay } from './testing';
 
 const facts = new PredicateFacts([RollOption.parse('self:effect:rage')], CORE_NAMESPACES);
 
-function itemNumbers(pairs: readonly (readonly [NumericItemProperty, number])[]): AlterableItem['numbers'] {
+function itemNumbers(pairs: ReadonlyArray<readonly [NumericItemProperty, number]>): AlterableItem['numbers'] {
   return new Map(pairs.map(([property, value]) => [property, FormulaValue.parse(value)]));
 }
 
@@ -47,12 +48,12 @@ function numberOf({ numbers }: AlteredItem, property: NumericItemProperty): numb
 const reachWeapons = ['item:type:weapon'];
 
 /** An alteration of a weapon: the property, how it changes and to what. */
-function alteration(property: string, mode: string, value: string): [object, string] {
+function alteration(property: string, mode: string, value: string): [RuleJson, string] {
   return [{ key: 'ItemAlteration', items: reachWeapons, property, mode, value }, 'x'];
 }
 
 /** A hardness alteration of shields that only holds while `predicate` does. */
-function hardnessWhen(predicate: string): object {
+function hardnessWhen(predicate: string): RuleJson {
   return {
     key: 'ItemAlteration',
     items: ['item:trait:shield'],
@@ -64,8 +65,9 @@ function hardnessWhen(predicate: string): object {
 }
 
 /** `item` after elements, each `[element, entry]`, in that order. */
-function altered(item: AlterableItem, placed: readonly (readonly [object, string])[]): AlteredItem {
+function altered(item: AlterableItem, placed: ReadonlyArray<readonly [RuleJson, string]>): AlteredItem {
   const rules = placed.map(([element, entry], rule) => inPlay(element, entry, { rule }));
+
   return alterItem({ rules, facts }, item);
 }
 
@@ -218,5 +220,100 @@ describe('alterItem: traits, damage type, materials and runes', () => {
 
     expect(result.materials).toEqual([Slug.parse('cold-iron')]);
     expect(result.propertyRunes).toEqual([Slug.parse('shock')]);
+  });
+});
+
+describe('alterItem: an action’s damage dice and description', () => {
+  const BREATH: AlterableItem = {
+    rollOptions: ['type:action', 'slug:dragon-breath-dragon-form'].map((option) => RollOptionTail.parse(option)),
+    numbers: itemNumbers([[NumericItemProperty.DamageDice, 10]]),
+    traits: [],
+    damageType: undefined,
+    materials: [],
+    propertyRunes: [],
+  };
+
+  const reachBreath = ['item:slug:dragon-breath-dragon-form'];
+
+  const extraDice = {
+    key: 'ItemAlteration',
+    items: reachBreath,
+    property: 'damage-dice',
+    mode: 'add',
+    value: 'ternary(gte(@item.level, 8), 4, 0)',
+  };
+
+  test.each([
+    [6, 10],
+    [8, 14],
+  ])('a formula of @item.level reads the rank the effect was cast at: rank %i gives %i dice', (rank, dice) => {
+    const rules = [inPlay(extraDice, 'dragon-form', { itemLevel: rank })];
+
+    expect(numberOf(alterItem({ rules, facts }, BREATH), 'damage-dice')).toBe(dice);
+  });
+
+  test('a formula of @item.level has no value for an element with no item level, so nothing changes', () => {
+    const rules = [inPlay(extraDice, 'dragon-form')];
+
+    expect(numberOf(alterItem({ rules, facts }, BREATH), 'damage-dice')).toBe(10);
+  });
+
+  test('a description override replaces the text', () => {
+    const text = [{ type: 'paragraph', content: [{ type: 'text', text: 'You exhale fire.' }] }];
+
+    const element = {
+      key: 'ItemAlteration',
+      items: reachBreath,
+      property: 'description',
+      mode: 'override',
+      value: text,
+    };
+
+    const result = alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH);
+
+    expect(result.description).toEqual(RichText.parse(text));
+  });
+
+  test('a description added follows the text the action has', () => {
+    const own = [{ type: 'paragraph', content: [{ type: 'text', text: 'You exhale fire.' }] }];
+    const more = [{ type: 'paragraph', content: [{ type: 'text', text: 'The fire lingers.' }] }];
+
+    const element = { key: 'ItemAlteration', items: reachBreath, property: 'description', mode: 'add', value: more };
+
+    const result = alterItem(
+      { rules: [inPlay(element, 'dragon-form')], facts },
+      { ...BREATH, description: RichText.parse(own) },
+    );
+
+    expect(result.description).toEqual(RichText.parse([...own, ...more]));
+  });
+
+  test('a description added to an item whose text is not altered changes nothing', () => {
+    const more = [{ type: 'paragraph', content: [{ type: 'text', text: 'The fire lingers.' }] }];
+    const element = { key: 'ItemAlteration', items: reachBreath, property: 'description', mode: 'add', value: more };
+
+    expect(alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH).description).toBeUndefined();
+  });
+
+  test('a tag with a colon is a roll option of the item', () => {
+    const element = {
+      key: 'ItemAlteration',
+      items: reachBreath,
+      property: 'other-tags',
+      mode: 'add',
+      value: 'ancestral-spell:fleshwarp',
+    };
+
+    const result = alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH);
+
+    expect(result.rollOptions).toContain(RollOptionTail.parse('tag:ancestral-spell:fleshwarp'));
+  });
+
+  test('an alteration that reaches another action changes nothing', () => {
+    const element = { ...extraDice, items: ['item:slug:stand'], value: 4 };
+
+    const result = alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH);
+
+    expect(numberOf(result, 'damage-dice')).toBe(10);
   });
 });

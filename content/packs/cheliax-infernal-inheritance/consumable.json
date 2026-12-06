@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5253"
       }
     ],
     "description": [
@@ -89,6 +91,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "damage": {
         "formula": "2d6",
         "damageType": "fire",
@@ -112,7 +117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5253"
       }
     ],
     "description": [
@@ -190,6 +197,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "damage": {
         "formula": "2d6",
         "damageType": "fire",
@@ -213,7 +223,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5253"
       }
     ],
     "description": [
@@ -291,6 +303,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "damage": {
         "formula": "3d6",
         "damageType": "fire",
@@ -314,7 +329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5247"
       }
     ],
     "description": [
@@ -374,6 +391,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -392,7 +412,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5254"
       }
     ],
     "description": [
@@ -462,7 +484,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5254"
       }
     ],
     "description": [
@@ -532,7 +556,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5254"
       }
     ],
     "description": [
@@ -602,7 +628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5243"
       }
     ],
     "description": [
@@ -694,6 +722,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -712,7 +743,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5243"
       }
     ],
     "description": [
@@ -818,6 +851,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -836,7 +872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 104,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5243"
       }
     ],
     "description": [
@@ -928,6 +966,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -946,7 +987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5255"
       }
     ],
     "description": [
@@ -1051,6 +1094,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1069,7 +1115,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5255"
       }
     ],
     "description": [
@@ -1174,6 +1222,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1192,7 +1243,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5255"
       }
     ],
     "description": [
@@ -1315,6 +1368,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1333,7 +1389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 198,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5255"
       }
     ],
     "description": [
@@ -1438,6 +1496,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1456,7 +1517,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5256"
       }
     ],
     "description": [
@@ -1544,6 +1607,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1562,7 +1628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5256"
       }
     ],
     "description": [
@@ -1650,6 +1718,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1668,7 +1739,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5256"
       }
     ],
     "description": [
@@ -1756,6 +1829,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1774,7 +1850,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 199,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5256"
       }
     ],
     "description": [
@@ -1862,6 +1940,9 @@
       },
       "bulk": "light",
       "category": "mutagen",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1880,7 +1961,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5250"
       }
     ],
     "description": [
@@ -1931,6 +2014,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -1949,7 +2035,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5250"
       }
     ],
     "description": [
@@ -2000,6 +2088,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"
@@ -2018,7 +2109,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "cheliax-infernal-inheritance"
+        "book": "cheliax-infernal-inheritance",
+        "page": 176,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5250"
       }
     ],
     "description": [
@@ -2069,6 +2162,9 @@
       },
       "bulk": "light",
       "category": "elixir",
+      "activation": {
+        "cost": "one"
+      },
       "usage": {
         "type": "held",
         "hands": "one"

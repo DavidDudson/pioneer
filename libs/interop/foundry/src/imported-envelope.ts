@@ -1,9 +1,11 @@
 import type {
   ContentId,
   ContentLevel,
+  ContentLicense,
   ContentText,
   EntrySlug,
   ExternalId,
+  Level,
   PackId,
   Rarity,
   RichText,
@@ -27,12 +29,13 @@ export interface EnvelopeFields {
   readonly pack: PackId;
   readonly slug: EntrySlug;
   readonly name: ContentText;
-  readonly level?: ContentLevel;
+  readonly level?: ContentLevel | Level;
   readonly rarity: Rarity;
-  readonly traits: readonly Trait[];
-  readonly sources: readonly SourceRef[];
+  readonly traits: ReadonlyArray<Trait>;
+  readonly sources: ReadonlyArray<SourceRef>;
   readonly description: RichText;
-  readonly rules: readonly RuleElement[];
+  readonly rules: ReadonlyArray<RuleElement>;
+  readonly license?: ContentLicense;
 }
 
 /** The envelope of an entry translated from a Foundry document, which carries its compendium UUID. */

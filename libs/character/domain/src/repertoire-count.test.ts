@@ -9,6 +9,7 @@ import { preparedSlots } from './prepared-spells';
 import { preparedReads, slotContent } from './slot-offer';
 import type { SlotContent } from './slot-offer';
 import { CharacterBuilder } from './testing';
+import type { JsonObject } from './testing/json-fixture';
 
 /**
  * A sorcerer as the importer gives one (ADR-0063), shrunk: slots by level, a 10th-rank slot from 19th level, a count of
@@ -16,6 +17,7 @@ import { CharacterBuilder } from './testing';
  * one extra 1st-rank spell from 5th.
  */
 const pack = new ContentPackBuilder().withId('sorcerer-count');
+
 for (const [name, rank] of [
   ['first-spell', 1],
   ['second-spell', 2],
@@ -24,22 +26,25 @@ for (const [name, rank] of [
 ] as const) {
   pack.withSpell(name, { rank, traditions: ['occult'] });
 }
-const fromLevel = (level: number): object => ({ predicate: [{ gte: ['self:level', level] }] });
-const slots = (rank: number, value: number, level = 1): object => ({
-  key: 'SpellSlots',
-  entry: 'sorcerer',
-  rank,
-  value,
-  ...(level > 1 ? fromLevel(level) : {}),
-});
-const count = (rank: number, value: number, level: number): object => ({
+
+const fromLevel = (level: number): JsonObject => ({ predicate: [{ gte: ['self:level', level] }] });
+
+const slots = (rank: number, value: number, level = 1): JsonObject => {
+  const rule = { key: 'SpellSlots', entry: 'sorcerer', rank, value };
+
+  return level > 1 ? { ...rule, ...fromLevel(level) } : rule;
+};
+
+const count = (rank: number, value: number, level: number): JsonObject => ({
   key: 'RepertoireCount',
   entry: 'sorcerer',
   rank,
   value,
   ...fromLevel(level),
 });
+
 const SPELLCASTING = pack.idOf(ContentKind.ClassFeature, 'sorcerer-spellcasting');
+
 pack
   .withClassFeature('sorcerer-spellcasting', {
     rules: [
@@ -52,20 +57,24 @@ pack
     ],
   })
   .withClass('sorcerer', ['cha'], { rules: [{ key: 'GrantItem', item: SPELLCASTING }] });
+
 const registry = new ContentRegistry();
+
 registry.register(pack.build());
+
 const content: SlotContent = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
-function slotsOf(level: number): PreparedSlot[] {
+function slotsOf(level: number): Array<PreparedSlot> {
   const document: CharacterDocument = new CharacterBuilder()
     .atLevel(level)
     .picking('class', pack.idOf(ContentKind.Class, 'sorcerer'))
     .picking('boost:1:class:0', 'cha')
     .build().document;
+
   return preparedSlots(document, preparedReads(document, content));
 }
 
-function keysOf(level: number, prefix: string): string[] {
+function keysOf(level: number, prefix: string): Array<string> {
   return slotsOf(level)
     .map((slot) => String(slot.key))
     .filter((key) => key.startsWith(prefix));

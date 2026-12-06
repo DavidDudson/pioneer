@@ -8,10 +8,17 @@ import {
 } from '@pioneer/campaign/infrastructure';
 import { AttachedCampaignPacks } from '@pioneer/character/application';
 import type { AttachedCampaign } from '@pioneer/character/application';
-import { AttachedCampaignName, CampaignAlly, ItemApproval, RuleLimitOverridesSchema } from '@pioneer/character/domain';
+import {
+  AttachedCampaignId,
+  AttachedCampaignName,
+  CampaignAlly,
+  ItemApproval,
+  RuleLimitOverridesSchema,
+} from '@pioneer/character/domain';
 import type { CharacterId } from '@pioneer/character/domain';
 import { characters } from '@pioneer/character/infrastructure';
 import { VariantRuleId } from '@pioneer/rules/sdk';
+import { RequestMemo } from '@pioneer/shared/server';
 import { and, eq, isNull, ne } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
@@ -23,35 +30,45 @@ const NO_RUNE = '00000000-0000-0000-0000-000000000000';
  * because neither context may import the other.
  */
 export class CampaignPackDirectory extends AttachedCampaignPacks {
-  readonly #db: BunSQLDatabase<Record<string, unknown>>;
+  readonly #db: BunSQLDatabase;
+  readonly #attached = new RequestMemo<CharacterId, AttachedCampaign | undefined>();
 
-  public constructor(db: BunSQLDatabase<Record<string, unknown>>) {
+  public constructor(db: BunSQLDatabase) {
     super();
     this.#db = db;
   }
 
   public override async of(characterId: CharacterId): Promise<AttachedCampaign | undefined> {
+    return this.#attached.of(characterId, async () => this.#load(characterId));
+  }
+
+  async #load(characterId: CharacterId): Promise<AttachedCampaign | undefined> {
     const [attached] = await this.#db
       .select({ id: campaigns.id, name: campaigns.name })
       .from(campaignCharacters)
       .innerJoin(campaigns, eq(campaigns.id, campaignCharacters.campaignId))
       .where(and(eq(campaignCharacters.characterId, characterId), isNull(campaigns.archivedAt)))
       .limit(1);
+
     if (attached === undefined) {
       return undefined;
     }
+
     const rows = await this.#db
       .select({ packId: campaignPacks.packId })
       .from(campaignPacks)
       .where(eq(campaignPacks.campaignId, attached.id));
+
     const variants = await this.#db
       .select({ variantId: campaignVariantRules.variantId })
       .from(campaignVariantRules)
       .where(eq(campaignVariantRules.campaignId, attached.id));
+
     const limits = await this.#db
       .select({ limit: campaignRuleLimits.limit, value: campaignRuleLimits.value })
       .from(campaignRuleLimits)
       .where(eq(campaignRuleLimits.campaignId, attached.id));
+
     const approvals = await this.#db
       .select({
         item: campaignItemApprovals.itemId,
@@ -67,7 +84,9 @@ export class CampaignPackDirectory extends AttachedCampaignPacks {
           isNull(campaignItemApprovals.archivedAt),
         ),
       );
+
     return {
+      id: AttachedCampaignId.parse(attached.id),
       name: AttachedCampaignName.parse(attached.name),
       packs: rows.map((row) => row.packId),
       variants: variants.map((row) => VariantRuleId.parse(row.variantId)),
@@ -78,15 +97,17 @@ export class CampaignPackDirectory extends AttachedCampaignPacks {
     };
   }
 
-  public override async alliesOf(characterId: CharacterId): Promise<readonly CampaignAlly[]> {
+  public override async alliesOf(characterId: CharacterId): Promise<ReadonlyArray<CampaignAlly>> {
     const [attached] = await this.#db
       .select({ campaignId: campaignCharacters.campaignId })
       .from(campaignCharacters)
       .where(eq(campaignCharacters.characterId, characterId))
       .limit(1);
+
     if (attached === undefined) {
       return [];
     }
+
     const rows = await this.#db
       .select({ characterId: characters.id, name: characters.name })
       .from(campaignCharacters)
@@ -94,6 +115,7 @@ export class CampaignPackDirectory extends AttachedCampaignPacks {
       .where(
         and(eq(campaignCharacters.campaignId, attached.campaignId), ne(campaignCharacters.characterId, characterId)),
       );
+
     return rows.map((row) => CampaignAlly.parse(row));
   }
 }

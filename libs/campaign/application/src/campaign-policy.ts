@@ -36,6 +36,7 @@ export function mayAttachCharacter(actor: UserId, campaign: Campaign, ownerId: U
 /** Who may take a character out of a campaign: its owner, or the GM. */
 export function mayDetachCharacter(actor: UserId, campaign: Campaign, ownerId: UserId): boolean {
   const role = campaign.roleOf(actor);
+
   return role === CampaignRole.Gm || (role !== undefined && ownerId === actor);
 }
 
@@ -61,5 +62,10 @@ export function mayManageRuleLimits(actor: UserId, campaign: Campaign): boolean 
 
 /** Who may approve and revoke a campaign's rule-breaking items: its GM. Every member may read the approved ones. */
 export function mayManageItemApprovals(actor: UserId, campaign: Campaign): boolean {
+  return campaign.roleOf(actor) === CampaignRole.Gm;
+}
+
+/** Who may create, give, take back and archive a campaign's key items: its GM. Every member may read them. */
+export function mayManageKeyItems(actor: UserId, campaign: Campaign): boolean {
   return campaign.roleOf(actor) === CampaignRole.Gm;
 }

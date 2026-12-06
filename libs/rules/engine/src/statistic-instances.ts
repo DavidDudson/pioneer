@@ -24,12 +24,29 @@ export interface StatisticInstance {
 const SEPARATOR = ':';
 const ATTRIBUTE_DOMAIN_SUFFIX = '-based';
 
+/** The families a weapon's `picked:<flag>-<roll>` domain reaches: its attack roll and its flat damage (ADR-0075). */
+const PICKED_ROLLS: ReadonlyMap<string, string> = new Map([
+  ['strike', 'attack'],
+  ['strike-damage', 'damage'],
+]);
+
+/** The domains a weapon's picks add to its instance of `family`: `picked:<flag>-damage` for each flag that picked it. */
+function pickedDomains(family: StatisticDefinition, source: SourceInputs): ReadonlyArray<Domain> {
+  const roll = PICKED_ROLLS.get(family.selector);
+
+  if (roll === undefined || source.per !== StatisticPer.Weapon) {
+    return [];
+  }
+
+  return (source.weapon.picked ?? []).map((flag) => Domain.parse(`picked:${flag}-${roll}`));
+}
+
 function same(selector: Selector): Selector {
   return selector;
 }
 
 /** The character's weapons or spellcasting entries, as the sources a family derived per them is derived for. */
-function sourcesOf(per: StatisticPer, inputs: StatisticInputs): readonly SourceInputs[] {
+function sourcesOf(per: StatisticPer, inputs: StatisticInputs): ReadonlyArray<SourceInputs> {
   return per === StatisticPer.Weapon
     ? (inputs.weapons ?? []).map((weapon) => ({ per, weapon }))
     : (inputs.spellcasting ?? []).map((entry) => ({ per, entry }));
@@ -46,12 +63,16 @@ function instanceOf(
   attributes: AttributeModifiers,
 ): StatisticDefinition | undefined {
   const selector = Selector.safeParse(`${family.selector}${SEPARATOR}${slugOf(source)}`);
+
   if (!selector.success) {
     return undefined;
   }
+
   const keyAttribute = sourceAttribute(source, attributes);
   const domain = Domain.parse(`${keyAttribute}${ATTRIBUTE_DOMAIN_SUFFIX}`);
-  const domains = family.domains.includes(domain) ? family.domains : [...family.domains, domain];
+  const added = [domain, ...pickedDomains(family, source)].filter((each) => !family.domains.includes(each));
+  const domains = added.length === 0 ? family.domains : [...family.domains, ...added];
+
   return { ...family, selector: selector.data, domains, keyAttribute };
 }
 
@@ -65,29 +86,41 @@ function instanceOf(
  * selector always is one; the check here only guards definitions built without their schema.
  */
 export function statisticInstances(
-  definitions: readonly StatisticDefinition[],
+  definitions: ReadonlyArray<StatisticDefinition>,
   inputs: StatisticInputs,
-): readonly StatisticInstance[] {
+): ReadonlyArray<StatisticInstance> {
   const lastGiven = new Map(definitions.map(({ selector }, index) => [selector, index]));
   const latest = definitions.filter(({ selector }, index) => lastGiven.get(selector) === index);
+
   const families = new Map<StatisticPer, ReadonlySet<Selector>>(
     Object.values(StatisticPer).map((per) => [
       per,
-      new Set(latest.filter((definition) => definition.per === per).map(({ selector }) => selector)),
+      new Set(
+        latest
+          .values()
+          .filter((definition) => definition.per === per)
+          .map(({ selector }) => selector),
+      ),
     ]),
   );
-  return latest.flatMap((family): StatisticInstance[] => {
+
+  return latest.flatMap((family): Array<StatisticInstance> => {
     if (family.per === undefined) {
       return [{ definition: family, source: undefined, reads: same }];
     }
+
     const siblings = families.get(family.per) ?? new Set<Selector>();
+
     return sourcesOf(family.per, inputs).flatMap((source) => {
       const definition = instanceOf(family, source, inputs.attributes);
       const slug = slugOf(source);
+
       const reads = (selector: Selector): Selector => {
         const sibling = Selector.safeParse(`${selector}${SEPARATOR}${slug}`);
+
         return siblings.has(selector) && sibling.success ? sibling.data : selector;
       };
+
       return definition === undefined ? [] : [{ definition, source, reads }];
     });
   });

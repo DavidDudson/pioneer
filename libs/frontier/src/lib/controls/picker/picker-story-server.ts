@@ -23,13 +23,16 @@ const LOCKED_EVERY = 7;
 const LOCKED_REMAINDER = 3;
 const KINDS = ['General', 'Skill', 'Ancestry', 'Class'] as const;
 
-export const FEATS: readonly Feat[] = Array.from({ length: FEAT_COUNT }, (_entry, index) => ({
-  id: `feat-${index + 1}`,
-  name: `Feat ${index + 1}`,
-  level: (index % LEVELS) + 1,
-  kind: KINDS[index % KINDS.length] ?? 'General',
-  ...(index % LOCKED_EVERY === LOCKED_REMAINDER ? { locked: 'Needs expert in Athletics' } : {}),
-}));
+export const FEATS: ReadonlyArray<Feat> = Array.from({ length: FEAT_COUNT }, (_entry, index): Feat => {
+  const feat: Feat = {
+    id: `feat-${index + 1}`,
+    name: `Feat ${index + 1}`,
+    level: (index % LEVELS) + 1,
+    kind: KINDS[index % KINDS.length] ?? 'General',
+  };
+
+  return index % LOCKED_EVERY === LOCKED_REMAINDER ? { ...feat, locked: 'Needs expert in Athletics' } : feat;
+});
 
 export const COLUMNS = tableSchema<Feat>()
   .addText({ id: 'name', header: 'Name', value: (feat) => feat.name, width: 'md' })
@@ -46,26 +49,31 @@ function compare(left: Feat, right: Feat, column: string): number {
   if (column === 'level') {
     return left.level - right.level;
   }
+
   if (left.name === right.name) {
     return 0;
   }
+
   return left.name < right.name ? -1 : 1;
 }
 
 /** What the server would send for a query and an order: every match, ordered. */
-function matching(query: string, sort: PickerSort | undefined): readonly Feat[] {
+function matching(query: string, sort: PickerSort | undefined): ReadonlyArray<Feat> {
   const needle = query.trim().toLowerCase();
   const found = FEATS.filter((feat) => feat.name.toLowerCase().includes(needle));
+
   if (sort === undefined) {
     return found;
   }
+
   const direction = sort.descending ? -1 : 1;
+
   return found.toSorted((left, right) => compare(left, right, sort.column) * direction);
 }
 
 /** Holds the rows the picker shows, and answers `searched`, `sorted` and `loadMore` slowly, like a request would. */
 export class FeatServer {
-  public readonly rows = signal<readonly Feat[]>([]);
+  public readonly rows = signal<ReadonlyArray<Feat>>([]);
   public readonly loading = signal(false);
   public readonly loadingMore = signal(false);
   public readonly hasMore = signal(false);

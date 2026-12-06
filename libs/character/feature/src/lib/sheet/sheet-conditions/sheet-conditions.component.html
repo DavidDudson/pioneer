@@ -5,13 +5,12 @@
       <ng-template frAsyncPending><fr-skeleton width="lg" /></ng-template>
       <ng-template [frAsyncData]="playQuery">
         <fr-stack gap="xs">
-          <fr-text weight="semibold">{{ 'character.sheet.conditions.label' | transloco }}</fr-text>
           @for (view of views(); track view.id) {
             <fr-stack gap="2xs">
               <fr-stack direction="horizontal" align="center" gap="sm" wrap>
-                <pio-entry-hover [entry]="view.condition">
+                <pio-content-preview [entry]="view.condition">
                   <fr-text weight="semibold" tabindex="0">{{ view.name }}</fr-text>
-                </pio-entry-hover>
+                </pio-content-preview>
                 @if (view.value !== undefined) {
                   <fr-badge>{{ view.value }}</fr-badge>
                 }
@@ -63,3 +62,4 @@
   </ng-template>
 </fr-async-region>
 <pio-sheet-effects />
+<pio-sheet-use-resets />

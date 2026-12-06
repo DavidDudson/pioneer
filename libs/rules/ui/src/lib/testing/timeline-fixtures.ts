@@ -31,7 +31,7 @@ const FOURTH = Level.parse(4);
 const FIFTH = Level.parse(5);
 
 /** A 2nd-level fighter: a feat picked at 1st, one still open at 2nd (the current level), nothing at 3rd, a plan at 4th. */
-export const FIGHTER_TIMELINE: readonly LevelTimelineRow[] = [
+export const FIGHTER_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
   {
     level: FIRST,
     current: false,
@@ -57,7 +57,7 @@ const spellLine = (key: string, rank: number, pick: Partial<ChoiceLine>): Choice
 });
 
 /** A 2nd-level bard: a repertoire spell picked at 1st, one not chosen, and a 2nd-rank spell planned for 3rd. */
-export const BARD_TIMELINE: readonly LevelTimelineRow[] = [
+export const BARD_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
   {
     level: FIRST,
     current: false,
@@ -81,6 +81,7 @@ const PlanPick = z.string();
 
 function pickEdit(initial: string): InlineEdit<string | undefined> {
   const source = signal<string | undefined>(initial);
+
   return new InlineEdit<string | undefined>({
     source,
     empty: NOT_CHOSEN,
@@ -111,7 +112,7 @@ const FEAT_PICK: TimelinePick = {
 };
 
 /** A 2nd-level fighter whose 4th-level feat, still unpicked, can be planned. */
-export const PLANNING_TIMELINE: readonly LevelTimelineRow[] = [
+export const PLANNING_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
   { level: FIRST, current: false, lines: [], picks: [] },
   { level: SECOND, current: true, lines: [], picks: [] },
   {
@@ -153,7 +154,7 @@ const BOOST_PICK: TimelinePick = {
 };
 
 /** A 4th-level character whose 5th-level skill increase and free boost, still unpicked, can be planned. */
-export const PLANNING_SKILLS_TIMELINE: readonly LevelTimelineRow[] = [
+export const PLANNING_SKILLS_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
   { level: FOURTH, current: true, lines: [], picks: [] },
   {
     level: FIFTH,
@@ -163,5 +164,61 @@ export const PLANNING_SKILLS_TIMELINE: readonly LevelTimelineRow[] = [
       skillLine('boost:5:free:1', 'rules.attributes.boost.freeNumbered', FIFTH),
     ],
     picks: [SKILL_PICK, BOOST_PICK],
+  },
+];
+
+/** A 4th-level fighter whose feat planned for 4th level no longer has its prerequisites (#493). */
+export const BROKEN_PLAN_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
+  {
+    level: FIRST,
+    current: false,
+    lines: [featLine('fighter:2', ChoiceState.Filled, { selection: { name: 'Power Attack' } })],
+    picks: [],
+  },
+  {
+    level: FOURTH,
+    current: true,
+    lines: [
+      {
+        ...featLine('fighter:6', ChoiceState.Invalid, { selection: { name: 'Lunge' }, level: FOURTH }),
+        reason: message('rules.choices.invalid.prerequisitesNotMet'),
+      },
+    ],
+    picks: [],
+  },
+];
+
+/** A 5th-level fighter's 2nd level: a feat to choose, and below it what the level improves by itself. */
+export const AUTOMATIC_TIMELINE: ReadonlyArray<LevelTimelineRow> = [
+  {
+    level: SECOND,
+    current: false,
+    lines: [featLine('fighter:4', ChoiceState.Open)],
+    picks: [],
+    automatic: [
+      {
+        key: 'class-feature:shield-block',
+        text: message('rules.timeline.automatic.feature', { name: 'Shield Block' }),
+        source: message('rules.choices.source.classNamed', { name: 'Fighter' }),
+      },
+      {
+        key: 'proficiency-rise:save:reflex',
+        text: message('rules.timeline.automatic.rise.expert', { statistic: 'Reflex' }),
+        source: message('rules.choices.source.classNamed', { name: 'Fighter' }),
+      },
+    ],
+  },
+  {
+    level: THIRD,
+    current: false,
+    lines: [],
+    picks: [],
+    automatic: [
+      {
+        key: 'spell-slots:2',
+        text: message('rules.timeline.automatic.slots', { count: 2, rank: 2 }),
+        source: message('rules.choices.source.spellcastingNamed', { name: 'Wizard' }),
+      },
+    ],
   },
 ];

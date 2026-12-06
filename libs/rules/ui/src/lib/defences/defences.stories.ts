@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 
 import {
-  adjustment,
   ADAMANTINE,
+  adjustment,
   BARBARIAN_DEFENCES,
   DWARF,
   ENTRY_NAMES,
   FIRE_RING,
+  FORM_DEFENCES,
   GOLEM_FORM,
-  IN_DARKNESS,
   immunity,
+  IN_DARKNESS,
   NO_DEFENCES,
   OUT_OF_RANGE,
   RAGE,
@@ -25,6 +26,7 @@ const meta: Meta<DefencesView> = {
   component: DefencesView,
   args: { entryNames: ENTRY_NAMES },
 };
+
 export default meta;
 
 /** While the engine's inputs load: skeletons shaped like the three lists. */
@@ -67,6 +69,8 @@ export const Conditional: DefencesStory = {
       immunities: [immunity(RAGE, 'mental', WHILE_RAGING)],
       weaknesses: [],
       resistances: [adjustment(DWARF, 'cold', { value: 2, status: IN_DARKNESS })],
+      criticalHitChecks: [],
+      persistentFlatChecks: [],
     },
   },
 };
@@ -76,6 +80,11 @@ export const Failed: DefencesStory = {
   args: {
     defences: { ...NO_DEFENCES, weaknesses: [adjustment(GOLEM_FORM, 'cold', { status: OUT_OF_RANGE })] },
   },
+};
+
+/** In a battle form: the lines it gives are marked from the form, and the character's own sits beside them, superseded. */
+export const InForm: DefencesStory = {
+  args: { defences: FORM_DEFENCES },
 };
 
 /** Without display names, origins read "an entry" and slugs show as they are. */

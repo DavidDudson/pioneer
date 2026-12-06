@@ -2,20 +2,22 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
+
 /** Foundry writes a melee attack's range as `null`. */
 const NO_RANGE: unknown = JSON.parse('null');
 const LANG = { PF2E: { Weapon: { Base: { claw: 'Claw' } } } };
 
 /** The rules as plain JSON, to compare with the plain spelling a pack file has. */
-function plain(rules: readonly object[]): unknown {
+function plain(rules: ReadonlyArray<object>): unknown {
   return structuredClone(rules);
 }
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: LANG, values: { item: 'Animal Feature' } });
 }
 
@@ -108,6 +110,7 @@ describe('AdjustStrike from Foundry', () => {
       property: 'materials',
       value: 'silver',
     });
+
     const rune = translated({
       definition: ['item:ranged'],
       key: RuleElementKey.AdjustStrike,
@@ -154,12 +157,14 @@ describe('AdjustStrike from Foundry', () => {
       property: 'materials',
       value: 'silver',
     });
+
     const picked = translated({
       key: RuleElementKey.AdjustStrike,
       mode: 'add',
       property: 'property-runes',
       value: '{item|flags.system.rulesSelections.rune}',
     });
+
     const domain = translated({
       key: RuleElementKey.AdjustStrike,
       mode: 'add',
@@ -169,6 +174,24 @@ describe('AdjustStrike from Foundry', () => {
     });
 
     expect([own, picked, domain].map(({ untranslated }) => untranslated.length)).toEqual([1, 1, 1]);
+  });
+});
+
+describe('AdjustStrike that cannot apply yet from Foundry', () => {
+  test.each([
+    ['weapon-traits, which a granted attack never runs through', { property: 'weapon-traits' }],
+    ['an activation read from the weapon', { predicate: ['item:melee'], property: 'traits' }],
+    ['an activation read from the target', { predicate: ['target:trait:incorporeal'], property: 'traits' }],
+  ])('%s stays', (_case, extra) => {
+    const { untranslated } = translated({
+      definition: ['item:slug:fist'],
+      key: RuleElementKey.AdjustStrike,
+      mode: 'add',
+      value: 'divine',
+      ...extra,
+    });
+
+    expect(untranslated).toHaveLength(1);
   });
 });
 
@@ -182,6 +205,7 @@ describe('Strike from Foundry without a slug', () => {
       label: 'PF2E.Weapon.Base.claw',
       predicate: ['shifting-form:jaws'],
     });
+
     const labelled = translated({
       category: 'unarmed',
       damage: { base: { damageType: 'piercing', dice: 1, die: 'd6' } },
@@ -209,13 +233,75 @@ describe('Strike from Foundry without a slug', () => {
     expect(rules[0]).toMatchObject({ range: 30 });
   });
 
-  test('an attack with no name to be had, and a fist, stay as they were', () => {
-    const torch = translated({
-      category: 'simple',
-      damage: { base: { damageType: 'bludgeoning', dice: 1, die: 'd4' } },
+  test('an attack with no base type or label is named by the item that holds it', () => {
+    const { rules, untranslated } = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'fire', dice: 1, die: 'd4' } },
       key: RuleElementKey.Strike,
-      otherTags: ['improvised'],
+      range: { increment: 20 },
+      traits: ['unarmed'],
     });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ slug: 'animal-feature', range: 20 });
+  });
+
+  test.each([
+    ['a maximum only', { max: 20 }],
+    ['an increment and a maximum', { increment: 30, max: 60 }],
+  ])('a range of %s stays, as Pioneer has no maximum range', (_case, range) => {
+    const { untranslated } = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'mental', dice: 1, die: 'd4' } },
+      group: 'sling',
+      key: RuleElementKey.Strike,
+      range,
+      slug: 'sprites-spark',
+      traits: ['unarmed'],
+    });
+
+    expect(untranslated).toHaveLength(1);
+  });
+
+  test('a repeated trait is kept once, and replaceAll false is dropped while true stays', () => {
+    const added = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      key: RuleElementKey.Strike,
+      replaceAll: false,
+      slug: 'gale-blossom',
+      traits: ['agile', 'nonlethal', 'unarmed', 'nonlethal'],
+    });
+
+    const replacing = translated({
+      category: 'unarmed',
+      damage: { base: { damageType: 'slashing', dice: 1, die: 'd6' } },
+      key: RuleElementKey.Strike,
+      replaceAll: true,
+      slug: 'frenzied-claw',
+    });
+
+    expect(added.untranslated).toEqual([]);
+    expect(added.rules[0]).toMatchObject({ traits: ['agile', 'nonlethal', 'unarmed'] });
+    expect(added.rules[0]).not.toHaveProperty('replaceAll');
+    expect(replacing.untranslated).toHaveLength(1);
+    expect(replacing.untranslated[0]?.raw).toMatchObject({ replaceAll: true });
+  });
+
+  test('an attack with no name to be had, and a fist, stay as they were', () => {
+    const torch = translateRules(
+      ENTRY,
+      [
+        {
+          category: 'simple',
+          damage: { base: { damageType: 'bludgeoning', dice: 1, die: 'd4' } },
+          key: RuleElementKey.Strike,
+          otherTags: ['improvised'],
+        },
+      ],
+      { lang: LANG, values: { item: '' } },
+    );
+
     const fist = translated({ key: RuleElementKey.Strike, fist: true });
 
     expect(torch.untranslated).toHaveLength(1);

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7673"
       }
     ],
     "description": [
@@ -74,7 +76,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7681"
       }
     ],
     "description": [
@@ -120,7 +124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7692"
       }
     ],
     "description": [
@@ -197,7 +203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7690"
       }
     ],
     "description": [
@@ -274,7 +282,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7689"
       }
     ],
     "description": [
@@ -371,7 +381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7717"
       }
     ],
     "description": [
@@ -452,7 +464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7671"
       }
     ],
     "description": [
@@ -547,7 +561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7695"
       }
     ],
     "description": [
@@ -625,7 +641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7667"
       }
     ],
     "description": [
@@ -687,7 +705,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:diplomacy"
+            "statistic": "skill:diplomacy",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "Reduce the condition's value by 2."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "Reduce the condition's value by 1."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "Increase the condition's value by 1."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -758,6 +796,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eagle Knight Dedication",
+          "predicate": ["feat:eagle-knight-dedication"]
+        },
+        {
+          "text": "expert in Diplomacy",
+          "predicate": [
+            {
+              "gte": ["skill:diplomacy:rank", 2]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two"
       },
@@ -776,7 +828,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7669"
       }
     ],
     "description": [
@@ -859,7 +913,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7670"
       }
     ],
     "description": [
@@ -960,7 +1016,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7727"
       }
     ],
     "description": [
@@ -1006,7 +1064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7736"
       }
     ],
     "description": [
@@ -1074,7 +1134,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7715"
       }
     ],
     "description": [
@@ -1120,7 +1182,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7705"
       }
     ],
     "description": [
@@ -1182,7 +1246,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7666"
       }
     ],
     "description": [
@@ -1250,6 +1316,18 @@
       {
         "key": "GrantItem",
         "item": "50ac17a9-a644-58e8-8ee0-ce4c6cfbf17b"
+      },
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": [
+          "encounter:round:1",
+          {
+            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+          },
+          "self:participant:initiative:stat:diplomacy"
+        ]
       }
     ],
     "externalIds": {
@@ -1283,7 +1361,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7723"
       }
     ],
     "description": [
@@ -1366,7 +1446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7675"
       }
     ],
     "description": [
@@ -1453,7 +1535,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7728"
       }
     ],
     "description": [
@@ -1541,7 +1625,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7686"
       }
     ],
     "description": [
@@ -1578,6 +1664,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Basic Prophet Spellcasting",
+          "predicate": ["feat:basic-prophet-spellcasting"]
+        },
+        {
+          "text": "master in Society",
+          "predicate": [
+            {
+              "gte": ["skill:society:rank", 3]
+            }
+          ]
+        }
+      ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
     }
   },
@@ -1593,7 +1693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7720"
       }
     ],
     "description": [
@@ -1704,7 +1806,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7732"
       }
     ],
     "description": [
@@ -1770,7 +1874,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7700"
       }
     ],
     "description": [
@@ -1786,6 +1892,59 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 2"
+                },
+                {
+                  "type": "text",
+                  "text": " and can't reduce their frightened value below 1 while they remain within 30 feet of you."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "As failure, but the creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "4218b8f3-1756-50cd-a914-6ce750659a62",
+                  "label": "Frightened 3"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
             }
           },
           {
@@ -1919,7 +2078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7683"
       }
     ],
     "description": [
@@ -2027,7 +2188,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7722"
       }
     ],
     "description": [
@@ -2061,7 +2224,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7703"
       }
     ],
     "description": [
@@ -2139,7 +2304,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7738"
       }
     ],
     "description": [
@@ -2242,7 +2409,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7737"
       }
     ],
     "description": [
@@ -2310,6 +2479,15 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Ulfen Guard Dedication",
+          "predicate": ["feat:ulfen-guard-dedication"]
+        },
+        {
+          "text": "you can't already use the Rage action"
+        }
+      ],
       "archetype": "88b2460d-0019-530b-b26e-ec3eaa447de0"
     }
   },
@@ -2325,7 +2503,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7712"
       }
     ],
     "description": [
@@ -2428,7 +2608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7701"
       }
     ],
     "description": [
@@ -2482,7 +2664,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7699"
       }
     ],
     "description": [
@@ -2566,7 +2750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7709"
       }
     ],
     "description": [
@@ -2678,7 +2864,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7676"
       }
     ],
     "description": [
@@ -2700,7 +2888,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:reactive-strike"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.i5mNsZjIXfLAaoP8"
     },
@@ -2715,6 +2921,16 @@
               "text": "Commitment to Justice; Reactive Strike"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "Commitment to Justice",
+          "predicate": ["feat:commitment-to-justice"]
+        },
+        {
+          "text": "Reactive Strike",
+          "predicate": ["feat:reactive-strike"]
         }
       ],
       "archetype": "9733bdf2-5edb-5f68-b4fd-86ababb14e84"
@@ -2732,7 +2948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7677"
       }
     ],
     "description": [
@@ -2770,6 +2988,20 @@
             }
           ]
         }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "master in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 3]
+            }
+          ]
+        },
+        {
+          "text": "Impressive Performance",
+          "predicate": ["feat:impressive-performance"]
+        }
       ]
     }
   },
@@ -2785,7 +3017,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7725"
       }
     ],
     "description": [
@@ -2855,7 +3089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7711"
       }
     ],
     "description": [
@@ -2914,7 +3150,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:lethal-edge"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.d2InKGKNEdVnPfNf"
     },
@@ -2945,7 +3199,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 50,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7668"
       }
     ],
     "description": [
@@ -2994,7 +3250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7729"
       }
     ],
     "description": [
@@ -3039,7 +3297,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7702"
       }
     ],
     "description": [
@@ -3122,7 +3382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7693"
       }
     ],
     "description": [
@@ -3193,7 +3455,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7708"
       }
     ],
     "description": [
@@ -3306,7 +3570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7724"
       }
     ],
     "description": [
@@ -3408,6 +3674,19 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "member of the Lion Blades"
+        },
+        {
+          "text": "trained in Performance",
+          "predicate": [
+            {
+              "gte": ["skill:performance:rank", 1]
+            }
+          ]
+        }
+      ],
       "archetype": "097e9e69-92c2-5c09-879a-62cd87e46d5d"
     }
   },
@@ -3423,7 +3702,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7730"
       }
     ],
     "description": [
@@ -3484,7 +3765,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 170,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7726"
       }
     ],
     "description": [
@@ -3555,7 +3838,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7687"
       }
     ],
     "description": [
@@ -3609,7 +3894,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7688"
       }
     ],
     "description": [
@@ -3646,6 +3933,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Expert Prophet Spellcasting",
+          "predicate": ["feat:expert-prophet-spellcasting"]
+        },
+        {
+          "text": "legendary in Society",
+          "predicate": [
+            {
+              "gte": ["skill:society:rank", 4]
+            }
+          ]
+        }
+      ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
     }
   },
@@ -3661,7 +3962,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 76,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7691"
       }
     ],
     "description": [
@@ -3749,7 +4052,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7694"
       }
     ],
     "description": [
@@ -3836,7 +4141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7696"
       }
     ],
     "description": [
@@ -3880,6 +4187,12 @@
         "key": "RollOption",
         "option": "option:opportune-opening",
         "toggleable": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:opportune-opening"]
       }
     ],
     "externalIds": {
@@ -3927,7 +4240,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7718"
       }
     ],
     "description": [
@@ -4007,7 +4322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7684"
       }
     ],
     "description": [
@@ -4053,7 +4370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7680"
       }
     ],
     "description": [
@@ -4149,6 +4468,27 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "trained in Mercantile Lore and Society",
+          "predicate": [
+            {
+              "gte": ["skill:lore:mercantile:rank", 1]
+            },
+            {
+              "gte": ["skill:society:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "Charisma +2",
+          "predicate": [
+            {
+              "gte": ["attribute:cha:mod", 2]
+            }
+          ]
+        }
+      ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
     }
   },
@@ -4164,7 +4504,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7685"
       }
     ],
     "description": [
@@ -4218,7 +4560,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7741"
       }
     ],
     "description": [
@@ -4295,7 +4639,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7721"
       }
     ],
     "description": [
@@ -4367,7 +4713,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7733"
       }
     ],
     "description": [
@@ -4422,6 +4770,26 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes a –10-foot status penalty to its Speeds until the beginning of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "As success, but the penalty lasts for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -4525,7 +4893,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 74,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7682"
       }
     ],
     "description": [
@@ -4599,7 +4969,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7706"
       }
     ],
     "description": [
@@ -4684,7 +5056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7713"
       }
     ],
     "description": [
@@ -4802,7 +5176,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 125,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7707"
       }
     ],
     "description": [
@@ -4862,7 +5238,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 124,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7704"
       }
     ],
     "description": [
@@ -4954,6 +5332,10 @@
         "dieSize": "d6",
         "damageType": "spirit",
         "critical": true
+      },
+      {
+        "key": "GrantItem",
+        "item": "27c33006-85b8-5ff2-8b2f-eb6340866d64"
       }
     ],
     "externalIds": {
@@ -4989,7 +5371,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7731"
       }
     ],
     "description": [
@@ -5083,7 +5467,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7698"
       }
     ],
     "description": [
@@ -5111,6 +5497,23 @@
         "type": ["mental"],
         "value": "max(1, floor(@level / 2))",
         "predicate": ["option:stalwart-chant"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:stalwart-song"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -5143,7 +5546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7697"
       }
     ],
     "description": [
@@ -5268,7 +5673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7678"
       }
     ],
     "description": [
@@ -5313,7 +5720,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7672"
       }
     ],
     "description": [
@@ -5362,7 +5771,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 171,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7734"
       }
     ],
     "description": [
@@ -5395,6 +5806,58 @@
             "statistic": "save:fortitude",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 1"
+                },
+                {
+                  "type": "text",
+                  "text": " and can't use reactions until its next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 3"
+                },
+                {
+                  "type": "text",
+                  "text": " and can't use reactions until its next turn."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature falls "
+                },
+                {
+                  "type": "ref",
+                  "id": "e1a78dad-4887-518e-9120-e58b7009ebfd"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
             }
           },
           {
@@ -5534,7 +5997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 51,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7674"
       }
     ],
     "description": [
@@ -5613,6 +6078,20 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "Eagle Knight Dedication",
+          "predicate": ["feat:eagle-knight-dedication"]
+        },
+        {
+          "text": "master in Intimidation",
+          "predicate": [
+            {
+              "gte": ["skill:intimidation:rank", 3]
+            }
+          ]
+        }
+      ],
       "action": {
         "cost": "two",
         "requirementsText": [
@@ -5646,7 +6125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7740"
       }
     ],
     "description": [
@@ -5723,7 +6204,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7735"
       }
     ],
     "description": [
@@ -5829,7 +6312,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7679"
       }
     ],
     "description": [
@@ -5882,6 +6367,28 @@
               "text": "master in Stealth; trained in Survival; Terrain Stalker"
             }
           ]
+        }
+      ],
+      "prerequisiteClauses": [
+        {
+          "text": "master in Stealth",
+          "predicate": [
+            {
+              "gte": ["skill:stealth:rank", 3]
+            }
+          ]
+        },
+        {
+          "text": "trained in Survival",
+          "predicate": [
+            {
+              "gte": ["skill:survival:rank", 1]
+            }
+          ]
+        },
+        {
+          "text": "Terrain Stalker",
+          "predicate": ["feat:terrain-stalker"]
         }
       ]
     }
@@ -5965,7 +6472,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7719"
       }
     ],
     "description": [
@@ -5981,6 +6490,40 @@
             "statistic": "save:will",
             "dc": {
               "against": "class-or-spell-dc"
+            },
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature is unaffected."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature is "
+                },
+                {
+                  "type": "ref",
+                  "id": "88ca1b7b-d5de-5978-9ff4-258c9aadef1a"
+                },
+                {
+                  "type": "text",
+                  "text": " by you until the end of your next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature is fascinated by you until the end of your next turn, but your movements might be too hard to follow; if the reaction requires an attack roll, you gain a +2 circumstance bonus to AC against that attack roll."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature is fascinated by you until the end of your next turn, and it loses its reaction."
+                }
+              ]
             }
           },
           {
@@ -6092,7 +6635,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 172,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7739"
       }
     ],
     "description": [
@@ -6177,7 +6722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7714"
       }
     ],
     "description": [
@@ -6263,6 +6810,14 @@
           ]
         }
       ],
+      "prerequisiteClauses": [
+        {
+          "text": "member of the Wylderhearts"
+        },
+        {
+          "text": "you're from Kyonin"
+        }
+      ],
       "archetype": "6d25f3cb-6250-5126-9b21-dce549e2aaef"
     }
   },
@@ -6278,7 +6833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=7716"
       }
     ],
     "description": [

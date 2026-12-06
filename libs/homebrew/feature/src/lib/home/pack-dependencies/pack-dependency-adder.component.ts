@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AsyncButton, AsyncForm, Stack, Text } from '@pioneer/frontier';
-import { PickerField, tableSchema } from '@pioneer/frontier/data';
+import { AsyncButton, AsyncForm, Field, FieldError, Label, Stack, Text } from '@pioneer/frontier';
+import { Picker, tableSchema } from '@pioneer/frontier/data';
 import type { TableColumn } from '@pioneer/frontier/data';
 import { AddPackDependencyBody } from '@pioneer/homebrew/domain';
 import type { PackSummary } from '@pioneer/homebrew/domain';
@@ -31,37 +31,38 @@ interface AddModel {
  */
 @Component({
   selector: 'pio-pack-dependency-adder',
-  imports: [AsyncButton, AsyncForm, FormField, PickerField, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, AsyncForm, Field, FieldError, FormField, Label, Picker, Stack, Text, TranslocoPipe],
   templateUrl: './pack-dependency-adder.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PackDependencyAdder {
   public readonly packId = input.required<ContentPackId>();
-  public readonly candidates = input.required<readonly PackSummary[]>();
+  public readonly candidates = input.required<ReadonlyArray<PackSummary>>();
 
   readonly #store = inject(HomebrewStore);
   readonly #i18n = inject(TranslocoService);
 
   protected readonly query = signal('');
   /** The candidates whose title or author contains what was typed in the picker. */
-  protected readonly matching = computed((): readonly PackSummary[] => {
+  protected readonly matching = computed((): ReadonlyArray<PackSummary> => {
     const typed = this.query().trim().toLowerCase();
+
     return typed === ''
       ? this.candidates()
       : this.candidates().filter((pack) => `${pack.title} ${pack.publisher}`.toLowerCase().includes(typed));
   });
 
-  protected readonly columns = computed((): readonly TableColumn<PackSummary>[] =>
+  protected readonly columns = computed((): ReadonlyArray<TableColumn<PackSummary>> =>
     tableSchema<PackSummary>()
       .addText({
         id: 'title',
-        header: this.#i18n.translate('homebrew.dependencies.titleColumn'),
+        header: 'homebrew.dependencies.titleColumn',
         value: (pack) => pack.title,
         sortable: false,
       })
       .addText({
         id: 'publisher',
-        header: this.#i18n.translate('homebrew.dependencies.publisherColumn'),
+        header: 'homebrew.dependencies.publisherColumn',
         value: (pack) => pack.publisher,
         sortable: false,
       })
@@ -84,11 +85,13 @@ export class PackDependencyAdder {
   };
 
   /** The server's own reason when it gave one the viewer can act on (a 409), else a general failure. */
-  protected readonly describeAddError = (error: unknown): string => {
+  protected readonly describeAddError = (error: Error): string => {
     if (ApiError.isConflict(error)) {
       const { key, params } = ApiError.describe(error);
+
       return this.#i18n.translate(key, params);
     }
+
     return this.#i18n.translate('homebrew.dependencies.addFailed');
   };
 }

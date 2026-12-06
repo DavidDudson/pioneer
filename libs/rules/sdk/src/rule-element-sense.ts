@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
 import { ContentId } from './content-id';
-import { RuleElementKey, ruleElementBase } from './rule-element-base';
+import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { SenseAcuitySchema } from './sense';
 import { Feet } from './units';
 
@@ -20,4 +20,5 @@ export const SenseElement = z.strictObject({
   range: Feet.positive().optional(),
   ...ruleElementBase,
 });
+
 export type SenseElement = z.infer<typeof SenseElement>;

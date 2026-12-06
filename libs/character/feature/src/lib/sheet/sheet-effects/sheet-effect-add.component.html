@@ -1,19 +1,46 @@
 <fr-stack direction="horizontal" align="center" gap="sm" wrap>
-  <fr-select
+  <pio-option-picker
     [ariaLabel]="'character.sheet.effects.pick' | transloco"
     [placeholder]="'character.sheet.effects.pick' | transloco"
     [options]="choices()"
     [value]="picked()"
-    (valueChange)="picked.set($event)"
+    (valueChange)="choose($event)"
   />
-  <fr-select
+  @if (forms().length > 0) {
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.effects.formPick' | transloco"
+      [placeholder]="'character.sheet.effects.formPick' | transloco"
+      [options]="forms()"
+      [value]="form()"
+      (valueChange)="form.set($event)"
+    />
+  }
+  @if (ranks().length > 0) {
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.effects.rankPick' | transloco"
+      [options]="ranks()"
+      [value]="rank()"
+      (valueChange)="setRank($event)"
+    />
+  }
+  @if (traditions().length > 0) {
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.effects.traditionPick' | transloco"
+      [placeholder]="'character.sheet.effects.traditionPick' | transloco"
+      [options]="traditions()"
+      [value]="tradition()"
+      (valueChange)="tradition.set($event)"
+    />
+  }
+  <pio-sheet-effect-spell [spells]="spells()" [value]="spell()" (valueChange)="spell.set($event)" />
+  <pio-option-picker
     [ariaLabel]="'character.sheet.effects.source' | transloco"
     [options]="sources()"
     [value]="sourceKind()"
     (valueChange)="setSource($event)"
   />
   @if (isAlly() && hasParty()) {
-    <fr-select
+    <pio-option-picker
       [ariaLabel]="'character.sheet.effects.allyPick' | transloco"
       [placeholder]="'character.sheet.effects.allyPick' | transloco"
       [options]="allyOptions()"

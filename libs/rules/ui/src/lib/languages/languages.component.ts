@@ -1,9 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideX } from '@lucide/angular';
-import { AsyncButton, EmptyState, Icon, List, ListItem, Skeleton, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  EmptyState,
+  EmptyStateTitle,
+  Icon,
+  List,
+  ListItem,
+  Skeleton,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
+import { X } from 'lucide';
 
 import type { LanguageLine } from './language-line';
 import { LanguagesMessage } from './languages-messages';
@@ -11,19 +21,20 @@ import { LanguagesMessage } from './languages-messages';
 const LOADING_ROWS = 2;
 
 /** Removes the pick in a slot; resolves once it is saved. */
-export type RemoveLanguage = (slot: string) => Promise<unknown>;
+export type RemoveLanguage = (slot: string) => Promise<void>;
 
 /** A line as the list shows it: where it came from as a message, and removing a pick. */
 interface LanguageRow {
   readonly key: string;
   readonly name: string;
   readonly caption: MessageDescriptor;
-  readonly remove: (() => Promise<unknown>) | undefined;
+  readonly remove: (() => Promise<void>) | undefined;
 }
 
 function rowOf({ key, name, from, slot }: LanguageLine, remove: RemoveLanguage): LanguageRow {
   const caption =
     from === undefined ? message(LanguagesMessage.Picked) : message(LanguagesMessage.From, { source: from });
+
   return { key, name, caption, remove: slot === undefined ? undefined : async () => remove(slot) };
 }
 
@@ -39,20 +50,21 @@ function rowOf({ key, name, from, slot }: LanguageLine, remove: RemoveLanguage):
  */
 @Component({
   selector: 'pio-languages',
-  imports: [AsyncButton, EmptyState, Icon, List, ListItem, Skeleton, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, EmptyState, EmptyStateTitle, Icon, List, ListItem, Skeleton, Stack, Text, TranslocoPipe],
   templateUrl: './languages.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguagesView {
   /** The languages in sheet order, or undefined while they load. */
-  public readonly lines = input<readonly LanguageLine[] | undefined>();
+  public readonly lines = input<ReadonlyArray<LanguageLine> | undefined>();
   public readonly remove = input<RemoveLanguage>(async () => undefined);
 
   protected readonly rows = computed(() => {
     const remove = this.remove();
+
     return this.lines()?.map((line) => rowOf(line, remove));
   });
   protected readonly Message = LanguagesMessage;
-  protected readonly RemoveIcon = LucideX;
+  protected readonly RemoveIcon = X;
   protected readonly loadingRows = Array.from({ length: LOADING_ROWS }, (_unused, index) => index);
 }

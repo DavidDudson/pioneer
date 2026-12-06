@@ -10,15 +10,16 @@ import type { Character } from '@pioneer/character/domain';
 import { Feet, HitPoints, Trait } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import type { AncestryPickerRow, BackgroundPickerRow, HeritagePickerRow } from '@pioneer/rules/ui';
+import type { MessageParams } from '@pioneer/shared/kernel';
 
-import { traitNames } from '../sheet/sheet-build';
+import { traitChips } from '../sheet/sheet-build';
 import { sheetEntryNames } from '../sheet/sheet-entry-names';
 import { sheetTrainedAgain, trainedAgainNote } from '../sheet/sheet-skill-repeats';
 import { sheetSlotContent } from '../sheet/sheet-slot-content';
 
 /** What the origin rows read besides the content: words. */
 export interface OriginRowReads {
-  readonly translate: (key: string, params?: object) => string;
+  readonly translate: (key: string, params?: MessageParams) => string;
 }
 
 /** The ids a character's own slot offers; undefined without a character, which offers everything it is given. */
@@ -35,10 +36,10 @@ function offered(registry: ContentRegistry, character: Character | undefined, sl
 export function ancestryRows(
   registry: ContentRegistry,
   character: Character | undefined,
-): readonly AncestryPickerRow[] {
+): ReadonlyArray<AncestryPickerRow> {
   const names = sheetEntryNames(registry);
-  const traits = traitNames(registry);
   const slot = offered(registry, character, ANCESTRY_SLOT);
+
   return originContent(registry)
     .ancestries.filter((ancestry) => slot?.has(ancestry.id) ?? true)
     .map(({ id, name, definition, sources }): AncestryPickerRow => ({
@@ -50,7 +51,10 @@ export function ancestryRows(
       boosts: definition.boosts,
       flaws: definition.flaws,
       languages: (definition.languages ?? []).map((language) => names.get(language) ?? language),
-      traits: definition.traits.map((trait) => traits.get(Trait.parse(trait)) ?? trait),
+      traits: traitChips(
+        registry,
+        definition.traits.map((trait) => Trait.parse(trait)),
+      ),
       sources,
       disabledReason: undefined,
     }));
@@ -75,16 +79,27 @@ export function heritageRows(
   registry: ContentRegistry,
   character: Character,
   { translate }: OriginRowReads,
-): readonly HeritagePickerRow[] {
+): ReadonlyArray<HeritagePickerRow> {
   const content = originContent(registry);
   const slot = offered(registry, character, HERITAGE_SLOT);
   const ancestryNames = new Map<ContentId, string>(content.ancestries.map((ancestry) => [ancestry.id, ancestry.name]));
   const picked = character.ancestry;
-  return content.heritages.map((heritage): HeritagePickerRow => {
+  const pickedIds: ReadonlySet<string> = new Set(picked === undefined ? [] : [picked]);
+
+  /** Heritages of another ancestry stay, disabled; one the character's own could take but the slot holds back (legacy) goes. */
+  const offeredHeritages = content.heritages.filter(({ id, ancestry }) => {
+    const theirs = ancestry !== undefined && !pickedIds.has(ancestry);
+
+    return picked === undefined || theirs || (slot?.has(id) ?? true);
+  });
+
+  return offeredHeritages.map((heritage): HeritagePickerRow => {
     const ancestry =
       heritage.ancestry === undefined ? undefined : (ancestryNames.get(heritage.ancestry) ?? heritage.ancestry);
+
     const open = slot?.has(heritage.id) ?? true;
     const disabledReason = open ? undefined : unavailableReason(picked, ancestry, translate);
+
     return {
       id: heritage.id,
       name: heritage.name,
@@ -108,21 +123,25 @@ export function backgroundRows(
   registry: ContentRegistry,
   character: Character,
   { translate }: OriginRowReads,
-): readonly BackgroundPickerRow[] {
+): ReadonlyArray<BackgroundPickerRow> {
   const slot = offered(registry, character, BACKGROUND_SLOT);
   const skills = new Map(skillContent(registry).skills.map((skill) => [skill.selector, skill.name]));
   const options = originContent(registry).backgrounds.filter((background) => slot?.has(background.id) ?? true);
+
   const trainedAgain = sheetTrainedAgain(
     registry,
     character,
     BACKGROUND_SLOT,
   )(options.map((background) => background.id));
+
   return options.map((background): BackgroundPickerRow => {
     const again = trainedAgain.get(background.id);
-    const trained = (lore: boolean): string[] =>
+
+    const trained = (lore: boolean): Array<string> =>
       background.trained
         .filter((selector) => selector.startsWith(LORE_PREFIX) === lore)
         .map((selector) => skills.get(selector) ?? selector);
+
     return {
       id: background.id,
       name: background.name,

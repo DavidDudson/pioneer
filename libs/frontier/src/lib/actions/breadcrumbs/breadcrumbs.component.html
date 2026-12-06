@@ -7,14 +7,16 @@
         @if (!$first) {
           <fr-icon tone="muted" [icon]="separator" />
         }
-        @if ($last) {
+        @if (item.label === undefined) {
+          <span aria-busy="true" [class]="textClasses"><fr-skeleton width="sm" /></span>
+        } @else if ($last) {
           <span aria-current="page" [class]="currentClasses">{{ item.label }}</span>
         } @else if (item.to !== undefined) {
           <fr-link [to]="item.to"
-            ><span [class]="truncateClasses">{{ item.label }}</span></fr-link
+            ><span frFullTextTip [class]="truncateClasses">{{ item.label }}</span></fr-link
           >
         } @else {
-          <span [class]="textClasses">{{ item.label }}</span>
+          <span frFullTextTip [class]="textClasses">{{ item.label }}</span>
         }
       </li>
     }

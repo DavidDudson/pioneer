@@ -2,7 +2,7 @@ import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { RulesMessage } from './messages';
-import { RuleElementKey, ruleElementBase } from './rule-element-base';
+import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { Trait } from './trait';
 import { uniqueItems } from './unique-items';
 
@@ -27,4 +27,5 @@ export const ActorTraitsElement = z
     ({ add = [], remove = [] }) => add.length + remove.length > 0,
     issueParams(message(RulesMessage.ActorTraitsAddOrRemove)),
   );
+
 export type ActorTraitsElement = z.infer<typeof ActorTraitsElement>;

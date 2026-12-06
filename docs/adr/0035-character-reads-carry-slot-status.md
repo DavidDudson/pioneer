@@ -23,7 +23,8 @@ features, heritages as they land), and "content not loaded" would mean only "thi
   every read; they are never stored. `Character.codec` stays the inputs only, and the list, create and import
   responses keep it.
 - The status, the subject (root slot, boost or `ChoiceSet`) and the names of the entry and pick are data; reasons are
-  message keys (`rules.choices.invalid.*`). The sheet turns them into lines for `pio-choices`.
+  message keys (`rules.choices.invalid.*`). The sheet turns them into lines for `pio-choice-row`, which the level
+  timeline renders.
 - One exception to keeping every pick (#462): a root slot `within` another (the heritage, within the ancestry) loses
   its pick when an edit to the slot it is within leaves the pick unoffered. The same write clears it, audited as the
   edit's own command, and the PATCH names it once under `cleared`. Keeping it to read invalid was the alternative;

@@ -19,6 +19,7 @@ export const SheetLanguage = z.strictObject({
   /** The slot a pick fills; absent for a granted language. */
   slot: SlotKey.optional(),
 });
+
 export type SheetLanguage = z.output<typeof SheetLanguage>;
 
 /** A language a slot offers, by name. */
@@ -33,20 +34,26 @@ export const CharacterLanguages = z.strictObject({
   open: LanguageCount,
   next: z.strictObject({ slot: SlotKey, options: z.array(LanguageChoice).max(LANGUAGES_MAX).readonly() }).optional(),
 });
+
 export type CharacterLanguages = z.output<typeof CharacterLanguages>;
 
 function sheetLanguage({ language, source, from, slot }: KnownLanguage): SheetLanguage {
-  return {
-    id: language.id,
-    name: language.name,
-    source,
-    ...(from === undefined ? {} : { from: from.name }),
-    ...(slot === undefined ? {} : { slot }),
-  };
+  const sheet: SheetLanguage = { id: language.id, name: language.name, source };
+
+  if (from !== undefined) {
+    sheet.from = from.name;
+  }
+
+  if (slot !== undefined) {
+    sheet.slot = slot;
+  }
+
+  return sheet;
 }
 
-function nextSlot(slots: readonly LanguageSlot[], level: Level): CharacterLanguages['next'] {
+function nextSlot(slots: ReadonlyArray<LanguageSlot>, level: Level): CharacterLanguages['next'] {
   const next = slots.find((slot) => slot.level <= level && slot.pick === undefined);
+
   return next === undefined
     ? undefined
     : { slot: next.key, options: next.options.map(({ id, name }) => ({ id, name })) };
@@ -58,9 +65,15 @@ export function characterLanguages(document: CharacterDocument, content: SlotCon
   const level = Level.parse(document.level);
   const { slots, known } = languagesOf(document, reads);
   const next = nextSlot(slots, level);
-  return {
+
+  const languages: CharacterLanguages = {
     known: known.map((each) => sheetLanguage(each)),
     open: openLanguageSlots(slots, level),
-    ...(next === undefined ? {} : { next }),
   };
+
+  if (next !== undefined) {
+    languages.next = next;
+  }
+
+  return languages;
 }

@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1436"
       }
     ],
     "description": [
@@ -166,7 +168,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b818d629-3b2f-5972-9028-d4b3fa1a2018"]
   },
   {
     "id": "2a6fa0af-fee4-5103-ac4c-460c30e51918",
@@ -180,7 +183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1437"
       }
     ],
     "description": [
@@ -660,7 +665,9 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["d30c5c51-b09b-5534-956e-2b486c206c2d"]
     }
   },
   {
@@ -675,7 +682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1838"
       }
     ],
     "description": [
@@ -736,7 +745,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1438"
       }
     ],
     "description": [
@@ -782,8 +793,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -808,7 +819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1439"
       }
     ],
     "description": [
@@ -887,7 +900,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1761"
       }
     ],
     "description": [
@@ -952,7 +967,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1866"
       }
     ],
     "description": [
@@ -1131,7 +1148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1440"
       }
     ],
     "description": [
@@ -2317,7 +2336,19 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": [
+        "0864651a-fc5b-52be-99a6-6f40369fa731",
+        "848026fb-0722-5bea-b8de-834d61ed43c4",
+        "da3a2ec6-94e3-51c1-a310-9bf18df26744",
+        "3458261a-2d3a-5f9c-aca7-99d77babb21c",
+        "6e176e05-e3ab-5271-b3b7-b423c6588ab2",
+        "90b7674f-f4f0-5345-a680-7ccc9fb1032e",
+        "48bbaa3c-aef1-56f5-a99f-c5b87bd9f192",
+        "810e2729-7fc9-5db8-bdbf-9ec460d5dbfc",
+        "05b20b04-e1a0-508b-9d8f-5018cb7aa663"
+      ]
     }
   },
   {
@@ -2332,7 +2363,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1441"
       }
     ],
     "description": [
@@ -2389,7 +2422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1442"
       }
     ],
     "description": [
@@ -2462,7 +2497,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1850"
       }
     ],
     "description": [
@@ -2575,7 +2612,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1443"
       }
     ],
     "description": [
@@ -2722,7 +2761,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 316,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1444"
       }
     ],
     "description": [
@@ -2868,7 +2909,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ef449e90-36b2-53f4-97e8-5252b5cb00d0"]
   },
   {
     "id": "c4a96aef-cf63-5a34-875d-64e4daf24ecc",
@@ -2882,7 +2924,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1789"
       }
     ],
     "description": [
@@ -2962,7 +3006,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1818"
       }
     ],
     "description": [
@@ -3016,7 +3062,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 316,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1445"
       }
     ],
     "description": [
@@ -3084,7 +3132,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 316,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1446"
       }
     ],
     "description": [
@@ -5038,7 +5088,8 @@
         "unit": "minute"
       },
       "traditions": ["divine"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -5053,7 +5104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 317,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1447"
       }
     ],
     "description": [
@@ -5144,7 +5197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 317,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1448"
       }
     ],
     "description": [
@@ -5279,7 +5334,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1449"
       }
     ],
     "description": [
@@ -5337,7 +5394,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1814"
       }
     ],
     "description": [
@@ -5440,7 +5499,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1450"
       }
     ],
     "description": [
@@ -5513,7 +5574,66 @@
         ]
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 1,
+                "of": "creature"
+              }
+            ]
+          },
+          "damage": [
+            {
+              "key": "tgzp2lzatpg4c9a5",
+              "formula": "2d6",
+              "damageType": "fire",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "tgzp2lzatpg4c9a5",
+                "formula": "1d6"
+              }
+            ]
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two",
+            "upTo": "three"
+          },
+          "damage": [
+            {
+              "key": "d80radfbikwjogmr",
+              "formula": "4d6",
+              "damageType": "fire",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "d80radfbikwjogmr",
+                "formula": "2d6"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   {
@@ -5528,7 +5648,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1451"
       }
     ],
     "description": [
@@ -5614,7 +5736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1452"
       }
     ],
     "description": [
@@ -5752,7 +5876,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["a79beae4-375b-5e77-a7b3-99b34014bc8d"]
   },
   {
     "id": "4dd829e2-04f0-5cff-ab8f-bb762c3586cf",
@@ -5766,7 +5891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1453"
       }
     ],
     "description": [
@@ -5891,7 +6018,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1454"
       }
     ],
     "description": [
@@ -6034,8 +6163,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -6093,7 +6222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1874"
       }
     ],
     "description": [
@@ -6177,7 +6308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1455"
       }
     ],
     "description": [
@@ -6241,7 +6374,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1456"
       }
     ],
     "description": [
@@ -6311,8 +6446,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -6348,7 +6483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1457"
       }
     ],
     "description": [
@@ -6432,7 +6569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1875"
       }
     ],
     "description": [
@@ -6472,7 +6611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1458"
       }
     ],
     "description": [
@@ -6609,7 +6750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1459"
       }
     ],
     "description": [
@@ -6790,7 +6933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1829"
       }
     ],
     "description": [
@@ -6929,7 +7074,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1460"
       }
     ],
     "description": [
@@ -7103,7 +7250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1461"
       }
     ],
     "description": [
@@ -7177,7 +7326,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f00e0d44-5acf-5394-b486-db9e3d2a7ed2"]
   },
   {
     "id": "088c1f48-de0f-5b8a-83b3-24ce61a928bc",
@@ -7191,7 +7341,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1462"
       }
     ],
     "description": [
@@ -7275,7 +7427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1463"
       }
     ],
     "description": [
@@ -7454,7 +7608,8 @@
             }
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -7469,7 +7624,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1902"
       }
     ],
     "description": [
@@ -7608,7 +7765,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1828"
       }
     ],
     "description": [
@@ -7731,7 +7890,8 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -7746,7 +7906,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1464"
       }
     ],
     "description": [
@@ -7882,7 +8044,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1465"
       }
     ],
     "description": [
@@ -7940,7 +8104,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1466"
       }
     ],
     "description": [
@@ -7998,7 +8164,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1467"
       }
     ],
     "description": [
@@ -8082,7 +8250,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1468"
       }
     ],
     "description": [
@@ -8129,7 +8299,8 @@
       },
       "traditions": ["divine", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["654b9d88-26ad-596b-b305-5abcf7873ed7"]
   },
   {
     "id": "c441df15-0219-514f-a5f5-00da93a3e391",
@@ -8143,7 +8314,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 320,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1469"
       }
     ],
     "description": [
@@ -8288,6 +8461,18 @@
           }
         ]
       },
+      "removesConditions": [
+        {
+          "condition": "4218b8f3-1756-50cd-a914-6ce750659a62",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "9e1dad43-36fe-5629-923f-2df63c12d90f",
+          "effect": "counteract",
+          "rank": 2
+        }
+      ],
       "traditions": ["divine", "occult", "primal"],
       "damage": [],
       "counteraction": true
@@ -8305,7 +8490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 386,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1887"
       }
     ],
     "description": [
@@ -8471,7 +8658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1790"
       }
     ],
     "description": [
@@ -8562,7 +8751,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1470"
       }
     ],
     "description": [
@@ -8727,7 +8918,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1845"
       }
     ],
     "description": [
@@ -8817,7 +9010,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1901"
       }
     ],
     "description": [
@@ -8883,7 +9078,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1783"
       }
     ],
     "description": [
@@ -8955,7 +9152,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1471"
       }
     ],
     "description": [
@@ -9112,7 +9311,8 @@
             }
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -9127,7 +9327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1472"
       }
     ],
     "description": [
@@ -9217,7 +9419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1473"
       }
     ],
     "description": [
@@ -9297,7 +9501,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1856"
       }
     ],
     "description": [
@@ -9382,7 +9588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1762"
       }
     ],
     "description": [
@@ -9451,7 +9659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1763"
       }
     ],
     "description": [
@@ -9509,7 +9719,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1474"
       }
     ],
     "description": [
@@ -9553,7 +9765,8 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -9568,7 +9781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 321,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1475"
       }
     ],
     "description": [
@@ -9658,7 +9873,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1476"
       }
     ],
     "description": [
@@ -9702,7 +9919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1477"
       }
     ],
     "description": [
@@ -9769,7 +9988,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1788"
       }
     ],
     "description": [
@@ -9987,7 +10208,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1478"
       }
     ],
     "description": [
@@ -10150,7 +10373,30 @@
             "formula": "2d6"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "name": "Crisis of Faith (Vs. Divine)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "6d8",
+              "damageType": "mental",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "2d8"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   {
@@ -10165,7 +10411,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1794"
       }
     ],
     "description": [
@@ -10234,7 +10482,30 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "name": "Cry of Destruction (Dealt Damage)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d12",
+              "damageType": "sonic",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d12"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   {
@@ -10249,7 +10520,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1876"
       }
     ],
     "description": [
@@ -10506,7 +10779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1479"
       }
     ],
     "description": [
@@ -10643,7 +10918,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1791"
       }
     ],
     "description": [
@@ -10695,7 +10972,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["e99367b1-f2e3-5a9a-b6f2-05f35cd69808"]
   },
   {
     "id": "d7720a54-bc70-5d59-bdb1-d50d8eb0dac9",
@@ -10709,7 +10987,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1480"
       }
     ],
     "description": [
@@ -10787,7 +11067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1481"
       }
     ],
     "description": [
@@ -10901,7 +11183,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1482"
       }
     ],
     "description": [
@@ -11002,7 +11286,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1836"
       }
     ],
     "description": [
@@ -11156,7 +11442,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 322,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1483"
       }
     ],
     "description": [
@@ -11281,7 +11569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1792"
       }
     ],
     "description": [
@@ -11343,7 +11633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1877"
       }
     ],
     "description": [
@@ -11413,7 +11705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1787"
       }
     ],
     "description": [
@@ -11533,7 +11827,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 323,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1484"
       }
     ],
     "description": [
@@ -11626,7 +11922,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1795"
       }
     ],
     "description": [
@@ -11692,7 +11990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 323,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1485"
       }
     ],
     "description": [
@@ -11771,7 +12071,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["cfd62ee1-6e6a-5669-b1aa-2795f399d3d4"]
   },
   {
     "id": "a926ae03-6272-520c-8d97-5244677ee213",
@@ -11785,7 +12086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 323,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1486"
       }
     ],
     "description": [
@@ -11858,7 +12161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 324,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1487"
       }
     ],
     "description": [
@@ -11924,7 +12229,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 324,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1488"
       }
     ],
     "description": [
@@ -11984,7 +12291,8 @@
           "kinds": ["damage"]
         }
       ]
-    }
+    },
+    "supersedes": ["70380388-6da9-56ef-973e-497dc55fbf7a"]
   },
   {
     "id": "e018ff32-7d6a-5cc0-aa29-8b165aa40663",
@@ -11998,7 +12306,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 324,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1489"
       }
     ],
     "description": [
@@ -12692,7 +13002,16 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": [
+        "942c093a-fa61-502b-bcef-f54a166c21f4",
+        "75944d72-2b39-5c73-b59c-045230cf67e4",
+        "f434251f-9c7c-5d5f-a94d-45da7c07fdc9",
+        "7d9252cd-6e9f-53d1-a4de-3188bc0bcee8",
+        "d479a56f-1b30-5a50-8ca5-7b81130a58d5",
+        "762f97ed-8b59-5df2-955e-1d7279c94e0f"
+      ]
     }
   },
   {
@@ -12707,7 +13026,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1764"
       }
     ],
     "description": [
@@ -12765,7 +13086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 324,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1490"
       }
     ],
     "description": [
@@ -12838,7 +13161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 386,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1888"
       }
     ],
     "description": [
@@ -12971,7 +13296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 324,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1491"
       }
     ],
     "description": [
@@ -13050,7 +13377,8 @@
         "until": "daily-preparations"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -13065,7 +13393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1492"
       }
     ],
     "description": [
@@ -13148,7 +13478,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1493"
       }
     ],
     "description": [
@@ -13206,7 +13538,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1494"
       }
     ],
     "description": [
@@ -13282,7 +13616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1781"
       }
     ],
     "description": [
@@ -13339,7 +13675,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1495"
       }
     ],
     "description": [
@@ -13511,7 +13849,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1496"
       }
     ],
     "description": [
@@ -13658,7 +13998,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ec86e8bc-b424-5986-b497-8706ceaad978"]
   },
   {
     "id": "35abf662-f81d-5277-8d0b-c80d65dc8538",
@@ -13672,7 +14013,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1497"
       }
     ],
     "description": [
@@ -13724,7 +14067,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 325,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1498"
       }
     ],
     "description": [
@@ -13810,7 +14155,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 326,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1499"
       }
     ],
     "description": [
@@ -13984,7 +14331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 326,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1500"
       }
     ],
     "description": [
@@ -14121,7 +14470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 326,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1501"
       }
     ],
     "description": [
@@ -14276,7 +14627,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1849"
       }
     ],
     "description": [
@@ -14363,7 +14716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 326,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1502"
       }
     ],
     "description": [
@@ -16018,7 +16373,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -16033,7 +16389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 326,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1503"
       }
     ],
     "description": [
@@ -16098,7 +16456,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1797"
       }
     ],
     "description": [
@@ -16233,7 +16593,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 327,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1504"
       }
     ],
     "description": [
@@ -16291,7 +16653,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 327,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1505"
       }
     ],
     "description": [
@@ -16436,7 +16800,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 327,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1506"
       }
     ],
     "description": [
@@ -16557,7 +16923,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 327,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1507"
       }
     ],
     "description": [
@@ -16758,7 +17126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1900"
       }
     ],
     "description": [
@@ -16852,7 +17222,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 328,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1508"
       }
     ],
     "description": [
@@ -17035,7 +17407,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 328,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1509"
       }
     ],
     "description": [
@@ -17128,7 +17502,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1878"
       }
     ],
     "description": [
@@ -17212,7 +17588,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 328,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1510"
       }
     ],
     "description": [
@@ -17747,7 +18125,9 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["6403730c-6b7c-59a6-a401-44019061cacd"]
     }
   },
   {
@@ -17762,7 +18142,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 328,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1511"
       }
     ],
     "description": [
@@ -17852,7 +18234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1819"
       }
     ],
     "description": [
@@ -17935,7 +18319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1897"
       }
     ],
     "description": [
@@ -18018,7 +18404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 328,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1512"
       }
     ],
     "description": [
@@ -18100,7 +18488,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1513"
       }
     ],
     "description": [
@@ -18247,7 +18637,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1514"
       }
     ],
     "description": [
@@ -18371,7 +18763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1867"
       }
     ],
     "description": [
@@ -18457,7 +18851,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["f8451b35-574e-51f1-a3f2-047b372cfd90"]
   },
   {
     "id": "72db3961-ed8d-5546-8104-1f7aad2fb3e9",
@@ -18471,7 +18866,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1515"
       }
     ],
     "description": [
@@ -18566,7 +18963,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1516"
       }
     ],
     "description": [
@@ -18704,7 +19103,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1517"
       }
     ],
     "description": [
@@ -18792,7 +19193,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1870"
       }
     ],
     "description": [
@@ -18853,7 +19256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1793"
       }
     ],
     "description": [
@@ -18937,7 +19342,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1518"
       }
     ],
     "description": [
@@ -18992,7 +19399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 386,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1889"
       }
     ],
     "description": [
@@ -19065,7 +19474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 329,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1519"
       }
     ],
     "description": [
@@ -19142,7 +19553,20 @@
             "formula": "10"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "name": "Execute (Vitality)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "70",
+              "damageType": "vitality",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -19157,7 +19581,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 330,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1520"
       }
     ],
     "description": [
@@ -19279,7 +19705,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1784"
       }
     ],
     "description": [
@@ -19378,7 +19806,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 330,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1521"
       }
     ],
     "description": [
@@ -19492,7 +19922,60 @@
             "formula": "2d6"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "name": "Falling Stars (Airbursts)",
+          "damage": [
+            {
+              "key": "5hgrjg7cfv9pzsua",
+              "formula": "6d10",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            },
+            {
+              "key": "rrsnfz6nzsiupvoy",
+              "formula": "14d6",
+              "damageType": "sonic",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Falling Stars (Comets)",
+          "damage": [
+            {
+              "key": "5hgrjg7cfv9pzsua",
+              "formula": "6d10",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            },
+            {
+              "key": "rrsnfz6nzsiupvoy",
+              "formula": "14d6",
+              "damageType": "cold",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Falling Stars (Plasma)",
+          "damage": [
+            {
+              "key": "5hgrjg7cfv9pzsua",
+              "formula": "6d10",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            },
+            {
+              "key": "rrsnfz6nzsiupvoy",
+              "formula": "14d6",
+              "damageType": "electricity",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -19507,7 +19990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 330,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1522"
       }
     ],
     "description": [
@@ -19559,7 +20044,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1523"
       }
     ],
     "description": [
@@ -19630,7 +20117,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1765"
       }
     ],
     "description": [
@@ -19745,7 +20234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1524"
       }
     ],
     "description": [
@@ -19933,7 +20424,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1525"
       }
     ],
     "description": [
@@ -20007,7 +20500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1526"
       }
     ],
     "description": [
@@ -20126,7 +20621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1527"
       }
     ],
     "description": [
@@ -20249,7 +20746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1528"
       }
     ],
     "description": [
@@ -20308,7 +20807,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["8ad0ebfc-593b-5631-b93e-122a74cb8574"]
   },
   {
     "id": "fb3fad1b-a26d-5cfe-8ec3-d5d8889176cc",
@@ -20322,7 +20822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1804"
       }
     ],
     "description": [
@@ -20413,7 +20915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1529"
       }
     ],
     "description": [
@@ -20519,7 +21023,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 331,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1530"
       }
     ],
     "description": [
@@ -20607,7 +21113,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1805"
       }
     ],
     "description": [
@@ -20694,7 +21202,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1531"
       }
     ],
     "description": [
@@ -20748,7 +21258,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1532"
       }
     ],
     "description": [
@@ -20819,7 +21331,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1533"
       }
     ],
     "description": [
@@ -20913,7 +21427,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1534"
       }
     ],
     "description": [
@@ -20995,7 +21511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1535"
       }
     ],
     "description": [
@@ -21085,7 +21603,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1536"
       }
     ],
     "description": [
@@ -21162,7 +21682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1896"
       }
     ],
     "description": [
@@ -21248,7 +21770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1537"
       }
     ],
     "description": [
@@ -21355,7 +21879,8 @@
       },
       "traditions": ["arcane", "divine", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["b554220e-8fdb-5b6c-9768-454168d27f4c"]
   },
   {
     "id": "ab47e30a-7406-57da-aa0c-925ee0310ad0",
@@ -21369,7 +21894,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1898"
       }
     ],
     "description": [
@@ -21422,7 +21949,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1766"
       }
     ],
     "description": [
@@ -21551,7 +22080,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1538"
       }
     ],
     "description": [
@@ -21635,7 +22166,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 332,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1539"
       }
     ],
     "description": [
@@ -21722,7 +22255,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["878c0832-e6d9-53e9-a88e-217178a7a46a"]
   },
   {
     "id": "96ec5d2e-0681-5fd4-a2e2-4b4c8304011f",
@@ -21736,7 +22270,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1540"
       }
     ],
     "description": [
@@ -21786,7 +22322,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1541"
       }
     ],
     "description": [
@@ -21868,7 +22406,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1542"
       }
     ],
     "description": [
@@ -21943,7 +22483,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1543"
       }
     ],
     "description": [
@@ -21992,7 +22534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1544"
       }
     ],
     "description": [
@@ -22058,7 +22602,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1843"
       }
     ],
     "description": [
@@ -22142,7 +22688,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1545"
       }
     ],
     "description": [
@@ -22371,7 +22919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1546"
       }
     ],
     "description": [
@@ -22426,6 +22976,11 @@
       "traditions": ["arcane", "primal"],
       "damage": [
         {
+          "key": "0",
+          "formula": "2d6",
+          "kinds": ["damage"]
+        },
+        {
           "key": "3pz4ntlxd2rzkgf4",
           "formula": "2",
           "damageType": "bleed",
@@ -22438,11 +22993,53 @@
         "interval": 1,
         "damage": [
           {
+            "key": "0",
+            "formula": "1d6"
+          },
+          {
             "key": "3pz4ntlxd2rzkgf4",
             "formula": "1"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "name": "Gouging Claw (Piercing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d6",
+              "damageType": "piercing",
+              "kinds": ["damage"]
+            },
+            {
+              "key": "3pz4ntlxd2rzkgf4",
+              "formula": "2",
+              "damageType": "bleed",
+              "category": "persistent",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Gouging Claw (Slashing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d6",
+              "damageType": "slashing",
+              "kinds": ["damage"]
+            },
+            {
+              "key": "3pz4ntlxd2rzkgf4",
+              "formula": "2",
+              "damageType": "bleed",
+              "category": "persistent",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -22457,7 +23054,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1863"
       }
     ],
     "description": [
@@ -22511,7 +23110,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 333,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1547"
       }
     ],
     "description": [
@@ -22638,7 +23239,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 334,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1548"
       }
     ],
     "description": [
@@ -22794,7 +23397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 334,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1549"
       }
     ],
     "description": [
@@ -22868,7 +23473,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 334,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1550"
       }
     ],
     "description": [
@@ -22996,7 +23603,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 334,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1551"
       }
     ],
     "description": [
@@ -23151,7 +23760,23 @@
         }
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "heightening": {
+        "type": "fixed",
+        "ranks": [
+          {
+            "rank": 7,
+            "targets": {
+              "any": [
+                {
+                  "count": "any",
+                  "of": "creature"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -23166,7 +23791,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1906"
       }
     ],
     "description": [
@@ -23227,7 +23854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 334,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1552"
       }
     ],
     "description": [
@@ -23356,7 +23985,95 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "range": {
+            "type": "touch"
+          }
+        },
+        {
+          "name": "Harm (vs. Living)",
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 1,
+                "of": "creature",
+                "qualifiers": ["living"]
+              }
+            ]
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d8",
+              "damageType": "void",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Harm (vs. Undead)",
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 1,
+                "of": "creature",
+                "qualifiers": ["willing"],
+                "traits": ["undead"]
+              }
+            ]
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d8+8",
+              "damageType": "void",
+              "kinds": ["healing"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d8+8"
+              }
+            ]
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "area": {
+            "shape": "emanation",
+            "size": 30
+          }
+        }
+      ]
     }
   },
   {
@@ -23371,7 +24088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1553"
       }
     ],
     "description": [
@@ -23478,7 +24197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1554"
       }
     ],
     "description": [
@@ -23606,7 +24327,85 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "range": {
+            "type": "touch"
+          }
+        },
+        {
+          "name": "Heal (vs. Living)",
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d8+8",
+              "damageType": "vitality",
+              "kinds": ["healing"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d8+8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Heal (vs. Undead)",
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 1,
+                "of": "creature",
+                "traits": ["undead"]
+              }
+            ]
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d8",
+              "damageType": "vitality",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "area": {
+            "shape": "emanation",
+            "size": 30
+          }
+        }
+      ]
     }
   },
   {
@@ -23621,7 +24420,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1855"
       }
     ],
     "description": [
@@ -23716,7 +24517,45 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "range": {
+            "type": "touch"
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d8+8",
+              "kinds": ["healing"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d8+8"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   {
@@ -23731,7 +24570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1864"
       }
     ],
     "description": [
@@ -23836,8 +24677,47 @@
             "formula": "1d10"
           }
         ]
-      }
-    }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "range": {
+            "type": "touch"
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 30
+          },
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d10+8",
+              "kinds": ["healing"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d10+8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "supersedes": ["ff477abf-dac0-50bd-aef9-6f3989e57739"]
   },
   {
     "id": "281b0528-38d8-5b12-a99d-64bf1af504f5",
@@ -23851,7 +24731,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1808"
       }
     ],
     "description": [
@@ -23953,7 +24835,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1555"
       }
     ],
     "description": [
@@ -24049,7 +24933,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1557"
       }
     ],
     "description": [
@@ -24185,7 +25071,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1558"
       }
     ],
     "description": [
@@ -24247,7 +25135,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1767"
       }
     ],
     "description": [
@@ -24303,7 +25193,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1559"
       }
     ],
     "description": [
@@ -24372,8 +25264,25 @@
             "formula": "2d6"
           }
         ]
-      }
-    }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "range": {
+            "type": "feet",
+            "feet": 500
+          },
+          "area": {
+            "shape": "burst",
+            "size": 30
+          }
+        }
+      ]
+    },
+    "supersedes": ["094faa33-6827-59be-afc0-36661ab12e46"]
   },
   {
     "id": "6a92fc43-23d9-559f-a7fd-f25a6735ef9a",
@@ -24387,7 +25296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 335,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1560"
       }
     ],
     "description": [
@@ -24466,7 +25377,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -24481,7 +25393,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1868"
       }
     ],
     "description": [
@@ -24546,7 +25460,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1872"
       }
     ],
     "description": [
@@ -24627,7 +25543,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1798"
       }
     ],
     "description": [
@@ -24744,7 +25662,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1561"
       }
     ],
     "description": [
@@ -24866,7 +25786,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1562"
       }
     ],
     "description": [
@@ -24950,7 +25872,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 370,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1768"
       }
     ],
     "description": [
@@ -25035,7 +25959,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1563"
       }
     ],
     "description": [
@@ -25075,7 +26001,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1564"
       }
     ],
     "description": [
@@ -25201,7 +26129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1782"
       }
     ],
     "description": [
@@ -25351,7 +26281,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1565"
       }
     ],
     "description": [
@@ -25471,8 +26403,35 @@
             "formula": "1d4"
           }
         ]
-      }
-    }
+      },
+      "variants": [
+        {
+          "name": "Ignition (Melee)",
+          "range": {
+            "type": "touch"
+          },
+          "damage": [
+            {
+              "key": "cqdyw0qpjj38mlsi",
+              "formula": "2d6",
+              "damageType": "fire",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "cqdyw0qpjj38mlsi",
+                "formula": "1d6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "supersedes": ["7b03f972-02bc-5893-a09b-e77b8d99010d"]
   },
   {
     "id": "4f616729-3f27-5aee-a02e-426f121c6fa3",
@@ -25486,7 +26445,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1566"
       }
     ],
     "description": [
@@ -25600,7 +26561,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 336,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1567"
       }
     ],
     "description": [
@@ -25721,7 +26684,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 337,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1568"
       }
     ],
     "description": [
@@ -25844,7 +26809,8 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -25859,7 +26825,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 337,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1569"
       }
     ],
     "description": [
@@ -25960,7 +26928,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 337,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1570"
       }
     ],
     "description": [
@@ -26087,7 +27057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1857"
       }
     ],
     "description": [
@@ -26229,7 +27201,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 338,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1571"
       }
     ],
     "description": [
@@ -26410,7 +27384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 338,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1572"
       }
     ],
     "description": [
@@ -26508,7 +27484,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 338,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1573"
       }
     ],
     "description": [
@@ -26552,7 +27530,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 338,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1574"
       }
     ],
     "description": [
@@ -26652,7 +27632,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 338,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1575"
       }
     ],
     "description": [
@@ -27271,7 +28253,8 @@
         "unit": "minute"
       },
       "traditions": ["primal", "arcane"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -27286,7 +28269,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1907"
       }
     ],
     "description": [
@@ -27352,7 +28337,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 339,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1576"
       }
     ],
     "description": [
@@ -27460,7 +28447,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 339,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1577"
       }
     ],
     "description": [
@@ -27557,7 +28546,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1903"
       }
     ],
     "description": [
@@ -27649,7 +28640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1578"
       }
     ],
     "description": [
@@ -27779,7 +28772,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1579"
       }
     ],
     "description": [
@@ -27866,7 +28861,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1580"
       }
     ],
     "description": [
@@ -27950,7 +28947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1581"
       }
     ],
     "description": [
@@ -28030,7 +29029,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1813"
       }
     ],
     "description": [
@@ -28104,7 +29105,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1582"
       }
     ],
     "description": [
@@ -28175,7 +29178,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1583"
       }
     ],
     "description": [
@@ -28313,7 +29318,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1584"
       }
     ],
     "description": [
@@ -28384,7 +29391,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1879"
       }
     ],
     "description": [
@@ -28467,7 +29476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 340,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1585"
       }
     ],
     "description": [
@@ -28544,7 +29555,8 @@
         "until": "daily-preparations"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -28559,7 +29571,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 341,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1586"
       }
     ],
     "description": [
@@ -28643,7 +29657,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 341,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1587"
       }
     ],
     "description": [
@@ -28687,7 +29703,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["60263a82-53af-5f12-aef4-d84dff3d5427"]
   },
   {
     "id": "92c4fd7a-25c6-5508-a3d8-53f3c64254b3",
@@ -28701,7 +29718,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1769"
       }
     ],
     "description": [
@@ -28714,7 +29733,27 @@
           },
           {
             "type": "check",
-            "statistic": "skill:performance"
+            "statistic": "skill:performance",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The composition lasts 4 rounds."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The composition lasts 3 rounds."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The composition lasts 1 round, but you don't spend the Focus Point for casting this spell."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -28794,7 +29833,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1799"
       }
     ],
     "description": [
@@ -28874,7 +29915,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 341,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1588"
       }
     ],
     "description": [
@@ -28939,7 +29982,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 341,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1589"
       }
     ],
     "description": [
@@ -28988,7 +30033,8 @@
         "until": "daily-preparations"
       },
       "traditions": ["arcane", "divine", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -29003,7 +30049,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1770"
       }
     ],
     "description": [
@@ -29061,8 +30109,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "ally"
+            "of": "ally",
+            "triggering": true
           }
         ],
         "you": "or"
@@ -29083,7 +30131,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1815"
       }
     ],
     "description": [
@@ -29140,7 +30190,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 341,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1590"
       }
     ],
     "description": [
@@ -29423,7 +30475,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1865"
       }
     ],
     "description": [
@@ -29475,7 +30529,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["4d8557ab-0ac2-5fe5-aeae-2baf9cb2c8da"]
   },
   {
     "id": "aab61556-b7d8-59f6-b488-8f0c9d31aeef",
@@ -29489,7 +30544,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1591"
       }
     ],
     "description": [
@@ -29554,7 +30611,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1816"
       }
     ],
     "description": [
@@ -29629,7 +30688,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1880"
       }
     ],
     "description": [
@@ -29716,12 +30777,58 @@
         "sustained": true
       },
       "traditions": [],
-      "damage": [],
+      "damage": [
+        {
+          "key": "0",
+          "formula": "2d10",
+          "kinds": ["damage"]
+        }
+      ],
       "heightening": {
         "type": "interval",
         "interval": 2,
-        "damage": []
+        "damage": [
+          {
+            "key": "0",
+            "formula": "1d10"
+          }
+        ]
       },
+      "variants": [
+        {
+          "name": "Malicious Shadow (Bludgeoning)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d10",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Malicious Shadow (Piercing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d10",
+              "damageType": "piercing",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Malicious Shadow (Slashing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d10",
+              "damageType": "slashing",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ],
       "counteraction": true
     }
   },
@@ -29737,7 +30844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1847"
       }
     ],
     "description": [
@@ -29821,7 +30930,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1592"
       }
     ],
     "description": [
@@ -29856,7 +30967,12 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": [
+      "65a4ac99-ec7a-5be0-b8ad-a6685eed2fc3",
+      "45121f33-c303-55a3-931a-2ab6af19fb0d",
+      "03c6ee91-ca84-55b1-b5a3-ee3ad46d144a"
+    ]
   },
   {
     "id": "ccc96547-bee7-50d8-8de8-ce0748ee961d",
@@ -29870,7 +30986,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1593"
       }
     ],
     "description": [
@@ -30021,7 +31139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1594"
       }
     ],
     "description": [
@@ -30138,7 +31258,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1595"
       }
     ],
     "description": [
@@ -30304,7 +31426,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 342,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1596"
       }
     ],
     "description": [
@@ -30484,7 +31608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1597"
       }
     ],
     "description": [
@@ -30567,7 +31693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1598"
       }
     ],
     "description": [
@@ -30651,7 +31779,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1599"
       }
     ],
     "description": [
@@ -30714,7 +31844,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1600"
       }
     ],
     "description": [
@@ -30784,7 +31916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1601"
       }
     ],
     "description": [
@@ -30891,7 +32025,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 343,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1602"
       }
     ],
     "description": [
@@ -31024,7 +32160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1603"
       }
     ],
     "description": [
@@ -31076,7 +32214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1604"
       }
     ],
     "description": [
@@ -31163,7 +32303,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1605"
       }
     ],
     "description": [
@@ -31243,7 +32385,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1606"
       }
     ],
     "description": [
@@ -31289,7 +32433,8 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -31304,7 +32449,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1607"
       }
     ],
     "description": [
@@ -31356,7 +32503,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 344,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1608"
       }
     ],
     "description": [
@@ -31917,7 +33066,9 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["fc636190-3ca4-5f21-9062-f5aed671e532"]
     }
   },
   {
@@ -31932,7 +33083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 345,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1609"
       }
     ],
     "description": [
@@ -32057,7 +33210,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1820"
       }
     ],
     "description": [
@@ -32183,7 +33338,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1610"
       }
     ],
     "description": [
@@ -32302,7 +33459,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1611"
       }
     ],
     "description": [
@@ -32423,7 +33582,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1817"
       }
     ],
     "description": [
@@ -32489,7 +33650,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1612"
       }
     ],
     "description": [
@@ -32946,7 +34109,9 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["74febbfb-7cab-5a0f-b63d-91aceaa5dfde"]
     }
   },
   {
@@ -32961,7 +34126,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1823"
       }
     ],
     "description": [
@@ -33046,7 +34213,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1613"
       }
     ],
     "description": [
@@ -33132,7 +34301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1881"
       }
     ],
     "description": [
@@ -33230,7 +34401,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1614"
       }
     ],
     "description": [
@@ -33368,7 +34541,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 346,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1615"
       }
     ],
     "description": [
@@ -33499,7 +34674,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1616"
       }
     ],
     "description": [
@@ -33663,7 +34840,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1890"
       }
     ],
     "description": [
@@ -33729,7 +34908,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1617"
       }
     ],
     "description": [
@@ -33797,7 +34978,18 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismissNote": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The target can Dismiss it as a free action when it takes fire damage; the damage is not reduced."
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -33812,7 +35004,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1771"
       }
     ],
     "description": [
@@ -33869,8 +35063,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -33890,7 +35084,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1618"
       }
     ],
     "description": [
@@ -33977,7 +35173,8 @@
         ]
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -33992,7 +35189,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1619"
       }
     ],
     "description": [
@@ -34079,7 +35278,8 @@
         ]
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -34094,7 +35294,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1620"
       }
     ],
     "description": [
@@ -34244,7 +35446,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1810"
       }
     ],
     "description": [
@@ -34389,7 +35593,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 347,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1621"
       }
     ],
     "description": [
@@ -34514,7 +35720,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1622"
       }
     ],
     "description": [
@@ -34684,7 +35892,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1623"
       }
     ],
     "description": [
@@ -34847,7 +36057,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1882"
       }
     ],
     "description": [
@@ -34904,7 +36116,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1624"
       }
     ],
     "description": [
@@ -34974,7 +36188,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1625"
       }
     ],
     "description": [
@@ -35048,7 +36264,20 @@
         "until": "daily-preparations"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "heightening": {
+        "type": "fixed",
+        "ranks": [
+          {
+            "rank": 5,
+            "time": {
+              "type": "actions",
+              "cost": "three"
+            },
+            "traits": ["concentrate", "manipulate"]
+          }
+        ]
+      }
     }
   },
   {
@@ -35063,7 +36292,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1831"
       }
     ],
     "description": [
@@ -35146,7 +36377,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["afbac968-a7bd-5829-9461-17d2acda1fb4"]
   },
   {
     "id": "0a1d1434-f6fc-5f1f-9000-fb57d6edd8b2",
@@ -35160,7 +36392,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1830"
       }
     ],
     "description": [
@@ -35209,7 +36443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1883"
       }
     ],
     "description": [
@@ -35385,7 +36621,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1626"
       }
     ],
     "description": [
@@ -35511,7 +36749,9 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["d31d167b-a23c-57cb-a6b6-709a67e21b1d"]
     }
   },
   {
@@ -35526,7 +36766,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 348,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1627"
       }
     ],
     "description": [
@@ -35600,7 +36842,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1628"
       }
     ],
     "description": [
@@ -35747,7 +36991,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1629"
       }
     ],
     "description": [
@@ -35878,7 +37124,8 @@
           "kinds": ["damage"]
         }
       ]
-    }
+    },
+    "supersedes": ["19c18d60-371e-50c2-9b3d-6c0d827bcd55"]
   },
   {
     "id": "8863d56b-38f3-5724-80df-c0c7f9a8652f",
@@ -35892,7 +37139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1630"
       }
     ],
     "description": [
@@ -35996,7 +37245,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1631"
       }
     ],
     "description": [
@@ -36051,7 +37302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1632"
       }
     ],
     "description": [
@@ -36239,7 +37492,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1884"
       }
     ],
     "description": [
@@ -36334,7 +37589,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1772"
       }
     ],
     "description": [
@@ -36437,7 +37694,8 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -36452,7 +37710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 349,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1633"
       }
     ],
     "description": [
@@ -36517,7 +37777,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 350,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1634"
       }
     ],
     "description": [
@@ -36608,7 +37870,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 350,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1635"
       }
     ],
     "description": [
@@ -36670,7 +37934,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 350,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1636"
       }
     ],
     "description": [
@@ -36808,7 +38074,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 350,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1637"
       }
     ],
     "description": [
@@ -37147,7 +38415,9 @@
         "unit": "minute"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "dismiss": true,
+      "effects": ["364d6d32-3a80-511d-95b1-952f32748076"]
     }
   },
   {
@@ -37162,7 +38432,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 350,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1638"
       }
     ],
     "description": [
@@ -37320,7 +38592,8 @@
         }
       },
       "traditions": ["occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -37335,7 +38608,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1851"
       }
     ],
     "description": [
@@ -37418,7 +38693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1639"
       }
     ],
     "description": [
@@ -37549,7 +38826,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1854"
       }
     ],
     "description": [
@@ -37716,7 +38995,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1640"
       }
     ],
     "description": [
@@ -37783,7 +39064,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1641"
       }
     ],
     "description": [
@@ -37875,7 +39158,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1894"
       }
     ],
     "description": [
@@ -37934,7 +39219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1832"
       }
     ],
     "description": [
@@ -38021,7 +39308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1833"
       }
     ],
     "description": [
@@ -38097,7 +39386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1785"
       }
     ],
     "description": [
@@ -38196,7 +39487,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1642"
       }
     ],
     "description": [
@@ -38339,7 +39632,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1643"
       }
     ],
     "description": [
@@ -38419,7 +39714,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1780"
       }
     ],
     "description": [
@@ -38544,7 +39841,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 351,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1644"
       }
     ],
     "description": [
@@ -38573,7 +39872,33 @@
           },
           {
             "type": "check",
-            "statistic": "skill:thievery"
+            "statistic": "skill:thievery",
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The target solves the puzzle and escapes."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is on the right path to the solution. If it was already on the right path, it solves the puzzle and escapes."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target makes no progress toward a solution."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target makes no progress and, if it was on the right path, it no longer is."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -38690,7 +40015,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 352,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1645"
       }
     ],
     "description": [
@@ -38841,7 +40168,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1773"
       }
     ],
     "description": [
@@ -38899,7 +40228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1871"
       }
     ],
     "description": [
@@ -38999,7 +40330,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["0e83ee99-a3df-59fd-9e48-e12127d8c77b"]
   },
   {
     "id": "02c769dd-dba8-5437-8189-28b9800afaac",
@@ -39013,7 +40345,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 352,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1646"
       }
     ],
     "description": [
@@ -39150,7 +40484,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1802"
       }
     ],
     "description": [
@@ -39212,7 +40548,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 352,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1647"
       }
     ],
     "description": [
@@ -39253,7 +40591,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1809"
       }
     ],
     "description": [
@@ -39332,7 +40672,54 @@
             "formula": "1d6"
           }
         ]
-      }
+      },
+      "variants": [
+        {
+          "time": {
+            "type": "actions",
+            "cost": "one"
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 1,
+                "of": "creature",
+                "qualifiers": ["living"]
+              }
+            ]
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "two"
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 2,
+                "of": "creature",
+                "qualifiers": ["living"]
+              }
+            ]
+          }
+        },
+        {
+          "time": {
+            "type": "actions",
+            "cost": "three"
+          },
+          "targets": {
+            "any": [
+              {
+                "count": 3,
+                "of": "creature",
+                "qualifiers": ["living"]
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   {
@@ -39347,7 +40734,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 352,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1648"
       }
     ],
     "description": [
@@ -39463,7 +40852,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 352,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1649"
       }
     ],
     "description": [
@@ -39525,7 +40916,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1650"
       }
     ],
     "description": [
@@ -39630,7 +41023,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1651"
       }
     ],
     "description": [
@@ -39753,7 +41148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 385,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1885"
       }
     ],
     "description": [
@@ -39821,7 +41218,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1827"
       }
     ],
     "description": [
@@ -39870,8 +41269,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -39897,7 +41296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1652"
       }
     ],
     "description": [
@@ -39981,7 +41382,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1653"
       }
     ],
     "description": [
@@ -40116,7 +41519,8 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["a81c0bae-92ab-514d-9e57-7cde66334921"]
   },
   {
     "id": "2f0ce68b-8df0-5dce-8d05-7668c7b9b70a",
@@ -40130,7 +41534,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1654"
       }
     ],
     "description": [
@@ -40234,7 +41640,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 353,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1655"
       }
     ],
     "description": [
@@ -40375,7 +41783,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 354,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1656"
       }
     ],
     "description": [
@@ -40479,7 +41889,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1895"
       }
     ],
     "description": [
@@ -40545,7 +41957,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 354,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1657"
       }
     ],
     "description": [
@@ -40669,7 +42083,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 354,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1658"
       }
     ],
     "description": [
@@ -40784,7 +42200,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1659"
       }
     ],
     "description": [
@@ -40912,7 +42330,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1835"
       }
     ],
     "description": [
@@ -40998,7 +42418,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1660"
       }
     ],
     "description": [
@@ -41131,7 +42553,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 378,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1826"
       }
     ],
     "description": [
@@ -41304,7 +42728,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1812"
       }
     ],
     "description": [
@@ -41386,7 +42812,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1661"
       }
     ],
     "description": [
@@ -41447,7 +42875,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1904"
       }
     ],
     "description": [
@@ -41564,7 +42994,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["bc7fe140-f3bd-519a-ac00-b7de052375f6"]
   },
   {
     "id": "d86cf275-4547-59c7-87b4-41d84f69e524",
@@ -41578,7 +43009,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1662"
       }
     ],
     "description": [
@@ -41754,7 +43187,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1663"
       }
     ],
     "description": [
@@ -41841,7 +43276,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 355,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1664"
       }
     ],
     "description": [
@@ -41952,7 +43389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1665"
       }
     ],
     "description": [
@@ -41995,7 +43434,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1666"
       }
     ],
     "description": [
@@ -42128,7 +43569,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1667"
       }
     ],
     "description": [
@@ -42230,7 +43673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1668"
       }
     ],
     "description": [
@@ -42273,7 +43718,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1669"
       }
     ],
     "description": [
@@ -42330,7 +43777,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1825"
       }
     ],
     "description": [
@@ -42458,7 +43907,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1670"
       }
     ],
     "description": [
@@ -42545,7 +43996,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1671"
       }
     ],
     "description": [
@@ -42641,7 +44094,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1905"
       }
     ],
     "description": [
@@ -42741,7 +44196,8 @@
         "unit": "minute"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -42756,7 +44212,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 356,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1672"
       }
     ],
     "description": [
@@ -42857,7 +44315,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1891"
       }
     ],
     "description": [
@@ -42960,7 +44420,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1673"
       }
     ],
     "description": [
@@ -43063,7 +44525,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1674"
       }
     ],
     "description": [
@@ -43146,7 +44610,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1675"
       }
     ],
     "description": [
@@ -43292,7 +44758,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1676"
       }
     ],
     "description": [
@@ -43459,8 +44927,10 @@
             "formula": "1d6"
           }
         ]
-      }
-    }
+      },
+      "dismiss": true
+    },
+    "supersedes": ["d6db4bbf-c383-5f24-90cc-1a12bc2e86a1"]
   },
   {
     "id": "cfa1a3f3-2450-52eb-95d6-875232fd5219",
@@ -43474,7 +44944,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1677"
       }
     ],
     "description": [
@@ -43656,7 +45128,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1774"
       }
     ],
     "description": [
@@ -43754,7 +45228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1775"
       }
     ],
     "description": [
@@ -43844,7 +45320,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1678"
       }
     ],
     "description": [
@@ -43944,7 +45422,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1776"
       }
     ],
     "description": [
@@ -44071,7 +45551,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1869"
       }
     ],
     "description": [
@@ -44169,7 +45651,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1800"
       }
     ],
     "description": [
@@ -44262,7 +45746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 357,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1679"
       }
     ],
     "description": [
@@ -44424,6 +45910,33 @@
           }
         ]
       },
+      "removesConditions": [
+        {
+          "condition": "5d63458a-cde5-5d64-8fea-b920f04f36b7",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "4271da2e-7225-5aa7-9807-c499d8af6a5a",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "5aa15fa8-99a7-56a4-8237-f605177275dd",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "5cfa1065-86f1-5622-a7de-7c91351dcdb8",
+          "effect": "counteract",
+          "rank": 2
+        }
+      ],
       "traditions": ["divine", "occult", "primal"],
       "damage": [],
       "counteraction": true
@@ -44441,7 +45954,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1680"
       }
     ],
     "description": [
@@ -44486,7 +46001,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1681"
       }
     ],
     "description": [
@@ -44548,7 +46065,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1682"
       }
     ],
     "description": [
@@ -44610,7 +46129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1683"
       }
     ],
     "description": [
@@ -44772,7 +46293,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1684"
       }
     ],
     "description": [
@@ -44999,7 +46522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 388,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1899"
       }
     ],
     "description": [
@@ -45067,7 +46592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1685"
       }
     ],
     "description": [
@@ -45159,7 +46686,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 358,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1686"
       }
     ],
     "description": [
@@ -45262,7 +46791,8 @@
             "formula": "2"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -45277,7 +46807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1687"
       }
     ],
     "description": [
@@ -45337,13 +46869,71 @@
         "sustained": true
       },
       "traditions": ["divine", "occult"],
-      "damage": [],
+      "damage": [
+        {
+          "key": "0uok2pip94anbbfd",
+          "formula": "2d8",
+          "kinds": ["damage"]
+        }
+      ],
       "heightening": {
         "type": "interval",
         "interval": 2,
-        "damage": []
-      }
-    }
+        "damage": [
+          {
+            "key": "0uok2pip94anbbfd",
+            "formula": "1d8"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "name": "Spiritual Armament (Bludgeoning)",
+          "damage": [
+            {
+              "key": "0uok2pip94anbbfd",
+              "formula": "2d8",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Spiritual Armament (Piercing)",
+          "damage": [
+            {
+              "key": "0uok2pip94anbbfd",
+              "formula": "2d8",
+              "damageType": "piercing",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Spiritual Armament (Slashing)",
+          "damage": [
+            {
+              "key": "0uok2pip94anbbfd",
+              "formula": "2d8",
+              "damageType": "slashing",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Spiritual Armament (Spirit)",
+          "damage": [
+            {
+              "key": "0uok2pip94anbbfd",
+              "formula": "2d8",
+              "damageType": "spirit",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
+    },
+    "supersedes": ["f0caf35f-ac1a-5948-8e6c-b2fafb2e6cf9"]
   },
   {
     "id": "2b8c44ad-bc75-5547-91d6-75b0f174e910",
@@ -45357,7 +46947,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1688"
       }
     ],
     "description": [
@@ -45497,7 +47089,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1689"
       }
     ],
     "description": [
@@ -45566,7 +47160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1690"
       }
     ],
     "description": [
@@ -45660,7 +47256,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1892"
       }
     ],
     "description": [
@@ -45744,7 +47342,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1858"
       }
     ],
     "description": [
@@ -45924,7 +47524,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1859"
       }
     ],
     "description": [
@@ -46012,7 +47614,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1691"
       }
     ],
     "description": [
@@ -46159,7 +47763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 359,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1692"
       }
     ],
     "description": [
@@ -46313,7 +47919,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1840"
       }
     ],
     "description": [
@@ -46382,7 +47990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1693"
       }
     ],
     "description": [
@@ -46535,7 +48145,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1694"
       }
     ],
     "description": [
@@ -46602,7 +48214,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1695"
       }
     ],
     "description": [
@@ -46669,7 +48283,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1696"
       }
     ],
     "description": [
@@ -46736,7 +48352,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1697"
       }
     ],
     "description": [
@@ -46803,7 +48421,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1698"
       }
     ],
     "description": [
@@ -46870,7 +48490,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1699"
       }
     ],
     "description": [
@@ -46937,7 +48559,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 360,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1700"
       }
     ],
     "description": [
@@ -47004,7 +48628,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1701"
       }
     ],
     "description": [
@@ -47071,7 +48697,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1702"
       }
     ],
     "description": [
@@ -47138,7 +48766,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1703"
       }
     ],
     "description": [
@@ -47218,7 +48848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1704"
       }
     ],
     "description": [
@@ -47285,7 +48917,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1705"
       }
     ],
     "description": [
@@ -47352,7 +48986,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1706"
       }
     ],
     "description": [
@@ -47419,7 +49055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1707"
       }
     ],
     "description": [
@@ -47606,7 +49244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1708"
       }
     ],
     "description": [
@@ -47756,6 +49396,18 @@
           }
         ]
       },
+      "removesConditions": [
+        {
+          "condition": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+          "effect": "counteract",
+          "rank": 2
+        },
+        {
+          "condition": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947",
+          "effect": "counteract",
+          "rank": 2
+        }
+      ],
       "traditions": ["divine", "occult", "primal"],
       "damage": [],
       "counteraction": true
@@ -47773,7 +49425,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 361,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1709"
       }
     ],
     "description": [
@@ -47851,7 +49505,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 374,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1796"
       }
     ],
     "description": [
@@ -48029,7 +49685,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 371,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1777"
       }
     ],
     "description": [
@@ -48139,6 +49797,13 @@
         ],
         "you": "or"
       },
+      "removesConditions": [
+        {
+          "condition": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947",
+          "effect": "counteract",
+          "rank": 5
+        }
+      ],
       "traditions": [],
       "damage": [],
       "heightening": {
@@ -48172,7 +49837,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1710"
       }
     ],
     "description": [
@@ -48304,7 +49971,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1711"
       }
     ],
     "description": [
@@ -48384,7 +50053,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 376,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1811"
       }
     ],
     "description": [
@@ -48532,7 +50203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1712"
       }
     ],
     "description": [
@@ -48654,7 +50327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1713"
       }
     ],
     "description": [
@@ -48807,7 +50482,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1714"
       }
     ],
     "description": [
@@ -48886,7 +50563,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1715"
       }
     ],
     "description": [
@@ -48990,7 +50669,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 362,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1716"
       }
     ],
     "description": [
@@ -49040,7 +50721,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1717"
       }
     ],
     "description": [
@@ -49124,7 +50807,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1718"
       }
     ],
     "description": [
@@ -49209,12 +50894,58 @@
         ]
       },
       "traditions": ["arcane", "occult"],
-      "damage": [],
+      "damage": [
+        {
+          "key": "0",
+          "formula": "2d6",
+          "kinds": ["damage"]
+        }
+      ],
       "heightening": {
         "type": "interval",
         "interval": 1,
-        "damage": []
-      }
+        "damage": [
+          {
+            "key": "0",
+            "formula": "1d6"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "name": "Telekinetic Projectile (Bludgeoning)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d6",
+              "damageType": "bludgeoning",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Telekinetic Projectile (Piercing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d6",
+              "damageType": "piercing",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Telekinetic Projectile (Slashing)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "2d6",
+              "damageType": "slashing",
+              "kinds": ["damage"]
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -49229,7 +50960,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1719"
       }
     ],
     "description": [
@@ -49300,7 +51033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1720"
       }
     ],
     "description": [
@@ -49413,7 +51148,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1860"
       }
     ],
     "description": [
@@ -49514,7 +51251,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1803"
       }
     ],
     "description": [
@@ -49607,8 +51346,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "creature"
+            "of": "creature",
+            "triggering": true
           }
         ]
       },
@@ -49628,7 +51367,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 384,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1873"
       }
     ],
     "description": [
@@ -49680,7 +51421,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1721"
       }
     ],
     "description": [
@@ -49777,7 +51520,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b86ba851-9122-5c41-a00d-ba6296af3a20"]
   },
   {
     "id": "f6191882-e6ce-5212-a3ef-e9e1d3007d75",
@@ -49791,7 +51535,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1848"
       }
     ],
     "description": [
@@ -49849,7 +51595,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1844"
       }
     ],
     "description": [
@@ -49996,7 +51744,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1821"
       }
     ],
     "description": [
@@ -50131,7 +51881,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1846"
       }
     ],
     "description": [
@@ -50282,7 +52034,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1722"
       }
     ],
     "description": [
@@ -50368,7 +52122,8 @@
             "formula": "1d8"
           }
         ]
-      }
+      },
+      "dismiss": true
     }
   },
   {
@@ -50383,7 +52138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1723"
       }
     ],
     "description": [
@@ -50487,7 +52244,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 363,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1724"
       }
     ],
     "description": [
@@ -50560,7 +52319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1839"
       }
     ],
     "description": [
@@ -50631,7 +52392,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1725"
       }
     ],
     "description": [
@@ -50754,7 +52517,8 @@
       },
       "traditions": ["primal"],
       "damage": []
-    }
+    },
+    "supersedes": ["d5bca3af-ed29-5413-98f4-df345f8177e3"]
   },
   {
     "id": "3b05a034-dae4-53d7-8b6e-78db78a9e9cb",
@@ -50768,7 +52532,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1841"
       }
     ],
     "description": [
@@ -50890,7 +52656,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1778"
       }
     ],
     "description": [
@@ -50948,7 +52716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1726"
       }
     ],
     "description": [
@@ -51038,7 +52808,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1727"
       }
     ],
     "description": [
@@ -51084,7 +52856,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1728"
       }
     ],
     "description": [
@@ -51157,7 +52931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1729"
       }
     ],
     "description": [
@@ -51192,7 +52968,8 @@
       },
       "traditions": ["arcane", "occult"],
       "damage": []
-    }
+    },
+    "supersedes": ["6175ed4e-d059-512b-9338-b52825fcebb3"]
   },
   {
     "id": "2044ae9b-f82e-5da7-9208-fef06297ca5a",
@@ -51206,7 +52983,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1730"
       }
     ],
     "description": [
@@ -51333,7 +53112,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 364,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1731"
       }
     ],
     "description": [
@@ -51593,7 +53374,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1732"
       }
     ],
     "description": [
@@ -51691,7 +53474,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1733"
       }
     ],
     "description": [
@@ -51766,7 +53551,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1806"
       }
     ],
     "description": [
@@ -51840,7 +53627,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1801"
       }
     ],
     "description": [
@@ -51901,7 +53690,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1734"
       }
     ],
     "description": [
@@ -52031,7 +53822,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 382,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1861"
       }
     ],
     "description": [
@@ -52145,6 +53938,85 @@
       "duration": {
         "type": "varies"
       },
+      "effects": [
+        "0864651a-fc5b-52be-99a6-6f40369fa731",
+        "848026fb-0722-5bea-b8de-834d61ed43c4",
+        "da3a2ec6-94e3-51c1-a310-9bf18df26744",
+        "3458261a-2d3a-5f9c-aca7-99d77babb21c",
+        "6e176e05-e3ab-5271-b3b7-b423c6588ab2",
+        "90b7674f-f4f0-5345-a680-7ccc9fb1032e",
+        "48bbaa3c-aef1-56f5-a99f-c5b87bd9f192",
+        "810e2729-7fc9-5db8-bdbf-9ec460d5dbfc",
+        "05b20b04-e1a0-508b-9d8f-5018cb7aa663",
+        {
+          "effect": "364d6d32-3a80-511d-95b1-952f32748076",
+          "predicate": ["feat:plant-shape"]
+        },
+        {
+          "effect": "d30c5c51-b09b-5534-956e-2b486c206c2d",
+          "predicate": ["feat:soaring-shape"]
+        },
+        {
+          "effect": "6403730c-6b7c-59a6-a401-44019061cacd",
+          "predicate": ["feat:elemental-shape"]
+        },
+        {
+          "effect": "fc636190-3ca4-5f21-9062-f5aed671e532",
+          "predicate": ["feat:monstrosity-shape"]
+        },
+        {
+          "effect": "942c093a-fa61-502b-bcef-f54a166c21f4",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "75944d72-2b39-5c73-b59c-045230cf67e4",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "f434251f-9c7c-5d5f-a94d-45da7c07fdc9",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "7d9252cd-6e9f-53d1-a4de-3188bc0bcee8",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "d479a56f-1b30-5a50-8ca5-7b81130a58d5",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "762f97ed-8b59-5df2-955e-1d7279c94e0f",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "6e9ec020-d767-5371-9efd-c2a1e12cf4c2",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "4697e9a2-84b4-5564-a24f-602eeb280e77",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "1bacec27-0b89-5406-b1c7-6834451eab0b",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "9a569d5e-01de-5449-a4cf-dcd341455ee6",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "99274af8-3bcf-5c30-b7bf-39b65c9c774e",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "9be195ac-f2e4-5db5-8380-bc08a532ec47",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "43b68cc1-cc3f-5c35-b3e6-f32f001d3ecd",
+          "predicate": ["feat:dragon-shape"]
+        }
+      ],
       "traditions": [],
       "damage": []
     }
@@ -52161,7 +54033,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 383,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1862"
       }
     ],
     "description": [
@@ -52326,6 +54200,86 @@
         "count": 1,
         "unit": "minute"
       },
+      "effects": [
+        "0864651a-fc5b-52be-99a6-6f40369fa731",
+        "848026fb-0722-5bea-b8de-834d61ed43c4",
+        "da3a2ec6-94e3-51c1-a310-9bf18df26744",
+        "3458261a-2d3a-5f9c-aca7-99d77babb21c",
+        "6e176e05-e3ab-5271-b3b7-b423c6588ab2",
+        "90b7674f-f4f0-5345-a680-7ccc9fb1032e",
+        "48bbaa3c-aef1-56f5-a99f-c5b87bd9f192",
+        "810e2729-7fc9-5db8-bdbf-9ec460d5dbfc",
+        "05b20b04-e1a0-508b-9d8f-5018cb7aa663",
+        {
+          "effect": "364d6d32-3a80-511d-95b1-952f32748076",
+          "predicate": ["feat:plant-shape"]
+        },
+        {
+          "effect": "d30c5c51-b09b-5534-956e-2b486c206c2d",
+          "predicate": ["feat:soaring-shape"]
+        },
+        {
+          "effect": "6403730c-6b7c-59a6-a401-44019061cacd",
+          "predicate": ["feat:elemental-shape"]
+        },
+        {
+          "effect": "fc636190-3ca4-5f21-9062-f5aed671e532",
+          "predicate": ["feat:monstrosity-shape"]
+        },
+        {
+          "effect": "942c093a-fa61-502b-bcef-f54a166c21f4",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "75944d72-2b39-5c73-b59c-045230cf67e4",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "f434251f-9c7c-5d5f-a94d-45da7c07fdc9",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "7d9252cd-6e9f-53d1-a4de-3188bc0bcee8",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "d479a56f-1b30-5a50-8ca5-7b81130a58d5",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "762f97ed-8b59-5df2-955e-1d7279c94e0f",
+          "predicate": ["feat:ferocious-shape"]
+        },
+        {
+          "effect": "6e9ec020-d767-5371-9efd-c2a1e12cf4c2",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "4697e9a2-84b4-5564-a24f-602eeb280e77",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "1bacec27-0b89-5406-b1c7-6834451eab0b",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "9a569d5e-01de-5449-a4cf-dcd341455ee6",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "99274af8-3bcf-5c30-b7bf-39b65c9c774e",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "9be195ac-f2e4-5db5-8380-bc08a532ec47",
+          "predicate": ["feat:insect-shape"]
+        },
+        {
+          "effect": "43b68cc1-cc3f-5c35-b3e6-f32f001d3ecd",
+          "predicate": ["feat:dragon-shape"]
+        }
+      ],
+      "shiftsForm": true,
       "traditions": [],
       "damage": []
     }
@@ -52342,7 +54296,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 372,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1779"
       }
     ],
     "description": [
@@ -52425,7 +54381,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1735"
       }
     ],
     "description": [
@@ -52518,7 +54476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1736"
       }
     ],
     "description": [
@@ -52610,7 +54570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1737"
       }
     ],
     "description": [
@@ -52711,7 +54673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 365,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1738"
       }
     ],
     "description": [
@@ -52777,7 +54741,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 373,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1786"
       }
     ],
     "description": [
@@ -52823,6 +54789,12 @@
         "count": 1,
         "unit": "minute"
       },
+      "removesConditions": [
+        {
+          "condition": "4218b8f3-1756-50cd-a914-6ce750659a62",
+          "effect": "lower"
+        }
+      ],
       "traditions": [],
       "damage": []
     }
@@ -52839,7 +54811,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 386,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1886"
       }
     ],
     "description": [
@@ -52966,7 +54940,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1739"
       }
     ],
     "description": [
@@ -53046,7 +55022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1740"
       }
     ],
     "description": [
@@ -53108,7 +55086,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1741"
       }
     ],
     "description": [
@@ -53229,7 +55209,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1822"
       }
     ],
     "description": [
@@ -53291,7 +55273,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1742"
       }
     ],
     "description": [
@@ -53464,7 +55448,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ab148981-4470-56fa-905a-2038bb7de2d3"]
   },
   {
     "id": "2a87a0a6-8eff-5154-a5fe-3cec9be56199",
@@ -53478,7 +55463,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1743"
       }
     ],
     "description": [
@@ -53549,7 +55536,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1744"
       }
     ],
     "description": [
@@ -53642,7 +55631,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1745"
       }
     ],
     "description": [
@@ -53744,7 +55735,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 366,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1746"
       }
     ],
     "description": [
@@ -53934,7 +55927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1747"
       }
     ],
     "description": [
@@ -54067,7 +56062,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 377,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1824"
       }
     ],
     "description": [
@@ -54239,7 +56236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1748"
       }
     ],
     "description": [
@@ -54330,7 +56329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1749"
       }
     ],
     "description": [
@@ -54412,7 +56413,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1750"
       }
     ],
     "description": [
@@ -54504,7 +56507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1751"
       }
     ],
     "description": [
@@ -54574,7 +56579,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 367,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1752"
       }
     ],
     "description": [
@@ -54666,7 +56673,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 368,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1753"
       }
     ],
     "description": [
@@ -54827,7 +56836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 368,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1754"
       }
     ],
     "description": [
@@ -54969,7 +56980,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1755"
       }
     ],
     "description": [
@@ -55059,7 +57072,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1756"
       }
     ],
     "description": [
@@ -55152,7 +57167,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1757"
       }
     ],
     "description": [
@@ -55302,7 +57319,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1758"
       }
     ],
     "description": [
@@ -55426,7 +57445,23 @@
         }
       },
       "traditions": ["arcane", "primal"],
-      "damage": []
+      "damage": [],
+      "variants": [
+        {
+          "name": "Weapon Storm (Cone)",
+          "area": {
+            "shape": "cone",
+            "size": 30
+          }
+        },
+        {
+          "name": "Weapon Storm (Emanation)",
+          "area": {
+            "shape": "emanation",
+            "size": 10
+          }
+        }
+      ]
     }
   },
   {
@@ -55441,7 +57476,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1852"
       }
     ],
     "description": [
@@ -55533,7 +57570,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 379,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1834"
       }
     ],
     "description": [
@@ -55572,7 +57611,8 @@
       },
       "traditions": [],
       "damage": []
-    }
+    },
+    "supersedes": ["5186f402-12f8-5c80-81fc-1d0a9cb6d430"]
   },
   {
     "id": "d075969b-7fbe-5aa6-8992-b5b09681f388",
@@ -55586,7 +57626,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 387,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1893"
       }
     ],
     "description": [
@@ -55718,7 +57760,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 375,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1807"
       }
     ],
     "description": [
@@ -55817,6 +57861,16 @@
         "count": 1,
         "unit": "round"
       },
+      "removesConditions": [
+        {
+          "condition": "4218b8f3-1756-50cd-a914-6ce750659a62",
+          "effect": "remove"
+        },
+        {
+          "condition": "7802f1d9-5ced-5b9b-8a08-98ec0adb9947",
+          "effect": "remove"
+        }
+      ],
       "traditions": [],
       "damage": []
     }
@@ -55833,7 +57887,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 380,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1842"
       }
     ],
     "description": [
@@ -55873,7 +57929,8 @@
         "sustained": true
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -55888,7 +57945,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1759"
       }
     ],
     "description": [
@@ -56087,7 +58146,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6bafc12e-8792-5da4-9612-f9ed27bfb297"]
   },
   {
     "id": "48abeee9-4024-50a3-957e-b5209f4ff629",
@@ -56101,7 +58161,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 381,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1853"
       }
     ],
     "description": [
@@ -56150,8 +58212,8 @@
         "any": [
           {
             "count": 1,
-            "triggering": true,
-            "of": "ally"
+            "of": "ally",
+            "triggering": true
           }
         ],
         "you": "and"
@@ -56172,7 +58234,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "player-core"
+        "book": "player-core",
+        "page": 369,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1760"
       }
     ],
     "description": [

@@ -1,18 +1,29 @@
 <fr-stack gap="sm">
   <fr-heading variant="label" [level]="3">{{ 'campaign.packs.enableHeading' | transloco }}</fr-heading>
   @if (candidates().length === 0) {
-    <fr-empty-state [icon]="emptyIcon" [title]="'campaign.packs.noneToEnable' | transloco">
+    <fr-empty-state
+      ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
+        'campaign.packs.noneToEnable' | transloco
+      }}</fr-empty-state-title>
       <fr-link [to]="['/homebrew']">{{ 'campaign.packs.toHomebrew' | transloco }}</fr-link>
     </fr-empty-state>
   }
   @if (showForm()) {
     <fr-async-form [form]="form" [action]="enable" [describeError]="describeEnableError">
       <fr-stack gap="sm">
-        <fr-select-field
-          [label]="'campaign.packs.packLabel' | transloco"
-          [options]="options()"
-          [formField]="form.packId"
-        />
+        <fr-field>
+          <fr-label>{{ 'campaign.packs.packLabel' | transloco }}</fr-label>
+          <fr-picker
+            [rows]="table.rows.shown()"
+            [columns]="table.columns()"
+            [rowValue]="table.value"
+            [rowLabel]="table.label"
+            [formField]="form.packId"
+            (searched)="table.rows.query.set($event)"
+            (sorted)="table.rows.ordering.set($event)"
+          />
+          <fr-field-error />
+        </fr-field>
         <fr-stack direction="horizontal" justify="start">
           <fr-async-button
             type="submit"

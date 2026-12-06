@@ -7,16 +7,22 @@
     [iconOnly]="iconOnly()"
     [ariaLabel]="ariaLabel()"
     [busy]="state().isPending()"
+    [status]="state().status()"
     [describedBy]="describedByIds()"
     (pressed)="press()"
   >
-    <fr-async-indicator [status]="state().status()" [pendingLabel]="pendingLabel()" [successLabel]="successLabel()" />
+    <fr-async-indicator
+      announceOnly
+      [status]="state().status()"
+      [pendingLabel]="pendingLabel()"
+      [successLabel]="successLabel()"
+    />
     <span [hidden]="asking()"><ng-content /></span>
     @if (asking()) {
       <span>{{ confirmLabel() }}</span>
     }
   </fr-button>
   @if (state().errorMessage(); as message) {
-    <fr-message [id]="errorId">{{ message }}</fr-message>
+    <fr-alert [id]="errorId">{{ message }}</fr-alert>
   }
 </fr-stack>

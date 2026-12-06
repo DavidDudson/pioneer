@@ -134,7 +134,7 @@ Exit: every number on the sheet opens a breakdown that explains it; conditional 
 can be filtered to what matters.
 
 - **Sheet layout**: text-only sheet sections built from frontier components in a fixed order; keyboard navigation
-  through a section index and roving focus in grids. A defences panel lists immunities, weaknesses and resistances
+  through section tabs and roving focus in grids. A defences panel lists immunities, weaknesses and resistances
   by damage type, spells out groups (physical, energy, all), marks conditional ones and names each origin.
 - **Breakdown inspector**: applied, suppressed, conditional and overridden lines; origin chains; sources.
 - **Conditional adjustments**: shown beside each statistic and on skill and action rows.
@@ -262,7 +262,7 @@ list, badge, combobox, filters, meter, tabs) are frontier components; every comp
 visual regression and token contrast checks run in CI across both themes and modes; the shell has active nav, a
 skip link and one main landmark.
 
-Runs alongside M1-M4. See `libs/frontier/AGENTS.md`.
+Runs alongside M1-M4. See `.claude/rules/frontier/`.
 
 - **Sheet primitives**, **native element ownership** and **browse and track components**.
 - **Quality gates**: axe, visual regression and token contrast in CI.
@@ -296,13 +296,13 @@ languages other than English wait.
 
 ## Open questions and risks
 
-| Item                                                                         | Plan                                                                                               |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| How to obtain AoN page numbers and URLs within AoN's terms                   | Spike in M2; ask AoN if needed                                                                     |
-| Foundry data model changes between releases                                  | Pin release; upgrade as a deliberate PR with coverage diff                                         |
-| Rule elements with no clean typed equivalent (path-based `ActiveEffectLike`) | Per-path translators; report the rest                                                              |
-| Browser bundle size once spells and equipment load                           | Per-kind lazy bundles; measure in M2                                                               |
-| OAuth library for Elysia                                                     | Decided: Arctic with our own sessions ([ADR-0010](adr/0010-oauth-with-arctic-and-own-sessions.md)) |
+| Item                                                                         | Plan                                                                                                            |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| How to obtain AoN page numbers and URLs within AoN's terms                   | ADR-0070: mapping files, pages from the books. ADR-0071: a polite script caches Sources-page name-to-URL tables |
+| Foundry data model changes between releases                                  | Pin release; upgrade as a deliberate PR with coverage diff                                                      |
+| Rule elements with no clean typed equivalent (path-based `ActiveEffectLike`) | Per-path translators; report the rest                                                                           |
+| Browser bundle size once spells and equipment load                           | Per-kind lazy bundles; measure in M2                                                                            |
+| OAuth library for Elysia                                                     | Decided: Arctic with our own sessions ([ADR-0010](adr/0010-oauth-with-arctic-and-own-sessions.md))              |
 
 ## GitHub project management
 
@@ -319,7 +319,7 @@ Issue types are organisation-only, so this personal repository uses labels for t
   "blocked by" relationship, and the board's Ready column only holds unblocked work.
 - **Epics ship as stacks.** Before work starts, an epic is split into story sub-issues, each one full-stack slice,
   chained with "blocked by" in build order. The epic is delivered as GitHub stacked PRs (`gh stack`): one story
-  per layer, one PR per layer that closes its story, bottom layer first. See `.claude/skills/stack`.
+  per layer, one PR per layer that closes its story, bottom layer first. See `ship-pr` (stacked PRs) and `.overbridge/ext/start-item/read-item.md`.
 - **Translatable from day one.** Every UI ticket adds its strings as message keys in the `en` source locale; no
   literal user-facing text in templates or engine output.
 - Areas are feature domains, not layers.

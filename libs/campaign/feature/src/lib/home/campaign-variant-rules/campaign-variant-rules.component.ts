@@ -1,19 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideDices } from '@lucide/angular';
 import type { CampaignVariantRules, VariantRuleOption } from '@pioneer/campaign/domain';
 import {
   AsyncData,
   AsyncPending,
   AsyncRegion,
+  Card,
+  CardContent,
   EmptyState,
-  Heading,
+  EmptyStateMedia,
+  EmptyStateTitle,
   List,
   Skeleton,
   Stack,
-  Surface,
   Text,
 } from '@pioneer/frontier';
+import { Dices } from 'lucide';
 
 import { CampaignStore } from '../../data/campaign-store';
 import { CampaignVariantRuleRow } from '../campaign-variant-rule-row/campaign-variant-rule-row.component';
@@ -28,7 +30,7 @@ interface VariantRuleLine {
 }
 
 /** Every variant rule the campaign can use, in name order, each with whether it is on. */
-function variantRuleLines(rules: CampaignVariantRules): readonly VariantRuleLine[] {
+function variantRuleLines(rules: CampaignVariantRules): ReadonlyArray<VariantRuleLine> {
   return [
     ...rules.enabled.map((rule): VariantRuleLine => ({ rule, on: true })),
     ...rules.available.map((rule): VariantRuleLine => ({ rule, on: false })),
@@ -50,12 +52,14 @@ function variantRuleLines(rules: CampaignVariantRules): readonly VariantRuleLine
     AsyncPending,
     AsyncRegion,
     CampaignVariantRuleRow,
+    Card,
+    CardContent,
     EmptyState,
-    Heading,
+    EmptyStateMedia,
+    EmptyStateTitle,
     List,
     Skeleton,
     Stack,
-    Surface,
     Text,
     TranslocoPipe,
   ],
@@ -66,6 +70,6 @@ export class CampaignVariantRulesPanel {
   protected readonly store = inject(CampaignStore);
 
   protected readonly placeholders = PLACEHOLDERS;
-  protected readonly emptyIcon = LucideDices;
+  protected readonly emptyIcon = Dices;
   protected readonly linesOf = variantRuleLines;
 }

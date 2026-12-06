@@ -2,7 +2,7 @@ import { moduleMetadata } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { signal } from '@angular/core';
 
-import { Message } from '../../feedback/message/message.component';
+import { Alert } from '../../feedback/alert/alert.component';
 import { Skeleton } from '../../feedback/skeleton/skeleton.component';
 import { Stack } from '../../layout/stack/stack.component';
 import { Surface } from '../../layout/surface/surface.component';
@@ -10,12 +10,13 @@ import { ListItem } from '../../list/list-item/list-item.component';
 import { List } from '../../list/list/list.component';
 import { Text } from '../../text/text/text.component';
 import { AsyncData } from './async-data.directive';
+import { AsyncEmpty } from './async-empty.directive';
 import { AsyncError } from './async-error.directive';
 import { AsyncPending } from './async-pending.directive';
 import type { AsyncQuery } from './async-query';
 import { AsyncRegion } from './async-region.component';
 
-type Party = readonly string[];
+type Party = ReadonlyArray<string>;
 
 type AsyncRegionStory = StoryObj<AsyncRegion<Party>>;
 
@@ -24,7 +25,7 @@ const PARTY: Party = ['Valeros', 'Seoni', 'Kyra', 'Merisiel'];
 /** A stand-in for an `injectQuery(...)` result, frozen in one state. */
 function query(state: {
   readonly data?: Party;
-  readonly error?: unknown;
+  readonly error?: Error;
   readonly pending?: boolean;
 }): AsyncQuery<Party> {
   return {
@@ -65,7 +66,7 @@ const meta: Meta<AsyncRegion<Party>> = {
   component: AsyncRegion,
   decorators: [
     moduleMetadata({
-      imports: [AsyncData, AsyncError, AsyncPending, List, ListItem, Message, Skeleton, Stack, Surface, Text],
+      imports: [AsyncData, AsyncError, AsyncPending, List, ListItem, Alert, Skeleton, Stack, Surface, Text],
     }),
   ],
   render: (args) => ({
@@ -73,6 +74,7 @@ const meta: Meta<AsyncRegion<Party>> = {
     template: REGION,
   }),
 };
+
 export default meta;
 
 export const Loaded: AsyncRegionStory = {};
@@ -99,9 +101,29 @@ export const CustomErrorSlot: AsyncRegionStory = {
     template: `
       <fr-async-region>
         <ng-template frAsyncPending><fr-skeleton /></ng-template>
-        <ng-template frAsyncError><fr-message tone="warning">The party is resting. Check back soon.</fr-message></ng-template>
+        <ng-template frAsyncError><fr-alert tone="warning">The party is resting. Check back soon.</fr-alert></ng-template>
         <ng-template let-party [frAsyncData]="query">{{ party.length }}</ng-template>
       </fr-async-region>
     `,
   }),
+};
+
+const EMPTY_REGION = `
+  <fr-async-region [filtered]="filtered" (cleared)="filtered = false">
+    <ng-template frAsyncPending><fr-skeleton /></ng-template>
+    <ng-template frAsyncEmpty><fr-text>The party is empty. Recruit someone.</fr-text></ng-template>
+    <ng-template let-party [frAsyncData]="query">{{ party.length }}</ng-template>
+  </fr-async-region>
+`;
+
+/** `frAsyncEmpty` replaces the data template when the query loads with nothing. */
+export const Empty: AsyncRegionStory = {
+  decorators: [moduleMetadata({ imports: [AsyncEmpty] })],
+  render: () => ({ props: { query: query({ data: [] }), filtered: false }, template: EMPTY_REGION }),
+};
+
+/** Filtered and empty: the default no-matches state, with a Clear button that emits `cleared`. */
+export const FilteredEmpty: AsyncRegionStory = {
+  decorators: [moduleMetadata({ imports: [AsyncEmpty] })],
+  render: () => ({ props: { query: query({ data: [] }), filtered: true }, template: EMPTY_REGION }),
 };

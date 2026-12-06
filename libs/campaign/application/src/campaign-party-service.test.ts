@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { CampaignCharacterId, CharacterId } from '@pioneer/campaign/domain';
+import { CampaignCharacterId, CharacterId, NO_VITALS, PartyVitals } from '@pioneer/campaign/domain';
 import type { Campaign, CampaignMember, CampaignParty } from '@pioneer/campaign/domain';
 import { CampaignBuilder } from '@pioneer/campaign/domain/testing';
 import { ConflictError, ForbiddenError, newId, NotFoundError, Temporal, UserId } from '@pioneer/shared/kernel';
@@ -26,10 +26,12 @@ const lem = CharacterId.parse(newId());
 /** A clock a minute on at each reading, so attachment order is visible. */
 function ticking(start: string): Clock {
   let next = Temporal.Instant.from(start);
+
   return {
     now: (): Temporal.Instant => {
       const reading = next;
       next = next.add({ minutes: 1 });
+
       return reading;
     },
   };
@@ -37,19 +39,21 @@ function ticking(start: string): Clock {
 
 function memberOf(campaign: Campaign, userId: UserId): CampaignMember {
   const member = campaign.members.find((candidate) => candidate.userId === userId);
+
   if (member === undefined) {
     throw new Error(`No member ${userId}`);
   }
+
   return member;
 }
 
 /** The party's character names, in order, as plain strings. */
-function names(party: CampaignParty): readonly string[] {
+function names(party: CampaignParty): ReadonlyArray<string> {
   return party.characters.map((character) => String(character.name));
 }
 
 /** The picker's character names, in order, as plain strings. */
-function attachable(party: CampaignParty): readonly string[] {
+function attachable(party: CampaignParty): ReadonlyArray<string> {
   return party.attachable.map((character) => String(character.name));
 }
 
@@ -61,16 +65,19 @@ describe('CampaignPartyService', () => {
 
   beforeEach(async () => {
     campaigns = new InMemoryCampaignRepository();
+
     const characters = new InMemoryCharacterDirectory()
       .character({ id: valeros, ownerId: ezren, name: 'Valeros', level: 3 })
       .character({ id: merisiel, ownerId: ezren, name: 'Merisiel' })
       .character({ id: kyra, ownerId: seelah, name: 'Kyra' })
       .character({ id: lem, ownerId: stranger, name: 'Lem' });
+
     const directory = new InMemoryMemberDirectory()
       .name(amiri, 'Amiri')
       .name(ezren, 'Ezren')
       .name(seelah, 'Seelah')
       .name(stranger, 'Lem’s player');
+
     service = new CampaignPartyService(
       { campaigns, party: new InMemoryCampaignPartyRepository(campaigns), characters, directory },
       ticking('2026-10-10T10:00:00Z'),
@@ -100,7 +107,9 @@ describe('CampaignPartyService', () => {
     const characters = new InMemoryCharacterDirectory()
       .character({ id: valeros, ownerId: ezren, name: 'Valeros', archived: true })
       .character({ id: merisiel, ownerId: ezren, name: 'Merisiel' });
+
     const party = new InMemoryCampaignPartyRepository(campaigns);
+
     const archivedService = new CampaignPartyService(
       {
         campaigns,
@@ -110,6 +119,7 @@ describe('CampaignPartyService', () => {
       },
       ticking('2026-10-10T10:00:00Z'),
     );
+
     await party.attach(vaults.id, {
       id: CampaignCharacterId.parse(newId()),
       characterId: valeros,
@@ -121,6 +131,70 @@ describe('CampaignPartyService', () => {
     expect(attachable(seen)).toStrictEqual(['Merisiel']);
   });
 
+  test('every member sees how a party character stands, and one with nothing to show has none', async () => {
+    const hurt = PartyVitals.parse({
+      hp: { current: 3, max: 18, temp: 0 },
+      dying: 1,
+      conditions: [
+        { name: 'dying', value: 1 },
+        { name: 'frightened', value: 2 },
+      ],
+    });
+
+    const directory = new InMemoryCharacterDirectory()
+      .character({ id: valeros, ownerId: ezren, name: 'Valeros' })
+      .character({ id: kyra, ownerId: seelah, name: 'Kyra' })
+      .vitals(valeros, hurt);
+
+    const party = new InMemoryCampaignPartyRepository(campaigns);
+
+    const seeing = new CampaignPartyService(
+      {
+        campaigns,
+        party,
+        characters: directory,
+        directory: new InMemoryMemberDirectory().name(ezren, 'Ezren').name(seelah, 'Seelah'),
+      },
+      ticking('2026-10-10T10:00:00Z'),
+    );
+
+    await seeing.attach(ezren, vaults.id, { characterId: valeros });
+    await seeing.attach(seelah, vaults.id, { characterId: kyra });
+    const seen = await Promise.all([ezren, seelah, amiri].map(async (viewer) => seeing.party(viewer, vaults.id)));
+    expect(seen.map((viewed) => viewed.characters.map((character) => character.vitals))).toStrictEqual([
+      [hurt, NO_VITALS],
+      [hurt, NO_VITALS],
+      [hurt, NO_VITALS],
+    ]);
+  });
+
+  test('an archived character shows no vitals even when the directory has them', async () => {
+    const directory = new InMemoryCharacterDirectory()
+      .character({ id: valeros, ownerId: ezren, name: 'Valeros', archived: true })
+      .vitals(valeros, PartyVitals.parse({ hp: { current: 3, max: 18, temp: 0 }, dying: 0, conditions: [] }));
+
+    const party = new InMemoryCampaignPartyRepository(campaigns);
+
+    const seeing = new CampaignPartyService(
+      {
+        campaigns,
+        party,
+        characters: directory,
+        directory: new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren'),
+      },
+      ticking('2026-10-10T10:00:00Z'),
+    );
+
+    await party.attach(vaults.id, {
+      id: CampaignCharacterId.parse(newId()),
+      characterId: valeros,
+      memberId: memberOf(vaults, ezren).id,
+      attachedAt: Temporal.Instant.from('2026-10-09T10:00:00Z'),
+    });
+    const seen = await seeing.party(ezren, vaults.id);
+    expect(seen.characters.map((character) => character.vitals)).toStrictEqual([NO_VITALS]);
+  });
+
   test('an archived character cannot be attached: 404', async () => {
     const characters = new InMemoryCharacterDirectory().character({
       id: valeros,
@@ -128,6 +202,7 @@ describe('CampaignPartyService', () => {
       name: 'Valeros',
       archived: true,
     });
+
     const archivedService = new CampaignPartyService(
       {
         campaigns,
@@ -137,6 +212,7 @@ describe('CampaignPartyService', () => {
       },
       ticking('2026-10-10T10:00:00Z'),
     );
+
     expect(await rejection(archivedService.attach(ezren, vaults.id, { characterId: valeros }))).toBeInstanceOf(
       NotFoundError,
     );
@@ -165,6 +241,7 @@ describe('CampaignPartyService', () => {
     await service.attach(ezren, kingmaker.id, { characterId: valeros });
     const error = await rejection(service.attach(ezren, vaults.id, { characterId: valeros }));
     expect(error).toBeInstanceOf(ConflictError);
+    // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
     expect((error as ConflictError).descriptor).toStrictEqual({ key: 'campaign.party.inOtherCampaign' });
     // Nor does the picker offer it.
     const party = await service.party(ezren, vaults.id);
@@ -173,12 +250,15 @@ describe('CampaignPartyService', () => {
 
   test('another user’s character, or a missing one, is not found; the GM included', async () => {
     const missing = CharacterId.parse(newId());
+
     const errors = await Promise.all(
       [kyra, lem, missing].map(async (characterId) => rejection(service.attach(ezren, vaults.id, { characterId }))),
     );
+
     for (const error of errors) {
       expect(error).toBeInstanceOf(NotFoundError);
     }
+
     expect(await rejection(service.attach(amiri, vaults.id, { characterId: valeros }))).toBeInstanceOf(NotFoundError);
   });
 

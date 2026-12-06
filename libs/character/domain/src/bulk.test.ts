@@ -2,21 +2,36 @@ import { describe, expect, test } from 'bun:test';
 
 import { AttributeModifier, BulkCount, BulkWeight } from '@pioneer/rules/sdk';
 
-import { BulkLimit, carriedBulk, coinBulk, Encumbrance, inventoryBulk, LightBulk, lightBulk, wholeBulk } from './bulk';
+import {
+  BulkLimit,
+  carriedBulk,
+  coinBulk,
+  ContainerEffect,
+  containerLoad,
+  Encumbrance,
+  HeldLines,
+  inventoryBulk,
+  LightBulk,
+  lightBulk,
+  wholeBulk,
+} from './bulk';
 import type { InventoryBulk } from './bulk';
-import { CoinsSchema, InventorySchema } from './inventory';
+import { CoinsSchema, InventoryItemId, InventorySchema } from './inventory';
 import type { Inventory } from './inventory';
 import { ItemFixture, itemFixtureContent, itemFixtureId } from './testing';
+import type { JsonObject } from './testing/json-fixture';
 
 const content = itemFixtureContent();
 
 const PACK = '11111111-1111-4111-8111-111111111111';
+const PACK_ID = InventoryItemId.parse(PACK);
 
 let lines = 0;
 
 /** A fresh line id, so each test's lines are unique. */
 function nextId(): string {
   lines += 1;
+
   return `00000000-0000-4000-8000-${String(lines).padStart(12, '0')}`;
 }
 
@@ -24,20 +39,21 @@ interface LineFields {
   readonly id?: string;
   readonly quantity?: number;
   readonly container?: string;
-  readonly carry?: object;
+  readonly carry?: JsonObject;
 }
 
-function line(item: ItemFixture, fields: LineFields = {}): object {
+function line(item: ItemFixture, fields: LineFields = {}): JsonObject {
   const { id = nextId(), quantity = 1, ...rest } = fields;
+
   return { id, item: itemFixtureId(item), quantity, ...rest };
 }
 
-function stock(items: readonly object[], coins: object = {}): Inventory {
+function stock(items: ReadonlyArray<JsonObject>, coins: JsonObject = {}): Inventory {
   return InventorySchema.parse({ items, coins });
 }
 
 /** The Bulk of `items`, in tenths. */
-function bulkOf(items: readonly object[], coins: object = {}): LightBulk {
+function bulkOf(items: ReadonlyArray<JsonObject>, coins: JsonObject = {}): LightBulk {
   return carriedBulk(stock(items, coins), content);
 }
 
@@ -50,7 +66,7 @@ const DROPPED = { state: 'dropped' };
 const ONE_HAND = { state: 'held', hands: 1 };
 
 /** A backpack carried as `carry`, holding an anvil and a rope. */
-function packed(carry: object): readonly object[] {
+function packed(carry: JsonObject): ReadonlyArray<JsonObject> {
   return [
     line(ItemFixture.Backpack, { id: PACK, carry }),
     line(ItemFixture.Anvil, { container: PACK }),
@@ -59,7 +75,7 @@ function packed(carry: object): readonly object[] {
 }
 
 /** A worn backpack holding `items`, each moved into it. */
-function inWornPack(items: readonly object[]): readonly object[] {
+function inWornPack(items: ReadonlyArray<JsonObject>): ReadonlyArray<JsonObject> {
   return [
     line(ItemFixture.Backpack, { id: PACK, carry: WORN }),
     ...items.map((each) => ({ ...each, container: PACK })),
@@ -67,11 +83,11 @@ function inWornPack(items: readonly object[]): readonly object[] {
 }
 
 /** The Bulk against Strength `modifier`, carrying `items`. */
-function against(modifier: number, items: readonly object[]): InventoryBulk {
+function against(modifier: number, items: ReadonlyArray<JsonObject>): InventoryBulk {
   return inventoryBulk(stock(items), content, AttributeModifier.parse(modifier));
 }
 
-function anvils(count: number): object {
+function anvils(count: number): JsonObject {
   return line(ItemFixture.Anvil, { quantity: count });
 }
 
@@ -94,7 +110,7 @@ describe('carriedBulk', () => {
   });
 
   test('counts only whole batches, adding lines of one item first: 5 arrows and 5 more are light, 9 nothing', () => {
-    const five = (): object => line(ItemFixture.Arrows, { quantity: 5 });
+    const five = (): JsonObject => line(ItemFixture.Arrows, { quantity: 5 });
 
     expect(bulkOf([line(ItemFixture.Arrows, { quantity: 9 })])).toBe(light(0));
     expect(bulkOf([five(), five()])).toBe(light(1));
@@ -185,5 +201,48 @@ describe('inventoryBulk', () => {
     expect(against(-5, []).encumberedAfter).toBe(BulkLimit.parse(0));
     expect(against(-5, [line(ItemFixture.Rope, { quantity: 9 })]).encumbrance).toBe(Encumbrance.Unencumbered);
     expect(against(-5, [line(ItemFixture.Longsword)]).encumbrance).toBe(Encumbrance.Encumbered);
+  });
+});
+
+describe('containerLoad', () => {
+  test('is what a container holds, less what it ignores, with its limit and its lines', () => {
+    const inventory = stock([
+      line(ItemFixture.Backpack, { id: PACK }),
+      line(ItemFixture.Anvil, { container: PACK }),
+      line(ItemFixture.Rope, { container: PACK }),
+    ]);
+
+    const load = containerLoad(inventory, content, PACK_ID);
+
+    expect(load?.lines).toBe(HeldLines.parse(2));
+    expect(load?.capacity).toBe(BulkCount.parse(4));
+    expect(load?.held).toBeGreaterThan(0);
+  });
+
+  test('says a backpack ignores some of what it holds', () => {
+    const load = containerLoad(stock([line(ItemFixture.Backpack, { id: PACK })]), content, PACK_ID);
+
+    expect(load?.effect).toBe(ContainerEffect.Ignores);
+  });
+
+  test('says a bag of holding adds none of what it holds', () => {
+    const load = containerLoad(stock([line(ItemFixture.BagOfHolding, { id: PACK })]), content, PACK_ID);
+
+    expect(load?.effect).toBe(ContainerEffect.AddsNone);
+  });
+
+  test('is empty for a container holding nothing', () => {
+    const load = containerLoad(stock([line(ItemFixture.Backpack, { id: PACK })]), content, PACK_ID);
+
+    expect(load?.lines).toBe(HeldLines.parse(0));
+    expect(load?.held).toBe(light(0));
+  });
+
+  test('is undefined for a line that is not there or holds nothing', () => {
+    const inventory = stock([line(ItemFixture.Rope, { id: PACK })]);
+
+    expect(containerLoad(inventory, content, PACK_ID)).toBeUndefined();
+    const missing = InventoryItemId.parse(nextId());
+    expect(containerLoad(inventory, content, missing)).toBeUndefined();
   });
 });

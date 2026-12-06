@@ -1,5 +1,5 @@
-<fr-stack gap="3xs">
-  <fr-text variant="caption" tone="subtle">{{ label() }}</fr-text>
+<fr-stack gap="2xs">
+  <fr-label>{{ label() }}</fr-label>
 
   @if (status() === Status.Loading) {
     <fr-skeleton width="md" />
@@ -7,11 +7,11 @@
     <fr-stack align="center" direction="horizontal" gap="xs">
       @if (edit().open()) {
         <fr-stack #editor grow (focusout)="focusOut($event)">
-          <ng-content select="[frInlineEditor]" />
+          <ng-content select="[frInlineEditor], [frInlineEditorFrame]" />
         </fr-stack>
       } @else {
         <fr-button
-          variant="inline"
+          variant="field"
           [describedBy]="notice() === undefined ? undefined : noticeId"
           [ariaLabel]="'frontier.inlineField.edit' | transloco: { label: label(), value: edit().display() }"
           (pressed)="edit().edit()"
@@ -22,10 +22,10 @@
       <fr-save-status [edit]="edit()" [label]="label()" />
     </fr-stack>
     @if (message(); as message) {
-      <fr-message [tone]="messageTone()">{{ message.key | transloco: message.params }}</fr-message>
+      <fr-alert [id]="messageId" [tone]="messageTone()">{{ message.key | transloco: message.params }}</fr-alert>
     }
     @if (notice(); as notice) {
-      <fr-message tone="warning" [id]="noticeId">{{ notice }}</fr-message>
+      <fr-alert tone="warning" [id]="noticeId">{{ notice }}</fr-alert>
     }
   }
 </fr-stack>

@@ -16,6 +16,7 @@ import {
   ContentPack,
   ContentRegistry,
   EntrySlug,
+  LEGACY_CONTENT_VARIANT,
   PackId,
   VariantRuleId,
 } from '@pioneer/rules/sdk';
@@ -40,6 +41,12 @@ const official = ContentPack.define({
   creatures: [],
   variantRules: [
     {
+      slug: 'variant-rule:legacy-content',
+      name: 'Legacy Content',
+      sources: [{ kind: 'book', book: 'gm-core' }],
+      rules: [],
+    },
+    {
       slug: 'variant-rule:without-level',
       name: 'Proficiency Without Level',
       sources: [{ kind: 'book', book: 'gm-core', page: 85 }],
@@ -47,9 +54,11 @@ const official = ContentPack.define({
     },
   ],
 });
+
 const withoutLevel = VariantRuleId.parse(
   contentId(PackId.parse('core-rules'), EntrySlug.parse('variant-rule:without-level')),
 );
+
 const campaignWithoutLevel = EnabledVariantRuleId.parse(withoutLevel);
 const other = VariantRuleId.parse(newId());
 
@@ -57,15 +66,16 @@ const content: ContentSource = {
   registry: async (): Promise<ContentRegistry> => {
     const registry = new ContentRegistry();
     registry.register(official);
+
     return registry;
   },
 };
 
 /** No homebrew packs: the official variant rule is all there is. */
 class OfficialOnly extends EffectivePacks {
-  readonly #none: readonly ContentPackId[] = [];
+  readonly #none: ReadonlyArray<ContentPackId> = [];
 
-  public override async of(): Promise<readonly ContentPackId[]> {
+  public override async of(): Promise<ReadonlyArray<ContentPackId>> {
     return this.#none;
   }
 }
@@ -84,7 +94,7 @@ describe.skipIf(adminUrl === undefined)('variant rules over postgres', () => {
   let campaignId: CampaignId;
   let memberId: CampaignMemberId;
 
-  async function stored(): Promise<readonly CharacterVariantRule[]> {
+  async function stored(): Promise<ReadonlyArray<CharacterVariantRule>> {
     return repository.listForCharacter(kyra);
   }
 
@@ -111,14 +121,18 @@ describe.skipIf(adminUrl === undefined)('variant rules over postgres', () => {
     kyraCharacter = character;
 
     const campaigns = new DrizzleCampaignRepository(database.db);
+
     const campaign = await campaigns.insert(
       new CampaignBuilder().named('Abomination Vaults').ranBy(ezren).withPlayer(amiri).build(),
     );
+
     campaignId = campaign.id;
     const member = campaign.members.find((candidate) => candidate.userId === amiri);
+
     if (member === undefined) {
       throw new Error('Amiri is not in the campaign');
     }
+
     memberId = member.id;
 
     repository = new DrizzleCharacterVariantRepository(database.db);
@@ -158,7 +172,7 @@ describe.skipIf(adminUrl === undefined)('variant rules over postgres', () => {
   });
 
   test('a variant rule no pack in force defines is not found', async () => {
-    const refusal = await characterService.enable(amiri, kyra, { variantId: other }).catch((error: unknown) => error);
+    const refusal = await rejection(characterService.enable(amiri, kyra, { variantId: other }));
     expect(refusal).toMatchObject({ name: 'NotFoundError' });
     expect(await stored()).toStrictEqual([]);
   });
@@ -168,9 +182,9 @@ describe.skipIf(adminUrl === undefined)('variant rules over postgres', () => {
     expect(rules.enabled.map(({ name, packTitle }) => [String(name), String(packTitle)])).toStrictEqual([
       ['Proficiency Without Level', 'Core Rules'],
     ]);
-    const refusal = await campaignService
-      .enable(amiri, campaignId, { variantId: campaignWithoutLevel })
-      .catch((error: unknown) => error);
+
+    const refusal = await rejection(campaignService.enable(amiri, campaignId, { variantId: campaignWithoutLevel }));
+
     expect(refusal).toBeInstanceOf(ForbiddenError);
   });
 
@@ -192,6 +206,18 @@ describe.skipIf(adminUrl === undefined)('variant rules over postgres', () => {
     const detached = await characterService.variantRules(amiri, kyra);
     expect(detached.decidedBy).toBe(PackAuthority.Character);
     expect(detached.enabled).toStrictEqual([]);
+  });
+
+  test('a campaign has legacy content off until its GM enables it, and no other campaign is changed by it', async () => {
+    const legacy = EnabledVariantRuleId.parse(LEGACY_CONTENT_VARIANT);
+    await attach();
+    expect(await characterService.of(kyraCharacter)).toStrictEqual([]);
+
+    await campaignService.enable(ezren, campaignId, { variantId: legacy });
+
+    expect(await characterService.of(kyraCharacter)).toStrictEqual([LEGACY_CONTENT_VARIANT]);
+    await database.db.execute(sql`delete from campaign_characters where character_id = ${kyra}`);
+    expect(await characterService.of(kyraCharacter)).toStrictEqual([]);
   });
 
   test('every lookup is served by an index', async () => {

@@ -4,6 +4,7 @@ import { ContentId, RichText } from '@pioneer/rules/sdk';
 import type { Attribute, AttributeModifiers, ContentRegistry, Selector, SlotKey } from '@pioneer/rules/sdk';
 import { ATTRIBUTE_MESSAGES, ClassPickerMessage, PROFICIENCY_NAMES, TRADITION_MESSAGES } from '@pioneer/rules/ui';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
+import type { MessageParams } from '@pioneer/shared/kernel';
 
 import type { SheetKeyAttribute, SheetSubclass } from '../sheet/sheet-build';
 import { sheetTrainedAgain, trainedAgainNote } from '../sheet/sheet-skill-repeats';
@@ -11,7 +12,7 @@ import { sheetSlotContent } from '../sheet/sheet-slot-content';
 
 /** What the class rows read besides the content: words. */
 export interface ClassRowReads {
-  readonly translate: (key: string, params?: object) => string;
+  readonly translate: (key: string, params?: MessageParams) => string;
 }
 
 /** What the class rows read: words, and the slot (the class slot unless the second class's) they are for. */
@@ -38,7 +39,9 @@ function statisticNames(registry: ContentRegistry): ReadonlyMap<Selector, string
     new Map(
       registry.packs.flatMap((pack) => pack.statistics.map((each): [Selector, string] => [each.selector, each.name])),
     );
+
   STATISTIC_NAMES.set(registry, read);
+
   return read;
 }
 
@@ -50,19 +53,23 @@ export function classRows(
   registry: ContentRegistry,
   character: Character | undefined,
   { translate, slot = CLASS_SLOT }: ClassPickerReads,
-): readonly ClassPickerRow[] {
+): ReadonlyArray<ClassPickerRow> {
   const offered =
     character === undefined
       ? undefined
       : new Set(rootSlotOptions(character.document, sheetSlotContent(registry), slot).map((option) => option.value));
+
   const skills = new Map(skillContent(registry).skills.map((skill) => [skill.selector, skill.name]));
   const statistics = statisticNames(registry);
   const options = classPickerContent(registry).classes.filter((each) => offered?.has(each.id) ?? true);
+
   const trainedAgain =
     character === undefined ? undefined : sheetTrainedAgain(registry, character, slot)(options.map((each) => each.id));
+
   return options.map(
     ({ id, name, keyAttribute, hitPoints, trained, additionalSkills, traditions, proficiencies, sources }) => {
       const again = trainedAgain?.get(id);
+
       return {
         id,
         name,
@@ -93,12 +100,14 @@ export function subclassRows(
   registry: ContentRegistry,
   character: Character,
   { subclass, translate }: SubclassRowReads,
-): readonly SubclassPickerRow[] {
+): ReadonlyArray<SubclassPickerRow> {
   const { features } = classPickerContent(registry);
   const trainedAgain = sheetTrainedAgain(registry, character, subclass.key)(subclass.options.map((each) => each.value));
+
   return subclass.options.map(({ value, label }): SubclassPickerRow => {
     const feature = features.get(ContentId.parse(value));
     const again = trainedAgain.get(value);
+
     return {
       id: value,
       name: label,
@@ -115,9 +124,10 @@ export function keyAttributeRows(
   keyAttribute: SheetKeyAttribute,
   modifiers: AttributeModifiers,
   { translate }: ClassRowReads,
-): readonly KeyAttributePickerRow[] {
+): ReadonlyArray<KeyAttributePickerRow> {
   return keyAttribute.options.map((attribute: Attribute): KeyAttributePickerRow => {
     const modifier = modifiers.get(attribute);
+
     return {
       id: attribute,
       name: translate(ATTRIBUTE_MESSAGES[attribute]),

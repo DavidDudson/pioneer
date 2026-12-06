@@ -1,0 +1,48 @@
+@if (skill()) {
+  <pio-skill-line
+    [name]="name()"
+    [slug]="slug()"
+    [kind]="kind()"
+    [statistic]="statistic()"
+    [total]="total()"
+    [computed]="computed()"
+    [adjusted]="adjusted()"
+    [fromForm]="fromForm()"
+    [rank]="rank()"
+    [rankSources]="rankSources()"
+    [rankNote]="rankNote()"
+    [flat]="flat()"
+    [entryNames]="entryNames()"
+    [originNames]="originNames()"
+  />
+} @else {
+  <fr-stack direction="horizontal" gap="xs" align="start">
+    <fr-stack grow>
+      <fr-disclosure>
+        <fr-text frDisclosureSummary
+          >{{ name() }}
+          <pio-proficiency-badge [rank]="rank()" [sources]="rankSources()" [note]="rankNote()" />
+          <pio-statistic-total
+            [total]="total()"
+            [computed]="computed()"
+            [adjusted]="adjusted()"
+            [fromForm]="fromForm()"
+        /></fr-text>
+        <pio-breakdown
+          [statistic]="statistic()"
+          [kind]="kind()"
+          [entryNames]="entryNames()"
+          [originNames]="originNames()"
+        />
+      </fr-disclosure>
+    </fr-stack>
+    <pio-statistic-roll
+      [name]="name()"
+      [kind]="kind()"
+      [statistic]="statistic()"
+      [flat]="flat()"
+      [entryNames]="entryNames()"
+      [originNames]="originNames()"
+    />
+  </fr-stack>
+}

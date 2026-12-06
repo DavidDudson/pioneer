@@ -30,6 +30,7 @@ export const FOUNDRY_TYPE_KINDS: Readonly<Record<FoundryItemType, ContentKind>> 
   [FoundryItemType.Feat]: ContentKind.Feat,
   [FoundryItemType.Heritage]: ContentKind.Heritage,
   [FoundryItemType.Kit]: ContentKind.Kit,
+  [FoundryItemType.Npc]: ContentKind.Creature,
   [FoundryItemType.Shield]: ContentKind.Shield,
   [FoundryItemType.Spell]: ContentKind.Spell,
   [FoundryItemType.Treasure]: ContentKind.Treasure,
@@ -37,10 +38,10 @@ export const FOUNDRY_TYPE_KINDS: Readonly<Record<FoundryItemType, ContentKind>> 
 };
 
 /** Foundry's feat `category` for each feature that is its own kind. */
-const FEATURE_KINDS: Readonly<Record<string, ContentKind>> = {
-  ancestryfeature: ContentKind.AncestryFeature,
-  classfeature: ContentKind.ClassFeature,
-};
+const FEATURE_KINDS: ReadonlyMap<string, ContentKind> = new Map([
+  ['ancestryfeature', ContentKind.AncestryFeature],
+  ['classfeature', ContentKind.ClassFeature],
+]);
 
 /** Foundry's usage prefix for a rune, which it stores as equipment (ADR-0023). */
 export const ETCHED_ONTO = 'etched-onto-';
@@ -50,7 +51,9 @@ function isEtched(usage: unknown): boolean {
   if (typeof usage !== 'object' || usage === null || !('value' in usage)) {
     return false;
   }
+
   const { value } = usage;
+
   return typeof value === 'string' && value.startsWith(ETCHED_ONTO);
 }
 
@@ -61,17 +64,21 @@ function isEtched(usage: unknown): boolean {
  */
 export function documentKind({ type, document }: SelectedEntry): ContentKind {
   const { category, ritual, usage } = document.system;
-  const feature =
-    typeof category === 'string' && Object.hasOwn(FEATURE_KINDS, category) ? FEATURE_KINDS[category] : undefined;
+
+  const feature = typeof category === 'string' ? FEATURE_KINDS.get(category) : undefined;
+
   if (type === FoundryItemType.Feat && feature !== undefined) {
     return feature;
   }
+
   if (type === FoundryItemType.Spell && ritual !== undefined && ritual !== null) {
     return ContentKind.Ritual;
   }
+
   if (type === FoundryItemType.Equipment && isEtched(usage)) {
     return ContentKind.Rune;
   }
+
   return FOUNDRY_TYPE_KINDS[type];
 }
 
@@ -81,6 +88,6 @@ export function entrySlugOf(entry: SelectedEntry): string {
 }
 
 /** The slug text of each selected document. */
-export function entrySlugs(selected: readonly SelectedEntry[]): ReadonlyMap<SelectedEntry, string> {
+export function entrySlugs(selected: ReadonlyArray<SelectedEntry>): ReadonlyMap<SelectedEntry, string> {
   return new Map(selected.map((entry) => [entry, entrySlugOf(entry)]));
 }

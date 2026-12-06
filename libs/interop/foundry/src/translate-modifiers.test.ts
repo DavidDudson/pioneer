@@ -2,14 +2,43 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
+
+describe('AdjustModifier from Foundry', () => {
+  test('a relabel, which only renames the modifier line, is dropped', () => {
+    const { rules, untranslated } = translated({
+      key: RuleElementKey.AdjustModifier,
+      mode: 'add',
+      relabel: 'Double Shot',
+      selector: 'ranged-attack-roll',
+      slug: 'double-shot',
+      value: 4,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ selectors: ['ranged-attack-roll'], slug: 'double-shot' });
+    expect(rules[0]).not.toHaveProperty('relabel');
+  });
+});
+
+describe('AdjustModifier that cannot apply yet from Foundry', () => {
+  test.each([
+    ['a per-line bonus condition', { predicate: ['bonus:slug:mage-armor'], selector: 'ac', value: 1 }],
+    ['an armour bonus line by slug', { selector: 'ac', slug: 'explorers-clothing', value: 4 }],
+  ])('%s stays', (_case, extra) => {
+    const { untranslated } = translated({ key: RuleElementKey.AdjustModifier, mode: 'add', ...extra });
+
+    expect(untranslated).toHaveLength(1);
+  });
+});
 
 describe('FlatModifier from Foundry', () => {
   test('a selector becomes selectors, a skill or save by its statistic and a domain as it is', () => {
@@ -21,7 +50,9 @@ describe('FlatModifier from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.FlatModifier,
         selectors: ['skill:diplomacy', 'save:reflex', 'saving-throw', 'ac'],
@@ -34,7 +65,9 @@ describe('FlatModifier from Foundry', () => {
   test('a bare selector is one selector, and an omitted type is untyped', () => {
     const { rules } = translated({ key: RuleElementKey.FlatModifier, selector: 'strike-damage', value: 1 });
 
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       { key: RuleElementKey.FlatModifier, selectors: ['strike-damage'], type: 'untyped', value: 1 },
     ]);
   });
@@ -49,7 +82,9 @@ describe('FlatModifier from Foundry', () => {
       value: 1,
     });
 
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.FlatModifier,
         display: { label: 'Educate Allies' },
@@ -69,7 +104,9 @@ describe('FlatModifier from Foundry', () => {
     const raw = { key: RuleElementKey.FlatModifier, selector: 'damage', type: 'status', value: 1, ...extra };
     const { rules, untranslated } = translated(raw);
 
-    expect(rules as readonly unknown[]).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([]);
     expect(untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.FlatModifier, raw }]);
   });
 });
@@ -113,7 +150,9 @@ describe('AdjustModifier from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: RuleElementKey.AdjustModifier,
         mode: 'upgrade',
@@ -128,13 +167,14 @@ describe('AdjustModifier from Foundry', () => {
   test('suppressing the modifiers of a slug needs no type', () => {
     const { rules } = translated({ key: RuleElementKey.AdjustModifier, selector: 'ac', slug: 'cover', suppress: true });
 
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       { key: RuleElementKey.AdjustModifier, selectors: ['ac'], slug: 'cover', suppress: true },
     ]);
   });
 
   test.each([
-    ['relabel', { relabel: 'Effect' }],
     ['a type', { type: 'status' }],
     ['maxApplications', { maxApplications: 1 }],
   ])('%s has no Pioneer meaning yet, so the element is kept for the backlog', (_case, extra) => {

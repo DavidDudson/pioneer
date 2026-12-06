@@ -1,4 +1,4 @@
-import { isPredicateComparison } from '@pioneer/rules/sdk';
+import { isPredicateComparison, isRollOptionStatement } from '@pioneer/rules/sdk';
 import type {
   ComparisonOperands,
   ContentText,
@@ -26,10 +26,12 @@ export const SummaryKind = {
   ExactlyOne: 'exactly-one',
   AllOrNone: 'all-or-none',
 } as const;
+
 export type SummaryKind = ValueOf<typeof SummaryKind>;
 
 /** The `negated` param every phrase and count message takes, for its ICU `select`. */
 export const Negated = { Yes: 'yes', No: 'no' } as const;
+
 export type Negated = ValueOf<typeof Negated>;
 
 /**
@@ -40,10 +42,10 @@ export type Negated = ValueOf<typeof Negated>;
 export type PredicateSummary =
   | { readonly kind: typeof SummaryKind.Phrase; readonly message: MessageDescriptor }
   | { readonly kind: typeof SummaryKind.Authored; readonly text: ContentText }
-  | { readonly kind: typeof SummaryKind.All | typeof SummaryKind.Any; readonly parts: readonly PredicateSummary[] }
+  | { readonly kind: typeof SummaryKind.All | typeof SummaryKind.Any; readonly parts: ReadonlyArray<PredicateSummary> }
   | {
       readonly kind: typeof SummaryKind.ExactlyOne | typeof SummaryKind.AllOrNone;
-      readonly parts: readonly PredicateSummary[];
+      readonly parts: ReadonlyArray<PredicateSummary>;
       readonly negated: Negated;
     };
 
@@ -74,11 +76,14 @@ function phrase(key: string, params: MessageParams): PredicateSummary {
 function optionPhrase(option: RollOption): PredicateSummary {
   for (let end = option.lastIndexOf(SEPARATOR); end > 0; end = option.lastIndexOf(SEPARATOR, end - 1)) {
     const key = VOCABULARY.get(option.slice(0, end));
+
     if (key !== undefined) {
       const slug = option.slice(end + 1);
+
       return phrase(key, { name: slug.replaceAll('-', '_'), slug });
     }
   }
+
   return phrase(PredicateMessage.Option, { option });
 }
 
@@ -86,27 +91,33 @@ function comparisonParts(statement: PredicateComparison): readonly [string, Comp
   if ('eq' in statement) {
     return [PredicateMessage.Equals, statement.eq];
   }
+
   if ('gt' in statement) {
     return [PredicateMessage.Greater, statement.gt];
   }
+
   if ('gte' in statement) {
     return [PredicateMessage.GreaterOrEqual, statement.gte];
   }
+
   if ('lt' in statement) {
     return [PredicateMessage.Less, statement.lt];
   }
+
   return [PredicateMessage.LessOrEqual, statement.lte];
 }
 
 function comparisonPhrase(statement: PredicateComparison): PredicateSummary {
   const [key, [option, value]] = comparisonParts(statement);
+
   return phrase(key, { option, value });
 }
 
 /** One part, or several joined by `kind`, with nested lists of the same kind flattened. Never called empty. */
-function join(kind: ListKind, parts: readonly PredicateSummary[]): PredicateSummary {
+function join(kind: ListKind, parts: ReadonlyArray<PredicateSummary>): PredicateSummary {
   const flat = parts.flatMap((part) => (part.kind === kind ? part.parts : [part]));
   const [only] = flat;
+
   return flat.length === 1 && only !== undefined ? only : { kind, parts: flat };
 }
 
@@ -115,6 +126,7 @@ const flip = (negated: Negated): Negated => (negated === Negated.Yes ? Negated.N
 function negatePhrase(descriptor: MessageDescriptor): PredicateSummary {
   const params = descriptor.params ?? {};
   const negated = params['negated'] === Negated.Yes ? Negated.Yes : Negated.No;
+
   return { kind: SummaryKind.Phrase, message: message(descriptor.key, { ...params, negated: flip(negated) }) };
 }
 
@@ -123,13 +135,17 @@ function negate(summary: PredicateSummary): PredicateSummary {
   if (summary.kind === SummaryKind.Phrase) {
     return negatePhrase(summary.message);
   }
+
   if (summary.kind === SummaryKind.Authored) {
     return summary;
   }
+
   if ('negated' in summary) {
     return { ...summary, negated: flip(summary.negated) };
   }
+
   const opposite = summary.kind === SummaryKind.All ? SummaryKind.Any : SummaryKind.All;
+
   return join(
     opposite,
     summary.parts.map((part) => negate(part)),
@@ -137,16 +153,18 @@ function negate(summary: PredicateSummary): PredicateSummary {
 }
 
 interface Verdicts {
-  readonly truths: readonly Truth[];
+  readonly truths: ReadonlyArray<Truth>;
   /** Summaries of the children that are unknown, in order. */
-  readonly unknown: readonly PredicateSummary[];
+  readonly unknown: ReadonlyArray<PredicateSummary>;
 }
 
-function verdicts(children: readonly PredicateStatement[], facts: PredicateFacts): Verdicts {
+function verdicts(children: ReadonlyArray<PredicateStatement>, facts: PredicateFacts): Verdicts {
   const truths = children.map((child) => evaluateStatement(child, facts));
+
   const unknown = children.flatMap((child, index) =>
     truths[index] === Truth.Unknown ? [summariseStatement(child, facts)] : [],
   );
+
   return { truths, unknown };
 }
 
@@ -155,10 +173,13 @@ function summariseExactlyOne(children: Verdicts): PredicateSummary {
   if (children.truths.includes(Truth.True)) {
     return negate(join(SummaryKind.Any, children.unknown));
   }
+
   const [only] = children.unknown;
+
   if (children.unknown.length === 1 && only !== undefined) {
     return only;
   }
+
   return { kind: SummaryKind.ExactlyOne, parts: children.unknown, negated: Negated.No };
 }
 
@@ -167,9 +188,11 @@ function summariseAllOrNone(children: Verdicts): PredicateSummary {
   if (children.truths.includes(Truth.True)) {
     return join(SummaryKind.All, children.unknown);
   }
+
   if (children.truths.includes(Truth.False)) {
     return negate(join(SummaryKind.Any, children.unknown));
   }
+
   return { kind: SummaryKind.AllOrNone, parts: children.unknown, negated: Negated.No };
 }
 
@@ -177,42 +200,54 @@ function summariseAllOrNone(children: Verdicts): PredicateSummary {
 function summariseConditional(children: Verdicts): PredicateSummary {
   const [condition, consequence] = children.truths;
   const [first, second] = children.unknown;
+
   if (condition === Truth.Unknown && consequence === Truth.Unknown && first !== undefined && second !== undefined) {
     return join(SummaryKind.Any, [negate(first), second]);
   }
+
   if (condition === Truth.Unknown && first !== undefined) {
     return negate(first);
   }
+
   return join(SummaryKind.All, children.unknown);
 }
 
 function summariseCompound(statement: PredicateCompound, facts: PredicateFacts): PredicateSummary {
   const children = verdicts(childStatements(statement), facts);
+
   if ('and' in statement || 'nand' in statement) {
     const all = join(SummaryKind.All, children.unknown);
+
     return 'and' in statement ? all : negate(all);
   }
+
   if ('or' in statement || 'nor' in statement) {
     const any = join(SummaryKind.Any, children.unknown);
+
     return 'or' in statement ? any : negate(any);
   }
+
   if ('not' in statement) {
     return negate(join(SummaryKind.All, children.unknown));
   }
+
   if ('if' in statement) {
     return summariseConditional(children);
   }
+
   return 'xor' in statement ? summariseExactlyOne(children) : summariseAllOrNone(children);
 }
 
 /** The summary of a statement already known to be unknown. */
 function summariseStatement(statement: PredicateStatement, facts: PredicateFacts): PredicateSummary {
-  if (typeof statement === 'string') {
+  if (isRollOptionStatement(statement)) {
     return optionPhrase(statement);
   }
+
   if (isPredicateComparison(statement)) {
     return comparisonPhrase(statement);
   }
+
   return summariseCompound(statement, facts);
 }
 
@@ -229,8 +264,10 @@ export function summarisePredicate(
   if (evaluatePredicate(predicate, facts) !== Truth.Unknown) {
     return undefined;
   }
+
   if (authored !== undefined) {
     return { kind: SummaryKind.Authored, text: authored };
   }
+
   return join(SummaryKind.All, verdicts(predicate, facts).unknown);
 }

@@ -12,6 +12,7 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   EmptyState,
+  EmptyStateTitle,
   Field,
   FieldError,
   FieldHint,
@@ -47,7 +48,19 @@ interface ValueRangeParams {
 /** A number box for each reference in a formula, so the formula can be evaluated with those values. */
 @Component({
   selector: 'pio-formula-references',
-  imports: [EmptyState, Field, FieldError, FieldHint, Heading, Label, NumberInput, Stack, Text, TranslocoPipe],
+  imports: [
+    EmptyState,
+    EmptyStateTitle,
+    Field,
+    FieldError,
+    FieldHint,
+    Heading,
+    Label,
+    NumberInput,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './formula-references.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -62,7 +75,7 @@ export class FormulaReferences {
    * Each reference path once, in the order first written. While the formula does not parse (mid-typing), the
    * last parsed list is kept, so the boxes stay put and keep what they hold.
    */
-  protected readonly references = linkedSignal<FormulaCheck, readonly ReferencePath[]>({
+  protected readonly references = linkedSignal<FormulaCheck, ReadonlyArray<ReferencePath>>({
     source: this.check,
     computation: (check, previous) => (check.status === CheckStatus.Valid ? check.references : (previous?.value ?? [])),
   });
@@ -73,10 +86,12 @@ export class FormulaReferences {
     minimum: this.#format.number(REFERENCE_VALUE_MIN),
     maximum: this.#format.number(REFERENCE_VALUE_MAX),
   }));
-  protected readonly rows = computed((): readonly ReferenceRow[] => {
+  protected readonly rows = computed((): ReadonlyArray<ReferenceRow> => {
     const entries = this.entries();
+
     return this.references().map((path) => {
       const entry = entryFor(entries, path);
+
       return { path, entry, invalid: usableValue(entry) === undefined, meaning: referenceMeaning(path) };
     });
   });
@@ -90,6 +105,7 @@ export class FormulaReferences {
       const shown = new Set(this.references());
       const entries = untracked(this.entries);
       const kept = [...entries].filter(([path, entry]) => entry.complete || shown.has(path));
+
       if (kept.length !== entries.size) {
         this.entries.set(new Map(kept));
       }

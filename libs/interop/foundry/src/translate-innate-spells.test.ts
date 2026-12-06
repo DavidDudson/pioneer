@@ -10,10 +10,11 @@ const { InnateSpells, SpellcastingEntry, ChoiceSet } = RuleElementKey;
 
 const spell = (slug: string): string => idOf(`spell:${slug}`);
 
-function keyed(slug: string, key: string): Record<string, unknown>[] {
-  const rules: readonly Record<string, unknown>[] = innateSpellRules(slug).map((rule) =>
+function keyed(slug: string, key: string): Array<Record<string, unknown>> {
+  const rules: ReadonlyArray<Record<string, unknown>> = innateSpellRules(slug).map((rule) =>
     Object.fromEntries(Object.entries(rule)),
   );
+
   return rules.filter((rule) => rule['key'] === key);
 }
 
@@ -29,6 +30,7 @@ describe('innateSpellRules', () => {
   test.each(FEATS)('%s gives an innate entry and every element parses', (slug) => {
     expect(keyed(slug, SpellcastingEntry)).toHaveLength(1);
     expect(keyed(slug, SpellcastingEntry)[0]).toMatchObject({ preparation: 'innate' });
+
     for (const rule of innateSpellRules(slug)) {
       expect(z.safeParse(RuleElement, rule).success).toBe(true);
     }
@@ -46,6 +48,8 @@ describe('innateSpellRules', () => {
     expect(keyed('feat:fey-influence', InnateSpells)).toContainEqual({
       key: InnateSpells,
       entry: 'fey-influence',
+      // SAFETY: an asymmetric matcher stands in for a string field of the expected literal.
+      // It is only compared, never read.
       spells: [{ rank: 1, spell: expect.any(String) as string }],
       predicate: ['fey-influence:cursed-bluebird'],
     });
@@ -62,7 +66,8 @@ describe('innateSpellRules', () => {
 
   test('Grown of Oak is one rank below a druid’s highest, by level', () => {
     const ranks = keyed('feat:grown-of-oak', InnateSpells).map(
-      (rule) => (rule['spells'] as { rank: number }[])[0]?.rank,
+      // SAFETY: keyed() returns InnateSpells rules, whose spells are a list of ranked spells.
+      (rule) => (rule['spells'] as Array<{ rank: number }>)[0]?.rank,
     );
 
     expect(ranks).toStrictEqual([2, 3, 4, 5, 6, 7, 8]);
@@ -70,6 +75,7 @@ describe('innateSpellRules', () => {
 
   test('Mortal Herald casts Heal, or Harm with void healing, heightened to half the level', () => {
     const rules = keyed('feat:mortal-herald-dedication', InnateSpells);
+
     const first = (spellSlug: string): unknown =>
       rules.find(({ spells }) => JSON.stringify(spells).includes(spell(spellSlug)));
 

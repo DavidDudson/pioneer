@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1946"
       }
     ],
     "description": [
@@ -155,7 +157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1947"
       }
     ],
     "description": [
@@ -290,7 +294,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1941"
       }
     ],
     "description": [
@@ -408,7 +414,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1948"
       }
     ],
     "description": [
@@ -501,7 +509,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1931"
       }
     ],
     "description": [
@@ -575,7 +585,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1949"
       }
     ],
     "description": [
@@ -646,7 +658,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1950"
       }
     ],
     "description": [
@@ -760,7 +774,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 84,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1951"
       }
     ],
     "description": [
@@ -925,7 +941,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1928"
       }
     ],
     "description": [
@@ -1037,7 +1055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1952"
       }
     ],
     "description": [
@@ -1109,7 +1129,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1953"
       }
     ],
     "description": [
@@ -1206,7 +1228,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1935"
       }
     ],
     "description": [
@@ -1379,7 +1403,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 85,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1954"
       }
     ],
     "description": [
@@ -1490,7 +1516,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1955"
       }
     ],
     "description": [
@@ -1613,7 +1641,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1932"
       }
     ],
     "description": [
@@ -1701,7 +1731,8 @@
         "unit": "hour"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -1716,7 +1747,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1929"
       }
     ],
     "description": [
@@ -1787,7 +1820,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1956"
       }
     ],
     "description": [
@@ -1902,7 +1937,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1940"
       }
     ],
     "description": [
@@ -2051,7 +2088,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1942"
       }
     ],
     "description": [
@@ -2232,7 +2271,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1936"
       }
     ],
     "description": [
@@ -2354,7 +2395,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1957"
       }
     ],
     "description": [
@@ -2421,7 +2464,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1937"
       }
     ],
     "description": [
@@ -2505,7 +2550,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1958"
       }
     ],
     "description": [
@@ -2669,7 +2716,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1938"
       }
     ],
     "description": [
@@ -2748,7 +2797,18 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "dismissNote": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A reaction when an ally critically succeeds at a Strike against the target: restores Hit Points to that ally."
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -2763,7 +2823,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1943"
       }
     ],
     "description": [
@@ -2843,7 +2905,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1930"
       }
     ],
     "description": [
@@ -2994,7 +3058,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 86,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1959"
       }
     ],
     "description": [
@@ -3078,7 +3144,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 65,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1944"
       }
     ],
     "description": [
@@ -3168,7 +3236,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 67,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1945"
       }
     ],
     "description": [
@@ -3319,7 +3389,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 61,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1939"
       }
     ],
     "description": [
@@ -3446,7 +3518,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1960"
       }
     ],
     "description": [
@@ -3626,7 +3700,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 87,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1961"
       }
     ],
     "description": [
@@ -4034,7 +4110,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1933"
       }
     ],
     "description": [
@@ -4143,7 +4221,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "howl-of-the-wild"
+        "book": "howl-of-the-wild",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=1934"
       }
     ],
     "description": [

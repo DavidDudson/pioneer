@@ -1,6 +1,6 @@
 import { PredicateFacts, summarisePredicate, tracePredicate, Truth } from '@pioneer/rules/predicate';
 import type { NamespaceTable, PredicateSummary, StatementTrace } from '@pioneer/rules/predicate';
-import { isPredicateComparison, Predicate, RollOption } from '@pioneer/rules/sdk';
+import { isPredicateComparison, isRollOptionStatement, Predicate, RollOption } from '@pioneer/rules/sdk';
 import type { PredicateStatement } from '@pioneer/rules/sdk';
 import type { FieldIssue, ValueOf } from '@pioneer/shared/kernel';
 
@@ -35,10 +35,11 @@ export interface VerdictNode {
   /** The roll option, the comparison as JSON, or the compound's operator (`or`, `if`). */
   readonly code: string;
   readonly truth: Truth;
-  readonly children: readonly VerdictNode[];
+  readonly children: ReadonlyArray<VerdictNode>;
 }
 
 export const VerdictStatus = { ...CheckStatus, InvalidFacts: 'invalid-facts', Pending: 'pending' } as const;
+
 export type VerdictStatus = ValueOf<typeof VerdictStatus>;
 
 export type VerdictCheck =
@@ -47,22 +48,23 @@ export type VerdictCheck =
   | {
       readonly status: typeof VerdictStatus.Valid;
       readonly truth: Truth;
-      readonly statements: readonly VerdictNode[];
+      readonly statements: ReadonlyArray<VerdictNode>;
       /** When the predicate would hold, while it is unknown. */
       readonly summary: PredicateSummary | undefined;
     }
   | { readonly status: typeof VerdictStatus.NotJson }
-  | { readonly status: typeof VerdictStatus.Invalid; readonly issues: readonly FieldIssue[] }
+  | { readonly status: typeof VerdictStatus.Invalid; readonly issues: ReadonlyArray<FieldIssue> }
   /** `lines` are the 1-based lines of the roll option list that are not roll options. */
-  | { readonly status: typeof VerdictStatus.InvalidFacts; readonly lines: readonly number[] };
+  | { readonly status: typeof VerdictStatus.InvalidFacts; readonly lines: ReadonlyArray<number> };
 
 const LINE = /\r?\n/u;
 
 /** The code shown for a statement: an option as is, a comparison as JSON, a compound by its operator. */
 function codeOf(statement: PredicateStatement): string {
-  if (typeof statement === 'string') {
+  if (isRollOptionStatement(statement)) {
     return statement;
   }
+
   return isPredicateComparison(statement) ? JSON.stringify(statement) : Object.keys(statement).join('/');
 }
 
@@ -75,13 +77,14 @@ function toNode(trace: StatementTrace): VerdictNode {
 }
 
 /** Roll options read from text, or the 1-based lines that are not roll options. */
-export type FactsParse = { readonly options: readonly RollOption[] } | { readonly lines: readonly number[] };
+export type FactsParse = { readonly options: ReadonlyArray<RollOption> } | { readonly lines: ReadonlyArray<number> };
 
 /** The roll options, one per line, blank lines skipped; or the lines that are not roll options. */
 export function parseFacts(text: string): FactsParse {
   const lines = text.split(LINE).map((line, index) => ({ text: line.trim(), number: index + 1 }));
   const filled = lines.filter((line) => line.text !== '');
   const bad = filled.filter((line) => !RollOption.safeParse(line.text).success).map((line) => line.number);
+
   return bad.length > 0 ? { lines: bad } : { options: filled.map((line) => RollOption.parse(line.text)) };
 }
 
@@ -91,16 +94,21 @@ export function parseFacts(text: string): FactsParse {
  */
 export function checkVerdict(predicateText: string, factsText: string, namespaces: NamespaceTable): VerdictCheck {
   const checked = checkRulesJson(RulesSchema.Predicate, predicateText);
+
   if (checked.status !== CheckStatus.Valid) {
     return checked;
   }
+
   const facts = parseFacts(factsText);
+
   if ('lines' in facts) {
     return { status: VerdictStatus.InvalidFacts, lines: facts.lines };
   }
+
   const predicate = Predicate.parse(JSON.parse(checked.parsed));
   const given = new PredicateFacts(facts.options, namespaces);
   const trace = tracePredicate(predicate, given);
+
   return {
     status: VerdictStatus.Valid,
     truth: trace.truth,

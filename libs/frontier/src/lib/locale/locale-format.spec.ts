@@ -17,6 +17,7 @@ function setup(unit: DistanceUnit = DistanceUnit.Feet): LocaleFormat {
     ],
     providers: [{ provide: DISTANCE_UNIT, useValue: signal(unit).asReadonly() }],
   });
+
   return TestBed.inject(LocaleFormat);
 }
 
@@ -43,6 +44,17 @@ describe(LocaleFormat, () => {
     expect(format.list(['Elf', 'Human', 'Orc'])).toBe('Elf, Human, and Orc');
     switchTo('de');
     expect(format.list(['Elf', 'Human', 'Orc'])).toBe('Elf, Human und Orc');
+  });
+
+  it("splits lists into their items and the locale's separators", () => {
+    const format = setup();
+    const parts = format.listParts(['Elf', 'Human', 'Orc']);
+    expect(parts.filter((part) => part.type === 'element').map((part) => part.value)).toStrictEqual([
+      'Elf',
+      'Human',
+      'Orc',
+    ]);
+    expect(parts.map((part) => part.value).join('')).toBe(format.list(['Elf', 'Human', 'Orc']));
   });
 
   it('shows distances in feet by default', () => {
@@ -86,6 +98,14 @@ describe(LocaleFormat, () => {
       'Zwerg',
     ]);
   });
+
+  it('sorts names ignoring case and accents', () => {
+    const format = setup();
+    expect(
+      ['zèbre', 'Étoile', 'abeille', 'Eclair'].toSorted((left, right) => format.compareNames(left, right)),
+    ).toStrictEqual(['abeille', 'Eclair', 'Étoile', 'zèbre']);
+    expect(format.compareNames('Eclair', 'éCLAIR')).toBe(0);
+  });
 });
 
 describe(DateDisplay, () => {
@@ -95,6 +115,7 @@ describe(DateDisplay, () => {
     const fixture = TestBed.createComponent(DateDisplay);
     fixture.componentRef.setInput('value', Temporal.PlainDate.from('2026-10-07'));
     await fixture.whenStable();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((fixture.nativeElement as HTMLElement).textContent.trim()).toBe('07.10.2026');
   });
 });

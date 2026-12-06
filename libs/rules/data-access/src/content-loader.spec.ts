@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import {
   AncestryId,
-  contentId,
   ContentEntry,
+  ContentFacetQuery,
+  contentId,
   ContentKind,
+  ContentListQuery,
   ContentSearchQuery,
   ContentText,
   EntrySlug,
@@ -12,6 +14,7 @@ import {
   SearchText,
 } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';
 
@@ -26,8 +29,24 @@ const PACK = PackId.parse('homebrew');
 const packFile = { id: PACK, title: 'Homebrew', publisher: 'Someone', license: 'homebrew' };
 const idOf = (slug: string): string => contentId(PACK, EntrySlug.parse(slug));
 
-function entry(kind: string, name: string, data: object): object {
+/** An entry as JSON. */
+interface EntryFixture {
+  readonly id: string;
+  readonly pack: string;
+  readonly kind: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly rarity: string;
+  readonly traits: ReadonlyArray<string>;
+  readonly sources: ReadonlyArray<unknown>;
+  readonly description: ReadonlyArray<unknown>;
+  readonly rules: ReadonlyArray<unknown>;
+  readonly data: JsonObject;
+}
+
+function entry(kind: string, name: string, data: JsonObject): EntryFixture {
   const slug = `${kind}:${name}`;
+
   return {
     id: idOf(slug),
     pack: PACK,
@@ -53,16 +72,24 @@ const ancestry = entry('ancestry', 'lizardfolk', {
   additionalLanguages: { count: 0, options: [] },
   reach: 5,
 });
+
 const common = entry('language', 'common', {});
+
+/** A `filters` query value holding one condition on rarity. */
+const rarity = (operator: string, value: string): string =>
+  JSON.stringify([{ property: 'rarity', operator, values: [value] }]);
+
 const contents: PackContents = packContentsFromFiles(packFile, [[ancestry, common]]);
-const packs: readonly PackContentsLoader[] = [{ id: PACK, load: async (): Promise<PackContents> => contents }];
+const packs: ReadonlyArray<PackContentsLoader> = [{ id: PACK, load: async (): Promise<PackContents> => contents }];
 const spoken = [{ type: 'paragraph', content: [{ type: 'text', text: 'Spoken everywhere.' }] }];
 const described: PackContents = packContentsFromFiles(packFile, [[ancestry, { ...common, description: spoken }]]);
-const describedPacks: readonly PackContentsLoader[] = [
+
+const describedPacks: ReadonlyArray<PackContentsLoader> = [
   { id: PACK, load: async (): Promise<PackContents> => described },
 ];
+
 const renamed: PackContents = packContentsFromFiles(packFile, [[ancestry, { ...common, name: 'Common (Taldane)' }]]);
-const reseeded: readonly PackContentsLoader[] = [{ id: PACK, load: async (): Promise<PackContents> => renamed }];
+const reseeded: ReadonlyArray<PackContentsLoader> = [{ id: PACK, load: async (): Promise<PackContents> => renamed }];
 
 interface Loaded {
   readonly loader: ContentLoader;
@@ -75,10 +102,10 @@ interface Loaded {
 function load(
   store: BundleStore = new MemoryBundleStore(),
   packCache: ContentPackCache = new Map(),
-  served: readonly PackContentsLoader[] = packs,
+  served: ReadonlyArray<PackContentsLoader> = packs,
 ): Loaded {
   const delivery = new TestContentDelivery(served);
-  const waiting: (() => void)[] = [];
+  const waiting: Array<() => void> = [];
   TestBed.configureTestingModule({
     providers: [
       ...provideContentTesting(delivery, store),
@@ -91,21 +118,23 @@ function load(
       },
     ],
   });
+
   const idle = (): void => {
     for (const task of waiting.splice(0)) {
       task();
     }
   };
+
   return { loader: TestBed.inject(ContentLoader), delivery, idle };
 }
 
 /** The description shards `requests` fetched. */
-function descriptionRequests(requests: readonly string[]): readonly string[] {
+function descriptionRequests(requests: ReadonlyArray<string>): ReadonlyArray<string> {
   return requests.filter((request) => request.includes('.desc.'));
 }
 
 /** The kinds `requests` fetched bundles of, in order. */
-function kindsFetched(requests: readonly string[]): readonly string[] {
+function kindsFetched(requests: ReadonlyArray<string>): ReadonlyArray<string> {
   return requests.flatMap((request) => /\/(?<kind>[a-z-]+)\.mech\./u.exec(request)?.groups?.['kind'] ?? []);
 }
 
@@ -215,7 +244,7 @@ describe(ContentLoader, () => {
 
       const description = await loader.description(language);
 
-      expect(description).toStrictEqual(spoken);
+      expect(description).toStrictEqual({ text: spoken, untranslated: false });
       expect(descriptionRequests(delivery.requests)).toHaveLength(1);
       expect(descriptionRequests(delivery.requests)[0]).toMatch(/^homebrew\/language\.desc\.en\.[\da-f]\./u);
     });
@@ -231,7 +260,7 @@ describe(ContentLoader, () => {
 
       const description = await loader.description(language);
 
-      expect(description).toStrictEqual(spoken);
+      expect(description).toStrictEqual({ text: spoken, untranslated: false });
       expect(delivery.requests).toStrictEqual(['manifest']);
     });
 
@@ -256,14 +285,14 @@ describe(ContentLoader, () => {
 
       const description = await loader.description(language);
 
-      expect(description).toStrictEqual(spoken);
+      expect(description).toStrictEqual({ text: spoken, untranslated: false });
     });
   });
 
   describe('search', () => {
     const words = SearchText.parse('common');
 
-    function query(kinds: readonly ContentKind[]): ContentSearchQuery {
+    function query(kinds: ReadonlyArray<ContentKind>): ContentSearchQuery {
       return ContentSearchQuery.parse({ query: words, kinds: kinds.join(',') });
     }
 
@@ -289,6 +318,44 @@ describe(ContentLoader, () => {
       delivery.offline = true;
 
       await expect(loader.search(query([]))).rejects.toThrow('Failed to fetch');
+    });
+  });
+
+  describe('list and facets', () => {
+    it('lists the entries the server keeps, a page at a time, and keeps nothing', async () => {
+      const { loader, delivery } = load();
+
+      const page = await loader.list(ContentListQuery.parse({ limit: '1' }));
+
+      expect(page.entries.map(({ name }) => String(name))).toStrictEqual(['common name']);
+      expect(page.total).toBe(2);
+      expect(delivery.requests).toStrictEqual(['list']);
+    });
+
+    it('narrows by the filters', async () => {
+      const { loader } = load();
+
+      const kept = await loader.list(ContentListQuery.parse({ filters: rarity('is', 'common') }));
+      const excluded = await loader.list(ContentListQuery.parse({ filters: rarity('isNot', 'common') }));
+
+      expect([kept.total, excluded.total]).toStrictEqual([2, 0]);
+    });
+
+    it('counts the values of a property, leaving its own picks out of what it counts', async () => {
+      const { loader } = load();
+
+      const counted = await loader.facets(
+        ContentFacetQuery.parse({ property: 'rarity', filters: rarity('is', 'rare'), kinds: 'language' }),
+      );
+
+      expect(counted.items).toStrictEqual([{ value: 'common', count: 1 }]);
+    });
+
+    it('fails when the server cannot be reached', async () => {
+      const { loader, delivery } = load();
+      delivery.offline = true;
+
+      await expect(loader.list(ContentListQuery.parse({}))).rejects.toThrow('Failed to fetch');
     });
   });
 });

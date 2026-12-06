@@ -11,7 +11,10 @@ import {
   FastHealingType,
   HitPoints,
 } from '@pioneer/rules/sdk';
+import { newId } from '@pioneer/shared/kernel';
 
+import { CompanionId } from './companion';
+import { FRESH_COMPANION } from './companion-status';
 import { ConditionDurationKind, ConditionInstanceId } from './conditions';
 import type { ActiveCondition } from './conditions';
 import { Doomed, Dying, Wounded } from './death-track';
@@ -34,6 +37,7 @@ const FRIGHTENED = ContentId.parse('00000000-0000-4000-8000-0000000000b1');
 
 const effectId = (count: number): EffectInstanceId =>
   EffectInstanceId.parse(`00000000-0000-4000-8000-00000000010${count}`);
+
 const rounds = (count: number): EffectRounds => EffectRounds.parse(count);
 
 const CONTENT: EffectContent = new Map<ContentId, EffectTerms>([
@@ -51,6 +55,7 @@ const CONTENT: EffectContent = new Map<ContentId, EffectTerms>([
     },
   ],
 ]);
+
 const LIMITS = { ...within(MAX), effects: CONTENT };
 
 const FAST: RecoveryInPlay = {
@@ -59,6 +64,7 @@ const FAST: RecoveryInPlay = {
   deactivatedBy: [],
   origins: [],
 };
+
 const REGEN: RecoveryInPlay = { ...FAST, type: FastHealingType.Regeneration, amount: HitPoints.parse(10) };
 
 const effect = (count: number, extra: Partial<ActiveEffect> = {}): ActiveEffect => ({
@@ -74,8 +80,11 @@ const hurt = (damage: number, rest: Partial<PlayState> = {}): PlayState => ({
   ...rest,
 });
 
-const start = (play: PlayState, recovery: readonly RecoveryInPlay[] = []): TurnOutcome =>
+const start = (play: PlayState, recovery: ReadonlyArray<RecoveryInPlay> = []): TurnOutcome =>
   startTurn(play, { limits: LIMITS, recovery }, seededRandom(SEED));
+
+const renewed = (play: PlayState, amount: number): TurnOutcome =>
+  startTurn(play, { limits: LIMITS, recovery: [], renewedTempHp: HitPoints.parse(amount) }, seededRandom(SEED));
 
 describe('startTurn', () => {
   test('opens with a turn-start event that has a message key', () => {
@@ -96,6 +105,24 @@ describe('startTurn', () => {
     ]);
   });
 
+  test('temporary Hit Points renewed at a turn start raise them to that, never lower them, with an event', () => {
+    const raised = renewed(FRESH_PLAY, 10);
+    expect(raised.play.hp.temp).toBe(HitPoints.parse(10));
+    expect(raised.events).toMatchObject([{}, { kind: TurnEventKind.TempHitPoints, amount: 10 }]);
+
+    const kept = renewed({ ...FRESH_PLAY, hp: { damage: HitPoints.parse(0), temp: HitPoints.parse(12) } }, 10);
+    expect(kept.play.hp.temp).toBe(HitPoints.parse(12));
+    expect(kept.events).toHaveLength(1);
+
+    const equal = renewed({ ...FRESH_PLAY, hp: { damage: HitPoints.parse(0), temp: HitPoints.parse(10) } }, 10);
+    expect(equal.events).toHaveLength(1);
+  });
+
+  test('a dead character is not given renewed temporary Hit Points', () => {
+    const dead = hurt(30, { dying: Dying.parse(4), dead: true, doomed: Doomed.parse(0) });
+    expect(renewed(dead, 10).play.hp.temp).toBe(HitPoints.parse(0));
+  });
+
   test('healing stops at the maximum and says only what was gained; none gained is no event', () => {
     const near = start(hurt(3), [FAST]);
     expect(near.events).toMatchObject([{}, { kind: TurnEventKind.Healed, gained: 3 }]);
@@ -113,6 +140,14 @@ describe('startTurn', () => {
   test('a dead character is not healed', () => {
     const dead = hurt(30, { dying: Dying.parse(4), dead: true, doomed: Doomed.parse(0) });
     expect(start(dead, [FAST]).play.hp.damage).toBe(HitPoints.parse(30));
+  });
+
+  test('a companion commanded last turn starts the new turn uncommanded', () => {
+    const familiar = CompanionId.parse(newId());
+    const commanded = { ...FRESH_COMPANION, commanded: true };
+    const { play } = start({ ...FRESH_PLAY, companions: { [familiar]: commanded } });
+
+    expect(play.companions[familiar]?.commanded).toBe(false);
   });
 
   test('a timed effect counts down a round, including one from another creature', () => {
@@ -161,11 +196,13 @@ describe('startTurn', () => {
       condition: FRIGHTENED,
       duration: { kind: ConditionDurationKind.UntilStartOfTurn },
     };
+
     const stays: ActiveCondition = {
       ...ends,
       id: ConditionInstanceId.parse('00000000-0000-4000-8000-000000000202'),
       duration: { kind: ConditionDurationKind.UntilEndOfTurn },
     };
+
     const { play, events } = start({ ...FRESH_PLAY, conditions: [ends, stays] });
     expect(play.conditions).toEqual([stays]);
     expect(events[1]).toMatchObject({ kind: TurnEventKind.ConditionEnded, condition: FRIGHTENED, instance: ends.id });

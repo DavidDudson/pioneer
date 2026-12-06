@@ -26,11 +26,11 @@ const tagged = z.discriminatedUnion('kind', [z.object({ kind: z.literal('a') }),
 interface Case {
   readonly name: string;
   readonly schema: z.ZodType;
-  readonly value: unknown;
+  readonly value: z.core.util.JSONType;
   readonly expected: MessageDescriptor;
 }
 
-const cases: readonly Case[] = [
+const cases: ReadonlyArray<Case> = [
   {
     name: 'too short',
     schema: atLeastThree,
@@ -90,12 +90,13 @@ const cases: readonly Case[] = [
   },
 ];
 
-function issuesOf(schema: z.ZodType, value: unknown): readonly z.core.$ZodIssue[] {
+function issuesOf(schema: z.ZodType, value: z.core.util.JSONType): ReadonlyArray<z.core.$ZodIssue> {
   const result = schema.safeParse(value);
+
   return result.success ? [] : result.error.issues;
 }
 
-function described(schema: z.ZodType, value: unknown): readonly MessageDescriptor[] {
+function described(schema: z.ZodType, value: z.core.util.JSONType): ReadonlyArray<MessageDescriptor> {
   return issuesOf(schema, value).map((issue) => issueMessage(issue));
 }
 
@@ -106,6 +107,7 @@ function unknownKey(key: string): MessageDescriptor {
 function hasKey(key: string): boolean {
   const [group = '', name = ''] = key.split('.');
   const table: Readonly<Record<string, Readonly<Record<string, string>>>> = messages;
+
   return table[group]?.[name] !== undefined;
 }
 

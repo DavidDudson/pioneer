@@ -1,39 +1,48 @@
 import { ApplicationRef, createComponent, EnvironmentInjector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { TextVariant } from '../../text/text.variants';
 import { Link, LinkAppearance } from './link.component';
 
 /** Renders `fr-link` with "Valeros" projected, with the app at `url`, and returns its host. */
-async function renderHost(inputs: Readonly<Record<string, unknown>>, url = '/'): Promise<HTMLElement> {
+async function renderHost(inputs: ComponentInputs<Link>, url = '/'): Promise<HTMLElement> {
   TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
   const navigated = await TestBed.inject(Router).navigateByUrl(url);
   expect(navigated).toBe(true);
+
   const link = createComponent(Link, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [[document.createTextNode('Valeros')]],
   });
+
   onTestFinished(() => {
     link.destroy();
   });
+
   for (const [name, value] of Object.entries(inputs)) {
     link.setInput(name, value);
   }
+
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(link.hostView);
   await appRef.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return link.location.nativeElement as HTMLElement;
 }
 
 /** Renders `fr-link` with "Valeros" projected, with the app at `url`, and returns its anchor. */
-async function render(inputs: Readonly<Record<string, unknown>>, url?: string): Promise<HTMLAnchorElement> {
+async function render(inputs: ComponentInputs<Link>, url?: string): Promise<HTMLAnchorElement> {
   const host = await renderHost(inputs, url);
   const anchor = host.querySelector('a');
+
   if (anchor === null) {
     throw new Error('fr-link rendered no <a>');
   }
+
   return anchor;
 }
 
@@ -46,6 +55,7 @@ function region(id: string): HTMLElement {
   onTestFinished(() => {
     target.remove();
   });
+
   return target;
 }
 
@@ -60,6 +70,16 @@ describe(Link, () => {
   it('adds query parameters to the page it links to', async () => {
     const anchor = await render({ to: '/account/report-bug', queryParams: { character: 'abc', name: 'Valeros Rhys' } });
     expect(anchor.getAttribute('href')).toBe('/account/report-bug?character=abc&name=Valeros%20Rhys');
+  });
+
+  it('carries state to the page it links to', async () => {
+    const anchor = await render({ to: '/content/feat/power-attack', state: { origin: '/characters/1' } });
+    anchor.click();
+    await vi.waitFor(() => {
+      expect(TestBed.inject(Router).lastSuccessfulNavigation()?.extras.state).toStrictEqual({
+        origin: '/characters/1',
+      });
+    });
   });
 
   it('opens another site with rel="noopener"', async () => {
@@ -111,13 +131,13 @@ describe(Link, () => {
   it('looks like an inline link by default', async () => {
     const anchor = await render({ to: '/campaigns' }, '/characters');
     expect([...anchor.classList]).toStrictEqual(expect.arrayContaining(['text-accent-fg', 'decoration-line-strong']));
-    expect([...anchor.classList]).not.toContain('h-touch');
+    expect(anchor.className).not.toMatch(/h-control-/u);
   });
 
   it('draws a tab touch-sized and muted, without an underline, while another page is shown', async () => {
     const anchor = await render({ to: '/campaigns', appearance: LinkAppearance.Tab }, '/characters');
     expect([...anchor.classList]).toStrictEqual(
-      expect.arrayContaining(['h-touch', 'pointer-fine:h-control-sm', 'text-fg-muted', 'focus-visible:focus-ring']),
+      expect.arrayContaining(['min-h-control-sm', 'text-fg-muted', 'focus-visible:focus-ring']),
     );
     expect([...anchor.classList]).not.toContain('underline');
     expect([...anchor.classList]).not.toContain('text-accent-fg');
@@ -130,6 +150,34 @@ describe(Link, () => {
       expect.arrayContaining(['underline', 'decoration-accent-fg', 'decoration-link-current', 'text-fg-default']),
     );
     expect([...anchor.classList]).not.toContain('text-fg-muted');
+  });
+
+  it('draws a menu link as a full-width, touch-sized row without an underline', async () => {
+    const anchor = await render({ to: '/campaigns', appearance: LinkAppearance.Menu }, '/characters');
+    expect([...anchor.classList]).toStrictEqual(
+      expect.arrayContaining(['flex', 'w-full', 'min-h-control-sm', 'font-medium']),
+    );
+    expect([...anchor.classList]).not.toContain('underline');
+    expect([...anchor.classList]).not.toContain('bg-accent-subtle');
+  });
+
+  it('fills the menu link of the page being shown', async () => {
+    const anchor = await render({ to: '/characters', appearance: LinkAppearance.Menu }, '/characters');
+    expect([...anchor.classList]).toContain('bg-accent-subtle');
+  });
+
+  it('draws a button link as a touch-sized primary call to action without an underline', async () => {
+    const anchor = await render({ to: '/characters/new', appearance: LinkAppearance.Button }, '/characters');
+    expect([...anchor.classList]).toStrictEqual(
+      expect.arrayContaining([
+        'min-h-control-md',
+        'bg-accent-solid',
+        'text-accent-on-solid',
+        'focus-visible:focus-ring',
+      ]),
+    );
+    expect([...anchor.classList]).not.toContain('underline');
+    expect(anchor.getAttribute('href')).toBe('/characters/new');
   });
 
   it('inherits the typography of the text around it without a variant', async () => {

@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=729"
       }
     ],
     "description": [
@@ -66,7 +68,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=733"
       }
     ],
     "description": [
@@ -184,7 +188,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=731"
       }
     ],
     "description": [
@@ -261,7 +267,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "mwangi-expanse"
+        "book": "mwangi-expanse",
+        "page": 103,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=730"
       }
     ],
     "description": [
@@ -281,7 +289,17 @@
     },
     "data": {
       "cost": "one",
-      "category": "interaction"
+      "category": "interaction",
+      "effects": [
+        {
+          "effect": "1e11ae6a-f022-5ac8-a6b4-6e47b858c2bb",
+          "predicate": ["feat:werecreature-dedication"]
+        },
+        {
+          "effect": "957551d2-bd91-56eb-a759-5ed56187dd90",
+          "predicate": ["ancestry:kitsune"]
+        }
+      ]
     }
   }
 ]

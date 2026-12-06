@@ -36,6 +36,7 @@ const meta: Meta<TextStoryArgs> = {
     template: `<fr-text ${argsToTemplate(args)}>{{ content }}</fr-text>`,
   }),
 };
+
 export default meta;
 
 export const Body: TextStory = {};
@@ -50,6 +51,65 @@ export const Variants: TextStory = {
         @for (variant of variants; track variant) {
           <fr-text [variant]="variant">{{ variant }}: Pioneer</fr-text>
         }
+      </fr-stack>
+    `,
+  }),
+};
+
+/** Display to subheading wrap balanced, and every variant's line height is rem on the 4px grid. */
+export const WrappedHeadings: TextStory = {
+  render: () => ({
+    props: { variants: Object.values(TextVariant) },
+    template: `
+      <fr-stack gap="sm" class="max-w-sm">
+        @for (variant of variants; track variant) {
+          <fr-text [variant]="variant" element="p">{{ variant }}: The party pushes deeper into the Stolen Lands</fr-text>
+        }
+      </fr-stack>
+    `,
+  }),
+};
+
+/** Title and display are fluid: the same copy is smaller in a narrow container and larger in a wide one. Body does not move. */
+export const FluidDisplay: TextStory = {
+  render: () => ({
+    template: `
+      <fr-stack gap="lg">
+        <div class="@container max-w-sm">
+          <fr-text variant="display" element="p">Display</fr-text>
+          <fr-text variant="title" element="p">Title</fr-text>
+          <fr-text variant="body" element="p">Body stays one size in a narrow container.</fr-text>
+        </div>
+        <div class="@container max-w-page">
+          <fr-text variant="display" element="p">Display</fr-text>
+          <fr-text variant="title" element="p">Title</fr-text>
+          <fr-text variant="body" element="p">Body stays one size in a wide container.</fr-text>
+        </div>
+      </fr-stack>
+    `,
+  }),
+};
+
+/** The three font utilities (ADR-0085). Storybook loads no font files, so the faces show only in the app. */
+export const FontRoles: TextStory = {
+  render: () => ({
+    template: `
+      <fr-stack gap="md">
+        <div>
+          <fr-text variant="label" tone="muted">font-display</fr-text>
+          <p class="font-display text-title font-semibold">Rise of the Runelords</p>
+        </div>
+        <div>
+          <fr-text variant="label" tone="muted">font-ui</fr-text>
+          <p class="font-ui text-label font-medium">Armor Class &middot; Hit Points &middot; Perception</p>
+        </div>
+        <div>
+          <fr-text variant="label" tone="muted">font-text</fr-text>
+          <p class="font-text text-body">
+            You gain a +1 circumstance bonus to AC until the start of your next turn. If you take the Raise a Shield
+            action while wielding a shield, the bonus applies to saving throws against area effects as well.
+          </p>
+        </div>
       </fr-stack>
     `,
   }),

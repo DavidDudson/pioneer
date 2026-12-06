@@ -1,5 +1,6 @@
 import { Books } from '@pioneer/rules/sdk';
 import type { Book, BookId } from '@pioneer/rules/sdk';
+import type * as z from 'zod';
 
 import registry from './books.json';
 
@@ -8,7 +9,7 @@ import registry from './books.json';
  * book once, each with a title key. Source references name books by id; this resolves them.
  */
 export class BookRegistry {
-  public readonly books: readonly Book[];
+  public readonly books: ReadonlyArray<Book>;
   readonly #byId: ReadonlyMap<BookId, Book>;
 
   public constructor(books: Books) {
@@ -17,7 +18,7 @@ export class BookRegistry {
   }
 
   /** Validates `input` as the registry; throws a `ZodError` whose issues are message descriptors. */
-  public static parse(input: unknown): BookRegistry {
+  public static parse(input: z.core.util.JSONType): BookRegistry {
     return new BookRegistry(Books.parse(input));
   }
 

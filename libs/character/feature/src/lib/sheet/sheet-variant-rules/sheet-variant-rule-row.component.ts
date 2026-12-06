@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import type { VariantRuleOption } from '@pioneer/character/domain';
-import { AsyncButton, Badge, ListItem, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, Badge, ItemActions, ItemContent, ListItem } from '@pioneer/frontier';
 import { ApiError } from '@pioneer/shared/web';
 
 import { CharacterVariantStore } from '../../data/character-variant-store';
@@ -12,7 +12,7 @@ import { CharacterVariantStore } from '../../data/character-variant-store';
  */
 @Component({
   selector: 'pio-sheet-variant-rule-row',
-  imports: [AsyncButton, Badge, ListItem, Stack, Text, TranslocoPipe],
+  imports: [AsyncButton, Badge, ItemActions, ItemContent, ListItem, TranslocoPipe],
   templateUrl: './sheet-variant-rule-row.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -30,11 +30,13 @@ export class SheetVariantRuleRow {
   protected readonly disable = async (): Promise<void> => this.#store.disable(this.rule().variantId);
 
   /** A variant rule the character cannot change says why; anything else is a retry. */
-  protected readonly describeError = (error: unknown): string => {
+  protected readonly describeError = (error: Error): string => {
     if (ApiError.isConflict(error)) {
       const { key, params } = ApiError.describe(error);
+
       return this.#i18n.translate(key, params);
     }
+
     return this.#i18n.translate('character.variantRules.changeFailed');
   };
 }

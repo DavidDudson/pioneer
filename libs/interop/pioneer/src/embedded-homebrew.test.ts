@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, ContentId, ContentLicense, ContentText, EntrySlug } from '@pioneer/rules/sdk';
+import { ContentId, contentId, ContentLicense, ContentText, EntrySlug } from '@pioneer/rules/sdk';
 import type { ContentEntry } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, installRulesFakes } from '@pioneer/rules/sdk/testing';
 import { sample } from 'fast-check';
@@ -23,9 +23,11 @@ function generated(): NamedCharacter {
     namedCharacter.filter(({ ids }) => ids.length >= MIN_IDS),
     SAMPLES,
   );
+
   if (character === undefined) {
     throw new Error('Expected a generated character with content');
   }
+
   return character;
 }
 
@@ -36,12 +38,14 @@ function required<Value>(value: Value | undefined): Value {
   if (value === undefined) {
     throw new Error('Expected a value');
   }
+
   return value;
 }
 
 /** A feat as the content tables hold it, filed under `slug` in the test pack. */
 function featNamed(slug: EntrySlug): ContentEntry {
   const [template] = new ContentPackBuilder().withId(TEST_PACK).withFeat('template').build().otherEntries;
+
   return { ...required(template), slug, id: ContentId.parse(contentId(TEST_PACK, slug)) };
 }
 
@@ -49,7 +53,7 @@ function entryFor(id: ContentId): ContentEntry {
   return featNamed(required(references.get(id)).slug);
 }
 
-function packOf(entries: readonly ContentEntry[]): EmbeddedPack {
+function packOf(entries: ReadonlyArray<ContentEntry>): EmbeddedPack {
   return EmbeddedPack.parse({
     pack: {
       id: TEST_PACK,
@@ -61,18 +65,20 @@ function packOf(entries: readonly ContentEntry[]): EmbeddedPack {
   });
 }
 
-function slugsOf(result: PioneerExportResult): string[] {
+function slugsOf(result: PioneerExportResult): Array<string> {
   const entries = result.ok ? (result.file.homebrew?.flatMap((pack) => pack.entries) ?? []) : [];
+
   return entries.map((entry) => entry.slug).toSorted();
 }
 
-function unnamedOf(result: PioneerExportResult): ContentId[] {
+function unnamedOf(result: PioneerExportResult): Array<ContentId> {
   return result.ok ? [] : result.unnamed.toSorted();
 }
 
 const unusedEntry = featNamed(EntrySlug.parse('feat:unused'));
 const homebrewIds = [carriedId, ...otherIds].map((id) => required(id));
 const homebrewSlugs = homebrewIds.map((id) => String(entryFor(id).slug)).toSorted();
+
 function officialOnly(id: ContentId): ContentReference | undefined {
   return id === officialId ? references.get(id) : undefined;
 }

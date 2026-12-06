@@ -1,12 +1,14 @@
+export { type ContentLookup, type ContentMatch, entryLookup, type LookupEntry, registryLookup } from './content-lookup';
+
 export {
-  type ContentLookup,
-  type ContentMatch,
-  entryLookup,
-  type LookupEntry,
-  matchKey,
-  registryLookup,
-} from './content-lookup';
-export { IMPORT_KIND_ORDER, type ImportedName, ImportKind, ImportKindSchema, PathbuilderName } from './import-kind';
+  IMPORT_KIND_ORDER,
+  type ImportedName,
+  ImportKind,
+  ImportKindSchema,
+  PathbuilderContainerKey,
+  PathbuilderName,
+} from './import-kind';
+
 export {
   buildImportReport,
   type ImportReport,
@@ -16,14 +18,20 @@ export {
   type ReportRow,
   unmatchedRows,
 } from './import-report';
-export { PathbuilderBuild, PathbuilderExport } from './pathbuilder-export';
+
+export { PathbuilderBuild, PathbuilderExport, PathbuilderFileJson } from './pathbuilder-export';
+
 export type { ImportedBoosts } from './read-boosts';
+
 export type { ImportedFeat } from './read-feats';
-export type { ImportedCoins, ImportedItem, ImportedRunes } from './read-items';
+
+export type { ImportedCoins, ImportedContainer, ImportedItem, ImportedRunes } from './read-items';
+
 export {
   type ImportedLore,
   type PathbuilderIdentity,
   type PathbuilderImport,
+  type PathbuilderInput,
   PathbuilderProblem,
   type PathbuilderRead,
   type PathbuilderReadFailure,
@@ -31,17 +39,22 @@ export {
   type PathbuilderReported,
   readPathbuilderExport,
 } from './read-pathbuilder-export';
+
+export { exportUrlOf, ExportUrlProblem, looksLikeUrl, PathbuilderExportUrl, type ExportUrlResult } from './export-url';
+
 export {
   CharacterImportReport,
   characterImportReport,
+  FetchExportBody,
+  FetchExportResponse,
   PathbuilderImportContract,
   PathbuilderImportResponse,
   RuleBreakingCount,
-  UncarriedField,
   UnmatchedGroup,
   UnmatchedName,
   UnmatchedReason,
 } from './character-import';
+
 export {
   type BoostChoices,
   type BoostPlacement,
@@ -51,14 +64,20 @@ export {
   placeFlaws,
   UnplacedBoost,
 } from './boost-placement';
+
+export { type ApparitionPicks, type ApparitionPlacement, placeApparitions } from './apparition-placement';
+
 export { placeSkills, SkillGap, type SkillPicks, type SkillPlacement, type SkillRanks } from './skill-placement';
+
 export {
   type LanguagePicks,
   type LanguagePlacement,
   type LanguagePlacementContent,
   placeLanguages,
 } from './language-placement';
+
 export { type FeatPicks, type FeatPlacement, type FeatPlacementContent, placeFeats } from './feat-placement';
+
 export {
   ARMOR_CLASS,
   Discrepancy,
@@ -77,8 +96,13 @@ export {
   RankDiscrepancy,
   TotalDiscrepancy,
 } from './discrepancy-report';
+
+export { DERIVED_TOTAL_STATISTICS } from './derived-totals';
+
 export { documentFocus, type FocusPlacement, placeFocus } from './focus-placement';
+
 export type { ImportedCaster, ImportedSpellRank } from './read-spells';
+
 export {
   placeSpells,
   SpellGap,
@@ -87,3 +111,5 @@ export {
   type SpellPlacement,
   type SpellPlacementContent,
 } from './spell-placement';
+
+export { loadSampleExport, SampleCharacter } from './samples';

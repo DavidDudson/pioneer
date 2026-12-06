@@ -12,9 +12,12 @@ export async function playerCorePack() {
     import('@pioneer/content/packs/player-core/background.json'),
     import('@pioneer/content/packs/player-core/class-feature.json'),
     import('@pioneer/content/packs/player-core/class.json'),
+    import('@pioneer/content/packs/player-core/companion-species.json'),
     import('@pioneer/content/packs/player-core/condition.json'),
     import('@pioneer/content/packs/player-core/consumable.json'),
+    import('@pioneer/content/packs/player-core/creature.json'),
     import('@pioneer/content/packs/player-core/effect.json'),
+    import('@pioneer/content/packs/player-core/environment.json'),
     import('@pioneer/content/packs/player-core/equipment.json'),
     import('@pioneer/content/packs/player-core/feat.json'),
     import('@pioneer/content/packs/player-core/heritage.json'),
@@ -69,6 +72,7 @@ export async function gmCorePack() {
     import('@pioneer/content/packs/gm-core/armor.json'),
     import('@pioneer/content/packs/gm-core/consumable.json'),
     import('@pioneer/content/packs/gm-core/effect.json'),
+    import('@pioneer/content/packs/gm-core/environment.json'),
     import('@pioneer/content/packs/gm-core/equipment.json'),
     import('@pioneer/content/packs/gm-core/rune.json'),
     import('@pioneer/content/packs/gm-core/shield.json'),
@@ -87,6 +91,7 @@ export async function howlOfTheWildPack() {
     import('@pioneer/content/packs/howl-of-the-wild/armor.json'),
     import('@pioneer/content/packs/howl-of-the-wild/class-feature.json'),
     import('@pioneer/content/packs/howl-of-the-wild/consumable.json'),
+    import('@pioneer/content/packs/howl-of-the-wild/creature.json'),
     import('@pioneer/content/packs/howl-of-the-wild/effect.json'),
     import('@pioneer/content/packs/howl-of-the-wild/equipment.json'),
     import('@pioneer/content/packs/howl-of-the-wild/feat.json'),
@@ -105,9 +110,11 @@ export async function warOfImmortalsPack() {
     import('@pioneer/content/packs/war-of-immortals/class-feature.json'),
     import('@pioneer/content/packs/war-of-immortals/class.json'),
     import('@pioneer/content/packs/war-of-immortals/consumable.json'),
+    import('@pioneer/content/packs/war-of-immortals/creature.json'),
     import('@pioneer/content/packs/war-of-immortals/effect.json'),
     import('@pioneer/content/packs/war-of-immortals/equipment.json'),
     import('@pioneer/content/packs/war-of-immortals/feat.json'),
+    import('@pioneer/content/packs/war-of-immortals/ritual.json'),
     import('@pioneer/content/packs/war-of-immortals/rune.json'),
     import('@pioneer/content/packs/war-of-immortals/spell.json'),
     import('@pioneer/content/packs/war-of-immortals/weapon.json'),
@@ -121,6 +128,7 @@ export async function mwangiExpansePack() {
     import('@pioneer/content/packs/mwangi-expanse/ancestry.json'),
     import('@pioneer/content/packs/mwangi-expanse/armor.json'),
     import('@pioneer/content/packs/mwangi-expanse/class-feature.json'),
+    import('@pioneer/content/packs/mwangi-expanse/creature.json'),
     import('@pioneer/content/packs/mwangi-expanse/effect.json'),
     import('@pioneer/content/packs/mwangi-expanse/equipment.json'),
     import('@pioneer/content/packs/mwangi-expanse/feat.json'),
@@ -157,6 +165,7 @@ export async function darkArchiveRemasteredPack() {
     import('@pioneer/content/packs/dark-archive-remastered/class-feature.json'),
     import('@pioneer/content/packs/dark-archive-remastered/class.json'),
     import('@pioneer/content/packs/dark-archive-remastered/consumable.json'),
+    import('@pioneer/content/packs/dark-archive-remastered/creature.json'),
     import('@pioneer/content/packs/dark-archive-remastered/effect.json'),
     import('@pioneer/content/packs/dark-archive-remastered/equipment.json'),
     import('@pioneer/content/packs/dark-archive-remastered/feat.json'),
@@ -167,9 +176,37 @@ export async function darkArchiveRemasteredPack() {
   ]);
 }
 
+export async function monsterCore2Pack() {
+  return pack(import('@pioneer/content/packs/monster-core-2/pack.json'), [
+    import('@pioneer/content/packs/monster-core-2/action.json'),
+    import('@pioneer/content/packs/monster-core-2/creature.json'),
+    import('@pioneer/content/packs/monster-core-2/effect.json'),
+    import('@pioneer/content/packs/monster-core-2/equipment.json'),
+    import('@pioneer/content/packs/monster-core-2/ritual.json'),
+  ]);
+}
+
+export async function npcCorePack() {
+  return pack(import('@pioneer/content/packs/npc-core/pack.json'), [
+    import('@pioneer/content/packs/npc-core/action.json'),
+    import('@pioneer/content/packs/npc-core/consumable.json'),
+    import('@pioneer/content/packs/npc-core/creature.json'),
+    import('@pioneer/content/packs/npc-core/effect.json'),
+    import('@pioneer/content/packs/npc-core/equipment.json'),
+    import('@pioneer/content/packs/npc-core/spell.json'),
+    import('@pioneer/content/packs/npc-core/weapon.json'),
+  ]);
+}
+
 export async function monsterCorePack() {
   return pack(import('@pioneer/content/packs/monster-core/pack.json'), [
+    import('@pioneer/content/packs/monster-core/action.json'),
+    import('@pioneer/content/packs/monster-core/consumable.json'),
     import('@pioneer/content/packs/monster-core/creature.json'),
+    import('@pioneer/content/packs/monster-core/effect.json'),
+    import('@pioneer/content/packs/monster-core/equipment.json'),
+    import('@pioneer/content/packs/monster-core/ritual.json'),
+    import('@pioneer/content/packs/monster-core/weapon.json'),
   ]);
 }
 
@@ -192,12 +229,17 @@ export async function secretsOfMagicPack() {
   return pack(import('@pioneer/content/packs/secrets-of-magic/pack.json'), [
     import('@pioneer/content/packs/secrets-of-magic/action.json'),
     import('@pioneer/content/packs/secrets-of-magic/archetype.json'),
+    import('@pioneer/content/packs/secrets-of-magic/armor.json'),
     import('@pioneer/content/packs/secrets-of-magic/background.json'),
     import('@pioneer/content/packs/secrets-of-magic/class-feature.json'),
+    import('@pioneer/content/packs/secrets-of-magic/class.json'),
     import('@pioneer/content/packs/secrets-of-magic/consumable.json'),
     import('@pioneer/content/packs/secrets-of-magic/effect.json'),
     import('@pioneer/content/packs/secrets-of-magic/equipment.json'),
     import('@pioneer/content/packs/secrets-of-magic/feat.json'),
+    import('@pioneer/content/packs/secrets-of-magic/ritual.json'),
+    import('@pioneer/content/packs/secrets-of-magic/rune.json'),
+    import('@pioneer/content/packs/secrets-of-magic/shield.json'),
     import('@pioneer/content/packs/secrets-of-magic/spell.json'),
     import('@pioneer/content/packs/secrets-of-magic/weapon.json'),
   ]);
@@ -212,6 +254,8 @@ export async function rageOfElementsPack() {
     import('@pioneer/content/packs/rage-of-elements/class-feature.json'),
     import('@pioneer/content/packs/rage-of-elements/class.json'),
     import('@pioneer/content/packs/rage-of-elements/consumable.json'),
+    import('@pioneer/content/packs/rage-of-elements/creature.json'),
+    import('@pioneer/content/packs/rage-of-elements/deity.json'),
     import('@pioneer/content/packs/rage-of-elements/effect.json'),
     import('@pioneer/content/packs/rage-of-elements/equipment.json'),
     import('@pioneer/content/packs/rage-of-elements/feat.json'),

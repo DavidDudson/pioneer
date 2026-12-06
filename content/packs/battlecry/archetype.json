@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 54,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=324"
       }
     ],
     "description": [
@@ -78,7 +80,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 82,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=332"
       }
     ],
     "description": [
@@ -137,7 +141,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 52,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=322"
       }
     ],
     "description": [
@@ -171,7 +177,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 56,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=325"
       }
     ],
     "description": [
@@ -239,7 +247,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 58,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=326"
       }
     ],
     "description": [
@@ -298,7 +308,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=323"
       }
     ],
     "description": [
@@ -332,7 +344,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=327"
       }
     ],
     "description": [
@@ -374,7 +388,13 @@
       "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.6bVnGg5GyWZgYZst"
     },
     "data": {
-      "dedication": "55f3cb25-7cc9-5959-a880-8a178913ae32"
+      "dedication": "55f3cb25-7cc9-5959-a880-8a178913ae32",
+      "additionalFeats": [
+        {
+          "feat": "38168c6c-4aea-5f19-9a2c-47326c7c03c8",
+          "level": 4
+        }
+      ]
     }
   },
   {
@@ -388,7 +408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 62,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=328"
       }
     ],
     "description": [
@@ -447,7 +469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "battlecry"
+        "book": "battlecry",
+        "page": 66,
+        "aon": "https://2e.aonprd.com/Archetypes.aspx?ID=330"
       }
     ],
     "description": [

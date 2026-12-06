@@ -1,8 +1,11 @@
 import type {
   CampaignInviteService,
+  CampaignItemApprovalService,
+  CampaignItemTransferService,
+  CampaignKeyItemService,
   CampaignPackService,
   CampaignPartyService,
-  CampaignItemApprovalService,
+  CampaignPartyStashService,
   CampaignRuleLimitService,
   CampaignService,
   CampaignVariantService,
@@ -12,18 +15,39 @@ import { ContractRouter } from '@pioneer/shared/server';
 import type { RequestAuthenticator } from '@pioneer/shared/server';
 
 import { campaignItemApprovalRoutes } from './campaign-item-approval-routes';
+import { campaignItemTransferRoutes } from './campaign-item-transfer-routes';
+import { campaignKeyItemRoutes } from './campaign-key-item-routes';
+import { campaignPartyStashRoutes } from './campaign-party-stash-routes';
 import { campaignRuleLimitRoutes } from './campaign-rule-limit-routes';
 import { campaignVariantRoutes } from './campaign-variant-routes';
 
+/** The services behind the routes for the items a campaign's characters hold, offer and are given. */
+interface ItemServices {
+  readonly itemApprovals: CampaignItemApprovalService;
+  readonly keyItems: CampaignKeyItemService;
+  readonly itemTransfers: CampaignItemTransferService;
+  readonly partyStash: CampaignPartyStashService;
+}
+
 /** The application services the campaign routes call. */
-export interface CampaignServices {
+export interface CampaignServices extends ItemServices {
   readonly campaigns: CampaignService;
   readonly invites: CampaignInviteService;
   readonly party: CampaignPartyService;
   readonly packs: CampaignPackService;
   readonly variants: CampaignVariantService;
   readonly ruleLimits: CampaignRuleLimitService;
-  readonly itemApprovals: CampaignItemApprovalService;
+}
+
+/** The routes for approving rule-breaking items, key items, item transfers and the party stash. */
+function campaignItemRoutes(
+  { itemApprovals, keyItems, itemTransfers, partyStash }: ItemServices,
+  auth: RequestAuthenticator,
+): ContractRouter['app'] {
+  return campaignItemApprovalRoutes(itemApprovals, auth)
+    .use(campaignKeyItemRoutes(keyItems, auth))
+    .use(campaignItemTransferRoutes(itemTransfers, auth))
+    .use(campaignPartyStashRoutes(partyStash, auth));
 }
 
 /**
@@ -31,11 +55,11 @@ export interface CampaignServices {
  * signed-in user (401 otherwise); which campaigns that user may see is the services' policy.
  */
 export function campaignRoutes(
-  { campaigns: service, invites, party, packs, variants, ruleLimits, itemApprovals }: CampaignServices,
+  { campaigns: service, invites, party, packs, variants, ruleLimits, ...items }: CampaignServices,
   auth: RequestAuthenticator,
 ): ContractRouter['app'] {
   return new ContractRouter('campaign-routes')
-    .handleSignedIn(CampaignContract.list, auth, async ({ actor }) => [...(await service.list(actor))])
+    .handleSignedIn(CampaignContract.list, auth, async ({ actor, query }) => service.list(actor, query))
     .handleSignedIn(CampaignContract.archived, auth, async ({ actor }) => [...(await service.listArchived(actor))])
     .handleSignedIn(CampaignContract.join, auth, async ({ actor, body }) => invites.join(actor, body.token))
     .handleSignedIn(CampaignContract.get, auth, async ({ actor, params }) => service.get(actor, params.id))
@@ -51,6 +75,7 @@ export function campaignRoutes(
     )
     .handleSignedIn(CampaignContract.leave, auth, async ({ actor, params }) => {
       await service.leave(actor, params.id);
+
       return {};
     })
     .handleSignedIn(CampaignContract.party, auth, async ({ actor, params }) => party.party(actor, params.id))
@@ -76,5 +101,5 @@ export function campaignRoutes(
     )
     .app.use(campaignVariantRoutes(variants, auth))
     .use(campaignRuleLimitRoutes(ruleLimits, auth))
-    .use(campaignItemApprovalRoutes(itemApprovals, auth));
+    .use(campaignItemRoutes(items, auth));
 }

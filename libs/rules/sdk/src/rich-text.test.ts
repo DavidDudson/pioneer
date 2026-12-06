@@ -6,28 +6,40 @@ import type * as z from 'zod';
 
 import { contentId, EntrySlug, PackId } from './content-id';
 import { DamageFormula, SpellDamageFormula } from './damage-formula';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { RICH_TEXT_CONTAINERS_MAX, RICH_TEXT_DEPTH_MAX, RichText } from './rich-text';
 
-function issues(schema: z.ZodType, value: unknown): readonly FieldIssue[] {
+function issues(schema: z.ZodType, value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = schema.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
 const offGuard = contentId(PackId.parse('player-core'), EntrySlug.parse('condition:off-guard'));
 
-const paragraph = (text: string): unknown => ({ type: 'paragraph', content: [{ type: 'text', text }] });
+/** A block node as JSON. */
+interface Block {
+  readonly type: string;
+  readonly content?: ReadonlyArray<unknown>;
+  readonly ordered?: boolean;
+  readonly items?: ReadonlyArray<ReadonlyArray<Block>>;
+}
+
+const paragraph = (text: string): Block => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 
 /** A list holding a list holding ... `depth` lists deep. */
-function nestedList(depth: number): unknown {
-  let block = paragraph('Innermost');
+function nestedList(depth: number): Block {
+  let block: Block = paragraph('Innermost');
+
   for (let level = 0; level < depth; level += 1) {
     block = { type: 'list', ordered: false, items: [[block]] };
   }
+
   return block;
 }
 
-const nestedLists = (depth: number): unknown => [nestedList(depth)];
+const nestedLists = (depth: number): ReadonlyArray<Block> => [nestedList(depth)];
 
 describe('RichText', () => {
   test('accepts every block and inline node', () => {
@@ -72,6 +84,7 @@ describe('RichText', () => {
         rows: [[[{ type: 'text', text: '4th' }], []]],
       },
     ];
+
     expect(RichText.safeParse(document).success).toBe(true);
   });
 
@@ -113,6 +126,7 @@ describe('RichText', () => {
     // The document array is one container and each paragraph three; rules (one each) make up the rest exactly.
     const paragraphs = Math.floor((RICH_TEXT_CONTAINERS_MAX - 1) / 3);
     const rules = RICH_TEXT_CONTAINERS_MAX - 1 - paragraphs * 3;
+
     const atLimit = [
       ...Array.from({ length: paragraphs }, () => paragraph('Again.')),
       ...Array.from({ length: rules }, () => ({ type: 'rule' })),
@@ -154,7 +168,7 @@ describe('DamageFormula', () => {
   });
 });
 
-const inline = (node: unknown): unknown => [{ type: 'paragraph', content: [node] }];
+const inline = (node: JsonValue): ReadonlyArray<Block> => [{ type: 'paragraph', content: [node] }];
 
 describe('RichText inline rules', () => {
   test('only a saving throw can be basic', () => {

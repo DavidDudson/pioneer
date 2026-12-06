@@ -1,6 +1,10 @@
 {
   "shell": {
     "brand": "Pioneer",
+    "badge": "Pre-Alpha",
+    "sections": {
+      "label": "Sections"
+    },
     "nav": {
       "characters": "Characters",
       "content": "Content",
@@ -19,12 +23,17 @@
     "appearance": {
       "theme": "Theme",
       "themes": {
-        "frontier": "Frontier",
-        "tavern": "Tavern"
+        "dynamic": "Dynamic"
       },
-      "darkMode": "Dark mode"
+      "darkMode": "Dark mode",
+      "modes": {
+        "system": "System",
+        "dark": "Dark",
+        "light": "Light"
+      }
     },
     "account": {
+      "menu": "Account menu",
       "signIn": "Sign in",
       "settings": "Settings",
       "signOut": "Sign out",
@@ -37,16 +46,19 @@
     "search": {
       "label": "Search the content",
       "placeholder": "Search content (press /)",
+      "level": "Level {{level}}",
       "kind": {
         "action": "Action",
         "armor": "Armor",
         "consumable": "Consumable",
+        "creature": "Creature",
         "equipment": "Equipment",
         "feat": "Feat",
         "kit": "Kit",
         "rune": "Rune",
         "shield": "Shield",
         "spell": "Spell",
+        "statistic": "Statistic",
         "treasure": "Treasure",
         "weapon": "Weapon"
       }

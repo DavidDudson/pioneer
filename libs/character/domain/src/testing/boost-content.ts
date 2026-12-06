@@ -1,4 +1,4 @@
-import { contentId, ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import type { AncestryBoosts, Boost, BoostContent } from '../attribute-boosts';
 
@@ -14,10 +14,12 @@ const ANCESTRIES = new Map<ContentId, AncestryBoosts>([
   [boostFixtureId('ancestry:dwarf'), { boosts: [['con'], ['wis'], ALL], flaws: ['cha'] }],
   [boostFixtureId('ancestry:human'), { boosts: [ALL, ALL], flaws: [] }],
 ]);
+
 /** A farmhand: Constitution or Wisdom, then a free boost. */
-const BACKGROUNDS = new Map<ContentId, readonly Boost[]>([
+const BACKGROUNDS = new Map<ContentId, ReadonlyArray<Boost>>([
   [boostFixtureId('background:farmhand'), [['con', 'wis'], ALL]],
 ]);
+
 /** A fighter keys off Strength or Dexterity; a wizard off Intelligence alone. */
 const CLASSES = new Map<ContentId, Boost>([
   [boostFixtureId('class:fighter'), ['str', 'dex']],
@@ -30,5 +32,7 @@ export const BOOST_FIXTURES: BoostContent = {
   background: (id) => BACKGROUNDS.get(id),
   keyAttribute: (id) => CLASSES.get(id),
   secondClass: false,
+  gradual: false,
+  apex: false,
   keyAttributeOptions: () => [],
 };

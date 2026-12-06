@@ -1,6 +1,7 @@
-import type { Type } from '@angular/core';
+import type { OutputRefSubscription, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
+import type { ComponentInputs } from '@pioneer/frontier';
 import { vi } from 'vitest';
 
 import { provideRulesUiI18nTesting } from './provide-rich-text-testing';
@@ -11,8 +12,8 @@ const ROW_PX = 44;
 /** What each origin picker has in common to drive. */
 export interface PickerUnderTest {
   readonly value: () => string | undefined;
-  readonly committed: { subscribe: (next: () => void) => unknown };
-  readonly cancelled: { subscribe: (next: () => void) => unknown };
+  readonly committed: { subscribe: (next: () => void) => OutputRefSubscription };
+  readonly cancelled: { subscribe: (next: () => void) => OutputRefSubscription };
 }
 
 export interface Rendered<TPicker> {
@@ -46,70 +47,82 @@ function counting(picker: PickerUnderTest): Pick<Rendered<unknown>, 'commits' | 
   picker.cancelled.subscribe(() => {
     cancels += 1;
   });
+
   return { commits: (): number => commits, cancels: (): number => cancels };
 }
 
 /** Renders `picker` with `inputs` and counts what it commits and cancels. */
 export async function render<TPicker extends PickerUnderTest>(
   picker: Type<TPicker>,
-  inputs: Readonly<Record<string, unknown>>,
+  inputs: ComponentInputs<TPicker>,
 ): Promise<Rendered<TPicker>> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture = TestBed.createComponent(picker);
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   fixture.componentRef.setInput('ariaLabel', 'Origin');
   const { commits, cancels } = counting(fixture.componentInstance);
   await settle(fixture);
   const host: unknown = fixture.nativeElement;
+
   if (!(host instanceof HTMLElement)) {
-    throw new Error('Expected a rendered picker');
+    throw new TypeError('Expected a rendered picker');
   }
+
   return { fixture, host, commits, cancels };
 }
 
-export function textOf(element: Element): string {
+function textOf(element: Element): string {
   return element.textContent.replaceAll(/\s+/gu, ' ').trim();
 }
 
-export function headers(host: HTMLElement): string[] {
+export function headers(host: HTMLElement): Array<string> {
   return [...host.querySelectorAll('[role="columnheader"]')].map((cell) => textOf(cell));
 }
 
 /** The first cell of each rendered row: a name, and why it can't be picked when it can't. */
-export function nameCells(host: HTMLElement): HTMLElement[] {
+export function nameCells(host: HTMLElement): Array<HTMLElement> {
   return [...host.querySelectorAll<HTMLElement>('fr-picker-row')].flatMap((row) => {
     const cell = row.querySelector<HTMLElement>('[role="gridcell"]');
+
     return cell === null ? [] : [cell];
   });
 }
 
 export function nameCellAt(host: HTMLElement, index: number): HTMLElement {
   const cell = nameCells(host).at(index);
+
   if (cell === undefined) {
     throw new Error(`Expected cell ${index}`);
   }
+
   return cell;
 }
 
 export function rowText(host: HTMLElement, index: number): string {
   const row = [...host.querySelectorAll('fr-picker-row')].at(index);
+
   if (row === undefined) {
     throw new Error(`Expected row ${index}`);
   }
+
   return textOf(row);
 }
 
-export function rowLabels(host: HTMLElement): string[] {
+export function rowLabels(host: HTMLElement): Array<string> {
   return nameCells(host).map((cell) => cell.textContent.trim());
 }
 
 function searchBox(host: HTMLElement): HTMLInputElement {
   const input = host.querySelector('input');
+
   if (input === null) {
     throw new Error('Expected the table to be open');
   }
+
   return input;
 }
 
@@ -128,8 +141,10 @@ export function search(rendered: Rendered<unknown>, text: string): void {
 /** The sort button in the header at `index`. */
 export function sortButton(host: HTMLElement, index: number): HTMLElement {
   const button = [...host.querySelectorAll<HTMLElement>('[role="columnheader"]')].at(index)?.querySelector('button');
+
   if (button === null || button === undefined) {
     throw new Error(`Expected a sort button in header ${index}`);
   }
+
   return button;
 }

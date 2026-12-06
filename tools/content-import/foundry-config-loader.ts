@@ -16,18 +16,24 @@ const SYSTEM_ID = 'pf2e';
 
 type Table = Readonly<Record<string, unknown>>;
 
-function pick(table: Table, keys: readonly string[]): Table {
-  return Object.fromEntries(keys.filter((key) => Object.hasOwn(table, key)).map((key) => [key, table[key]]));
+function pick(table: Table, keys: ReadonlyArray<string>): Table {
+  return Object.fromEntries(
+    keys
+      .values()
+      .filter((key) => Object.hasOwn(table, key))
+      .map((key) => [key, table[key]]),
+  );
 }
 
-function omit(table: Table, keys: readonly string[]): Table {
+function omit(table: Table, keys: ReadonlyArray<string>): Table {
   const omitted = new Set(keys);
+
   return Object.fromEntries(Object.entries(table).filter(([key]) => !omitted.has(key)));
 }
 
 const REMEDA = {
-  keys: (table: Table): string[] => Object.keys(table),
-  values: (table: Table): unknown[] => Object.values(table),
+  keys: (table: Table): Array<string> => Object.keys(table),
+  values: (table: Table): Array<unknown> => Object.values(table),
   pick,
   omit,
 };
@@ -38,6 +44,7 @@ function registerShims(): void {
   if (registered) {
     return;
   }
+
   registered = true;
   Object.assign(globalThis, { SYSTEM_ID });
   Bun.plugin({
@@ -54,9 +61,11 @@ async function writeModules(files: ReadonlyMap<string, string>, directory: strin
   await Promise.all(
     Object.values(CONFIG_MODULES).map(async (module) => {
       const text = byPath.get(module);
+
       if (text === undefined) {
         throw new Error(`The archive has no ${module}`);
       }
+
       await mkdir(path.dirname(path.join(directory, module)), { recursive: true });
       await Bun.write(path.join(directory, module), text);
     }),
@@ -66,12 +75,16 @@ async function writeModules(files: ReadonlyMap<string, string>, directory: strin
 export async function loadFoundryConfig(files: ReadonlyMap<string, string>, directory: string): Promise<FoundryConfig> {
   await writeModules(files, directory);
   registerShims();
+
   const entries = await Promise.all(
     Object.entries(CONFIG_MODULES).map(async ([name, module]) => {
       const exports: unknown = await import(path.join(directory, module));
+
       return [name, exports] as const;
     }),
   );
+
   const modules: Partial<Record<ConfigModule, unknown>> = Object.fromEntries(entries);
+
   return foundryConfig({ traits: modules.traits, creature: modules.creature, damage: modules.damage });
 }

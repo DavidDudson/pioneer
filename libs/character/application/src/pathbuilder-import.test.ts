@@ -16,12 +16,12 @@ import {
   ImportKind,
   Occurrences,
   PathbuilderName,
-  UncarriedField,
+  RuleBreakingCount,
   UnmatchedReason,
 } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, UnmatchedName } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { Attribute, ChoiceValue, ContentKind, Level } from '@pioneer/rules/sdk';
+import { Attribute, ChoiceValue, ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
 import type { ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, SortDirection, UserId, ValidationError } from '@pioneer/shared/kernel';
@@ -40,6 +40,7 @@ const clock = fixedClock('2026-10-07T10:00:00Z');
 /** Briar Rose's goloma animist, everything her export names loaded: a free ancestry boost and no ancestry flaw. */
 function briarContent(): ContentSource {
   const all = Object.values(Attribute);
+
   return fixedContent(
     new ContentPackBuilder()
       .withId('howl-of-the-wild')
@@ -52,8 +53,13 @@ function briarContent(): ContentSource {
 }
 
 /** The heritage names an import left behind, if any. */
-function unmatchedHeritage(report: CharacterImportReport): readonly UnmatchedName[] | undefined {
+function unmatchedHeritage(report: CharacterImportReport): ReadonlyArray<UnmatchedName> | undefined {
   return report.unmatched.find((group) => group.kind === ImportKind.Heritage)?.names;
+}
+
+/** The kinds an import left names unmatched for. */
+function unmatchedKinds(report: CharacterImportReport): ReadonlyArray<ImportKind> {
+  return report.unmatched.map((group) => group.kind);
 }
 
 /** The service that imports into `repository` over `content`, enabling variant rules in `variants`. */
@@ -117,16 +123,14 @@ describe('PathbuilderImportService.importPathbuilder', () => {
     expect(character.level).toBe(CharacterLevel.parse(12));
   });
 
-  test('reports unmatched names by kind and what the character cannot hold yet', async () => {
+  test('reports unmatched names by kind', async () => {
     const { character, report } = await service.importPathbuilder(amiri, mordredExport);
     expect(report.unmatched.map((group) => group.kind)).not.toContain(ImportKind.Ancestry);
     expect(unmatchedHeritage(report)).toStrictEqual([
       { name: changeling, occurrences: Occurrences.parse(1), reason: UnmatchedReason.Unmatched },
     ]);
     expect(Object.keys(character.document.build.choices)).not.toContain(HERITAGE_SLOT);
-    expect(report.notCarried).toContain(UncarriedField.ClassFeature);
     expect(report.skillGaps.map((gap) => gap.name)).toContain(PathbuilderName.parse('Hag'));
-    expect(report.notCarried).not.toContain(UncarriedField.Deity);
   });
 
   test('a loaded heritage the ancestry offers fills the slot: one of its own or a versatile one', async () => {
@@ -134,7 +138,9 @@ describe('PathbuilderImportService.importPathbuilder', () => {
       .withId('player-core')
       .withAncestry('human')
       .withHeritage('changeling', 'human');
+
     const versatile = new ContentPackBuilder().withId('player-core').withAncestry('human').withHeritage('changeling');
+
     for (const pack of [own, versatile]) {
       const heritages = importerOver(fixedContent(pack.build()), repository);
       // oxlint-disable-next-line no-await-in-loop -- two cases, one after the other
@@ -145,19 +151,21 @@ describe('PathbuilderImportService.importPathbuilder', () => {
     }
   });
 
-  test('a loaded heritage of another ancestry is reported as not offered, and not written', async () => {
-    const pack = new ContentPackBuilder()
+  test('a loaded heritage of another ancestry is kept as a rule break, and not written to its slot', async () => {
+    const builder = new ContentPackBuilder()
       .withId('player-core')
       .withAncestry('human')
       .withAncestry('elf')
-      .withHeritage('changeling', 'elf')
-      .build();
-    const elsewhere = importerOver(fixedContent(pack), repository);
+      .withHeritage('changeling', 'elf');
+
+    const elsewhere = importerOver(fixedContent(builder.build()), repository);
     const { character, report } = await elsewhere.importPathbuilder(amiri, mordredExport);
     expect(Object.keys(character.document.build.choices)).not.toContain(HERITAGE_SLOT);
-    expect(unmatchedHeritage(report)).toStrictEqual([
-      { name: changeling, occurrences: Occurrences.parse(1), reason: UnmatchedReason.NotOffered },
-    ]);
+    expect(unmatchedHeritage(report)).toBeUndefined();
+    expect(character.document.build.unplacedHeritage).toBe(
+      ContentId.parse(builder.idOf(ContentKind.Heritage, 'changeling')),
+    );
+    expect(report.ruleBreakingPicks).toBe(RuleBreakingCount.parse(1));
     expect(repository.audits).toStrictEqual([{ actor: amiri, command: CharacterCommand.ImportPathbuilder }]);
   });
 
@@ -179,9 +187,37 @@ describe('PathbuilderImportService.importPathbuilder', () => {
     expect(repository.audits).toStrictEqual([{ actor: amiri, command: CharacterCommand.ImportPathbuilder }]);
   });
 
+  test('keeps the matched class features and deity on the character, and a spell no slot took, flagged', async () => {
+    const builder = new ContentPackBuilder()
+      .withId('howl-of-the-wild')
+      .withAncestry('goloma', { boosts: [Object.values(Attribute)] })
+      .withClass('animist', ['wis'])
+      .withClassFeature('apparition-attunement')
+      .withDeity('sarenrae')
+      .withSpell('stabilize', { rank: 1, traditions: ['divine'] });
+
+    const withDeity = { ...briarRoseExport, build: { ...briarRoseExport.build, deity: 'Sarenrae' } };
+
+    const { character, report } = await importerOver(fixedContent(builder.build()), repository).importPathbuilder(
+      amiri,
+      withDeity,
+    );
+
+    const { build } = character.document;
+    expect(build.classFeatures).toStrictEqual([
+      ContentId.parse(builder.idOf(ContentKind.ClassFeature, 'apparition-attunement')),
+    ]);
+    expect(build.deity).toBe(ContentId.parse(builder.idOf(ContentKind.Deity, 'sarenrae')));
+    expect(build.unplacedSpells).toStrictEqual([ContentId.parse(builder.idOf(ContentKind.Spell, 'stabilize'))]);
+    expect(report.ruleBreakingPicks).toBe(RuleBreakingCount.parse(1));
+    expect(unmatchedKinds(report)).not.toContain(ImportKind.Deity);
+    expect(report.spellGaps.map((gap) => gap.name)).toContain(PathbuilderName.parse('Stabilize'));
+  });
+
   test('writes the voluntary flaws as picks; the modifiers they lower come out as Pathbuilder scored them', async () => {
     const { build } = briarRoseExport;
     const { abilities } = build;
+
     const flawed = {
       ...briarRoseExport,
       build: {
@@ -194,6 +230,7 @@ describe('PathbuilderImportService.importPathbuilder', () => {
         },
       },
     };
+
     const briar = importerOver(briarContent(), repository);
     const { character, report } = await briar.importPathbuilder(amiri, flawed);
     expect<Readonly<Record<string, string>>>(character.document.build.choices).toMatchObject({
@@ -206,6 +243,8 @@ describe('PathbuilderImportService.importPathbuilder', () => {
   test('an ancestry that is not loaded is refused by name and nothing is saved', async () => {
     const error = await rejection(service.importPathbuilder(amiri, briarRoseExport));
     expect(error).toBeInstanceOf(ValidationError);
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as ValidationError).issues).toStrictEqual([
       {
         path: ['build', 'ancestry'],
@@ -227,6 +266,8 @@ describe('PathbuilderImportService.importPathbuilder', () => {
   ])('%s is refused and nothing is saved', async (_label, raw, key) => {
     const error = await rejection(service.importPathbuilder(amiri, raw));
     expect(error).toBeInstanceOf(ValidationError);
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as ValidationError).issues[0]).toStrictEqual({ path: [], message: { key } });
     expect(repository.audits).toStrictEqual([]);
   });

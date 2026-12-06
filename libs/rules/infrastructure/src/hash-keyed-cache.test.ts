@@ -7,7 +7,7 @@ import { HashKeyedCache } from './hash-keyed-cache';
 
 const CORE = PackId.parse('core-rules');
 
-function hashes(hash: string): readonly StoredPackHash[] {
+function hashes(hash: string): ReadonlyArray<StoredPackHash> {
   return [{ pack: CORE, hash }];
 }
 
@@ -20,10 +20,12 @@ interface Counter {
 /** A build that counts its calls and answers with the call number. */
 function counter(): Counter {
   let calls = 0;
+
   return {
     calls: (): number => calls,
     build: async (): Promise<number> => {
       calls += 1;
+
       return calls;
     },
   };
@@ -66,10 +68,11 @@ describe('HashKeyedCache', () => {
   test('a failed build is dropped, so the next ask tries again', async () => {
     const cache = new HashKeyedCache<number>();
 
-    const failed = await cache.current(hashes('a'), failing).then(
-      () => 'served',
-      () => 'refused',
-    );
+    const failed = await cache
+      .current(hashes('a'), failing)
+      .then(() => 'served')
+      .catch(() => 'refused');
+
     const recovered = await cache.current(hashes('a'), async () => 7);
 
     expect([failed, recovered]).toStrictEqual(['refused', 7]);

@@ -2,7 +2,7 @@
 <fr-stack gap="sm">
   <fr-heading [level]="3">{{ kindKeys.heading | transloco }}</fr-heading>
   @for (entry of entries(); track entry.adjustment.type) {
-    @let target = labels[entry.adjustment.type] | transloco;
+    @let target = entry.key === undefined ? entry.words : (entry.key | transloco);
     <fr-stack direction="horizontal" justify="between" align="center" gap="sm">
       <fr-text>{{ 'play.dice.adjustmentEntry' | transloco: { target, value: entry.value } }}</fr-text>
       <fr-button
@@ -13,20 +13,31 @@
       >
     </fr-stack>
   } @empty {
-    <fr-empty-state [title]="'play.dice.none' | transloco" />
+    <fr-empty-state
+      ><fr-empty-state-title>{{ 'play.dice.none' | transloco }}</fr-empty-state-title></fr-empty-state
+    >
   }
   <fr-stack direction="horizontal" align="end" gap="sm" wrap>
     <fr-field>
       <fr-label>{{ 'play.dice.adjustmentType' | transloco }}</fr-label>
-      <fr-select [options]="options.targets()" [(value)]="choice" />
+      <fr-picker
+        [rows]="shown()"
+        [columns]="columns"
+        [rowValue]="rowValue"
+        [rowLabel]="rowLabel"
+        [(value)]="choice"
+        (searched)="query.set($event)"
+        (sorted)="sorting.set($event)"
+      />
     </fr-field>
-    <fr-field [invalid]="valueInvalid()">
+    <fr-field>
       <fr-label>{{ 'play.dice.adjustmentValue' | transloco }}</fr-label>
       <fr-number-input
         [min]="valueMin"
         [max]="valueMax"
-        [(value)]="value"
+        [value]="value()"
         [(complete)]="valueComplete"
+        (entered)="value.set($event)"
         (committed)="add()"
       />
       @if (valueInvalid()) {

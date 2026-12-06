@@ -16,6 +16,29 @@ import {
   SHIELD_RAISED,
 } from './testing/kind-fixtures';
 
+describe('translateKindData: familiar abilities', () => {
+  test('a familiar-category action is a familiar ability', () => {
+    expect(dataOf([action({ actions: { value: 1 }, category: 'familiar' }, 'Tough')], 'tough')).toMatchObject({
+      category: 'familiar',
+      familiarAbility: { type: 'familiar' },
+    });
+  });
+
+  test('one on the curated master list is a master ability', () => {
+    expect(
+      dataOf([action({ actions: { value: 1 }, category: 'familiar' }, 'Familiar Focus')], 'familiar-focus'),
+    ).toMatchObject({
+      familiarAbility: { type: 'master' },
+    });
+  });
+
+  test('an action of another category is neither', () => {
+    expect(
+      dataOf([action({ actions: { value: 1 }, category: 'offensive' }, 'Familiar Focus')], 'familiar-focus'),
+    ).not.toHaveProperty('familiarAbility');
+  });
+});
+
 describe('translateKindData: action values', () => {
   test.each([
     ['action', 1, ActionCost.One],
@@ -25,6 +48,7 @@ describe('translateKindData: action values', () => {
     ['free', FOUNDRY_NULL, ActionCost.Free],
   ])('%s %p costs %s', (type, count, cost) => {
     const trigger = { value: '<p><strong>Trigger</strong> Something happens.</p>' };
+
     const data = dataOf(
       [action({ actionType: { value: type }, actions: { value: count }, description: trigger })],
       'test-action',
@@ -134,6 +158,7 @@ describe('translateKindData: action values', () => {
     const description = {
       value: '<p><strong>Trigger</strong> An @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] foe moves.</p>',
     };
+
     const documents = [action({ actionType: { value: 'reaction' }, description }), OFF_GUARD];
 
     expect(dataOf(documents, 'test-action')).toEqual({

@@ -12,16 +12,18 @@ interface Rendered {
   readonly host: HTMLElement;
 }
 
-async function render(offers: readonly ShopOffer[] | undefined): Promise<Rendered> {
+async function render(offers: ReadonlyArray<ShopOffer> | undefined): Promise<Rendered> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture = TestBed.createComponent(ShopOffersView);
   fixture.componentRef.setInput('offers', offers);
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return { fixture, host: fixture.nativeElement as HTMLElement };
 }
 
 /** Each row's texts: its name, its badge if any, then its level and price. */
-const rows = (host: HTMLElement): string[][] =>
+const rows = (host: HTMLElement): Array<Array<string>> =>
   [...host.querySelectorAll('fr-list-item')].map((item) =>
     [...item.querySelectorAll('fr-text, fr-badge')].map((text) => text.textContent.trim()),
   );

@@ -1,34 +1,75 @@
-import { ChoiceValue, ContentId, Level, PackId, RichText, SlotKey, uniqueItems } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentId, Level, PackId, RichText, SlotKey, Slug, uniqueItems } from '@pioneer/rules/sdk';
 import { UserId } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { CURRENT_SCHEMA_VERSION, StoredCharacterDocument, upgradeDocument } from './character-document-upgrades';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
+import { CharacterPortrait } from './character-portrait';
+import { CUSTOM_EFFECTS_MAX, CustomEffectSchema } from './custom-effect-schema';
+import { CUSTOM_LANGUAGES_MAX, LanguageName } from './custom-language';
+import { LoreName } from './custom-lore';
 import { EMPTY_INVENTORY, InventorySchema } from './inventory';
+import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
+import { RetrainingProject } from './retraining-fields';
 
-/**
- * Nothing yet. Boons and conditions (#39) and overrides (#34) widen these, each with a new schema version.
- */
-const None = z.tuple([]);
+/** The most permanent boons a build lists. */
+export const BOONS_MAX = 100;
 
 /** The most uncommon and rare spells a build lists access to. */
 export const SPELL_ACCESS_MAX = 500;
+
+/** The most imported feats a build keeps with no slot to hold them. */
+export const UNPLACED_FEATS_MAX = 100;
+
+/** The most imported languages a build keeps with no slot to hold them. */
+export const UNPLACED_LANGUAGES_MAX = 100;
+
+/** The most rituals a build lists as known. */
+export const RITUALS_MAX = 200;
+
+/** The most class features a build lists as carried over from an import. */
+export const CLASS_FEATURES_MAX = 500;
+
+/** The most imported spells a build keeps with no slot to hold them. */
+export const UNPLACED_SPELLS_MAX = 500;
 
 /** A repertoire slot swapped at `level`. */
 const RepertoireSwapRecord = z.strictObject({ level: Level, slot: SlotKey });
 
 /**
  * Everything the player picked. Selections are kept for slots the character doesn't have (character-model.md).
- * `spellAccess` lists the uncommon and rare spells the character may prepare, each once (#478).
+ * `spellAccess` lists the uncommon and rare spells the character may prepare, each once (#478). `unplacedFeats` lists
+ * the feats an import found that no slot offers, each once: kept so the character carries them, flagged as breaking
+ * a rule until a pick of one in a slot, or the player, takes it off the list. `unplacedHeritage` and `unplacedLanguages`
+ * keep, the same way, the heritage the ancestry does not offer and the languages no slot has room for. `rituals`
+ * lists the rituals the character knows, each once (#1556 feat(interop): carry Pathbuilder rituals onto the character).
  */
 export const BuildSchema = z.strictObject({
   choices: z.record(SlotKey, ChoiceValue).default({}),
   spellAccess: z.array(ContentId).max(SPELL_ACCESS_MAX).readonly().check(uniqueItems).default([]),
+  unplacedFeats: z.array(ContentId).max(UNPLACED_FEATS_MAX).readonly().check(uniqueItems).default([]),
+  unplacedHeritage: ContentId.optional(),
+  unplacedLanguages: z.array(ContentId).max(UNPLACED_LANGUAGES_MAX).readonly().check(uniqueItems).default([]),
+  /** The languages an import named that no loaded content defines, kept by name (#1595). */
+  customLanguages: z.array(LanguageName).max(CUSTOM_LANGUAGES_MAX).readonly().check(uniqueItems).default([]),
+  rituals: z.array(ContentId).max(RITUALS_MAX).readonly().check(uniqueItems).default([]),
+  /** The class features an import matched, each once, kept beside the ones the class grants (#1593). */
+  classFeatures: z.array(ContentId).max(CLASS_FEATURES_MAX).readonly().check(uniqueItems).default([]),
+  /** The deity an import named that matched loaded content (#1593). */
+  deity: ContentId.optional(),
+  /** The imported spells no slot took, kept and flagged as breaking a rule until a slot pick is one or the player dismisses it (#1593). */
+  unplacedSpells: z.array(ContentId).max(UNPLACED_SPELLS_MAX).readonly().check(uniqueItems).default([]),
+  /** The custom Lores the player named, by topic: `lore:sailing` picks read their name here (#572). */
+  lores: z.record(Slug, LoreName).default({}),
   /** The repertoire slot swapped at each level, one a level-up (#594). */
   repertoireSwaps: z.array(RepertoireSwapRecord).readonly().default([]),
-  boons: None.default([]),
+  /** The one retraining under way: the pick in a slot, and the one it becomes once the days are worked. */
+  retraining: RetrainingProject.optional(),
+  /** The permanent boons (`effect` entries) the character carries; their rules are in play for good (#1619). */
+  boons: z.array(ContentId).max(BOONS_MAX).readonly().default([]),
 });
+
 export type Build = z.infer<typeof BuildSchema>;
 
 /**
@@ -43,17 +84,35 @@ export const CharacterDocumentSchema = z.strictObject({
   level: CharacterLevel,
   /** Content the character draws on; campaign packs take precedence. */
   packs: z.array(PackId).readonly().default([]),
-  build: BuildSchema.default({ choices: {}, spellAccess: [], repertoireSwaps: [], boons: [] }),
+  build: BuildSchema.default({
+    choices: {},
+    spellAccess: [],
+    unplacedFeats: [],
+    unplacedLanguages: [],
+    customLanguages: [],
+    rituals: [],
+    classFeatures: [],
+    unplacedSpells: [],
+    lores: {},
+    repertoireSwaps: [],
+    boons: [],
+  }),
   inventory: InventorySchema.default(EMPTY_INVENTORY),
   /** Stored apart, in `character_play` (ADR-0022); a build save never writes it. */
   play: PlayStateSchema.default(FRESH_PLAY),
-  overrides: None.default([]),
+  /** What was set by hand on a statistic, removed ones kept (#1127); only the active ones compile to rule elements. */
+  overrides: z.array(OverrideSchema).max(OVERRIDES_MAX).readonly().default([]),
+  /** Named bundles of adjust lines the owner switches on and off, removed ones kept (#1132); only the switched-on ones compile. */
+  customEffects: z.array(CustomEffectSchema).max(CUSTOM_EFFECTS_MAX).readonly().default([]),
   notes: RichText.default([]),
+  /** A square PNG, as base64: the picture in the sheet's character circle. Absent for none. */
+  portrait: CharacterPortrait.optional(),
   /** What the character looks like, shown on the Exploration tab (#500). */
   appearance: RichText.default([]),
   /** How the character acts and what they care about, shown on the Exploration tab (#500). */
   personality: RichText.default([]),
 });
+
 export type CharacterDocument = z.infer<typeof CharacterDocumentSchema>;
 
 /**
@@ -75,12 +134,16 @@ export class CorruptCharacterDocumentError extends Error {
  */
 export function decodeCharacterDocument(stored: unknown): CharacterDocument {
   const versioned = StoredCharacterDocument.safeParse(stored);
+
   if (!versioned.success) {
     throw new CorruptCharacterDocumentError(versioned.error);
   }
+
   const document = CharacterDocumentSchema.safeParse(upgradeDocument(versioned.data));
+
   if (!document.success) {
     throw new CorruptCharacterDocumentError(document.error);
   }
+
   return document.data;
 }

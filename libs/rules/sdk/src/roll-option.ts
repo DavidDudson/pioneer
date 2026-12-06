@@ -10,19 +10,20 @@ import { RulesMessage } from './messages';
 const WORDS = /^[a-z\d](?:[a-z\d]|[-:](?=[a-z\d]))*$/u;
 const ROLL_OPTION_LENGTH_MAX = 256;
 
-function isRollOption(value: unknown): boolean {
-  return typeof value === 'string' && WORDS.test(value) && value.includes(':');
-}
-
 /**
  * A fact about the current state, as Foundry pf2e spells them. The namespace (first word) decides
  * whether an absent option means false or unknown (ADR-0002).
  */
-export const RollOption = z
+const RollOptionFormat = issueParams(message(RulesMessage.RollOptionFormat));
+
+const RollOptionSchema = z
   .string()
   .max(ROLL_OPTION_LENGTH_MAX)
-  .refine((value) => isRollOption(value), issueParams(message(RulesMessage.RollOptionFormat)))
+  .refine((value) => WORDS.test(value) && value.includes(':'), RollOptionFormat)
   .brand<'RollOption'>();
+
+export const RollOption = z.compile(RollOptionSchema);
+
 export type RollOption = z.infer<typeof RollOption>;
 
 /**
@@ -34,4 +35,5 @@ export const RollOptionTail = z
   .max(ROLL_OPTION_LENGTH_MAX)
   .refine((value) => WORDS.test(value), issueParams(message(RulesMessage.RollOptionFormat)))
   .brand<'RollOptionTail'>();
+
 export type RollOptionTail = z.infer<typeof RollOptionTail>;

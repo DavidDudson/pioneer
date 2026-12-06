@@ -2,14 +2,14 @@
 export interface AttributionGroup {
   readonly headingKey: string;
   /** Credit lines as their licensors publish them: proper names, never translated. */
-  readonly works: readonly string[];
+  readonly works: ReadonlyArray<string>;
 }
 
 /**
  * Builds a group by a function rather than as an object literal: the Angular compiler gave up (TS2859) reducing a union
  * of this many literals.
  */
-function group(headingKey: string, works: readonly string[]): AttributionGroup {
+function group(headingKey: string, works: ReadonlyArray<string>): AttributionGroup {
   return { headingKey, works };
 }
 
@@ -18,13 +18,14 @@ function group(headingKey: string, works: readonly string[]): AttributionGroup {
  * `static/licenses/ORCLicense.md`, plus Monster Core, which that file omits. Entries Foundry lists with
  * "Authors: TBD" credit Paizo Inc. alone. Generated from book data once books.json lands (#17).
  */
-export const ORC_ATTRIBUTION: readonly AttributionGroup[] = [
+export const ORC_ATTRIBUTION: ReadonlyArray<AttributionGroup> = [
   group('legal.orc.attribution.rulebooks', [
     'Pathfinder Beginner Box (Remastered) © 2023, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, Lyz Liddell, Mark Seifter',
     'Pathfinder Player Core © 2023, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner, Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond, Joan Hong, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh, Speedling, Mark Thompson, Clark Valentine, Andrew White, Landon Winkler, and Linda Zayas-Palmer',
     'Pathfinder GM Core © 2023, Paizo Inc.; Designers: Logan Bonner and Mark Seifter. Authors: Amirali Attar Olyaee, Logan Bonner, Creighton Broadhurst, Jason Bulmahn, James Case, Jesse Decker, Eleanor Ferron, Fabby Garza Marroquín, Jaym Gates, Matthew Goetz, James Jacobs, Brian R. James, Jenny Jarzabski, Dustin Knight, Jason LeMaitre, Lyz Liddell, Luis Loza, Ron Lundeen, Stephen Radney-MacFarland, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Clark Valentine, Landon Winkler, and Linda Zayas-Palmer',
     'Pathfinder Monster Core © 2024, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Lyz Liddell, Alexander Augunas, Dennis Baker, Kate Baker, Joshua Birdsong, Joseph Blomquist, James Case, John Compton, Paris Crenshaw, Adam Daigle, Darrin Drader, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Leo Glass, Matthew Goodall, BJ Hensley, Thurston Hillman, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Mikko Kallio, Jason Keeley, Jeff Lee, Luis Loza, Ron Lundeen, Robert G. McCreary, Philippe-Antoine Ménard, Jacob W. Michaels, Dave Nelson, Jason Nelson, Tim Nightengale, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Michael Sayre, Chris S. Sims, Amber Stewart, Jeffrey Swank, William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya Woldridge, and Linda Zayas-Palmer.',
     'Pathfinder Player Core 2 © 2024, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander Augunas, Brian Bauman, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Jesse Decker, Eleanor Ferron, Fabby Garza Marroquín, Steven Hammond, Sasha Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Jason Keeley, Dustin Knight, Avi Kool, Lyz Liddell, Nicolas Logue, Luis Loza, Ron Lundeen, Patchen Mortimer, Stephen Radney‑MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Jason Tondro, Clark Valentine, Andrew White, Landon Winkler, and Tonya Woldridge.',
+    'Pathfinder Monster Core 2 © 2025, Paizo Inc.',
     'Pathfinder NPC Core © 2025, Paizo Inc.',
     'Pathfinder Dark Archive (Remastered) © 2026, Paizo Inc.',
     'Pathfinder Rage of Elements © 2023, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, Andrew D. Geels, Sen H.H.S., Patrick Hurley, Jason Keeley, Luis Loza, Mark Moreland, Jonathan Morgantini, AJ Neuro, Jessica Redekop, Solomon St. John, Michael Sayre, Mark Seifter, Shahreena Shahrani, Shay Snow, Levi Steadman, Mari Tokuda, Ruvaid Virk, Andrew White, and Linda Zayas-Palmer.',
@@ -75,6 +76,12 @@ export const ORC_ATTRIBUTION: readonly AttributionGroup[] = [
     "Pathfinder Hell's Destiny © 2026, Paizo Inc.",
     'Pathfinder Bastion of Blasphemies © 2026, Paizo Inc.',
     "Pathfinder The Dead God's Hand © 2026, Paizo Inc.",
+    "Shades of Blood Player's Guide © 2025, Paizo Inc.",
+    'Pathfinder Adventure Path #213: Thirst for Blood © 2025, Paizo Inc.',
+    'Pathfinder Adventure Path #214: The Broken Palace © 2025, Paizo Inc.',
+    'Pathfinder Adventure Path #215: To Blot Out the Sun © 2025, Paizo Inc.',
+    'Pathfinder Prey for Death © 2024, Paizo Inc.',
+    'Pathfinder Claws of the Tyrant © 2025, Paizo Inc.',
   ]),
   group('legal.orc.attribution.society', [
     "Pathfinder Society Quest #20: The Dacilane Academy's Show Must Go On © 2024, Paizo Inc.; Author: Lucas Servideo.",
@@ -96,9 +103,11 @@ export const ORC_ATTRIBUTION: readonly AttributionGroup[] = [
     'Pathfinder Society Scenario #6-12: The Burning of Greensteeples © 2025, Paizo Inc.; Author: Joseph Blomquist',
     'Pathfinder Society Scenario #6-13: All That Glitters © 2025, Paizo Inc.; Author: Genevieve Olejnik',
     'Pathfinder Society Guide to Play (Second Edition) © 2024, The Organized Play Foundation',
+    "Pathfinder Society Clockwork Mystery Player's Guide © 2026, Paizo Inc.",
   ]),
   group('legal.orc.attribution.blog', [
     'Fine-tuning Ancestries © 2023, Paizo Inc.; Author: Jason Bulmahn.',
     'Apex of Power © 2023, Paizo Inc.; Author: Jason Bulmahn.',
+    'Foolish Housekeeping and Other Articles © 2025, Paizo Inc.',
   ]),
 ];

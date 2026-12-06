@@ -1,0 +1,31 @@
+<fr-card [heading]="'campaign.partyStash.heading' | transloco" [description]="'campaign.partyStash.hint' | transloco">
+  <fr-card-content>
+    <fr-async-region [errorMessage]="'campaign.partyStash.loadError' | transloco">
+      <ng-template frAsyncPending>
+        <fr-stack gap="sm">
+          @for (placeholder of placeholders; track placeholder) {
+            <fr-skeleton width="md" />
+          }
+        </fr-stack>
+      </ng-template>
+      <ng-template let-stash [frAsyncData]="store.stash">
+        @if (stash.lines.length === 0) {
+          <fr-empty-state
+            ><fr-empty-state-media [icon]="emptyIcon" /><fr-empty-state-title>{{
+              'campaign.partyStash.none' | transloco
+            }}</fr-empty-state-title></fr-empty-state
+          >
+        }
+        <fr-list>
+          @for (line of stash.lines; track line.id) {
+            <pio-campaign-party-stash-line
+              [line]="line"
+              [inside]="containerName(stash, line)"
+              [characters]="stash.characters"
+            />
+          }
+        </fr-list>
+      </ng-template>
+    </fr-async-region>
+  </fr-card-content>
+</fr-card>

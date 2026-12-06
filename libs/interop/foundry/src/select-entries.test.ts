@@ -6,6 +6,8 @@ import { dryRunReport } from './dry-run-report';
 import { readFoundryRelease } from './foundry-release';
 import type { FoundryRelease } from './foundry-release';
 import { selectEntries, SkipReason } from './select-entries';
+import { LEGACY } from './testing/legacy';
+import type { Fields } from './translate-choice-reads';
 
 const ROOT = 'pf2e-pf2e-8.6.0';
 const playerCore = BookId.parse('player-core');
@@ -21,13 +23,19 @@ const manifest = {
   languages: [{ lang: 'en', name: 'Main (English)', path: 'lang/en.json' }],
 };
 
-function item(name: string, type: string, publication?: object): object {
+function item(name: string, type: string, publication?: Fields): Fields {
   return { _id: `${name}Id`, name, type, img: 'icon.webp', system: { publication, rules: [] } };
 }
 
-const remaster = (title: string): object => ({ title, license: 'ORC', remaster: true });
+function vault(name: string, license: string, isRemaster: boolean): string {
+  return JSON.stringify(
+    item(name, 'weapon', { title: 'Pathfinder Treasure Vault (Remastered)', license, remaster: isRemaster }),
+  );
+}
 
-const files: Record<string, unknown> = {
+const remaster = (title: string): Fields => ({ title, license: 'ORC', remaster: true });
+
+const files = {
   'system.pf2e.json': manifest,
   'static/lang/en.json': { PF2E: { TraitFire: 'Fire' } },
   'packs/pf2e/feats/_folders.json': [{ name: 'Class' }],
@@ -48,6 +56,7 @@ const files: Record<string, unknown> = {
 function archiveFiles(extra: Record<string, string> = {}): ReadonlyMap<string, string> {
   const texts = Object.entries(files).map(([path, json]) => [`${ROOT}/${path}`, JSON.stringify(json)] as const);
   const raw = Object.entries(extra).map(([path, text]) => [`${ROOT}/${path}`, text] as const);
+
   return new Map([...texts, ...raw]);
 }
 
@@ -59,7 +68,7 @@ function fileName(path: string): string {
   return path.slice(path.lastIndexOf('/') + 1);
 }
 
-function names(paths: readonly { readonly path: string }[]): string[] {
+function names(paths: ReadonlyArray<{ readonly path: string }>): Array<string> {
   return paths.map(({ path }) => fileName(path));
 }
 
@@ -106,14 +115,14 @@ const mwangi = (license: string): string =>
 
 describe('selectEntries', () => {
   test('keeps remaster entries of supported types from the target books', () => {
-    const { selected } = selectEntries(release(), new Set([playerCore]));
+    const { selected } = selectEntries(release(), new Set([playerCore]), LEGACY);
 
     expect(names(selected).toSorted()).toEqual(['longsword.json', 'power-attack.json', 'toughness.json']);
     expect(selected.every(({ book }) => book === playerCore)).toBe(true);
   });
 
   test('reports every other document with its reason and detail', () => {
-    const { skipped } = selectEntries(release({ 'packs/pf2e/feats/broken.json': '{' }), new Set([playerCore]));
+    const { skipped } = selectEntries(release({ 'packs/pf2e/feats/broken.json': '{' }), new Set([playerCore]), LEGACY);
     const [broken, ...rest] = skipped;
     const reasons = rest.map(({ path, reason, detail }) => [fileName(path), reason, detail]);
 
@@ -128,11 +137,35 @@ describe('selectEntries', () => {
     ]);
   });
 
+  test('skips an effect that a committed Pioneer entry replaces', () => {
+    const aquatic = item('Effect: Aquatic Combat', 'effect', remaster('Pathfinder Player Core'));
+
+    const { selected, skipped } = selectEntries(
+      release({
+        'packs/pf2e/feats/aquatic.json': JSON.stringify({
+          ...aquatic,
+          // SAFETY: an item pack entry always has a system object; the fixture is typed as plain JSON.
+          system: { ...(aquatic as { system: object }).system, slug: 'effect-aquatic-combat' },
+        }),
+      }),
+      new Set([playerCore]),
+      LEGACY,
+    );
+
+    expect(names(selected)).not.toContain('aquatic.json');
+    expect(skipped.find(({ path }) => path.endsWith('aquatic.json'))).toMatchObject({
+      reason: SkipReason.Superseded,
+      detail: 'effect-aquatic-combat',
+    });
+  });
+
   test('skips a remaster entry that is not ORC', () => {
     const cup = item('CUP Feat', 'feat', { title: 'Pathfinder Player Core', license: 'Paizo CUP', remaster: true });
+
     const { selected, skipped } = selectEntries(
       release({ 'packs/pf2e/feats/cup.json': JSON.stringify(cup) }),
       new Set([playerCore]),
+      LEGACY,
     );
 
     expect(names(selected)).not.toContain('cup.json');
@@ -147,6 +180,7 @@ describe('selectEntries', () => {
       const { selected } = selectEntries(
         release({ 'packs/pf2e/feats/goloma.json': mwangi('OGL') }),
         new Set([mwangiExpanse]),
+        LEGACY,
       );
 
       expect(selected.map(({ book }) => book)).toEqual([mwangiExpanse]);
@@ -156,6 +190,7 @@ describe('selectEntries', () => {
       const { skipped } = selectEntries(
         release({ 'packs/pf2e/feats/goloma.json': mwangi('ORC') }),
         new Set([mwangiExpanse]),
+        LEGACY,
       );
 
       expect(skipped.find(({ path }) => path.endsWith('goloma.json'))).toMatchObject({
@@ -168,6 +203,7 @@ describe('selectEntries', () => {
       const { selected, skipped } = selectEntries(
         release({ 'packs/pf2e/feats/goloma.json': mwangi('OGL') }),
         new Set([playerCore]),
+        LEGACY,
       );
 
       expect(names(selected)).not.toContain('goloma.json');
@@ -179,21 +215,63 @@ describe('selectEntries', () => {
 
     test('leaves other legacy OGL books skipped', () => {
       const legacy = item('Old Ancestry', 'feat', {
-        title: 'Pathfinder Lost Omens Ancestry Guide',
+        title: 'Pathfinder Lost Omens Gods & Magic',
         license: 'OGL',
         remaster: false,
       });
+
       const { skipped } = selectEntries(
         release({ 'packs/pf2e/feats/old.json': JSON.stringify(legacy) }),
         new Set([mwangiExpanse]),
+        LEGACY,
       );
 
       expect(skipped.find(({ path }) => path.endsWith('old.json'))?.reason).toBe(SkipReason.Legacy);
     });
   });
 
+  describe('an OGL item in an ORC book', () => {
+    const treasureVault = BookId.parse('treasure-vault');
+
+    test('is kept, marked OGL, even when Foundry flags it pre-remaster', () => {
+      const { selected } = selectEntries(
+        release({
+          'packs/pf2e/equipment/atlatl.json': vault('Atlatl', 'OGL', true),
+          'packs/pf2e/equipment/buckle-armor.json': vault('Buckle Armor', 'OGL', false),
+        }),
+        new Set([treasureVault]),
+        LEGACY,
+      );
+
+      expect(selected.map(({ book, license }) => [book, license])).toEqual([
+        [treasureVault, 'OGL'],
+        [treasureVault, 'OGL'],
+      ]);
+    });
+
+    test('is skipped when it is not one of the listed items', () => {
+      const { skipped } = selectEntries(
+        release({ 'packs/pf2e/equipment/other.json': vault('Other Thing', 'OGL', true) }),
+        new Set([treasureVault]),
+        LEGACY,
+      );
+
+      expect(skipped.find(({ path }) => path.endsWith('other.json'))?.reason).toBe(SkipReason.NotOrc);
+    });
+
+    test('is a plain ORC entry when Foundry marks the listed item ORC', () => {
+      const { selected } = selectEntries(
+        release({ 'packs/pf2e/equipment/atlatl.json': vault('Atlatl', 'ORC', true) }),
+        new Set([treasureVault]),
+        LEGACY,
+      );
+
+      expect(selected.map(({ license }) => license)).toEqual([undefined]);
+    });
+  });
+
   test('selects from every target book', () => {
-    const { selected } = selectEntries(release(), new Set([playerCore, gmCore]));
+    const { selected } = selectEntries(release(), new Set([playerCore, gmCore]), LEGACY);
 
     expect(names(selected)).toContain('staff.json');
   });
@@ -202,12 +280,14 @@ describe('selectEntries', () => {
 describe('dryRunReport', () => {
   test('counts imports by book and type, and skips by reason', () => {
     const legacy = item('Older Feat', 'feat', { title: 'Pathfinder Advanced Player\u2019s Guide', remaster: false });
+
     const extra = {
       'packs/pf2e/feats/broken.json': '{',
       'packs/pf2e/feats/bad.json': '[',
       'packs/pf2e/feats/older-feat.json': JSON.stringify(legacy),
     };
-    const report = dryRunReport(selectEntries(release(extra), new Set([playerCore])));
+
+    const report = dryRunReport(selectEntries(release(extra), new Set([playerCore]), LEGACY));
 
     expect(report).toEqual({
       imported: [

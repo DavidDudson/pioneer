@@ -1,0 +1,7 @@
+<fr-filter-bar
+  [fields]="fields()"
+  [value]="state().filters"
+  (valueChange)="filtered($event)"
+  (searched)="fieldSearched.emit($event)"
+  (moreRequested)="fieldMoreRequested.emit($event)"
+/>

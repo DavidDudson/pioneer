@@ -1,9 +1,9 @@
 import { computed, inject } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
+import { injectTranslate } from '@pioneer/frontier';
 import type { AncestryPickerRow, BackgroundPickerRow, HeritagePickerRow } from '@pioneer/rules/ui';
-import { filter, merge } from 'rxjs';
+import type { MessageParams } from '@pioneer/shared/kernel';
 
 import { injectContentRegistry } from '../data/content-registry-query';
 import { ancestryRows, backgroundRows, heritageRows } from '../data/origin-rows';
@@ -14,9 +14,9 @@ import type { SheetState } from './sheet-state';
 export interface SheetOriginRows {
   /** The content is still loading, so the pickers show their loading state. */
   readonly loading: Signal<boolean>;
-  readonly ancestries: Signal<readonly AncestryPickerRow[]>;
-  readonly heritages: Signal<readonly HeritagePickerRow[]>;
-  readonly backgrounds: Signal<readonly BackgroundPickerRow[]>;
+  readonly ancestries: Signal<ReadonlyArray<AncestryPickerRow>>;
+  readonly heritages: Signal<ReadonlyArray<HeritagePickerRow>>;
+  readonly backgrounds: Signal<ReadonlyArray<BackgroundPickerRow>>;
 }
 
 /**
@@ -25,27 +25,30 @@ export interface SheetOriginRows {
  */
 export function injectOriginRows(sheet: SheetState): SheetOriginRows {
   const i18n = inject(TranslocoService);
-  const loaded = i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Changes when the language changes or the messages load, so the rows' words are read again. */
-  const messages = toSignal(merge(i18n.langChanges$, loaded));
+  const messages = injectTranslate();
   const feats = injectContentRegistry(FEAT_CONTENT_KINDS);
-  const reads = { translate: (key: string, params?: object): string => i18n.translate(key, params) };
+  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params) };
+
   return {
     loading: computed(() => sheet.registry.data() === undefined),
     ancestries: computed(() => {
       const registry = sheet.registry.data();
+
       return registry === undefined ? [] : ancestryRows(registry, sheet.character());
     }),
     heritages: computed(() => {
       messages();
       const registry = sheet.registry.data();
       const character = sheet.character();
+
       return registry === undefined || character === undefined ? [] : heritageRows(registry, character, reads);
     }),
     backgrounds: computed(() => {
       messages();
       const registry = feats.data() ?? sheet.registry.data();
       const character = sheet.character();
+
       return registry === undefined || character === undefined ? [] : backgroundRows(registry, character, reads);
     }),
   };

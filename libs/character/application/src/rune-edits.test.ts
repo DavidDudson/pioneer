@@ -23,6 +23,7 @@ import {
 import { FundamentalRune } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
+import type { FieldIssue } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { CharacterService } from './character-service';
@@ -49,21 +50,27 @@ describe('CharacterService rune edits', () => {
 
   async function edit(patch: CharacterPatch): Promise<Character> {
     ({ character } = await service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
+
     return character;
   }
 
   async function add(name: ItemFixture): Promise<InventoryItemId> {
     const saved = await edit({ field: CharacterPatchField.GiftItem, item: itemFixtureId(name), quantity: one });
     const added = saved.document.inventory.items.at(-1);
+
     if (added === undefined) {
       throw new Error('Nothing was added');
     }
+
     return added.id;
   }
 
-  async function refusal(patch: CharacterPatch): Promise<unknown> {
+  async function refusal(patch: CharacterPatch): Promise<ReadonlyArray<FieldIssue>> {
     const error = await rejection(service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
     expect(error).toBeInstanceOf(ValidationError);
+
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     return (error as ValidationError).issues;
   }
 
@@ -78,7 +85,7 @@ describe('CharacterService rune edits', () => {
     await edit({ field: CharacterPatchField.EraseRune, id: sword, rune: fundamentalRef(FundamentalRune.Striking) });
     expect(character.document.inventory.items.map(({ runes }) => runes)).toStrictEqual([
       ItemRunesSchema.parse({ potency: 1, property: [] }),
-      ItemRunesSchema.parse({ potency: 1, property: [runeFixtureId(RuneFixture.Flaming)] }),
+      ItemRunesSchema.parse({ potency: 1, property: [{ rune: runeFixtureId(RuneFixture.Flaming) }] }),
     ]);
     expect(repository.audits.map(({ command }) => command).slice(-6)).toStrictEqual([
       CharacterCommand.EtchRune,

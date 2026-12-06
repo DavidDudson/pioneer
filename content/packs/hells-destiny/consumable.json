@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "hells-destiny"
+        "book": "hells-destiny",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4954"
       }
     ],
     "description": [
@@ -107,6 +109,9 @@
       },
       "bulk": "light",
       "category": "other",
+      "activation": {
+        "cost": "free"
+      },
       "usage": {
         "type": "affixed",
         "to": "armor"

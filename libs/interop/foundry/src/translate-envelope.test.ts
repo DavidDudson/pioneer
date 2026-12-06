@@ -18,12 +18,14 @@ import { FoundryDocument, FoundryItemType } from './foundry-document';
 import type { FoundryPack } from './foundry-release';
 import type { ImportedEnvelope } from './imported-envelope';
 import type { SelectedEntry } from './select-entries';
+import type { Fields } from './translate-choice-reads';
 import { EnvelopeFailureReason, translateEnvelopes } from './translate-envelope';
 import type { EnvelopeContext, EnvelopeTranslation } from './translate-envelope';
 
 const playerCore = BookId.parse('player-core');
 const pack = PackId.parse('player-core');
 const feats: FoundryPack = { name: 'feats-srd', directory: 'feats' };
+
 const context: EnvelopeContext = {
   pack,
   traits: new Set(['general', 'skill'].map((trait) => Trait.parse(trait))),
@@ -32,13 +34,14 @@ const context: EnvelopeContext = {
 
 const remaster = { title: 'Pathfinder Player Core', license: 'ORC', remaster: true };
 
-function selected(system: object, name = 'Toughness', documentId = 'AmP0qu7c5dlBSath'): SelectedEntry {
+function selected(system: Fields, name = 'Toughness', documentId = 'AmP0qu7c5dlBSath'): SelectedEntry {
   const document = FoundryDocument.parse({
     _id: documentId,
     name,
     type: 'feat',
     system: { publication: remaster, ...system },
   });
+
   return {
     pack: feats,
     path: `packs/pf2e/feats/${documentId}.json`,
@@ -48,11 +51,11 @@ function selected(system: object, name = 'Toughness', documentId = 'AmP0qu7c5dlB
   };
 }
 
-function translateOne(system: object, name?: string): EnvelopeTranslation {
+function translateOne(system: Fields, name?: string): EnvelopeTranslation {
   return translateEnvelopes([selected(system, name)], context);
 }
 
-function envelopeOf(system: object, name?: string): ImportedEnvelope | undefined {
+function envelopeOf(system: Fields, name?: string): ImportedEnvelope | undefined {
   return translateOne(system, name).entries[0]?.envelope;
 }
 
@@ -112,6 +115,7 @@ describe('translateEnvelopes: address', () => {
 
 function ofType(name: string, type: FoundryItemType, directory: string): SelectedEntry {
   const document = FoundryDocument.parse({ _id: `${directory}Id`, name, type, system: { publication: remaster } });
+
   return {
     pack: { name: `${directory}-srd`, directory },
     path: `packs/pf2e/${directory}/fly.json`,
@@ -232,16 +236,16 @@ describe('translateEnvelopes: description', () => {
 });
 
 describe('translateEnvelopes: rule elements', () => {
-  const pioneerShaped = { key: 'FlatModifier', selectors: ['ac'], type: 'circumstance', value: 2 };
-  const foundryShaped = { key: 'FlatModifier', selector: 'hp', value: '@actor.level', requiresEquipped: false };
+  const pioneerRule = { key: 'FlatModifier', selectors: ['ac'], type: 'circumstance', value: 2 };
+  const foundryRule = { key: 'FlatModifier', selector: 'hp', value: '@actor.level', requiresEquipped: false };
   const unknownKey = { key: 'ActiveEffectLike', mode: 'subtract', path: 'system.attributes.dying.recoveryDC' };
 
   test('keeps elements RuleElement reads and reports the rest with entry, key and raw JSON', () => {
-    const { entries, untranslatedRules } = translateOne({ rules: [pioneerShaped, foundryShaped, unknownKey, 'x'] });
+    const { entries, untranslatedRules } = translateOne({ rules: [pioneerRule, foundryRule, unknownKey, 'x'] });
 
-    expect(entries[0]?.envelope.rules).toEqual([RuleElement.parse(pioneerShaped)]);
+    expect(entries[0]?.envelope.rules).toEqual([RuleElement.parse(pioneerRule)]);
     expect(untranslatedRules).toEqual([
-      { entry: toughnessId, key: 'FlatModifier', raw: foundryShaped },
+      { entry: toughnessId, key: 'FlatModifier', raw: foundryRule },
       { entry: toughnessId, key: 'ActiveEffectLike', raw: unknownKey },
       { entry: toughnessId, key: '', raw: 'x' },
     ]);
@@ -254,7 +258,7 @@ describe('translateEnvelopes: rule elements', () => {
   });
 
   test('imports the entry without any rule elements when none translate', () => {
-    const { entries } = translateOne({ rules: [foundryShaped] });
+    const { entries } = translateOne({ rules: [foundryRule] });
 
     expect(entries[0]?.envelope.rules).toEqual([]);
   });
@@ -262,16 +266,17 @@ describe('translateEnvelopes: rule elements', () => {
 
 describe('translationReport', () => {
   test('counts envelopes, failures, rule element keys, traits, markup and lang keys, most frequent first', () => {
-    const foundryShaped = { key: 'FlatModifier', selector: 'hp', value: 1, removeAfterRoll: true };
+    const foundryRule = { key: 'FlatModifier', selector: 'hp', value: 1, removeAfterRoll: true };
+
     const translation = translateEnvelopes(
       [
         selected(
-          { traits: { value: ['fortune', 'mental'] }, rules: [foundryShaped, { key: 'Note', text: 'PF2E.Nope' }] },
+          { traits: { value: ['fortune', 'mental'] }, rules: [foundryRule, { key: 'Note', text: 'PF2E.Nope' }] },
           'One',
           'a',
         ),
         selected(
-          { traits: { value: ['fortune'] }, rules: [foundryShaped], description: { value: '<div>Hi</div>' } },
+          { traits: { value: ['fortune'] }, rules: [foundryRule], description: { value: '<div>Hi</div>' } },
           'Two',
           'b',
         ),
@@ -294,7 +299,48 @@ describe('translationReport', () => {
       ],
       unknownMarkup: [{ key: 'div', count: 1 }],
       untranslatedEnrichers: [],
+      droppedEnrichers: [],
       unresolvedText: [{ key: 'missing-key PF2E.Nope', count: 1 }],
+    });
+  });
+});
+
+describe('translateEnvelopes: a ChoiceSet that reads an actor flag', () => {
+  test('lists what the pack adds to the flag, each while its item is held, and drops the adding element', () => {
+    const adder = selected(
+      {
+        category: 'classfeature',
+        rules: [
+          {
+            key: 'ActiveEffectLike',
+            mode: 'add',
+            path: 'flags.system.kineticist.elements',
+            value: { label: 'Air', value: 'air' },
+          },
+        ],
+      },
+      'Air Gate',
+      'AirGateDocument01',
+    );
+
+    const reader = selected(
+      {
+        category: 'classfeature',
+        rules: [{ key: 'ChoiceSet', choices: 'flags.system.kineticist.elements', flag: 'element', rollOption: 'gate' }],
+      },
+      'Kinetic Gate',
+      'KineticGateDoc001',
+    );
+
+    const { entries, droppedRules, untranslatedRules } = translateEnvelopes([adder, reader], context);
+
+    expect(untranslatedRules).toEqual([]);
+    expect(droppedRules).toHaveLength(1);
+    expect(droppedRules[0]).toMatchObject({ key: 'ActiveEffectLike', reason: 'pooled' });
+    expect(entries[0]?.envelope.rules).toEqual([]);
+    expect(entries[1]?.envelope.rules[0]).toMatchObject({
+      key: 'ChoiceSet',
+      choices: [{ value: 'air', label: 'Air', predicate: ['feature:air-gate'] }],
     });
   });
 });

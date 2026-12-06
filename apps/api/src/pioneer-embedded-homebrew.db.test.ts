@@ -7,7 +7,7 @@ import { DrizzleCharacterRepository } from '@pioneer/character/infrastructure';
 import { PackAccessPolicy } from '@pioneer/homebrew/application';
 import { HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
 import { DrizzleHomebrewPackRepository } from '@pioneer/homebrew/infrastructure';
-import { HomebrewEntryOutcome, HomebrewPackStatus } from '@pioneer/interop/pioneer';
+import { HomebrewEntryOutcome, HomebrewPackStatus, PioneerFileJson } from '@pioneer/interop/pioneer';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
 import { contentEntries, contentEntryRow, contentPacks } from '@pioneer/rules/infrastructure';
 import { PackId, PackVisibility } from '@pioneer/rules/sdk';
@@ -30,7 +30,7 @@ const BREW = PackId.parse('moon-brew');
 const one = ItemQuantity.parse(1);
 
 /** A homebrew feat and a homebrew item, as the content tables hold them. */
-const brew: readonly ContentEntry[] = new ContentPackBuilder()
+const brew: ReadonlyArray<ContentEntry> = new ContentPackBuilder()
   .withId(BREW)
   .withFeat('lunar-grace')
   .withItem('weapon', 'moon-blade', {
@@ -46,15 +46,17 @@ const brew: readonly ContentEntry[] = new ContentPackBuilder()
 const FEAT_AND_ITEM = ['feat:lunar-grace', 'weapon:moon-blade'];
 
 /** The slugs of `entries`, sorted. */
-function slugsOf(entries: readonly ContentEntry[] = []): string[] {
+function slugsOf(entries: ReadonlyArray<ContentEntry> = []): Array<string> {
   return entries.map((entry) => String(entry.slug)).toSorted();
 }
 
 function entryOfKind(kind: string): ContentEntry {
   const entry = brew.find((candidate) => candidate.kind === kind);
+
   if (entry === undefined) {
     throw new Error(`Expected a ${kind}`);
   }
+
   return entry;
 }
 
@@ -65,6 +67,7 @@ function brewer(owner: UserId, name: string): Character {
     .ownedBy(owner)
     .picking('skill-feat:1', entryOfKind('feat').id)
     .build();
+
   return new Character({
     document: {
       ...picked.document,
@@ -86,7 +89,7 @@ interface World {
   readonly repository: DrizzleCharacterRepository;
 }
 
-async function openWorld(users: readonly UserId[]): Promise<World> {
+async function openWorld(users: ReadonlyArray<UserId>): Promise<World> {
   const database = await createTestDatabase(adminUrl ?? '');
   await Promise.all(
     users.map(async (user) =>
@@ -98,12 +101,14 @@ async function openWorld(users: readonly UserId[]): Promise<World> {
   const repository = new DrizzleCharacterRepository(database.db);
   const policy = new PackAccessPolicy(new CampaignPackEnablementDirectory(database.db));
   const core = new ContentPackBuilder().withId('player-core').withAncestry('human').build();
+
   const service = new PioneerFileService({
     repository,
     content: fixedContent(core),
     clock,
     homebrew: new PioneerEmbeddedHomebrew(database.db, clock, policy),
   });
+
   return { database, service, repository };
 }
 
@@ -119,15 +124,22 @@ async function exportedBy({ repository, service }: World, owner: UserId, name: s
     actor: owner,
     command: CharacterCommand.CreateCharacter,
   });
+
   return service.export(owner, saved.id);
 }
 
-async function entrySlugsOf({ database }: World, owner: UserId): Promise<readonly string[]> {
+/** The file as it reaches the server: JSON. */
+function uploadOf(file: PioneerCharacterFile): PioneerFileJson {
+  return PioneerFileJson.parse(structuredClone(file));
+}
+
+async function entrySlugsOf({ database }: World, owner: UserId): Promise<ReadonlyArray<string>> {
   const rows = await database.db
     .select({ slug: contentEntries.slug })
     .from(contentEntries)
     .innerJoin(contentPacks, eq(contentPacks.id, contentEntries.packId))
     .where(eq(contentPacks.ownerId, owner));
+
   return rows.map((row) => row.slug).toSorted();
 }
 
@@ -152,7 +164,7 @@ describe.skipIf(adminUrl === undefined)('PioneerEmbeddedHomebrew (postgres)', ()
     const file = await exportedBy(source, amiri, 'Amiri 1');
     expect(slugsOf(file.homebrew?.[0]?.entries)).toStrictEqual(FEAT_AND_ITEM);
 
-    const imported = await target.service.import(ezren, file);
+    const imported = await target.service.import(ezren, uploadOf(file));
 
     expect(await entrySlugsOf(target, ezren)).toStrictEqual(FEAT_AND_ITEM);
     const [pack] = await target.database.db.select().from(contentPacks).where(eq(contentPacks.slug, BREW));
@@ -168,10 +180,10 @@ describe.skipIf(adminUrl === undefined)('PioneerEmbeddedHomebrew (postgres)', ()
   test('importing again reuses what is there and writes nothing', async () => {
     await seedBrew(source, amiri, PackVisibility.Private);
     const file = await exportedBy(source, amiri, 'Amiri 2');
-    await target.service.import(ezren, file);
+    await target.service.import(ezren, uploadOf(file));
 
-    const preview = await target.service.preview(ezren, file);
-    await target.service.import(ezren, file);
+    const preview = await target.service.preview(ezren, uploadOf(file));
+    await target.service.import(ezren, uploadOf(file));
 
     expect(preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome)])).toStrictEqual([
       [HomebrewPackStatus.Own, [HomebrewEntryOutcome.Reuse, HomebrewEntryOutcome.Reuse]],
@@ -184,8 +196,8 @@ describe.skipIf(adminUrl === undefined)('PioneerEmbeddedHomebrew (postgres)', ()
     await seedBrew(source, amiri, PackVisibility.Private);
     const file = await exportedBy(source, amiri, 'Amiri 3');
 
-    const preview = await source.service.preview(ezren, file);
-    await source.service.import(ezren, file);
+    const preview = await source.service.preview(ezren, uploadOf(file));
+    await source.service.import(ezren, uploadOf(file));
 
     expect(preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome)])).toStrictEqual([
       [HomebrewPackStatus.Taken, [HomebrewEntryOutcome.Clash, HomebrewEntryOutcome.Clash]],
@@ -197,7 +209,7 @@ describe.skipIf(adminUrl === undefined)('PioneerEmbeddedHomebrew (postgres)', ()
     await seedBrew(source, amiri, PackVisibility.Public);
     const file = await exportedBy(source, amiri, 'Amiri 4');
 
-    const preview = await source.service.preview(ezren, file);
+    const preview = await source.service.preview(ezren, uploadOf(file));
 
     expect(preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome)])).toStrictEqual([
       [HomebrewPackStatus.Taken, [HomebrewEntryOutcome.Reuse, HomebrewEntryOutcome.Reuse]],
@@ -222,8 +234,8 @@ describe.skipIf(adminUrl === undefined)('PioneerEmbeddedHomebrew (postgres)', ()
 
     const exportError = await rejection(exportedBy(source, amiri, 'Amiri 6'));
 
-    const preview = await source.service.preview(amiri, file);
-    await source.service.import(amiri, file);
+    const preview = await source.service.preview(amiri, uploadOf(file));
+    await source.service.import(amiri, uploadOf(file));
 
     expect(exportError).toBeInstanceOf(ValidationError);
     expect(preview.homebrew.map((pack) => [pack.status, pack.entries.map((entry) => entry.outcome)])).toStrictEqual([

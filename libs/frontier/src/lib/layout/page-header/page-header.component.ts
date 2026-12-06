@@ -1,13 +1,24 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+} from '@angular/core';
 
 import { Skeleton } from '../../feedback/skeleton/skeleton.component';
 import { Heading } from '../../text/heading/heading.component';
 import { Text } from '../../text/text/text.component';
+import { HeaderCrumbs } from '../header-crumbs/header-crumbs';
 import { Stack } from '../stack/stack.component';
+import { injectRouteCrumbs } from './route-crumbs';
 
 /**
  * The title area of an `fr-page`: the page's only `h1`, an optional description, and three slots.
- * Project `[frPageBreadcrumbs]` above the title, `[frPageActions]` beside it and `[frPageTabs]` below it.
+ * It works out the breadcrumbs of the active route (`injectRouteCrumbs`) and shows them in the shell's header; pages do not pass items.
+ * Project `[frPageActions]` beside the title, `[frPageIdentity]` below it in place of the visible title (with `titleHidden`), and `[frPageTabs]` below it.
  * While `title` is `undefined` the heading shows a skeleton.
  *
  * ```html
@@ -27,4 +38,16 @@ export class PageHeader {
   /** `undefined` while the page's subject is still loading: shows a skeleton. */
   public readonly title = input.required<string | undefined>();
   public readonly description = input<string | undefined>(undefined);
+  /** Hides the heading from sight but not from screen readers, when `[frPageIdentity]` already shows the name. */
+  public readonly titleHidden = input(false, { transform: booleanAttribute });
+
+  protected readonly titleClasses = computed(() => (this.titleHidden() ? 'sr-only' : ''));
+
+  public constructor() {
+    const release = inject(HeaderCrumbs, { optional: true })?.show(injectRouteCrumbs());
+
+    if (release !== undefined) {
+      inject(DestroyRef).onDestroy(release);
+    }
+  }
 }

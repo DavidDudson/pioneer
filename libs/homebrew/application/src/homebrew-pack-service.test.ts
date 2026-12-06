@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test';
 
 import { NO_ENTRIES } from '@pioneer/homebrew/domain';
-import { contentPackId, ContentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
+import { ContentPackId, contentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import { ConflictError, fixedClock, ForbiddenError, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
@@ -16,6 +16,7 @@ import { InMemoryPackEnablementDirectory } from './in-memory-pack-enablement-dir
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const seoni = UserId.parse(newId());
+
 const feats = {
   title: ContentText.parse('Amiri feats'),
   slug: PackId.parse('amiri-feats'),
@@ -23,6 +24,7 @@ const feats = {
 
 async function visibilityOf(service: HomebrewPackService, actor: UserId, id: ContentPackId): Promise<PackVisibility> {
   const pack = await service.get(actor, id);
+
   return pack.visibility;
 }
 
@@ -64,6 +66,7 @@ describe('HomebrewPackService', () => {
     await service.create(amiri, feats);
     const error = await rejection(service.create(ezren, feats));
     expect(error).toBeInstanceOf(ConflictError);
+    // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
     expect((error as ConflictError).descriptor).toStrictEqual({
       key: HomebrewMessage.SlugTaken,
     });
@@ -85,6 +88,7 @@ describe('HomebrewPackService', () => {
     const unknown = ContentPackId.parse(newId());
     const missing = await rejection(service.get(ezren, unknown));
     expect(hidden).toBeInstanceOf(NotFoundError);
+    // SAFETY: `hidden` is asserted to be a NotFoundError just above, and `missing` comes from the same lookup failing for a non-existent pack; a non-NotFoundError would have no `descriptor` and fail the comparison.
     expect((hidden as NotFoundError).descriptor).toStrictEqual((missing as NotFoundError).descriptor);
   });
 
@@ -131,6 +135,7 @@ describe('HomebrewPackService', () => {
       const hidden = await rejection(service.setVisibility(ezren, created.id, PackVisibility.Public));
       const missing = await rejection(service.setVisibility(ezren, unknown, PackVisibility.Public));
       expect(hidden).toBeInstanceOf(NotFoundError);
+      // SAFETY: `hidden` is asserted to be a NotFoundError just above, and `missing` comes from the same lookup failing for a non-existent pack; a non-NotFoundError would have no `descriptor` and fail the comparison.
       expect((hidden as NotFoundError).descriptor).toStrictEqual((missing as NotFoundError).descriptor);
       expect(await visibilityOf(service, amiri, created.id)).toBe(PackVisibility.Private);
     });
@@ -141,6 +146,7 @@ describe('HomebrewPackService', () => {
       enablement.enable(created.id, 'Rise of the Runelords', [ezren]).enable(created.id, 'Kingmaker', [seoni]);
       const error = await rejection(service.setVisibility(amiri, created.id, PackVisibility.Private));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.CampaignsEnableIt,
         params: { campaigns: 'Kingmaker, Rise of the Runelords' },
@@ -159,6 +165,7 @@ describe('HomebrewPackService', () => {
     test('a pack the repository then finds gone is a 404', async () => {
       const vanishingPacks = new InMemoryHomebrewPackRepository();
       spyOn(vanishingPacks, 'updateVisibility').mockResolvedValue(undefined);
+
       const vanishing = new HomebrewPackService(
         {
           packs: vanishingPacks,
@@ -169,6 +176,7 @@ describe('HomebrewPackService', () => {
         },
         fixedClock('2026-10-10T10:00:00Z'),
       );
+
       const created = await vanishing.create(amiri, feats);
       const error = await rejection(vanishing.setVisibility(amiri, created.id, PackVisibility.Public));
       expect(error).toBeInstanceOf(NotFoundError);
@@ -179,11 +187,13 @@ describe('HomebrewPackService', () => {
         title: ContentText.parse('Ezren base'),
         slug: PackId.parse('ezren-base'),
       });
+
       await service.setVisibility(ezren, base.id, PackVisibility.Campaign);
       const created = await service.create(amiri, feats);
       await dependencies.add(amiri, { pack: created.id, dependsOn: base.id }, async () => {});
       const error = await rejection(service.setVisibility(amiri, created.id, PackVisibility.Public));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.WiderThanDependencies,
         params: { packs: 'Ezren base' },
@@ -214,14 +224,17 @@ describe('HomebrewPackService', () => {
     test('narrowing a pack under one that extends it is refused, counting those packs', async () => {
       const base = await service.create(amiri, feats);
       await service.setVisibility(amiri, base.id, PackVisibility.Public);
+
       const extension = await service.create(ezren, {
         title: ContentText.parse('Ezren more'),
         slug: PackId.parse('ezren-more'),
       });
+
       await service.setVisibility(ezren, extension.id, PackVisibility.Public);
       await dependencies.add(amiri, { pack: extension.id, dependsOn: base.id }, async () => {});
       const error = await rejection(service.setVisibility(amiri, base.id, PackVisibility.Campaign));
       expect(error).toBeInstanceOf(ConflictError);
+      // SAFETY: the `toBeInstanceOf(ConflictError)` assertion above fails the test unless `error` is a ConflictError, which carries the `descriptor` read here.
       expect((error as ConflictError).descriptor).toStrictEqual({
         key: HomebrewMessage.NarrowerThanDependents,
         params: { count: 1 },

@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 263,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2632"
       }
     ],
     "description": [
@@ -58,7 +60,8 @@
         }
       ],
       "modes": ["exploration"]
-    }
+    },
+    "supersedes": ["2d09ef27-7679-5bc4-b497-2f35be9acdcb"]
   },
   {
     "id": "e597b6e1-667a-5a77-b48e-ac2dd63c758c",
@@ -71,7 +74,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 316,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=178"
       }
     ],
     "description": [
@@ -134,7 +139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=165"
       }
     ],
     "description": [
@@ -295,7 +302,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3516"
       }
     ],
     "description": [
@@ -343,7 +352,8 @@
       ],
       "modes": ["encounter"],
       "universal": true
-    }
+    },
+    "supersedes": ["039ea2d7-4b3d-549f-a723-e6668fe74476"]
   },
   {
     "id": "c1554f79-827f-508a-96b5-1d0cc4add22e",
@@ -356,7 +366,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=193"
       }
     ],
     "description": [
@@ -629,7 +641,8 @@
       ],
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["3a287af5-9c19-56c6-a64d-5998a9742e7b"]
   },
   {
     "id": "bbd754db-e790-5644-8a1a-9a82d787543c",
@@ -642,7 +655,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3475"
       }
     ],
     "description": [
@@ -717,7 +732,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["5685e467-6951-53fd-9198-3206ad7520b4"]
   },
   {
     "id": "3d6ae7f7-117a-50e6-b22d-5aa7c40dba83",
@@ -730,7 +746,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3479"
       }
     ],
     "description": [
@@ -780,7 +798,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["c54b7414-d22c-5b2d-a401-9681f062e9d0"]
   },
   {
     "id": "58545853-408b-5c46-a4f7-2d6e79faf11a",
@@ -793,7 +812,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 312,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=142"
       }
     ],
     "description": [
@@ -910,7 +931,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3476"
       }
     ],
     "description": [
@@ -985,7 +1008,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["1ad91943-e915-590a-95a1-a31b82e262f2"]
   },
   {
     "id": "04892e52-2b2f-5d8f-88f2-2ef1d394b161",
@@ -998,7 +1022,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2726"
       }
     ],
     "description": [
@@ -1078,7 +1104,8 @@
     "data": {
       "category": "interaction",
       "universal": true
-    }
+    },
+    "supersedes": ["e59ccbb5-c7ab-5bca-9118-35ba82f35c5f"]
   },
   {
     "id": "6d96e8d9-2ea7-55e1-9604-0e05c92bcacc",
@@ -1178,7 +1205,8 @@
       ],
       "modes": ["encounter"],
       "universal": true
-    }
+    },
+    "supersedes": ["88f91c31-6d2f-5de4-b37d-116521cbf2ea"]
   },
   {
     "id": "4f5fea6d-b1ba-544c-90f8-d2cfc98f6390",
@@ -1191,7 +1219,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3478"
       }
     ],
     "description": [
@@ -1266,7 +1296,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["f936bd52-b7ee-5f84-8baa-7298d5364e4f"]
   },
   {
     "id": "dc5b223c-e85e-534a-882c-c1b6bd9772de",
@@ -1279,7 +1310,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=194"
       }
     ],
     "description": [
@@ -1396,7 +1429,8 @@
       "category": "interaction",
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["d877eacd-678e-53b6-8b68-8ce7dc6522dc"]
   },
   {
     "id": "8e216a58-83cd-5371-b5af-d181575a8287",
@@ -1493,7 +1527,8 @@
       "category": "interaction",
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["e1ec12c8-9838-5cb4-be0b-7c05cca7c1dd"]
   },
   {
     "id": "8b43d69e-86c0-548f-a51a-bf252686b774",
@@ -1587,7 +1622,8 @@
       "category": "interaction",
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["08268e7e-2426-511e-acb5-b059e9687f13"]
   },
   {
     "id": "5c4b2f06-8b94-54d8-a294-d43587963de7",
@@ -1600,7 +1636,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 312,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=147"
       }
     ],
     "description": [
@@ -1732,7 +1770,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=167"
       }
     ],
     "description": [
@@ -1851,7 +1891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=162"
       }
     ],
     "description": [
@@ -1948,7 +1990,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 315,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=169"
       }
     ],
     "description": [
@@ -1998,7 +2042,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 187,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2725"
       }
     ],
     "description": [
@@ -2078,7 +2124,8 @@
     "data": {
       "category": "interaction",
       "universal": true
-    }
+    },
+    "supersedes": ["2ee76b91-c853-5504-a4db-55087e558016"]
   },
   {
     "id": "f6c5c9fd-fbb6-52d2-87c4-12c11d44b583",
@@ -2091,7 +2138,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 219,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2799"
       }
     ],
     "description": [
@@ -2121,7 +2170,8 @@
     "data": {
       "category": "interaction",
       "universal": true
-    }
+    },
+    "supersedes": ["d4cbc4ed-f78a-5238-9473-816ce8a4fe09"]
   },
   {
     "id": "d5ce0e01-247f-5f37-ba4b-2e92a0063641",
@@ -2134,7 +2184,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 314,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=163"
       }
     ],
     "description": [
@@ -2231,7 +2283,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 316,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=171"
       }
     ],
     "description": [
@@ -2350,7 +2404,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 312,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=143"
       }
     ],
     "description": [
@@ -2400,7 +2456,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=191"
       }
     ],
     "description": [
@@ -2536,7 +2594,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 317,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=182"
       }
     ],
     "description": [
@@ -2633,7 +2693,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 312,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=145"
       }
     ],
     "description": [
@@ -2772,7 +2834,8 @@
       "category": "interaction",
       "modes": ["exploration"],
       "universal": true
-    }
+    },
+    "supersedes": ["5f9e39ea-00f1-5550-8a6b-e6b790c3d174"]
   },
   {
     "id": "8526c055-2763-5706-9363-9f45afd4e7fb",
@@ -2785,7 +2848,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 311,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=139"
       }
     ],
     "description": [
@@ -2883,7 +2948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 319,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=195"
       }
     ],
     "description": [
@@ -3001,7 +3068,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3518"
       }
     ],
     "description": [
@@ -3057,7 +3126,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["7e28f2c3-b0ee-53ea-88ed-08c3974311d8"]
   },
   {
     "id": "6f5eadb6-ca50-553a-9dd2-a3875b2219fa",
@@ -3137,7 +3207,8 @@
       "category": "interaction",
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["06924c9e-0c65-5e20-b52f-41254cbe412b"]
   },
   {
     "id": "aac6c117-18c3-5ab3-85b5-16c62b744918",
@@ -3203,7 +3274,8 @@
       "category": "interaction",
       "modes": ["downtime"],
       "universal": true
-    }
+    },
+    "supersedes": ["2e21bf6f-a186-599e-b920-d99f11c0cf2a"]
   },
   {
     "id": "f56efda4-3bd4-5641-a9a2-0a707dbfa861",
@@ -3216,7 +3288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 203,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3477"
       }
     ],
     "description": [
@@ -3291,7 +3365,8 @@
         }
       ],
       "modes": ["encounter"]
-    }
+    },
+    "supersedes": ["950c44ea-8676-59f5-856c-ead278aecf67"]
   },
   {
     "id": "65440de7-a877-5d0c-b054-8da270fdd8f1",
@@ -3304,7 +3379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3519"
       }
     ],
     "description": [
@@ -3352,7 +3429,8 @@
       ],
       "modes": ["encounter"],
       "universal": true
-    }
+    },
+    "supersedes": ["cdbb6956-0ecb-5bdb-9975-6b895caf066f"]
   },
   {
     "id": "1c2be296-6882-5301-a67e-a3bd7cf20f18",
@@ -3365,7 +3443,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 212,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=3520"
       }
     ],
     "description": [
@@ -3413,7 +3493,8 @@
       ],
       "modes": ["encounter"],
       "universal": true
-    }
+    },
+    "supersedes": ["072a08d0-fe17-53b4-8206-837c342fe64c"]
   },
   {
     "id": "558614f4-9f66-5063-9741-0e59440b980d",
@@ -3426,7 +3507,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 318,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=192"
       }
     ],
     "description": [
@@ -3533,7 +3616,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 312,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=146"
       }
     ],
     "description": [
@@ -3651,7 +3736,8 @@
     "data": {
       "category": "interaction",
       "universal": true
-    }
+    },
+    "supersedes": ["8d79b87c-ee3e-5678-90d6-6bf52dcf7396"]
   },
   {
     "id": "d5ed7689-0d09-5795-a837-066f2942b5f9",
@@ -3664,7 +3750,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 310,
+        "aon": "https://2e.aonprd.com/Relics.aspx?ID=126"
       }
     ],
     "description": [

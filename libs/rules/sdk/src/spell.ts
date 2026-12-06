@@ -2,13 +2,15 @@ import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { removesConditions } from './condition';
 import { Slug } from './content-id';
 import { ContentText } from './content-text';
 import { DamageTypeSchema } from './damage';
 import { DamageFormula, SpellDamageFormula } from './damage-formula';
+import { FormEffects } from './form-effects';
 import { RulesMessage } from './messages';
-import { DamageCategorySchema } from './rich-text';
-import { CastTime, castingFields, SpellArea, SpellDefense, SpellDuration, SpellRange } from './spell-casting';
+import { DamageCategorySchema, RichText } from './rich-text';
+import { castingFields, CastTime, SpellArea, SpellDefense, SpellDuration, SpellRange } from './spell-casting';
 import { SPELL_RANK_MAX, SpellRank } from './spell-rank';
 import { SpellTargets } from './spell-targets';
 import { MagicTraditionSchema } from './spellcasting-tradition';
@@ -18,6 +20,7 @@ import { Feet } from './units';
 
 /** Whether a damage part harms, heals, or both (Heal on the living and the undead). */
 export const DamageKind = { Damage: 'damage', Healing: 'healing' } as const;
+
 export type DamageKind = ValueOf<typeof DamageKind>;
 
 const DAMAGE_KINDS = Object.keys(DamageKind).length;
@@ -26,6 +29,7 @@ const MATERIALS_MAX = 4;
 
 /** Names a damage part so heightening can add to it (Foundry pf2e's damage record key, `0`). */
 const DamagePartKey = Slug.brand<'DamagePartKey'>();
+
 type DamagePartKey = z.infer<typeof DamagePartKey>;
 
 /**
@@ -41,6 +45,7 @@ const SpellDamage = z.strictObject({
   /** The materials the damage counts as (Moonbeam's silver), for weaknesses and resistances that name one. */
   materials: z.array(DamageException).min(1).max(MATERIALS_MAX).readonly().check(uniqueItems).optional(),
 });
+
 export type SpellDamage = z.infer<typeof SpellDamage>;
 
 /** A spell's damage parts, each key once. */
@@ -50,6 +55,7 @@ const SpellDamageParts = z
   .readonly()
   .check((context) => {
     const seen = new Set<DamagePartKey>();
+
     for (const [index, { key }] of context.value.entries()) {
       if (seen.has(key)) {
         context.issues.push({
@@ -59,6 +65,7 @@ const SpellDamageParts = z
           ...issueParams(message(RulesMessage.ListDuplicate, { value: key })),
         });
       }
+
       seen.add(key);
     }
   });
@@ -67,6 +74,7 @@ const SpellDamageParts = z
 const DamageIncrease = z.strictObject({ key: DamagePartKey, formula: DamageFormula });
 
 export const HeighteningType = { Interval: 'interval', Fixed: 'fixed' } as const;
+
 export type HeighteningType = ValueOf<typeof HeighteningType>;
 
 /** How many ranks one heightening step spans: "Heightened (+2)" is 2. */
@@ -115,6 +123,7 @@ const FixedHeightening = z.strictObject({
 });
 
 const Heightening = z.discriminatedUnion('type', [IntervalHeightening, FixedHeightening]);
+
 export type Heightening = z.infer<typeof Heightening>;
 
 const TRADITIONS_MAX = 4;
@@ -140,24 +149,27 @@ const SpellVariant = z
   .refine(({ name: _name, ...changes }) => Object.values(changes).some((change) => change !== undefined), {
     ...issueParams(message(RulesMessage.SpellVariantEmpty)),
   });
+
 export type SpellVariant = z.infer<typeof SpellVariant>;
 
 type SpellCheck = z.core.ParsePayload<{
   readonly rank: SpellRank;
-  readonly damage: readonly SpellDamage[];
+  readonly damage: ReadonlyArray<SpellDamage>;
   readonly heightening?: Heightening | undefined;
-  readonly variants?: readonly SpellVariant[] | undefined;
+  readonly variants?: ReadonlyArray<SpellVariant> | undefined;
+  readonly dismiss?: true | undefined;
+  readonly dismissNote?: RichText | undefined;
 }>;
 
-function pushIssue(context: SpellCheck, path: readonly PropertyKey[], descriptor: MessageDescriptor): void {
+function pushIssue(context: SpellCheck, path: ReadonlyArray<PropertyKey>, descriptor: MessageDescriptor): void {
   context.issues.push({ code: 'custom', input: context.value, path: [...path], ...issueParams(descriptor) });
 }
 
 /** The heightening at `path`, and the damage parts it adds to. */
 interface Increases {
-  readonly path: readonly PropertyKey[];
+  readonly path: ReadonlyArray<PropertyKey>;
   readonly heightening: Heightening | undefined;
-  readonly damage: readonly SpellDamage[];
+  readonly damage: ReadonlyArray<SpellDamage>;
 }
 
 /** Interval heightening adds to damage parts in `damage`. */
@@ -165,7 +177,9 @@ function checkIncreasesAt(context: SpellCheck, { path, heightening, damage }: In
   if (heightening?.type !== HeighteningType.Interval) {
     return;
   }
+
   const keys = new Set(damage.map(({ key }) => key));
+
   for (const [index, { key }] of heightening.damage.entries()) {
     if (!keys.has(key)) {
       pushIssue(context, [...path, 'damage', index, 'key'], message(RulesMessage.SpellDamageKey, { key }));
@@ -177,6 +191,7 @@ function checkIncreasesAt(context: SpellCheck, { path, heightening, damage }: In
 function checkIncreases(context: SpellCheck): void {
   const { damage, heightening, variants = [] } = context.value;
   checkIncreasesAt(context, { path: ['heightening'], heightening, damage });
+
   for (const [index, variant] of variants.entries()) {
     const path = ['variants', index, 'heightening'];
     checkIncreasesAt(context, { path, heightening: variant.heightening, damage: variant.damage ?? damage });
@@ -184,19 +199,28 @@ function checkIncreases(context: SpellCheck): void {
 }
 
 /** Fixed heightening at `path` names each rank once, above the spell's own. */
-function checkRanksAt(context: SpellCheck, path: readonly PropertyKey[], heightening: Heightening | undefined): void {
+function checkRanksAt(
+  context: SpellCheck,
+  path: ReadonlyArray<PropertyKey>,
+  heightening: Heightening | undefined,
+): void {
   const { rank } = context.value;
+
   if (heightening?.type !== HeighteningType.Fixed) {
     return;
   }
+
   const seen = new Set<SpellRank>();
+
   for (const [index, heightened] of heightening.ranks.entries()) {
     const at = [...path, 'ranks', index, 'rank'];
+
     if (heightened.rank <= rank) {
       pushIssue(context, at, message(RulesMessage.SpellHeightenAbove, { rank }));
     } else if (seen.has(heightened.rank)) {
       pushIssue(context, at, message(RulesMessage.ListDuplicate, { value: heightened.rank }));
     }
+
     seen.add(heightened.rank);
   }
 }
@@ -205,8 +229,18 @@ function checkRanksAt(context: SpellCheck, path: readonly PropertyKey[], heighte
 function checkHeightenedRanks(context: SpellCheck): void {
   const { heightening, variants = [] } = context.value;
   checkRanksAt(context, ['heightening'], heightening);
+
   for (const [index, variant] of variants.entries()) {
     checkRanksAt(context, ['variants', index, 'heightening'], variant.heightening);
+  }
+}
+
+/** A note on ending a spell early is for a spell that does not take the Dismiss action. */
+function checkDismiss(context: SpellCheck): void {
+  const { dismiss, dismissNote } = context.value;
+
+  if (dismiss === true && dismissNote !== undefined) {
+    pushIssue(context, ['dismissNote'], message(RulesMessage.SpellDismissBoth));
   }
 }
 
@@ -218,15 +252,30 @@ function checkHeightenedRanks(context: SpellCheck): void {
 export const SpellData = z
   .strictObject({
     ...castingFields,
+    ...removesConditions,
     traditions: z.array(MagicTraditionSchema).max(TRADITIONS_MAX).readonly().check(uniqueItems),
     damage: SpellDamageParts,
     heightening: Heightening.optional(),
     variants: z.array(SpellVariant).min(1).max(VARIANTS_MAX).readonly().optional(),
+    /** Ending it takes the Dismiss action, 1 action when done during a turn (Mirror Image); otherwise it ends at will. */
+    dismiss: z.literal(true).optional(),
+    /** Ending it early has a condition or a cost of its own (a free action or reaction, with a trigger), which a Dismiss button shows. */
+    dismissNote: RichText.optional(),
     /** It counteracts (Dispel Magic). */
     counteraction: z.boolean().optional(),
+    /**
+     * The effects casting it can put on the caster, one per form it offers (Animal Form has one for each animal), so
+     * casting can offer the forms. An effect with a predicate is offered only to a character it holds for (Untamed Form
+     * lists Plant Form for a character with `feat:plant-shape`).
+     */
+    effects: FormEffects.optional(),
+    /** Casting it changes the form the caster is already in to one of its `effects`, keeping the time left, rather than putting a form on (Untamed Shift). */
+    shiftsForm: z.literal(true).optional(),
   })
   .check((context) => {
     checkIncreases(context);
     checkHeightenedRanks(context);
+    checkDismiss(context);
   });
+
 export type SpellData = z.infer<typeof SpellData>;

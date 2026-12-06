@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3055"
       }
     ],
     "description": [
@@ -123,7 +125,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3055"
       }
     ],
     "description": [
@@ -229,7 +233,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["70e40df5-b4f1-58c2-a312-068896d75f5f"]
   },
   {
     "id": "85834e2a-8034-56ab-8240-08aab611bc19",
@@ -243,7 +248,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5217"
       }
     ],
     "description": [
@@ -379,7 +386,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 144,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5222"
       }
     ],
     "description": [
@@ -503,7 +512,68 @@
           {
             "type": "check",
             "statistic": "save:fortitude",
-            "dc": 20
+            "dc": 20,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "The creature takes no damage, but is "
+                },
+                {
+                  "type": "ref",
+                  "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+                },
+                {
+                  "type": "text",
+                  "text": " until the end of its next turn."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The creature takes half damage and is off-guard until the end of its next turn."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes full damage, is off-guard until the end of its next turn, and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The creature takes double damage and is "
+                },
+                {
+                  "type": "ref",
+                  "id": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
+                  "label": "Stunned 3"
+                },
+                {
+                  "type": "text",
+                  "text": ". When it recovers from being stunned, it is "
+                },
+                {
+                  "type": "ref",
+                  "id": "13584c6a-a624-511c-a5de-0c36a9136b9e",
+                  "label": "Slowed 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -657,7 +727,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5218"
       }
     ],
     "description": [
@@ -764,7 +836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 143,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5219"
       }
     ],
     "description": [
@@ -939,7 +1013,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "the-dead-gods-hand"
+        "book": "the-dead-gods-hand",
+        "page": 142,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=5212"
       }
     ],
     "description": [

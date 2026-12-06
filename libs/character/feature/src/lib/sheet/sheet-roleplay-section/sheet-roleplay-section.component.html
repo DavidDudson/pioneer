@@ -1,24 +1,14 @@
-<fr-stack gap="md">
+<fr-stack>
+  @if (form(); as form) {
+    <fr-text tone="muted">{{ 'character.sheet.roleplay.inForm' | transloco: { name: form } }}</fr-text>
+    @if (formTraits(); as traits) {
+      <fr-text>{{ 'character.sheet.roleplay.formAppearance' | transloco: { name: form, traits: traits } }}</fr-text>
+    }
+  }
   <fr-inline-field [label]="'character.sheet.roleplay.appearance' | transloco" [edit]="appearance">
-    <fr-text-area
-      frInlineEditor
-      [ariaLabel]="'character.sheet.roleplay.appearance' | transloco"
-      [rows]="rows"
-      [value]="appearance.draft()"
-      (valueChange)="appearance.change($event)"
-      (committed)="appearance.flushSoon()"
-      (cancelled)="appearance.cancel()"
-    />
+    <fr-text-area frInlineEditor [rows]="rows" />
   </fr-inline-field>
   <fr-inline-field [label]="'character.sheet.roleplay.personality' | transloco" [edit]="personality">
-    <fr-text-area
-      frInlineEditor
-      [ariaLabel]="'character.sheet.roleplay.personality' | transloco"
-      [rows]="rows"
-      [value]="personality.draft()"
-      (valueChange)="personality.change($event)"
-      (committed)="personality.flushSoon()"
-      (cancelled)="personality.cancel()"
-    />
+    <fr-text-area frInlineEditor [rows]="rows" />
   </fr-inline-field>
 </fr-stack>

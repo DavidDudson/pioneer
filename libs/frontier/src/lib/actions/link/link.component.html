@@ -18,6 +18,18 @@
   <a [class]="classes()" [href]="`#${id}`" [attr.aria-label]="ariaLabel()" (click)="skip($event, id)"
     ><ng-container [ngTemplateOutlet]="content"
   /></a>
+} @else if (selected() !== undefined) {
+  <!-- The caller says which link is current, so the route match (routerLinkActive) is left out. -->
+  <a
+    [class]="classes()"
+    [attr.aria-current]="selected() ? 'page' : null"
+    [routerLink]="to()"
+    [queryParams]="queryParams()"
+    [state]="state()"
+    [attr.aria-label]="ariaLabel()"
+    (click)="follow($event)"
+    ><ng-container [ngTemplateOutlet]="content"
+  /></a>
 } @else {
   <a
     routerLinkActive
@@ -25,9 +37,11 @@
     [class]="classes()"
     [routerLink]="to()"
     [queryParams]="queryParams()"
+    [state]="state()"
     [routerLinkActiveOptions]="activeOptions()"
     [attr.aria-label]="ariaLabel()"
     (isActiveChange)="setCurrent($event)"
+    (click)="follow($event)"
     ><ng-container [ngTemplateOutlet]="content"
   /></a>
 }

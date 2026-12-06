@@ -1,40 +1,38 @@
+<ng-template #body let-titleId="titleId">
+  @if (!overlay()) {
+    <div
+      [class]="handleClasses"
+      [attr.aria-label]="'frontier.drawer.resize' | transloco: { title: title() }"
+      [attr.aria-valuetext]="widthLabel() | transloco"
+      [(frDrawerResize)]="width"
+    ></div>
+  }
+  <fr-sheet [title]="title()" [titleId]="titleId" (closed)="close()">
+    <ng-content />
+  </fr-sheet>
+</ng-template>
 @if (open()) {
-  <!-- eslint-disable-next-line pioneer/no-interruptions -- the one modal (ADR-0065): a full-screen drawer below `lg`, docked and non-modal above it. -->
-  <dialog #panel [attr.aria-label]="title()" [class]="panelClasses()" (cancel)="cancelFromDialog($event)">
-    @if (!overlay()) {
-      <div
-        role="separator"
-        tabindex="0"
-        aria-orientation="vertical"
-        aria-valuemin="0"
-        [class]="handleClasses"
-        [attr.aria-label]="'frontier.drawer.resize' | transloco: { title: title() }"
-        [attr.aria-valuemax]="widths.length - 1"
-        [attr.aria-valuenow]="widthIndex()"
-        [attr.aria-valuetext]="widthLabel() | transloco"
-        (keydown)="resizeFromKeyboard($event)"
-        (pointerdown)="startResize($event)"
-        (pointermove)="dragResize($event)"
-        (pointerup)="endResize($event)"
-        (pointercancel)="endResize($event)"
-      ></div>
-    }
-    <div [class]="contentClasses">
-      <div [class]="headerClasses">
-        <div #heading tabindex="-1" [class]="headingClasses">
-          <fr-heading variant="subheading" [level]="2">{{ title() }}</fr-heading>
-        </div>
-        <fr-button
-          iconOnly
-          size="sm"
-          [ariaLabel]="'frontier.drawer.close' | transloco: { title: title() }"
-          [variant]="ButtonVariant.Ghost"
-          (pressed)="close()"
-        >
-          <fr-icon [icon]="closeIcon" />
-        </fr-button>
-      </div>
-      <ng-content />
-    </div>
-  </dialog>
+  @if (overlay()) {
+    <!-- eslint-disable-next-line pioneer/no-interruptions -- the one modal (ADR-0065): a full-screen drawer below `lg`. -->
+    <dialog
+      #dialog
+      [attr.aria-labelledby]="dialogTitleId"
+      [class]="panelClasses()"
+      [animate.leave]="leaveClasses()"
+      (cancel)="cancelFromDialog($event)"
+      (scroll)="rememberScroll($event)"
+    >
+      <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: dialogTitleId }" />
+    </dialog>
+  } @else {
+    <aside
+      #aside
+      [attr.aria-labelledby]="asideTitleId"
+      [class]="panelClasses()"
+      [animate.leave]="leaveClasses()"
+      (scroll)="rememberScroll($event)"
+    >
+      <ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ titleId: asideTitleId }" />
+    </aside>
+  }
 }

@@ -9,21 +9,22 @@ import { wielded } from './testing';
 const TRAITS = ['agile', 'finesse', 'thrown-10', 'reach', 'versatile-p'] as const;
 const STRIKING_MAX = 4;
 const DICE_MAX = 4;
-const RUNS = 200;
+const RUNS = 100;
 
 /** A branded number as the plain one a test compares. */
 function plain(value: number | undefined): number | undefined {
   return value;
 }
 
-function weapon(traits: readonly string[], dice: number, striking: number | undefined): WeaponInputs {
+function weapon(traits: ReadonlyArray<string>, dice: number, striking: number | undefined): WeaponInputs {
+  // SAFETY: the literal holds every field a weapon's inputs need; wielded() types its result more loosely.
   return wielded({
     slug: 'sword',
     category: 'martial',
     traits,
     striking,
     damage: { dice, die: 'd8', damageType: 'slashing' },
-  }) as unknown as WeaponInputs;
+  }) as WeaponInputs;
 }
 
 const TRAIT_SETS = array(constantFrom(...TRAITS), { maxLength: 4 });

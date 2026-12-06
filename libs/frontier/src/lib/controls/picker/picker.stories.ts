@@ -5,6 +5,7 @@ import { expect, waitFor, within } from 'storybook/test';
 import * as z from 'zod';
 
 import { InlineEdit } from '../../inline-edit/inline-edit';
+import { InlineEditor as InlineEditorDirective } from '../../inline-edit/inline-editor.directive';
 import { InlineField } from '../../inline-edit/inline-field/inline-field.component';
 import { succeedSlowly } from '../../testing/story-actions';
 import { pressKeys } from '../../testing/story-keyboard';
@@ -14,18 +15,19 @@ import { Picker } from './picker.component';
 
 type PickerStory = StoryObj<Picker<string, Feat>>;
 
-const FEW: readonly Feat[] = FEATS.slice(0, 6);
+const FEW: ReadonlyArray<Feat> = FEATS.slice(0, 6);
 const PICKED = 'feat-2';
-const FUNCTION_INPUTS: (keyof Picker<string, Feat>)[] = ['rowValue', 'rowLabel', 'rowDisabled'];
+const FUNCTION_INPUTS: Array<keyof Picker<string, Feat>> = ['rowValue', 'rowLabel', 'rowDisabled'];
 
 /**
- * Pick one row of a table. The panel opens inline below the trigger, with a search box and sortable columns.
+ * Pick one row of a table. A table of several columns opens in a modal (a full-screen sheet on a phone) with a search
+ * box and sortable columns; a single column opens inline below the trigger.
  * Everything the rows depend on is the caller's: `searched`, `sorted` and `loadMore` go out, rows come back.
  */
 const meta: Meta<Picker<string, Feat>> = {
   title: 'Controls/Picker',
   component: Picker,
-  decorators: [moduleMetadata({ imports: [InlineField] })],
+  decorators: [moduleMetadata({ imports: [InlineEditorDirective, InlineField] })],
   argTypes: {
     rows: { control: false },
     columns: { control: false },
@@ -58,6 +60,7 @@ const meta: Meta<Picker<string, Feat>> = {
     template: `<fr-picker ${argsToTemplate(args, { exclude: FUNCTION_INPUTS })} [rowValue]="rowValue" [rowLabel]="rowLabel" [rowDisabled]="rowDisabled" />`,
   }),
 };
+
 export default meta;
 
 const OPEN: NonNullable<PickerStory['play']> = async ({ canvasElement, userEvent }) => {
@@ -77,6 +80,20 @@ export const Open: PickerStory = {
       await expect(canvas.getByRole('grid')).toBeVisible();
     });
     await expect(canvas.getAllByText('Needs expert in Athletics')).toHaveLength(1);
+    await expect(canvas.getByRole('dialog', { name: 'Feat' })).toBeVisible();
+  },
+};
+
+/** One column is a short list of names: it stays inline in the page flow, with no dialog. */
+export const SingleColumnInline: PickerStory = {
+  args: { columns: COLUMNS.slice(0, 1) },
+  play: async (context) => {
+    await OPEN(context);
+    const canvas = within(context.canvasElement);
+    await waitFor(async () => {
+      await expect(canvas.getByRole('grid')).toBeVisible();
+    });
+    await expect(canvas.queryByRole('dialog')).toBeNull();
   },
 };
 
@@ -118,6 +135,7 @@ export const ScrollToLoadMore: PickerStory = {
 export const InlineEditor: PickerStory = {
   render: (args) => {
     const source = signal<string | undefined>(PICKED);
+
     const edit = new InlineEdit<string>({
       source,
       empty: '',
@@ -127,22 +145,18 @@ export const InlineEditor: PickerStory = {
         source.set(value);
       },
     });
+
     return {
       props: { ...args, edit },
       template: `
         <fr-inline-field label="Feat" [edit]="edit">
           <fr-picker
             frInlineEditor
-            ariaLabel="Feat"
             [columns]="columns"
             [rowValue]="rowValue"
             [rowLabel]="rowLabel"
             [rowDisabled]="rowDisabled"
             [rows]="rows"
-            [value]="edit.draft()"
-            (valueChange)="edit.change($event)"
-            (committed)="edit.flushSoon()"
-            (cancelled)="edit.cancel()"
           />
         </fr-inline-field>
       `,

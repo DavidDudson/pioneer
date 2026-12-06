@@ -1,10 +1,10 @@
 /** Merisiel's sheet in a routed page, for the sheet page specs. */
-import { HttpTestingController } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import type { Provider } from '@angular/core';
+import { DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { CharacterId, SheetMode } from '@pioneer/character/domain';
+import { CharacterId, CORE_RULE_LIMITS, SheetMode } from '@pioneer/character/domain';
 import { frontierMessages } from '@pioneer/frontier';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { PackContentsLoader } from '@pioneer/rules/sdk';
@@ -12,14 +12,16 @@ import { provideI18n } from '@pioneer/shared/web';
 import { QueryClient } from '@tanstack/angular-query-experimental';
 import { beforeAll, expect, onTestFinished, vi } from 'vitest';
 
-import { characterRoutes } from '../character.routes';
+import type { JsonObject } from './json-fixture';
 import {
   PREBUILD_TIMEOUT,
   prebuildServerStateTesting,
   provideServerStateTesting,
 } from './provide-server-state-testing';
-import { answerRuleLimitsRead } from './rule-limit-reads-testing';
+import { answerCompanionsRead, answerItemApprovalsRead } from './rule-limit-reads-testing';
 import { ruleLimitSettingsOf } from './rule-limit-settings-testing';
+import { answerSheetBundle, NO_CHARACTER_PACKS, NO_VARIANT_RULES, playOf } from './sheet-reads-testing';
+import { SHEET_TEST_ROUTES } from './sheet-routes-testing';
 
 /**
  * Loads the sheet page's chunk (the page, the engine and the tabs under it) before the first test of each spec file.
@@ -29,8 +31,9 @@ import { ruleLimitSettingsOf } from './rule-limit-settings-testing';
 beforeAll(async () => {
   await import('../sheet/character-sheet-page/character-sheet-page.component');
 }, PREBUILD_TIMEOUT);
+
 /** How long a sheet may take to open: its registries build from the official packs, slow on a busy CI runner. */
-const SHEET_OPEN_TIMEOUT = 20_000;
+const SHEET_OPEN_TIMEOUT = 45_000;
 
 /** How often a read waited for is tried again, in ms: the default 50 ms, chained over a page's reads, was most of an open. */
 const POLL_INTERVAL = 5;
@@ -92,15 +95,17 @@ const MERISIEL_SLOTS = [
   { status: 'filled', key: 'flaw:1:ancestry:0', subject: { kind: 'flaw' }, selection: 'int' },
 ];
 
-/** Merisiel as the server sends her sheet. */
 /** A sheet's languages before an ancestry grants any: none known, none to add. */
 const NO_LANGUAGES = { known: [], open: 0 } as const;
 
 function sheetOf(
-  character: object,
-  { slots = MERISIEL_SLOTS, languages = NO_LANGUAGES, deity }: SheetOptions = {},
-): object {
-  return { character, slots, languages, ...(deity === undefined ? {} : { deity }) };
+  character: JsonObject,
+  { slots = MERISIEL_SLOTS, languages = NO_LANGUAGES, deity, authors }: SheetOptions = {},
+): JsonObject {
+  const sheet = { character, slots, languages };
+  const withDeity = deity === undefined ? sheet : { ...sheet, deity };
+
+  return authors === undefined ? withDeity : { ...withDeity, authors };
 }
 
 /** Opens a sheet at the character's own address, with no tab named. */
@@ -108,87 +113,45 @@ export const NO_TAB = 'none';
 
 /** What else a sheet opens with: the slots the server read, and the content packs served. */
 export interface SheetOptions {
-  readonly slots?: readonly object[];
+  readonly slots?: ReadonlyArray<JsonObject>;
   /** The languages the server read; none by default. */
-  readonly languages?: object;
+  readonly languages?: JsonObject;
   /** The deity the server read; none by default. */
-  readonly deity?: object;
-  readonly packs?: readonly PackContentsLoader[];
+  readonly deity?: JsonObject;
+  /** The names of the users who authored the character's overrides; none by default. */
+  readonly authors?: ReadonlyArray<JsonObject>;
+  readonly packs?: ReadonlyArray<PackContentsLoader>;
   /** The tab to open, Plan by default; `NO_TAB` opens the character's own address, which opens the last tab. */
   readonly tab?: SheetMode | typeof NO_TAB;
+  /** The section of the tab to open, by its path; a tab builds only the section it shows, the first by default. */
+  readonly section?: string;
   /** The play state the server read; undamaged, at revision 1, by default. */
-  readonly play?: object;
+  readonly play?: JsonObject;
   /** The sections where the server has the user showing grant-only feats; none by default. */
-  readonly featDisplay?: object;
+  readonly featDisplay?: JsonObject;
   /** The packs the server has the character using; only the owner's choice of none by default. */
-  readonly characterPacks?: object;
+  readonly characterPacks?: JsonObject;
   /** The variant rules the server has the character using; none, for its owner to change, by default. */
-  readonly characterVariantRules?: object;
-  readonly ruleLimitSettings?: object;
+  readonly characterVariantRules?: JsonObject;
+  readonly ruleLimitSettings?: JsonObject;
   /** What the server has the character using that its campaign has not enabled; nothing by default. */
-  readonly unenabledContent?: object;
+  readonly unenabledContent?: JsonObject;
+  readonly providers?: ReadonlyArray<Provider>;
 }
 
 /** What a character in no campaign uses that no campaign has enabled: nothing. */
 const NO_UNENABLED = { variantRules: [], packs: [], items: [] };
 
-/** The variant rules of a character that has enabled none, which its owner may change. */
-const NO_VARIANT_RULES = { decidedBy: 'character', manageable: true, enabled: [], available: [] };
+export { answerItemApprovalsRead } from './rule-limit-reads-testing';
 
-/** The packs of a character that has enabled none, which its owner may change. */
-const NO_CHARACTER_PACKS = { decidedBy: 'character', manageable: true, enabled: [], candidates: [] };
-
-/** The play state the server holds, at `revision`. */
-export function playOf(damage: number, temp: number, revision = 1): object {
-  return { revision, play: { hp: { damage, temp } } };
-}
-
-/** The play state of a character at 0 Hit Points with the death track's `track` conditions, at `revision`. */
-export function deathOf(track: object, revision = 1): object {
-  return { revision, play: { hp: { damage: 15, temp: 0 }, ...track } };
-}
-
-/**
- * Answers the sheet's read of its play state, made once the character is selected; left unanswered it keeps the
- * application unstable, so a spec waiting on it never settles.
- */
-export async function answerPlayRead(play: object = playOf(0, 0)): Promise<void> {
-  await vi.waitFor(
-    () => {
-      TestBed.inject(HttpTestingController)
-        .expectOne({ method: 'GET', url: `/api/characters/${id}/play` })
-        .flush(play);
-    },
-    { interval: POLL_INTERVAL },
-  );
-}
-
-/** Answers the sheet's read of one of the character's `/api/characters/:id/<path>` resources with `body`. */
-async function answerRead(path: string, body: object): Promise<void> {
-  await vi.waitFor(
-    () => {
-      TestBed.inject(HttpTestingController)
-        .expectOne({ method: 'GET', url: `/api/characters/${id}/${path}` })
-        .flush(body);
-    },
-    { interval: POLL_INTERVAL },
-  );
-}
-
-/** Answers the read of the character's packs; the content registry waits for it on every tab. */
-export async function answerPacksRead(packs: object = NO_CHARACTER_PACKS): Promise<void> {
-  await answerRead('packs', packs);
-}
-
-/** Answers the read of the character's variant rules; the content registry also waits for it. */
-export async function answerVariantRulesRead(rules: object = NO_VARIANT_RULES): Promise<void> {
-  await answerRead('variant-rules', rules);
-}
-
-export { answerRuleLimitsRead } from './rule-limit-reads-testing';
+export { answerSheetBundle, playOf } from './sheet-reads-testing';
 
 /** The server's answer to an edit of Merisiel: her sheet, and the picks the edit cleared. */
-export function patchedOf(character: object, slots: readonly object[], cleared: readonly object[] = []): object {
+export function patchedOf(
+  character: JsonObject,
+  slots: ReadonlyArray<JsonObject>,
+  cleared: ReadonlyArray<JsonObject> = [],
+): JsonObject {
   return { character, slots, cleared, languages: NO_LANGUAGES };
 }
 
@@ -196,11 +159,16 @@ export function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
-function sheetUrl(tab: SheetMode | typeof NO_TAB = SheetMode.Plan): string {
-  return tab === NO_TAB ? `/characters/${id}` : `/characters/${id}/${tab}`;
+function sheetUrl(tab: SheetMode | typeof NO_TAB = SheetMode.Plan, section?: string): string {
+  if (tab === NO_TAB) {
+    return `/characters/${id}`;
+  }
+
+  return section === undefined ? `/characters/${id}/${tab}` : `/characters/${id}/${tab}/${section}`;
 }
 
 /** The harness behind each sheet `openSheet` rendered, by its root. */
@@ -211,39 +179,75 @@ export interface OpenSheet {
   readonly root: HTMLElement;
 }
 
-/** Answers the sheet's reads of the character, its play state, its packs and its variant rules. */
-async function answerReads(character: object, options: SheetOptions): Promise<void> {
-  await vi.waitFor(
-    () => {
-      TestBed.inject(HttpTestingController).expectOne(`/api/characters/${id}`).flush(sheetOf(character, options));
-    },
-    { interval: POLL_INTERVAL },
-  );
-  await answerPlayRead(options.play);
-  // Every tab reads the character's packs: the content registry waits for them to build over the right ones.
-  await answerPacksRead(options.characterPacks);
-  await answerVariantRulesRead(options.characterVariantRules);
-  await answerRuleLimitsRead();
+/** The sheet bundle the server answers a character's owner with: the sheet, and every read the stores would make. */
+function bundleOf(character: JsonObject, options: SheetOptions): JsonObject {
+  return {
+    sheet: sheetOf(character, options),
+    ruleLimits: CORE_RULE_LIMITS,
+    play: options.play ?? playOf(0, 0),
+    featDisplay: options.featDisplay ?? { showGrantOnly: [] },
+    // Every tab reads the character's packs: the content registry waits for them to build over the right ones.
+    packs: options.characterPacks ?? NO_CHARACTER_PACKS,
+    variantRules: options.characterVariantRules ?? NO_VARIANT_RULES,
+    ruleLimitSettings: options.ruleLimitSettings ?? ruleLimitSettingsOf(),
+    unenabled: options.unenabledContent ?? NO_UNENABLED,
+  };
+}
+
+/** Answers the sheet's read of its character with the bundle, and the panels' reads of what the bundle leaves out. */
+async function answerReads(character: JsonObject, options: SheetOptions): Promise<void> {
+  await answerSheetBundle(bundleOf(character, options));
+
+  // Plan (the rule-breaking warning) and the Exploration inventory read what the campaign approved; Encounter and Downtime don't, and neither does an Exploration section that is not the inventory, which builds nothing of it.
+  const readsApprovals =
+    options.tab === undefined ||
+    options.tab === SheetMode.Plan ||
+    (options.tab === SheetMode.Exploration && options.section === 'inventory');
+
+  if (readsApprovals) {
+    await answerItemApprovalsRead();
+  }
+
+  // The Encounter tab and the Downtime rest section ask for the companions: whether there is a familiar to list, or a dead one to replace.
+  const readsCompanions =
+    options.tab === SheetMode.Encounter ||
+    (options.tab === SheetMode.Downtime && (options.section === undefined || options.section === 'rest'));
+
+  if (readsCompanions) {
+    await answerCompanionsRead();
+  }
+}
+
+/** The page defers its form, last roll and drawers until the browser is idle, which a spec cannot time: render them now. */
+async function withDeferredRendered(opened: OpenSheet): Promise<OpenSheet> {
+  const deferred = await opened.harness.fixture.getDeferBlocks();
+  await Promise.all(deferred.map(async (block) => block.render(DeferBlockState.Complete)));
+  await TestBed.inject(ApplicationRef).whenStable();
+
+  return opened;
 }
 
 /**
  * Opens Merisiel's sheet (or `character`'s) at a tab in the document, so focus can move, and waits until it has loaded.
  * The tab it last had is never answered, so opening a tab never remembers it.
  */
-export async function openSheet(character: object = MERISIEL, options: SheetOptions = {}): Promise<OpenSheet> {
+export async function openSheet(character: JsonObject = MERISIEL, options: SheetOptions = {}): Promise<OpenSheet> {
   await prebuildServerStateTesting([], options.packs);
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([{ path: 'characters', children: characterRoutes }], withComponentInputBinding()),
+      provideRouter([{ path: 'characters', children: SHEET_TEST_ROUTES }], withComponentInputBinding()),
       ...provideServerStateTesting([], options.packs),
       provideI18n({ en: async () => frontierMessages }),
+      ...(options.providers ?? []),
     ],
   });
-  const harness = await RouterTestingHarness.create(sheetUrl(options.tab));
+  const harness = await RouterTestingHarness.create(sheetUrl(options.tab, options.section));
   const host: unknown = harness.fixture.nativeElement;
+
   if (!(host instanceof HTMLElement)) {
     throw new TypeError('Expected the harness to render an element');
   }
+
   document.body.append(host);
   onTestFinished(() => {
     host.remove();
@@ -252,17 +256,6 @@ export async function openSheet(character: object = MERISIEL, options: SheetOpti
   const root = present(harness.routeNativeElement);
   await vi.waitFor(
     async () => {
-      // The feats section reads the user''s feat filter once it renders; other tabs never ask.
-      for (const read of TestBed.inject(HttpTestingController).match(`/api/characters/${id}/feat-display`)) {
-        read.flush(options.featDisplay ?? { showGrantOnly: [] });
-      }
-      // The Plan tab's warning reads what its campaign has not enabled once it renders; other tabs never ask.
-      for (const read of TestBed.inject(HttpTestingController).match(`/api/characters/${id}/unenabled-content`)) {
-        read.flush(options.unenabledContent ?? NO_UNENABLED);
-      }
-      for (const read of TestBed.inject(HttpTestingController).match(`/api/characters/${id}/rule-limit-settings`)) {
-        read.flush(options.ruleLimitSettings ?? ruleLimitSettingsOf());
-      }
       // Through the application, not `harness.detectChanges()`, so render hooks (roving focus) run as in the app.
       await TestBed.inject(ApplicationRef).whenStable();
       expect(root.textContent).toContain('Merisiel');
@@ -271,28 +264,36 @@ export async function openSheet(character: object = MERISIEL, options: SheetOpti
     },
     { timeout: SHEET_OPEN_TIMEOUT, interval: POLL_INTERVAL },
   );
-  return remembered({ harness, root });
+
+  return remembered(await withDeferredRendered({ harness, root }));
 }
 
 /** `opened`, with its harness findable by its root. */
 function remembered(opened: OpenSheet): OpenSheet {
   HARNESSES.set(opened.root, opened.harness);
+
   return opened;
 }
 
 /** The harness that rendered `root`, for a spec that reaches a component the page rendered. */
 export function harnessOf(root: HTMLElement): RouterTestingHarness {
   const harness = HARNESSES.get(root);
+
   if (harness === undefined) {
     throw new Error('Expected a root that openSheet rendered');
   }
+
   return harness;
 }
 
 /** Opens a sheet as `openSheet` does. */
-export type SheetOpener = (character?: object, options?: SheetOptions) => Promise<OpenSheet>;
+export type SheetOpener = (character?: JsonObject, options?: SheetOptions) => Promise<OpenSheet>;
 
 /** `openSheet` at `tab` unless told otherwise, for a spec whose sections are on one tab. */
-export function openerAt(tab: SheetMode): SheetOpener {
-  return async (character = MERISIEL, options = {}) => openSheet(character, { tab, ...options });
+export function openerAt(tab: SheetMode, section?: string): SheetOpener {
+  return async (character = MERISIEL, options = {}) => {
+    const defaults: SheetOptions = section === undefined ? { tab } : { tab, section };
+
+    return openSheet(character, { ...defaults, ...options });
+  };
 }

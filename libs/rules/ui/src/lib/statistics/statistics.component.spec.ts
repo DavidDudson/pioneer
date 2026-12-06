@@ -1,20 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { StatisticKind } from '@pioneer/rules/sdk';
+import { Proficiency, StatisticKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {
   CONDITIONAL_STATISTICS,
   CYCLE,
   ENTRY_NAMES,
+  FIGHTER_FORTITUDE,
   FIGHTER_STATISTICS,
   GLOOM_WALKER,
 } from '../testing/breakdown-fixtures';
 import { BEATEN_STATISTICS } from '../testing/conditional-fixtures';
-import { PINNED_STATISTICS, PINNED_WILL } from '../testing/override-fixtures';
+import { FORM_STATISTICS } from '../testing/form-fixtures';
+import { ADJUSTED_WILL, PINNED_STATISTICS, PINNED_WILL } from '../testing/override-fixtures';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
-import { STATISTIC_ROLLER } from './statistic-roller';
-import type { RollableStatistic, StatisticRoller } from './statistic-roller';
 import { StatisticsMessage } from './statistics-messages';
 import type { NamedStatistic } from './statistics.component';
 import { StatisticsView } from './statistics.component';
@@ -23,6 +23,7 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -30,64 +31,57 @@ function textOf(element: Element): string {
   return element.textContent.replaceAll(/\s+/gu, ' ').trim();
 }
 
-async function render(statistics: readonly NamedStatistic[] | undefined): Promise<ComponentFixture<StatisticsView>> {
+async function render(
+  statistics: ReadonlyArray<NamedStatistic> | undefined,
+): Promise<ComponentFixture<StatisticsView>> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture = TestBed.createComponent(StatisticsView);
   fixture.componentRef.setInput('statistics', statistics);
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function hostOf(fixture: ComponentFixture<StatisticsView>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** An item's texts and badges in order, joined with " | " so the parts stay apart. */
 function partsOf(element: Element): string {
   return [...element.querySelectorAll('fr-text, fr-badge')]
+    .values()
     .filter((part) => part.querySelector('fr-text, fr-badge') === null)
     .map((part) => textOf(part))
+    .toArray()
     .join(' | ');
 }
 
 /** The statistics' rows, without the breakdowns' own list items. */
-function itemsOf(host: HTMLElement): Element[] {
+function itemsOf(host: HTMLElement): Array<Element> {
   return [...host.querySelectorAll('[role="listitem"]')].filter((item) => item.closest('pio-breakdown') === null);
 }
 
 /** Each row as read: a disclosure's summary, which names what it opens, or a failure's parts. */
-function rows(host: HTMLElement): string[] {
+function rows(host: HTMLElement): Array<string> {
   return itemsOf(host).map((item) => {
     const summary = item.querySelector('summary');
+
     return summary === null ? partsOf(item) : textOf(summary);
   });
 }
 
 /** Each row's conditional lines, as summarised under its disclosure. */
-function conditions(host: HTMLElement): string[][] {
+function conditions(host: HTMLElement): Array<Array<string>> {
   return itemsOf(host).map((item) =>
     [...item.querySelectorAll('pio-statistic-conditions fr-text')].map((part) => textOf(part)),
   );
 }
 
-/** A roller that records what it is asked to roll. */
-function recordingRoller(rolled: RollableStatistic[]): StatisticRoller {
-  return {
-    roll: (rollable: RollableStatistic): void => {
-      rolled.push(rollable);
-    },
-  };
-}
-
-async function renderWithRoller(rolled: RollableStatistic[]): Promise<HTMLElement> {
-  TestBed.configureTestingModule({
-    providers: [provideRulesUiI18nTesting(), { provide: STATISTIC_ROLLER, useValue: recordingRoller(rolled) }],
-  });
-  const fixture = TestBed.createComponent(StatisticsView);
-  fixture.componentRef.setInput('statistics', FIGHTER_STATISTICS);
-  await fixture.whenStable();
-  return hostOf(fixture);
+/** Fortitude, ranked. */
+function ranked(rank: Proficiency): NamedStatistic {
+  return { name: 'Fortitude', kind: StatisticKind.Check, result: FIGHTER_FORTITUDE, rank };
 }
 
 describe(StatisticsView, () => {
@@ -98,7 +92,8 @@ describe(StatisticsView, () => {
   });
 
   it("shows a statistic's note beside its row, and none beside the others", async () => {
-    const [first, ...rest] = FIGHTER_STATISTICS as [NamedStatistic, ...NamedStatistic[]];
+    // SAFETY: FIGHTER_STATISTICS is a non-empty fixture list, so it has the head the tuple type promises.
+    const [first, ...rest] = FIGHTER_STATISTICS as [NamedStatistic, ...Array<NamedStatistic>];
     const note = 'Trained by Acolyte and Cleric; the second training is lost';
     const host = hostOf(await render([{ ...first, note }, ...rest]));
 
@@ -117,6 +112,18 @@ describe(StatisticsView, () => {
     const host = hostOf(await render([{ name: 'Will', kind: StatisticKind.Check, result: PINNED_WILL }]));
 
     expect(rows(host)).toStrictEqual(['Will +9 Pinned computed +6']);
+  });
+
+  it('marks a total a user added a modifier to by hand, in text', async () => {
+    const host = hostOf(await render([{ name: 'Will', kind: StatisticKind.Check, result: ADJUSTED_WILL }]));
+
+    expect(rows(host)).toStrictEqual(['Will +8 Adjusted by hand']);
+  });
+
+  it('does not mark a total no user touched', async () => {
+    const host = hostOf(await render(FIGHTER_STATISTICS));
+
+    expect(rows(host).join(' ')).not.toContain('Adjusted by hand');
   });
 
   it('summarises a conditional line under its total, with when it holds and where it comes from', async () => {
@@ -226,35 +233,23 @@ describe(StatisticsView, () => {
     expect(host.querySelectorAll('[role="listitem"] fr-skeleton')).toHaveLength(5);
   });
 
-  describe('rolling', () => {
-    it('offers no roll button where the page provides no roller', async () => {
-      const host = hostOf(await render(FIGHTER_STATISTICS));
+  it('shows a rank as its letter beside the name, read out as the rank name', async () => {
+    const host = hostOf(await render([ranked(Proficiency.Expert)]));
 
-      expect(host.querySelectorAll('button[aria-label^="Roll "]')).toHaveLength(0);
-    });
+    const rank = present(itemsOf(host)[0]?.querySelector('pio-proficiency-rank'));
+    expect(rank.querySelector('[aria-hidden="true"]')?.textContent.trim()).toBe('E');
+    expect(rank.querySelector('.sr-only')?.textContent.trim()).toBe('Expert');
+  });
 
-    it('offers a roll button on each check, not on a DC or a value, naming what it rolls', async () => {
-      const host = await renderWithRoller([]);
-      const checks = FIGHTER_STATISTICS.filter(({ kind }) => kind === StatisticKind.Check).map(
-        ({ name }) => `Roll ${name}`,
-      );
-      const labels = [...host.querySelectorAll('button[aria-label^="Roll "]')].map((button) =>
-        button.getAttribute('aria-label'),
-      );
+  it('shows no rank on a statistic that has none', async () => {
+    const host = hostOf(await render(FIGHTER_STATISTICS));
 
-      expect(checks.length).toBeGreaterThan(0);
-      expect(labels).toStrictEqual(checks);
-    });
+    expect(host.querySelector('pio-proficiency-rank fr-glyph')).toBeNull();
+  });
 
-    it('hands the roller the statistic it was pressed on', async () => {
-      const rolled: RollableStatistic[] = [];
-      const host = await renderWithRoller(rolled);
-      const check = FIGHTER_STATISTICS.find(({ kind }) => kind === StatisticKind.Check);
+  it('marks a total a battle form sets as from the form, and leaves a higher own value plain', async () => {
+    const host = hostOf(await render(FORM_STATISTICS));
 
-      present(host.querySelector<HTMLButtonElement>(`button[aria-label="Roll ${check?.name}"]`)).click();
-
-      expect(rolled.map(({ name }) => name)).toStrictEqual([check?.name]);
-      expect(rolled[0]?.statistic).toBe(check?.result);
-    });
+    expect(rows(host)).toStrictEqual(['Armor Class 10 from Golem Form', 'Fortitude +10']);
   });
 });

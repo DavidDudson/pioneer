@@ -39,7 +39,23 @@ export const KEEN_NOSE: DocumentFixture = {
   },
 };
 
-export function vocabularyOf(translation: ImportTranslation, kind: ContentKind): readonly VocabularyEntry[] {
+/** A feat whose one trait has text only under Foundry's naming convention, not in its `traitDescriptions`. */
+export const FIERY: DocumentFixture = {
+  id: 'fIeRy00000000000',
+  name: 'Fiery',
+  type: 'feat',
+  system: { traits: { value: ['fire'] } },
+};
+
+/** A feat whose one trait Foundry marks as having no description. */
+export const CURVY: DocumentFixture = {
+  id: 'sHaPeLy000000000',
+  name: 'Shapely',
+  type: 'feat',
+  system: { traits: { value: ['polymorph'] } },
+};
+
+export function vocabularyOf(translation: ImportTranslation, kind: ContentKind): ReadonlyArray<VocabularyEntry> {
   return translation.vocabulary.filter(({ kindData }) => kindData.kind === kind);
 }
 
@@ -48,6 +64,6 @@ export function plain(value: unknown): unknown {
   return value;
 }
 
-export function slugsOf(translation: ImportTranslation, kind: ContentKind): readonly string[] {
+export function slugsOf(translation: ImportTranslation, kind: ContentKind): ReadonlyArray<string> {
   return vocabularyOf(translation, kind).map(({ envelope }) => slugName(envelope.slug));
 }

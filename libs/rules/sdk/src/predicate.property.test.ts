@@ -2,12 +2,14 @@ import { describe, expect, test } from 'bun:test';
 
 import { assert, constantFrom, integer, jsonValue, property, string } from 'fast-check';
 
+import type { JsonValue } from './json-bounds';
 import { Origin } from './origin';
 import { Predicate, PREDICATE_DEPTH_MAX, PredicateStatement } from './predicate';
 import { RollOption } from './roll-option';
 import { Domain, Selector, SlotKey } from './selector';
 import { SourceRef } from './source-ref';
 import { keyPathText, predicateJson, predicateStatementJson, rollOptionText } from './testing';
+import type { JsonObject } from './testing';
 
 const OPERATORS: ReadonlySet<string> = new Set([
   'and',
@@ -25,13 +27,16 @@ const OPERATORS: ReadonlySet<string> = new Set([
   'lt',
   'lte',
 ]);
+
 const SCHEMAS = [Predicate, PredicateStatement, Selector, Domain, SlotKey, RollOption, SourceRef, Origin];
 
-function nestedArrays(depth: number): unknown {
-  let value: unknown = 'a:b';
+function nestedArrays(depth: number): JsonValue {
+  let value: JsonValue = 'a:b';
+
   for (let level = 0; level < depth; level += 1) {
     value = [value];
   }
+
   return value;
 }
 
@@ -67,9 +72,7 @@ describe('rules schemas (properties)', () => {
   test('an extra key on any object statement is rejected', () => {
     assert(
       property(
-        predicateStatementJson.filter(
-          (statement): statement is object => typeof statement === 'object' && statement !== null,
-        ),
+        predicateStatementJson.filter((statement): statement is JsonObject => statement instanceof Object),
         string({ minLength: 1 }).filter((key) => !OPERATORS.has(key)),
         (statement, key) => {
           expect(PredicateStatement.safeParse({ ...statement, [key]: 'a:b' }).success).toBe(false);
@@ -90,6 +93,7 @@ describe('rules schemas (properties)', () => {
     assert(
       property(integer({ min: 0, max: 5000 }), (depth) => {
         const result = Predicate.safeParse(nestedArrays(depth));
+
         if (depth >= PREDICATE_DEPTH_MAX) {
           expect(result.success).toBe(false);
         }

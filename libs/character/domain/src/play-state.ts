@@ -1,9 +1,20 @@
+// oxlint-disable import/max-dependencies -- the one place every play edit and every part of play state is gathered
 import { DamageApplication } from '@pioneer/rules/dice';
 import { DegreeOfSuccessSchema, HitPoints } from '@pioneer/rules/sdk';
 import { Uuid, Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { ActiveSpellCommandField, ActiveSpellCommandSchema, ActiveSpellsSchema, SpellSpendKind } from './active-spells';
+import { BreathCommandField, BreathCommandSchema, BreathSchema } from './breath';
+import {
+  applyCompanionCommand,
+  CompanionCommandField,
+  CompanionCommandSchema,
+  CompanionsPlaySchema,
+  isCompanionCommand,
+} from './companion-status';
+import type { CompanionCommand } from './companion-status';
 import { ActiveConditionsSchema, ConditionCommandField, ConditionCommandSchema } from './conditions';
 import type { ConditionValued } from './conditions';
 import {
@@ -27,6 +38,8 @@ import {
 } from './death-track';
 import { EffectCommandField, EffectCommandSchema } from './effect-commands';
 import { ActiveEffectsSchema } from './effects';
+import { ExposureSchema } from './environment-exposure';
+import { ActiveEnvironmentsSchema, EnvironmentCommandField, EnvironmentCommandSchema } from './environments';
 import { ExplorationActivitySchema, ExplorationCommandField, ExplorationCommandSchema } from './exploration-commands';
 import { afterDamage, afterHealing, afterSetting, trackOf, withTempHitPoints, withTrack } from './hit-point-edits';
 import { ResourceCommandField, ResourceCommandSchema } from './resource-commands';
@@ -34,10 +47,12 @@ import { ResourcesSpentSchema } from './resources';
 import { RestCommandField, RestCommandSchema } from './rest-types';
 import { afterBlock, ShieldCommandField, ShieldCommandSchema, ShieldDamageSchema } from './shield-commands';
 import type { ShieldContent } from './shield-commands';
+import { shieldsRecreated } from './shield-recreation';
 import { SpendCommandField, SpendCommandSchema, SpendLogSchema } from './spend-log';
 import { ToggleCommandField, ToggleCommandSchema, TogglesSchema } from './toggle-commands';
 import { TurnEventSchema } from './turn-events';
 import { OUT_OF_ENCOUNTER, TurnCommandSchema, TurnStateSchema } from './turn-state';
+import { ShiftCommandField, ShiftCommandSchema, ShiftsSchema } from './weapon-shifts';
 
 export { currentHitPoints, withTempHitPoints } from './hit-point-edits';
 
@@ -48,6 +63,7 @@ export const HIT_POINTS_EDIT_MAX: HitPoints = HitPoints.parse(32_767);
 
 /** A `character_play` row's own id, for the audit trail; a character has one row, found by its character id. */
 export const PlayStateId = Uuid.brand<'PlayStateId'>();
+
 export type PlayStateId = z.infer<typeof PlayStateId>;
 
 /**
@@ -59,6 +75,7 @@ export const HitPointsStateSchema = z.strictObject({
   damage: HitPoints.default(NONE),
   temp: HitPoints.default(NONE),
 });
+
 export type HitPointsState = z.infer<typeof HitPointsStateSchema>;
 
 /**
@@ -71,7 +88,17 @@ export const PlayStateSchema = z.strictObject({
   resources: ResourcesSpentSchema.default(ResourcesSpentSchema.parse({})),
   conditions: ActiveConditionsSchema,
   effects: ActiveEffectsSchema,
+  /** The environments the character is in (underwater, darkness); their rules apply while they are listed. */
+  environments: ActiveEnvironmentsSchema,
+  /** How long the character has been in each environment, which the consequences of the environment are measured against. */
+  exposure: ExposureSchema,
+  /** The air left of a character holding its breath (underwater); none while it breathes freely. */
+  breath: BreathSchema,
+  /** The sustained spells the character has cast and keeps up. */
+  activeSpells: ActiveSpellsSchema,
   toggles: TogglesSchema,
+  /** The weapon each shapeshifting item has taken the shape of (a shifting rune), by its inventory item. */
+  shapes: ShiftsSchema,
   /** The damage each shield has taken, by its inventory item; the shield's own Hit Points come from its content. */
   shields: ShieldDamageSchema,
   turn: TurnStateSchema.default(OUT_OF_ENCOUNTER),
@@ -79,8 +106,11 @@ export const PlayStateSchema = z.strictObject({
   spendLog: SpendLogSchema.default([]),
   /** What the character is doing while exploring, as the id of the action; none until it picks one. */
   exploration: ExplorationActivitySchema,
+  /** The status of each companion the character owns (ADR-0079); one with no entry is active. */
+  companions: CompanionsPlaySchema,
   ...DeathTrackSchema.shape,
 });
+
 export type PlayState = z.infer<typeof PlayStateSchema>;
 
 /** Play state before anything has happened at the table: full Hit Points, no temporary Hit Points. */
@@ -107,6 +137,8 @@ export const PlayCommandField = {
   ...ConditionCommandField,
   /** Effects applied, changed and removed (`effects.ts`). */
   ...EffectCommandField,
+  /** An active spell dismissed at will (`active-spells.ts`). */
+  ...ActiveSpellCommandField,
   /** Rest, daily preparations, Refocus and start of session (`rest-actions.ts`). */
   ...RestCommandField,
   /** An action, spell or activation spent from the turn, or such a spend taken back (`spend-log.ts`). */
@@ -117,8 +149,17 @@ export const PlayCommandField = {
   ...ConsumableCommandField,
   /** A `RollOption` toggle set on or off (`toggle-commands.ts`). */
   ...ToggleCommandField,
+  /** A weapon shifted into another shape (`weapon-shifts.ts`). */
+  ...ShiftCommandField,
   ...ExplorationCommandField,
+  /** An environment turned on or off (`environments.ts`). */
+  ...EnvironmentCommandField,
+  /** The breath set or the character let breathe again (`breath.ts`). */
+  ...BreathCommandField,
+  /** A companion moved between statuses (`companion-status.ts`). */
+  ...CompanionCommandField,
 } as const;
+
 export type PlayCommandField = ValueOf<typeof PlayCommandField>;
 
 export const PlayCommandSchema = z.discriminatedUnion('field', [
@@ -139,13 +180,19 @@ export const PlayCommandSchema = z.discriminatedUnion('field', [
   ...ResourceCommandSchema.options,
   ...ConditionCommandSchema.options,
   ...EffectCommandSchema.options,
+  ...ActiveSpellCommandSchema.options,
   ...RestCommandSchema.options,
   ...SpendCommandSchema.options,
   ...ShieldCommandSchema.options,
   ...ConsumableCommandSchema.options,
   ...ToggleCommandSchema.options,
+  ...ShiftCommandSchema.options,
   ...ExplorationCommandSchema.options,
+  ...EnvironmentCommandSchema.options,
+  ...BreathCommandSchema.options,
+  ...CompanionCommandSchema.options,
 ]);
+
 export type PlayCommand = z.infer<typeof PlayCommandSchema>;
 
 /** Every edit the play endpoint takes: the sheet's edits, and the turn cycle, which also roll dice and say what they did. */
@@ -153,6 +200,7 @@ export const PlayEditSchema = z.discriminatedUnion('field', [
   ...PlayCommandSchema.options,
   ...TurnCommandSchema.options,
 ]);
+
 export type PlayEdit = z.infer<typeof PlayEditSchema>;
 
 /** PATCH body for play state: the edit plus the revision the client last saw. */
@@ -160,6 +208,7 @@ export const PatchPlayBody = z.object({
   expectedRevision: Version,
   command: PlayEditSchema,
 });
+
 export type PatchPlayBody = z.infer<typeof PatchPlayBody>;
 
 /** A character's play state with the revision it is at, as the play endpoints read and return it. */
@@ -167,10 +216,12 @@ export const CharacterPlay = z.object({
   revision: Version,
   play: PlayStateSchema,
 });
+
 export type CharacterPlay = z.infer<typeof CharacterPlay>;
 
 /** What a play edit answers with: the play state it left, and what the turn cycle did on the way (none for other edits). */
 export const PatchedPlay = CharacterPlay.extend({ events: z.array(TurnEventSchema).default([]) });
+
 export type PatchedPlay = z.infer<typeof PatchedPlay>;
 
 /** What bounds a play edit, as the build and the rules give it. */
@@ -191,45 +242,81 @@ export function applyPlayCommand(play: PlayState, command: PlayCommand, limits: 
   if (isConsumableCommand(command)) {
     return afterConsumable(play, command, limits);
   }
-  return isCountingCommand(command)
-    ? applyCountingCommand(play, command, limits)
-    : applyHitPointsEdit(play, command, limits);
+
+  if (isCompanionCommand(command)) {
+    return { ...play, companions: applyCompanionCommand(play.companions, command) };
+  }
+
+  if (isCountingCommand(command)) {
+    return afterSustain(play, applyCountingCommand(play, command, limits), { command, limits });
+  }
+
+  return applyHitPointsEdit(play, command, limits);
+}
+
+/** The edit that was applied, and what it was applied within. */
+interface Applied {
+  readonly command: CountingCommand;
+  readonly limits: PlayLimits;
+}
+
+/** `after` with the shields recreated when `command` sustained an active spell that `before` had not yet sustained this turn. */
+function afterSustain(before: PlayState, after: PlayState, { command, limits }: Applied): PlayState {
+  if (command.field !== SpendCommandField.SpendAction || command.spell?.kind !== SpellSpendKind.Sustain) {
+    return after;
+  }
+
+  const { id } = command.spell;
+  const wasSustained = before.activeSpells.find((each) => each.id === id)?.sustainedThisTurn;
+  const isSustained = after.activeSpells.find((each) => each.id === id)?.sustainedThisTurn;
+
+  return wasSustained === false && isSustained === true ? shieldsRecreated(after, id, limits.shields) : after;
 }
 
 /** The edits of Hit Points and the death track: every play edit that does not count. */
-type HitPointsCommand = Exclude<PlayCommand, CountingCommand | ConsumableCommand>;
+type HitPointsCommand = Exclude<PlayCommand, CountingCommand | ConsumableCommand | CompanionCommand>;
 
 /** `play` after an edit of Hit Points or the death track. */
 function applyHitPointsEdit(play: PlayState, command: HitPointsCommand, limits: PlayLimits): PlayState {
   const max = limits.hitPoints;
+
   switch (command.field) {
     case PlayCommandField.Damage: {
       return afterDamage(play, command.damage, max);
     }
+
     case PlayCommandField.BlockWithShield: {
       return afterBlock(play, command, limits);
     }
+
     case PlayCommandField.Heal: {
       return afterHealing(play, command.amount, max);
     }
+
     case PlayCommandField.SetHp: {
       return afterSetting(play, command.current, max);
     }
+
     case PlayCommandField.SetTempHp: {
       return withTempHitPoints(play, command.temp);
     }
+
     case PlayCommandField.RecoveryCheck: {
       return withTrack(play, afterRecoveryCheck(trackOf(play), command.degree));
     }
+
     case PlayCommandField.SetDying: {
       return withTrack(play, withDying(trackOf(play), command.dying));
     }
+
     case PlayCommandField.SetWounded: {
       return withTrack(play, withWounded(trackOf(play), command.wounded));
     }
+
     case PlayCommandField.SetDoomed: {
       return withTrack(play, withDoomed(trackOf(play), command.doomed));
     }
+
     default: {
       return command satisfies never;
     }

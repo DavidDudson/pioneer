@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SheetMode } from '@pioneer/character/domain';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
-import { RANDOM_SOURCE } from '@pioneer/play/ui';
+import { RANDOM_SOURCE, RollPresenter } from '@pioneer/play/ui';
 import { DieFace } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { describe, expect, it, vi } from 'vitest';
@@ -19,14 +19,14 @@ const FIGHTER = {
 };
 
 /** The d20 faces the next rolls land on. */
-function rolling(...faces: readonly number[]): void {
+function rolling(...faces: ReadonlyArray<number>): void {
   TestBed.configureTestingModule({
     providers: [{ provide: RANDOM_SOURCE, useValue: scriptedRandom(faces.map((face) => DieFace.parse(face))) }],
   });
 }
 
 function rollButton(root: HTMLElement, name: string): HTMLButtonElement {
-  return present(root.querySelector<HTMLButtonElement>(`button[aria-label="Roll ${name}"]`));
+  return present(root.querySelector<HTMLButtonElement>(`button[aria-label^="Roll ${name} "]`));
 }
 
 function lastRoll(root: HTMLElement): HTMLElement {
@@ -38,11 +38,15 @@ function modifierOf(root: HTMLElement, name: string): number {
   const row = [...root.querySelectorAll('pio-statistics fr-list-item')]
     .map((item) => textOf(item))
     .find((text) => text.startsWith(name));
-  const match = /(?<sign>[+-−])(?<value>\d+)/u.exec(row ?? '');
+
+  const match = /(?<sign>[+\-−])(?<value>\d+)/u.exec(row ?? '');
+
   if (match === null) {
     throw new Error(`Expected a modifier beside ${name}`);
   }
+
   const value = Number(match.groups?.['value']);
+
   return match.groups?.['sign'] === '+' ? value : -value;
 }
 
@@ -51,7 +55,7 @@ describe('CharacterSheetPage rolls', () => {
     const { root } = await openSheet(FIGHTER);
 
     await vi.waitFor(() => {
-      expect(root.querySelector('button[aria-label="Roll Athletics"]')).not.toBeNull();
+      expect(root.querySelector('button[aria-label^="Roll Athletics"]')).not.toBeNull();
     });
     expect(lastRoll(root).querySelector('pio-roll-card')).toBeNull();
   });
@@ -73,6 +77,23 @@ describe('CharacterSheetPage rolls', () => {
       expect(text).toContain('Breakdown');
     });
     expect(lastRoll(root).querySelector('pio-breakdown')).not.toBeNull();
+  });
+
+  it('hands the engine roll to the roll stage: the dice land on the d20 it rolled, and the total is the same', async () => {
+    rolling(12);
+    const { root } = await openSheet(FIGHTER);
+    const button = await vi.waitFor(() => rollButton(root, 'Athletics'));
+    const modifier = await vi.waitFor(() => modifierOf(root, 'Athletics'));
+
+    button.click();
+    render();
+
+    const presenter = TestBed.inject(RollPresenter);
+    await vi.waitFor(() => {
+      expect(presenter.throwing()?.label).toBe('Athletics');
+    });
+    expect(presenter.throwing()?.groups.map(({ notation }) => notation)).toStrictEqual(['1d20@12']);
+    expect(presenter.throwing()?.total).toBe(12 + modifier);
   });
 
   it('shows no degree until a DC is typed, then the degree against it', async () => {

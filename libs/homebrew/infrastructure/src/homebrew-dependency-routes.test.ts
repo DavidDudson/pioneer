@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { InMemoryDependencyUsageDirectory, InMemoryPackEnablementDirectory } from '@pioneer/homebrew/application';
+import { CreateHomebrewPackBody } from '@pioneer/homebrew/domain';
 import { ContentPackId } from '@pioneer/rules/sdk';
 import type { Problem } from '@pioneer/shared/kernel';
 
@@ -18,24 +19,27 @@ import {
 
 describe('homebrew dependency routes', () => {
   interface DependenciesJson {
-    readonly dependencies: readonly { readonly title: string; readonly official: boolean }[];
-    readonly candidates: readonly { readonly title: string }[];
+    readonly dependencies: ReadonlyArray<{ readonly title: string; readonly official: boolean }>;
+    readonly candidates: ReadonlyArray<{ readonly title: string }>;
   }
 
   test('the owner adds and removes an official pack, and the lists follow', async () => {
     const api = app();
     const pack = await makePack(api);
     const before = await api.handle(request('GET', dependenciesPath(pack)));
+    // SAFETY: this route answers with `DependenciesJson` JSON, the shape the route's response schema describes.
     expect(((await before.json()) as DependenciesJson).candidates.map(({ title }) => title)).toStrictEqual([
       'Player Core',
     ]);
     const added = await api.handle(request('POST', dependenciesPath(pack), { body: coreDependency }));
     expect(added.status).toBe(200);
+    // SAFETY: this route answers with `DependenciesJson` JSON, the shape the route's response schema describes.
     const afterAdd = (await added.json()) as DependenciesJson;
     expect(afterAdd.dependencies).toMatchObject([{ title: 'Player Core', official: true }]);
     expect(afterAdd.candidates).toStrictEqual([]);
     const removed = await api.handle(request('DELETE', `${dependenciesPath(pack)}/${playerCore}`));
     expect(removed.status).toBe(200);
+    // SAFETY: this route answers with `DependenciesJson` JSON, the shape the route's response schema describes.
     expect(((await removed.json()) as DependenciesJson).dependencies).toStrictEqual([]);
   });
 
@@ -44,6 +48,7 @@ describe('homebrew dependency routes', () => {
     const pack = await makePack(api);
     const response = await api.handle(request('POST', dependenciesPath(pack), { body: { dependsOn: pack.id } }));
     expect(response.status).toBe(409);
+    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
     expect(((await response.json()) as Problem).message).toStrictEqual({ key: 'homebrew.pack.dependsOnItself' });
   });
 
@@ -55,6 +60,7 @@ describe('homebrew dependency routes', () => {
     usage.use(ContentPackId.parse(pack.id), playerCore, 'Whirling Strike');
     const response = await api.handle(request('DELETE', `${dependenciesPath(pack)}/${playerCore}`));
     expect(response.status).toBe(409);
+    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
     expect(((await response.json()) as Problem).message).toStrictEqual({
       key: 'homebrew.pack.dependencyInUse',
       params: { entries: 'Whirling Strike' },
@@ -85,7 +91,9 @@ describe('homebrew dependency routes', () => {
   test('depending on another user’s private pack is 404', async () => {
     const api = app();
     const mine = await makePack(api);
-    const theirs = await makePack(api, ezren, { title: 'Ezren spells', slug: 'ezren-spells' });
+    const draft = CreateHomebrewPackBody.parse({ title: 'Ezren spells', slug: 'ezren-spells' });
+    const theirs = await makePack(api, ezren, draft);
+
     const response = await api.handle(request('POST', dependenciesPath(mine), { body: { dependsOn: theirs.id } }));
     expect(response.status).toBe(404);
   });

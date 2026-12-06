@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2467"
       }
     ],
     "description": [
@@ -191,7 +193,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2461"
       }
     ],
     "description": [
@@ -332,7 +336,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2466"
       }
     ],
     "description": [
@@ -424,7 +430,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2468"
       }
     ],
     "description": [
@@ -522,7 +530,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2462"
       }
     ],
     "description": [
@@ -691,7 +701,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2481"
       }
     ],
     "description": [
@@ -779,7 +791,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2477"
       }
     ],
     "description": [
@@ -934,7 +948,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2463"
       }
     ],
     "description": [
@@ -1082,7 +1098,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2482"
       }
     ],
     "description": [
@@ -1105,7 +1123,33 @@
           {
             "type": "check",
             "statistic": "skill:nature",
-            "dc": 40
+            "dc": 40,
+            "outcomes": {
+              "criticalSuccess": [
+                {
+                  "type": "text",
+                  "text": "You and your allies arrive within 1,000 feet of your desired location."
+                }
+              ],
+              "success": [
+                {
+                  "type": "text",
+                  "text": "You and your allies arrive within 1 mile of your desired location."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "You and your allies arrive within 10 miles of your desired location."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "You and your allies exit the forest within 1 mile of your original location."
+                }
+              ]
+            }
           },
           {
             "type": "text",
@@ -1220,7 +1264,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2479"
       }
     ],
     "description": [
@@ -1327,7 +1373,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2483"
       }
     ],
     "description": [
@@ -1380,7 +1428,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 98,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2469"
       }
     ],
     "description": [
@@ -1534,7 +1584,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2475"
       }
     ],
     "description": [
@@ -1591,7 +1643,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 99,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2470"
       }
     ],
     "description": [
@@ -1687,7 +1741,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 53,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2464"
       }
     ],
     "description": [
@@ -1763,7 +1819,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 148,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2480"
       }
     ],
     "description": [
@@ -1833,7 +1891,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 99,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2471"
       }
     ],
     "description": [
@@ -1945,7 +2005,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 99,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2472"
       }
     ],
     "description": [
@@ -2028,7 +2090,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 99,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2473"
       }
     ],
     "description": [
@@ -2089,7 +2153,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2484"
       }
     ],
     "description": [
@@ -2235,7 +2301,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2485"
       }
     ],
     "description": [
@@ -2302,7 +2370,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 75,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2465"
       }
     ],
     "description": [
@@ -2441,7 +2511,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2476"
       }
     ],
     "description": [
@@ -2499,7 +2571,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 99,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2474"
       }
     ],
     "description": [
@@ -2619,7 +2693,8 @@
         }
       },
       "traditions": ["arcane", "divine", "occult"],
-      "damage": []
+      "damage": [],
+      "dismiss": true
     }
   },
   {
@@ -2634,7 +2709,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 147,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2478"
       }
     ],
     "description": [
@@ -2688,7 +2765,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "shining-kingdoms"
+        "book": "shining-kingdoms",
+        "page": 149,
+        "aon": "https://2e.aonprd.com/Spells.aspx?ID=2486"
       }
     ],
     "description": [

@@ -1,22 +1,16 @@
 import { SearchTotal } from '@pioneer/rules/sdk';
-import type {
-  ContentId,
-  ContentKind,
-  ContentPackId,
-  ContentSearchQuery,
-  ContentSearchResult,
-} from '@pioneer/rules/sdk';
-import { and, asc, count, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import type { ContentId, ContentPackId, ContentSearchQuery, ContentSearchResult } from '@pioneer/rules/sdk';
+import { and, asc, count, desc, eq, isNull } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
+import { kindFilter, legacyFilter, localeMatch, packFilter } from './content-scope';
 import { contentEntries, contentEntrySearch, contentPacks } from './content.table';
 
-type Database = BunSQLDatabase<Record<string, unknown>>;
+type Database = BunSQLDatabase;
 
 /** A search to run: the caller's `ContentSearchQuery`, with `packs` cut down to the homebrew packs the caller may read. */
 export interface ContentSearchCriteria extends Omit<ContentSearchQuery, 'packs'> {
-  readonly packs: readonly ContentPackId[];
+  readonly packs: ReadonlyArray<ContentPackId>;
 }
 
 /** Full-text search over the content tables (content-model.md, "Search"); the seed writes the vectors it matches. */
@@ -38,16 +32,20 @@ export class ContentSearchRepository {
     locale,
     kinds,
     packs,
+    legacy,
     limit,
     offset,
   }: ContentSearchCriteria): Promise<ContentSearchResult> {
-    const words = sql`websearch_to_tsquery(content_search_config(${locale}), ${query})`;
+    const { matched, rank } = localeMatch(locale, query);
+
     const matches = and(
-      eq(contentEntrySearch.locale, locale),
-      sql`${contentEntrySearch.vector} @@ ${words}`,
+      matched,
+      isNull(contentEntries.archivedAt),
       kindFilter(kinds),
       packFilter(packs),
+      legacyFilter(legacy),
     );
+
     const [rows, [total]] = await Promise.all([
       this.#db
         .select({ id: contentEntries.id })
@@ -55,11 +53,7 @@ export class ContentSearchRepository {
         .innerJoin(contentEntries, eq(contentEntries.id, contentEntrySearch.entryId))
         .innerJoin(contentPacks, eq(contentPacks.id, contentEntries.packId))
         .where(matches)
-        .orderBy(
-          desc(sql`ts_rank(${contentEntrySearch.vector}, ${words})`),
-          asc(contentEntries.name),
-          asc(contentEntries.id),
-        )
+        .orderBy(desc(rank), asc(contentEntries.name), asc(contentEntries.id))
         .limit(limit)
         .offset(offset),
       this.#db
@@ -69,18 +63,7 @@ export class ContentSearchRepository {
         .innerJoin(contentPacks, eq(contentPacks.id, contentEntries.packId))
         .where(matches),
     ]);
+
     return { ids: rows.map(({ id }): ContentId => id), total: SearchTotal.parse(total?.matched ?? 0) };
   }
-}
-
-/** Every kind when none is named. */
-function kindFilter(kinds: readonly ContentKind[]): SQL | undefined {
-  return kinds.length === 0 ? undefined : inArray(contentEntries.kind, [...kinds]);
-}
-
-/** Official packs have no owner; a homebrew pack is searched only when named. */
-function packFilter(packs: readonly ContentPackId[]): SQL | undefined {
-  return packs.length === 0
-    ? isNull(contentPacks.ownerId)
-    : or(isNull(contentPacks.ownerId), inArray(contentPacks.id, [...packs]));
 }

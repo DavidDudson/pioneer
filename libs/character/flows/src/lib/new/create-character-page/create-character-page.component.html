@@ -1,0 +1,105 @@
+<fr-page>
+  <fr-page-header
+    [title]="'character.create.title' | transloco"
+    [description]="'character.create.description' | transloco"
+  />
+  <fr-page-body>
+    <fr-stepper [current]="step()" (currentChange)="goTo($event)" (finished)="create()">
+      <fr-step [label]="'character.create.steps.details' | transloco" [summary]="draft().name" [valid]="isNameValid()">
+        <ng-template frStepBody>
+          <fr-stack gap="sm">
+            <fr-text tone="muted">{{ 'character.create.detailsHint' | transloco }}</fr-text>
+            <fr-text-input
+              [ariaLabel]="'character.list.nameLabel' | transloco"
+              [placeholder]="'character.list.namePlaceholder' | transloco"
+              [value]="draft().name"
+              (valueChange)="choose('name', $event)"
+            />
+          </fr-stack>
+        </ng-template>
+      </fr-step>
+      <fr-step
+        [label]="'character.create.steps.ancestry' | transloco"
+        [summary]="ancestrySummary()"
+        [valid]="isAncestryValid()"
+      >
+        <ng-template frStepBody>
+          <fr-stack gap="sm">
+            <fr-text tone="muted">{{ 'character.create.ancestryHint' | transloco }}</fr-text>
+            <pio-option-picker
+              [ariaLabel]="'character.create.steps.ancestry' | transloco"
+              [options]="ancestryOptions()"
+              [placeholder]="'character.list.ancestryPlaceholder' | transloco"
+              [value]="draft().ancestry"
+              (valueChange)="choose('ancestry', $event)"
+            />
+          </fr-stack>
+        </ng-template>
+      </fr-step>
+      <fr-step
+        [label]="'character.create.steps.heritage' | transloco"
+        [summary]="heritageSummary()"
+        [valid]="isHeritageValid()"
+      >
+        <ng-template frStepBody>
+          <fr-stack gap="sm">
+            <fr-text tone="muted">{{ 'character.create.heritageHint' | transloco }}</fr-text>
+            <pio-option-picker
+              [ariaLabel]="'character.create.steps.heritage' | transloco"
+              [options]="heritageOptions()"
+              [value]="draft().heritage"
+              (valueChange)="choose('heritage', $event)"
+            />
+          </fr-stack>
+        </ng-template>
+      </fr-step>
+      <fr-step
+        [label]="'character.create.steps.background' | transloco"
+        [summary]="backgroundSummary()"
+        [valid]="isBackgroundValid()"
+      >
+        <ng-template frStepBody>
+          <fr-stack gap="sm">
+            <fr-text tone="muted">{{ 'character.create.backgroundHint' | transloco }}</fr-text>
+            <pio-option-picker
+              [ariaLabel]="'character.create.steps.background' | transloco"
+              [options]="backgroundOptions()"
+              [value]="draft().background"
+              (valueChange)="choose('background', $event)"
+            />
+          </fr-stack>
+        </ng-template>
+      </fr-step>
+      <fr-step
+        [label]="'character.create.steps.class' | transloco"
+        [summary]="classSummary()"
+        [valid]="isClassValid() && !pending()"
+      >
+        <ng-template frStepBody>
+          <fr-stack>
+            <fr-stack gap="sm">
+              <fr-text tone="muted">{{ 'character.create.classHint' | transloco }}</fr-text>
+              <pio-option-picker
+                [ariaLabel]="'character.create.steps.class' | transloco"
+                [options]="classOptions()"
+                [value]="draft().class"
+                (valueChange)="choose('class', $event)"
+              />
+            </fr-stack>
+            @if (subclassOptions().length > 0) {
+              <pio-option-picker
+                [ariaLabel]="'character.create.subclass' | transloco"
+                [options]="subclassOptions()"
+                [value]="draft().subclass"
+                (valueChange)="choose('subclass', $event)"
+              />
+            }
+            @if (failed()) {
+              <fr-text tone="danger" role="alert">{{ 'character.create.failed' | transloco }}</fr-text>
+            }
+          </fr-stack>
+        </ng-template>
+      </fr-step>
+    </fr-stepper>
+  </fr-page-body>
+</fr-page>

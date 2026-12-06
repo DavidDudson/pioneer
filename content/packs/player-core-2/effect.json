@@ -81,7 +81,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["50799ac9-dba8-5b2b-a4cd-df03fbbc1f78"]
   },
   {
     "id": "c4c525c4-dabc-5689-b4fa-ebd00af9a397",
@@ -134,7 +135,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["205d251d-5d7e-5173-a6f4-75e59f055ace"]
   },
   {
     "id": "c9da1b18-b22f-52ad-ae45-a6c2d6d20b4f",
@@ -251,7 +253,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["3cb23d1f-4ff7-5a59-8411-64e214e55050"]
   },
   {
     "id": "cb48b3b3-6be3-5e7d-803d-f591a50c8eb3",
@@ -292,7 +295,76 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "trait",
+        "choices": [
+          {
+            "value": "backswing",
+            "label": "Backswing"
+          },
+          {
+            "value": "forceful",
+            "label": "Forceful"
+          },
+          {
+            "value": "parry",
+            "label": "Parry"
+          },
+          {
+            "value": "razing",
+            "label": "Razing"
+          },
+          {
+            "value": "sweep",
+            "label": "Sweep"
+          }
+        ],
+        "prompt": "Select a trait.",
+        "rollOption": "effect-animalistic-brutality-trait"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "property": "traits",
+        "mode": "add",
+        "value": "backswing",
+        "predicate": ["effect-animalistic-brutality-trait:backswing"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "property": "traits",
+        "mode": "add",
+        "value": "forceful",
+        "predicate": ["effect-animalistic-brutality-trait:forceful"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "property": "traits",
+        "mode": "add",
+        "value": "parry",
+        "predicate": ["effect-animalistic-brutality-trait:parry"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "property": "traits",
+        "mode": "add",
+        "value": "razing",
+        "predicate": ["effect-animalistic-brutality-trait:razing"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "property": "traits",
+        "mode": "add",
+        "value": "sweep",
+        "predicate": ["effect-animalistic-brutality-trait:sweep"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.wQy8QddWBtzXYjw3"
     },
@@ -352,7 +424,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["241c8f63-ff30-543e-9ed5-b7022901c14c"]
   },
   {
     "id": "121fb796-f3ac-5b4a-997c-530b77aff355",
@@ -413,7 +486,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["bd600f0d-f036-5cae-ae95-f7c9aedc7b3c"]
   },
   {
     "id": "410e6ad4-6c80-58b9-a398-f3f76122317a",
@@ -540,7 +614,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["4339a268-5681-565e-bbab-21a51390b2d5"]
   },
   {
     "id": "5137f8db-cd9e-504c-8126-fcf418d3f8b6",
@@ -603,7 +678,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["aab65c77-da51-504d-b0ae-7f99b8fb56d7"]
   },
   {
     "id": "e90d7be1-2fcb-5f81-9004-5e1410906fe4",
@@ -644,7 +720,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["unholy"],
+        "value": 5
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.L0hDj8vFk1IWh01L"
     },
@@ -653,7 +735,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["20f98315-f032-57ca-8d35-16d1922acb7c"]
   },
   {
     "id": "53b217c9-d881-5ff1-8aa1-c10855af574a",
@@ -943,7 +1026,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["187ccb6d-d579-5687-905c-b0821aae8255"]
   },
   {
     "id": "5f3f34d7-e2ea-51bf-8edf-2f30c4831469",
@@ -1048,7 +1132,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["8951a274-1279-5923-96df-871ce321ba54"]
   },
   {
     "id": "9cb33710-9b90-5ba1-83ed-598759806e5a",
@@ -1153,7 +1238,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["fa44fc03-2a87-5edc-8335-9d4540d3df20"]
   },
   {
     "id": "62ffb443-fca0-52fa-83c2-da7c0b27ea4c",
@@ -1258,7 +1344,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["3267ef31-0aab-509b-b3fa-03a1ec814c6c"]
   },
   {
     "id": "af6a98d1-1629-5078-8b7f-d650d6e279af",
@@ -1517,6 +1604,83 @@
             "predicate": ["feat:armament-paragon"]
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rune",
+        "choices": [
+          {
+            "value": "astral",
+            "label": "Astral",
+            "predicate": ["feat:radiant-armament"]
+          },
+          {
+            "value": "greater-astral",
+            "label": "Greater Astral",
+            "predicate": ["feat:armament-paragon", "feat:radiant-armament"]
+          },
+          {
+            "value": "brilliant",
+            "label": "Brilliant",
+            "predicate": ["feat:radiant-armament"]
+          },
+          {
+            "value": "greater-brilliant",
+            "label": "Greater Brilliant",
+            "predicate": ["feat:armament-paragon", "feat:radiant-armament"]
+          },
+          {
+            "value": "fearsome",
+            "label": "Fearsome"
+          },
+          {
+            "value": "greater-fearsome",
+            "label": "Greater Fearsome",
+            "predicate": ["feat:armament-paragon"]
+          },
+          {
+            "value": "ghost-touch",
+            "label": "Ghost Touch"
+          },
+          {
+            "value": "grievous",
+            "label": "Grievous",
+            "predicate": ["feat:armament-paragon"]
+          },
+          {
+            "value": "holy",
+            "label": "Holy",
+            "predicate": ["feat:radiant-armament", "sanctification:holy"]
+          },
+          {
+            "value": "keen",
+            "label": "Keen",
+            "predicate": ["feat:armament-paragon"]
+          },
+          {
+            "value": "returning",
+            "label": "Returning"
+          },
+          {
+            "value": "shifting",
+            "label": "Shifting"
+          },
+          {
+            "value": "unholy",
+            "label": "Unholy",
+            "predicate": ["feat:radiant-armament", "sanctification:unholy"]
+          },
+          {
+            "value": "disrupting",
+            "label": "Vitalizing"
+          },
+          {
+            "value": "greater-disrupting",
+            "label": "Greater Vitalizing",
+            "predicate": ["feat:armament-paragon"]
+          }
+        ],
+        "rollOption": "effect-blessed-armament-rune"
       }
     ],
     "externalIds": {
@@ -1687,7 +1851,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @item.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.7hiwUPQY5aBEkpIt"
     },
@@ -1750,7 +1919,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["e77c88aa-41fd-53f3-b941-bf7576b4997a"]
   },
   {
     "id": "e0dd388d-f654-5b29-920f-39898b693d15",
@@ -1791,7 +1961,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.j6DbvXzg5lTgw3Bq"
     },
@@ -2070,7 +2245,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["7a22f56a-bb14-59d4-af95-1d84a973c7d1"]
   },
   {
     "id": "7f7c030d-7e9a-554a-9394-b1c94403f0b3",
@@ -2185,7 +2361,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["all"],
+        "value": "@item.origin.level + 2"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.DawVHfoPKbPJsz4k"
     },
@@ -2197,7 +2379,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["b8825b62-79aa-5931-be07-13697edfbba3"]
   },
   {
     "id": "f1f44070-8efb-5bae-9056-54393103bf2b",
@@ -2256,7 +2439,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["0e54bbc3-ddd4-5147-af6b-8b979d62f737"]
   },
   {
     "id": "4e4c8856-c183-58db-a672-9ff70df6d54b",
@@ -2360,7 +2544,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["49d4cf5a-cf03-5614-8c2c-5f3b79cdb899"]
   },
   {
     "id": "5e8b4779-3801-5736-814f-dae032da0114",
@@ -2464,7 +2649,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["7cf3e808-a545-5d24-bf8c-eabf0cb5426a"]
   },
   {
     "id": "3cc6f089-4041-53db-8063-9006238404af",
@@ -2568,7 +2754,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["23c7cba7-a4c2-50ad-ab00-72a6fde06936"]
   },
   {
     "id": "b3472172-f6ba-54ca-9984-f3b6119ec06f",
@@ -2672,7 +2859,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["a1953ce4-ddd7-55a2-a695-f1ee8fd9885a"]
   },
   {
     "id": "02fd3a79-9f0d-5b1d-ba99-58167726348d",
@@ -3573,7 +3761,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["1a8bdb19-77d3-530d-8e73-41b211847448"]
   },
   {
     "id": "83b07841-a329-5f61-a3fe-be29f73972b6",
@@ -3854,7 +4043,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["d5e06a8a-a6c7-5f74-9656-1c684920b05b"]
   },
   {
     "id": "ba956af5-4aaa-58c1-95ea-fc56986d1d8b",
@@ -3916,7 +4106,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["a225e194-c4c1-53df-8d6b-5ee7d2af0018"]
   },
   {
     "id": "b237431f-daf1-57ea-b573-52b88be2276d",
@@ -4053,7 +4244,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["099ae1b1-cde6-5a96-8f97-2ab92f8882d9", "9f632a3e-e418-5741-a3f2-e4359256079b"]
   },
   {
     "id": "6770c99a-8686-5938-a08a-51793516f22b",
@@ -4118,6 +4310,62 @@
     }
   },
   {
+    "id": "d72a3133-bad4-5201-a5c4-c686f32cee4c",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:effect-dragon-transformation",
+    "name": "Effect: Dragon Transformation",
+    "level": 16,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "36453db2-611a-50b5-b2f8-81edb0267db3"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform into a ferocious Large dragon, gaining the effects of a 6th-rank dragon form spell."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "43b68cc1-cc3f-5c35-b3e6-f32f001d3ecd",
+        "allowDuplicate": false
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "b007ceb6-77a5-5c8e-a350-95a9124f3312",
     "pack": "player-core-2",
     "kind": "effect",
@@ -4156,7 +4404,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "@stat.speed.land",
+        "predicate": ["self:effect:rage"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.wmBSuZPqiDyUNwXH"
     },
@@ -4168,7 +4424,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["b74b2ff3-3c59-5eb0-bfdd-eb303e73dae2"]
   },
   {
     "id": "e4f7f339-b0a5-5196-913e-0f4106c2a807",
@@ -4270,7 +4527,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["080fad7a-7696-5881-834e-40a21b76853a"]
   },
   {
     "id": "6d3b31cf-5200-5d0a-b42f-19299535ab47",
@@ -4372,7 +4630,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["9afc16aa-0795-507a-a8af-7e11334ef8f6"]
   },
   {
     "id": "a4529612-ab1a-52be-a74a-ddd71e9e926b",
@@ -4474,7 +4733,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["1e0ee651-e981-5064-a6be-58dc48fa8a66"]
   },
   {
     "id": "22364a4f-3e93-51e2-aac4-0911230366f9",
@@ -4576,7 +4836,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["0f7f67b3-3001-574d-ac77-d5f56d571729"]
   },
   {
     "id": "0b073057-4e96-5fcd-aab3-ad7c035d962a",
@@ -4660,7 +4921,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["6ca4c1d4-bd2f-5ba3-a411-ed74d772404c"]
   },
   {
     "id": "7e223287-eeb3-5616-81cd-50361144ed2c",
@@ -4719,7 +4981,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["2bab039f-f2f4-58b1-8e55-cb676769d0ef"]
   },
   {
     "id": "f0aa9996-4913-5f5e-90d1-e9753f124033",
@@ -4779,7 +5042,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["68a497a6-2954-5b94-aed0-cb1a1456bea0"]
   },
   {
     "id": "58b233f8-de23-5cf1-b062-79441988e5ab",
@@ -4906,7 +5170,125 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "endemic-herbs",
+        "choices": [
+          {
+            "value": "aquatic",
+            "label": "Aquatic"
+          },
+          {
+            "value": "forest",
+            "label": "Forest"
+          },
+          {
+            "value": "mountain",
+            "label": "Mountain"
+          },
+          {
+            "value": "plains",
+            "label": "Plains"
+          },
+          {
+            "value": "underground",
+            "label": "Underground"
+          }
+        ],
+        "rollOption": "endemic-herbs"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:fortitude"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": [
+          {
+            "or": [
+              {
+                "not": "endemic-herbs:forest"
+              },
+              "item:trait:poison",
+              "item:trait:disease"
+            ]
+          },
+          "endemic-herbs:aquatic"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": [
+          {
+            "or": [
+              {
+                "not": "endemic-herbs:forest"
+              },
+              "item:trait:poison",
+              "item:trait:disease"
+            ]
+          },
+          "endemic-herbs:forest"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:reflex"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": [
+          {
+            "or": [
+              {
+                "not": "endemic-herbs:forest"
+              },
+              "item:trait:poison",
+              "item:trait:disease"
+            ]
+          },
+          "endemic-herbs:mountain"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:will"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": [
+          {
+            "or": [
+              {
+                "not": "endemic-herbs:forest"
+              },
+              "item:trait:poison",
+              "item:trait:disease"
+            ]
+          },
+          "endemic-herbs:plains"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": [
+          {
+            "or": [
+              {
+                "not": "endemic-herbs:forest"
+              },
+              "item:trait:poison",
+              "item:trait:disease"
+            ]
+          },
+          "endemic-herbs:underground"
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.NviQYIVZbPCSWLqT"
     },
@@ -4998,6 +5380,46 @@
           }
         ],
         "prompt": "Select an energy type."
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energy",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "force",
+            "label": "Force"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ],
+        "prompt": "Select an energy type.",
+        "rollOption": "effect-energy-ward-energy"
       }
     ],
     "externalIds": {
@@ -5271,7 +5693,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["all"],
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.GFLiTESBmoyQ3sLx"
     },
@@ -5396,7 +5824,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["bb6e42e6-a9e3-56fb-9e25-b2a2ea25d40f"]
   },
   {
     "id": "3d3d7afd-8015-5842-b19f-4f93c4093e22",
@@ -5487,7 +5916,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "2",
+            "label": "Yes"
+          },
+          {
+            "value": "1",
+            "label": "No"
+          }
+        ],
+        "prompt": "Do you have a free hand or wield a parry weapon?",
+        "rollOption": "effect-extravagant-parry-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 2,
+        "slug": "extravagant-parry",
+        "predicate": ["effect-extravagant-parry-bonus:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 1,
+        "slug": "extravagant-parry",
+        "predicate": ["effect-extravagant-parry-bonus:1"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.FkouUFpwUrPjhMNw"
     },
@@ -5559,7 +6021,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["26cd5b10-8527-573f-bb3f-580f29ced827"]
   },
   {
     "id": "c2a969e6-2273-5dc3-adae-d8f46e428038",
@@ -5673,6 +6136,68 @@
     }
   },
   {
+    "id": "4622924e-e130-5c4a-8264-81d02a514f0c",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:effect-form-of-the-bat",
+    "name": "Effect: Form of the Bat",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "cc94d6e3-3d5f-561a-bc97-484b7962c734"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform into a harmless bat, gaining the effects of a 4th-rank pest form spell, so you have a fly Speed of 20 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "d31d167b-a23c-57cb-a6b6-709a67e21b1d",
+        "allowDuplicate": false
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 20
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "e89fd12b-dca3-529b-b2bc-2d24cb21635b",
     "pack": "player-core-2",
     "kind": "effect",
@@ -5762,6 +6287,70 @@
         "mode": "downgrade",
         "value": -15,
         "predicate": ["frost-vial:frost-vial-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-frost-vial",
+        "choices": [
+          {
+            "value": "9d88fb91-b29d-51bd-aa41-7b44e1ef1f84",
+            "label": "Frost Vial (Lesser)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:frost-vial-lesser",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f65d8af6-d651-50d3-8bd1-2973fc513853",
+            "label": "Frost Vial (Moderate)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:frost-vial-moderate",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "a43e07b5-5564-5e4c-8308-459c17edc723",
+            "label": "Frost Vial (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:frost-vial-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "f4ce01b7-c250-5dd9-8b44-4afbde3bfe7d",
+            "label": "Frost Vial (Major)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:frost-vial-major",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "frost-vial"
       }
     ],
     "externalIds": {
@@ -5833,6 +6422,124 @@
           }
         ],
         "predicate": ["self:effect:rage"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "1",
+            "label": "One"
+          },
+          {
+            "value": "2",
+            "label": "Two"
+          },
+          {
+            "value": "3",
+            "label": "Three"
+          },
+          {
+            "value": "4",
+            "label": "Four"
+          },
+          {
+            "value": "5",
+            "label": "Five"
+          },
+          {
+            "value": "6",
+            "label": "Six"
+          },
+          {
+            "value": "7",
+            "label": "Seven"
+          },
+          {
+            "value": "8",
+            "label": "Eight"
+          },
+          {
+            "value": "9",
+            "label": "Nine"
+          },
+          {
+            "value": "10",
+            "label": "Ten"
+          }
+        ],
+        "prompt": "Select the number of rounds remaining in your Rage.",
+        "rollOption": "effect-furious-finish-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:1"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 3,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:3"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 4,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:4"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 5,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:5"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 6,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:6"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 7,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:7"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 8,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:8"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 9,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:9"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-damage"],
+        "type": "circumstance",
+        "value": 10,
+        "predicate": ["self:effect:rage", "effect-furious-finish-bonus:10"]
       }
     ],
     "externalIds": {
@@ -5904,7 +6611,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["aa0fa414-2295-553f-b73b-1b4615542bac"]
   },
   {
     "id": "815172fc-d7c7-5b24-92df-d3ce4ddc8e72",
@@ -5914,7 +6622,7 @@
     "name": "Effect: Giant's Stature",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -5976,6 +6684,24 @@
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
         "allowDuplicate": false
+      },
+      {
+        "key": "CreatureSize",
+        "value": "large",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 10
+        },
+        "predicate": ["giants-stature:large"]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "huge",
+        "resizeEquipment": true,
+        "reach": {
+          "upgrade": 15
+        },
+        "predicate": ["giants-stature:huge"]
       }
     ],
     "externalIds": {
@@ -5986,7 +6712,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["7f4828b7-ac8a-51e5-9dea-f1c14faa2a11"]
   },
   {
     "id": "558588d4-04c1-50e9-a640-575308b84368",
@@ -6347,7 +7074,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["88210767-651c-54f8-b1c2-e17b141da358"]
   },
   {
     "id": "87ed901c-7cf1-5383-bba8-b9a040815f13",
@@ -6573,6 +7301,35 @@
             "label": "Saves"
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "defense",
+        "choices": [
+          {
+            "value": "ac",
+            "label": "Armor Class"
+          },
+          {
+            "value": "saving-throw",
+            "label": "Saves"
+          }
+        ],
+        "rollOption": "effect-imperial-blood-magic-defense"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["effect-imperial-blood-magic-defense:ac"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["effect-imperial-blood-magic-defense:saving-throw"]
       }
     ],
     "externalIds": {
@@ -6586,7 +7343,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["fd968a11-4323-5ec8-a92a-258bec7e8c61"]
   },
   {
     "id": "56e1bf5d-b5bd-5c8a-be58-1b8440649168",
@@ -6627,7 +7385,89 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a teleportation spell or effect to Escape, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 15
+              },
+              {
+                "type": "text",
+                "text": " or the spell fails."
+              }
+            ]
+          }
+        ],
+        "predicate": ["self:condition:grabbed"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.dDdxIy1bAvwfuhx0"
     },
@@ -6707,7 +7547,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["4ca13c6f-eda3-570c-88d0-3360fcd45011"]
   },
   {
     "id": "4e71b5e7-e69b-5926-a267-b5a616c861c8",
@@ -6804,7 +7645,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["a9126dbf-dc1f-57f3-adfd-72b46987dbfe"]
   },
   {
     "id": "3a0480de-73db-54f9-a3b6-9162f3dfdc58",
@@ -6893,7 +7735,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["5f7640b5-d1b0-5f7f-9890-6384b520dfa5"]
   },
   {
     "id": "17dab72b-81fb-56cb-8582-451a989939f2",
@@ -6991,7 +7834,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["108c7dc0-f7b9-5827-98e0-138356611542"]
   },
   {
     "id": "24def84d-6829-54d7-bb06-9cc15fe2f882",
@@ -7142,7 +7986,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:weapon-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "poison",
+        "category": "persistent"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.9rUzqHni8LE19Gu5"
     },
@@ -7153,6 +8015,59 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "27742dce-f0be-59a2-bd29-017127660eb4",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:effect-long-nosed-form",
+    "name": "Effect: Long-Nosed Form",
+    "level": 5,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "fd8ddeb9-6324-5334-a8d9-881f3055d627"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform into a specific, curious-looking human form, and remain in it until you Dismiss this effect."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["human"],
+        "remove": []
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -7215,7 +8130,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["972823cb-acc6-5286-a697-91734500e4a7"]
   },
   {
     "id": "0ec5df84-537e-527e-905f-8274689f0889",
@@ -7380,6 +8296,37 @@
             ]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt to use a different action, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 6
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "parent:badge:value:3"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -7501,7 +8448,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["e7f6f1a1-1559-57ea-adc0-f9341aafd801"]
   },
   {
     "id": "da9a557a-76e1-53e6-801a-7a82cdca6bb1",
@@ -7730,6 +8678,10 @@
     ],
     "rules": [
       {
+        "key": "TempHP",
+        "value": "max(floor(@item.origin.level / 2), 1)"
+      },
+      {
         "key": "GrantItem",
         "item": "8f532bca-94cb-536c-8449-6ae20659be87"
       }
@@ -7933,7 +8885,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["658fbaf5-a9cd-510d-b214-628a69e49a1c"]
   },
   {
     "id": "aec97f64-0dab-5ef0-86e3-ee7d8d52d605",
@@ -8387,7 +9340,44 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "pointed-question",
+        "choices": [
+          {
+            "value": "2",
+            "label": "Success"
+          },
+          {
+            "value": "4",
+            "label": "Critical Success"
+          }
+        ],
+        "prompt": "Select the degree of success.",
+        "rollOption": "effect-pointed-question-pointed-question"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception-dc"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["action:lie", "origin:mark:pointed-question", "effect-pointed-question-pointed-question:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception-dc"],
+        "type": "circumstance",
+        "value": 4,
+        "predicate": ["action:lie", "origin:mark:pointed-question", "effect-pointed-question-pointed-question:4"]
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["target:mark:devise-a-stratagem", "target:mark:pointed-question"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.SScln8qRQgVC6Brz"
     },
@@ -8518,6 +9508,30 @@
             "label": "Silver"
           }
         ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "material",
+        "choices": [
+          {
+            "value": "adamantine",
+            "label": "Adamantine",
+            "predicate": [
+              {
+                "gte": ["self:level", 14]
+              }
+            ]
+          },
+          {
+            "value": "cold-iron",
+            "label": "Cold Iron"
+          },
+          {
+            "value": "silver",
+            "label": "Silver"
+          }
+        ],
+        "rollOption": "effect-precious-ammunition-material"
       }
     ],
     "externalIds": {
@@ -8581,7 +9595,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["6d489b88-acd8-5bb9-97ca-db44a1ac05b4"]
   },
   {
     "id": "6d8e8b35-4626-5ca1-ae0f-4822d82ada64",
@@ -8717,6 +9732,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 15
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -8730,7 +9750,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["a5604c01-267a-5f17-9d62-57761c249ff5"]
   },
   {
     "id": "ec0e4bdb-90c7-53e8-a009-c9c5a4133b2d",
@@ -8808,6 +9829,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 5
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -8821,7 +9847,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["785b3639-1fb3-57ac-af7d-2e5dc25f86af"]
   },
   {
     "id": "3c4d927b-fafd-5f6e-81e5-b28f0b973839",
@@ -8899,6 +9926,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 20
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -8912,7 +9944,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["4f6cc65e-9a82-5655-9cb4-b4c458820fce"]
   },
   {
     "id": "2c9d28c0-fe49-5cfd-a6a5-5ec45df7de5d",
@@ -8990,6 +10023,11 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 10
+      },
+      {
+        "key": "LoseHitPoints",
+        "value": "2 * @level",
+        "recoverable": false
       }
     ],
     "externalIds": {
@@ -9003,7 +10041,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["c9fe9508-07d8-5f8e-897e-25c0d7373a20"]
   },
   {
     "id": "f0c49c52-a253-5166-a6e2-098726374286",
@@ -9079,7 +10118,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["c7e08935-e39b-5815-a2cb-e3b8d76c3105"]
   },
   {
     "id": "3adb1c49-c411-5375-9d5a-abaa05ac799e",
@@ -9188,6 +10228,62 @@
     }
   },
   {
+    "id": "76626569-badf-5284-a6f6-12551b0d78c2",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:effect-rat-form",
+    "name": "Effect: Rat Form",
+    "level": 9,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "ac5daa28-6417-5294-b617-8f8dffa25529"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You transform into an innocuous-looking Tiny rat, gaining the effects of a 1st-rank pest form spell."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "d31d167b-a23c-57cb-a6b6-709a67e21b1d",
+        "allowDuplicate": false
+      }
+    ],
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "8adf5086-41a7-5d36-b5db-359f175b2528",
     "pack": "player-core-2",
     "kind": "effect",
@@ -9226,7 +10322,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": 10,
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.0jKdU1YdER9dLBdx"
     },
@@ -9288,7 +10393,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["71259362-ead8-52d1-8c7e-38e2b703553c"]
   },
   {
     "id": "e16b79be-8134-590e-b4a7-9ed6a6450eae",
@@ -9329,7 +10435,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "floor(@item.origin.level / 2)"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.EgOcWruvNdVIpNAC"
     },
@@ -9441,7 +10552,8 @@
         "unit": "day",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["0359a263-8aca-53ad-8902-15b2ab1a098d"]
   },
   {
     "id": "e7ec1409-e705-5786-966d-9d42ac543253",
@@ -9610,7 +10722,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["b481e828-a69a-5085-b9ea-4faae774d025"]
   },
   {
     "id": "b628478f-8cdf-5b51-902f-178109ca6a9a",
@@ -9721,7 +10834,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["efe9c442-e8fd-59a7-9fdf-8fbdc50f2c68"]
   },
   {
     "id": "9a7932f0-dccc-5f0a-bcfb-de49181e5be0",
@@ -9833,7 +10947,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["0c348f77-241a-56fc-8138-d1eb411839ca"]
   },
   {
     "id": "16ec28c9-f856-5910-9302-9cd03df574d9",
@@ -9934,7 +11049,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["5ad9a8b8-d36f-5df6-91ef-04a82e70d908"]
   },
   {
     "id": "8b4f6e41-6cfa-5dbf-9e3b-408d96531db6",
@@ -10016,7 +11132,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["8df77e12-4c74-5508-b683-e51b9803d706"]
   },
   {
     "id": "64573e94-a4e1-5922-95e5-45f94bcf9bd8",
@@ -10137,7 +11254,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["cd62c006-3468-5908-a098-b347040e32ae"]
   },
   {
     "id": "31c3e55a-4fd0-5e2f-adb3-b42d0f24e094",
@@ -10263,7 +11381,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["317aa6b0-84eb-5e92-b75f-e0563e265e31"]
   },
   {
     "id": "e58578b8-01fe-5d7e-af23-52544ec415eb",
@@ -10389,7 +11508,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["ec0933ac-8984-531a-80f5-45b26b6a1a8a"]
   },
   {
     "id": "ca9144e1-67b9-59a5-9313-b2361b3b691b",
@@ -10515,7 +11635,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["b150a0a6-33d2-501f-846e-d2d8cc94edcc"]
   },
   {
     "id": "0da2b2bd-6f77-5530-aa26-982913ad27cf",
@@ -10641,7 +11762,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["5e9ac836-1890-5b82-b2ab-48274857bb1f"]
   },
   {
     "id": "caa9695e-3fe7-5034-b8f6-7e2c2cfeacf1",
@@ -10813,7 +11935,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["516d3915-3cf1-5f57-b07f-39b771810e34"]
   },
   {
     "id": "461c3179-bc69-5ca9-888f-b5248175f119",
@@ -11431,7 +12554,8 @@
         "unit": "round",
         "expiry": "turn-end"
       }
-    }
+    },
+    "supersedes": ["092e1ec3-b551-59c3-98c8-4bb7e9470224"]
   },
   {
     "id": "97267d5e-b364-5b39-89ca-577b8f18c411",
@@ -12130,7 +13254,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["f99cb173-e0cc-576b-a1ee-4a8bd014ec8c"]
   },
   {
     "id": "67e5a918-6268-516d-852d-3cc2e933f509",
@@ -12252,7 +13377,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["8d8f8243-b4cf-53b5-9978-9cf7ac762219"]
   },
   {
     "id": "af9d5f68-0b61-5dab-ad39-16c41a897963",
@@ -12373,7 +13499,8 @@
         "expiry": "turn-start",
         "sustained": true
       }
-    }
+    },
+    "supersedes": ["eea37e2a-5b6e-5feb-9bca-a72aa1119e66"]
   },
   {
     "id": "0bd6bb51-6cbd-5001-b1a2-6cb4689f53db",
@@ -12492,7 +13619,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["7c428135-3339-5622-bc52-9b30acf66eba"]
   },
   {
     "id": "6a25311a-e9d5-5e6e-9179-ef456ef2f6c6",
@@ -12552,7 +13680,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["dc083c32-68c1-5ca7-b45c-ef7003fc6e6b"]
   },
   {
     "id": "9f451afa-b6a1-5959-8510-55d00984f6c2",
@@ -12593,7 +13722,39 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "creature-type",
+        "choices": [
+          {
+            "value": "aberration",
+            "label": "Aberration"
+          },
+          {
+            "value": "celestial",
+            "label": "Celestial"
+          },
+          {
+            "value": "dragon",
+            "label": "Dragon"
+          },
+          {
+            "value": "fiend",
+            "label": "Fiend"
+          },
+          {
+            "value": "monitor",
+            "label": "Monitor"
+          },
+          {
+            "value": "undead",
+            "label": "Undead"
+          }
+        ],
+        "rollOption": "spell-effect-anointed-ground-creature-type"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.Wlg9dAFQBuuv9oVa"
     },
@@ -12663,7 +13824,8 @@
         "type": "turn",
         "expiry": "turn-end"
       }
-    }
+    },
+    "supersedes": ["ef3b1a9e-ec47-5452-9151-e563f590fd05"]
   },
   {
     "id": "bfb2e82b-15ac-5c6a-a14d-d2b323f81e1e",
@@ -12722,7 +13884,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["bf6653a5-3355-5dec-904a-dc7159321e5c"]
   },
   {
     "id": "d421e7c3-fbc7-5d35-9b89-9b135106975f",
@@ -12782,7 +13945,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["a2bef8dd-70e4-5016-ad55-f0d5c669b971"]
   },
   {
     "id": "5e7b400b-6272-5739-8e44-ce137ab08d7d",
@@ -12792,7 +13956,7 @@
     "name": "Spell Effect: Bestial Curse (Critical Failure)",
     "level": 4,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -12823,7 +13987,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.KtAJN4Qr2poTL6BB"
     },
@@ -12832,7 +14002,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["3267408b-7b79-5b66-89dd-eb3cbced4f02"]
   },
   {
     "id": "0f542baa-5334-5cf3-aaa1-e0b53deaedd5",
@@ -12842,7 +14013,7 @@
     "name": "Spell Effect: Bestial Curse (Failure)",
     "level": 4,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -12873,7 +14044,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["silver"],
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.8wCVSzWYcURWewbd"
     },
@@ -12885,7 +14062,8 @@
         "unit": "hour",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["d6bbdfcf-9663-589b-80e7-22469dca1f53"]
   },
   {
     "id": "276a8865-63a9-5454-bdae-4c2f19f1c9e8",
@@ -13038,7 +14216,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["f37358bf-b62d-59fb-8c6b-9800ad06680c"]
   },
   {
     "id": "e6d75bd8-2fea-52b0-91d8-ee6c4a8ef38e",
@@ -13097,7 +14276,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["84c87568-3c91-5625-8429-846353396b72"]
   },
   {
     "id": "be413332-88ec-5a34-a191-e9f8cafd0fe4",
@@ -13196,7 +14376,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["59538091-9def-5a8d-8500-fa00ef85f3da"]
   },
   {
     "id": "1972b01c-2891-578e-b0c8-7298d459858b",
@@ -13670,7 +14851,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["b15e42c2-60fa-582f-9d30-a6ce02342816"]
   },
   {
     "id": "f18c62b7-67a1-5b2b-8e72-2761cf9669d1",
@@ -13730,7 +14912,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["dc3699c6-7aed-5513-818e-83ea0c383321"]
   },
   {
     "id": "1d602570-2c77-56de-9721-02038d2b2bc5",
@@ -13790,7 +14973,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["d119711f-f90f-50fc-807d-44bfae452dbb"]
   },
   {
     "id": "4e869531-81fd-53e9-a1ba-d929c3826986",
@@ -13962,8 +15146,8 @@
             "text": "Granted by "
           },
           {
-            "type": "text",
-            "text": "Fortifying Brew"
+            "type": "ref",
+            "id": "15215e04-e308-5ac1-b000-c5151d882d02"
           }
         ]
       },
@@ -14069,7 +15253,36 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "fungal-infestation",
+        "choices": [
+          {
+            "value": "1",
+            "label": "Failure"
+          },
+          {
+            "value": "2",
+            "label": "Critical Failure"
+          }
+        ],
+        "prompt": "Select the degree of success.",
+        "rollOption": "spell-effect-fungal-infestation-fungal-infestation"
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire", "slashing"],
+        "value": "floor(@item.level / 2) * 1",
+        "predicate": ["spell-effect-fungal-infestation-fungal-infestation:1"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire", "slashing"],
+        "value": "floor(@item.level / 2) * 2",
+        "predicate": ["spell-effect-fungal-infestation-fungal-infestation:2"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.6gRRjn0h0DAUh7nQ"
     },
@@ -14078,7 +15291,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["b791be61-dde3-53c0-9f5b-08aaa1bfcaf0"]
   },
   {
     "id": "19800b24-f647-5aae-97af-e9f11aaebd01",
@@ -14214,7 +15428,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["16f92128-f070-5701-81e0-02f928bd4c00"]
   },
   {
     "id": "17babbc5-37d1-5d54-adc5-956f4cbe21da",
@@ -14447,7 +15662,8 @@
         "unit": "round",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["d5fa28ad-7e65-5fe5-8406-8b832ef7dcc0"]
   },
   {
     "id": "3f29401b-31cc-5ab0-8512-a1414dada238",
@@ -14621,7 +15837,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["1381ff16-30a8-5a8a-b307-c677f8f57995"]
   },
   {
     "id": "cb2d513c-572e-5365-b77d-edacb5b70178",
@@ -14631,7 +15848,7 @@
     "name": "Spell Effect: Primal Herd",
     "level": 10,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -14890,7 +16107,71 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "22 + @level"
+          },
+          "size": "huge",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 30
+            }
+          ],
+          "speeds": {
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            }
+          ],
+          "tempHP": 20,
+          "strikes": [
+            {
+              "slug": "foot",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-15", "unarmed"],
+              "damage": {
+                "dice": 4,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 13
+              }
+            },
+            {
+              "slug": "trunk",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-15", "unarmed"],
+              "damage": {
+                "dice": 4,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 16
+              }
+            },
+            {
+              "slug": "tusk",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "unarmed"],
+              "damage": {
+                "dice": 4,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 19
+              }
+            }
+          ],
+          "traits": ["animal"]
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.gOeu0lPtKQcLh1Xz"
     },
@@ -14912,7 +16193,7 @@
     "name": "Spell Effect: Qi Form",
     "level": 9,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -15187,7 +16468,7 @@
     "name": "Spell Effect: Sacred Form",
     "level": 6,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -15318,7 +16599,75 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "armorClass": {
+            "modifier": "20 + @level"
+          },
+          "size": "medium",
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 23
+            }
+          ],
+          "speeds": {
+            "land": 40
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "tempHP": 10,
+          "resistances": [
+            {
+              "type": "physical",
+              "value": "ternary(gte(@item.level, 8), 4, 3)"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "sacred-armament",
+              "modifier": 21,
+              "damage": {
+                "dice": 3,
+                "die": "d6",
+                "modifier": 8
+              }
+            }
+          ]
+        },
+        "brackets": [
+          {
+            "start": 8,
+            "armorClass": {
+              "modifier": "21 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 29
+              }
+            ],
+            "tempHP": 15,
+            "strikes": [
+              {
+                "slug": "sacred-armament",
+                "traits": ["reach"],
+                "modifier": 28,
+                "damage": {
+                  "modifier": 15
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.W4lb3417rNDd9tCq"
     },
@@ -15431,7 +16780,126 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning"
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          },
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "force",
+            "label": "Force"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          }
+        ],
+        "prompt": "Select a damage type.",
+        "rollOption": "spell-effect-scintillating-safeguard-damage-type"
+      },
+      {
+        "key": "Resistance",
+        "type": ["bludgeoning"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:bludgeoning"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["piercing"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:piercing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["slashing"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:slashing"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["acid"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:acid"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["cold"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:cold"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["electricity"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:electricity"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["fire"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:fire"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["force"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:force"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["sonic"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:sonic"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["vitality"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:vitality"]
+      },
+      {
+        "key": "Resistance",
+        "type": ["void"],
+        "value": "4 + @item.level",
+        "predicate": ["spell-effect-scintillating-safeguard-damage-type:void"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.XstFvzPDKCfmoIED"
     },
@@ -15481,7 +16949,106 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "damage-type",
+        "choices": [
+          {
+            "value": "acid",
+            "label": "Acid"
+          },
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          },
+          {
+            "value": "void",
+            "label": "Void"
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing"
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing"
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic"
+          }
+        ],
+        "prompt": "Select a damage type.",
+        "rollOption": "spell-effect-seal-fate-damage-type"
+      },
+      {
+        "key": "Weakness",
+        "type": ["acid"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:acid"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["bludgeoning"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:bludgeoning"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["cold"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:cold"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["electricity"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:electricity"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["fire"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:fire"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["void"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:void"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["piercing"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:piercing"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["slashing"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:slashing"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["sonic"],
+        "value": "floor(@item.level / 2)",
+        "predicate": ["spell-effect-seal-fate-damage-type:sonic"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.r4XX7yzeEOPK7l2a"
     },
@@ -15490,7 +17057,8 @@
       "duration": {
         "type": "unlimited"
       }
-    }
+    },
+    "supersedes": ["6fc05969-4513-509b-afbd-93209f3838fe"]
   },
   {
     "id": "553ab187-5b98-586f-bd15-04189695ecca",
@@ -15667,7 +17235,7 @@
     "name": "Spell Effect: Spectral Advance",
     "level": 1,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -15698,7 +17266,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["all"],
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.spell-effects.Item.5gpsh5UviUnFIRXY"
     },
@@ -15791,7 +17365,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["29947793-00d0-5e9d-9249-2f0212172781"]
   },
   {
     "id": "b70d826d-1e1f-5d7c-b5a2-79646e33b6db",
@@ -15865,6 +17440,84 @@
         "item": "f622dca5-47d5-57a2-9b84-1e8ec5506d3f",
         "value": 2,
         "predicate": ["synesthesia:critical-failure"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -15930,6 +17583,84 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:concentrate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " each time you use a concentrate action, or the action fails and is wasted."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -15944,6 +17675,101 @@
         "expiry": "turn-start"
       }
     }
+  },
+  {
+    "id": "e8fccb28-5b8a-5399-984a-721ac3a436f4",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:spell-effect-tempest-form",
+    "name": "Spell Effect: Tempest Form",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "1a23d936-4d61-5009-9a88-a96af45ce325"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your body becomes fluid, as air, water or mist. You gain resistance 10 to physical damage, and a fly Speed of 20 feet as air or mist, or a swim Speed of 20 feet as water."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "tempest-form",
+        "prompt": "Select a form.",
+        "rollOption": "tempest-form",
+        "choices": [
+          {
+            "value": "air",
+            "label": "Air"
+          },
+          {
+            "value": "water",
+            "label": "Water"
+          },
+          {
+            "value": "mist",
+            "label": "Mist"
+          }
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": ["physical"],
+        "value": 10
+      },
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": 20,
+        "predicate": [
+          {
+            "or": ["tempest-form:air", "tempest-form:mist"]
+          }
+        ]
+      },
+      {
+        "key": "Change",
+        "selector": "speed:swim",
+        "mode": "upgrade",
+        "value": 20,
+        "predicate": ["tempest-form:water"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    },
+    "supersedes": ["ec5e3f3a-8978-5320-9a29-46403f57784c"]
   },
   {
     "id": "e60fab45-63dd-5d7c-ae3c-ead711b8ef89",
@@ -15995,6 +17821,81 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-end"
+      }
+    }
+  },
+  {
+    "id": "0ca6baf3-11f0-5340-b7f1-24760bdfacab",
+    "pack": "player-core-2",
+    "kind": "effect",
+    "slug": "effect:spell-effect-threefold-aspect",
+    "name": "Spell Effect: Threefold Aspect",
+    "level": 3,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "48a516f5-1166-5ee3-a136-ac29fe4fdec7"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You present an authentic version of yourself at another age. You gain a +4 status bonus to Deception checks to pass as the chosen age, and you add your level to them even if you are untrained."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "status",
+        "value": 4,
+        "slug": "threefold-aspect-status-bonus",
+        "predicate": ["option:pass-as-chosen-age"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "proficiency",
+        "value": "ternary(@rank.skill.deception, 0, @level)",
+        "slug": "threefold-aspect-proficiency-bonus",
+        "predicate": ["option:pass-as-chosen-age"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:pass-as-chosen-age",
+        "toggleable": true,
+        "display": {
+          "label": "Threefold Aspect — Pass as Chosen Age"
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "expiry": "turn-start"
       }
     }
   },
@@ -16064,7 +17965,7 @@
     "name": "Spell Effect: Unusual Anatomy",
     "level": 5,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -16099,6 +18000,11 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      },
+      {
+        "key": "Resistance",
+        "type": ["critical-hits", "precision"],
+        "value": "ceil(@item.level / 2) * 5 - 5"
       }
     ],
     "externalIds": {
@@ -16112,7 +18018,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["dffdd4c6-3345-5284-8c7c-5a0ae5d209e9"]
   },
   {
     "id": "304efb3a-265c-5403-ae56-42cd4e9b016d",
@@ -16225,7 +18132,8 @@
         "unit": "minute",
         "expiry": "turn-start"
       }
-    }
+    },
+    "supersedes": ["05d5cfa2-6a8b-580a-a06a-9c204f9c76ca"]
   },
   {
     "id": "4462640a-4595-5639-8f83-ebbbc33ccf54",
@@ -16275,7 +18183,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["3af075f3-7135-5daf-b575-5272163c0acd"]
   },
   {
     "id": "06393967-3b92-5d90-8cdd-f84ed33b58cc",
@@ -16357,7 +18266,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["5d1518cc-f8d5-52fa-a6f3-09253268f527"]
   },
   {
     "id": "f028b780-d78f-5cdd-af54-d15f74aa5d5c",
@@ -16429,7 +18339,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["e00004de-7d5f-5d79-b60e-b1673c9fa116"]
   },
   {
     "id": "43c6370a-f3fa-542e-a8f2-e0d2f9c24630",
@@ -16512,7 +18423,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["4ee071e0-5182-52f6-ab00-93ad921b7bfe"]
   },
   {
     "id": "56faa06b-a865-5038-ae8e-0ecbf3242530",
@@ -16603,7 +18515,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["35d398b5-80d0-5eb2-942d-e3d047134a93"]
   },
   {
     "id": "eed8daf2-1023-5180-b7a2-7f24c4aa8788",
@@ -16678,7 +18591,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["63d6b011-f056-5dc9-8f71-519f008b6c4b"]
   },
   {
     "id": "dc7f306d-923d-506d-8ed2-400aae45d05b",
@@ -16754,7 +18668,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["9eeb7854-3762-5fc4-87fb-9ae6e6e4837f"]
   },
   {
     "id": "ece2122d-fd62-5a4d-bf42-6bf6457a9a69",
@@ -16821,7 +18736,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["f0cfa579-b9c3-5e69-a4bd-ddb5dbdd9567"]
   },
   {
     "id": "8e2ca305-64af-515a-bc2a-cfc9ad7d008b",
@@ -16910,7 +18826,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["2e65e4d1-3820-5f50-bd5b-c61f6ac2cec9"]
   },
   {
     "id": "95ec10b9-6b46-5ea8-b35d-bddedc8d3de0",
@@ -17084,7 +19001,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["2a916433-3470-5c0a-b47f-2b138c399c39"]
   },
   {
     "id": "da18be33-8726-5a8a-8368-23603e024bb3",
@@ -17164,7 +19082,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["f5caf844-3064-5148-b001-9e7137764a22"]
   },
   {
     "id": "667d38a9-6228-5f02-b254-cd83d0bd0ac8",
@@ -17214,7 +19133,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["728c54eb-a26a-599e-a1e5-fc47143df7b7"]
   },
   {
     "id": "9df765d5-81ab-585a-91e8-5f593e25452a",
@@ -17289,7 +19209,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["4c043bdc-f5dc-5a82-87c6-9bfb68cde4c8"]
   },
   {
     "id": "49b8d3a9-48ae-5c85-830d-97c861e13df5",
@@ -17355,7 +19276,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["0a83a914-d50b-519d-8e72-684d3487b7bc"]
   },
   {
     "id": "68d04e5e-685e-5323-b75d-cd0a0688a005",
@@ -17439,7 +19361,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["ca7d900c-7d42-5312-9a3c-e0a2b5e8841a"]
   },
   {
     "id": "44b6ee9e-379e-5151-aeec-d54952525d9f",
@@ -17498,7 +19421,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["6bcc1452-20ca-54aa-9c5c-6f7c2a9863bc"]
   },
   {
     "id": "beeeabd5-be16-56e8-aaf4-d964a93e28f9",
@@ -17592,7 +19516,8 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["9e6c7514-d22b-5f70-bac2-00fa7255a6e7"]
   },
   {
     "id": "ae0261b2-ac4f-5489-b847-bb11899743f7",
@@ -17667,6 +19592,7 @@
       "duration": {
         "type": "encounter"
       }
-    }
+    },
+    "supersedes": ["bf67d42a-167a-536a-bb91-91317393fcaf"]
   }
 ]

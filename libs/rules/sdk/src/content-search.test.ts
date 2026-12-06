@@ -3,11 +3,12 @@ import { describe, expect, test } from 'bun:test';
 import * as z from 'zod';
 
 import { ContentSearchQuery } from './content-search';
+import type { JsonValue } from './json-bounds';
 
 const PACK = '6f1f6e0e-6a5f-5a3e-9c0f-2f3b7d1c4a10';
 
 /** `value` as plain data, so a test compares it with unbranded literals. */
-function plain(value: unknown): unknown {
+function plain(value: JsonValue): JsonValue {
   return structuredClone(value);
 }
 
@@ -18,6 +19,7 @@ describe('ContentSearchQuery', () => {
       locale: 'en',
       kinds: [],
       packs: [],
+      legacy: false,
       limit: 50,
       offset: 0,
     });
@@ -36,8 +38,18 @@ describe('ContentSearchQuery', () => {
       locale: 'en',
       kinds: ['spell', 'feat'],
       packs: [PACK],
+      legacy: false,
       limit: 10,
       offset: 20,
+    });
+  });
+
+  test('legacy content is off unless the query says so, and says so as text', () => {
+    expect(ContentSearchQuery.parse({ query: 'x' }).legacy).toBe(false);
+    expect(ContentSearchQuery.parse({ query: 'x', legacy: 'true' }).legacy).toBe(true);
+    expect(ContentSearchQuery.safeParse({ query: 'x', legacy: 'perhaps' }).success).toBe(false);
+    expect(z.encode(ContentSearchQuery, ContentSearchQuery.parse({ query: 'x', legacy: 'true' }))).toMatchObject({
+      legacy: 'true',
     });
   });
 

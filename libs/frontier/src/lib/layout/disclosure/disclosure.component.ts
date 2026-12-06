@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { LucideChevronDown, LucideChevronUp } from '@lucide/angular';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { cva } from 'class-variance-authority';
+import { ChevronDown, ChevronUp } from 'lucide';
 
 import { Icon } from '../../icon/icon.component';
+import { elevationVariants, motionVariants } from '../../tokens';
 
 export const DisclosureVariant = {
   /** Just the trigger row and the content below it; for lists of rows that already have separators. */
@@ -11,28 +12,29 @@ export const DisclosureVariant = {
   /** A bordered panel; the content sits under a rule inside it. */
   Bordered: 'bordered',
 } as const;
+
 export type DisclosureVariant = ValueOf<typeof DisclosureVariant>;
 
-const rootVariants = cva('block', {
+const rootVariants = cva('block details-motion', {
   variants: {
     variant: {
       plain: '',
-      bordered: 'border border-line-default bg-surface-base',
+      bordered: `border ${elevationVariants.raised}`,
     } satisfies Record<DisclosureVariant, string>,
   },
 });
 
-/** Touch first: the trigger is at least `min-h-touch` (44px) unless the pointer is fine. */
+/** Touch first: the trigger is at least 44px tall unless the pointer is fine. */
 const summaryVariants = cva(
   [
-    'flex min-h-touch cursor-pointer select-none items-center justify-between gap-sm pointer-fine:min-h-control-md',
+    'flex min-h-control-md cursor-pointer items-center justify-between gap-sm select-none',
     'text-body font-medium text-fg-default',
-    'transition-colors duration-fast ease-standard hover:bg-surface-sunken focus-visible:focus-ring',
+    `transition-colors ${motionVariants.move} hover:bg-surface-sunken focus-visible:focus-ring`,
   ],
   {
     variants: {
       variant: {
-        plain: '-mx-2xs px-2xs',
+        plain: 'px-inset-control',
         bordered: 'px-md',
       } satisfies Record<DisclosureVariant, string>,
     },
@@ -75,7 +77,7 @@ export class Disclosure {
   public readonly open = model(false);
   public readonly variant = input<DisclosureVariant>(DisclosureVariant.Plain);
 
-  protected readonly chevron = computed(() => (this.open() ? LucideChevronUp : LucideChevronDown));
+  protected readonly chevron = computed(() => (this.open() ? ChevronUp : ChevronDown));
   protected readonly rootClasses = computed(() => rootVariants({ variant: this.variant() }));
   protected readonly summaryClasses = computed(() => summaryVariants({ variant: this.variant() }));
   protected readonly contentClasses = computed(() => contentVariants({ variant: this.variant() }));

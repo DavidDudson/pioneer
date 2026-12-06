@@ -3,13 +3,14 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
-import { SEARCH_DEBOUNCE, SearchInput } from './search-input.component';
+import { SEARCH_DEBOUNCE } from '../search-query';
+import { SearchInput } from './search-input.component';
 
 interface Rendered {
   readonly fixture: ComponentFixture<SearchInput>;
   readonly input: HTMLInputElement;
   /** Every query `searched` fired, in order. */
-  readonly searches: string[];
+  readonly searches: Array<string>;
   readonly commits: () => number;
   readonly cancels: () => number;
 }
@@ -19,7 +20,7 @@ function render(value = ''): Rendered {
   const fixture = TestBed.createComponent(SearchInput);
   fixture.componentRef.setInput('ariaLabel', 'Search feats');
   fixture.componentRef.setInput('value', value);
-  const searches: string[] = [];
+  const searches: Array<string> = [];
   let commits = 0;
   let cancels = 0;
   fixture.componentInstance.searched.subscribe((query) => {
@@ -32,10 +33,13 @@ function render(value = ''): Rendered {
     cancels += 1;
   });
   fixture.detectChanges();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const input = (fixture.nativeElement as HTMLElement).querySelector('input');
+
   if (input === null) {
     throw new Error('Expected an input');
   }
+
   return { fixture, input, searches, commits: (): number => commits, cancels: (): number => cancels };
 }
 
@@ -51,6 +55,7 @@ function press(rendered: Rendered, key: 'Enter' | 'Escape'): void {
 }
 
 function clearButton(rendered: Rendered): HTMLButtonElement | null {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return (rendered.fixture.nativeElement as HTMLElement).querySelector('button');
 }
 
@@ -134,6 +139,20 @@ describe(SearchInput, () => {
     rendered.fixture.detectChanges();
     expect(clearButton(rendered)).toBeNull();
     expect(rendered.input.disabled).toBe(true);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((rendered.fixture.nativeElement as HTMLElement).querySelector('fr-input-group')?.classList).toContain(
+      'cursor-not-allowed',
+    );
+  });
+
+  it('draws the invalid state on its group', () => {
+    const rendered = render('level:');
+    rendered.fixture.componentRef.setInput('invalid', true);
+    rendered.fixture.detectChanges();
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((rendered.fixture.nativeElement as HTMLElement).querySelector('fr-input-group')?.classList).toContain(
+      'border-danger-line',
+    );
   });
 
   it('searches again for a query typed after Enter', () => {

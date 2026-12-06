@@ -1,11 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { EmptyState, Heading, LocaleFormat, Skeleton, Stack } from '@pioneer/frontier';
+import {
+  EmptyState,
+  EmptyStateTitle,
+  Heading,
+  injectTranslate,
+  LocaleFormat,
+  Skeleton,
+  Stack,
+} from '@pioneer/frontier';
 import { formatSummary } from '@pioneer/rules/predicate';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
-import { filter, merge } from 'rxjs';
 
 import type { OptionRow } from '../grant-choices';
 import { GrantList } from '../grant-list/grant-list.component';
@@ -19,14 +25,14 @@ import { RulesResult } from '../rules-result/rules-result.component';
 const PATH_SEPARATOR = ' → ';
 
 interface ShownGrants {
-  readonly items: readonly ShownRow[];
-  readonly duplicates: readonly ShownRow[];
-  readonly conditional: readonly ShownRow[];
-  readonly open: readonly ShownRow[];
-  readonly answered: readonly ShownRow[];
-  readonly toggles: readonly ShownRow[];
-  readonly rollOptions: readonly ShownRow[];
-  readonly errors: readonly ShownRow[];
+  readonly items: ReadonlyArray<ShownRow>;
+  readonly duplicates: ReadonlyArray<ShownRow>;
+  readonly conditional: ReadonlyArray<ShownRow>;
+  readonly open: ReadonlyArray<ShownRow>;
+  readonly answered: ReadonlyArray<ShownRow>;
+  readonly toggles: ReadonlyArray<ShownRow>;
+  readonly rollOptions: ReadonlyArray<ShownRow>;
+  readonly errors: ReadonlyArray<ShownRow>;
 }
 
 const NO_ROWS: ShownGrants = {
@@ -48,7 +54,7 @@ const NO_ROWS: ShownGrants = {
  */
 @Component({
   selector: 'pio-grants-result',
-  imports: [EmptyState, GrantList, Heading, RulesResult, Skeleton, Stack, TranslocoPipe],
+  imports: [EmptyState, EmptyStateTitle, GrantList, Heading, RulesResult, Skeleton, Stack, TranslocoPipe],
   templateUrl: './grants-result.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -59,16 +65,17 @@ export class GrantsResult {
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
   /** Ticks when the locale changes or a message scope (`play`, `predicate`, `grants`) finishes loading. */
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   protected readonly shown = computed((): ShownGrants => {
     this.#messages();
     this.#format.locale();
     const result = this.check();
+
     if (result.status !== GrantsStatus.Valid) {
       return NO_ROWS;
     }
+
     return {
       items: result.items.map((row) => ({ title: row.name, details: this.#via(row.via) })),
       duplicates: result.duplicates.map((row) => ({ title: row.name, details: this.#via(row.via) })),
@@ -101,6 +108,7 @@ export class GrantsResult {
     if (!on) {
       return this.#i18n.translate('play.rules.toggleOff');
     }
+
     return suboption === undefined
       ? this.#i18n.translate('play.rules.toggleOn')
       : this.#i18n.translate('play.rules.toggleOnWith', { suboption });
@@ -111,19 +119,19 @@ export class GrantsResult {
   }
 
   /** The chain that led to a row, or nothing for a root the player picked. */
-  #via(via: readonly string[]): string[] {
+  #via(via: ReadonlyArray<string>): Array<string> {
     return via.length === 0
       ? []
       : [this.#i18n.translate('play.rules.grantedThrough', { path: via.join(PATH_SEPARATOR) })];
   }
 
   /** The slot as typed, and the chain to its entry. */
-  #slot(slot: string, via: readonly string[]): string[] {
+  #slot(slot: string, via: ReadonlyArray<string>): Array<string> {
     return [this.#i18n.translate('play.rules.slot', { slot }), ...this.#via(via)];
   }
 
   /** What a slot offers, or that nothing can be picked: a query no entry satisfies, or listed options none of which apply. */
-  #options(options: readonly OptionRow[]): string[] {
+  #options(options: ReadonlyArray<OptionRow>): Array<string> {
     return options.length === 0
       ? [this.#i18n.translate('play.rules.noOptions')]
       : options.map(({ value, label, summary }) => this.#option(label, value, summary));

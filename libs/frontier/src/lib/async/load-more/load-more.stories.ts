@@ -24,7 +24,7 @@ class SpellQuery implements LoadMoreQuery {
   public readonly isFetchingNextPage = signal(false);
   readonly #loaded = signal(1);
   public readonly hasNextPage: Signal<boolean> = computed(() => this.#loaded() < this.#pages);
-  public readonly spells: Signal<readonly string[]> = computed(() =>
+  public readonly spells: Signal<ReadonlyArray<string>> = computed(() =>
     Array.from({ length: this.#loaded() * PAGE_SIZE }, (_slot, index) => `Spell ${index + 1}`),
   );
 
@@ -40,10 +40,13 @@ class SpellQuery implements LoadMoreQuery {
     this.isFetchingNextPage.set(true);
     await succeedSlowly();
     this.isFetchingNextPage.set(false);
+
     if (this.#failing) {
       return { isError: true, error: new Error('Story failure') };
     }
+
     this.#loaded.update((loaded) => loaded + 1);
+
     return { isError: false, error: undefined };
   };
 }
@@ -79,6 +82,7 @@ const meta: Meta<LoadMore> = {
   ],
   render: () => ({ props: { query: new SpellQuery(3) }, template: LIST }),
 };
+
 export default meta;
 
 /** Three pages; the button goes once the last one lands. */

@@ -4,6 +4,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
 import { Grid } from '../../layout/grid/grid.component';
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { DescriptionItem } from '../description-item/description-item.component';
 import { DescriptionList } from './description-list.component';
 
@@ -13,65 +14,89 @@ interface Rendered {
 }
 
 /** Renders a list and puts one `fr-description-item` per term into its list element, each with a projected value. */
-async function render(inputs: Readonly<Record<string, unknown>>, terms: readonly string[]): Promise<Rendered> {
+async function render(inputs: ComponentInputs<DescriptionList>, terms: ReadonlyArray<string>): Promise<Rendered> {
   const fixture = TestBed.createComponent(DescriptionList);
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const list = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('[role="list"]');
+
   if (list === null) {
     throw new Error('fr-description-list rendered no list');
   }
+
   const appRef = TestBed.inject(ApplicationRef);
+
   const elementInjector = Injector.create({
     providers: [{ provide: DescriptionList, useValue: fixture.componentInstance }],
   });
+
   for (const term of terms) {
     const value = document.createElement('span');
     value.textContent = `${term} value`;
+
     const item = createComponent(DescriptionItem, {
       environmentInjector: TestBed.inject(EnvironmentInjector),
       elementInjector,
       projectableNodes: [[value]],
     });
+
     item.setInput('term', term);
     appRef.attachView(item.hostView);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     list.append(item.location.nativeElement as HTMLElement);
   }
+
   await appRef.whenStable();
+
   return { fixture, list };
 }
 
 /** The grid row holding an item's term and definition. */
 function row(list: HTMLElement): HTMLElement {
   const group = list.querySelector('[role="term"]')?.parentElement;
+
   if (group === null || group === undefined) {
     throw new Error('fr-description-item rendered no term row');
   }
+
   return group;
 }
 
 /** Classes in a stable order: Angular keeps a bound class list in update order, not cva order. */
-function sorted(classes: string | undefined): readonly string[] {
+function sorted(classes: string | undefined): ReadonlyArray<string> {
   return (classes ?? '').split(' ').toSorted();
 }
 
 /** The inner grid's classes for these inputs, so assertions don't restate the primitive's class strings. */
-async function gridClasses(inputs: Readonly<Record<string, unknown>>): Promise<string | undefined> {
+async function gridClasses(inputs: ComponentInputs<Grid>): Promise<string | undefined> {
   const fixture = TestBed.createComponent(Grid);
+
   for (const [name, value] of Object.entries(inputs)) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return (fixture.nativeElement as HTMLElement).firstElementChild?.className;
+}
+
+/** The value cell of the first item: the `definition` the projected value sits in. */
+function definition(list: HTMLElement): HTMLElement | null {
+  return list.querySelector<HTMLElement>('[role="definition"]');
 }
 
 describe(DescriptionList, () => {
   it('renders a list as a column with a token gap, inside a box the rows query', async () => {
     const { fixture, list } = await render({}, []);
     expect(list.className).toContain('flex-col');
-    expect(list.className).toContain('gap-xs');
+    expect(list.className).toContain('gap-sm');
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((fixture.nativeElement as HTMLElement).querySelector('fr-box')?.contains(list)).toBe(true);
   });
 
@@ -102,10 +127,22 @@ describe(DescriptionList, () => {
 
   it('puts term and value side by side from columnsFrom, following later changes', async () => {
     const { fixture, list } = await render({}, ['Speed']);
-    const shared = { query: 'parent', gap: '2xs', align: 'baseline' };
+    const shared: ComponentInputs<Grid> = { query: 'parent', gap: '2xs', align: 'baseline' };
     expect(sorted(row(list).className)).toStrictEqual(sorted(await gridClasses({ ...shared, termFrom: 'sm' })));
     fixture.componentRef.setInput('columnsFrom', 'lg');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(sorted(row(list).className)).toStrictEqual(sorted(await gridClasses({ ...shared, termFrom: 'lg' })));
+  });
+
+  it('leaves each row unpadded and undivided unless the row asks', async () => {
+    const { list } = await render({}, ['Speed']);
+    expect(sorted(row(list).parentElement?.parentElement?.className)).toStrictEqual(['block', 'p-none']);
+  });
+
+  it('sets a value in tabular, lining figures, so a column of values lines up', async () => {
+    const { list } = await render({}, ['AC']);
+
+    expect(definition(list)?.className).toContain('tabular-nums');
+    expect(definition(list)?.className).toContain('lining-nums');
   });
 });

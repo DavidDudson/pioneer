@@ -5,9 +5,9 @@ import { ContentEntry, ContentKind, KIND_DATA, RuleElementKey } from '@pioneer/r
 import { KindDataGapReason } from './kind-data-gaps';
 import {
   ACOLYTE,
-  BRAVERY,
   ANCESTRY_OUTSIDE,
   ARCHETYPES_JOURNAL,
+  BRAVERY,
   BUILD,
   CLAN_DAGGER,
   DWARF,
@@ -107,6 +107,7 @@ describe('translateKindData: ancestries and heritages', () => {
         },
       },
     ]);
+
     const blind = translate([{ ...DWARF, system: { ...DWARF.system, vision: 'tremorsense-x' } }]);
 
     expect(dataIn(odd, 'dwarf')).toMatchObject({ languages: [coreRulesId('language:common')] });
@@ -160,6 +161,17 @@ describe('translateKindData: backgrounds', () => {
     ]);
   });
 
+  test('a background of three free boosts keeps all three', () => {
+    const duplicate = {
+      ...ACOLYTE,
+      id: 'dUpLiCaTe0000001',
+      name: 'Discarded Duplicate',
+      system: { boosts: { '0': { value: ALL }, '1': { value: ALL }, '2': { value: ALL } } },
+    };
+
+    expect(dataIn(translate([duplicate]), 'discarded-duplicate')).toEqual({ boosts: [ALL, ALL, ALL] });
+  });
+
   test("a background's skill feat outside the import is reported", () => {
     expect(gapKeys(translate([ACOLYTE]))).toEqual(['unresolved-reference items']);
   });
@@ -173,6 +185,19 @@ describe('translateKindData: classes', () => {
       additionalSkills: 3,
       skillIncreaseLevels: [3, 5, 7, 9, 11, 13, 15, 17, 19],
     });
+  });
+
+  test('a class whose key attribute a class feature chooses (the psychic) keeps an empty list', () => {
+    const psychic = translate([
+      { ...FIGHTER, name: 'Psychic', system: { ...FIGHTER.system, keyAbility: { value: [] } } },
+    ]);
+
+    const entry = entryOfKind(psychic, ContentKind.Class, 'psychic');
+
+    expect(dataIn(psychic, 'psychic')).toMatchObject({ keyAttribute: [] });
+    expect(KIND_DATA[ContentKind.Class].safeParse(entry?.kindData?.data).success).toBe(true);
+    expect(ContentEntry.safeParse(contentEntry(entry)).error).toBeUndefined();
+    expect(gapsOf(psychic).filter((gap) => gap.field === 'keyAbility')).toEqual([]);
   });
 
   test("a class's starting ranks are Proficiency elements, class DC trained, untrained left out", () => {
@@ -265,6 +290,7 @@ describe('translateKindData: classes', () => {
 
   test("a class off Player Core's skill increase schedule keeps its own levels", () => {
     const everyLevel = Array.from({ length: 19 }, (_unused, index) => index + 2);
+
     const rogueLike = translate([
       { ...FIGHTER, system: { ...FIGHTER.system, skillIncreaseLevels: { value: everyLevel } } },
     ]);

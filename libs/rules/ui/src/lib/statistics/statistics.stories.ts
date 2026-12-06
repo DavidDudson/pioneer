@@ -1,11 +1,18 @@
 import { applicationConfig } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
-import { StatisticKind } from '@pioneer/rules/sdk';
+import { Proficiency, Selector, StatisticKind } from '@pioneer/rules/sdk';
 import { expect, within } from 'storybook/test';
 
-import { CONDITIONAL_STATISTICS, CYCLE, ENTRY_NAMES, FIGHTER_STATISTICS } from '../testing/breakdown-fixtures';
+import {
+  CONDITIONAL_STATISTICS,
+  CYCLE,
+  ENTRY_NAMES,
+  FIGHTER_FORTITUDE,
+  FIGHTER_STATISTICS,
+} from '../testing/breakdown-fixtures';
 import { BEATEN_STATISTICS, CLAIMABLE_STATISTICS } from '../testing/conditional-fixtures';
-import { PINNED_STATISTICS } from '../testing/override-fixtures';
+import { FORM_STATISTICS } from '../testing/form-fixtures';
+import { ADJUSTED_WILL, PINNED_STATISTICS } from '../testing/override-fixtures';
 import { STATISTIC_ROLLER } from './statistic-roller';
 import type { StatisticRoller } from './statistic-roller';
 import { StatisticsMessage } from './statistics-messages';
@@ -21,6 +28,7 @@ const meta: Meta<StatisticsView> = {
   component: StatisticsView,
   args: { entryNames: ENTRY_NAMES },
 };
+
 export default meta;
 
 /** While the engine's inputs load: placeholder rows. */
@@ -56,6 +64,11 @@ export const Pinned: StatisticsStory = {
     await userEvent.click(canvas.getByText('22'));
     await expect(canvas.getByText('Set by the GM pins it to 22; computed 20.')).toBeVisible();
   },
+};
+
+/** Will with a modifier a user added by hand: marked in its summary, and its breakdown lists it. */
+export const Adjusted: StatisticsStory = {
+  args: { statistics: [{ name: 'Will', kind: StatisticKind.Check, result: ADJUSTED_WILL }] },
 };
 
 /** A statistic the engine could not derive, marked failed with why. */
@@ -112,5 +125,54 @@ export const Claimable: StatisticsStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: '+2 circumstance when you Climb (Sure Footing)' })).toBeVisible();
+  },
+};
+
+/** A roller on each check: a text button with the signed modifier, and the breakdown on hover or focus. */
+export const Rollable: StatisticsStory = {
+  args: { statistics: FIGHTER_STATISTICS },
+  decorators: [applicationConfig({ providers: [{ provide: STATISTIC_ROLLER, useValue: CLAIMING_ROLLER }] })],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('button', { name: /^Roll Fortitude/u })).toHaveTextContent('+10');
+  },
+};
+
+/** Skills with their proficiency rank as a letter beside the name: untrained, trained, expert. */
+export const Ranked: StatisticsStory = {
+  args: {
+    statistics: [
+      {
+        name: 'Acrobatics',
+        kind: StatisticKind.Check,
+        result: { ...FIGHTER_FORTITUDE, selector: Selector.parse('skill:acrobatics') },
+        rank: Proficiency.Untrained,
+      },
+      {
+        name: 'Athletics',
+        kind: StatisticKind.Check,
+        result: { ...FIGHTER_FORTITUDE, selector: Selector.parse('skill:athletics') },
+        rank: Proficiency.Trained,
+      },
+      {
+        name: 'Stealth',
+        kind: StatisticKind.Check,
+        result: { ...FIGHTER_FORTITUDE, selector: Selector.parse('skill:stealth') },
+        rank: Proficiency.Expert,
+      },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('Expert')).toBeInTheDocument();
+  },
+};
+
+/** A battle form sets Armor Class, so it is marked from the form; Fortitude stays the character's own, which is higher. */
+export const InForm: StatisticsStory = {
+  args: { statistics: FORM_STATISTICS },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('from Golem Form')).toBeVisible();
   },
 };

@@ -47,22 +47,28 @@ async function setUp(): Promise<SetUp> {
   const clock = fixedClock('2026-10-14T10:00:00Z');
   const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
   const repository = new InMemoryCharacterRepository();
+
   const kyra = await new CharacterService(repository, content, clock).create(amiri, {
     name: CharacterName.parse('Kyra'),
     ancestry: humanAncestryId,
   });
+
   const catalog = new InMemoryCharacterPackCatalog()
     .pack({ ...known(core, 'Player Core'), official: true })
     .pack({ ...known(spells, 'Spells'), readers: [amiri] })
     .pack({ ...known(feats, 'Feats'), readers: [amiri] })
     .pack({ ...known(foreign, 'Foreign'), readers: [ezren] })
     .extend(feats, spells);
+
   const campaigns = new InMemoryAttachedCampaignPacks();
+
   const service = new CharacterPackService(
     { characters: repository, packs: new InMemoryCharacterPackRepository(), catalog, campaigns },
     clock,
   );
+
   const api = new Elysia().use(problemHandler).use(characterPackRoutes(service, new FakeAuthenticator()));
+
   return { api, campaigns, path: `/characters/${kyra.id}/packs`, characterId: kyra.id };
 }
 
@@ -73,26 +79,34 @@ interface Sent {
 }
 
 function request(method: string, path: string, { as, body }: Sent): Request {
-  return new Request(`http://localhost${path}`, {
+  const headers = new Headers(as === undefined ? undefined : actingAs(as));
+  headers.set('content-type', 'application/json');
+
+  const init: RequestInit = {
     method,
-    headers: { 'content-type': 'application/json', ...(as === undefined ? {} : actingAs(as)) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+    headers,
+  };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface PackJson {
   readonly packId: string;
   readonly title: string;
   readonly removable: boolean;
-  readonly requiredBy: readonly string[];
+  readonly requiredBy: ReadonlyArray<string>;
 }
 
 interface PacksJson {
   readonly decidedBy: string;
   readonly campaign?: string;
   readonly manageable: boolean;
-  readonly enabled: readonly PackJson[];
-  readonly candidates: readonly PackJson[];
+  readonly enabled: ReadonlyArray<PackJson>;
+  readonly candidates: ReadonlyArray<PackJson>;
 }
 
 interface ProblemJson {
@@ -100,6 +114,7 @@ interface ProblemJson {
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: Response.json() is typed any; the caller names the body type its route returns.
   return (await response.json()) as TBody;
 }
 

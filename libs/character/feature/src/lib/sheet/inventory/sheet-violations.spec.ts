@@ -2,10 +2,10 @@ import {
   addItem,
   CORE_RULE_LIMITS,
   EMPTY_INVENTORY,
-  INVESTED_MAX,
-  InvestedCount,
   InventoryItemId,
   inventoryViolations,
+  INVESTED_MAX,
+  InvestedCount,
   ItemApproval,
   ItemOrigin,
   ItemQuantity,
@@ -34,6 +34,7 @@ function importedInvested(item: InventoryItem): InventoryItem {
 /** One rope more than can be invested, all of them imported and invested. */
 function overInvested(): Inventory {
   let inventory = EMPTY_INVENTORY;
+
   for (let index = 0; index <= INVESTED_MAX; index += 1) {
     inventory = addItem(inventory, {
       id: idAt(index),
@@ -42,6 +43,7 @@ function overInvested(): Inventory {
       container: undefined,
     });
   }
+
   return { ...inventory, items: inventory.items.map((each) => importedInvested(each)) };
 }
 
@@ -69,9 +71,10 @@ describe('the rules an imported inventory breaks', () => {
 describe('the same inventory against a campaign’s own limits', () => {
   const inventory = overInvested();
 
-  function flagged(investedMax: InvestedCount): readonly string[] {
+  function flagged(investedMax: InvestedCount): ReadonlyArray<string> {
     const limits = { ...CORE_RULE_LIMITS, investedMax };
     const lines = sheetInventory(inventory, runed, { limits, approvals: [] }).flatMap((group) => group.lines);
+
     return lines.filter((line) => line.breaks.length > 0).map((line) => line.id);
   }
 
@@ -93,7 +96,7 @@ describe('the same inventory with the GM’s approval', () => {
   const inventory = overInvested();
   const approval = ItemApproval.parse({ item: idAt(INVESTED_MAX), rule: RuleBreak.Invested, value: INVESTED_MAX + 1 });
 
-  function linesOf(approvals: readonly ItemApproval[]): InventoryLine[] {
+  function linesOf(approvals: ReadonlyArray<ItemApproval>): Array<InventoryLine> {
     return sheetInventory(inventory, runed, { limits: CORE_RULE_LIMITS, approvals }).flatMap((group) => group.lines);
   }
 
@@ -116,5 +119,38 @@ describe('the same inventory with the GM’s approval', () => {
     const violations = inventoryViolations(inventory, runed);
     expect(ruleBreakingCount(partitionApproved(violations, [approval]).open)).toBe(0);
     expect(ruleBreakingCount(partitionApproved(violations, []).open)).toBe(1);
+  });
+});
+
+describe('the same inventory with its owner’s acknowledgement', () => {
+  const inventory = overInvested();
+
+  const acknowledgement = ItemApproval.parse({
+    item: idAt(INVESTED_MAX),
+    rule: RuleBreak.Invested,
+    value: INVESTED_MAX + 1,
+    acknowledgement: '00000000-0000-4000-8000-0000000000aa',
+  });
+
+  function lineOf(approvals: ReadonlyArray<ItemApproval>): InventoryLine | undefined {
+    return sheetInventory(inventory, runed, { limits: CORE_RULE_LIMITS, approvals })
+      .flatMap((group) => group.lines)
+      .find((each) => each.id === idAt(INVESTED_MAX));
+  }
+
+  it('moves the reason to the acknowledged reasons, apart from the GM’s approved ones', () => {
+    const line = lineOf([acknowledgement]);
+    expect(line?.breaks).toStrictEqual([]);
+    expect(line?.approved).toStrictEqual([]);
+    expect(line?.acknowledged).toStrictEqual([
+      { key: ViolationMessage.Invested, params: { limit: INVESTED_MAX, actual: INVESTED_MAX + 1 } },
+    ]);
+  });
+
+  it('leaves the warning when the item grew past the count acknowledged', () => {
+    const grown = ItemApproval.parse({ ...acknowledgement, value: INVESTED_MAX });
+    const line = lineOf([grown]);
+    expect(line?.breaks).toHaveLength(1);
+    expect(line?.acknowledged).toStrictEqual([]);
   });
 });

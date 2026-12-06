@@ -7,7 +7,9 @@ import type { FilterCondition, FilterField } from './filter-bar.types';
 
 type FilterBarStory = StoryObj<FilterBar>;
 
-const FIELDS: readonly FilterField[] = [
+const SOURCE_COUNT = 120;
+
+const FIELDS: ReadonlyArray<FilterField> = [
   {
     id: 'rarity',
     label: 'Rarity',
@@ -28,11 +30,35 @@ const FIELDS: readonly FilterField[] = [
       label,
     })),
   },
-  { id: 'level', label: 'Level', kind: FilterKind.Range },
+  { id: 'level', label: 'Level', kind: FilterKind.Range, group: 'Details' },
+  {
+    id: 'holder',
+    label: 'Holder',
+    kind: FilterKind.EntityRef,
+    group: 'Details',
+    options: [
+      { value: 'kyra', label: 'Kyra' },
+      { value: 'mordred', label: 'Mordred' },
+    ],
+  },
+  { id: 'name', label: 'Name', kind: FilterKind.Text, group: 'Details' },
+  { id: 'released', label: 'Released', kind: FilterKind.Date, group: 'Details' },
+  {
+    id: 'source',
+    label: 'Source',
+    kind: FilterKind.Set,
+    group: 'Origin',
+    options: Array.from({ length: SOURCE_COUNT }, (_entry, index) => ({
+      value: `source-${index + 1}`,
+      label: `Source ${index + 1}`,
+      count: SOURCE_COUNT - index,
+    })),
+  },
   {
     id: 'consumable',
     label: 'Consumable',
     kind: FilterKind.Flag,
+    group: 'Details',
     options: [
       { value: 'yes', label: 'Yes' },
       { value: 'no', label: 'No' },
@@ -40,15 +66,19 @@ const FIELDS: readonly FilterField[] = [
   },
 ];
 
-const APPLIED: readonly FilterCondition[] = [
+const APPLIED: ReadonlyArray<FilterCondition> = [
   { field: 'rarity', operator: FilterOperator.IsAnyOf, values: ['uncommon', 'rare'] },
   { field: 'level', operator: FilterOperator.Between, values: ['3', '5'] },
   { field: 'traits', operator: FilterOperator.IsNot, values: ['fire'] },
 ];
 
 /**
- * Narrows a list with editable filter chips. *Add filter* opens a panel in place: field, then operator, then values.
- * Press a chip to change it, its cross to remove it. Wraps, never scrolls sideways.
+ * Narrows a list with filter chips `[property][operator][value][x]`. *Add filter* opens a searchable property menu,
+ * grouped by each field's `group`; picking one makes a draft chip and opens its value editor in place, by the kind of
+ * the field. The operator is a menu on the chip. There is no Apply: the filter appears with its first value and
+ * follows every change. Press a chip to change it, its cross to remove it, or Backspace on it. `/` opens *Add filter*.
+ * Below `lg` the chips stay as read-only removable chips, and *Filters* opens a drawer with a row per filter. Wraps,
+ * never scrolls sideways.
  */
 const meta: Meta<FilterBar> = {
   title: 'Controls/Filter Bar',
@@ -60,9 +90,21 @@ const meta: Meta<FilterBar> = {
     template: `<fr-filter-bar ${argsToTemplate(args)} />`,
   }),
 };
+
 export default meta;
 
 export const Empty: FilterBarStory = {};
 
-/** Set, range and flag filters; a range with an open end reads "from 3" or "up to 5". */
+/** Set, range, flag, text and date filters; a range with an open end reads "from 3" or "up to 5". */
 export const WithFilters: FilterBarStory = { args: { value: APPLIED } };
+
+/** A reference to another record: picked like a set, and `is empty` keeps the rows that point at none. */
+export const EntityRefIsEmpty: FilterBarStory = {
+  args: { value: [{ field: 'holder', operator: FilterOperator.IsEmpty, values: [] }] },
+};
+
+/** Below `lg` the chips only show and remove; *Filters* opens the drawer, where each filter is a row. */
+export const Phone: FilterBarStory = {
+  args: { value: APPLIED },
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+};

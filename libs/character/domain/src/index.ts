@@ -1,9 +1,14 @@
 export { Character, CharacterWire } from './character';
+
 export { withPlay } from './character-with-play';
+
 export { type EditInputs } from './item-purchase';
+
 export { CharacterCommand, PATCH_COMMANDS, PLAY_COMMANDS } from './character-command';
+
 export {
   afterRecoveryCheck,
+  DEATH_VALUE_MAX,
   deathThreshold,
   type DeathTrack,
   DeathTrackSchema,
@@ -12,6 +17,11 @@ export {
   FRESH_DEATH_TRACK,
   Wounded,
 } from './death-track';
+
+export { afterHitPointLoss, afterMaximumRise, type HitPointLoss } from './hit-point-edits';
+
+export { hitPointLossOf } from './hit-point-loss';
+
 export {
   applyPlayCommand,
   type PlayLimits,
@@ -33,6 +43,7 @@ export {
   PlayStateId,
   PlayStateSchema,
 } from './play-state';
+
 export {
   type ActiveCondition,
   ActionRestriction,
@@ -55,6 +66,7 @@ export {
   type ConditionValued,
   UNLIMITED,
 } from './conditions';
+
 export {
   applyEffectCommand,
   type EffectCommand,
@@ -64,7 +76,9 @@ export {
   effectProblem,
   isEffectCommand,
 } from './effect-commands';
+
 export {
+  isPolymorphEntry,
   ActiveEffectSchema,
   ActiveEffectsSchema,
   type ActiveEffect,
@@ -77,9 +91,8 @@ export {
   EffectAllyName,
   EffectInstanceId,
   EffectRounds,
+  EffectUses,
   effectRoots,
-  canRollBadge,
-  rollBadge,
   EffectSourceKind,
   EffectSourceSchema,
   type EffectSource,
@@ -87,14 +100,19 @@ export {
   effectTerms,
   NO_EFFECTS,
   SELF,
-  steppedBadge,
 } from './effects';
+
+export { canRollBadge, rollBadge, steppedBadge } from './effect-badges';
+
+export { formRanks } from './effect-form-ranks';
+
 export {
   applyResourceCommand,
   type ResourceCommand,
   ResourceCommandField,
   ResourceCommandSchema,
 } from './resource-commands';
+
 export {
   currentResource,
   HERO_POINTS_MAX,
@@ -107,8 +125,11 @@ export {
   type ResourcesSpent,
   ResourcesSpentSchema,
 } from './resources';
-export { abilityFrequencies, characterCounted, itemActivations } from './ability-frequency';
-export type { CarriedActivations } from './ability-frequency';
+
+export { abilityFrequencies, characterCounted, itemActivations, itemActivationsOf } from './ability-frequency';
+
+export type { ActivationsOf, CarriedActivations } from './ability-frequency';
+
 export {
   abilityUseKey,
   activationMaxima,
@@ -130,6 +151,7 @@ export {
   wandOverchargeKey,
   wandUseKey,
 } from './counted-resources';
+
 export {
   type AncestryBoosts,
   attributeModifiers,
@@ -144,6 +166,9 @@ export {
   type FlawSlot,
   flawSlots,
 } from './attribute-boosts';
+
+export { type BoostContentOptions } from './boost-content-options';
+
 export {
   ANCESTRY_SLOT,
   BACKGROUND_SLOT,
@@ -156,7 +181,9 @@ export {
   needsDeity,
   SECOND_CLASS_SLOT,
 } from './character-slots';
+
 export { ClearedPick, unfitPicks } from './dependent-picks';
+
 export {
   buildRanks,
   characterGrants,
@@ -169,10 +196,15 @@ export {
   secondSubclassSlot,
   subclassSlot,
 } from './class-build';
+
 export { characterSpellcasting } from './spellcasting-build';
+
 export { type CharacterFocus, characterFocus, type FocusEntrySpells } from './focus-spells';
+
 export { characterInnate, type InnateEntrySpells, type InnateSpell } from './innate-spells';
+
 export { type ListedChoice, listedChoices } from './listed-choices';
+
 export {
   cantripRank,
   isPreparedSlotKey,
@@ -183,8 +215,49 @@ export {
   type PreparedSlot,
   preparedSlots,
 } from './prepared-spells';
+
 export { PreparedPickProblem } from './prepared-pick-problem';
+
 export { SpellAccessProblem, spellAccessProblem } from './spell-access';
+
+export { unplacedFeatBreaks } from './unplaced-feats';
+
+export type { UnplacedFeatBreak } from './unplaced-feats';
+
+export { UnplacedPickKind, unplacedPickBreaks } from './unplaced-picks';
+
+export type { UnplacedPickPatch } from './unplaced-pick-patch';
+
+export type { UnplacedPickBreak, UnplacedPicks } from './unplaced-picks';
+
+export {
+  FamiliarAbilityRefusal,
+  familiarAbilityRefusal,
+  familiarAbilitySlots,
+  isFamiliarAbilityKey,
+} from './familiar-ability-slots';
+
+export type { FamiliarAbilitySlot } from './familiar-ability-slots';
+
+export { familiarAbilityContent } from './familiar-ability-content';
+
+export { picksOf } from './slot-reads';
+
+export { pickedFamiliarAbilities, pickedFamiliarAbilityIds } from './picked-familiar-abilities';
+
+export type { FamiliarAbilityContent, FamiliarAbilityOption } from './familiar-ability-content';
+
+export {
+  FAMILIAR_REPOSITORY_ENTRY,
+  FamiliarSlotKind,
+  FamiliarSpellRefusal,
+  familiarSpellRefusal,
+  familiarSpellSlots,
+  isFamiliarSpellKey,
+} from './familiar-spells';
+
+export type { FamiliarSpellSlot } from './familiar-spells';
+
 export {
   castRanks,
   isSignatureKey,
@@ -192,25 +265,70 @@ export {
   type SignatureSlot,
   signatureSlots,
 } from './signature-spells';
+
 export { needsAccess, type SpellContent, spellContent, type SpellOption } from './spell-content';
+
 export { CharacterSlot, SlotInvalidMessage, SlotStatus, SlotSubject, SlotSubjectKind } from './character-slot';
+
 export { characterSlots } from './character-slot-status';
+
 export { levelTimeline, type TimelineRow } from './level-timeline';
+
+export { type ChoiceSource, choiceSourceOf, ChoiceSourceKind } from './choice-source';
+
+export { type AutomaticChange, AutomaticKind, automaticTimeline, type AutomaticRow } from './automatic-changes';
+
 export { characterDeity, SheetDeity } from './character-deity';
+
 export { deityContent } from './deity-content';
+
 export { favoredWeapons } from './favored-weapons';
+
 export { characterTraits } from './character-traits';
+
 export { grantedStrikes } from './granted-strikes';
+
 export type { DeityContent, DeityOption, DeityRead } from './deity-content';
+
 export { originContent } from './origin-content';
+
 export type { AncestryOption, BackgroundOption, HeritageOption, OriginContent } from './origin-content';
+
 export { CharacterLanguages, characterLanguages, SheetLanguage } from './character-languages';
+
 export { type SkillContent, skillContent, type SkillOption } from './skill-content';
+
+export {
+  characterStatisticContent,
+  customLoreStatistics,
+  documentSkills,
+  LoreName,
+  loreChoiceOf,
+  loreDisplayName,
+  type LoreSelection,
+  loreSelectionOf,
+  loreSelectorOf,
+  loreTopicOf,
+  loreTopicOfChoice,
+  type LoreNames,
+  loresOf,
+  TypedLore,
+  withCustomLores,
+  withoutUnpickedLores,
+} from './custom-lore';
+
+export { exactSkillGrants, skillGrantsAt } from './skill-grants';
+
 export { type SkillSlot, SkillSlotKind, skillSlots } from './skill-training';
+
 export { type RepeatQuery, repeatedTrainings } from './skill-repeats';
+
 export { skillsTrainedTwice } from './skill-twice';
+
 export { type SkillTrainingSource, SkillTrainingSourceKind, type TrainedSkill } from './skill-trained';
+
 export { type LanguageContent, languageContent, type LanguageOption } from './language-content';
+
 export {
   type KnownLanguage,
   type LanguageSlot,
@@ -219,10 +337,23 @@ export {
   languageSlots,
   openLanguageSlots,
 } from './languages';
+
 export { type LanguageFeature, type LanguageReads } from './language-levels';
+
+export {
+  familiarAbilities,
+  familiarAbilitiesOf,
+  FamiliarAbilityCount,
+  FamiliarAbilitySource,
+  type FamiliarAbilityInputs,
+  type FamiliarAbilityPart,
+  type FamiliarAbilities,
+} from './familiar-abilities';
+
 export {
   type SlotContent,
   slotContent,
+  withCompanions,
   type SlotPick,
   type SlotRefusal,
   SlotRefusalField,
@@ -232,14 +363,39 @@ export {
   preparedReads,
   skillReads,
 } from './slot-offer';
+
+export { ownedItems } from './owned-items';
+
 export {
   CharacterContract,
   CharacterListQuery,
-  CharacterSheet,
+  CharacterPageQuery,
   CharacterSort,
   CreateCharacterBody,
-  PatchedCharacterSheet,
 } from './character-contract';
+
+export {
+  CHARACTER_PAGE_SIZE,
+  CharacterCount,
+  CHARACTER_FILTER_PROPERTIES,
+  CharacterFacetQuery,
+  CharacterFilter,
+  CharacterFilterProperty,
+  CharacterFilters,
+  CharacterPage,
+  CharacterSearch,
+  filterConditionsOf,
+  FIRST_PAGE,
+  PageNumber,
+  PageSize,
+} from './character-page';
+
+export { CharacterSheet, PatchedCharacterSheet } from './character-sheet';
+
+export { CharacterSheetBundle } from './character-sheet-bundle';
+
+export { GenerateCharacterBody, GeneratedCharacter, GenerateLock } from './generate-character-contract';
+
 export {
   FeatDisplayChoice,
   FeatDisplayId,
@@ -247,6 +403,7 @@ export {
   FeatDisplaySectionSchema,
   SetFeatDisplayBody,
 } from './feat-display';
+
 export {
   DEFAULT_SHEET_MODE,
   SetSheetModeBody,
@@ -255,6 +412,7 @@ export {
   SheetModeId,
   SheetModeSchema,
 } from './sheet-mode';
+
 export {
   CHARACTER_LEVEL_MAX,
   CHARACTER_LEVEL_MIN,
@@ -263,6 +421,7 @@ export {
   CharacterLevel,
   CharacterName,
 } from './character-fields';
+
 export {
   type CharacterPatch,
   CharacterPatchField,
@@ -273,8 +432,43 @@ export {
   type KitPatch,
   PatchCharacterBody,
 } from './character-patch';
+
 export { type InventoryTarget, inventoryTarget } from './inventory-target';
+
 export { breakItem } from './inventory-broken';
+
+export { hasAnimatedRune, releasedAttack } from './animated-weapon';
+
+export { readyDonningCost } from './donning-armor';
+
+export type { ReadyDonningCost } from './donning-armor';
+
+export { authorizedDamage, hasAuthorizedRune, unauthorizedWielder } from './authorized-weapon';
+
+export type { AuthorizedDamage } from './authorized-weapon';
+
+export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, fitsCoating, hasCoatingRune } from './coating';
+
+export { setItemState } from './inventory-state';
+
+export { hasReservoirRune, RESERVOIR_RANK_MAX, ReservoirProblem, reservoirRefusal } from './spell-reservoir';
+
+export { AuthorizedName, AuthorizedSchema, isEmptyState, ItemStateSchema } from './item-state';
+
+export type { Authorized, ItemState } from './item-state';
+
+export { type CoinChange, CoinChangeSchema, type LedgerEntry, LedgerNote, LedgerReason } from './coin-ledger';
+
+export { CoinGrantReason, SomeCoinsSchema } from './coin-grant';
+
+export { canHoldCoins, canTakeCoins, isCoinPatch } from './coin-gifts';
+
+export type { CoinPatch } from './coin-gifts';
+
+export { canSimplify, simplifiedCoins } from './coin-simplify';
+
+export { giveCoins, giveLine, type InventoryTransfer, lineWithContents, TransferRefusal } from './inventory-transfer';
+
 export {
   type Build,
   BuildSchema,
@@ -282,8 +476,16 @@ export {
   CharacterDocumentSchema,
   CorruptCharacterDocumentError,
   decodeCharacterDocument,
+  CLASS_FEATURES_MAX,
+  RITUALS_MAX,
   SPELL_ACCESS_MAX,
+  UNPLACED_FEATS_MAX,
+  UNPLACED_LANGUAGES_MAX,
+  UNPLACED_SPELLS_MAX,
 } from './character-document';
+
+export { CUSTOM_LANGUAGES_MAX, customLanguagesOf, LANGUAGE_NAME_MAX_LENGTH, LanguageName } from './custom-language';
+
 export {
   CharacterSchemaVersion,
   CURRENT_SCHEMA_VERSION,
@@ -292,12 +494,15 @@ export {
   upgradeDocument,
   type UpgradeStep,
 } from './character-document-upgrades';
+
 export {
   addItem,
   carryItem,
   CoinAmount,
   type Coins,
   CoinsSchema,
+  type CustomItem,
+  CustomItemSchema,
   EMPTY_INVENTORY,
   INVENTORY_ITEM_NAME_MAX_LENGTH,
   INVENTORY_ITEMS_MAX,
@@ -319,6 +524,7 @@ export {
   renameItem,
   setItemQuantity,
 } from './inventory';
+
 export {
   activeState,
   equippedState,
@@ -334,6 +540,7 @@ export {
   type ItemEntry,
   itemRefusal,
 } from './inventory-content';
+
 export {
   isKitAddable,
   type KitContent,
@@ -343,6 +550,7 @@ export {
   type KitReads,
   kitRefusal,
 } from './kit-content';
+
 export {
   type Carried,
   type Carry,
@@ -357,22 +565,32 @@ export {
   ONE_HAND,
   STOWED,
 } from './item-carry';
+
 export { ItemOrigin } from './item-origin';
+
+export { type FormLimits, formLimits, formTraits } from './form-limits';
+
+export { KeyItemId } from './key-item-id';
+
+export { type KeyItemLine, keyItemLine, keyItemRefusal, withKeyItem, withKeyLink, withoutKeyItem } from './key-items';
+
 export { type ActiveItem, activeItems } from './active-items';
-export {
-  buildRules,
-  type EquippedInputs,
-  equippedInputs,
-  equippedRules,
-  type EquippedRules,
-  type HeldShield,
-  heldShields,
-} from './equipped';
+
+export { runeChoices } from './etched-rune-rules';
+
+export { buildRules, equippedRules, type EquippedRules } from './equipped';
+
+export { type EquippedInputs, equippedInputs } from './equipped-inputs';
+
+export { type HeldShield, heldShields, type ShieldGrant } from './held-shields';
+
 export {
   characterStatisticInputs,
+  type StatisticInputContent,
   characterStatistics,
   characterStrikeRules,
   characterVitals,
+  equippedRulesWithVariants,
   MAX_HP_SELECTOR,
   maxHitPoints,
   type RollRequest,
@@ -382,6 +600,13 @@ export {
   type RollSetupsRequest,
   type StatisticSources,
 } from './character-statistics';
+
+export { characterDefences } from './character-defences';
+
+export { type CharacterSenses, characterSenses } from './character-senses';
+
+export { characterEffects, type EffectsRequest } from './character-effects';
+
 export {
   applyExplorationCommand,
   type ExplorationActivity,
@@ -391,6 +616,7 @@ export {
   ExplorationCommandSchema,
   isExplorationCommand,
 } from './exploration-commands';
+
 export {
   applyToggleCommand,
   isToggleCommand,
@@ -404,6 +630,7 @@ export {
   type Toggles,
   TogglesSchema,
 } from './toggle-commands';
+
 export {
   hasRunes,
   isSpecific,
@@ -411,13 +638,19 @@ export {
   printedRunes,
   PropertyRuneCount,
   propertyRoom,
+  readerOf,
+  slottedRunes,
+  takesNoSlot,
+  type RuneReader,
   type RunedContent,
   type RuneContent,
   runeContent,
   type RuneEntry,
+  runeApplied,
   runedItemOf,
   workingPropertyRunes,
 } from './item-runes';
+
 export {
   CharacterRuleLimitId,
   CharacterRuleLimitSetting,
@@ -431,14 +664,18 @@ export {
   SetRuleLimitSettingBody,
   sourceOf,
 } from './character-rule-limit-settings';
+
 export type {
   CharacterRuleLimit,
   RuleLimitField,
   RuleLimitLayers,
   RuleLimitSettingChange,
 } from './character-rule-limit-settings';
+
 export { eraseRune, etchRune, RuneAction, type RuneEdit, type RuneTransfer, transferRune } from './rune-edits';
+
 export { runeRefusal } from './rune-refusal';
+
 export {
   CORE_RULE_LIMITS,
   RuleLimitOverridesSchema,
@@ -446,22 +683,83 @@ export {
   storableLimits,
   withOverrides,
 } from './rule-limits';
+
 export type { RuleLimitOverrides, RuleLimits } from './rule-limits';
-export { inventoryViolations, RuleBreak } from './rule-violations';
+
+export { CharacterCompanionContract } from './character-companion-contract';
+
+export {
+  AddCompanionBody,
+  AnimalCompanionForm,
+  ArchiveCompanionBody,
+  CharacterCompanions,
+  COMPANION_LIVE_LIMIT,
+  Companion,
+  CompanionArchive,
+  CompanionArchiveReason,
+  CompanionId,
+  CompanionName,
+  FamiliarForm,
+  LiveCompanionCount,
+  RestoreCompanionBody,
+} from './companion';
+
+export type { CompanionForm } from './companion';
+
+export {
+  applyCompanionCommand,
+  canBecome,
+  CompanionCommandField,
+  CompanionCommandSchema,
+  CompanionPlaySchema,
+  CompanionProblem,
+  companionConditionChange,
+  companionPlay,
+  companionProblem,
+  CompanionsPlaySchema,
+  CompanionStatus,
+  companionStatus,
+  CompanionStatusSchema,
+  FRESH_COMPANION,
+  isCompanionCommand,
+  isCompanionUsable,
+  isDown,
+} from './companion-status';
+
+export type { CompanionCommand, CompanionPlay, CompanionsPlay } from './companion-status';
+
+export { liveCompanionKinds } from './live-companion-kinds';
+
+export { presentCompanionKinds } from './present-companion-kinds';
+
+export { masterAbilityRoots } from './master-ability-roots';
+
+export type { MasterAbilityInputs } from './master-ability-roots';
+
+export { inventoryViolations, RuleBreak, RuleCount } from './rule-violations';
+
 export type { CountViolation, RuleViolation, RuneViolation } from './rule-violations';
+
 export {
   FUNDAMENTAL_GRADE_MAX,
+  type EtchedRune,
   type ItemRunes,
   ItemRunesSchema,
   NO_RUNES,
+  RuneChoice,
   type RuneEtching,
   RuneEtchingSchema,
   type RuneRef,
   RuneRefSchema,
 } from './rune-etching';
+
 export {
   BulkLimit,
   carriedBulk,
+  ContainerEffect,
+  type ContainerLoad,
+  containerLoad,
+  HeldLines,
   coinBulk,
   Encumbrance,
   type InventoryBulk,
@@ -471,20 +769,44 @@ export {
   WholeBulk,
   wholeBulk,
 } from './bulk';
-export { costCoins, type CostCoins, payCost, purchaseCost } from './purse';
+
+export { coinsValue, costCoins, type CostCoins, payCost, purchaseCost } from './purse';
+
 export { type ArchetypeRead, type FeatContent, featContent, type FeatRead } from './feat-content';
-export { type FeatOption, type FeatSlot, featSlots, PrerequisiteStatus } from './feat-slots';
+
+export { dedicationWait, dedicationWaits } from './dedication-lock';
+
+export { availableSpellsToYou, availableToYou, slotPrerequisiteStatus } from './available-to-you';
+
+export { type ArchetypeFeatCount, type ArchetypeProgress, archetypeProgress } from './archetype-progress';
+
+export { type FeatOption, type FeatSlot, featSlots } from './feat-slots';
+
+export { type PrerequisiteClauseStatus, PrerequisiteStatus } from './prerequisite-status';
+
 export { CHARACTER_PROSE_MAX_LENGTH, CharacterProseInput, withProse } from './character-prose';
+
+export {
+  CharacterPortrait,
+  PORTRAIT_MAX_BYTES,
+  PORTRAIT_MAX_LENGTH,
+  PortraitProblem,
+  portraitProblem,
+} from './character-portrait';
+
 export {
   needsConditionContent,
   needsEffectContent,
+  mayRaiseMaxHitPoints,
   needsMaxHitPoints,
   needsResourceMaxima,
   needsRestContent,
 } from './play-needs';
+
 export { applyRestCommand, preparedDaily, refocused, rested, sessionStarted } from './rest-actions';
 
 export { conditionRecovery, restHealing, restRecovery } from './rest-limits';
+
 export {
   isRestCommand,
   PREPARED_PICKS_MAX,
@@ -500,19 +822,24 @@ export {
   type RestOutcome,
   type RestPlay,
 } from './rest-types';
+
 export { CampaignAlly, CharacterAllies } from './character-allies';
+
 export {
+  AttachedCampaignId,
   AttachedCampaignName,
   type CharacterPack,
   CharacterPackId,
   CharacterPacks,
   EnabledPack,
+  type UnsupportedPack,
   EnablePackBody,
   PackAuthority,
   PackCandidate,
   PackPublisher,
   PackTitle,
 } from './character-packs';
+
 export {
   type CharacterVariantRule,
   CharacterVariantRuleId,
@@ -520,16 +847,31 @@ export {
   EnableVariantRuleBody,
   VariantRuleOption,
 } from './character-variant-rules';
+
 export { UnenabledContent, UnenabledItem, UnenabledPack } from './unenabled-content';
+
+export { heldContentIds } from './held-content-ids';
+
 export {
   type ClassOption,
   type ClassPickerContent,
   type ClassProficiency,
+  classesForRole,
+  classForRole,
   classPickerContent,
   type SubclassOption,
 } from './class-options';
+
 export { characterActions } from './available-actions';
-export { type ActionContext, actionContext, characterActionContext } from './action-context';
+
+export {
+  type ActionContext,
+  actionContext,
+  characterActionContext,
+  characterPredicateFacts,
+  isSpellEffectOffered,
+} from './action-context';
+
 export {
   chargesHeld,
   type StaffCharges,
@@ -538,7 +880,11 @@ export {
   type StaffSlot,
   StaffSlotSchema,
 } from './staff-charges';
+
+export { isStaff } from './staff-items';
+
 export { isWand, itemWands, type WandSpell, wandSpell, wandSpellOf } from './wand-items';
+
 export {
   isWandCommand,
   OVERCHARGE_DC,
@@ -553,6 +899,7 @@ export {
   wandProblem,
   wandUsesAfter,
 } from './wand-commands';
+
 export {
   isStaffCommand,
   StaffCastProblem,
@@ -569,8 +916,11 @@ export {
   type StaffSpend,
   staffResourcesAfter,
 } from './staff-commands';
+
 export { type WandCount, type WandSource, type WandSourceInputs, wandSources } from './wand-sources';
+
 export { NO_STAFF, StaffProblem, type StaffLimits, staffLimits, staffProblem, staffSlotKey } from './staff-limits';
+
 export {
   castingEntry,
   type CastingEntry,
@@ -582,6 +932,7 @@ export {
   type StaffSourceSpell,
   staffSources,
 } from './staff-sources';
+
 export {
   conditionEnded,
   conditionLowered,
@@ -595,10 +946,31 @@ export {
   TurnMessage,
   turnStarted,
 } from './turn-events';
+
 export { reevaluateBadges, type Reevaluation, startTurn, type TurnInputs, type TurnOutcome } from './turn-start';
+
 export { endTurn, type EndTurnInputs } from './turn-end';
+
+export { passTime, type PassTimeInputs } from './environment-time';
+
+export {
+  type EnvironmentDuration,
+  type Exposure,
+  ExposureRounds,
+  ExposureSchema,
+  occurrences,
+} from './environment-exposure';
+
 export { RepertoireSwap, repertoireSwap, repertoireSwapRefusal } from './repertoire-swaps';
-export { applyTurnCommand, turnCommandInputs, type TurnCommandInputs, type TurnRun } from './turn-commands';
+
+export {
+  applyTurnCommand,
+  turnCommandInputs,
+  type TurnCommandContext,
+  type TurnCommandInputs,
+  type TurnRun,
+} from './turn-commands';
+
 export {
   ActionCount,
   AttackCount,
@@ -613,10 +985,15 @@ export {
   turnEnded,
   TurnPhase,
   TurnStateSchema,
+  unconsciousCondition,
   type EconomyConditions,
   type TurnCommand,
+  type QuickenedRestriction,
   type TurnState,
 } from './turn-state';
+
+export { outOfAir } from './suffocation-unconscious';
+
 export {
   afterConsumable,
   ConsumableCommandField,
@@ -627,15 +1004,20 @@ export {
   heldConsumable,
   isConsumableCommand,
 } from './consumable-commands';
+
 export type { ConsumableCommand, HeldConsumable } from './consumable-commands';
+
 export {
   blocked,
   blockProblem,
   conditionAfterBlock,
+  hardnessFor,
+  layersLeft,
   isShieldCommand,
   NO_SHIELDS,
+  SHIELD_LAYERS_MAX,
   SHIELDS_MAX,
-  shieldCleared,
+  ShieldLayers,
   ShieldCommandField,
   ShieldCommandSchema,
   ShieldCondition,
@@ -646,11 +1028,19 @@ export {
   shieldHitPoints,
   ShieldProblem,
 } from './shield-commands';
+
 export type { Block, ShieldCommand, ShieldContent, ShieldDamage, ShieldStats } from './shield-commands';
+
+export { shieldCleared } from './shield-recreation';
+
 export { applySpendCommand, isSpendCommand, spendRefusal, spentStaffOf, turnAllows } from './spend-commands';
-export type { SpendLimits, SpendPlay } from './spend-commands';
+
+export type { SpendEffects, SpendLimits, SpendPlay } from './spend-commands';
+
 export {
   costAllowed,
+  FormApplySchema,
+  FormShiftSchema,
   SpendCommandField,
   SpendCommandSchema,
   SpendCostSchema,
@@ -663,11 +1053,216 @@ export {
   SpendRequestSchema,
   SpendTime,
 } from './spend-log';
-export type { ActionCostRange, SpendCommand, SpendCost, SpendEntry, SpendLog, SpendRequest } from './spend-log';
+
+export type {
+  ActionCostRange,
+  FormApply,
+  FormShift,
+  SpendCommand,
+  SpendCost,
+  SpendEntry,
+  SpendLog,
+  SpendRequest,
+} from './spend-log';
+
 export { actionCosts, spellCost } from './action-costs';
+
 export { explorationAction, isExplorationActivity, PERCEPTION, suggestedInitiative } from './exploration-activity';
+
 export { untypedDamage } from './untyped-damage';
+
 export { INITIATIVE, initiativeRoll } from './initiative-roll';
+
 export type { RollAs } from './initiative-roll';
-export { CharacterItemApprovals, covers, ItemApproval, partitionApproved, violationCount } from './item-approvals';
-export type { ApprovedViolations } from './item-approvals';
+
+export {
+  AcknowledgeItemBody,
+  CharacterItemApprovals,
+  covers,
+  ItemAcknowledgementId,
+  ItemApproval,
+  partitionApproved,
+  violationCount,
+} from './item-approvals';
+
+export type { ApprovedViolations, ItemAcknowledgement } from './item-approvals';
+
+export {
+  ACTIVE_SPELLS_MAX,
+  activeSpellOf,
+  ActiveSpellCommandField,
+  ActiveSpellId,
+  ActiveSpellSchema,
+  ActiveSpellsSchema,
+  canSustain,
+  lapsingSpells,
+  SpellSpendKind,
+  SpellSpendSchema,
+  SUSTAIN_LIMIT,
+  sustainedRounds,
+} from './active-spells';
+
+export type { ActiveSpell, ActiveSpellCommand, SpellSpend } from './active-spells';
+
+export { PickBound, PickIndex, type PickSource, Seed, seededPicks } from './pick-source';
+
+export {
+  type PickOutcome,
+  PickRefusal,
+  pickOne,
+  PickWeight,
+  pickWeighted,
+  shuffle,
+  weightedShuffle,
+  type Weighted,
+} from './picks';
+
+export {
+  type ActiveEnvironments,
+  ActiveEnvironmentsSchema,
+  applyEnvironmentCommand,
+  type EnvironmentContent,
+  environmentContent,
+  environmentGroups,
+  NO_ENVIRONMENT_GROUPS,
+  type RestrictionInPlay,
+  restrictionBlocking,
+  restrictionsHolding,
+  restrictionsInPlay,
+  ENVIRONMENTS_MAX,
+  type EnvironmentCommand,
+  EnvironmentCommandField,
+  EnvironmentCommandSchema,
+  environmentRoots,
+  isEnvironmentCommand,
+} from './environments';
+
+export { characterLiftedRestrictions } from './environment-lifts';
+
+export {
+  AirRounds,
+  airAfterTurn,
+  applyBreathCommand,
+  type BreathCommand,
+  BreathCommandField,
+  BreathCommandSchema,
+  type BreathState,
+  BreathStateSchema,
+  isBreathCommand,
+  isSuffocating,
+  maxAir,
+  SuffocationChecks,
+  suffocationDamage,
+  suffocationDc,
+} from './breath';
+
+export { type Generated, type GenerateInput, generateCharacter } from './generate-character';
+
+export { CHARACTER_FLAWS, CHARACTER_NAMES, CHARACTER_TRAITS } from './character-roll-tables';
+
+export { RollTable, RollTableEntry, RollTableId, rollOn } from './roll-table';
+
+export { type Persona, rollPersona } from './roll-persona';
+
+export {
+  favouring,
+  FAVOURED,
+  type GenerationTheme,
+  GenerationThemeSchema,
+  TRAINS_WEAPON,
+  type WeaponTheme,
+  WeaponThemeSchema,
+  withWeapon,
+  NEUTRAL_THEME,
+  themeWeight,
+  ThemeWeight,
+  UNTHEMED,
+} from './generation-theme';
+
+export { type GearInput, generateGear, itemsValue } from './generate-gear';
+
+export { weaponAffinity } from './weapon-affinity';
+
+export {
+  activeOverrides,
+  overrideOf,
+  overrideProblem,
+  OverrideProblem,
+  overrideRules,
+  withOverrideEdit,
+  type OverrideEdit,
+} from './character-override';
+
+export {
+  OVERRIDE_REVISIONS_MAX,
+  OverrideAuthor,
+  overrideAuthorIds,
+  OverrideAuthorName,
+  OverrideId,
+  OverrideInput,
+  OverrideMode,
+  OverrideModifierType,
+  OverrideReason,
+  OverrideRole,
+  OverrideSchema,
+  OverrideTime,
+  overrideTime,
+  OVERRIDES_MAX,
+  type Override,
+  type OverrideRevision,
+} from './override-schema';
+
+export { isCustomEffectPatch, isOverridePatch, type CustomEffectPatch, type OverridePatch } from './override-patches';
+
+export {
+  activeCustomEffects,
+  customEffectOf,
+  customEffectProblem,
+  CustomEffectProblem,
+  customEffectRules,
+  withCustomEffectEdit,
+  type CustomEffectEdit,
+} from './custom-effect';
+
+export {
+  CUSTOM_EFFECT_LINES_MAX,
+  CUSTOM_EFFECT_TOGGLES_MAX,
+  CUSTOM_EFFECTS_MAX,
+  customEffectAuthorIds,
+  CustomEffectId,
+  CustomEffectInput,
+  CustomEffectLine,
+  CustomEffectName,
+  CustomEffectSchema,
+  type CustomEffect,
+  type CustomEffectToggle,
+} from './custom-effect-schema';
+
+export { CORE_TREASURE_BY_LEVEL, treasureAt, type TreasureByLevel, TreasureByLevelSchema } from './treasure-by-level';
+
+export { slotCandidates } from './slot-candidates';
+
+export {
+  applyShiftCommand,
+  hasShiftingRune,
+  isShiftCommand,
+  ShiftCommandField,
+  type ShiftCommand,
+  ShiftCommandSchema,
+  ShiftProblem,
+  shiftProblem,
+  type ShiftReads,
+  type Shifts,
+  SHIFTS_MAX,
+  shiftsFor,
+  ShiftsSchema,
+  shiftedInventory,
+} from './weapon-shifts';
+
+export { CORE_EARN_INCOME, earnIncomeDc, incomeForDays } from './earn-income';
+
+export { EarnDays, EarnRank, TASK_LEVEL_MAX, TaskLevel } from './earn-income-fields';
+
+export { retrainDaysFor, RetrainDays } from './retraining-fields';
+
+export type { RetrainingPatch } from './retraining-patch';

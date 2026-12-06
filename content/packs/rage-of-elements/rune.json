@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 146,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2614"
       }
     ],
     "description": [
@@ -82,7 +84,14 @@
       "etchedOnto": {
         "item": "armor",
         "restriction": "medium-or-heavy-metal"
-      }
+      },
+      "activations": [
+        {
+          "slug": "reconfigure-armor",
+          "name": "Reconfigure Armor",
+          "cost": "one"
+        }
+      ]
     }
   },
   {
@@ -97,7 +106,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2644"
       }
     ],
     "description": [
@@ -128,7 +139,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "immobilized",
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "clumsy",
+          "value": 1,
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.yGgsoSA8EaaEsYZn"
     },
@@ -158,7 +197,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2644"
       }
     ],
     "description": [
@@ -189,7 +230,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "immobilized",
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "clumsy",
+          "value": 1,
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.T5KifnxLN3vWuUJa"
     },
@@ -219,7 +288,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2644"
       }
     ],
     "description": [
@@ -250,7 +321,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "immobilized",
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "clumsy",
+          "value": 1,
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.h4n9PdQrOkCrJ9sY"
     },
@@ -280,7 +379,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 202,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2644"
       }
     ],
     "description": [
@@ -311,7 +412,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "immobilized",
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "clumsy",
+          "value": 1,
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "round"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.aXqCFjLSSjC3a1Mq"
     },
@@ -341,7 +470,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "rage-of-elements"
+        "book": "rage-of-elements",
+        "page": 178,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2634"
       }
     ],
     "description": [
@@ -355,7 +486,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "property": "property-runes",
+        "mode": "add",
+        "value": "underwater",
+        "etched": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.5QKAoWrpSetjHVJs"
     },

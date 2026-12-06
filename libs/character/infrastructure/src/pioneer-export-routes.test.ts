@@ -8,7 +8,7 @@ import {
 } from '@pioneer/character/application';
 import { CharacterName } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { PioneerCharacterFile, readPioneerCharacter } from '@pioneer/interop/pioneer';
+import { PioneerCharacterFile, PioneerFileJson, readPioneerCharacter } from '@pioneer/interop/pioneer';
 import type { ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
@@ -38,12 +38,14 @@ function serviceOver(repository: InMemoryCharacterRepository): CharacterService 
 /** The character and Pioneer file routes over one repository, with `pack` loaded. */
 function appOver(repository: InMemoryCharacterRepository, pack = 'player-core'): AnyElysia {
   const auth = new FakeAuthenticator();
+
   const files = new PioneerFileService({
     repository,
     content: contentOf(pack),
     clock,
     homebrew: new InMemoryEmbeddedHomebrew(),
   });
+
   return new Elysia()
     .use(problemHandler)
     .use(characterRoutes(serviceOver(repository), auth))
@@ -57,6 +59,7 @@ function get(path: string, as?: UserId): Request {
 describe('GET /characters/:id/export', () => {
   test('gives the owner a file that passes the schema and reads back as the same inputs', async () => {
     const repository = new InMemoryCharacterRepository();
+
     const { id, ownerId, document } = await serviceOver(repository).create(amiri, {
       name: kyra,
       ancestry: humanAncestryId,
@@ -64,10 +67,11 @@ describe('GET /characters/:id/export', () => {
 
     const response = await appOver(repository).handle(get(`/characters/${id}/export`, amiri));
     expect(response.status).toBe(200);
-    const file = PioneerCharacterFile.parse(await response.json());
+    const sent = PioneerFileJson.parse(await response.json());
+    const file = PioneerCharacterFile.parse(sent);
     expect(file.character).not.toHaveProperty('id');
     expect(file.character).not.toHaveProperty('ownerId');
-    expect(readPioneerCharacter(file, { id, ownerId })).toStrictEqual({ ok: true, character: document });
+    expect(readPioneerCharacter(sent, { id, ownerId })).toStrictEqual({ ok: true, character: document });
   });
 
   test("is a 404 for another user's character, the same as a missing one", async () => {
@@ -92,6 +96,7 @@ describe('GET /characters/:id/export', () => {
 
     const response = await appOver(repository, 'empty').handle(get(`/characters/${id}/export`, amiri));
     expect(response.status).toBe(422);
+    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
     const problem = (await response.json()) as Problem;
     expect(problem.issues).toStrictEqual([
       { path: ['content'], message: { key: 'character.validation.exportUnnamedContent', params: { count: 1 } } },

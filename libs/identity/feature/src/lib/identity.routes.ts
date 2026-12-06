@@ -1,4 +1,5 @@
 import type { Routes } from '@angular/router';
+import { CRUMB } from '@pioneer/frontier';
 import { signInRequired } from '@pioneer/identity/data-access';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
@@ -14,6 +15,7 @@ export const identityRoutes: Routes = [
         pathMatch: 'full',
         loadComponent: loadWithMessages(async () => {
           const { AccountPage } = await import('./account/account-page.component');
+
           return AccountPage;
         }),
       },
@@ -25,6 +27,7 @@ export const identityRoutes: Routes = [
         runGuardsAndResolvers: 'always',
         loadComponent: loadWithMessages(async () => {
           const { SettingsPage } = await import('./settings/settings-page.component');
+
           return SettingsPage;
         }),
       },
@@ -35,11 +38,13 @@ export const identityRoutes: Routes = [
         runGuardsAndResolvers: 'always',
         loadComponent: loadWithMessages(async () => {
           const { ReportBugPage } = await import('./report-bug/report-bug-page.component');
+
           return ReportBugPage;
         }),
       },
       {
         path: 'bug-reports',
+        data: { [CRUMB]: 'identity.bugReports.title' },
         // Maintainers only; to anyone else the API answers not found.
         canActivate: [signInRequired],
         runGuardsAndResolvers: 'always',
@@ -50,13 +55,16 @@ export const identityRoutes: Routes = [
             loadComponent: loadWithMessages(async () => {
               const { BugReportListPage } =
                 await import('./bug-reports/bug-report-list-page/bug-report-list-page.component');
+
               return BugReportListPage;
             }),
           },
           {
             path: ':id',
+            data: { [CRUMB]: 'identity.bugReport.title' },
             loadComponent: loadWithMessages(async () => {
               const { BugReportPage } = await import('./bug-reports/bug-report-page/bug-report-page.component');
+
               return BugReportPage;
             }),
           },
@@ -66,6 +74,7 @@ export const identityRoutes: Routes = [
         path: 'sign-in',
         loadComponent: loadWithMessages(async () => {
           const { SignInPage } = await import('./sign-in/sign-in-page.component');
+
           return SignInPage;
         }),
       },
@@ -73,6 +82,7 @@ export const identityRoutes: Routes = [
         path: 'sign-in-failed',
         loadComponent: loadWithMessages(async () => {
           const { SignInFailedPage } = await import('./sign-in-failed/sign-in-failed-page.component');
+
           return SignInFailedPage;
         }),
       },

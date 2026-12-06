@@ -15,13 +15,18 @@ interface Html {
 const NESTING_MAX = 3;
 const CHILDREN_MAX = 4;
 const TEXT_MAX = 30;
+
 /** Letters, spaces, characters HTML escapes, a no-break space and non-ASCII. */
 const UNITS = ['a', 'b', ' ', '&', '<', '>', '\n', '\t', '\u00A0', '\u2014', '\u00E9'];
 
-const ENTITIES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+const ENTITIES: ReadonlyMap<string, string> = new Map([
+  ['&', '&amp;'],
+  ['<', '&lt;'],
+  ['>', '&gt;'],
+]);
 
 function escaped(text: string): string {
-  return text.replaceAll(/[&<>]/gu, (character) => ENTITIES[character] ?? character);
+  return text.replaceAll(/[&<>]/gu, (character) => ENTITIES.get(character) ?? character);
 }
 
 const words: Arbitrary<Html> = string({ maxLength: TEXT_MAX, unit: constantFrom(...UNITS) }).map((text) => ({
@@ -29,16 +34,17 @@ const words: Arbitrary<Html> = string({ maxLength: TEXT_MAX, unit: constantFrom(
   text,
 }));
 
-function concatenated(parts: readonly Html[]): Html {
+function concatenated(parts: ReadonlyArray<Html>): Html {
   return { html: parts.map(({ html }) => html).join(''), text: parts.map(({ text }) => text).join('') };
 }
 
-function wrapped(tag: string, children: readonly Html[]): Html {
+function wrapped(tag: string, children: ReadonlyArray<Html>): Html {
   const { html, text } = concatenated(children);
+
   return { html: `<${tag}>${html}</${tag}>`, text };
 }
 
-function list(tag: string, items: readonly (readonly Html[])[]): Html {
+function list(tag: string, items: ReadonlyArray<ReadonlyArray<Html>>): Html {
   return wrapped(
     tag,
     items.map((item) => wrapped('li', item)),
@@ -49,7 +55,9 @@ function inline(depth: number): Arbitrary<Html> {
   if (depth >= NESTING_MAX) {
     return words;
   }
+
   const children = array(inline(depth + 1), { maxLength: CHILDREN_MAX });
+
   return oneof(
     words,
     constant({ html: '<br>', text: '' }),
@@ -62,23 +70,28 @@ const run = array(inline(0), { maxLength: CHILDREN_MAX });
 function table(): Arbitrary<Html> {
   const cell = tuple(constantFrom('td', 'th'), run).map(([tag, each]) => wrapped(tag, each));
   const row = array(cell, { maxLength: CHILDREN_MAX }).map((cells) => wrapped('tr', cells));
+
   const group = tuple(constantFrom('thead', 'tbody', 'tfoot'), array(row, { maxLength: CHILDREN_MAX })).map(
     ([tag, rows]) => wrapped(tag, rows),
   );
+
   const caption = array(
     run.map((each) => wrapped('caption', each)),
     { maxLength: 1 },
   );
+
   const parts = array(oneof(row, group), { maxLength: CHILDREN_MAX });
+
   return tuple(caption, parts).map(([captions, each]) => wrapped('table', [...captions, ...each]));
 }
 
-function lists(items: Arbitrary<Html[]>): Arbitrary<Html> {
+function lists(items: Arbitrary<Array<Html>>): Arbitrary<Html> {
   const tags = constantFrom('ul', 'ol');
+
   return tuple(tags, array(items, { maxLength: CHILDREN_MAX })).map(([tag, each]) => list(tag, each));
 }
 
-const { blocks } = letrec<{ blocks: Html[]; block: Html }>((tie) => ({
+const { blocks } = letrec<{ blocks: Array<Html>; block: Html }>((tie) => ({
   blocks: array(tie('block'), { maxLength: CHILDREN_MAX, depthIdentifier: 'blocks' }),
   block: oneof(
     { depthSize: 'small', withCrossShrink: true },
@@ -97,9 +110,11 @@ function textOf(value: unknown): string {
   if (Array.isArray(value)) {
     return value.map((each) => textOf(each)).join('');
   }
+
   if (typeof value !== 'object' || value === null) {
     return '';
   }
+
   return Object.entries(value)
     .map(([key, field]) => (key === 'text' || key === 'caption' ? String(field) : textOf(field)))
     .join('');

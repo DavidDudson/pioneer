@@ -1,8 +1,10 @@
 import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { present } from '@pioneer/shared/kernel';
 
 import { resolveSlug } from './entry-references';
 import type { EntryReferences } from './entry-references';
 import type { FoundrySense } from './foundry-config';
+import type { Fields } from './translate-choice-reads';
 
 /**
  * Foundry's senses as `Sense` elements: its `Sense` rule element, and a feat's `subfeatures.senses`. Each names its
@@ -26,7 +28,7 @@ export interface FoundrySenseFields {
 }
 
 /** The fields a `Sense` rule replaces (`selector`) or drops at Foundry's default (`force`). */
-const SENSE_FIELDS_REPLACED: ReadonlySet<string> = new Set(['selector', 'acuity', 'range', 'force']);
+const SENSE_FIELDS_REPLACED: ReadonlySet<string> = new Set(['selector', 'acuity', 'range', 'value', 'force']);
 
 /**
  * A `Sense` element for the sense with Foundry's `slug`, with the acuity and range the sense does not fix; undefined
@@ -38,16 +40,24 @@ export function senseElement(
   { references, senses }: SenseContext,
 ): object | undefined {
   const sense = resolveSlug(references, ContentKind.Sense, slug);
+
   if (sense === undefined) {
     return undefined;
   }
+
   const fixed = senses?.get(slug);
+
   return {
     key: RuleElementKey.Sense,
     sense,
-    ...(acuity === undefined || fixed?.acuity !== undefined ? {} : { acuity }),
-    ...(range === undefined || fixed?.unlimitedRange === true ? {} : { range }),
+    ...present({ acuity: fixed?.acuity === undefined ? acuity : undefined }),
+    ...present({ range: fixed?.unlimitedRange === true ? undefined : range }),
   };
+}
+
+/** A `Sense`'s range: Foundry writes it `range`, or `value` in older content. */
+function rangeOf(raw: Fields): unknown {
+  return raw['range'] ?? raw['value'];
 }
 
 /**
@@ -55,7 +65,7 @@ export function senseElement(
  * does not resolve, or that forces its sense over a better one (`force`), is left as it is, so it fails and is kept
  * for the backlog.
  */
-export function withSense(raw: unknown, context: SenseContext): unknown {
+export function withSense<Raw>(raw: Raw, context: SenseContext): Raw | Fields {
   if (
     typeof raw !== 'object' ||
     raw === null ||
@@ -67,14 +77,19 @@ export function withSense(raw: unknown, context: SenseContext): unknown {
   ) {
     return raw;
   }
+
   const fields = {
-    ...('acuity' in raw ? { acuity: raw.acuity } : {}),
-    ...('range' in raw ? { range: raw.range } : {}),
+    ...present({ acuity: 'acuity' in raw ? raw.acuity : undefined }),
+    ...present({ range: rangeOf(raw) }),
   };
+
   const element = senseElement(raw.selector, fields, context);
+
   if (element === undefined) {
     return raw;
   }
+
   const rest = Object.entries(raw).filter(([field]) => !SENSE_FIELDS_REPLACED.has(field));
+
   return { ...Object.fromEntries(rest), ...element };
 }

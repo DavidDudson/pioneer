@@ -1,3 +1,4 @@
+// oxlint-disable max-lines -- the one import script: its report formatters sit beside the run they report on
 /**
  * One-off Foundry import (ADR-0031, content-model.md "Foundry import"): `just content-import --pack <pack>
  * --book <book>... [--dry-run]`. Downloads the pack's pinned foundryvtt/pf2e release into a gitignored cache, checks
@@ -13,21 +14,26 @@ import { parseArgs } from 'node:util';
 
 import {
   archiveUrl,
-  carrySources,
   BacklogItemType,
-  FOUNDRY_BOOK_TITLES,
+  carrySources,
+  creatureCoverage,
+  creatureEntry,
   dryRunReport,
-  ImportFile,
+  FOUNDRY_BOOK_TITLES,
   importCoverage,
+  ImportFile,
   kindDataReport,
   packOutput,
   readFoundryRelease,
   RELEASE_FILES,
+  selectCreatures,
   selectEntries,
+  selectReplacedLegacy,
   sha256,
   SkipReason,
   translateImport,
   translationReport,
+  withLegacyLinks,
 } from '@pioneer/interop/foundry';
 import type {
   BacklogItem,
@@ -43,18 +49,32 @@ import type {
   Sha256,
 } from '@pioneer/interop/foundry';
 import { bookRegistry, officialPacks } from '@pioneer/rules/catalog';
-import { BookId, PackId } from '@pioneer/rules/sdk';
+import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 
-import { formatCoverage } from './coverage-table.ts';
+import { appendEntries } from './append-entries-write.ts';
+import { DESCRIBED_KINDS } from './apply-descriptions.ts';
+import { formatCoverage, formatCreatureCoverage } from './coverage-table.ts';
+import { formatCreatures } from './creature-report.ts';
 import { loadFoundryConfig } from './foundry-config-loader';
 import type { PackTargets } from './pack-writes.ts';
-import { applyRules, committedEntries, previousImport, writeChecks, writeOutput } from './write-output.ts';
+import { loadReplacedLegacy } from './replaced-legacy-loader.ts';
+import {
+  appendCreatures,
+  appendLegacy,
+  applyDescriptions,
+  applyOutcomes,
+  applyRules,
+  committedEntries,
+  previousImport,
+} from './write-output.ts';
 
 const ROOT = path.resolve(import.meta.dir, '../..');
 const CACHE = path.join(ROOT, '.data/foundry');
+const POLYMORPH = Trait.parse('polymorph');
 const UNREADABLE_SHOWN = 20;
 const FAILURES_SHOWN = 20;
 const KEYS_SHOWN = 15;
+
 /** Where vocabulary entries (traits, senses, damage types) go, beside the hand-authored rules core entries. */
 const VOCABULARY_PACK = PackId.parse('core-rules');
 const FOUNDRY_TITLED: ReadonlySet<BookId> = new Set(FOUNDRY_BOOK_TITLES.values());
@@ -63,47 +83,140 @@ interface Options {
   readonly pack: PackId;
   readonly books: ReadonlySet<BookId>;
   readonly dryRun: boolean;
-  /** Keep the committed pack and take only the rules the translators now cover (`apply-rules.ts`). */
-  readonly applyRules: ReadonlySet<string> | undefined;
+  /** Whether to also take the pre-remaster entries a remaster entry replaces, from the legacy books (ADR-0077). */
+  readonly replacedLegacy: boolean;
+  /** Whether to add the target books' creatures to a committed pack, as `creature` entries (ADR-0031). */
+  readonly creatures: boolean;
+  /** Whether to add the entries the backlog lists as left out, which a translator change now imports (`append-entries.ts`). */
+  readonly appendEntries: boolean;
+  /** The rule element keys whose rules the translators now cover, which are taken into the committed pack (`apply-rules.ts`). */
+  readonly applyRules: ReadonlySet<string>;
+  /** Whether to lay the import's check outcomes on the committed descriptions (`apply-outcomes.ts`). */
+  readonly applyOutcomes: boolean;
+  /** The vocabulary kinds whose empty committed descriptions the import now fills (`apply-descriptions.ts`). */
+  readonly applyDescriptions: ReadonlySet<string>;
 }
 
+/** The keys of `--apply-rules`; a run that writes names some, as a committed pack is never replaced. */
+function ruleKeys(argument: string | undefined, writesElsewhere: boolean): ReadonlySet<string> {
+  const keys = (argument ?? '').split(',').filter((key) => key !== '');
+
+  if (keys.length === 0 && !writesElsewhere) {
+    throw new Error(
+      'Name the rule element keys to take with --apply-rules <Key>[,<Key>...], or use --apply-outcomes; a committed pack is never replaced',
+    );
+  }
+
+  return new Set(keys);
+}
+
+/** The kinds of `--apply-descriptions`, each one the import describes from Foundry's config. */
+function describedKinds(argument: string | undefined): ReadonlySet<string> {
+  const kinds = (argument ?? '').split(',').filter((kind) => kind !== '');
+  const unknown = kinds.filter((kind) => !DESCRIBED_KINDS.has(kind));
+
+  if (unknown.length > 0) {
+    throw new Error(`--apply-descriptions takes ${[...DESCRIBED_KINDS].join(', ')}, not ${unknown.join(', ')}`);
+  }
+
+  return new Set(kinds);
+}
+
+/** The write modes are separate runs: the one that runs would hide the others. */
+function rejectMixedModes(requested: ReadonlyArray<boolean>): void {
+  if (requested.filter(Boolean).length > 1) {
+    throw new Error(
+      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes and --apply-descriptions are separate runs',
+    );
+  }
+}
+
+const FLAGS = {
+  pack: { type: 'string' },
+  book: { type: 'string', multiple: true },
+  'dry-run': { type: 'boolean', default: false },
+  'replaced-legacy': { type: 'boolean', default: false },
+  creatures: { type: 'boolean', default: false },
+  'append-entries': { type: 'boolean', default: false },
+  'apply-rules': { type: 'string' },
+  'apply-outcomes': { type: 'boolean', default: false },
+  'apply-descriptions': { type: 'string' },
+} as const;
+
 function options(): Options {
-  const { values } = parseArgs({
-    options: {
-      pack: { type: 'string' },
-      book: { type: 'string', multiple: true },
-      'dry-run': { type: 'boolean', default: false },
-      'apply-rules': { type: 'string' },
-    },
-  });
+  const { values } = parseArgs({ options: FLAGS });
+
   const books = (values.book ?? []).map((book) => BookId.parse(book));
+
   for (const book of books) {
     if (bookRegistry.book(book) === undefined) {
       throw new Error(`${book} is not in the book registry`);
     }
+
     if (!FOUNDRY_TITLED.has(book)) {
       throw new Error(`${book} has no Foundry publication title in FOUNDRY_BOOK_TITLES`);
     }
   }
+
   if (books.length === 0) {
     throw new Error('Name at least one target book with --book');
   }
+
+  rejectMixedModes([
+    values.creatures,
+    values['append-entries'],
+    values['replaced-legacy'],
+    values['apply-outcomes'],
+    values['apply-descriptions'] !== undefined,
+  ]);
+
   return {
     pack: PackId.parse(values.pack),
     books: new Set(books),
     dryRun: values['dry-run'],
-    applyRules: values['apply-rules'] === undefined ? undefined : new Set(values['apply-rules'].split(',')),
+    replacedLegacy: values['replaced-legacy'],
+    creatures: values.creatures,
+    appendEntries: values['append-entries'],
+    applyRules: ruleKeys(
+      values['apply-rules'],
+      values['dry-run'] ||
+        values['apply-outcomes'] ||
+        values['replaced-legacy'] ||
+        values.creatures ||
+        values['append-entries'] ||
+        values['apply-descriptions'] !== undefined,
+    ),
+    applyOutcomes: values['apply-outcomes'],
+    applyDescriptions: describedKinds(values['apply-descriptions']),
   };
 }
 
-async function readPin(pack: PackId): Promise<ImportPin> {
+/** The pin of the release a run reads its documents from, and the pin whose release gives its config. */
+interface Pins {
+  readonly documents: ImportPin;
+  readonly config: ImportPin;
+}
+
+async function readPins(pack: PackId, legacy: boolean): Promise<Pins> {
   const file = Bun.file(path.join(ROOT, 'content/import', `${pack}.json`));
   const pinned = await file.exists();
+
   if (!pinned) {
     throw new Error(`content/import/${pack}.json is missing; commit the pack's pin first (ADR-0031)`);
   }
-  const { pin } = ImportFile.parse(await file.json());
-  return pin;
+
+  const { pin, legacyPin } = ImportFile.parse(await file.json());
+
+  if (!legacy) {
+    return { documents: pin, config: pin };
+  }
+
+  if (legacyPin === undefined) {
+    throw new Error(`content/import/${pack}.json has no legacyPin; commit the legacy release's pin first (ADR-0077)`);
+  }
+
+  // The pre-remaster release's config modules need runtime helpers the loader lacks, so the pack's own release gives them.
+  return { documents: legacyPin, config: pin };
 }
 
 async function verified(
@@ -112,23 +225,28 @@ async function verified(
   what: string,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const actual = await sha256(bytes);
+
   if (actual !== expected) {
     throw new Error(`${what} has SHA-256 ${actual}, the pin says ${expected}`);
   }
+
   return bytes;
 }
 
 async function download(tag: FoundryReleaseTag, expected: Sha256, cachePath: string): Promise<Uint8Array<ArrayBuffer>> {
   console.log(`Downloading ${archiveUrl(tag)}`);
   const response = await fetch(archiveUrl(tag));
+
   if (!response.ok) {
     throw new Error(`Download of ${tag} failed: ${response.status} ${response.statusText}`);
   }
+
   const bytes = await verified(new Uint8Array(await response.arrayBuffer()), expected, `${tag} (not cached)`);
   await mkdir(CACHE, { recursive: true });
   // Written aside and renamed, so an interrupted run never leaves a partial archive in the cache.
   await Bun.write(`${cachePath}.partial`, bytes);
   await rename(`${cachePath}.partial`, cachePath);
+
   return bytes;
 }
 
@@ -137,6 +255,7 @@ async function archive({ tag, sha256: expected }: ImportPin): Promise<Uint8Array
   const cachePath = path.join(CACHE, `${tag}.tar.gz`);
   const cached = Bun.file(cachePath);
   const hit = await cached.exists();
+
   return hit
     ? verified(await cached.bytes(), expected, `${cachePath} (delete it to re-download)`)
     : download(tag, expected, cachePath);
@@ -145,6 +264,7 @@ async function archive({ tag, sha256: expected }: ImportPin): Promise<Uint8Array
 async function archiveFiles(bytes: Uint8Array<ArrayBuffer>): Promise<ReadonlyMap<string, string>> {
   const members = await new Bun.Archive(bytes).files([...RELEASE_FILES]);
   const texts = await Promise.all([...members].map(async ([name, file]) => [name, await file.text()] as const));
+
   return new Map(texts);
 }
 
@@ -152,6 +272,7 @@ function formatReport({ imported, skipped }: DryRunReport, { skipped: entries }:
   const total = imported.reduce((sum, { count }) => sum + count, 0);
   const skippedTotal = skipped.reduce((sum, { count }) => sum + count, 0);
   const unreadable = entries.filter(({ reason }) => reason === SkipReason.Unreadable);
+
   return [
     `Would import ${total}:`,
     ...imported.map(({ book, type, count }) => `  ${book}  ${type}  ${count}`),
@@ -161,13 +282,14 @@ function formatReport({ imported, skipped }: DryRunReport, { skipped: entries }:
   ].join('\n');
 }
 
-function sumOf(counts: readonly KeyCount[]): number {
+function sumOf(counts: ReadonlyArray<KeyCount>): number {
   return counts.reduce((sum, { count }) => sum + count, 0);
 }
 
-function formatCounts(counts: readonly KeyCount[]): string[] {
+function formatCounts(counts: ReadonlyArray<KeyCount>): Array<string> {
   const shown = counts.slice(0, KEYS_SHOWN).map(({ key, count }) => `  ${key === '' ? '-' : key}  ${count}`);
   const rest = counts.length - shown.length;
+
   return rest > 0 ? [...shown, `  … ${rest} more`] : shown;
 }
 
@@ -180,8 +302,10 @@ function formatTranslation(translation: EnvelopeTranslation): string {
     unknownTraits,
     unknownMarkup,
     untranslatedEnrichers,
+    droppedEnrichers,
     unresolvedText,
   } = translationReport(translation);
+
   return [
     `Translated ${entries} envelopes; ${sumOf(failures)} failed:`,
     ...formatCounts(failures),
@@ -198,6 +322,8 @@ function formatTranslation(translation: EnvelopeTranslation): string {
     ...formatCounts(unknownMarkup),
     'Description enrichers kept as text or dropped, by entries using them:',
     ...formatCounts(untranslatedEnrichers),
+    'Description enrichers and markup dropped on purpose, by entries using them and reason:',
+    ...formatCounts(droppedEnrichers),
     `Lang keys left out of the text ${sumOf(unresolvedText)}, by reason and key:`,
     ...formatCounts(unresolvedText),
   ].join('\n');
@@ -207,38 +333,46 @@ function formatTranslation(translation: EnvelopeTranslation): string {
  * The entries of the official packs other than the one being imported, which the import replaces, less what its
  * earlier runs added to the vocabulary pack, which it replaces too.
  */
-async function knownEntries(targets: PackTargets): Promise<readonly KnownEntry[]> {
+async function knownEntries(targets: PackTargets): Promise<ReadonlyArray<KnownEntry>> {
   const others = officialPacks.filter(({ id }) => id !== targets.pack);
   const packs = await Promise.all(others.map(async ({ load }) => load()));
   const replaced = await previousImport(targets);
+
   return packs.flatMap(({ entries }) =>
     entries.flatMap(({ id, pack: entryPack, kind, slug, externalIds }) => {
       const foundry = externalIds?.foundry;
-      return replaced.has(id)
-        ? []
-        : [{ id, pack: entryPack, kind, slug, ...(foundry === undefined ? {} : { foundry }) }];
+
+      if (replaced.has(id)) {
+        return [];
+      }
+
+      const known: KnownEntry = { id, pack: entryPack, kind, slug };
+
+      return [foundry === undefined ? known : { ...known, foundry }];
     }),
   );
 }
 
-function formatLeftOut(backlog: readonly BacklogItem[]): string {
+function formatLeftOut(backlog: ReadonlyArray<BacklogItem>): string {
   const leftOut = backlog.flatMap((item) =>
     item.type === BacklogItemType.Entry && item.leftOut !== undefined
       ? [{ key: `${item.leftOut.reason} ${item.pack}/${item.slug}`, detail: item.leftOut.detail }]
       : [],
   );
+
   return [
     `Left out of the pack ${leftOut.length}:`,
     ...leftOut.map(({ key, detail }) => `  ${key}${detail === '' ? '' : `: ${detail}`}`),
   ].join('\n');
 }
 
-function formatKinds(counts: readonly KindCount[]): string[] {
+function formatKinds(counts: ReadonlyArray<KindCount>): Array<string> {
   return counts.map(({ kind, count }) => `  ${kind}  ${count}`);
 }
 
 function formatKindData(translation: ImportTranslation): string {
-  const { kindData, vocabulary, kindDataGaps, vocabularyGaps } = kindDataReport(translation);
+  const { kindData, vocabulary, kindDataGaps, vocabularyGaps, dedicationLocks } = kindDataReport(translation);
+
   return [
     `Kind data built ${kindData.reduce((sum, { count }) => sum + count, 0)}:`,
     ...formatKinds(kindData),
@@ -248,20 +382,52 @@ function formatKindData(translation: ImportTranslation): string {
     ...formatKinds(vocabulary),
     `Vocabulary gaps ${sumOf(vocabularyGaps)}, by kind and reason:`,
     ...formatCounts(vocabularyGaps),
+    `Archetypes with a dedication lock of their own ${sumOf(dedicationLocks)}, by slug and lock:`,
+    ...formatCounts(dedicationLocks),
   ].join('\n');
 }
 
-const { pack, books, dryRun, applyRules: rulesOnly } = options();
+const {
+  pack,
+  books,
+  dryRun,
+  replacedLegacy,
+  creatures: creaturesOnly,
+  appendEntries: entriesOnly,
+  applyRules: rulesOnly,
+  applyOutcomes: outcomesOnly,
+  applyDescriptions: describedOnly,
+} = options();
+
 const targets: PackTargets = { pack, vocabularyPack: VOCABULARY_PACK };
-const pin = await readPin(pack);
-const files = await archiveFiles(await archive(pin));
-const release = readFoundryRelease(files);
-const config = await loadFoundryConfig(files, path.join(CACHE, pin.tag));
-const selection = selectEntries(release, books);
-console.log(`${pack} at ${pin.tag}, books ${[...books].join(', ')}`);
+const pins = await readPins(pack, replacedLegacy);
+const files = await archiveFiles(await archive(pins.config));
+const documentFiles = pins.documents === pins.config ? files : await archiveFiles(await archive(pins.documents));
+const release = readFoundryRelease(documentFiles);
+const config = await loadFoundryConfig(files, path.join(CACHE, pins.config.tag));
+const replaced = replacedLegacy ? await loadReplacedLegacy() : undefined;
+
+const selection =
+  replaced === undefined
+    ? selectEntries(release, books, bookRegistry.books)
+    : selectReplacedLegacy(release, { targets: books, books: bookRegistry.books, replaced });
+
+console.log(`${pack} at ${pins.documents.tag}, books ${[...books].join(', ')}`);
+
 console.log(formatReport(dryRunReport(selection), selection));
+
+const creatures = selectCreatures(release, books, bookRegistry.books);
+
+console.log(formatCreatures(creatures));
+
 const known = await knownEntries(targets);
-const translation = translateImport(selection.selected, {
+const committed = await committedEntries(targets);
+
+const polymorph = committed.flatMap(({ kind, name, traits }) =>
+  traits.includes(POLYMORPH) ? [{ type: kind, name }] : [],
+);
+
+const translation = translateImport([...selection.selected, ...creatures.selected.map((each) => creatureEntry(each))], {
   pack,
   vocabularyPack: VOCABULARY_PACK,
   books: [...books],
@@ -270,15 +436,66 @@ const translation = translateImport(selection.selected, {
   known,
   documents: release.documents,
   journals: release.journals,
+  polymorph,
 });
+
 console.log(formatTranslation(translation.envelopes));
+
 console.log(formatKindData(translation));
+
 const generated = packOutput(translation, { known });
+
 // Page numbers and AoN links on the entries the import replaces carry over to the imported entry with the same slug.
-const output = { ...generated, entries: carrySources(generated.entries, await committedEntries(targets)) };
+const carried = carrySources(generated.entries, committed);
+const output = { ...generated, entries: replaced === undefined ? carried : withLegacyLinks(carried, replaced) };
+
 console.log(formatLeftOut(output.backlog));
+
 console.log(formatCoverage(importCoverage(output.entries, output.backlog)));
-if (!dryRun && rulesOnly !== undefined) {
+
+console.log(formatCreatureCoverage(creatureCoverage(output.entries)));
+
+if (!dryRun && outcomesOnly) {
+  const { written, report } = await applyOutcomes(output, targets);
+  console.log(
+    [
+      `Laid check outcomes on ${report.added} checks in ${report.changed} committed entries; wrote:`,
+      ...written.map((file) => `  ${file}`),
+      `Left alone: ${report.kept} basic or already filled, ${report.ambiguous} ambiguous checks.`,
+      `Skipped ${report.handFixed.length} hand-fixed descriptions:`,
+      ...report.handFixed.map((entry) => `  ${entry}`),
+    ].join('\n'),
+  );
+} else if (!dryRun && describedOnly.size > 0) {
+  const { written, filled } = await applyDescriptions(output, targets, describedOnly);
+  console.log(
+    [
+      `Filled the empty ${[...describedOnly].join(', ')} descriptions of ${filled} committed entries; wrote:`,
+      ...written.map((file) => `  ${file}`),
+    ].join('\n'),
+  );
+} else if (!dryRun && creaturesOnly) {
+  const { written, added, present } = await appendCreatures(output, targets);
+  console.log(
+    [`Added ${added} creatures, ${present} already committed; wrote:`, ...written.map((file) => `  ${file}`)].join(
+      '\n',
+    ),
+  );
+} else if (!dryRun && entriesOnly) {
+  const { written, added } = await appendEntries(output, targets);
+  console.log(
+    added === 0
+      ? 'No left-out entry is importable yet; nothing written.'
+      : [`Added ${added} left-out entries; wrote:`, ...written.map((file) => `  ${file}`)].join('\n'),
+  );
+} else if (!dryRun && replaced !== undefined) {
+  const { written, added, present } = await appendLegacy(output.entries, targets);
+  console.log(
+    [`Added ${added} legacy entries, ${present} already committed; wrote:`, ...written.map((file) => `  ${file}`)].join(
+      '\n',
+    ),
+  );
+} else if (!dryRun) {
   const { written, applied } = await applyRules(output, targets, rulesOnly);
   console.log(
     [
@@ -286,8 +503,4 @@ if (!dryRun && rulesOnly !== undefined) {
       ...written.map((file) => `  ${file}`),
     ].join('\n'),
   );
-} else if (!dryRun) {
-  const written = await writeOutput(output, targets, pin);
-  console.log([`Wrote ${written.length} files:`, ...written.map((file) => `  ${file}`)].join('\n'));
-  console.log(await writeChecks(written));
 }

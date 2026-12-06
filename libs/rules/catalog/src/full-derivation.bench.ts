@@ -9,7 +9,7 @@ import { Attribute, ContentLicense, ContentPack, Selector, StatisticKind } from 
 import { benchmark } from '@pioneer/shared/bench';
 
 import { contentOf, core, coreRules, withoutLevel } from './testing/core-rules';
-import { coreNamespaces, LEVEL_20_SITUATION, level20Fighter, level20FighterRules } from './testing/fighter';
+import { coreNamespaces, level20Fighter, level20FighterRules, LEVEL_20_SITUATION } from './testing/fighter';
 
 /** The budget rules-engine.md sets: a full derivation of a level 20 character in under 10 ms, so the builder can re-derive per keystroke. */
 const BUDGET_MS = 10;
@@ -45,6 +45,7 @@ function grantInputs(): GrantInputs {
     situation: LEVEL_20_SITUATION,
     picks: picksOf(LEVEL_20_PICKS),
   });
+
   return { ...inputs, namespaces };
 }
 
@@ -58,43 +59,51 @@ interface Derivation {
 interface Given {
   readonly content: StatisticContent;
   readonly grantInputs: GrantInputs;
-  readonly rules: readonly RuleInPlay[];
+  readonly rules: ReadonlyArray<RuleInPlay>;
 }
 
-function given(content: StatisticContent, extra: readonly RuleInPlay[] = []): Given {
+function given(content: StatisticContent, extra: ReadonlyArray<RuleInPlay> = []): Given {
   return { content, grantInputs: grantInputs(), rules: [...level20FighterRules, ...extra] };
 }
 
 /** A whole derivation: grants to a fixpoint, then every statistic, its predicates read against the grants' facts. */
 function derive({ content, grantInputs: inputs, rules }: Given): Derivation {
   const grants = resolveGrants(inputs);
+
   return { grants, statistics: deriveStatistics(content, level20Fighter, { rules, facts: grants.facts }) };
 }
 
 /** Every status a breakdown line ends in, so the load is known to exercise stacking, predicates and conditions. */
-function lineStatuses(statistics: ReadonlyMap<Selector, StatisticResult>): readonly LineStatusKind[] {
+function lineStatuses(statistics: ReadonlyMap<Selector, StatisticResult>): ReadonlyArray<LineStatusKind> {
   const kinds = [...statistics.values()].flatMap((result) =>
     result.ok ? result.lines.map(({ status }) => status.kind) : [],
   );
+
   return [...new Set(kinds)].toSorted();
 }
 
-function failed(statistics: ReadonlyMap<Selector, StatisticResult>): readonly Selector[] {
+function failed(statistics: ReadonlyMap<Selector, StatisticResult>): ReadonlyArray<Selector> {
   return [...statistics].flatMap(([selector, result]) => (result.ok ? [] : [selector]));
 }
 
 const standard = given(core);
 const { grants, statistics } = derive(standard);
+
 expect(grants.errors).toEqual([]);
+
 expect(grants.answered).toHaveLength(LEVEL_20_PICKS.length);
+
 expect(failed(statistics)).toEqual([]);
+
 expect(statistics.has(Selector.parse('strike:shortbow'))).toBe(true);
+
 expect(lineStatuses(statistics)).toStrictEqual([
   LineStatusKind.Applied,
   LineStatusKind.Conditional,
   LineStatusKind.Inactive,
   LineStatusKind.Suppressed,
 ]);
+
 benchmark({
   name: 'catalog: level 20 Fighter derives grants and every statistic',
   budgetMs: BUDGET_MS,
@@ -104,9 +113,12 @@ benchmark({
 
 const variant = given(contentOf(coreRules, houseRules), withoutLevel());
 const variantDerivation = derive(variant);
+
 expect(failed(variantDerivation.statistics)).toEqual([]);
+
 // Wisdom +3, master without level +6, and the house rule's +1.
 expect(variantDerivation.statistics.get(Selector.parse('perception'))).toMatchObject({ ok: true, formulaValue: 10 });
+
 benchmark({
   name: 'catalog: level 20 Fighter with Proficiency Without Level and a homebrew pack restating Perception',
   budgetMs: BUDGET_MS,

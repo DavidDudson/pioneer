@@ -14,9 +14,11 @@ import type { AddLanguage, LanguagePickerRow, RemoveLanguage } from '@pioneer/ru
 
 import { CharacterStore } from '../../data/character-store';
 import { languageRows } from '../../data/language-rows';
+import { SheetCustomLanguages } from '../sheet-custom-languages/sheet-custom-languages.component';
 import { sheetLanguages } from '../sheet-languages';
 import type { SheetLanguages } from '../sheet-languages';
 import { SheetState } from '../sheet-state';
+import { SheetUnplacedPicks } from '../sheet-unplaced-picks/sheet-unplaced-picks.component';
 
 /**
  * The Languages section's content (#470): the languages the character knows as the server read them, a picked one
@@ -25,7 +27,7 @@ import { SheetState } from '../sheet-state';
  */
 @Component({
   selector: 'pio-sheet-languages-section',
-  imports: [LanguageAdd, LanguagesView, Stack],
+  imports: [LanguageAdd, LanguagesView, SheetCustomLanguages, SheetUnplacedPicks, Stack],
   templateUrl: './sheet-languages-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,13 +40,15 @@ export class SheetLanguagesSection {
   /** Undefined while the character loads. */
   protected readonly languages = computed((): SheetLanguages | undefined => {
     const read = this.#store.languages();
+
     return read === undefined ? undefined : sheetLanguages(read);
   });
 
   /** What the next open slot offers, with the facts to choose by; none while the content loads. */
-  protected readonly rows = computed((): readonly LanguagePickerRow[] => {
+  protected readonly rows = computed((): ReadonlyArray<LanguagePickerRow> => {
     const registry = this.#sheet.registry.data();
     const languages = this.languages();
+
     return registry === undefined || languages === undefined
       ? []
       : languageRows(registry, languages.options, { known: new Set(languages.lines.map((line) => line.key)) });
@@ -54,6 +58,7 @@ export class SheetLanguagesSection {
 
   protected readonly add: AddLanguage = async (selection) => {
     const slot = this.languages()?.next;
+
     if (slot !== undefined) {
       await this.#store.selectSlot(slot, ChoiceValue.parse(selection));
     }

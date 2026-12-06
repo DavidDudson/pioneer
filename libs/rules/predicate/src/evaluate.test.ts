@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { NamespaceKind, Predicate, RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
+import type { JsonValue } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { evaluatePredicate } from './evaluate';
@@ -9,14 +10,14 @@ import { namespaceOf, namespaceTable, withKnown } from './namespaces';
 import { tracePredicate } from './trace';
 import { Truth } from './truth';
 
-function facts(...options: readonly string[]): PredicateFacts {
+function facts(...options: ReadonlyArray<string>): PredicateFacts {
   return new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
     CORE_NAMESPACES,
   );
 }
 
-function verdict(predicate: unknown, given: PredicateFacts): Truth {
+function verdict(predicate: JsonValue, given: PredicateFacts): Truth {
   return evaluatePredicate(Predicate.parse(predicate), given);
 }
 
@@ -183,6 +184,7 @@ describe('mixed namespaces', () => {
       { lt: ['self:participant:initiative:rank', 'target:participant:initiative:rank'] },
       { or: ['self:participant:initiative:stat:deception', 'self:participant:initiative:stat:stealth'] },
     ];
+
     expect(verdict(surpriseAttack, facts())).toBe(Truth.Unknown);
     expect(verdict(['self:action:trait:impulse'], facts())).toBe(Truth.Unknown);
     expect(verdict(['self:effect:rage'], facts())).toBe(Truth.False);

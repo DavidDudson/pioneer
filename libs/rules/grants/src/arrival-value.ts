@@ -12,15 +12,18 @@ const DEFAULT_VALUE = ConditionValue.parse(1);
  */
 export function arrivalValue(
   entry: GrantEntry,
-  hops: readonly OriginHop[],
+  hops: ReadonlyArray<OriginHop>,
   granted: ConditionValue | undefined,
 ): ConditionValue | undefined {
   const hop = hops.at(-1);
+
   if (entry.kind !== ContentKind.Condition) {
     return undefined;
   }
+
   if (hop?.kind === OriginHopKind.Condition) {
     return hop.condition === entry.id ? hop.value : undefined;
   }
+
   return hop?.kind === OriginHopKind.Grant && entry.valued === true ? (granted ?? DEFAULT_VALUE) : undefined;
 }

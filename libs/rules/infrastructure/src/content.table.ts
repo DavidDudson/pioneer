@@ -2,21 +2,23 @@ import type {
   ContentEntry,
   ContentId,
   ContentKind,
-  ContentLicense,
   ContentLevel,
-  Level,
+  ContentLicense,
   ContentPackFile,
   ContentPackId,
   ContentText,
+  EntryFacets,
+  EntrySlug,
   EntryTextField,
+  Level,
   PackId,
   PackVisibility,
   Rarity,
   RichText,
-  EntrySlug,
   Trait,
 } from '@pioneer/rules/sdk';
-import type { Locale, UserId, Uuid, Version } from '@pioneer/shared/kernel';
+import type { ContentLocale, UserId, Uuid, Version } from '@pioneer/shared/kernel';
+import { sql } from 'drizzle-orm';
 import {
   customType,
   index,
@@ -66,6 +68,16 @@ export const contentPacks = pgTable(
 );
 
 /**
+ * `content_entries.facets`: a jsonb object. The driver writes a plain jsonb column as a JSON string (a jsonb string
+ * scalar, which `data` is stored as and read back from), so containment (`@>`) and the GIN index would see no keys.
+ * It is cast from text on write, so the database holds the object itself.
+ */
+const facetsJson = customType<{ data: EntryFacets; driverData: EntryFacets }>({
+  dataType: () => 'jsonb',
+  toDriver: (facets) => sql`${JSON.stringify(facets)}::text::jsonb`,
+});
+
+/**
  * One row per content entry. `data` holds the whole `ContentEntry`, so a row reads back as the entry; the other
  * columns copy the envelope fields the content browser filters and sorts on.
  */
@@ -84,9 +96,15 @@ export const contentEntries = pgTable(
     // A creature's level runs from -1; every other kind's from 0.
     level: smallint().$type<ContentLevel | Level>(),
     rarity: text().$type<Rarity>().notNull(),
-    traits: text().array().$type<Trait[]>().notNull(),
+    traits: text().array().$type<Array<Trait>>().notNull(),
+    // What the entry gives each facet of its kind, so the server filters and counts on it: `entryFacets` of `data`.
+    // Whoever writes the entry writes it, and the migrate command fixes any that are out of step.
+    facets: facetsJson().notNull().default({}),
     data: jsonb().$type<ContentEntry>().notNull(),
     updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
+    // Set when an entry is archived (ADR-0062). Null is live. A row is never deleted, and the slug stays held.
+    // An author archives a homebrew entry; the seed archives an official one that left its pack.
+    archivedAt: timestamp({ withTimezone: true, mode: 'string' }),
   },
   (table) => [
     // A pack's entries by kind; also serves loading or clearing a whole pack.
@@ -94,6 +112,7 @@ export const contentEntries = pgTable(
     uniqueIndex('content_entries_pack_slug_idx').on(table.packId, table.slug),
     index('content_entries_traits_idx').using('gin', table.traits),
     index('content_entries_level_idx').on(table.level),
+    index('content_entries_facets_idx').using('gin', sql`${table.facets} jsonb_path_ops`),
   ],
 );
 
@@ -134,13 +153,17 @@ export const contentEntryTexts = pgTable(
       .$type<ContentId>()
       .notNull()
       .references(() => contentEntries.id, { onDelete: 'cascade' }),
-    locale: text().$type<Locale>().notNull(),
+    locale: text().$type<ContentLocale>().notNull(),
     field: text().$type<EntryTextField>().notNull(),
-    // Rich text for a description; the shape depends on the field.
-    text: jsonb().$type<RichText>().notNull(),
+    // Rich text for a description, a plain string for a name: the shape depends on the field.
+    text: jsonb().$type<RichText | ContentText>().notNull(),
     updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
   },
-  (table) => [uniqueIndex('content_entry_texts_entry_locale_field_idx').on(table.entryId, table.locale, table.field)],
+  (table) => [
+    uniqueIndex('content_entry_texts_entry_locale_field_idx').on(table.entryId, table.locale, table.field),
+    // Serves the reads of one locale's texts: the bundles built in it and the version its manifest's ETag is taken over.
+    index('content_entry_texts_locale_idx').on(table.locale),
+  ],
 );
 
 /** Postgres `tsvector`: the lexemes of a text, searched with `@@`. Written and read in SQL only, so it has no JS value. */
@@ -163,7 +186,7 @@ export const contentEntrySearch = pgTable(
       .$type<ContentId>()
       .notNull()
       .references(() => contentEntries.id, { onDelete: 'cascade' }),
-    locale: text().$type<Locale>().notNull(),
+    locale: text().$type<ContentLocale>().notNull(),
     vector: tsvector().notNull(),
     updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
   },

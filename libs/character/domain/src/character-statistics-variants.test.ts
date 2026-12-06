@@ -2,12 +2,21 @@ import { describe, expect, test } from 'bun:test';
 
 import { BaseTermKind, RuleId, StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticInputs, StatisticResult, StatisticValue } from '@pioneer/rules/engine';
-import { ContentId, ContentLicense, ContentPack, ContentRegistry, OriginHopKind, Selector } from '@pioneer/rules/sdk';
+import {
+  ContentId,
+  ContentLicense,
+  ContentPack,
+  ContentRegistry,
+  OriginHopKind,
+  RollOption,
+  Selector,
+  Trait,
+} from '@pioneer/rules/sdk';
 import type { OriginHop, VariantRuleEntry } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
-import { characterStatistics, rollSetup } from './character-statistics';
-import type { StatisticSources } from './character-statistics';
+import { characterStatistics, rollSetup, rollSetups } from './character-statistics';
+import type { RollSetup, StatisticSources } from './character-statistics';
 import { slotContent } from './slot-offer';
 import { CharacterBuilder } from './testing';
 
@@ -49,11 +58,26 @@ function variantPack(): ContentPack {
           },
         ],
       },
+      {
+        slug: 'variant-rule:brave',
+        name: 'Brave',
+        sources: [BOOK],
+        rules: [
+          {
+            key: 'FlatModifier',
+            type: 'status',
+            value: 1,
+            selectors: ['perception'],
+            predicate: ['option:fear'],
+          },
+        ],
+      },
     ],
   });
 }
 
 const registry = new ContentRegistry();
+
 registry.register(
   new ContentPackBuilder()
     .withId('player-core')
@@ -61,33 +85,38 @@ registry.register(
     .withProficiencyBonus(PLAYER_CORE_PROFICIENCY_BONUS)
     .build(),
 );
+
 registry.register(variantPack());
 
 function variant(slug: string): VariantRuleEntry {
   const found = registry.variantRules().find(({ definition }) => definition.slug === `variant-rule:${slug}`);
+
   if (found === undefined) {
     throw new Error(`No variant rule ${slug}`);
   }
+
   return found;
 }
 
 const { document } = new CharacterBuilder().build();
 
-function sources(...variants: readonly VariantRuleEntry[]): StatisticSources {
+function sources(...variants: ReadonlyArray<VariantRuleEntry>): StatisticSources {
   return { registry, slots: slotContent(registry), inputs, variants };
 }
 
 /** Perception as derived, which must be a value. */
 function perception(result: ReadonlyMap<Selector, StatisticResult>): StatisticValue {
   const found = result.get(PERCEPTION);
+
   if (found?.ok !== true) {
     throw new Error('Perception was not derived');
   }
+
   return found;
 }
 
 /** The origin hops of the last term of a statistic's base, which reads `@prof`. */
-function lastTermHops({ base }: StatisticValue): readonly OriginHop[] | undefined {
+function lastTermHops({ base }: StatisticValue): ReadonlyArray<OriginHop> | undefined {
   return base.findLast((term) => term.kind === BaseTermKind.Term)?.origin?.hops;
 }
 
@@ -120,5 +149,48 @@ describe('rollSetup with variant rules', () => {
     const setup = rollSetup(document, sources(), { selector: PERCEPTION, chosen: new Set([ruleId]) });
     expect(setup?.conditional).toStrictEqual([]);
     expect(Number(setup?.statistic.total)).toBe(1 + 2 + 3);
+  });
+});
+
+describe('rollSetups against a source', () => {
+  const keen = variant('keen');
+  const brave = variant('brave');
+  const keenId = RuleId.parse(`${keen.id}#0`);
+  const braveId = RuleId.parse(`${brave.id}#0`);
+  const base = 1 + 2 + 3;
+
+  function setupFor(traits: ReadonlyArray<string>, claimed: ReadonlyArray<RuleId>): RollSetup | undefined {
+    const withVariants = sources(keen, brave);
+    const derived = characterStatistics(document, withVariants);
+    const context = { traits: traits.map((trait) => Trait.parse(trait)) };
+    const claims = new Map([[PERCEPTION, new Set(claimed)]]);
+
+    return rollSetups(document, withVariants, { derived, claims, context }).get(PERCEPTION);
+  }
+
+  test('a line the source settles counts and is not offered to claim', () => {
+    const setup = setupFor(['fear'], []);
+    expect(setup?.conditional.map(({ modifier }) => modifier.id)).toStrictEqual([keenId]);
+    expect(Number(setup?.statistic.total)).toBe(base + 1);
+  });
+
+  test('an option the source states outright settles a line as a trait does', () => {
+    const withVariants = sources(keen, brave);
+    const derived = characterStatistics(document, withVariants);
+    const context = { traits: [], options: [RollOption.parse('option:fear')] };
+    const claims = new Map([[PERCEPTION, new Set<RuleId>()]]);
+    const setup = rollSetups(document, withVariants, { derived, claims, context }).get(PERCEPTION);
+    expect(Number(setup?.statistic.total)).toBe(base + 1);
+  });
+
+  test('a claim made beside it keeps the line the source settled', () => {
+    const setup = setupFor(['fear'], [keenId]);
+    expect(Number(setup?.statistic.total)).toBe(base + 2);
+  });
+
+  test('a source without the trait leaves both lines to claim', () => {
+    const setup = setupFor(['poison'], []);
+    expect(new Set(setup?.conditional.map(({ modifier }) => modifier.id))).toStrictEqual(new Set([keenId, braveId]));
+    expect(Number(setup?.statistic.total)).toBe(base);
   });
 });

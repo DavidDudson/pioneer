@@ -1,8 +1,10 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { SheetMode } from '@pioneer/character/domain';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openSheet, present } from '../../testing/sheet-page-harness';
 import { textOf } from '../../testing/sheet-tabs-testing';
@@ -15,7 +17,7 @@ const PLAY_URL = `/api/characters/${id}/play`;
 const SPELL_PACKS = cutTo(SPELL_CONTENT_KINDS);
 
 /** Merisiel as a `name`: a cleric has no focus spells at level 1, a bard has the composition cantrip and a spell. */
-function as(name: 'bard' | 'cleric'): object {
+function as(name: 'bard' | 'cleric'): JsonObject {
   return {
     ...MERISIEL,
     build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId(name) }, spellAccess: [] },
@@ -23,26 +25,28 @@ function as(name: 'bard' | 'cleric'): object {
 }
 
 /** The play state of a full-health character with `spent` points spent from the pools. */
-function spentOf(spent: object, revision = 1): object {
+function spentOf(spent: JsonObject, revision = 1): JsonObject {
   return { revision, play: { hp: { damage: 0, temp: 0 }, resources: spent } };
 }
 
-function resourcesOf(root: HTMLElement): HTMLElement {
-  return present(root.querySelector<HTMLElement>('pio-sheet-resources'));
+/** The text of every pool shown: the header's focus points and the rail's hero points. */
+function resourcesText(root: HTMLElement): string {
+  return [...root.querySelectorAll<HTMLElement>('pio-sheet-resources')].map((each) => textOf(each)).join(' ');
 }
 
 /** The pips of the group named `group`, in order. */
-function pipsOf(root: HTMLElement, group: string): HTMLButtonElement[] {
-  const toolbar = present(
-    [...resourcesOf(root).querySelectorAll('[role="toolbar"]')].find(
+function pipsOf(root: HTMLElement, group: string): Array<HTMLButtonElement> {
+  const pipGroup = present(
+    [...root.querySelectorAll('pio-sheet-resources [role="group"]')].find(
       (each) => each.getAttribute('aria-label') === group,
     ),
   );
-  return [...toolbar.querySelectorAll('button')];
+
+  return [...pipGroup.querySelectorAll('button')];
 }
 
 /** Which pips are filled, as 1 and 0. */
-function filled(pips: readonly HTMLButtonElement[]): string {
+function filled(pips: ReadonlyArray<HTMLButtonElement>): string {
   return pips.map((pip) => (pip.getAttribute('aria-pressed') === 'true' ? '1' : '0')).join('');
 }
 
@@ -52,16 +56,25 @@ describe('CharacterSheetPage hero and focus points', () => {
   }, PREBUILD_TIMEOUT);
 
   it('shows hero points held as filled pips out of 3, and no focus points without a focus spell', async () => {
-    const { root } = await openSheet(as('cleric'), { play: spentOf({ 'hero-points': 2 }), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('cleric'), {
+      tab: SheetMode.Encounter,
+      play: spentOf({ 'hero-points': 2 }),
+      packs: SPELL_PACKS,
+    });
 
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('100');
     });
-    expect(textOf(resourcesOf(root))).not.toContain('Focus Points');
+    expect(resourcesText(root)).not.toContain('Focus Points');
   });
 
   it("shows a bard's focus pool of 1 beside the hero points", async () => {
-    const { root } = await openSheet(as('bard'), { play: spentOf({ 'focus-points': 1 }), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('bard'), {
+      tab: SheetMode.Encounter,
+      section: 'spellcasting',
+      play: spentOf({ 'focus-points': 1 }),
+      packs: SPELL_PACKS,
+    });
 
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('111');
@@ -70,7 +83,7 @@ describe('CharacterSheetPage hero and focus points', () => {
   });
 
   it('spends a hero point by pressing the last filled pip, at the revision last read', async () => {
-    const { root } = await openSheet(as('cleric'), { play: spentOf({}), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('cleric'), { tab: SheetMode.Encounter, play: spentOf({}), packs: SPELL_PACKS });
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('111');
     });
@@ -91,7 +104,12 @@ describe('CharacterSheetPage hero and focus points', () => {
   });
 
   it('regains a point by pressing the next empty pip', async () => {
-    const { root } = await openSheet(as('cleric'), { play: spentOf({ 'hero-points': 3 }), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('cleric'), {
+      tab: SheetMode.Encounter,
+      play: spentOf({ 'hero-points': 3 }),
+      packs: SPELL_PACKS,
+    });
+
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('000');
     });
@@ -109,7 +127,12 @@ describe('CharacterSheetPage hero and focus points', () => {
   });
 
   it('sets the points when a press jumps more than one pip', async () => {
-    const { root } = await openSheet(as('cleric'), { play: spentOf({ 'hero-points': 3 }), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('cleric'), {
+      tab: SheetMode.Encounter,
+      play: spentOf({ 'hero-points': 3 }),
+      packs: SPELL_PACKS,
+    });
+
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('000');
     });
@@ -126,7 +149,7 @@ describe('CharacterSheetPage hero and focus points', () => {
   });
 
   it('puts the pips back when the server refuses the press', async () => {
-    const { root } = await openSheet(as('cleric'), { play: spentOf({}), packs: SPELL_PACKS });
+    const { root } = await openSheet(as('cleric'), { tab: SheetMode.Encounter, play: spentOf({}), packs: SPELL_PACKS });
     await vi.waitFor(() => {
       expect(filled(pipsOf(root, 'Hero Points'))).toBe('111');
     });

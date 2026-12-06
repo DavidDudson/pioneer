@@ -1,0 +1,15 @@
+{
+  "name": "content-ui",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/content/ui/src",
+  "prefix": "pio",
+  "tags": ["scope:browser", "type:ui", "platform:web"],
+  "targets": {
+    "storybook": {
+      "options": {
+        "port": 6010
+      }
+    }
+  }
+}

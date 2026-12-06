@@ -105,6 +105,18 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Aura",
+        "slug": "manifest-will",
+        "radius": 10,
+        "effects": [
+          {
+            "effect": "f9655bcf-9443-5901-a557-38bdc77398aa",
+            "affects": "allies",
+            "predicate": ["parent:origin:item:tag:multifaceted-will"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -160,7 +172,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.Fky50BHCHmRTnHas"
     },
@@ -765,7 +782,21 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:picked:weapon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.h8BLaHUFnzCDJf5I"
     },
@@ -818,7 +849,21 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:picked:weapon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.ORbgwLZpFFHsaJxm"
     },
@@ -1023,7 +1068,43 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "2",
+            "label": "Yes",
+            "predicate": [
+              {
+                "gte": ["item:origin:level", 13]
+              }
+            ]
+          },
+          {
+            "value": "1",
+            "label": "No"
+          }
+        ],
+        "prompt": "Was the required spell at least 7th rank?",
+        "rollOption": "effect-channeled-protection-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "save:reflex"],
+        "type": "status",
+        "value": 2,
+        "predicate": ["effect-channeled-protection-bonus:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "save:reflex"],
+        "type": "status",
+        "value": 1,
+        "predicate": ["effect-channeled-protection-bonus:1"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.UookwOq46zEokGOM"
     },
@@ -2495,7 +2576,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.iGJ6C4AUQZcSEx1W"
     },
@@ -2857,6 +2943,12 @@
         "type": "status",
         "value": 2,
         "slug": "mythic-allies-status"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["hp"],
+        "type": "untyped",
+        "value": "@item.origin.level"
       },
       {
         "key": "GrantItem",
@@ -4032,7 +4124,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "2 * @item.origin.level"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.zmow6d0PswEqLcrM"
     },
@@ -4093,6 +4190,56 @@
         "display": {
           "label": "Stymie the Gods — Defending against an extraplanar creature"
         }
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "bonus",
+        "choices": [
+          {
+            "value": "2",
+            "label": "No"
+          },
+          {
+            "value": "4",
+            "label": "Yes"
+          }
+        ],
+        "prompt": "Was a Mythic Point spent on this ability?",
+        "rollOption": "effect-stymie-the-gods-bonus"
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "saving-throw"],
+        "type": "status",
+        "value": 2,
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": ["item:type:spell", "spellcasting:tradition:divine"]
+              },
+              "stymie-the-gods:extraplanar-creature"
+            ]
+          },
+          "effect-stymie-the-gods-bonus:2"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac", "saving-throw"],
+        "type": "status",
+        "value": 4,
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": ["item:type:spell", "spellcasting:tradition:divine"]
+              },
+              "stymie-the-gods:extraplanar-creature"
+            ]
+          },
+          "effect-stymie-the-gods-bonus:4"
+        ]
       }
     ],
     "externalIds": {
@@ -4309,6 +4456,10 @@
     ],
     "rules": [
       {
+        "key": "TempHP",
+        "value": "@item.origin.level"
+      },
+      {
         "key": "RollOption",
         "option": "option:to-war-damage",
         "toggleable": true,
@@ -4345,7 +4496,7 @@
     "name": "Effect: Towering Presence",
     "level": 5,
     "rarity": "common",
-    "traits": [],
+    "traits": ["polymorph"],
     "sources": [
       {
         "kind": "book",
@@ -4519,7 +4670,62 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "unbreaking-castle",
+        "choices": [
+          {
+            "value": "1",
+            "label": "+1"
+          },
+          {
+            "value": "2",
+            "label": "+2"
+          },
+          {
+            "value": "3",
+            "label": "+3"
+          },
+          {
+            "value": "4",
+            "label": "+4"
+          }
+        ],
+        "rollOption": "effect-unbreaking-castle-unbreaking-castle",
+        "display": {
+          "label": "Select a bonus."
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": ["effect-unbreaking-castle-unbreaking-castle:1"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["effect-unbreaking-castle-unbreaking-castle:2"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 3,
+        "predicate": ["effect-unbreaking-castle-unbreaking-castle:3"]
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "circumstance",
+        "value": 4,
+        "predicate": ["effect-unbreaking-castle-unbreaking-castle:4"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.FMfcQ2EvQT8QV3V0"
     },
@@ -5257,6 +5463,64 @@
     }
   },
   {
+    "id": "f2e462f8-e9a0-5064-85e8-ea4d6860badf",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-darkened-forest-form",
+    "name": "Spell Effect: Darkened Forest Form",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "479b6228-a2a1-521f-af0f-6084758fa4e4"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your apparition casts a feral shadow over your form. You polymorph into a form of "
+          },
+          {
+            "type": "ref",
+            "id": "2e1a723b-ad9f-53b0-bee3-21b8401988f0"
+          },
+          {
+            "type": "text",
+            "text": ", gaining all the effects of the chosen form heightened to darkened forest form's rank. Each time you Sustain the spell, you can change to a different shape."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "f6006082-4121-592f-9762-9e7866cddc64",
     "pack": "war-of-immortals",
     "kind": "effect",
@@ -5413,6 +5677,375 @@
         }
       },
       {
+        "key": "BattleForm",
+        "form": {
+          "size": "medium",
+          "speeds": {
+            "swim": 35
+          },
+          "senses": [
+            {
+              "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c"
+            },
+            {
+              "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
+              "acuity": "imprecise",
+              "range": 30
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "jaws",
+              "baseType": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing"
+              }
+            }
+          ],
+          "traits": ["animal"]
+        },
+        "brackets": [
+          {
+            "start": 2,
+            "armorClass": {
+              "modifier": "16 + @level"
+            },
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 9
+              }
+            ],
+            "tempHP": 5,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 9,
+                "damage": {
+                  "modifier": 1
+                }
+              }
+            ]
+          },
+          {
+            "start": 3,
+            "armorClass": {
+              "modifier": "17 + @level"
+            },
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 14
+              }
+            ],
+            "tempHP": 10,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 14,
+                "damage": {
+                  "modifier": 5
+                }
+              }
+            ]
+          },
+          {
+            "start": 4,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 16
+              }
+            ],
+            "tempHP": 15,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "traits": ["unarmed", "reach"],
+                "modifier": 16,
+                "damage": {
+                  "modifier": 9
+                }
+              }
+            ]
+          },
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "18 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 20,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "traits": ["unarmed", "reach-15"],
+                "modifier": 18,
+                "damage": {
+                  "dice": 4,
+                  "modifier": 7
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["devouring-dark-form:shark"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "land": 20,
+            "swim": 60
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "resistances": [
+            {
+              "type": "fire",
+              "value": 5
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "wave",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "damage": {
+                "dice": 1,
+                "die": "d12",
+                "damageType": "bludgeoning"
+              }
+            }
+          ],
+          "traits": ["elemental", "water"]
+        },
+        "brackets": [
+          {
+            "start": 5,
+            "armorClass": {
+              "modifier": "19 + @level"
+            },
+            "size": "medium",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 20
+              }
+            ],
+            "tempHP": 10,
+            "strikes": [
+              {
+                "slug": "wave",
+                "modifier": 18,
+                "damage": {
+                  "modifier": 9
+                }
+              }
+            ]
+          },
+          {
+            "start": 6,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "large",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 23
+              }
+            ],
+            "tempHP": 15,
+            "strikes": [
+              {
+                "slug": "wave",
+                "traits": ["unarmed", "reach-10"],
+                "modifier": 23,
+                "damage": {
+                  "modifier": 13
+                }
+              }
+            ]
+          },
+          {
+            "start": 7,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 25
+              }
+            ],
+            "tempHP": 20,
+            "strikes": [
+              {
+                "slug": "wave",
+                "traits": ["unarmed", "reach-15"],
+                "modifier": 25,
+                "damage": {
+                  "dice": 2,
+                  "modifier": 11
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["devouring-dark-form:water-elemental"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "burrow": 30,
+            "land": 40,
+            "swim": 20
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "immunities": [
+            {
+              "type": "immobilized"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "body",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 20
+              }
+            },
+            {
+              "slug": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-10"],
+              "damage": {
+                "dice": 2,
+                "die": "d12",
+                "damageType": "piercing",
+                "modifier": 20
+              }
+            },
+            {
+              "slug": "stinger",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-10", "agile"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "piercing",
+                "modifier": 15
+              }
+            }
+          ],
+          "traits": ["animal"]
+        },
+        "brackets": [
+          {
+            "start": 8,
+            "armorClass": {
+              "modifier": "20 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 30
+              }
+            ],
+            "tempHP": 20,
+            "strikes": [
+              {
+                "slug": "body",
+                "modifier": 28
+              },
+              {
+                "slug": "jaws",
+                "modifier": 28
+              },
+              {
+                "slug": "stinger",
+                "modifier": 28
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 25,
+            "strikes": [
+              {
+                "slug": "body",
+                "traits": ["unarmed", "reach-10"],
+                "modifier": 31,
+                "damage": {
+                  "dice": 3
+                }
+              },
+              {
+                "slug": "jaws",
+                "traits": ["unarmed", "reach-10"],
+                "modifier": 31,
+                "damage": {
+                  "dice": 3
+                }
+              },
+              {
+                "slug": "stinger",
+                "traits": ["unarmed", "reach-10", "agile"],
+                "modifier": 31,
+                "damage": {
+                  "dice": 3
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["devouring-dark-form:cave-worm"]
+      },
+      {
         "key": "DamageDice",
         "selectors": ["stinger-damage"],
         "diceNumber": 2,
@@ -5420,6 +6053,104 @@
         "damageType": "poison",
         "category": "persistent",
         "predicate": ["devouring-dark-form:cave-worm"]
+      },
+      {
+        "key": "BattleForm",
+        "form": {
+          "speeds": {
+            "land": 20,
+            "swim": 90
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-15"],
+              "damage": {
+                "dice": 2,
+                "die": "d12",
+                "damageType": "piercing",
+                "modifier": 20
+              }
+            },
+            {
+              "slug": "tail",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["unarmed", "reach-25"],
+              "damage": {
+                "dice": 2,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 20
+              }
+            }
+          ],
+          "traits": ["animal"]
+        },
+        "brackets": [
+          {
+            "start": 8,
+            "armorClass": {
+              "modifier": "20 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 30
+              }
+            ],
+            "tempHP": 20,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 28
+              },
+              {
+                "slug": "tail",
+                "modifier": 28
+              }
+            ]
+          },
+          {
+            "start": 9,
+            "armorClass": {
+              "modifier": "22 + @level"
+            },
+            "size": "huge",
+            "skills": [
+              {
+                "skill": "skill:athletics",
+                "modifier": 33
+              }
+            ],
+            "tempHP": 25,
+            "strikes": [
+              {
+                "slug": "jaws",
+                "modifier": 31,
+                "damage": {
+                  "dice": 3
+                }
+              },
+              {
+                "slug": "tail",
+                "modifier": 31,
+                "damage": {
+                  "dice": 3
+                }
+              }
+            ]
+          }
+        ],
+        "predicate": ["devouring-dark-form:sea-serpent"]
       }
     ],
     "externalIds": {
@@ -5903,6 +6634,12 @@
         "type": "status",
         "value": -10,
         "predicate": ["manifest-will:primal"]
+      },
+      {
+        "key": "Weakness",
+        "type": ["spells"],
+        "value": "@item.level",
+        "predicate": ["manifest-will:arcane"]
       }
     ],
     "externalIds": {

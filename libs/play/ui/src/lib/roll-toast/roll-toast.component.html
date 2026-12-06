@@ -1,0 +1,9 @@
+<fr-toast
+  [open]="open()"
+  [emphasis]="emphasis()"
+  (mouseenter)="held.emit(true)"
+  (mouseleave)="held.emit(false)"
+  (focusin)="held.emit(true)"
+  (focusout)="held.emit(false)"
+  ><ng-content
+/></fr-toast>

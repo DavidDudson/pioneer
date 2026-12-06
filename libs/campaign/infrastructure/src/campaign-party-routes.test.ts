@@ -10,6 +10,7 @@ import {
   InMemoryCharacterDirectory,
   InMemoryMemberDirectory,
 } from '@pioneer/campaign/application';
+import { PartyVitals } from '@pioneer/campaign/domain';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
@@ -18,7 +19,15 @@ import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
-import { packService, itemApprovalService, ruleLimitService, variantService } from './testing/campaign-pack-fixtures';
+import {
+  itemApprovalService,
+  itemTransferService,
+  keyItemService,
+  packService,
+  partyStashService,
+  ruleLimitService,
+  variantService,
+} from './testing/campaign-pack-fixtures';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -33,17 +42,32 @@ function app(): AnyElysia {
   const clock = fixedClock('2026-10-10T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren').name(seelah, 'Seelah');
+
   const characters = new InMemoryCharacterDirectory()
     .character({ id: valeros, ownerId: ezren, name: 'Valeros', level: 3 })
+    .vitals(
+      valeros,
+      PartyVitals.parse({
+        hp: { current: 5, max: 20, temp: 2 },
+        dying: 1,
+        conditions: [
+          { name: 'dying', value: 1 },
+          { name: 'frightened', value: 2 },
+        ],
+      }),
+    )
     .character({ id: merisiel, ownerId: ezren, name: 'Merisiel' })
     .character({ id: kyra, ownerId: seelah, name: 'Kyra' });
+
   const inviteRepository = new InMemoryCampaignInviteRepository();
   const service = new CampaignService({ campaigns, invites: inviteRepository, directory }, clock);
   const invites = new CampaignInviteService(campaigns, inviteRepository, clock);
+
   const party = new CampaignPartyService(
     { campaigns, party: new InMemoryCampaignPartyRepository(campaigns), characters, directory },
     clock,
   );
+
   return new Elysia().use(problemHandler).use(
     campaignRoutes(
       {
@@ -54,6 +78,9 @@ function app(): AnyElysia {
         variants: variantService(campaigns, clock),
         ruleLimits: ruleLimitService(campaigns, clock),
         itemApprovals: itemApprovalService(campaigns, clock),
+        keyItems: keyItemService(campaigns, clock),
+        itemTransfers: itemTransferService(campaigns, clock),
+        partyStash: partyStashService(campaigns),
       },
       new FakeAuthenticator(),
     ),
@@ -66,11 +93,13 @@ interface RequestOptions {
 }
 
 function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  return new Request(`http://localhost${path}`, {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
+
+  if (body !== undefined) {
+    init.body = JSON.stringify(body);
+  }
+
+  return new Request(`http://localhost${path}`, init);
 }
 
 interface CharacterJson {
@@ -85,18 +114,24 @@ interface PartyCharacterJson extends CharacterJson {
   readonly attachedAt: string;
   readonly detachable: boolean;
   readonly archived: boolean;
+  readonly vitals: {
+    readonly hp?: { readonly current: number; readonly max: number; readonly temp: number };
+    readonly dying: number;
+    readonly conditions: ReadonlyArray<{ readonly name: string; readonly value?: number }>;
+  };
 }
 
 interface PartyJson {
-  readonly characters: readonly PartyCharacterJson[];
-  readonly attachable: readonly CharacterJson[];
+  readonly characters: ReadonlyArray<PartyCharacterJson>;
+  readonly attachable: ReadonlyArray<CharacterJson>;
 }
 
 interface RosterJson {
-  readonly members: readonly { readonly id: string; readonly userId: string }[];
+  readonly members: ReadonlyArray<{ readonly id: string; readonly userId: string }>;
 }
 
 async function json<TBody>(response: Response): Promise<TBody> {
+  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
   return (await response.json()) as TBody;
 }
 
@@ -108,6 +143,7 @@ async function campaign(api: AnyElysia, name = 'Abomination Vaults'): Promise<st
   const { token } = await json<{ readonly token: string }>(issued);
   await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
   await api.handle(request('POST', '/campaigns/join', { as: seelah, body: { token } }));
+
   return id;
 }
 
@@ -139,6 +175,14 @@ describe('party routes', () => {
           attachedAt: '2026-10-10T10:00:00.000Z',
           detachable: true,
           archived: false,
+          vitals: {
+            hp: { current: 5, max: 20, temp: 2 },
+            dying: 1,
+            conditions: [
+              { name: 'dying', value: 1 },
+              { name: 'frightened', value: 2 },
+            ],
+          },
         },
       ],
       attachable: [{ characterId: merisiel, name: 'Merisiel', level: 1 }],

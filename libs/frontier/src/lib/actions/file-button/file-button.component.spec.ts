@@ -3,32 +3,38 @@ import type { ComponentRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import { FileButton } from './file-button.component';
+import type { ComponentInputs } from '../../testing/component-inputs';
+import { FileButton, FileReadAs } from './file-button.component';
 
 interface Rendered {
   readonly root: HTMLElement;
   readonly ref: ComponentRef<FileButton>;
-  readonly chosen: string[];
+  readonly chosen: Array<string>;
 }
 
-async function render(inputs: Readonly<Record<string, unknown>> = {}): Promise<Rendered> {
+async function render(inputs: ComponentInputs<FileButton> = {}): Promise<Rendered> {
   const ref = createComponent(FileButton, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
     projectableNodes: [[document.createTextNode('Choose a file')]],
   });
+
   onTestFinished(() => {
     ref.destroy();
   });
+
   for (const [name, value] of Object.entries(inputs)) {
     ref.setInput(name, value);
   }
-  const chosen: string[] = [];
+
+  const chosen: Array<string> = [];
   ref.instance.chosen.subscribe((text) => {
     chosen.push(text);
   });
   const appRef = TestBed.inject(ApplicationRef);
   appRef.attachView(ref.hostView);
   await appRef.whenStable();
+
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return { root: ref.location.nativeElement as HTMLElement, ref, chosen };
 }
 
@@ -36,6 +42,7 @@ function present<TValue>(value: TValue | null): TValue {
   if (value === null) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -65,6 +72,18 @@ describe(FileButton, () => {
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {
       expect(chosen).toStrictEqual(['{"a":1}']);
+    });
+  });
+
+  it('emits the bytes of the chosen file as base64 when asked', async () => {
+    const { root, chosen } = await render({ readAs: FileReadAs.Base64 });
+    const picker = present(root.querySelector('input'));
+    const file = new File([new Uint8Array([137, 80, 78, 71])], 'kyra.png', { type: 'image/png' });
+    Object.defineProperty(picker, 'files', { value: [file], configurable: true });
+
+    picker.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      expect(chosen).toStrictEqual(['iVBORw==']);
     });
   });
 

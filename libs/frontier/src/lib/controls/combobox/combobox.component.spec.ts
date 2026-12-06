@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SEARCH_DEBOUNCE } from '../search-input/search-input.component';
+import { SEARCH_DEBOUNCE } from '../search-query';
 import {
   FEATS,
   highlighted,
@@ -88,6 +88,7 @@ describe(Combobox, () => {
       { value: 'power-attack', label: 'Power Attack' },
       { value: 'sudden-charge', label: 'Sudden Charge', description: 'Needs expert in Athletics', disabled: true },
     ]);
+
     await press(rendered, 'ArrowDown');
     const [, blocked] = optionElements(rendered);
     expect(blocked?.textContent).toContain('Needs expert in Athletics');
@@ -103,6 +104,7 @@ describe(Combobox, () => {
       { value: 'power-attack', label: 'Power Attack' },
       { value: 'sudden-charge', label: 'Sudden Charge', description: 'Needs expert in Athletics', disabled: true },
     ]);
+
     await press(rendered, 'ArrowDown');
     await press(rendered, 'ArrowDown');
     await vi.waitFor(() => {
@@ -150,6 +152,34 @@ describe(Combobox, () => {
     rendered.fixture.componentRef.setInput('options', FEATS);
     await settle(rendered);
     expect(rendered.input.value).toBe('Power Attack');
+  });
+
+  it('shows the query while nothing is picked, and puts it back over typing on Escape', async () => {
+    const rendered = render();
+    rendered.fixture.componentRef.setInput('query', 'attack');
+    await settle(rendered);
+    expect(rendered.input.value).toBe('attack');
+    type(rendered, 'shield');
+    await press(rendered, 'Escape');
+    expect(rendered.input.value).toBe('attack');
+  });
+
+  it('replaces what was typed when the query is set again', async () => {
+    const rendered = render();
+    rendered.fixture.componentRef.setInput('query', 'attack');
+    await settle(rendered);
+    type(rendered, 'shield');
+    rendered.fixture.componentRef.setInput('query', 'charge');
+    await settle(rendered);
+    expect(rendered.input.value).toBe('charge');
+  });
+
+  it('opens its list from outside', async () => {
+    const rendered = render();
+    rendered.fixture.componentInstance.open();
+    await settle(rendered);
+    expect(rendered.input.getAttribute('aria-expanded')).toBe('true');
+    expect(optionElements(rendered)).toHaveLength(3);
   });
 
   it('commits on Enter while the list is closed, leaving the value as it was', async () => {
@@ -206,7 +236,9 @@ describe(Combobox, () => {
     rendered.fixture.componentRef.setInput('loading', true);
     await press(rendered, 'ArrowDown');
     expect(listbox(rendered)?.getAttribute('aria-busy')).toBe('true');
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((rendered.fixture.nativeElement as HTMLElement).querySelectorAll('fr-skeleton').length).toBeGreaterThan(0);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     expect((rendered.fixture.nativeElement as HTMLElement).textContent).not.toContain('No matches');
   });
 
@@ -215,6 +247,7 @@ describe(Combobox, () => {
     await press(rendered, 'ArrowDown');
     expect(listbox(rendered)?.hasAttribute('aria-busy')).toBe(false);
     await vi.waitFor(() => {
+      // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
       expect((rendered.fixture.nativeElement as HTMLElement).textContent).toContain('No matches');
     });
   });
@@ -241,7 +274,7 @@ describe(Combobox, () => {
 
     it('emits every keystroke as typed, before the debounce', () => {
       const rendered = render();
-      const typed: string[] = [];
+      const typed: Array<string> = [];
       rendered.fixture.componentInstance.typed.subscribe((text) => {
         typed.push(text);
       });

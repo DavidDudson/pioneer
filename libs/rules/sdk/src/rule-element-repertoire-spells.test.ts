@@ -4,10 +4,12 @@ import { fieldIssues } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { JsonValue } from './json-bounds';
 import { RuleElement } from './rule-element';
 
-function issues(value: unknown): readonly FieldIssue[] {
+function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = RuleElement.safeParse(value);
+
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
@@ -15,7 +17,7 @@ const HAUNTING_HYMN = '8c3e6b1e-2a54-5f43-9b49-5ce7c7a2b2a1';
 const FEAR = '2f6a1d0c-7b3e-5c94-8e21-4a9d6f0b3c7e';
 
 /** A bloodline's gifts, and one gated on a draconic exemplar picked. */
-const examples: object[] = [
+const examples: Array<object> = [
   {
     key: 'RepertoireSpells',
     entry: 'sorcerer',
@@ -32,8 +34,15 @@ const examples: object[] = [
   },
 ];
 
-/** A `RepertoireSpells` element naming one spell at `rank`. */
-function spells(rank: unknown): object {
+/** A `RepertoireSpells` element as JSON. */
+interface SpellsElement {
+  readonly key: string;
+  readonly entry: string;
+  readonly spells: ReadonlyArray<{ readonly rank: unknown; readonly spell: string }>;
+}
+
+/** An element naming one spell at `rank`. */
+function spells(rank: JsonValue): SpellsElement {
   return { key: 'RepertoireSpells', entry: 'sorcerer', spells: [{ rank, spell: FEAR }] };
 }
 

@@ -25,26 +25,28 @@ function textOf(element: Element): string {
   return element.textContent.replaceAll(/\s+/gu, ' ').trim();
 }
 
-async function render(strikes: readonly NamedStrike[] | undefined): Promise<ComponentFixture<StrikesView>> {
+async function render(strikes: ReadonlyArray<NamedStrike> | undefined): Promise<ComponentFixture<StrikesView>> {
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
   const fixture = TestBed.createComponent(StrikesView);
   fixture.componentRef.setInput('strikes', strikes);
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function hostOf(fixture: ComponentFixture<StrikesView>): HTMLElement {
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   return fixture.nativeElement as HTMLElement;
 }
 
 /** The Strikes' rows, without the breakdowns' own list items. */
-function rowsOf(fixture: ComponentFixture<StrikesView>): Element[] {
+function rowsOf(fixture: ComponentFixture<StrikesView>): Array<Element> {
   return [...hostOf(fixture).querySelectorAll('pio-strike-row')];
 }
 
 /** Each row's summary: the name and attack modifier. */
-function summariesOf(fixture: ComponentFixture<StrikesView>): string[] {
+function summariesOf(fixture: ComponentFixture<StrikesView>): Array<string> {
   return [...hostOf(fixture).querySelectorAll('summary')].map((summary) => textOf(summary));
 }
 
@@ -76,11 +78,12 @@ describe(StrikesView, () => {
     expect(rows[1]).toContain('Attack +9 / +5 / +1');
   });
 
-  it("names a Strike's traits", async () => {
-    const rows = rowsOf(await render(FIGHTER_STRIKES)).map((row) => textOf(row));
+  it("names a Strike's traits, each opening its card", async () => {
+    const [, dagger] = rowsOf(await render(FIGHTER_STRIKES));
 
-    expect(rows[1]).toContain('Agile');
-    expect(rows[1]).toContain('Finesse');
+    expect(dagger?.textContent).toContain('Agile');
+    expect(dagger?.textContent).toContain('Finesse');
+    expect(dagger?.querySelectorAll('pio-trait-chip')).toHaveLength(2);
   });
 
   it('words the attack and damage lines that hold only in some situations beneath each', async () => {
@@ -145,6 +148,7 @@ describe(StrikesView, () => {
 
   it('shows holy water splash in its own type', async () => {
     const fixture = await render(THROWN_STRIKES);
+
     const water = rowsOf(fixture)
       .map((row) => textOf(row))
       .at(1);
@@ -172,7 +176,7 @@ describe(StrikesView, () => {
   });
 
   it('rolls a Strike attack from a button beside it, only where the page provides a roller', async () => {
-    const rolled: RollableStatistic[] = [];
+    const rolled: Array<RollableStatistic> = [];
     TestBed.configureTestingModule({
       providers: [
         provideRulesUiI18nTesting(),
@@ -192,8 +196,8 @@ describe(StrikesView, () => {
     const buttons = hostOf(fixture).querySelectorAll<HTMLButtonElement>('button[aria-label^="Roll "]');
 
     expect([...buttons].map((button) => button.getAttribute('aria-label'))).toStrictEqual([
-      'Roll Longsword',
-      'Roll Dagger',
+      expect.stringMatching(/^Roll Longsword [+-]\d+$/u),
+      expect.stringMatching(/^Roll Dagger [+-]\d+$/u),
     ]);
     buttons[0]?.click();
     expect(rolled.map(({ name }) => name)).toStrictEqual(['Longsword']);
@@ -211,8 +215,8 @@ interface Claim {
 }
 
 async function renderClaiming(
-  strikes: readonly NamedStrike[],
-  claims: Claim[] | undefined,
+  strikes: ReadonlyArray<NamedStrike>,
+  claims: Array<Claim> | undefined,
 ): Promise<ComponentFixture<StrikesView>> {
   const roller: StatisticRoller = {
     roll: () => undefined,
@@ -220,26 +224,30 @@ async function renderClaiming(
       claims?.push({ selector, rule, on });
     },
   };
+
   const rolling = claims === undefined ? [] : [{ provide: STATISTIC_ROLLER, useValue: roller }];
   TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting(), ...rolling] });
   const fixture = TestBed.createComponent(StrikesView);
   fixture.componentRef.setInput('strikes', strikes);
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   await fixture.whenStable();
+
   return fixture;
 }
 
 function toggleOf(fixture: ComponentFixture<StrikesView>): HTMLButtonElement {
   const toggle = hostOf(fixture).querySelector<HTMLButtonElement>('pio-statistic-conditions button');
+
   if (toggle === null) {
     throw new Error('Expected a situation toggle');
   }
+
   return toggle;
 }
 
 describe('StrikesView situations', () => {
   it('offers an attack line as a toggle that claims its situation for that Strike', async () => {
-    const claims: Claim[] = [];
+    const claims: Array<Claim> = [];
     const fixture = await renderClaiming(claimableStrike(false), claims);
 
     const toggle = toggleOf(fixture);
@@ -266,7 +274,7 @@ describe('StrikesView situations', () => {
   });
 
   it('lets go of a claimed situation when its toggle is flipped back', async () => {
-    const claims: Claim[] = [];
+    const claims: Array<Claim> = [];
     const fixture = await renderClaiming(claimableStrike(true), claims);
 
     toggleOf(fixture).click();
@@ -279,5 +287,21 @@ describe('StrikesView situations', () => {
 
     expect(hostOf(fixture).querySelector('pio-statistic-conditions button')).toBeNull();
     expect(textOf(hostOf(fixture))).toContain('+1 circumstance when you are in darkness (Gloom Walker)');
+  });
+});
+
+describe('StrikesView in a form', () => {
+  it('names the weapon Strikes the form replaces beneath the list', async () => {
+    const fixture = await render(FIGHTER_STRIKES.slice(0, 1));
+    fixture.componentRef.setInput('suppressed', ['Longsword', 'Dagger']);
+    await fixture.whenStable();
+
+    expect(textOf(hostOf(fixture))).toContain('Replaced by your form: Longsword, Dagger. The base sheet lists them.');
+  });
+
+  it('says nothing out of a form', async () => {
+    const fixture = await render(FIGHTER_STRIKES);
+
+    expect(textOf(hostOf(fixture))).not.toContain('Replaced by your form');
   });
 });

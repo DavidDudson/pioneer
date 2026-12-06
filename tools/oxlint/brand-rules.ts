@@ -3,10 +3,13 @@
  * Registered by pioneer-plugin.ts.
  */
 import type { Rule } from 'eslint';
+import * as z from 'zod';
 
-interface NodeShape {
+const NUMBER = z.number();
+
+interface UntypedNode {
   readonly type: string;
-  readonly parent?: NodeShape;
+  readonly parent?: UntypedNode;
   readonly value?: unknown;
   readonly operator?: unknown;
   readonly init?: unknown;
@@ -14,13 +17,13 @@ interface NodeShape {
   readonly left?: { readonly type?: unknown };
   readonly property?: unknown;
   readonly computed?: unknown;
-  readonly kind?: unknown;
+  readonly kind?: string;
   readonly callee?: { readonly type?: unknown; readonly property?: { readonly name?: unknown } };
-  readonly arguments?: readonly unknown[];
+  readonly arguments?: ReadonlyArray<unknown>;
 }
 
 interface MagicNumberOptions {
-  readonly ignore?: readonly number[];
+  readonly ignore?: ReadonlyArray<number>;
   readonly ignoreArrayIndexes?: boolean;
   readonly ignoreDefaultValues?: boolean;
   readonly ignoreClassFieldInitialValues?: boolean;
@@ -35,9 +38,10 @@ function isMember(node: { readonly type?: unknown } | undefined): boolean {
 const TYPE_PARENTS = new Set(['TSLiteralType', 'TSEnumMember', 'TSIndexedAccessType']);
 
 /** `const NAME = Brand.parse(<literal>)`: the const names the number, the brand carries its unit. */
-function isBrandConstant(target: NodeShape): boolean {
+function isBrandConstant(target: UntypedNode): boolean {
   const call = target.parent;
   const declarator = call?.parent;
+
   return (
     call?.type === 'CallExpression' &&
     call.callee?.type === 'MemberExpression' &&
@@ -50,7 +54,7 @@ function isBrandConstant(target: NodeShape): boolean {
 }
 
 /** Always allowed: type positions, and (ESLint's `detectObjects` default) object keys, values and `obj.x = 5`. */
-function isStructural(target: NodeShape, parent: NodeShape): boolean {
+function isStructural(target: UntypedNode, parent: UntypedNode): boolean {
   return (
     TYPE_PARENTS.has(parent.type) ||
     parent.type === 'Property' ||
@@ -59,12 +63,15 @@ function isStructural(target: NodeShape, parent: NodeShape): boolean {
 }
 
 /** Whether `target` (the literal, or its negation) sits where a bare number is allowed by `options`. */
-function isExempt(target: NodeShape, value: number, options: MagicNumberOptions): boolean {
+function isExempt(target: UntypedNode, value: number, options: MagicNumberOptions): boolean {
   const { parent } = target;
+
   if (parent === undefined) {
     return false;
   }
+
   const isIndex = parent.type === 'MemberExpression' && parent.computed === true && parent.property === target;
+
   return (
     (options.ignore ?? []).includes(value) ||
     isStructural(target, parent) ||
@@ -76,8 +83,9 @@ function isExempt(target: NodeShape, value: number, options: MagicNumberOptions)
 }
 
 /** A literal assigned straight to a declaration: fine for `const`, a `useConst` problem otherwise. */
-function declarationKind(target: NodeShape): unknown {
+function declarationKind(target: UntypedNode): string | undefined {
   const { parent } = target;
+
   return parent?.type === 'VariableDeclarator' && parent.init === target ? parent.parent?.kind : undefined;
 }
 
@@ -97,20 +105,29 @@ export const noMagicNumbers: Rule.RuleModule = {
     schema: [{ type: 'object', additionalProperties: true }],
   },
   create(context) {
+    // SAFETY: oxlint passes ESTree nodes, and this local shape lists only the fields read here, each optional or guarded before use.
     const options = (context.options[0] ?? {}) as MagicNumberOptions;
+
     return {
       Literal(node: Rule.Node): void {
-        const literal = node as unknown as NodeShape;
-        if (typeof literal.value !== 'number') {
+        // SAFETY: oxlint passes ESTree nodes, and this local shape lists only the fields read here, each optional or guarded before use.
+        const literal = node as UntypedNode;
+
+        const number = NUMBER.safeParse(literal.value);
+
+        if (!number.success) {
           return;
         }
+
         const negated = literal.parent?.type === 'UnaryExpression' && literal.parent.operator === '-';
-        const [target, value] = negated ? [literal.parent, -literal.value] : [literal, literal.value];
+        const [target, value] = negated ? [literal.parent, -number.data] : [literal, number.data];
         const kind = declarationKind(target);
         const allowed = kind === 'const' || (kind !== undefined && options.enforceConst !== true);
+
         if (allowed || isExempt(target, value, options)) {
           return;
         }
+
         const raw = String(value);
         context.report({ node, messageId: kind === undefined ? 'noMagic' : 'useConst', data: { raw } });
       },
@@ -121,8 +138,10 @@ export const noMagicNumbers: Rule.RuleModule = {
 /** Domain and rules code: where every value has a meaning a brand or const object can carry. */
 const DOMAIN = /(?:^|\/)libs\/(?:[^/]+\/domain|rules\/(?:sdk|dice|formula|engine))\/src\/(?!testing\/)/u;
 const TEST_FILE = /\.(?:test|spec)\.ts$/u;
+
 /** Wrappers a primitive can sit in and still be the annotated type (`readonly string[]`, `number | undefined`). */
 const TYPE_WRAPPERS = new Set(['TSUnionType', 'TSArrayType', 'TSTypeOperator']);
+
 /** Schema factories that produce bare strings and numbers. */
 const PRIMITIVE_SCHEMAS = new Set([
   'string',
@@ -137,48 +156,63 @@ const PRIMITIVE_SCHEMAS = new Set([
   'real',
   'doublePrecision',
 ]);
+
 const SCHEMA_ROOTS = new Set(['z', 'Pg']);
 
-interface ChainShape {
+interface CallChainNode {
   readonly type: string;
-  readonly parent?: ChainShape;
-  readonly object?: unknown;
-  readonly callee?: unknown;
-  readonly property?: { readonly name?: unknown };
+  readonly parent?: CallChainNode | null;
+  readonly object?: object;
+  readonly callee?: object;
+  readonly property?: { readonly type?: string; readonly name?: string };
 }
 
 /** Whether a primitive keyword is (part of) a declared type: a field, parameter, return or variable annotation. */
-function isAnnotated(node: unknown): boolean {
-  let { parent } = node as ChainShape;
-  while (parent !== undefined && TYPE_WRAPPERS.has(parent.type)) {
+function isAnnotated(node: CallChainNode): boolean {
+  let { parent } = node;
+
+  while (parent !== undefined && parent !== null && TYPE_WRAPPERS.has(parent.type)) {
     ({ parent } = parent);
   }
+
   return parent?.type === 'TSTypeAnnotation';
 }
 
 /** Method names called along `z.string().min(1).brand(...)` after the factory call. */
-function chainMethods(call: unknown): readonly string[] {
-  const names: string[] = [];
-  let node = call as ChainShape;
+function chainMethods(call: CallChainNode): ReadonlyArray<string> {
+  const names: Array<string> = [];
+  let node = call;
   let member = node.parent;
-  while (member?.type === 'MemberExpression' && member.object === node && member.parent?.callee === member) {
-    if (typeof member.property?.name === 'string') {
+
+  while (member?.type === 'MemberExpression' && member.object === node) {
+    const outer = member.parent;
+
+    if (outer === undefined || outer === null || outer.callee !== member) {
+      break;
+    }
+
+    if (member.property?.name !== undefined) {
       names.push(member.property.name);
     }
-    node = member.parent;
+
+    node = outer;
     member = node.parent;
   }
+
   return names;
 }
 
 /** `z.string()` / `Pg.smallint()` etc.: the factory name, if this call is one. */
 function primitiveSchema(node: Rule.Node): string | undefined {
-  const { callee } = node as unknown as {
-    readonly callee: ChainShape & { readonly object?: { readonly name?: unknown } };
+  // SAFETY: oxlint passes ESTree nodes, and this local shape lists only the fields read here, each optional or guarded before use.
+  const { callee } = node as {
+    readonly callee: CallChainNode & { readonly object?: { readonly name?: string } };
   };
+
   const name = callee.property?.name;
   const root = callee.object?.name;
-  const isPrimitive = typeof name === 'string' && PRIMITIVE_SCHEMAS.has(name);
+  const isPrimitive = name !== undefined && PRIMITIVE_SCHEMAS.has(name);
+
   return callee.type === 'MemberExpression' && isPrimitive && SCHEMA_ROOTS.has(String(root)) ? name : undefined;
 }
 
@@ -201,11 +235,13 @@ export const noPrimitiveDomainTypes: Rule.RuleModule = {
     if (!DOMAIN.test(context.filename) || TEST_FILE.test(context.filename)) {
       return {};
     }
+
     const checkKeyword = (node: Rule.Node, keyword: string): void => {
       if (isAnnotated(node)) {
         context.report({ node, messageId: 'type', data: { keyword } });
       }
     };
+
     return {
       TSStringKeyword(node: Rule.Node): void {
         checkKeyword(node, 'string');
@@ -215,6 +251,7 @@ export const noPrimitiveDomainTypes: Rule.RuleModule = {
       },
       CallExpression(node): void {
         const factory = primitiveSchema(node);
+
         if (factory !== undefined && !chainMethods(node).includes('brand')) {
           context.report({ node, messageId: 'schema', data: { factory } });
         }

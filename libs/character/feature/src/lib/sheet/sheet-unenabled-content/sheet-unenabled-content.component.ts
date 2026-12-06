@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { UnenabledContent } from '@pioneer/character/domain';
-import { List, ListItem, Message, Stack, Text } from '@pioneer/frontier';
+import { Alert, List, ListItem, Stack, Text } from '@pioneer/frontier';
 
 import { CharacterUnenabledStore } from '../../data/character-unenabled-store';
 
@@ -14,13 +14,13 @@ interface UnenabledLine {
 /** A group of lines under one heading. */
 interface UnenabledGroup {
   readonly heading: string;
-  readonly lines: readonly UnenabledLine[];
+  readonly lines: ReadonlyArray<UnenabledLine>;
 }
 
 /** The warning: which campaign has not enabled it, and what, grouped by kind. */
 interface UnenabledView {
   readonly campaign: string;
-  readonly groups: readonly UnenabledGroup[];
+  readonly groups: ReadonlyArray<UnenabledGroup>;
 }
 
 const HEADINGS = {
@@ -30,8 +30,8 @@ const HEADINGS = {
 } as const;
 
 /** The groups that have lines, in the order the warning lists them. */
-function groupsOf(content: UnenabledContent): readonly UnenabledGroup[] {
-  const groups: readonly UnenabledGroup[] = [
+function groupsOf(content: UnenabledContent): ReadonlyArray<UnenabledGroup> {
+  const groups: ReadonlyArray<UnenabledGroup> = [
     {
       heading: HEADINGS.variantRules,
       lines: content.variantRules.map(({ variantId, name, packTitle }) => ({
@@ -54,6 +54,7 @@ function groupsOf(content: UnenabledContent): readonly UnenabledGroup[] {
       })),
     },
   ];
+
   return groups.filter((group) => group.lines.length > 0);
 }
 
@@ -65,7 +66,7 @@ function groupsOf(content: UnenabledContent): readonly UnenabledGroup[] {
  */
 @Component({
   selector: 'pio-sheet-unenabled-content',
-  imports: [List, ListItem, Message, Stack, Text, TranslocoPipe],
+  imports: [List, ListItem, Alert, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-unenabled-content.component.html',
   providers: [CharacterUnenabledStore],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,10 +77,13 @@ export class SheetUnenabledContent {
   /** What is unenabled, when anything is. */
   protected readonly unenabled = computed((): UnenabledView | undefined => {
     const content = this.#store.content.data();
+
     if (content?.campaign === undefined) {
       return undefined;
     }
+
     const groups = groupsOf(content);
+
     return groups.length === 0 ? undefined : { campaign: content.campaign, groups };
   });
 }

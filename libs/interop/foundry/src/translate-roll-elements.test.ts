@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId } from '@pioneer/rules/sdk';
 
+import type { Fields } from './translate-choice-reads';
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';
 
 const ENTRY = ContentId.parse('00000000-0000-5000-8000-000000000000');
 
-function translated(raw: object): RuleTranslation {
+function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
@@ -21,7 +22,9 @@ describe('AdjustDegreeOfSuccess from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: 'AdjustDegreeOfSuccess',
         selectors: ['save:will'],
@@ -41,8 +44,35 @@ describe('AdjustDegreeOfSuccess from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       expect.objectContaining({ selectors: ['skill:athletics'], checkType: 'skill' }),
+    ]);
+  });
+
+  test.each([
+    ['saves', 'save'],
+    ['skills', 'skill'],
+    ['save', 'save'],
+    ['skill', 'skill'],
+  ])('Foundry’s check type %s carries over as %s', (type, checkType) => {
+    const { rules, untranslated } = translated({
+      key: 'AdjustDegreeOfSuccess',
+      adjustment: { success: 'one-degree-better' },
+      selector: 'perception',
+      type,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: 'AdjustDegreeOfSuccess',
+        adjustment: { success: 'one-degree-better' },
+        selectors: ['perception'],
+        checkType,
+      },
     ]);
   });
 
@@ -67,7 +97,9 @@ describe('RollTwice from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: 'RollTwice',
         keep: 'lower',
@@ -87,12 +119,31 @@ describe('RollTwice from Foundry', () => {
     expect(untranslated).toEqual([]);
   });
 
-  test('removeAfterRoll: true, an effect spent by the roll, is kept for the backlog', () => {
-    const raw = { key: 'RollTwice', keep: 'higher', removeAfterRoll: true, selector: 'perception' };
-    const { rules, untranslated } = translated(raw);
+  test('removeAfterRoll: true, an effect spent by the roll, becomes endsAfterRoll', () => {
+    const { rules, untranslated } = translated({
+      key: 'RollTwice',
+      keep: 'higher',
+      removeAfterRoll: true,
+      selector: 'perception',
+    });
 
-    expect(rules).toEqual([]);
-    expect(untranslated).toEqual([{ entry: ENTRY, key: 'RollTwice', raw }]);
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      { key: 'RollTwice', keep: 'higher', selectors: ['perception'], endsAfterRoll: true },
+    ]);
+  });
+
+  test('removeAfterRoll: if-enabled, an effect toggled on, becomes endsAfterRoll too', () => {
+    const { rules, untranslated } = translated({
+      key: 'RollTwice',
+      keep: 'higher',
+      removeAfterRoll: 'if-enabled',
+      selector: 'saving-throw',
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toEqual([expect.objectContaining({ endsAfterRoll: true })]);
   });
 });
 
@@ -107,7 +158,9 @@ describe('SubstituteRoll from Foundry', () => {
     });
 
     expect(untranslated).toEqual([]);
-    expect(rules as readonly unknown[]).toEqual([
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
       {
         key: 'SubstituteRoll',
         selectors: ['skill-check'],
@@ -116,6 +169,57 @@ describe('SubstituteRoll from Foundry', () => {
         predicate: ['action:recall-knowledge'],
       },
     ]);
+  });
+
+  test('a required substitution keeps required and drops its label and effect type', () => {
+    const { rules, untranslated } = translated({
+      key: 'SubstituteRoll',
+      effectType: 'fortune',
+      label: 'PF2E.SpecificRule.Chronoskimmer.StabilizeLabel',
+      predicate: ['chronoskimmer-dedication:stabilize'],
+      required: true,
+      selector: 'initiative',
+      slug: 'stabilize',
+      value: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: 'SubstituteRoll',
+        predicate: ['chronoskimmer-dedication:stabilize'],
+        required: true,
+        selectors: ['initiative'],
+        slug: 'stabilize',
+        value: 10,
+      },
+    ]);
+  });
+
+  test('required: false, Foundry’s default, is dropped', () => {
+    const { rules, untranslated } = translated({
+      key: 'SubstituteRoll',
+      required: false,
+      selector: 'initiative',
+      slug: 'optional-ten',
+      value: 10,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toEqual([expect.not.objectContaining({ required: expect.anything() })]);
+  });
+
+  test('a misfortune effectType has no field to land in, so the element is kept for the backlog', () => {
+    const raw = {
+      key: 'SubstituteRoll',
+      effectType: 'misfortune',
+      selector: 'initiative',
+      slug: 'bad-omen',
+      value: 1,
+    };
+
+    expect(translated(raw).untranslated).toHaveLength(1);
   });
 
   test('a skill read from a ChoiceSet pick is kept for the backlog', () => {

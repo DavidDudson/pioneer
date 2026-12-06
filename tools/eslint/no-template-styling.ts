@@ -8,8 +8,13 @@
  * TypeScript where the `class-tokens` rule checks it against the tokens.
  */
 import type { Rule } from 'eslint';
+import * as z from 'zod';
+
+import { Span } from './template-nodes.ts';
+import type { VisitedNode } from './template-nodes.ts';
 
 const FRONTIER = /(?:^|\/)libs\/frontier\//u;
+
 const STYLING_NAMES = new Set([
   'class',
   'style',
@@ -20,7 +25,9 @@ const STYLING_NAMES = new Set([
   '[attr.class]',
   '[attr.style]',
 ]);
+
 const STYLING_PREFIXES = ['[class.', '[style.'];
+
 /** The one styling binding frontier templates may use. */
 const CVA_BINDING = '[class]';
 
@@ -28,9 +35,7 @@ function isStyling(attribute: string): boolean {
   return STYLING_NAMES.has(attribute) || STYLING_PREFIXES.some((prefix) => attribute.startsWith(prefix));
 }
 
-interface TemplateNode {
-  readonly sourceSpan?: { readonly start: { readonly offset: number }; readonly end: { readonly offset: number } };
-}
+const AttributeNode = z.looseObject({ sourceSpan: Span });
 
 export const noTemplateStyling: Rule.RuleModule = {
   meta: {
@@ -44,22 +49,30 @@ export const noTemplateStyling: Rule.RuleModule = {
   },
   create(context) {
     const inFrontier = FRONTIER.test(context.filename);
-    const check = (node: unknown): void => {
-      const span = (node as TemplateNode).sourceSpan;
-      if (span === undefined) {
+
+    const check = (node: VisitedNode): void => {
+      const parsed = AttributeNode.safeParse(node);
+
+      if (!parsed.success) {
         return;
       }
+
+      const span = parsed.data.sourceSpan;
+
       const text = context.sourceCode.text.slice(span.start.offset, span.end.offset);
       const [attribute = text] = text.split('=');
+
       if (!isStyling(attribute) || (inFrontier && attribute === CVA_BINDING)) {
         return;
       }
+
       context.report({
         loc: context.sourceCode.getLocFromIndex(span.start.offset),
         messageId: inFrontier ? 'frontier' : 'styling',
         data: { attribute },
       });
     };
+
     return { TextAttribute: check, BoundAttribute: check };
   },
 };

@@ -3,56 +3,34 @@ import { TranslocoService } from '@jsverse/transloco';
 import { initiativeRoll, PlayCommandField } from '@pioneer/character/domain';
 import type { RollAs, RollSetup } from '@pioneer/character/domain';
 import { LocaleFormat } from '@pioneer/frontier';
-import { RANDOM_SOURCE, rollView } from '@pioneer/play/ui';
+import { keptRoll, presentRoll, RANDOM_SOURCE, RollPresenter, rollView, withDegree, withSave } from '@pioneer/play/ui';
 import type { RollView } from '@pioneer/play/ui';
-import {
-  checkOutcome,
-  degreeOfSuccess,
-  DiceExpressionText,
-  NO_FORTUNE,
-  parseDiceExpression,
-  rollWithFortune,
-  Sign,
-} from '@pioneer/rules/dice';
+import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, Sign } from '@pioneer/rules/dice';
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
-import type { RuleId, StatisticValue } from '@pioneer/rules/engine';
+import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import type { Dc, Selector } from '@pioneer/rules/sdk';
-import { STATISTIC_ROLLER, conditionalLineText } from '@pioneer/rules/ui';
+import type { CheckNode, Dc, DegreeOfSuccess, Selector } from '@pioneer/rules/sdk';
+import { conditionalLineText, STATISTIC_ROLLER } from '@pioneer/rules/ui';
 import type { ConditionWords, RollableStatistic, StatisticRoller } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import { PlayStore } from '../data/play-store';
+import { basicSaveDegree, savedDamage } from './sheet-basic-save';
 import { describeSaveError } from './sheet-field';
-import { sheetRollSetup } from './sheet-roll-setup';
+import { rolledDegree } from './sheet-roll-degree';
+import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
+import { checkContext, sheetRollSetup } from './sheet-roll-setup';
+import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
 import { SheetState } from './sheet-state';
-
-/** The check as last rolled: what it was, the dice that fell, the toggles it was rolled with, worded. */
-interface RolledCheck {
-  readonly id: number;
-  readonly name: string;
-  readonly statistic: StatisticValue;
-  readonly expression: DiceExpression;
-  readonly roll: FortunedRoll;
-  readonly reasons: readonly string[];
-}
 
 /** The last check rolled from the sheet, as the roll card shows it. */
 export interface LastRoll {
   readonly name: string;
-  readonly statistic: StatisticValue;
+  readonly statistic: StatisticValue | undefined;
   readonly view: RollView;
 }
 
 /** A check being set up: what it is, and the situations the roll has claimed so far. */
-interface PendingCheck {
-  readonly name: string;
-  readonly selector: Selector;
-  readonly chosen: ReadonlySet<RuleId>;
-  readonly as?: RollAs | undefined;
-}
-
-/** A check being set up, with what rolling it offers and how those choices change it. */
 export interface CheckSetup extends RollSetup {
   readonly name: string;
   readonly selector: Selector;
@@ -63,6 +41,7 @@ export interface CheckSetup extends RollSetup {
 /** `1d20+7`, `1d20-1`, or a bare `1d20` for a +0 check: the statistic's total added to one d20. */
 function checkText(total: number): DiceExpressionText {
   const sign = total < 0 ? Sign.Minus : Sign.Plus;
+
   return DiceExpressionText.parse(total === 0 ? '1d20' : `1d20${sign}${Math.abs(total)}`);
 }
 
@@ -77,13 +56,17 @@ function checkText(total: number): DiceExpressionText {
 @Injectable()
 export class SheetRolls implements StatisticRoller {
   readonly #random = inject(RANDOM_SOURCE);
+  readonly #presenter = inject(RollPresenter);
   readonly #state = inject(SheetState);
   readonly #play = inject(PlayStore);
+  readonly #history = inject(SheetRollHistory);
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
   readonly #rolled = signal<RolledCheck | undefined>(undefined);
   readonly #pending = signal<PendingCheck | undefined>(undefined);
   #count = 0;
+  /** The degree of the last basic save rolled; the next damage rolled follows it, then it is let go. */
+  #save: DegreeOfSuccess | undefined;
 
   /** The DC the last roll is compared with; unset until one is typed. A new roll keeps it. */
   public readonly dc = signal<Dc | undefined>(undefined);
@@ -91,17 +74,22 @@ export class SheetRolls implements StatisticRoller {
   /** Why the last toggle was not saved; unset while it was. */
   public readonly saveError = signal<MessageDescriptor | undefined>(undefined);
 
+  /** The DC the card compares the last roll with: the one its check in text asked for, else the typed one. */
+  public readonly cardDc = computed((): Dc | undefined => this.#rolled()?.dc ?? this.dc());
+
   /** The last roll with its degree against the DC, when one is set. */
   public readonly last = computed((): LastRoll | undefined => {
     const rolled = this.#rolled();
+
     if (rolled === undefined) {
       return undefined;
     }
-    const dc = this.dc();
-    const kept = rolled.roll.rolls.find((entry) => entry.kept);
-    const degree = dc === undefined || kept === undefined ? undefined : degreeOfSuccess(checkOutcome(kept.result), dc);
-    const { id, name, statistic, expression, roll, reasons } = rolled;
-    return { name, statistic, view: rollView(id, { expression, roll, degree, damage: undefined, reasons }) };
+
+    const dc = this.cardDc();
+    const degree = rolled.statistic === undefined ? undefined : rolledDegree(rolled.roll, dc);
+    const { id, name, statistic, expression, roll, reasons, check, damage } = rolled;
+
+    return { name, statistic, view: rollView(id, { expression, roll, degree, damage, reasons, check }) };
   });
 
   /**
@@ -112,10 +100,13 @@ export class SheetRolls implements StatisticRoller {
     const pending = this.#pending();
     const registry = this.#state.engine();
     const character = this.#state.character();
+
     if (pending === undefined || registry === undefined || character === undefined) {
       return undefined;
     }
+
     const offered = sheetRollSetup(registry, character, pending);
+
     return offered === undefined
       ? undefined
       : { ...offered, name: pending.name, selector: pending.selector, chosen: pending.chosen, as: pending.as };
@@ -125,17 +116,63 @@ export class SheetRolls implements StatisticRoller {
    * Rolls the check at once with the situations claimed for it on the sheet and the `RollOption` toggles as they
    * stand, then lets the claims go: they last for one roll.
    */
-  public roll({ name, statistic }: RollableStatistic): void {
+  public roll(rollable: RollableStatistic): void {
+    this.rollAgainst(rollable, undefined);
+  }
+
+  /** Rolls the check like `roll`; the card compares it to `dc` (a check in text gives its own) until one is typed. */
+  public rollAgainst({ name, statistic }: RollableStatistic, dc: Dc | undefined, check?: CheckNode): void {
     const { selector } = statistic;
     const chosen = this.#state.claims().get(selector) ?? new Set<RuleId>();
-    const offered = this.#offered(selector, chosen);
+    const offered = this.#offered(selector, chosen, { context: checkContext(check) });
     this.saveError.set(undefined);
     this.#state.release(selector);
+
     if (offered === undefined) {
-      this.#finish(name, statistic, []);
+      this.#finish({ name, statistic, reasons: [], dc, check });
+
       return;
     }
-    this.#finish(name, offered.statistic, this.#reasons({ ...offered, name, selector, chosen }));
+
+    const reasons = this.#reasons({ ...offered, name, selector, chosen });
+    this.#finish({ name, statistic: offered.statistic, reasons, dc, check });
+  }
+
+  /**
+   * Rolls damage or healing named in text: no statistic and no DC. Right after a basic save the damage follows its
+   * degree (none, half rounded down, full, double); the save is let go either way, so it never scales a later roll.
+   */
+  public rollDamage(name: string, expression: DiceExpression): void {
+    const save = this.#save;
+    this.#save = undefined;
+    this.#cast(name, expression, (roll) => ({ dc: undefined, damage: savedDamage(roll, save) }));
+  }
+
+  /** Rolls a flat check, one d20 plus `modifier` with no statistic behind it; the card compares it to the typed DC. */
+  public rollFlat(name: string, modifier: number): void {
+    const outcome = parseDiceExpression(checkText(modifier));
+
+    if (outcome.ok) {
+      this.#save = undefined;
+      this.#cast(name, outcome.expression, () => ({ dc: this.dc() }));
+    }
+  }
+
+  /** Types the DC the card compares the last roll with; it replaces the one a check in text asked for. */
+  public typeDc(dc: Dc | undefined): void {
+    this.dc.set(dc);
+    this.#rolled.update((rolled) => (rolled === undefined ? rolled : { ...rolled, dc: undefined }));
+  }
+
+  /**
+   * Types the DC on the card of the roll shown, and keeps it with that roll in the history. Other callers set a DC
+   * ahead of a roll with `typeDc`, which must not rewrite the roll before.
+   */
+  public editDc(dc: Dc | undefined): void {
+    this.typeDc(dc);
+    this.#history.reviseNewest((entry) =>
+      entry.statistic === undefined ? entry : { ...entry, dc, degree: rolledDegree(entry.roll, dc) },
+    );
   }
 
   /** Sets the check up for the player to review: the situations claimed so far are chosen, and more can be. */
@@ -148,16 +185,18 @@ export class SheetRolls implements StatisticRoller {
   /**
    * Rolls initiative with `selector` at once (#506): the statistic derived as an initiative check, so the modifiers
    * aimed at initiative and the options an initiative roll supplies count, with the situations claimed for the
-   * statistic. The roll is kept nowhere but the last roll; nothing about initiative is play state.
+   * statistic. The roll is kept in the roll history and as the last roll; nothing about initiative is play state.
    */
   public rollInitiative(name: string, selector: Selector): void {
     const as = initiativeRoll(selector);
     const chosen = this.#state.claims().get(selector) ?? new Set<RuleId>();
-    const offered = this.#offered(selector, chosen, as);
+    const offered = this.#offered(selector, chosen, { as });
     this.saveError.set(undefined);
     this.#state.release(selector);
+
     if (offered !== undefined) {
-      this.#finish(name, offered.statistic, this.#reasons({ ...offered, name, selector, chosen, as }));
+      const reasons = this.#reasons({ ...offered, name, selector, chosen, as });
+      this.#finish({ name, statistic: offered.statistic, reasons, dc: undefined });
     }
   }
 
@@ -172,12 +211,15 @@ export class SheetRolls implements StatisticRoller {
       if (pending === undefined) {
         return pending;
       }
+
       const chosen = new Set(pending.chosen);
+
       if (on) {
         chosen.add(line);
       } else {
         chosen.delete(line);
       }
+
       return { ...pending, chosen };
     });
   }
@@ -186,22 +228,26 @@ export class SheetRolls implements StatisticRoller {
   public async toggle(slot: ToggleSlot, on: boolean): Promise<void> {
     this.saveError.set(undefined);
     const state = slot.suboption === undefined ? { on } : { on, suboption: slot.suboption };
+
     try {
       await this.#play.send({ field: PlayCommandField.SetToggle, toggle: slot.key, state });
     } catch (error: unknown) {
-      this.saveError.set(describeSaveError(error));
+      const failure = error instanceof Error ? error : new Error(String(error));
+      this.saveError.set(describeSaveError(failure));
     }
   }
 
   /** Rolls the check being set up with the choices made, and keeps them with the result. */
   public rollSetUp(): void {
     const setup = this.setup();
+
     if (setup === undefined) {
       return;
     }
+
     this.#pending.set(undefined);
     this.#state.release(setup.selector);
-    this.#finish(setup.name, setup.statistic, this.#reasons(setup));
+    this.#finish({ name: setup.name, statistic: setup.statistic, reasons: this.#reasons(setup), dc: undefined });
   }
 
   /** Drops the check being set up without rolling it. */
@@ -210,19 +256,25 @@ export class SheetRolls implements StatisticRoller {
   }
 
   /** What rolling `selector` offers with `chosen` claimed; undefined while the content loads or it has no value. */
-  #offered(selector: Selector, chosen: ReadonlySet<RuleId>, as?: RollAs): RollSetup | undefined {
+  #offered(
+    selector: Selector,
+    chosen: ReadonlySet<RuleId>,
+    { as, context }: { readonly as?: RollAs; readonly context?: RollContext | undefined } = {},
+  ): RollSetup | undefined {
     const registry = this.#state.engine();
     const character = this.#state.character();
+
     return registry === undefined || character === undefined
       ? undefined
-      : sheetRollSetup(registry, character, { selector, chosen, as });
+      : sheetRollSetup(registry, character, { selector, chosen, as, context });
   }
 
   /** The toggles `setup` is rolled with, worded: the situations claimed, then the `RollOption` toggles that are on. */
-  #reasons({ conditional, toggles, chosen }: CheckSetup): readonly string[] {
+  #reasons({ conditional, toggles, chosen }: CheckSetup): ReadonlyArray<string> {
     const words = this.#words();
     const claimed = conditional.filter(({ modifier }) => chosen.has(modifier.id));
     const kept = toggles.filter(({ on }) => on);
+
     return [
       ...claimed.map((line) => conditionalLineText(line, words)),
       ...kept.map(({ origin }) => words.names.entries.get(origin.entry) ?? origin.entry),
@@ -232,15 +284,67 @@ export class SheetRolls implements StatisticRoller {
   #words(): ConditionWords {
     return { i18n: this.#i18n, format: this.#format, names: { entries: this.#state.picks.entryNames() } };
   }
-
-  #finish(name: string, statistic: StatisticValue, reasons: readonly string[]): void {
+  /** Rolls `expression` for a roll with no statistic behind it, keeps it as the last roll and shows it on the stage. */
+  #cast(name: string, expression: DiceExpression, against: (roll: FortunedRoll) => Against): void {
+    this.saveError.set(undefined);
+    this.#count += 1;
+    const roll = rollWithFortune(expression, NO_FORTUNE, this.#random);
+    const placed = against(roll);
+    const { damage } = placed;
+    this.#rolled.set({
+      id: this.#count,
+      name,
+      statistic: undefined,
+      expression,
+      roll,
+      reasons: [],
+      dc: undefined,
+      damage,
+    });
+    this.#history.append({ name, expression, roll, reasons: [], damage });
+    this.#present(name, roll, placed);
+  }
+  #finish({ name, statistic, reasons, dc, check }: CheckRoll): void {
     const outcome = parseDiceExpression(checkText(statistic.total));
+
     if (!outcome.ok) {
       return;
     }
+
     this.#count += 1;
     const roll = rollWithFortune(outcome.expression, NO_FORTUNE, this.#random);
-    this.#rolled.set({ id: this.#count, name, statistic, expression: outcome.expression, roll, reasons });
+    this.#rolled.set({ id: this.#count, name, statistic, expression: outcome.expression, roll, reasons, dc, check });
+    const cardDc = this.cardDc();
+    this.#history.append({
+      name,
+      statistic,
+      check,
+      expression: outcome.expression,
+      roll,
+      reasons,
+      dc: cardDc,
+      degree: rolledDegree(roll, cardDc),
+    });
+    // A new check drops the save before it; only a basic save with a degree links the damage rolled next.
+    this.#save = basicSaveDegree(roll, cardDc, check);
+    this.#present(name, roll, { dc: cardDc, check });
+  }
+
+  /**
+   * Shows the roll on the stage; a check also names its degree and what it does (`against` is what it was rolled for),
+   * and damage a basic save scaled shows what was taken beside what the dice came to.
+   */
+  #present(name: string, roll: FortunedRoll, against: Against): void {
+    const counted = keptRoll(roll);
+
+    if (counted === undefined) {
+      return;
+    }
+
+    const rolled = presentRoll(this.#count, name, counted);
+    const shown = against.damage === undefined ? rolled : withSave(rolled, against.damage);
+    const degree = rolledDegree(roll, against.dc);
+    this.#presenter.present(degree === undefined ? shown : withDegree(shown, degree.degree, against.check));
   }
 }
 

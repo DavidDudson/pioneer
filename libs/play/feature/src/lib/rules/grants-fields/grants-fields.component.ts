@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, model } from '@ang
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Field, FieldError, FieldHint, Label, NumberInput, Stack, TextArea } from '@pioneer/frontier';
 import { LEVEL_MAX, LEVEL_MIN } from '@pioneer/rules/sdk';
-import { SlotPicker } from '@pioneer/rules/ui';
+import { SLOT_PICKER_COLUMNS, SLOT_PROPERTIES, TablePicker } from '@pioneer/rules/ui';
 import type { SlotPickerRow } from '@pioneer/rules/ui';
 
 import { withPick } from '../grant-choices';
@@ -24,13 +24,14 @@ const LINE_ERRORS = {
   toggles: 'play.rules.badToggles',
   facts: 'play.rules.badFacts',
 } as const;
+
 const FACT_ROWS = 4;
 
 /** An open slot as the fields offer it: its slot as typed, what it asks, and its options. */
 interface OpenSlot {
   readonly slot: string;
   readonly title: string;
-  readonly rows: readonly SlotPickerRow[];
+  readonly rows: ReadonlyArray<SlotPickerRow>;
 }
 
 /**
@@ -40,11 +41,14 @@ interface OpenSlot {
  */
 @Component({
   selector: 'pio-grants-fields',
-  imports: [Field, FieldError, FieldHint, Label, LinesField, NumberInput, SlotPicker, Stack, TextArea, TranslocoPipe],
+  imports: [Field, FieldError, FieldHint, Label, LinesField, NumberInput, Stack, TablePicker, TextArea, TranslocoPipe],
   templateUrl: './grants-fields.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GrantsFields {
+  protected readonly slotProperties = SLOT_PROPERTIES;
+  protected readonly slotColumns = SLOT_PICKER_COLUMNS;
+
   protected readonly CheckStatus = CheckStatus;
   protected readonly entryRows = ENTRY_ROWS;
   protected readonly rootRows = ROOT_ROWS;
@@ -65,31 +69,37 @@ export class GrantsFields {
 
   protected readonly entriesProblem = computed((): JsonProblem | undefined => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems ? result.entries : undefined;
   });
 
-  protected readonly badRoots = computed((): readonly number[] => {
+  protected readonly badRoots = computed((): ReadonlyArray<number> => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems ? result.rootLines : [];
   });
 
-  protected readonly badPicks = computed((): readonly number[] => {
+  protected readonly badPicks = computed((): ReadonlyArray<number> => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems ? result.pickLines : [];
   });
 
-  protected readonly badToggles = computed((): readonly number[] => {
+  protected readonly badToggles = computed((): ReadonlyArray<number> => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems ? result.toggleLines : [];
   });
 
   protected readonly badLevel = computed((): boolean => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems && result.badLevel;
   });
 
-  protected readonly openSlots = computed((): readonly OpenSlot[] => {
+  protected readonly openSlots = computed((): ReadonlyArray<OpenSlot> => {
     const result = this.check();
+
     return result.status === GrantsStatus.Valid
       ? result.open
           .filter((open) => open.options.length > 0)
@@ -107,8 +117,9 @@ export class GrantsFields {
       : [];
   });
 
-  protected readonly badFacts = computed((): readonly number[] => {
+  protected readonly badFacts = computed((): ReadonlyArray<number> => {
     const result = this.check();
+
     return result.status === GrantsStatus.Problems ? result.factLines : [];
   });
 

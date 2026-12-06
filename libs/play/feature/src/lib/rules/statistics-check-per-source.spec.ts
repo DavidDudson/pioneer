@@ -3,11 +3,12 @@ import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
+import type { JsonObject } from './example-json';
 import { checkStatistics, EXAMPLE_STATISTIC_INPUTS, StatisticsStatus } from './statistics-check';
-import type { StatisticsCheck } from './statistics-check';
+import type { StatisticRow, StatisticsCheck } from './statistics-check';
 
 /** A statistic derived once per `per`, with no domains. */
-const perSource = (selector: string, per: string, base: string): object => ({
+const perSource = (selector: string, per: string, base: string): JsonObject => ({
   slug: `statistic:${selector.replaceAll(':', '-')}`,
   name: selector,
   selector,
@@ -18,8 +19,9 @@ const perSource = (selector: string, per: string, base: string): object => ({
 });
 
 /** The statistics tool on `definitions`, the example inputs and no rule elements. */
-function check(definitions: readonly object[]): StatisticsCheck {
+function check(definitions: ReadonlyArray<JsonObject>): StatisticsCheck {
   const texts = { inputs: EXAMPLE_STATISTIC_INPUTS, rules: '[]', overrides: '[]', facts: '' };
+
   return checkStatistics(
     { definitions: JSON.stringify(definitions), ...texts },
     { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
@@ -34,6 +36,7 @@ describe('checkStatistics per source', () => {
       slug: 'statistic:plain-strike',
       per: undefined,
     };
+
     const strike = perSource('strike', 'weapon', '@weapon.attr + @weapon.prof');
     expect(check([plain, strike])).toMatchObject({
       status: StatisticsStatus.Valid,
@@ -50,6 +53,7 @@ describe('checkStatistics per source', () => {
       slug: 'statistic:custom-strike',
       per: undefined,
     };
+
     const result = checkStatistics(
       {
         definitions: JSON.stringify([perSource('strike', 'weapon', '@weapon.attr'), custom]),
@@ -61,6 +65,7 @@ describe('checkStatistics per source', () => {
       { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
       CORE_NAMESPACES,
     );
+
     expect(result).toMatchObject({
       status: StatisticsStatus.Valid,
       rows: [{ selector: 'strike:dagger' }, { selector: 'strike:longsword' }, { selector: 'strike:custom', total: 3 }],
@@ -82,6 +87,7 @@ describe('checkStatistics per source', () => {
       { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
       CORE_NAMESPACES,
     );
+
     expect(result).toMatchObject({
       status: StatisticsStatus.Valid,
       rows: [
@@ -105,30 +111,35 @@ describe('checkStatistics per source', () => {
 
 const POTENCY_LABEL = { message: { key: EngineMessage.WeaponPotency, params: { weapon: 'longsword' } } };
 const POTENCY_ID = 'weapon:longsword#weapon-potency';
+
 /** The made-up entry the playground puts typed rule elements on. */
 const RULES_ENTRY = contentId(PackId.parse('playground'), EntrySlug.parse('effect:rule-elements'));
 
 /** The example inputs with the longsword's potency set to `grade`. */
 function withPotency(grade: number): string {
-  const inputs = JSON.parse(EXAMPLE_STATISTIC_INPUTS) as { weapons: object[] };
+  // SAFETY: EXAMPLE_STATISTIC_INPUTS is a JSON object with a weapons array of JSON objects.
+  const inputs = JSON.parse(EXAMPLE_STATISTIC_INPUTS) as { weapons: Array<JsonObject> };
   const [first, ...rest] = inputs.weapons;
+
   return JSON.stringify({ ...inputs, weapons: [{ ...first, potency: grade }, ...rest] });
 }
 
 /** A typed item bonus of `value` to the longsword's Strike. */
-function itemBonus(value: number): object {
+function itemBonus(value: number): JsonObject {
   return { key: 'FlatModifier', selectors: ['strike:longsword'], type: 'item', value };
 }
 
 /** The longsword's Strike row with `rules` in play. */
-function longsword(rules: readonly object[], inputs = EXAMPLE_STATISTIC_INPUTS): unknown {
+function longsword(rules: ReadonlyArray<JsonObject>, inputs = EXAMPLE_STATISTIC_INPUTS): StatisticRow | undefined {
   const texts = { inputs, rules: JSON.stringify(rules), overrides: '[]', facts: '' };
   const strike = perSource('strike', 'weapon', '@weapon.attr + @weapon.prof');
+
   const result = checkStatistics(
     { definitions: JSON.stringify([strike]), ...texts },
     { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
     CORE_NAMESPACES,
   );
+
   return result.status === StatisticsStatus.Valid
     ? result.rows.find((row) => row.selector === 'strike:longsword')
     : undefined;

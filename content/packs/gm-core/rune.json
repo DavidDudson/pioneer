@@ -11,7 +11,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2831"
       }
     ],
     "description": [
@@ -133,7 +135,14 @@
       "etchedOnto": {
         "item": "weapon",
         "restriction": "melee"
-      }
+      },
+      "activations": [
+        {
+          "slug": "set-free",
+          "name": "Set Free",
+          "cost": "two"
+        }
+      ]
     }
   },
   {
@@ -148,7 +157,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2787"
       }
     ],
     "description": [
@@ -294,7 +305,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2785"
       }
     ],
     "description": [
@@ -371,7 +384,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2785"
       }
     ],
     "description": [
@@ -448,7 +463,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2785"
       }
     ],
     "description": [
@@ -525,7 +542,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2832"
       }
     ],
     "description": [
@@ -561,7 +580,57 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "property": "property-runes",
+        "mode": "add",
+        "value": "ghost-touch",
+        "etched": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "spirit"
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Astral",
+        "predicate": ["target:possessing"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The weapon deals no damage to a creature that is possessing another creature."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Astral",
+        "outcome": ["criticalSuccess"],
+        "predicate": ["target:possessing"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The possessing creature must succeed at a DC 26 Will save or be expelled and unable to possess a creature for 1d4 rounds."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.6llILJtsTPgtYXgx"
     },
@@ -590,7 +659,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2832"
       }
     ],
     "description": [
@@ -635,7 +706,57 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "property": "property-runes",
+        "mode": "add",
+        "value": "ghost-touch",
+        "etched": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "spirit"
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Astral",
+        "predicate": ["target:possessing"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The weapon deals no damage to a creature that is possessing another creature."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Astral",
+        "outcome": ["criticalSuccess"],
+        "predicate": ["target:possessing"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The possessing creature must succeed at a DC 36 Will save or be expelled and unable to possess a creature for 1d4 rounds."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hebf5k3cd7LO6luX"
     },
@@ -664,7 +785,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2833"
       }
     ],
     "description": [
@@ -738,7 +861,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "fire"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "spirit",
+        "predicate": ["target:trait:fiend"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "vitality",
+        "predicate": ["target:trait:undead"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LbdnZFlyLFdAE617"
     },
@@ -767,7 +914,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2833"
       }
     ],
     "description": [
@@ -850,7 +999,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "fire",
+        "ignoreResistance": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "spirit",
+        "ignoreResistance": true,
+        "predicate": ["target:trait:fiend"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "vitality",
+        "ignoreResistance": true,
+        "predicate": ["target:trait:undead"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.n8MonEa4ZBdvEovc"
     },
@@ -879,7 +1055,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2834"
       }
     ],
     "description": [
@@ -893,7 +1071,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "acid"
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "damage",
+          "damageType": "acid",
+          "amount": {
+            "type": "dice",
+            "count": 3,
+            "die": "d6"
+          },
+          "target": {
+            "type": "armor"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Wm0X7Pfd1bfocPSv"
     },
@@ -922,7 +1124,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2834"
       }
     ],
     "description": [
@@ -945,7 +1149,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "acid",
+        "ignoreResistance": true
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "damage",
+          "damageType": "acid",
+          "amount": {
+            "type": "dice",
+            "count": 6,
+            "die": "d6"
+          },
+          "target": {
+            "type": "armor"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.vQUIUAFOTOWj3ohh"
     },
@@ -974,7 +1203,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2835"
       }
     ],
     "description": [
@@ -997,7 +1228,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "void"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d4",
+        "damageType": "void",
+        "category": "persistent",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.fyiW23MFe8p06KL5"
     },
@@ -1026,7 +1274,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2835"
       }
     ],
     "description": [
@@ -1058,7 +1308,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "void",
+        "ignoreResistance": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 4,
+        "dieSize": "d4",
+        "damageType": "void",
+        "ignoreResistance": true,
+        "category": "persistent",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.HGsA5gXtaAA65n9e"
     },
@@ -1087,7 +1356,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2788"
       }
     ],
     "description": [
@@ -1148,7 +1419,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2788"
       }
     ],
     "description": [
@@ -1209,7 +1482,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2836"
       }
     ],
     "description": [
@@ -1274,7 +1549,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:extend-weapon",
+        "toggleable": true,
+        "display": {
+          "label": "Extend the weapon to a reach of 60 feet"
+        }
+      },
+      {
+        "key": "AdjustStrike",
+        "property": "reach",
+        "mode": "override",
+        "value": 60,
+        "etched": true,
+        "predicate": ["option:extend-weapon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.bJORQsO9E1JCJh6i"
     },
@@ -1304,7 +1596,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2836"
       }
     ],
     "description": [
@@ -1369,7 +1663,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:extend-weapon",
+        "toggleable": true,
+        "display": {
+          "label": "Extend the weapon to a reach of 120 feet"
+        }
+      },
+      {
+        "key": "AdjustStrike",
+        "property": "reach",
+        "mode": "override",
+        "value": 120,
+        "etched": true,
+        "predicate": ["option:extend-weapon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.WHwprq9Xym2DOr2x"
     },
@@ -1399,7 +1710,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2837"
       }
     ],
     "description": [
@@ -1413,7 +1726,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Fearsome",
+        "outcome": ["criticalSuccess"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target becomes Frightened 1."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.P6v2AtJw7AUwaDzf"
     },
@@ -1442,7 +1773,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2837"
       }
     ],
     "description": [
@@ -1456,7 +1789,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Fearsome",
+        "outcome": ["criticalSuccess"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The target becomes Frightened 2."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.uz3JCjRvkE44jxMd"
     },
@@ -1485,7 +1836,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2838"
       }
     ],
     "description": [
@@ -1499,7 +1852,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d10",
+        "damageType": "fire",
+        "category": "persistent",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.XszNvxnymWYRaoTp"
     },
@@ -1528,7 +1898,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2838"
       }
     ],
     "description": [
@@ -1551,7 +1923,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire",
+        "ignoreResistance": true
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d10",
+        "damageType": "fire",
+        "category": "persistent",
+        "critical": true,
+        "ignoreResistance": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.RSZwUlCzUX7Nb4UA"
     },
@@ -1580,7 +1971,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 300,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=3120"
       }
     ],
     "description": [
@@ -1934,7 +2327,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2789"
       }
     ],
     "description": [
@@ -1966,7 +2361,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalHitCheck",
+        "selectors": ["ac"],
+        "dc": 17
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.8buhFcGwuaJRrp0y"
     },
@@ -1996,7 +2397,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2789"
       }
     ],
     "description": [
@@ -2028,7 +2431,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalHitCheck",
+        "selectors": ["ac"],
+        "dc": 14
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ujWnpVMkbTljMGN9"
     },
@@ -2058,7 +2467,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2839"
       }
     ],
     "description": [
@@ -2081,7 +2492,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "cold"
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "slowed",
+          "value": 1,
+          "duration": {
+            "type": "next-turn-end"
+          },
+          "save": {
+            "statistic": "fortitude",
+            "dc": 24
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.M5M1WJ5KzbYfRGsY"
     },
@@ -2110,7 +2545,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 237,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2839"
       }
     ],
     "description": [
@@ -2142,7 +2579,32 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "cold",
+        "ignoreResistance": true
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "slowed",
+          "value": 1,
+          "duration": {
+            "type": "next-turn-end"
+          },
+          "save": {
+            "statistic": "fortitude",
+            "dc": 34
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Sexud7FdxIrg50vU"
     },
@@ -2171,7 +2633,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2840"
       }
     ],
     "description": [
@@ -2221,7 +2685,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustStrike",
+        "property": "property-runes",
+        "mode": "add",
+        "value": "ghost-touch",
+        "etched": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.JQdwHECogcTzdd8R"
     },
@@ -2250,7 +2722,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2841"
       }
     ],
     "description": [
@@ -2488,7 +2962,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalSpecialization",
+        "grievous": true,
+        "etched": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.qUnDHEXteUQGE8yp"
     },
@@ -2517,7 +2997,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2842"
       }
     ],
     "description": [
@@ -2652,7 +3134,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2790"
       }
     ],
     "description": [
@@ -2782,7 +3266,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2790"
       }
     ],
     "description": [
@@ -2898,7 +3384,8 @@
         "item": "armor",
         "restriction": "light"
       }
-    }
+    },
+    "supersedes": ["64272184-618b-5fee-bc1b-ec04f51664b9"]
   },
   {
     "id": "bc974552-c0c5-57ac-9924-d474d2bdf9a0",
@@ -2912,7 +3399,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2843"
       }
     ],
     "description": [
@@ -2935,7 +3424,13 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalRange",
+        "selectors": ["etched-damage"],
+        "natural": 19
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hg3IogR8ue2IWwgS"
     },
@@ -2965,7 +3460,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2844"
       }
     ],
     "description": [
@@ -2997,7 +3494,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "6517bbf2-8085-534b-be6a-187d52739fa0"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.KnZL0xPWDzQx9vWQ"
     },
@@ -3026,7 +3528,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2791"
       }
     ],
     "description": [
@@ -3093,7 +3597,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "costume-change",
+          "name": "Costume Change",
+          "cost": "one"
+        }
+      ]
     }
   },
   {
@@ -3108,7 +3619,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2792"
       }
     ],
     "description": [
@@ -3169,7 +3682,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2792"
       }
     ],
     "description": [
@@ -3221,7 +3736,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3278,7 +3795,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3335,7 +3854,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3392,7 +3913,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3449,7 +3972,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3506,7 +4031,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 232,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2811"
       }
     ],
     "description": [
@@ -3563,7 +4090,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2786"
       }
     ],
     "description": [
@@ -3631,7 +4160,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2786"
       }
     ],
     "description": [
@@ -3699,7 +4230,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 226,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2786"
       }
     ],
     "description": [
@@ -3767,7 +4300,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2845"
       }
     ],
     "description": [
@@ -3781,7 +4316,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Returning",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a thrown Strike, the weapon flies back to your hand once the Strike is complete. If your hands are full when it returns, it falls to the ground in your space."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.qlunQzfnzPQpMG6U"
     },
@@ -3811,7 +4363,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2793"
       }
     ],
     "description": [
@@ -3825,7 +4379,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.kEy7Uc1VisizGgtf"
     },
@@ -3855,7 +4416,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2793"
       }
     ],
     "description": [
@@ -3869,7 +4432,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.bSm0Hki8N2L50OZw"
     },
@@ -3899,7 +4469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2793"
       }
     ],
     "description": [
@@ -3913,7 +4485,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:stealth"],
+        "type": "item",
+        "value": 3
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.2FjdEflsVldnuebM"
     },
@@ -3943,7 +4522,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2846"
       }
     ],
     "description": [
@@ -4053,7 +4634,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2847"
       }
     ],
     "description": [
@@ -4076,7 +4659,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "electricity"
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "damage",
+          "damageType": "electricity",
+          "amount": {
+            "type": "equal"
+          },
+          "target": {
+            "type": "others",
+            "count": 2,
+            "within": 10
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.NVst7e69agGG9Qwd"
     },
@@ -4105,7 +4712,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2847"
       }
     ],
     "description": [
@@ -4137,7 +4746,33 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "electricity",
+        "ignoreResistance": true
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "damage",
+          "damageType": "electricity",
+          "amount": {
+            "type": "equal"
+          },
+          "target": {
+            "type": "others",
+            "count": 2,
+            "within": 10
+          },
+          "ignoresResistance": true
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.TEa1oKZbwsOvC6TZ"
     },
@@ -4166,7 +4801,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2848"
       }
     ],
     "description": [
@@ -4185,7 +4822,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "category": "splash",
+        "damageType": "bludgeoning",
+        "perWeaponDie": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.QNaCujl2faKRyLD1"
     },
@@ -4215,7 +4860,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2795"
       }
     ],
     "description": [
@@ -4321,7 +4968,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2794"
       }
     ],
     "description": [
@@ -4335,7 +4984,19 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "item",
+        "value": 1,
+        "predicate": [
+          {
+            "or": ["action:escape", "action:squeeze"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.uQOaRpfkUFVYD0Gx"
     },
@@ -4364,7 +5025,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2794"
       }
     ],
     "description": [
@@ -4378,7 +5041,19 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "item",
+        "value": 2,
+        "predicate": [
+          {
+            "or": ["action:escape", "action:squeeze"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LiJMupjynmkM5Mld"
     },
@@ -4407,7 +5082,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2794"
       }
     ],
     "description": [
@@ -4421,7 +5098,19 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:acrobatics"],
+        "type": "item",
+        "value": 3,
+        "predicate": [
+          {
+            "or": ["action:escape", "action:squeeze"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.9imz3VgBXCg13RfT"
     },
@@ -4450,7 +5139,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2849"
       }
     ],
     "description": [
@@ -4607,7 +5298,19 @@
       "etchedOnto": {
         "item": "weapon",
         "restriction": "melee"
-      }
+      },
+      "activations": [
+        {
+          "slug": "channeled-release",
+          "name": "Channeled Release",
+          "cost": "two"
+        },
+        {
+          "slug": "safe-release",
+          "name": "Safe Release",
+          "cost": "one"
+        }
+      ]
     }
   },
   {
@@ -4622,7 +5325,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2829"
       }
     ],
     "description": [
@@ -4703,7 +5408,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2829"
       }
     ],
     "description": [
@@ -4793,7 +5500,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2829"
       }
     ],
     "description": [
@@ -4883,7 +5592,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2850"
       }
     ],
     "description": [
@@ -4915,7 +5626,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "sonic"
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "deafened",
+          "duration": {
+            "type": "time",
+            "count": 1,
+            "unit": "minute"
+          },
+          "save": {
+            "statistic": "fortitude",
+            "dc": 24
+          },
+          "criticalFailureDuration": {
+            "type": "time",
+            "count": 1,
+            "unit": "hour"
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.dTxbaa7HSiJbIuNN"
     },
@@ -4944,7 +5685,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2850"
       }
     ],
     "description": [
@@ -4985,7 +5728,31 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "sonic",
+        "ignoreResistance": true
+      },
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "effect": {
+          "kind": "condition",
+          "condition": "deafened",
+          "duration": {
+            "type": "permanent"
+          },
+          "save": {
+            "statistic": "fortitude",
+            "dc": 34
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Lb7F2BR9X9TF1vjX"
     },
@@ -5014,7 +5781,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2851"
       }
     ],
     "description": [
@@ -5158,7 +5927,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2852"
       }
     ],
     "description": [
@@ -5181,7 +5952,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "vitality",
+        "category": "persistent",
+        "predicate": ["target:trait:undead"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Vitalizing",
+        "outcome": ["criticalSuccess"],
+        "predicate": ["target:trait:undead"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The undead is also Enfeebled 1 until the end of your next turn."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LwQb7ryTC8FlOXgX"
     },
@@ -5210,7 +6009,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 238,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2852"
       }
     ],
     "description": [
@@ -5242,7 +6043,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "damageType": "vitality",
+        "category": "persistent",
+        "predicate": ["target:trait:undead"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Vitalizing (greater)",
+        "outcome": ["criticalSuccess"],
+        "predicate": ["target:trait:undead"],
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The undead creature is Enfeebled 1 and Stupefied 1 as long as it has the persistent damage from this rune."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.oVrVzML63VFvVfKk"
     },
@@ -5272,7 +6101,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2853"
       }
     ],
     "description": [
@@ -5357,7 +6188,21 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "CriticalEffect",
+        "selectors": ["etched-damage"],
+        "trigger": "natural-twenty",
+        "reaction": true,
+        "effect": {
+          "kind": "decapitate",
+          "save": {
+            "statistic": "fortitude",
+            "dc": 37
+          }
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.6xaxxKfvXED6LfIY"
     },
@@ -5387,7 +6232,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2830"
       }
     ],
     "description": [
@@ -5464,7 +6311,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2830"
       }
     ],
     "description": [
@@ -5541,7 +6390,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 236,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2830"
       }
     ],
     "description": [
@@ -5618,7 +6469,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2796"
       }
     ],
     "description": [
@@ -5724,7 +6577,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 227,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2796"
       }
     ],
     "description": [
@@ -5800,7 +6655,14 @@
       "type": "property",
       "etchedOnto": {
         "item": "armor"
-      }
+      },
+      "activations": [
+        {
+          "slug": "take-to-the-skies",
+          "name": "Take to the Skies",
+          "cost": "two"
+        }
+      ]
     }
   },
   {
@@ -5815,7 +6677,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "gm-core"
+        "book": "gm-core",
+        "page": 239,
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=2854"
       }
     ],
     "description": [
@@ -5847,7 +6711,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "bleed",
+        "category": "persistent"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.fo6Yhq5mbQXsnZs0"
     },

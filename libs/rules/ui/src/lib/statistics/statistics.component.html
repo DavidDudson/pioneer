@@ -1,27 +1,30 @@
 @if (shown(); as statistics) {
   @if (statistics.length === 0) {
-    <fr-empty-state [title]="noneKey() | transloco" />
+    <fr-empty-state
+      ><fr-empty-state-title>{{ noneKey() | transloco }}</fr-empty-state-title></fr-empty-state
+    >
   } @else {
     <fr-list gap="3xs">
-      @for (row of statistics; track row.key) {
+      @for (row of statistics; track row.key + row.name) {
         <fr-list-item>
           @if (row.ok) {
-            <fr-stack direction="horizontal" gap="xs" align="start">
-              <fr-stack grow>
-                <fr-disclosure>
-                  <fr-text frDisclosureSummary
-                    >{{ row.name }} <pio-statistic-total [total]="row.total" [computed]="row.computed"
-                  /></fr-text>
-                  <pio-breakdown
-                    [statistic]="row.statistic"
-                    [kind]="row.kind"
-                    [entryNames]="entryNames()"
-                    [originNames]="originNames()"
-                  />
-                </fr-disclosure>
-              </fr-stack>
-              <pio-statistic-roll [name]="row.name" [kind]="row.kind" [statistic]="row.statistic" />
-            </fr-stack>
+            <pio-statistic-line
+              [name]="row.name"
+              [slug]="row.slug"
+              [kind]="row.kind"
+              [statistic]="row.statistic"
+              [total]="row.total"
+              [computed]="row.computed"
+              [adjusted]="row.adjusted"
+              [fromForm]="row.fromForm"
+              [rank]="row.rank"
+              [rankSources]="row.rankSources"
+              [rankNote]="row.rankNote"
+              [skill]="skillRows()"
+              [flat]="row.flat"
+              [entryNames]="entryNames()"
+              [originNames]="originNames()"
+            />
             <pio-statistic-conditions
               [conditions]="row.conditions"
               [toggles]="row.toggles"

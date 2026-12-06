@@ -7,6 +7,7 @@ import {
   CharacterLevel,
   CharacterName,
   CharacterPatchField,
+  CharacterPortrait,
   CharacterSort,
 } from '@pioneer/character/domain';
 import type { CharacterPatch, PatchCharacterBody } from '@pioneer/character/domain';
@@ -35,12 +36,18 @@ const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 
 /** Rich text of one plain paragraph per argument. */
-function paragraphs(...texts: readonly string[]): RichText {
+function paragraphs(...texts: ReadonlyArray<string>): RichText {
   return texts.map((text) => ({
     type: BlockKind.Paragraph,
     content: [{ type: InlineKind.Text, text: RichTextString.parse(text) }],
   }));
 }
+
+/** A 1x1 PNG's opening bytes: the signature, the header chunk's length and type, the width, the height. */
+const PNG_HEADER = [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+];
+
 const byName = { sort: CharacterSort.Name, direction: SortDirection.Asc } as const;
 const human = ChoiceValue.parse(humanAncestryId);
 
@@ -59,10 +66,18 @@ describe('CharacterService', () => {
     service = new CharacterService(repository, content, fixedClock('2026-10-07T10:00:00Z'));
   });
 
+  test('a sheet read twice over the same content is the same sheet', async () => {
+    const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
+    const first = await service.sheet(created);
+    const second = await service.sheet(created);
+    expect(second).toEqual(first);
+  });
+
   test('create assigns a UUIDv4 row id and the actor as owner; patch bumps the version', async () => {
     const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
     expect(created.id[14]).toBe('4');
     expect(created.ownerId).toBe(amiri);
+
     const { character: patched } = await service.patch(
       amiri,
       created.id,
@@ -71,13 +86,15 @@ describe('CharacterService', () => {
         value: CharacterLevel.parse(2),
       }),
     );
+
     expect(patched.version).toBe(Version.parse(2));
     expect(patched.level).toBe(CharacterLevel.parse(2));
   });
 
   test('every write names its actor and command for the audit log', async () => {
     const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
-    const edits: readonly CharacterPatch[] = [
+
+    const edits: ReadonlyArray<CharacterPatch> = [
       { field: CharacterPatchField.Name, value: CharacterName.parse('Kyra the Bold') },
       { field: CharacterPatchField.SelectSlot, slot: ANCESTRY_SLOT, selection: human },
       { field: CharacterPatchField.ClearSlot, slot: ANCESTRY_SLOT },
@@ -88,12 +105,15 @@ describe('CharacterService', () => {
         selection: ChoiceValue.parse('wis'),
       },
     ];
+
     let version = FIRST_VERSION;
+
     for (const patch of edits) {
       // oxlint-disable-next-line no-await-in-loop -- each edit needs the version the previous one saved
       const { character } = await service.patch(amiri, created.id, { expectedVersion: version, patch });
       ({ version } = character);
     }
+
     expect(repository.audits).toStrictEqual([
       { actor: amiri, command: CharacterCommand.CreateCharacter },
       { actor: amiri, command: CharacterCommand.RenameCharacter },
@@ -108,19 +128,44 @@ describe('CharacterService', () => {
     const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
     const appearance = paragraphs('Tall, with a scar over the left eye.');
     const personality = paragraphs('Dry humour.', 'Loyal to a fault.');
+
     const first = await service.patch(amiri, created.id, {
       expectedVersion: FIRST_VERSION,
       patch: { field: CharacterPatchField.SetAppearance, value: appearance },
     });
+
     const second = await service.patch(amiri, created.id, {
       expectedVersion: first.character.version,
       patch: { field: CharacterPatchField.SetPersonality, value: personality },
     });
+
     expect(second.character.document.appearance).toStrictEqual(appearance);
     expect(second.character.document.personality).toStrictEqual(personality);
     expect(repository.audits.slice(1)).toStrictEqual([
       { actor: amiri, command: CharacterCommand.SetAppearance },
       { actor: amiri, command: CharacterCommand.SetPersonality },
+    ]);
+  });
+
+  test('a portrait is set, then cleared, as one audited edit each', async () => {
+    const created = await service.create(amiri, { name: kyra, ancestry: humanAncestryId });
+    const portrait = CharacterPortrait.parse(btoa(String.fromCodePoint(...PNG_HEADER)));
+
+    const set = await service.patch(amiri, created.id, {
+      expectedVersion: FIRST_VERSION,
+      patch: { field: CharacterPatchField.SetPortrait, value: portrait },
+    });
+
+    const cleared = await service.patch(amiri, created.id, {
+      expectedVersion: set.character.version,
+      patch: { field: CharacterPatchField.SetPortrait },
+    });
+
+    expect(set.character.document.portrait).toBe(portrait);
+    expect(cleared.character.document.portrait).toBeUndefined();
+    expect(repository.audits.slice(1)).toStrictEqual([
+      { actor: amiri, command: CharacterCommand.SetPortrait },
+      { actor: amiri, command: CharacterCommand.SetPortrait },
     ]);
   });
 
@@ -134,6 +179,7 @@ describe('CharacterService', () => {
         value: CharacterName.parse('Kyra II'),
       }),
     );
+
     const stale = service.patch(
       amiri,
       created.id,
@@ -142,6 +188,7 @@ describe('CharacterService', () => {
         value: CharacterLevel.parse(3),
       }),
     );
+
     expect(await rejection(stale)).toBeInstanceOf(VersionConflictError);
   });
 
@@ -150,6 +197,8 @@ describe('CharacterService', () => {
     const created = service.create(amiri, { name: CharacterName.parse('X'), ancestry: unknown });
     const error = await rejection(created);
     expect(error).toBeInstanceOf(ValidationError);
+    // SAFETY: the call under test rejects with a ValidationError for this patch.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as ValidationError).issues).toStrictEqual([
       { path: ['ancestry'], message: { key: 'character.validation.unknownAncestry', params: { ancestry: unknown } } },
     ]);
@@ -159,6 +208,8 @@ describe('CharacterService', () => {
     const missing = CharacterId.parse(newId());
     const error = await rejection(service.get(amiri, missing));
     expect(error).toBeInstanceOf(NotFoundError);
+    // SAFETY: toBeInstanceOf(NotFoundError) on the line above proves the type.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as NotFoundError).descriptor).toStrictEqual({ key: 'problem.notFound' });
   });
 });
@@ -182,17 +233,21 @@ describe('CharacterService ownership', () => {
     const theirs = await service.create(ezren, { name: kyra, ancestry: humanAncestryId });
     const error = await rejection(service.get(amiri, theirs.id));
     expect(error).toBeInstanceOf(NotFoundError);
+    // SAFETY: toBeInstanceOf(NotFoundError) on the line above proves the type.
+    // The rejection() helper returns the thrown value as unknown.
     expect((error as NotFoundError).descriptor).toStrictEqual({ key: 'problem.notFound' });
   });
 
   test('another user’s character cannot be patched, even with an invalid edit', async () => {
     const theirs = await service.create(ezren, { name: kyra, ancestry: humanAncestryId });
     const unknownAncestry = AncestryId.parse(newId());
+
     const edit = firstVersion({
       field: CharacterPatchField.SelectSlot,
       slot: ANCESTRY_SLOT,
       selection: ChoiceValue.parse(unknownAncestry),
     });
+
     const edited = service.patch(amiri, theirs.id, edit);
     expect(await rejection(edited)).toBeInstanceOf(NotFoundError);
     const unchanged = await service.get(ezren, theirs.id);

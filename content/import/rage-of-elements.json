@@ -3,6 +3,10 @@
     "tag": "pf2e-8.6.0",
     "sha256": "d9c4c1f6bbf9bd907ec0acbaea9b8d4e8b0d049758a8616829f07c1b4ee81342"
   },
+  "legacyPin": {
+    "tag": "5.16.1",
+    "sha256": "08d772c26e9c71e33b7c690f8f543dcb1890d8efacaa9fba771ea696b099b61d"
+  },
   "backlog": [
     {
       "type": "entry",
@@ -156,19 +160,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitAir",
-              "value": "air"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": [
@@ -236,16 +227,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:slug:fourth-gates-threshold"],
             "value": "air"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:air:resistance", "self:effect:kinetic-aura"],
-            "type": ["air", "electricity"],
-            "value": "@actor.level"
           }
         },
         {
@@ -340,19 +321,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitEarth",
-              "value": "earth"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:earth-gate"],
@@ -412,16 +380,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:slug:fourth-gates-threshold"],
             "value": "earth"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:earth:resistance", "self:effect:kinetic-aura"],
-            "type": ["earth", "poison"],
-            "value": "@actor.level"
           }
         },
         {
@@ -712,137 +670,6 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.pUkUC8HHom2DmYzz",
       "gaps": [
         {
-          "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "flag": "elementalistDedication",
-            "key": "GrantItem",
-            "predicate": [
-              {
-                "gte": ["self:level", 2]
-              }
-            ],
-            "reevaluateOnUpdate": true,
-            "uuid": "Compendium.pf2e.feats-srd.Item.Elementalist Dedication"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "elemental-focus-initial:yes",
-              {
-                "or": [
-                  {
-                    "and": ["item:slug:serrate", "elementalist:elemental-cycle", "feature:bloodline:elemental:metal"]
-                  },
-                  {
-                    "and": [
-                      "item:slug:arms-of-nature",
-                      "elementalist:elemental-cycle",
-                      "feature:bloodline:elemental:wood"
-                    ]
-                  },
-                  {
-                    "and": [
-                      "item:slug:updraft",
-                      "elementalist:inner-sea-elementalism",
-                      "feature:bloodline:elemental:air"
-                    ]
-                  },
-                  {
-                    "and": ["item:slug:crushing-ground", "feature:bloodline:elemental:earth"]
-                  },
-                  {
-                    "and": ["item:slug:wildfire", "feature:bloodline:elemental:fire"]
-                  },
-                  {
-                    "and": ["item:slug:rising-surf", "feature:bloodline:elemental:water"]
-                  }
-                ]
-              }
-            ],
-            "priority": 121,
-            "property": "other-tags",
-            "value": "blood-magic-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "remove",
-            "predicate": ["elemental-focus-initial:yes", "item:slug:elemental-toss"],
-            "priority": 121,
-            "property": "other-tags",
-            "value": "blood-magic-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "elemental-focus-initial:yes",
-              {
-                "or": [
-                  {
-                    "and": [
-                      "item:slug:repel-metal",
-                      "elementalist:elemental-cycle",
-                      "feature:bloodline:elemental:metal"
-                    ]
-                  },
-                  {
-                    "and": ["item:slug:wood-walk", "elementalist:elemental-cycle", "feature:bloodline:elemental:wood"]
-                  },
-                  {
-                    "and": [
-                      "item:slug:powerful-inhalation",
-                      "elementalist:inner-sea-elementalism",
-                      "feature:bloodline:elemental:air"
-                    ]
-                  },
-                  {
-                    "and": ["item:slug:stone-lance", "feature:bloodline:elemental:earth"]
-                  },
-                  {
-                    "and": ["item:slug:combustion", "feature:bloodline:elemental:fire"]
-                  },
-                  {
-                    "and": ["item:slug:pulverizing-cascade", "feature:bloodline:elemental:water"]
-                  }
-                ]
-              }
-            ],
-            "priority": 121,
-            "property": "other-tags",
-            "value": "blood-magic-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "remove",
-            "predicate": ["elemental-focus-advanced:yes", "item:slug:elemental-motion"],
-            "priority": 121,
-            "property": "other-tags",
-            "value": "blood-magic-spell"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "subfeatures.suppressedFeatures",
@@ -856,19 +683,6 @@
       "slug": "class-feature:fire-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.PfeDtJBJdUun0THS",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitFire",
-              "value": "fire"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1160,71 +974,6 @@
             "key": "ChoiceSet",
             "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.ExpandElement"
           }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.SpecificRule.Kineticist.KineticGate.Junction.Aura",
-                "predicate": [
-                  {
-                    "not": "junction:{item|flags.system.rulesSelections.element}:aura"
-                  }
-                ],
-                "value": "aura"
-              },
-              {
-                "label": "PF2E.SpecificRule.Kineticist.KineticGate.Junction.CriticalBlast",
-                "predicate": [
-                  {
-                    "not": "junction:{item|flags.system.rulesSelections.element}:critical"
-                  }
-                ],
-                "value": "critical"
-              },
-              {
-                "label": "PF2E.SpecificRule.Kineticist.KineticGate.Junction.ElementalResistance",
-                "predicate": [
-                  {
-                    "not": "junction:{item|flags.system.rulesSelections.element}:resistance"
-                  }
-                ],
-                "value": "resistance"
-              },
-              {
-                "label": "PF2E.SpecificRule.Kineticist.KineticGate.Junction.Impulse",
-                "predicate": [
-                  {
-                    "not": "junction:{item|flags.system.rulesSelections.element}:impulse"
-                  }
-                ],
-                "value": "impulse"
-              },
-              {
-                "label": "PF2E.SpecificRule.Kineticist.KineticGate.Junction.Skill",
-                "predicate": [
-                  {
-                    "not": "junction:{item|flags.system.rulesSelections.element}:skill"
-                  }
-                ],
-                "value": "skill"
-              }
-            ],
-            "flag": "junction",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Kineticist.KineticGate.Prompt.Junction"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "option": "junction:{item|flags.system.rulesSelections.element}:{item|flags.system.rulesSelections.junction}",
-            "priority": 39
-          }
         }
       ]
     },
@@ -1350,25 +1099,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "class-feature:impulses",
-      "foundry": "Compendium.pf2e.classfeatures.Item.xhCYkt3acfFd0hr2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "SpecialStatistic",
-          "raw": {
-            "extends": "kineticist",
-            "key": "SpecialStatistic",
-            "label": "PF2E.TraitImpulse",
-            "slug": "impulse",
-            "type": "attack-roll"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "class-feature:kinetic-aura",
       "foundry": "Compendium.pf2e.classfeatures.Item.f0BF2210l9k66cso",
       "gaps": [
@@ -1403,17 +1133,6 @@
           "raw": {
             "key": "ActiveEffectLike",
             "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 19,
-            "value": []
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
             "path": "flags.system.kineticist.gate",
             "priority": 49,
             "value": {
@@ -1434,19 +1153,6 @@
       "slug": "class-feature:metal-gate",
       "foundry": "Compendium.pf2e.classfeatures.Item.21JjdNW0RQ2LfaH3",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitMetal",
-              "value": "metal"
-            }
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -1511,16 +1217,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "metal"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:metal:resistance", "self:effect:kinetic-aura"],
-            "type": ["electricity", "metal"],
-            "value": "@actor.level"
           }
         },
         {
@@ -1868,19 +1564,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWater",
-              "value": "water"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:water-gate"],
@@ -1940,16 +1623,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "water"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:water:resistance", "self:effect:kinetic-aura"],
-            "type": ["fire", "water"],
-            "value": "@actor.level"
           }
         },
         {
@@ -2055,19 +1728,6 @@
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
-            "mode": "add",
-            "path": "flags.system.kineticist.elements",
-            "value": {
-              "label": "PF2E.TraitWood",
-              "value": "wood"
-            }
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.kineticist.gate.one",
             "predicate": ["kinetic-gate:first-element:wood-gate"],
@@ -2127,16 +1787,6 @@
             "path": "flags.system.kineticist.gate.six",
             "predicate": ["parent:granter:fourth-gates-threshold"],
             "value": "wood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["junction:wood:resistance", "self:effect:kinetic-aura"],
-            "type": ["poison", "wood"],
-            "value": "@actor.level"
           }
         },
         {
@@ -2225,12 +1875,6 @@
       "slug": "class:kineticist",
       "foundry": "Compendium.pf2e.classes.Item.RggQN3bX5SEcsffR",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "items",
-          "raw": "Compendium.pf2e.classfeatures.Item.Weapon Specialization"
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -2376,19 +2020,1766 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "creature:anemos",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.hGPjJjjqBc42VrFs",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by earthbane)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": [],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:asp-of-grief",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.IPKzI7XwILuDc21S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status vs. emotion"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "magnetic vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:austral-the-south-wind",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.7U27iYyyGK8iGYzR",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by earthbane)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": [],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:avalanche-legion",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.PameP0qGSvNrhGeH",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "16 squares Thresholds 160 (3 segments), 80 (2 segments)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide, troop movement"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:blustering-gale",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.6VCNPJ3xPw4Js52V",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "(16 squares); Thresholds 100 (3 segments), 50 (2 segments)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:boiling-spring",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.EHowgLz8ohFGTGvG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "steam vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:boreal-the-north-wind",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.8cJlApaLdgZCxfWq",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by earthbane)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": [],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:brass-bastion",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.411wAxSMPPAImVz5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "spells"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:brochmaw",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.3ItvROg0JbYKUGRu",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Hot Oil.damage",
+          "raw": {
+            "damage": "1d8",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:capritellix",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.RFxLankyC74BEY03",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "plus one language for each of their mouths; telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FlatModifier",
+          "raw": {
+            "key": "FlatModifier",
+            "predicate": ["shift-mood"],
+            "selector": "{item|flags.system.rulesSelections.shiftMood}",
+            "type": "status",
+            "value": 4
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.AdjustStrike",
+          "raw": {
+            "definition": ["item:slug:metal-hand"],
+            "key": "AdjustStrike",
+            "mode": "add",
+            "predicate": ["plentiful-metals"],
+            "property": "materials",
+            "value": "{item|flags.system.rulesSelections.plentifulMetals}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:carved-beast",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.P3UcyuiqqYPzAwwF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(24 while Dug In)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "predicate": [
+              {
+                "not": "dig-in"
+              },
+              {
+                "or": ["inflicts:prone", "action:trip"]
+              }
+            ],
+            "selector": "saving-throw",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["failure"],
+            "predicate": [
+              {
+                "not": "dig-in"
+              },
+              "action:trip"
+            ],
+            "selector": "athletics",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:comozant-wyrd",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.7qRWMhYwrTHv58VG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:crystal-strider",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.5nf90vfzOVFbGEZZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "precise steps"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:elder-outcrop",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.GdXjhFu8Afg24fM9",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "effect",
+            "key": "ItemAlteration",
+            "mode": "downgrade",
+            "predicate": ["item:slug:slowed"],
+            "property": "badge-max",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:elemental-thicket",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.lQcfACi4RQrjIl5S",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by fire)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:eural-the-east-wind",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.dLFxm5kZBRzvqf1f",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by earthbane)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": [],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:faydhaan-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.E7OZ0cdycOi5Cuu1",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "detect magic, (+25 to Sense Motive)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "+2 Striking Jambiya"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:ferrous-butterfly",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Ub0UIqBOjouOePe8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Wing.damage",
+          "raw": {
+            "damage": "1",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:gennayn",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Gqz1qtpdgAl13pCE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "option": "attuned-element",
+            "selection": "air",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitAir",
+                "value": "air"
+              },
+              {
+                "label": "PF2E.TraitEarth",
+                "value": "earth"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitMetal",
+                "value": "metal"
+              },
+              {
+                "label": "PF2E.TraitWater",
+                "value": "water"
+              },
+              {
+                "label": "PF2E.TraitWood",
+                "value": "wood"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "predicate": ["attuned-element:earth"],
+            "type": "earth",
+            "value": 5
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "predicate": ["attuned-element:water"],
+            "type": "water",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:harvest-regiment",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.YKEPPmyqTvVSApo8",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "Thresholds: 90, 45"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "option": "raise-shells",
+            "selector": "ac",
+            "toggleable": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:ifrit-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.XL7B63sTgdDJPbVQ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "water"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:jaathoom-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.O3Rjdf00nJOHF4PE",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language; cloud of visions"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "+1 Striking Jambiya"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:jabali-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.1cpG2DuXPXq3DMBx",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:jann-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.RObxZM2z4P6ZW3hN",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "key": "RollOption",
+            "option": "all-made-one",
+            "selection": "air",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitAir",
+                "value": "air"
+              },
+              {
+                "label": "PF2E.TraitEarth",
+                "value": "earth"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitMetal",
+                "value": "metal"
+              },
+              {
+                "label": "PF2E.TraitWater",
+                "value": "water"
+              },
+              {
+                "label": "PF2E.TraitWood",
+                "value": "wood"
+              }
+            ],
+            "toggleable": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "air"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "earth"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "metal"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "water"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.resistances.type",
+          "raw": "wood"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:kinzaruk",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.OX25euLqeBR07Ul7",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "(can't ascend more than 5 feet off the ground)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:kizidhar",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.QkD7kUl6KvUvPAYA",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(24 with shield raised)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "parting the trees"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "speak with plants, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:kizidhar-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.eMbeqzGyypNU1wTS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "(32 with shield raised)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "parting with trees"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "speak with plants, truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:lava-otter",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.D1WlR977uIedFwAr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "Swim in lava only"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:lithic-locus",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.kzczIOOaDfPlFc03",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "plus one ancient language"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:living-grove",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.WrGYN6jtEfv7k1pV",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.ac.details",
+          "raw": "21 without defensive camouflage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "understands but can't speak"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:living-lodestone",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.CKRqlCHgvZp9YL5s",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "hover"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:living-magma",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.TPi6QRmfyM9BWSof",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "Swim in lava only"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Magma Fist.damage",
+          "raw": {
+            "damage": "2d4",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:metal-scamp",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.5Seti8VsPjgd8f6i",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "fast healing 2 (while touching metal)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "details": "PF2E.NPCAbility.Scamp.FastHealing.MetalLabel",
+            "key": "FastHealing",
+            "predicate": ["fast-healing"],
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:metal-wisp",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Vtx0UBhy5aUu3UMO",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "rust vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Tendril.damage",
+          "raw": {
+            "damage": "1",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalFailure", "success"],
+            "predicate": ["action:aid"],
+            "selector": "all",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:moss-sloth",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.d8801ruMQkpXLcWk",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 5 (deactivated by fire)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "hold fast"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:munsahir-gatecrasher",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.h6oWKFSqpXHnOg5h",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Flame Jet.damage",
+          "raw": {
+            "damage": "1d6",
+            "damageType": "fire",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess", "success"],
+            "predicate": [
+              {
+                "or": ["action:grapple", "action:shove"]
+              }
+            ],
+            "selector": "athletics",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Gatecrasher Armor"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:munsahir-trooper",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Vv9ffFM1qiTdIEsy",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess", "success"],
+            "predicate": [
+              {
+                "or": ["action:grapple", "action:shove"]
+              }
+            ],
+            "selector": "athletics",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:nanoshard-swarm",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.nhIxIC4O6XGUZ8Ng",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Strike",
+          "raw": {
+            "attackModifier": 19,
+            "damage": {
+              "base": {
+                "damageType": "bludgeoning",
+                "dice": 4,
+                "die": "d8",
+                "modifier": 9
+              }
+            },
+            "key": "Strike",
+            "label": "Limb",
+            "predicate": ["form:battle"],
+            "traits": ["reach-20"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "label": "Form",
+            "option": "form",
+            "selection": "swarm",
+            "suboptions": [
+              {
+                "label": "Swarm Form",
+                "value": "swarm"
+              },
+              {
+                "label": "Barrier Form",
+                "value": "barrier"
+              },
+              {
+                "label": "Battle Form",
+                "value": "battle"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:nightwood-guardian",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.IBfXxdi8ja4095km",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "flesh of wood"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "flags.system.rageTempHP",
+            "value": 15
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Elemental Wooden Shield"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:nursery-crawler",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.bzMyAFhSQ1mfTNx9",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:olobigonde",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.xorqWffvwJFUFuON",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.EphemeralEffect",
+          "raw": {
+            "key": "EphemeralEffect",
+            "predicate": ["ambush"],
+            "selectors": ["strike-attack-roll", "strike-damage"],
+            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:ore-louse",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.rmno91OxFdAJX5ap",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "water stride"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "metal scent 30 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:oregorger",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.AahAJjsv74rPfAG5",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "rust vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:painted-stag",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.ikcWmhEdL5G0s9T4",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 10 (deactivated by fire)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:pelegox-cube",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.E3n4MNWQNPR2o3bG",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "140 (3 segments), 70 (2 segments)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "metalsense (imprecise) 60 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 30 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:picture-in-clouds",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.YWFBlSODRkWD60Je",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:pine-pangolin",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.6teMPgUKnYc1YIIx",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:quickiron-plasm",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.d0InnF6QVgDIG4j3",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "magic scent"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:rakkatak",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.m2WdV4XJ3r70mnJX",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:rust-scarab",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.ytvGscCgKbOCn0dB",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "rust vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:saltborn-stalkers",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.7Y3DAOMaLzqmRqUh",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "troop defenses"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:snapdrake",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.NhmmvWicMmhXuKJo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "greater forest passage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "can't speak any language"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:solar-crow",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Kv6zyQC3JCEWWwvf",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "smoke vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:sootsoldiers",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.uEabVqGzN4TprwHw",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "(16 squares); Thresholds 110 (3 segments), 55 (2 segments);"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "smoke vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:sootsoldiers-the-radiant-host",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.zBUFjuz3dR8bacee",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "(16 squares); Thresholds 110 (3 segments), 55 (2 segments);"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "troop movement"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "smoke vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:talos-gadgeteer",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.g36FR0xlbMSvWqdS",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "ablative armor plating"
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "items",
+          "raw": "Artisan's Tools"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:tantriog",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.JR7VT7ObQRaBtUlk",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "all-around vision"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:twins-of-rowan",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.TlM6ePIW2yHNOMJv",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "all",
+                "events": ["enter"],
+                "predicate": [
+                  "target:trait:elemental",
+                  {
+                    "or": ["target:trait:plant", "target:trait:wood"]
+                  }
+                ],
+                "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Beacon of the Rowan Guard"
+              }
+            ],
+            "key": "Aura",
+            "predicate": ["beacon-of-the-rowan-guard-active"],
+            "radius": 40,
+            "slug": "beacon-of-the-rowan-guard",
+            "traits": ["plant", "primal", "wood"]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:vault-builder",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.g9hnlCy2R4uspfAI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.allSaves",
+          "raw": "+1 status to all saves vs. spells (+4 status vs. earth)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 300 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:vault-keeper",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.m6lUcyekHwJxTLzo",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 300 feet"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:veldenar",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.RZ83RzvCJJHHooyk",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "all-around vision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ActiveEffectLike",
+          "raw": {
+            "key": "ActiveEffectLike",
+            "mode": "override",
+            "path": "system.attributes.flanking.flankable",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:whipping-willow",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.oT99a9W6HcU0WsU2",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "selector": "saving-throw",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "owner"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:wood-scamp",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.EjgbrWiEp37eIifZ",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 5 (deactivated by fire)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FlatModifier",
+          "raw": {
+            "damageCategory": "persistent",
+            "damageType": "bleed",
+            "key": "FlatModifier",
+            "selector": "claw-damage",
+            "value": 1
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Verdant Sprout"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:wood-wisp",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.LVLf8bfqqLkM56tj",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalFailure", "success"],
+            "predicate": ["action:aid"],
+            "selector": "all",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "axe-vulnerability"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:zephyr-the-west-wind",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.6CYo7vuxoroSqKzr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.hp.details",
+          "raw": "regeneration 15 (deactivated by earthbane)"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "swiftness"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": [],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 15
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:zuhra",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.Mw0sQmrSf9hao5mF",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Hand Blade.damage",
+          "raw": {
+            "damage": "1d4",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Interplanar Teleport (At Will) (To Astral Plane, Elemental Planes, or Universe only)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "creature:zuhra-shuyookh",
+      "foundry": "Compendium.pf2e.rage-of-elements-bestiary.Actor.a2kTygtqIuMCSLIr",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "strikes.Hand Blade.damage",
+          "raw": {
+            "damage": "4d4",
+            "damageType": "bleed",
+            "category": "persistent"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "spellcasting.spells",
+          "raw": "Interplanar Teleport (At Will) (To Astral Plane, Elemental Planes, or Universe only)"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "effect:effect-alloy-flesh-and-steel",
       "foundry": "Compendium.pf2e.feat-effects.Item.JzVfTeHDopKAA5P0",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "exceptions": ["adamantine"],
-            "key": "Resistance",
-            "type": "physical",
-            "value": "ternary(gte(@item.origin.level,16),15,10)"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -2423,60 +3814,6 @@
           "type": "text",
           "reason": "runtime-placeholder",
           "key": "PF2E.IWR.Custom.ImpulseFireFrom"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-aura-junction-wood",
-      "foundry": "Compendium.pf2e.feat-effects.Item.su5qLXoweaHxt6ZP",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "TempHP",
-          "raw": {
-            "events": {
-              "onCreate": false,
-              "onTurnStart": true
-            },
-            "key": "TempHP",
-            "value": "ternary(gte(@item.level,15), 3, ternary(gte(@item.level,10), 2, 1))"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-conductive-sphere",
-      "foundry": "Compendium.pf2e.feat-effects.Item.sl3umfGcLROU3U5U",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "electricity",
-            "value": "@item.origin.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-elementalist-dedication",
-      "foundry": "Compendium.pf2e.feat-effects.Item.O8qithYQCv3e7DUQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.element}",
-            "value": "max(1,floor(@actor.level/2))"
-          }
         }
       ]
     },
@@ -2707,117 +4044,9 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "effect:effect-fresh-produce",
-      "foundry": "Compendium.pf2e.feat-effects.Item.2GWZgsvMJF9DN0DO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "void",
-            "value": "2 * (1+floor((@item.origin.level -1)/2))"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-furnace-form",
-      "foundry": "Compendium.pf2e.feat-effects.Item.Tw9MjeQHL3qFY1PO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": ["cold", "water"],
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "effect:effect-janns-prism-janns-light",
       "foundry": "Compendium.pf2e.equipment-effects.Item.uJyFG2gxW29bXNfu",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitAcid",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:acid"
-                  }
-                ],
-                "value": "acid"
-              },
-              {
-                "label": "PF2E.TraitElectricity",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:electricity"
-                  }
-                ],
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:fire"
-                  }
-                ],
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitForce",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:force"
-                  }
-                ],
-                "value": "force"
-              },
-              {
-                "label": "PF2E.TraitMental",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:mental"
-                  }
-                ],
-                "value": "mental"
-              },
-              {
-                "label": "PF2E.TraitPoison",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:poison"
-                  }
-                ],
-                "value": "poison"
-              },
-              {
-                "label": "PF2E.TraitSonic",
-                "predicate": [
-                  {
-                    "not": "janns-light-one:sonic"
-                  }
-                ],
-                "value": "sonic"
-              }
-            ],
-            "flag": "jannsLightTwo",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Resistance"
-          }
-        },
         {
           "type": "rule",
           "key": "Resistance",
@@ -2825,33 +4054,6 @@
             "key": "Resistance",
             "type": "{item|flags.system.rulesSelections.jannsLightOne}",
             "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.jannsLightTwo}",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-kindle-inner-flames",
-      "foundry": "Compendium.pf2e.feat-effects.Item.bWvOkRT3alzllsiG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "FlatModifier",
-          "raw": {
-            "key": "FlatModifier",
-            "selector": ["reflex", "acrobatics"],
-            "type": "status",
-            "value": "ternary(gte(@item.origin.level,12), 2, 1)"
           }
         }
       ]
@@ -2940,201 +4142,9 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "effect:effect-oceans-balm",
-      "foundry": "Compendium.pf2e.feat-effects.Item.uG1EljvrnC9HGwUh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "fire",
-            "value": "floor((max(1,@item.origin.level)-1)/2)+2"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-orchards-endurance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.FHBYfq3w7ddLvzrK",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["bludgeoning", "piercing"],
-            "value": "ternary(gte(@item.origin.level,18),7,5)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-spike-skin",
-      "foundry": "Compendium.pf2e.feat-effects.Item.pFEk5cwegWqXvX4D",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "exceptions": ["adamantine"],
-            "key": "Resistance",
-            "type": "physical",
-            "value": "max(4,(floor(@item.origin.level/2)*2)-4)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "effect:effect-spiny-lodestone-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.bHBehLniirjNAnVh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "spiny-lodestone"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone"],
-            "type": "nonlethal",
-            "value": 2
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-greater"],
-            "type": "nonlethal",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "predicate": ["spiny-lodestone:spiny-lodestone-major"],
-            "type": "nonlethal",
-            "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "effect:effect-spiny-lodestone-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.m6z7OrJgF4XQFNpa",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:spiny-lodestone-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Spiny Lodestone (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "spiny-lodestone"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -3253,171 +4263,9 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "effect:effect-thorn-triad-armor",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.JaPNzmgD7p7hHH8o",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "priority": 50,
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "thorn-triad"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitCantrip",
-                "predicate": ["thorn-triad:thorn-triad"],
-                "value": 2
-              },
-              {
-                "label": "PF2E.SpecificRule.Label.NonCantrip",
-                "predicate": ["thorn-triad:thorn-triad"],
-                "value": 4
-              },
-              {
-                "label": "PF2E.TraitCantrip",
-                "predicate": ["thorn-triad:thorn-triad-greater"],
-                "value": 4
-              },
-              {
-                "label": "PF2E.SpecificRule.Label.NonCantrip",
-                "predicate": ["thorn-triad:thorn-triad-greater"],
-                "value": 8
-              },
-              {
-                "label": "PF2E.TraitCantrip",
-                "predicate": ["thorn-triad:thorn-triad-major"],
-                "value": 6
-              },
-              {
-                "label": "PF2E.SpecificRule.Label.NonCantrip",
-                "predicate": ["thorn-triad:thorn-triad-major"],
-                "value": 12
-              }
-            ],
-            "flag": "spellCategory",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.CantripOrNonCantrip"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": ["bludgeoning", "piercing"],
-            "value": "{item|flags.system.rulesSelections.spellCategory}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "effect:effect-thorn-triad-weapon",
       "foundry": "Compendium.pf2e.equipment-effects.Item.FTj94xTqZbaCs4jT",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad-greater",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad (Greater)"
-              },
-              {
-                "predicate": [
-                  {
-                    "or": [
-                      "parent:origin:item:slug:thorn-triad-major",
-                      {
-                        "not": "parent:origin:item"
-                      }
-                    ]
-                  }
-                ],
-                "value": "Compendium.pf2e.equipment-srd.Item.Thorn Triad (Major)"
-              }
-            ],
-            "key": "ChoiceSet",
-            "priority": 50,
-            "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
-            "rollOption": "thorn-triad"
-          }
-        },
         {
           "type": "rule",
           "key": "ChoiceSet",
@@ -4498,18 +5346,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "equipment:thorn-triad-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.XIQmnhUfmhojIZT7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "equipment:veiled-figurehead",
       "foundry": "Compendium.pf2e.equipment-srd.Item.Jn0PNvEONsnhYFO9",
       "gaps": [
@@ -5003,45 +5839,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "feat:gildedsoul",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VeTrBvxupaS4uo1B",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.Skill.Diplomacy",
-                "value": "system.skills.diplomacy.rank"
-              },
-              {
-                "label": "PF2E.Skill.Society",
-                "value": "system.skills.society.rank"
-              }
-            ],
-            "flag": "gildedsoul",
-            "key": "ChoiceSet",
-            "priority": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "upgrade",
-            "path": "{item|flags.system.rulesSelections.gildedsoul}",
-            "priority": 2,
-            "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "feat:growth-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.hRRxmIhRvg59RMqO",
       "gaps": [
@@ -5236,17 +6033,6 @@
           "raw": {
             "key": "ActiveEffectLike",
             "mode": "override",
-            "path": "flags.system.kineticist.elements",
-            "priority": 10,
-            "value": []
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ActiveEffectLike",
-          "raw": {
-            "key": "ActiveEffectLike",
-            "mode": "override",
             "path": "flags.system.kineticist.gate",
             "priority": 10,
             "value": {
@@ -5273,23 +6059,6 @@
       "slug": "feat:kizidhar-magic",
       "foundry": "Compendium.pf2e.feats-srd.Item.j7BhuP2ccnwpbQhw",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:enangling-flora", "item:slug:one-with-plants"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -5385,29 +6154,6 @@
       "slug": "feat:natural-magnetism",
       "foundry": "Compendium.pf2e.feats-srd.Item.S6ilPkeroXoGgZXm",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": [
-                  "item:slug:magnetic-attraction",
-                  "item:slug:magnetic-repulsion",
-                  {
-                    "and": ["feat:gildedsoul", "item:slug:enthrall"]
-                  }
-                ]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -5754,18 +6500,6 @@
             "mode": "add",
             "predicate": ["item:slug:tangle-vine", "spellcasting:innate"],
             "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:tangle-vine", "spellcasting:innate"],
-            "property": "other-tags",
             "value": "ancestral-spell:ardande"
           }
         }
@@ -5802,18 +6536,6 @@
             "mode": "add",
             "predicate": ["item:slug:summon-elemental", "spellcasting:innate"],
             "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-elemental", "spellcasting:innate"],
-            "property": "other-tags",
             "value": "ancestral-spell:talos"
           }
         }
@@ -5825,18 +6547,6 @@
       "slug": "feat:summon-wood-elemental",
       "foundry": "Compendium.pf2e.feats-srd.Item.Mjt89h8hvZS4nl0P",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:summon-elemental", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -6282,18 +6992,6 @@
             "mode": "add",
             "predicate": ["item:slug:mantle-of-the-unwavering-heart", "spellcasting:innate"],
             "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:mantle-of-the-unwavering-heart", "spellcasting:innate"],
-            "property": "other-tags",
             "value": "ancestral-spell:ardande"
           }
         }
@@ -6566,138 +7264,6 @@
           "enricher": "[[/act]]"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "spell:elemental-annihilation-wave",
-      "foundry": "Compendium.pf2e.spells-srd.Item.NyxQAazFBdBAqZGX",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "time.value",
-          "raw": "2 to 2 rounds"
-        }
-      ],
-      "document": {
-        "_id": "NyxQAazFBdBAqZGX",
-        "name": "Elemental Annihilation Wave",
-        "type": "spell",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Rage of Elements",
-            "license": "OGL",
-            "remaster": true
-          },
-          "level": {
-            "value": 3
-          },
-          "traits": {
-            "value": ["air", "concentrate", "earth", "fire", "manipulate", "water"],
-            "rarity": "common",
-            "traditions": ["arcane", "primal"]
-          },
-          "description": {
-            "value": "<p>You draw elemental power from your surroundings, and combining it with your own magical energy, unleash a wave of utter destruction and swirling colors that deals 1d6 fire damage and 3d6 bludgeoning damage with a basic Reflex save. You can replace the air trait with the metal and wood traits when you cast the spell. The number of actions you spend when Casting this Spell determines the area and other parameters.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(somatic, verbal)</strong> The spell is a 30-foot cone.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(material, somatic, verbal)</strong> The spell is a 30-foot cone. On a failed saving throw, creatures are pushed 5 feet away from you, and on a critical failure they are pushed 10 feet away and are knocked prone.</p>\n<p><strong>Two Rounds</strong> If you spend 3 actions Casting the Spell, you can avoid finishing the spell and spend another 3 actions on your next turn to empower the spell even further. If you do, the spell is as 3 actions, but the area is a @Template[cone|distance:60], and for 1 round, the elements linger in the cone, racing off into the distance and making approaching you difficult, with the effects of @UUID[Compendium.pf2e.spells-srd.Item.Gust of Wind].</p><hr /><p><strong>Heightened (+2)</strong> The damage increases by 3d6 bludgeoning and 1d6 fire, and the distance that enemies are pushed back if you spent 3 actions or 2 rounds increases by 5 feet on a failed save and 10 feet on a critical failure.</p>"
-          },
-          "rules": [],
-          "area": {
-            "type": "cone",
-            "value": 30
-          },
-          "cost": {
-            "value": ""
-          },
-          "counteraction": false,
-          "damage": {
-            "0": {
-              "applyMod": false,
-              "category": null,
-              "formula": "1d6",
-              "kinds": ["damage"],
-              "type": "fire"
-            },
-            "1": {
-              "applyMod": false,
-              "category": null,
-              "formula": "3d6",
-              "kinds": ["damage"],
-              "type": "bludgeoning"
-            }
-          },
-          "defense": {
-            "save": {
-              "basic": true,
-              "statistic": "reflex"
-            }
-          },
-          "duration": {
-            "sustained": false,
-            "value": ""
-          },
-          "heightening": {
-            "area": 0,
-            "damage": {
-              "0": "1d6",
-              "1": "1d6"
-            },
-            "interval": 2,
-            "type": "interval"
-          },
-          "overlays": {
-            "m962exgm87kqsyrm": {
-              "_id": "m962exgm87kqsyrm",
-              "overlayType": "override",
-              "sort": 2,
-              "system": {
-                "time": {
-                  "value": "3"
-                }
-              }
-            },
-            "px0sdwr4arjpycne": {
-              "_id": "px0sdwr4arjpycne",
-              "overlayType": "override",
-              "sort": 1,
-              "system": {
-                "time": {
-                  "value": "2"
-                }
-              }
-            },
-            "yamv3l9tw0na3g2h": {
-              "_id": "yamv3l9tw0na3g2h",
-              "name": "Elemental Annihilation Wave (2 Rounds)",
-              "overlayType": "override",
-              "sort": 3,
-              "system": {
-                "area": {
-                  "value": "60"
-                },
-                "time": {
-                  "value": "2 rounds"
-                }
-              }
-            }
-          },
-          "range": {
-            "value": ""
-          },
-          "requirements": "",
-          "target": {
-            "value": ""
-          },
-          "time": {
-            "value": "2 to 2 rounds"
-          }
-        },
-        "folder": "4fJHnYFqH0VjZXPv"
-      }
     },
     {
       "type": "entry",
@@ -7007,54 +7573,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 piece of unprocessed wood, reeds, or plant fiber of 1 Bulk or less"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "weapon:atmospheric-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.CPZC4rAHGkQqPLJ9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "weapon:atmospheric-staff-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.SKKVjloic8hQbYo7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "weapon:atmospheric-staff-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.HarOsJI1p5oHt2Vd",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "weapon:atmospheric-staff-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.YMz8ZKeOmSU9VuKp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
         }
       ]
     },

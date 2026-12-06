@@ -9,7 +9,7 @@ import type { CharacterDocument } from './character-document';
 import { ANCESTRY_SLOT, CHARACTER_ROOT_SLOTS, HERITAGE_SLOT } from './character-slots';
 import { ClearedPick, unfitPicks } from './dependent-picks';
 import type { SlotContent } from './slot-offer';
-import { BOOST_FIXTURES, NO_FEATS, NO_LANGUAGES, NO_SKILLS, NO_SPELLS, CharacterBuilder } from './testing';
+import { BOOST_FIXTURES, CharacterBuilder, NO_FEATS, NO_LANGUAGES, NO_SKILLS, NO_SPELLS } from './testing';
 
 function named(base: GrantEntry, kind: ContentKind, name: string): GrantEntry {
   return { ...base, kind, name: ContentText.parse(name) };
@@ -24,6 +24,7 @@ const content: SlotContent = {
   lookup: lookupOf([elf, human, whisperElf, changeling]),
   namespaces: CORE_NAMESPACES,
   rootSlots: CHARACTER_ROOT_SLOTS,
+  variantRoots: [],
   boosts: BOOST_FIXTURES,
   skills: NO_SKILLS,
   languages: NO_LANGUAGES,
@@ -33,11 +34,13 @@ const content: SlotContent = {
 
 function document(ancestry: string, heritage: string): CharacterDocument {
   const builder = new CharacterBuilder().withAncestry(AncestryId.parse(idOf(ancestry)));
+
   return builder.picking(HERITAGE_SLOT, idOf(heritage)).build().document;
 }
 
 function withoutAncestry(before: CharacterDocument): CharacterDocument {
   const choices = Object.fromEntries(Object.entries(before.build.choices).filter(([key]) => key !== ANCESTRY_SLOT));
+
   return { ...before, build: { ...before.build, choices } };
 }
 

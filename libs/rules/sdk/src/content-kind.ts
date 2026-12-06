@@ -14,12 +14,14 @@ export const ContentKind = {
   Background: 'background',
   Class: 'class',
   ClassFeature: 'class-feature',
+  CompanionSpecies: 'companion-species',
   Condition: 'condition',
   Consumable: 'consumable',
   Creature: 'creature',
   DamageType: 'damage-type',
   Deity: 'deity',
   Effect: 'effect',
+  Environment: 'environment',
   Equipment: 'equipment',
   Feat: 'feat',
   Heritage: 'heritage',
@@ -37,5 +39,7 @@ export const ContentKind = {
   VariantRule: 'variant-rule',
   Weapon: 'weapon',
 } as const;
+
 export type ContentKind = ValueOf<typeof ContentKind>;
+
 export const ContentKindSchema = z.enum(ContentKind);

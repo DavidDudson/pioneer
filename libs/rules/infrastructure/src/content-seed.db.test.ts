@@ -2,15 +2,15 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { ContentEntry, contentPackId, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { fixedClock, FIRST_VERSION, newId, nextVersion } from '@pioneer/shared/kernel';
+import { FIRST_VERSION, fixedClock, newId, nextVersion } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import { auditLog } from '@pioneer/shared/server';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';
-import { and, asc, eq, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 
 import { contentHash } from './content-hash';
-import { SeedOutcome, seedContentPacks } from './content-seed';
+import { seedContentPacks, SeedOutcome } from './content-seed';
 import { contentEntries, contentPacks } from './content.table';
 import { COMMON, DRACONIC, ELVEN, languagePack, loader } from './testing/language-packs';
 
@@ -21,8 +21,10 @@ import { COMMON, DRACONIC, ELVEN, languagePack, loader } from './testing/languag
 const adminUrl = testDatabaseUrl();
 const firstSeed = fixedClock('2026-10-10T10:00:00Z');
 const laterSeed = fixedClock('2026-10-11T10:00:00Z');
+
 /** The audit command a seed stamps. */
 const SEED_COMMAND = 'content-seed';
+
 /** More entries than one insert batch holds (1000), so the seed writes several. */
 const LARGE_PACK = 2500;
 const KEPT = 1200;
@@ -39,6 +41,7 @@ async function causeOf(promise: Promise<unknown>): Promise<string> {
   } catch (error) {
     return error instanceof Error ? messageOf(error) : String(error);
   }
+
   throw new Error('expected a failure');
 }
 
@@ -58,6 +61,7 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
 
   async function seed(contents: PackContents, clock: Clock = firstSeed): Promise<SeedOutcome | undefined> {
     const [result] = await seedContentPacks(database.db, [loader(contents)], clock);
+
     return result?.outcome;
   }
 
@@ -66,15 +70,14 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
       .select()
       .from(contentPacks)
       .where(eq(contentPacks.id, contentPackId(contents.file.id)));
+
     return row;
   }
 
-  async function storedEntries(contents: PackContents): Promise<(typeof contentEntries.$inferSelect)[]> {
-    return database.db
-      .select()
-      .from(contentEntries)
-      .where(eq(contentEntries.packId, contentPackId(contents.file.id)))
-      .orderBy(asc(contentEntries.slug));
+  async function storedEntries(contents: PackContents): Promise<Array<typeof contentEntries.$inferSelect>> {
+    const live = and(eq(contentEntries.packId, contentPackId(contents.file.id)), isNull(contentEntries.archivedAt));
+
+    return database.db.select().from(contentEntries).where(live).orderBy(asc(contentEntries.slug));
   }
 
   test('a first seed writes the pack row and one row per entry, the whole entry in data', async () => {
@@ -101,10 +104,12 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
     expect(rows.map(({ slug, name, kind, rarity, traits }) => ({ slug, name, kind, rarity, traits }))).toStrictEqual(
       pack.entries.map(({ slug, name, kind, rarity, traits }) => ({ slug, name, kind, rarity, traits: [...traits] })),
     );
+
     // Languages have no level.
     for (const { level } of rows) {
       expect(level).toBeNull();
     }
+
     expect(rows.map((stored) => ContentEntry.parse(stored.data))).toStrictEqual([...pack.entries]);
   });
 
@@ -139,15 +144,22 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
     ]);
   });
 
-  test('an entry removed from the pack is deleted', async () => {
+  test('an entry removed from the pack is archived, not deleted', async () => {
     await seed(languagePack('removed', [COMMON, DRACONIC, ELVEN]));
     const trimmed = languagePack('removed', [COMMON, ELVEN]);
 
     const [result] = await seedContentPacks(database.db, [loader(trimmed)], laterSeed);
 
-    expect(result?.removed).toBe(1);
+    expect(result?.archived).toBe(1);
+
     const rows = await storedEntries(trimmed);
     expect(rows.map(({ slug }) => slug)).toStrictEqual(trimmed.entries.map(({ slug }) => slug));
+
+    const archivedRows = await database.db.execute(
+      sql`select slug from content_entries where archived_at is not null and slug = 'language:draconic'`,
+    );
+
+    expect(archivedRows).toHaveLength(1);
   });
 
   test('a pack that fails part way leaves its previous rows as they were', async () => {
@@ -176,6 +188,7 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
 
   test('a pack that fails to load stops the seed before any pack is written', async () => {
     const fine = languagePack('loaded-first', [COMMON]);
+
     const broken: PackContentsLoader = {
       id: PackId.parse('broken'),
       load: async () => {
@@ -198,7 +211,7 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
 
     const [result] = await seedContentPacks(database.db, [loader(trimmed)], laterSeed);
 
-    expect(result?.removed).toBe(LARGE_PACK - KEPT);
+    expect(result?.archived).toBe(LARGE_PACK - KEPT);
     const rows = await storedEntries(trimmed);
     expect(rows).toHaveLength(KEPT);
   });
@@ -226,11 +239,14 @@ describe.skipIf(adminUrl === undefined)('seedContentPacks (postgres)', () => {
     await seed(pack);
 
     const packRow = and(eq(auditLog.tableName, 'content_packs'), eq(auditLog.rowId, contentPackId(pack.file.id)));
+
     const audited = await database.db
       .select({ command: auditLog.command, actorId: auditLog.actorId })
       .from(auditLog)
       .where(packRow);
+
     expect(audited.map(({ command }) => command)).toStrictEqual([SEED_COMMAND]);
+
     // A deploy, not a user.
     for (const { actorId } of audited) {
       expect(actorId).toBeNull();

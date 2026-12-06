@@ -14,6 +14,7 @@ const TYPE_MAX = 64;
 const TITLE_MAX = 500;
 const TRAITS_MAX = 100;
 const RULES_MAX = 500;
+
 /** Ten times the longest description at `pf2e-8.6.0` (about 9,500 characters). */
 const DESCRIPTION_MAX = 100_000;
 
@@ -24,6 +25,7 @@ export const FoundryPublication = z.looseObject({
   license: z.string().max(TITLE_MAX).optional(),
   remaster: z.boolean().default(false),
 });
+
 export type FoundryPublication = z.infer<typeof FoundryPublication>;
 
 /** Foundry's `system.traits`: trait slugs as Foundry spells them, and a rarity (absent on a few item types). */
@@ -31,6 +33,7 @@ export const FoundryTraits = z.looseObject({
   value: z.array(z.string().max(TYPE_MAX)).max(TRAITS_MAX).default([]),
   rarity: z.string().max(TYPE_MAX).optional(),
 });
+
 export type FoundryTraits = z.infer<typeof FoundryTraits>;
 
 /** Foundry's `system.level`; for a spell, its rank. */
@@ -56,11 +59,13 @@ export const FoundryDocument = z.looseObject({
     rules: FoundryRules.default([]),
   }),
 });
+
 export type FoundryDocument = z.infer<typeof FoundryDocument>;
 
 /**
- * Foundry item types the importer translates, each to one Pioneer kind (or several, by `category`). Every other
- * type in an item pack (`campaignFeature`, and anything Foundry adds later) is skipped as unsupported.
+ * Foundry document types the importer translates, each to one Pioneer kind (or several, by `category`). Every other
+ * type in an item pack (`campaignFeature`, and anything Foundry adds later) is skipped as unsupported. `npc` is an
+ * actor's, which `creatureEntry` presents to the pipeline as an item.
  */
 export const FoundryItemType = {
   Action: 'action',
@@ -78,11 +83,13 @@ export const FoundryItemType = {
   Feat: 'feat',
   Heritage: 'heritage',
   Kit: 'kit',
+  Npc: 'npc',
   Shield: 'shield',
   Spell: 'spell',
   Treasure: 'treasure',
   Weapon: 'weapon',
 } as const;
+
 export type FoundryItemType = ValueOf<typeof FoundryItemType>;
 
 const ITEM_TYPES: ReadonlySet<string> = new Set(Object.values(FoundryItemType));
@@ -90,3 +97,44 @@ const ITEM_TYPES: ReadonlySet<string> = new Set(Object.values(FoundryItemType));
 export function isFoundryItemType(type: string): type is FoundryItemType {
   return ITEM_TYPES.has(type);
 }
+
+const ITEMS_MAX = 500;
+
+/** Foundry's `system.details` on an actor: where it was published, and its level. */
+const FoundryActorDetails = z.looseObject({
+  publication: FoundryPublication.optional(),
+  level: FoundryLevel.optional(),
+});
+
+/** An item embedded in an actor: a strike, an ability, a spellcasting entry, a spell or carried gear. */
+const FoundryEmbeddedItem = z.looseObject({
+  _id: z.string().min(1).max(ID_MAX),
+  name: z.string().max(NAME_MAX),
+  type: z.string().min(1).max(TYPE_MAX),
+});
+
+/**
+ * A document of an actor pack (`packs/pf2e/<bestiary>/**.json`), read as loosely as an item: what selection needs is
+ * required, and the rest is carried through for the creature translation stories. The publication sits in
+ * `system.details`, not `system` as for an item.
+ */
+export const FoundryActor = z.looseObject({
+  _id: z.string().min(1).max(ID_MAX),
+  name: z.string().max(NAME_MAX),
+  type: z.string().min(1).max(TYPE_MAX),
+  system: z.looseObject({
+    details: FoundryActorDetails.default({}),
+    traits: FoundryTraits.optional(),
+  }),
+  items: z.array(FoundryEmbeddedItem).max(ITEMS_MAX).default([]),
+});
+
+export type FoundryActor = z.infer<typeof FoundryActor>;
+
+/**
+ * Foundry actor types the importer reads. Monster Core and the adventure bestiaries use `npc` for every creature;
+ * `hazard` is a later kind.
+ */
+export const FoundryActorType = { Npc: 'npc', Hazard: 'hazard' } as const;
+
+export type FoundryActorType = ValueOf<typeof FoundryActorType>;

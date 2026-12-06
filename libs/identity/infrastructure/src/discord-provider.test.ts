@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { AvatarUrl, DisplayName, EmailAddress, OAuthProvider, ProviderSubject } from '@pioneer/identity/domain';
 
-import { DiscordProvider, discordProfile } from './discord-provider';
+import { discordProfile, DiscordProvider } from './discord-provider';
 
 const user = {
   id: '80351110224678912',
@@ -45,6 +45,7 @@ describe('DiscordProvider', () => {
       clientSecret: 'client-secret',
       redirectUri: new URL('https://pioneer.example/api/auth/discord/callback'),
     });
+
     const { url, state } = provider.authorize();
     expect(url.origin).toBe('https://discord.com');
     expect(url.searchParams.get('state')).toBe(state);

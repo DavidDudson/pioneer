@@ -834,6 +834,29 @@
         "type": "item",
         "value": 1,
         "predicate": ["ghost-scarf:fortitude", "origin:trait:incorporeal", "origin:trait:undead"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": [
+            "item:equipped",
+            {
+              "not": "item:rune:property:ghost-touch"
+            }
+          ]
+        },
+        "prompt": "Select a weapon.",
+        "predicate": ["ghost-scarf:ghost-touch"]
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:picked:weapon"],
+        "predicate": ["ghost-scarf:ghost-touch"],
+        "property": "property-runes",
+        "mode": "add",
+        "value": "ghost-touch"
       }
     ],
     "externalIds": {
@@ -989,6 +1012,176 @@
         "item": "87978b08-889b-55d3-bccf-c1fe98c5fbaf",
         "allowDuplicate": false,
         "predicate": ["impersonated-ability:elemental-attack"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "perk",
+        "choices": [
+          {
+            "value": "agile",
+            "label": "Agile",
+            "predicate": [
+              {
+                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
+              }
+            ]
+          },
+          {
+            "value": "backstabber",
+            "label": "Backstabber",
+            "predicate": ["noppera-bo-impersonator:skilled"]
+          },
+          {
+            "value": "deadly-d8",
+            "label": "Deadly d8",
+            "predicate": ["noppera-bo-impersonator:martial"]
+          },
+          {
+            "value": "disarm",
+            "label": "Disarm",
+            "predicate": ["noppera-bo-impersonator:skilled"]
+          },
+          {
+            "value": "finesse",
+            "label": "Finesse",
+            "predicate": ["noppera-bo-impersonator:skilled"]
+          },
+          {
+            "value": "forceful",
+            "label": "Forceful",
+            "predicate": ["noppera-bo-impersonator:martial"]
+          },
+          {
+            "value": "parry",
+            "label": "Parry",
+            "predicate": ["noppera-bo-impersonator:martial"]
+          },
+          {
+            "value": "reach",
+            "label": "Reach",
+            "predicate": ["noppera-bo-impersonator:martial"]
+          },
+          {
+            "value": "shove",
+            "label": "Shove",
+            "predicate": ["noppera-bo-impersonator:martial"]
+          },
+          {
+            "value": "sweep",
+            "label": "Sweep",
+            "predicate": [
+              {
+                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
+              }
+            ]
+          },
+          {
+            "value": "trip",
+            "label": "Trip",
+            "predicate": [
+              {
+                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select a Weapon Perk",
+        "rollOption": "effect-impersonated-ability-perk",
+        "predicate": ["impersonated-ability:weapon-perk"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "agile",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:agile"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "backstabber",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:backstabber"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "deadly-d8",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:deadly-d8"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "disarm",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:disarm"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "finesse",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:finesse"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "forceful",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:forceful"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "parry",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:parry"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "reach",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:reach"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "shove",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:shove"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "sweep",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:sweep"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon"],
+        "property": "traits",
+        "mode": "add",
+        "value": "trip",
+        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:trip"]
+      },
+      {
+        "key": "GrantItem",
+        "item": "8417e881-821c-55bd-be3c-6441eb69987a",
+        "allowDuplicate": false,
+        "predicate": ["impersonated-ability:sneak-attack"]
       }
     ],
     "externalIds": {
@@ -2674,8 +2867,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Curiosity"
+            "type": "ref",
+            "id": "21160542-f77d-5f39-9920-512322e6f88c"
           }
         ]
       },
@@ -2683,8 +2876,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Delusion"
+            "type": "ref",
+            "id": "86393c80-fa16-51a6-bcd5-32966c6a2dc4"
           }
         ]
       },
@@ -2692,8 +2885,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Duty"
+            "type": "ref",
+            "id": "0a92fd05-b8b2-5f6f-9b93-569c1af12c6e"
           }
         ]
       },
@@ -2701,8 +2894,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Love"
+            "type": "ref",
+            "id": "5369d5e7-5834-571f-99d9-f22aea765cb6"
           }
         ]
       },
@@ -2710,8 +2903,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Obsession"
+            "type": "ref",
+            "id": "79191463-d903-5b4d-9e02-145618fe7c41"
           }
         ]
       },
@@ -2719,8 +2912,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Passion"
+            "type": "ref",
+            "id": "3333b8d5-b631-55cc-ad50-983a40015d98"
           }
         ]
       },
@@ -2728,8 +2921,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Spite"
+            "type": "ref",
+            "id": "86ebeb96-3e7d-565a-8470-361c5ae1df77"
           }
         ]
       },
@@ -2747,8 +2940,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Chilling Paralysis"
+            "type": "ref",
+            "id": "d0eb3ac5-dca5-5dd1-b5a9-f910c541ac50"
           }
         ]
       },
@@ -2756,8 +2949,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Dematerialize"
+            "type": "ref",
+            "id": "87fca4aa-0c32-52ea-9d1b-80f080a16e35"
           }
         ]
       },
@@ -2765,8 +2958,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Flickering Figure"
+            "type": "ref",
+            "id": "9fab69ea-6913-5fd9-bebd-274391890b03"
           }
         ]
       },
@@ -2774,8 +2967,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Flight"
+            "type": "ref",
+            "id": "4fd7d6f1-3212-5609-81c9-54037456ac05"
           }
         ]
       },
@@ -2783,8 +2976,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Grudge"
+            "type": "ref",
+            "id": "d0b1d179-9826-5758-a837-09083c2f35f2"
           }
         ]
       },
@@ -2792,8 +2985,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Resist Death"
+            "type": "ref",
+            "id": "ddd474b5-5061-5734-9328-659a36028971"
           }
         ]
       },
@@ -2801,8 +2994,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "River's Reflection"
+            "type": "ref",
+            "id": "509216b7-f9b5-522e-88f0-5fdf9d1e8997"
           }
         ]
       },
@@ -2810,8 +3003,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Sap Life"
+            "type": "ref",
+            "id": "b0ab9fd9-a9fc-5334-900a-05a7e618460e"
           }
         ]
       },
@@ -2819,8 +3012,8 @@
         "type": "paragraph",
         "content": [
           {
-            "type": "text",
-            "text": "Undying Flesh"
+            "type": "ref",
+            "id": "c30e4fa7-97ba-579c-b03b-efa36682f17e"
           }
         ]
       }
@@ -3321,7 +3514,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "material",
+        "choices": [
+          {
+            "value": "adamantine",
+            "label": "Adamantine"
+          },
+          {
+            "value": "dawnsilver",
+            "label": "Dawnsilver"
+          }
+        ],
+        "prompt": "Select a material.",
+        "rollOption": "effect-transformative-polish-material"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:slug:lumber-lords-axe"],
+        "predicate": ["effect-transformative-polish-material:adamantine"],
+        "property": "materials",
+        "mode": "add",
+        "value": "adamantine"
+      },
+      {
+        "key": "AdjustStrike",
+        "strikes": ["item:slug:lumber-lords-axe"],
+        "predicate": ["effect-transformative-polish-material:dawnsilver"],
+        "property": "materials",
+        "mode": "add",
+        "value": "dawnsilver"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.8WnFg5HMKX8JEDLl"
     },
@@ -3644,8 +3870,8 @@
             "text": "Granted by "
           },
           {
-            "type": "text",
-            "text": "Open the Wall of Ghosts"
+            "type": "ref",
+            "id": "a16956c7-3a6d-53c8-9603-46b43568d9ac"
           }
         ]
       },
@@ -3701,8 +3927,8 @@
             "text": "Granted by "
           },
           {
-            "type": "text",
-            "text": "Sweetest Solstice"
+            "type": "ref",
+            "id": "041929f8-ee78-51a1-8eef-2bb6e8c63ace"
           }
         ]
       },

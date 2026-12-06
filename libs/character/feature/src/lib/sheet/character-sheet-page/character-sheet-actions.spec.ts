@@ -9,11 +9,11 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openSheet, present } from '../../testing/sheet-page-harness';
-import { render, settle, textOf } from '../../testing/sheet-tabs-testing';
+import { openActionKind, render, settle, summaryOf, textOf } from '../../testing/sheet-tabs-testing';
 import { cutTo } from '../../testing/test-packs';
-import { ACTION_CONTENT_KINDS } from '../sheet-actions';
+import { ACTION_STAFF_CONTENT_KINDS } from '../sheet-actions';
 
-const PACKS = cutTo(ACTION_CONTENT_KINDS);
+const PACKS = cutTo(ACTION_STAFF_CONTENT_KINDS);
 
 const FIGHTER = {
   ...MERISIEL,
@@ -26,7 +26,7 @@ function actionsSection(root: HTMLElement): HTMLElement {
   return present(root.querySelector<HTMLElement>('section[aria-labelledby="sheet-actions"]'));
 }
 
-function rowNames(root: HTMLElement): string[] {
+function rowNames(root: HTMLElement): Array<string> {
   return [...actionsSection(root).querySelectorAll('pio-action-row')].map((row) =>
     textOf(present(row.querySelector('fr-text'))),
   );
@@ -46,7 +46,8 @@ describe('CharacterSheetPage actions', () => {
   }, PREBUILD_TIMEOUT);
 
   it('lists on the Encounter tab what the character can do now, grouped by cost', async () => {
-    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, packs: PACKS });
+    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, section: 'actions', packs: PACKS });
+    await openActionKind(root, 'Basic actions');
 
     await vi.waitFor(() => {
       expect(rowNames(root)).toContain('Stride');
@@ -60,7 +61,8 @@ describe('CharacterSheetPage actions', () => {
   });
 
   it('lists the downtime actions on the Downtime tab', async () => {
-    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Downtime, packs: PACKS });
+    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Downtime, section: 'actions', packs: PACKS });
+    await openActionKind(root, 'Basic actions');
 
     await vi.waitFor(() => {
       expect(rowNames(root)).toContain('Earn Income');
@@ -69,7 +71,8 @@ describe('CharacterSheetPage actions', () => {
   });
 
   it('lists every action in the All view, with why the ones that cannot be used cannot', async () => {
-    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, packs: PACKS });
+    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, section: 'actions', packs: PACKS });
+    await openActionKind(root, 'Basic actions');
     await vi.waitFor(() => {
       expect(rowNames(root)).toContain('Stride');
     });
@@ -79,14 +82,16 @@ describe('CharacterSheetPage actions', () => {
     await vi.waitFor(() => {
       expect(textOf(actionsSection(root))).toContain('Earn Income');
     });
-    expect(textOf(actionsSection(root))).toMatch(/Needs trained proficiency in/u);
+    await expect(summaryOf(root, 'Decipher Writing')).resolves.toMatch(/Needs trained proficiency in/u);
   });
 
   it('rolls an action that rolls on the roll card, in one click', async () => {
     TestBed.configureTestingModule({
       providers: [{ provide: RANDOM_SOURCE, useValue: scriptedRandom([DieFace.parse(12)]) }],
     });
-    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, packs: PACKS });
+    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, section: 'actions', packs: PACKS });
+    await openActionKind(root, 'Basic actions');
+
     const button = await vi.waitFor(() =>
       present(actionsSection(root).querySelector<HTMLButtonElement>('button[aria-label^="Roll "]')),
     );
@@ -101,15 +106,18 @@ describe('CharacterSheetPage actions', () => {
   it('spends the action from the turn when Use is pressed', async () => {
     const turn = { phase: 'turn', actions: 3, quickened: 0, reactionUsed: false };
     const play = { revision: 1, play: { hp: { damage: 0, temp: 0 }, turn, spendLog: [] } };
-    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, packs: PACKS, play });
+    const { root } = await openSheet(FIGHTER, { tab: SheetMode.Encounter, section: 'actions', packs: PACKS, play });
+    await openActionKind(root, 'Basic actions');
     await vi.waitFor(() => {
       expect(rowNames(root)).toContain('Stride');
     });
+
     const stride = present(
       [...actionsSection(root).querySelectorAll('pio-action-row')].find(
         (row) => textOf(present(row.querySelector('fr-text'))) === 'Stride',
       ),
     );
+
     const use = [...stride.querySelectorAll('button')].find((button) => textOf(button) === 'Use');
 
     present(use).click();
@@ -119,6 +127,7 @@ describe('CharacterSheetPage actions', () => {
         method: 'PATCH',
         url: `/api/characters/${id}/play`,
       });
+
       expect(request.request.body).toMatchObject({
         expectedRevision: 1,
         command: { field: 'spendAction', cost: { kind: 'actions', count: 1 } },

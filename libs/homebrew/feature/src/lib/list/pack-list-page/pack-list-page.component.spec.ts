@@ -7,6 +7,7 @@ import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it, vi } from 'vitest';
 
 import { homebrewRoutes } from '../../homebrew.routes';
+import type { JsonObject } from '../../testing/json-fixture';
 import { provideServerStateTesting } from '../../testing/provide-server-state-testing';
 
 const id = '6b1f0c2e-8d4a-4e7b-9c3f-1a2b3c4d5e6f';
@@ -16,10 +17,11 @@ function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
-function packJson(title: string, entryCount: number): object {
+function packJson(title: string, entryCount: number): JsonObject {
   return {
     id,
     version: 1,
@@ -42,6 +44,7 @@ async function open(): Promise<RouterTestingHarness> {
       provideI18n({ en: async () => frontierMessages }),
     ],
   });
+
   return RouterTestingHarness.create('/homebrew');
 }
 
@@ -80,6 +83,7 @@ describe('PackListPage', () => {
     // Text comes from the route's `homebrew` message scope, loaded with the page's code.
     expect(root.textContent).toContain('New pack');
     const [title, slug] = [...root.querySelectorAll('input')];
+
     for (const [input, value] of [
       [present(title), 'Amiri feats'],
       [present(slug), 'amiri-feats'],
@@ -87,6 +91,7 @@ describe('PackListPage', () => {
       input.value = value;
       input.dispatchEvent(new Event('input'));
     }
+
     harness.detectChanges();
     present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
     await harness.fixture.whenStable();

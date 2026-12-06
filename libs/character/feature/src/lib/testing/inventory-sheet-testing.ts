@@ -2,18 +2,23 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import type { TestRequest } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { CharacterId } from '@pioneer/character/domain';
+import { CharacterId, CORE_RULE_LIMITS } from '@pioneer/character/domain';
 import { ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId, KIT_FIXTURE_FILES } from '@pioneer/character/domain/testing';
 import { frontierMessages } from '@pioneer/frontier';
+import { Picker } from '@pioneer/frontier/data';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { provideI18n } from '@pioneer/shared/web';
 import { expect, onTestFinished, vi } from 'vitest';
 
-import { characterRoutes } from '../character.routes';
+import type { JsonObject } from './json-fixture';
 import { prebuildServerStateTesting, provideServerStateTesting } from './provide-server-state-testing';
-import { answerPacksRead, answerPlayRead, answerRuleLimitsRead, answerVariantRulesRead } from './sheet-page-harness';
+import { ruleLimitSettingsOf } from './rule-limit-settings-testing';
+import { answerItemApprovalsRead, answerSheetBundle } from './sheet-page-harness';
+import { NO_CHARACTER_PACKS, NO_VARIANT_RULES, playOf } from './sheet-reads-testing';
+import { SHEET_TEST_ROUTES } from './sheet-routes-testing';
 
 export const id = CharacterId.parse('0d9f7c1e-3b7a-4c55-9d1f-2a8f2b9c6e10');
 const BACKPACK = '11111111-1111-4111-8111-111111111111';
@@ -39,6 +44,10 @@ export const VALEROS = {
       { id: CLOAK, item: itemFixtureId(ItemFixture.Cloak), quantity: 1, carry: { state: 'worn' }, invested: true },
     ],
     coins: { pp: 0, gp: 15, sp: 0, cp: 0 },
+    ledger: [
+      { reason: 'opening', change: { pp: 0, gp: 20, sp: 0, cp: 0 } },
+      { reason: 'purchase', change: { pp: 0, gp: -5, sp: 0, cp: 0 }, at: '2026-10-07T09:30:00.000Z' },
+    ],
   },
   createdAt: '2026-10-07T10:00:00.000Z',
   updatedAt: '2026-10-07T10:00:00.000Z',
@@ -48,6 +57,7 @@ export function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
   }
+
   return value;
 }
 
@@ -58,50 +68,89 @@ export async function settle(): Promise<void> {
 /** The packs the sheet loads in these tests: the item fixtures and kits of them. */
 export const SHEET_PACKS = [ITEM_FIXTURE_FILES, KIT_FIXTURE_FILES];
 
-/** Answers the sheet's reads of Valeros's play state, packs and variant rules, none of them changed. */
-async function answerServerState(): Promise<void> {
-  await answerPlayRead();
-  await answerPacksRead();
-  await answerVariantRulesRead();
-  await answerRuleLimitsRead();
+/** The sheet the spec opened last, so a pick can reach its pickers. */
+let opened: RouterTestingHarness | undefined = undefined;
+
+/** What the sheet reads once it opens beyond its character. */
+interface SheetReads {
+  /** The rule-breaking items the campaign approved; none when omitted. */
+  readonly approvals?: JsonObject | undefined;
+  /** Whether the tab reads the rule limits; the Downtime tab does not. */
+  readonly limits?: boolean;
+  /** The variant rules the character has enabled; none when omitted. */
+  readonly variantRules?: JsonObject;
+}
+
+/** Answers the sheet's read of Valeros with the bundle, nothing changed, and of the approvals unless `limits` is off (a tab without the table rules never asks). */
+async function answerServerState(
+  character: JsonObject,
+  { approvals, limits = true, variantRules = NO_VARIANT_RULES }: SheetReads,
+): Promise<void> {
+  await answerSheetBundle({
+    sheet: { character, slots: [], languages: { known: [], open: 0 } },
+    ruleLimits: CORE_RULE_LIMITS,
+    play: playOf(0, 0),
+    featDisplay: { showGrantOnly: [] },
+    ruleLimitSettings: ruleLimitSettingsOf(),
+    unenabled: { variantRules: [], packs: [], items: [] },
+    packs: NO_CHARACTER_PACKS,
+    variantRules,
+  });
+
+  if (limits) {
+    await answerItemApprovalsRead(approvals);
+  }
 }
 
 /** Opens Valeros's sheet at `url` with the item fixtures and kits loaded, once his character has loaded. */
-async function openSheet(url: string): Promise<HTMLElement> {
+async function openSheet(url: string, character: JsonObject, reads: SheetReads = {}): Promise<HTMLElement> {
   await prebuildServerStateTesting(SHEET_PACKS);
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([{ path: 'characters', children: characterRoutes }], withComponentInputBinding()),
+      provideRouter([{ path: 'characters', children: SHEET_TEST_ROUTES }], withComponentInputBinding()),
       ...provideServerStateTesting(SHEET_PACKS),
       provideI18n({ en: async () => frontierMessages }),
     ],
   });
   const harness = await RouterTestingHarness.create(url);
+  opened = harness;
   const host: unknown = harness.fixture.nativeElement;
+
   if (!(host instanceof HTMLElement)) {
     throw new TypeError('The sheet did not render');
   }
+
   document.body.append(host);
   onTestFinished(() => {
     host.remove();
   });
-  await vi.waitFor(() => {
-    TestBed.inject(HttpTestingController)
-      .expectOne(`/api/characters/${id}`)
-      .flush({ character: VALEROS, slots: [], languages: { known: [], open: 0 } });
-  });
-  await answerServerState();
+  await answerServerState(character, reads);
+
   return present(harness.routeNativeElement);
 }
 
-/** Opens Valeros's sheet with the item fixtures loaded and waits for the inventory to list his items. */
-export async function openInventory(): Promise<HTMLElement> {
-  const sheet = await openSheet(`/characters/${id}/exploration`);
+/** Opens the sheet of `character` (Valeros unless given) with the item fixtures loaded and waits for the inventory to list their items, `rows` of them. */
+export async function openInventory(
+  character: JsonObject = VALEROS,
+  rows: number = VALEROS.inventory.items.length,
+  approvals?: JsonObject,
+): Promise<HTMLElement> {
+  return openInventoryReading(character, rows, { approvals });
+}
+
+/** Opens Valeros's inventory with `variantRules` enabled for him. */
+export async function openInventoryUnder(variantRules: JsonObject): Promise<HTMLElement> {
+  return openInventoryReading(VALEROS, VALEROS.inventory.items.length, { variantRules });
+}
+
+async function openInventoryReading(character: JsonObject, rows: number, reads: SheetReads): Promise<HTMLElement> {
+  const sheet = await openSheet(`/characters/${id}/exploration/inventory`, character, reads);
   const section = present(sheet.querySelector<HTMLElement>('pio-inventory-section'));
   await vi.waitFor(async () => {
     await settle();
-    expect(section.querySelectorAll('pio-inventory-row')).toHaveLength(VALEROS.inventory.items.length);
+    expect(section.querySelectorAll('pio-inventory-row')).toHaveLength(rows);
   });
+
   return section;
 }
 
@@ -113,7 +162,7 @@ export function button(within: Element, label: string): HTMLElement {
 export function field(within: Element, label: string): HTMLElement {
   return present(
     [...within.querySelectorAll<HTMLElement>('fr-inline-field')].find(
-      (each) => each.querySelector('fr-text')?.textContent.trim().startsWith(label) === true,
+      (each) => each.querySelector('label')?.textContent.trim().startsWith(label) === true,
     ),
   );
 }
@@ -138,16 +187,41 @@ export async function typeInto(target: HTMLElement, text: string): Promise<void>
   await settle();
 }
 
-/** Clicks `opener` in `target` and then the option labelled `label`. */
-export async function pick(target: HTMLElement, opener: string, label: string): Promise<void> {
-  present(target.querySelector<HTMLElement>(opener)).click();
+/** Opens the inline editor in `target` and returns the picker it shows. */
+async function openPicker(target: HTMLElement): Promise<Picker<string, object>> {
+  present(target.querySelector<HTMLElement>('button')).click();
   await settle();
-  const option = await vi.waitFor(() =>
-    present(
-      [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((each) => each.textContent.trim() === label),
-    ),
-  );
-  option.click();
+
+  return vi.waitFor(() => {
+    const found = present(opened)
+      .fixture.debugElement.queryAll(By.directive(Picker))
+      .find((each) => each.nativeElement instanceof Node && target.contains(each.nativeElement));
+
+    return present(found).injector.get<Picker<string, object>>(Picker);
+  });
+}
+
+/** Opens the inline picker in `target` and names the rows it offers, in order. */
+export async function rowLabels(target: HTMLElement): Promise<ReadonlyArray<string>> {
+  const picker = await openPicker(target);
+
+  return vi.waitFor(() => {
+    const labels = picker.rows().map((each) => picker.rowLabel()(each));
+    expect(labels.length).toBeGreaterThan(0);
+
+    return labels;
+  });
+}
+
+/**
+ * Opens the inline picker in `target` and picks the row named `label`, as a press on its row does. The table renders
+ * no rows in the page harness (#734), so the pick is made on the picker itself: its own specs press the rows.
+ */
+export async function pickRow(target: HTMLElement, label: string): Promise<void> {
+  const picker = await openPicker(target);
+  const choice = present(picker.rows().find((each) => picker.rowLabel()(each) === label));
+  picker.value.set(picker.rowValue()(choice));
+  picker.committed.emit();
   await settle();
 }
 
@@ -159,11 +233,26 @@ export async function patchSent(): Promise<TestRequest> {
 
 /** Opens Valeros's sheet, with `query` in the URL when given, and waits for the shop to list what it offers. */
 export async function openShop(query = ''): Promise<HTMLElement> {
-  const sheet = await openSheet(`/characters/${id}/downtime${query}`);
+  const sheet = await openSheet(`/characters/${id}/downtime/downtime${query}`, VALEROS, { limits: false });
   const shop = present(sheet.querySelector<HTMLElement>('pio-shop'));
   await vi.waitFor(async () => {
     await settle();
     expect(shop.querySelectorAll('pio-shop-offers fr-toggle-button').length).toBeGreaterThan(0);
   });
+
   return shop;
+}
+
+/** Opens Valeros's Earn Income section on the Downtime tab. */
+export async function openIncome(): Promise<HTMLElement> {
+  const sheet = await openSheet(`/characters/${id}/downtime/income`, VALEROS, { limits: false });
+
+  return present(sheet.querySelector<HTMLElement>('pio-sheet-earn-income'));
+}
+
+/** Opens Valeros's Retraining section on the Downtime tab. */
+export async function openRetraining(): Promise<HTMLElement> {
+  const sheet = await openSheet(`/characters/${id}/downtime/retraining`, VALEROS, { limits: false });
+
+  return present(sheet.querySelector<HTMLElement>('pio-sheet-retraining'));
 }

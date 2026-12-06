@@ -1,17 +1,17 @@
 import { inject, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 import type { EnvironmentProviders } from '@angular/core';
 import { provideTranslocoScope, TranslocoService } from '@jsverse/transloco';
-import { LocaleSchema } from '@pioneer/shared/kernel';
 import { firstValueFrom } from 'rxjs';
 
 import type { LocaleMessages } from './i18n';
+import { loaderFor, withPseudoLocale } from './pseudo-locale-loader';
 
-interface MessageScope {
+export interface MessageScope {
   readonly scope: string;
   readonly messages: LocaleMessages;
 }
 
-const MESSAGE_SCOPES = new InjectionToken<readonly MessageScope[]>('MESSAGE_SCOPES');
+const MESSAGE_SCOPES = new InjectionToken<ReadonlyArray<MessageScope>>('MESSAGE_SCOPES');
 
 /**
  * A feature's messages, keyed `<scope>.*`. Provide on the feature's route so they are split
@@ -19,7 +19,7 @@ const MESSAGE_SCOPES = new InjectionToken<readonly MessageScope[]>('MESSAGE_SCOP
  */
 export function provideMessageScope(scope: string, messages: LocaleMessages): EnvironmentProviders {
   return makeEnvironmentProviders([
-    provideTranslocoScope({ scope, loader: messages }),
+    provideTranslocoScope({ scope, loader: withPseudoLocale(messages) }),
     { provide: MESSAGE_SCOPES, multi: true, useValue: { scope, messages } },
   ]);
 }
@@ -33,13 +33,24 @@ export function loadWithMessages<TLoaded>(load: () => Promise<TLoaded>): () => P
     // Runs in the route's injection context; inject before the first await.
     const i18n = inject(TranslocoService);
     const scopes = inject(MESSAGE_SCOPES, { optional: true }) ?? [];
-    const locale = LocaleSchema.parse(i18n.getActiveLang());
-    const scopesLoaded = scopes.map(async ({ scope, messages }) => {
-      const path = `${scope}/${locale}`;
-      // Transloco keys inline loaders by `<scope>/<lang>`.
-      return firstValueFrom(i18n.load(path, { inlineLoader: { [path]: messages[locale] } }));
-    });
-    const [loaded] = await Promise.all([load(), ...scopesLoaded]);
+    const [loaded] = await Promise.all([load(), loadMessageScopes(i18n, scopes)]);
+
     return loaded;
   };
+}
+
+/**
+ * Loads message scopes into the active language. For code that renders outside a route's injector, where the scopes
+ * `provideMessageScope` registered may be shadowed by another route's.
+ */
+export async function loadMessageScopes(i18n: TranslocoService, scopes: ReadonlyArray<MessageScope>): Promise<void> {
+  const lang = i18n.getActiveLang();
+  await Promise.all(
+    scopes.map(async ({ scope, messages }) => {
+      const path = `${scope}/${lang}`;
+
+      // Transloco keys inline loaders by `<scope>/<lang>`.
+      return firstValueFrom(i18n.load(path, { inlineLoader: { [path]: loaderFor(messages, lang) } }));
+    }),
+  );
 }

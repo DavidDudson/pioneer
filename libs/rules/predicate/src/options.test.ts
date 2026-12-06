@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
 import { Predicate } from '@pioneer/rules/sdk';
+import type { JsonValue } from '@pioneer/rules/sdk';
 
 import { predicateOptions } from './options';
 
-function optionsOf(predicate: unknown): readonly string[] {
+function optionsOf(predicate: JsonValue): ReadonlyArray<string> {
   return [...predicateOptions(Predicate.parse(predicate))].toSorted();
 }
 
@@ -20,6 +21,7 @@ describe('predicateOptions', () => {
       // oxlint-disable-next-line unicorn/no-thenable -- Foundry spells the conditional { if, then } (ADR-0002)
       { if: 'terrain:forest', then: { nor: ['lighting:dim'] } },
     ];
+
     expect(optionsOf(predicate)).toStrictEqual([
       'action:strike',
       'lighting:dim',

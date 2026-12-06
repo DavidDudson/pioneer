@@ -10,7 +10,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1457"
       }
     ],
     "description": [
@@ -65,7 +67,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 59,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1451"
       }
     ],
     "description": [
@@ -858,7 +862,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "bd6f8b4e-a42c-5642-9818-e7e140447c57"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Yv0mQAeVuQ2Id9vk"
     },
@@ -944,7 +953,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 48,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1450"
       }
     ],
     "description": [
@@ -978,7 +989,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1455"
       }
     ],
     "description": [
@@ -1026,7 +1039,10 @@
             }
           ]
         }
-      ]
+      ],
+      "triggerEvent": {
+        "event": "initiative"
+      }
     }
   },
   {
@@ -1040,7 +1056,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1454"
       }
     ],
     "description": [
@@ -1102,7 +1120,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 60,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1452"
       }
     ],
     "description": [
@@ -1180,7 +1200,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 36,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1449"
       }
     ],
     "description": [
@@ -1307,7 +1329,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "impossible-lands"
+        "book": "impossible-lands",
+        "page": 108,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=1456"
       }
     ],
     "description": [

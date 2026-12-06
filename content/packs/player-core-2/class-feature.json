@@ -90,7 +90,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.5cthRUkRqRtduVvN"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["f957b18c-be69-573d-807c-0d4fc56d83d7"]
   },
   {
     "id": "941d4a1c-a6b7-5123-b992-fe1d82e8bc52",
@@ -149,7 +150,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Pe0zmIqyTBc2Td0I"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["12210d65-f6f0-5b7e-b62f-560fa2c6c092"]
   },
   {
     "id": "9880fadb-c247-515c-b133-10625997d877",
@@ -430,7 +432,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.3e1PlMXmlSwKoc6d"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["96c56124-93db-5dcf-b24c-3db5983344ef"]
   },
   {
     "id": "83b13cf9-fbde-512e-b582-305bd60ef72e",
@@ -468,7 +471,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.eG7FBDjCdEFzW9V9"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["0f8eab6c-b321-51b1-a14e-7930fffe220c"]
   },
   {
     "id": "217589dd-89fd-563a-aca2-1a6ea52a8fe0",
@@ -552,6 +556,10 @@
       {
         "key": "GrantItem",
         "item": "a5eb6e01-e645-53f4-ae05-a55d2b3a96cd"
+      },
+      {
+        "key": "GrantItem",
+        "item": "08a9699f-907a-5703-9b93-50f54043a095"
       }
     ],
     "externalIds": {
@@ -559,7 +567,8 @@
     },
     "data": {
       "tags": ["investigator-methodology"]
-    }
+    },
+    "supersedes": ["5b10883b-6db7-5722-8c12-73c796b3d789"]
   },
   {
     "id": "100f6b49-54b2-5423-b838-7f69fd475c62",
@@ -602,7 +611,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.4ocPy4O0OCLY0XCM"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["0bba1659-0dad-518f-bd9a-dbf8aff0d7a1"]
   },
   {
     "id": "832afb52-8e66-5aba-9450-db4643657ad4",
@@ -732,7 +742,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.w3aS3tsvH2Ub6XMn"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["efc3ee71-7add-5a40-934a-c92d9464c4a3"]
   },
   {
     "id": "fbc4591e-9b4a-5f25-9575-aa7c0101d7a0",
@@ -1003,6 +1014,30 @@
         "item": "cba4ed0e-054b-5903-9df9-f74f58593ff5"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["314f478a-c0d1-5a38-bc28-ed7622311b9b"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["7b2140ac-8737-57cf-9fca-a248229aa06c"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["9f6488c3-ba6f-5ed9-8cb0-a8ff72f0b2fe"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -1049,30 +1084,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["314f478a-c0d1-5a38-bc28-ed7622311b9b"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["7b2140ac-8737-57cf-9fca-a248229aa06c"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["9f6488c3-ba6f-5ed9-8cb0-a8ff72f0b2fe"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -2782,7 +2793,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["00318642-0c47-5d15-8bdb-8f8428c337fd"]
   },
   {
     "id": "cd97a256-e0eb-54b9-ab2f-682fed5a875f",
@@ -2879,7 +2891,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.CGB1TczFhQhdQxml"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["da9d4ff8-5d02-570b-a643-02a3f3bb9e7c"]
   },
   {
     "id": "0d0356b4-11b7-57a8-82aa-c7b1090c14aa",
@@ -3213,6 +3226,30 @@
         "item": "5dbd114a-edee-585f-84de-210465f9656e"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["7cb26c36-0ea4-50ce-8b05-aa34a7e9c928"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["c1bc59e4-9315-5b78-9ded-5189da4e68e2"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["5ca0cf3a-81ee-5cdc-aa2e-2e3a7ad9d398"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -3259,30 +3296,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["7cb26c36-0ea4-50ce-8b05-aa34a7e9c928"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["c1bc59e4-9315-5b78-9ded-5189da4e68e2"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["5ca0cf3a-81ee-5cdc-aa2e-2e3a7ad9d398"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -3992,9 +4005,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Wyrmblessed",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "7235d2e9-2fdf-5404-bfd1-f11c4fe944aa",
+                  "label": "Wyrmblessed"
                 },
                 {
                   "type": "text",
@@ -4026,7 +4039,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.2goYo6VNbwC6aKF1"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9131423f-6c43-52dc-80e0-a3eb5575c223"]
   },
   {
     "id": "58a0f53c-7405-57d7-a78b-7e254836dd00",
@@ -4261,6 +4275,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "occult",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["f6226dc5-f7f7-5eba-a5f1-9b6295a832eb"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["0e71e21d-110c-53eb-958c-ffe082c765e4"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["635dcf2d-a3e2-5d52-9214-bb75614e81a8"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "occult",
         "attribute": "cha",
@@ -4310,51 +4368,52 @@
             "rank": 9,
             "spell": "3997d8f7-14a9-5f54-869a-920fa859cd44"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "occult",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["f6226dc5-f7f7-5eba-a5f1-9b6295a832eb"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:occult",
+                  {
+                    "or": [
+                      "item:slug:phantom-pain",
+                      "item:slug:stupefy",
+                      "item:slug:vampiric-feast",
+                      "item:slug:confusion",
+                      "item:slug:slither",
+                      "item:slug:never-mind",
+                      "item:slug:warp-mind",
+                      "item:slug:uncontrollable-dance",
+                      "item:slug:unfathomable-song"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["0e71e21d-110c-53eb-958c-ffe082c765e4"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["635dcf2d-a3e2-5d52-9214-bb75614e81a8"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -4362,7 +4421,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["72dedd9a-2055-5391-bcb1-f8f4d7c4b63a"]
   },
   {
     "id": "7e491b44-4523-5fb3-830a-462dc675f9c9",
@@ -4597,6 +4657,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["40b486d9-875a-5028-b481-fdb90fac9d56"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["8c157611-1f2b-5859-9717-66e3897d411a"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["f447ea13-5739-518e-9406-0b5a136f6b20"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "divine",
         "attribute": "cha",
@@ -4646,51 +4750,52 @@
             "rank": 9,
             "spell": "fb2cc36e-8e1c-5149-a202-43938814f46a"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["40b486d9-875a-5028-b481-fdb90fac9d56"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:divine",
+                  {
+                    "or": [
+                      "item:slug:heal",
+                      "item:slug:spiritual-armament",
+                      "item:slug:holy-light",
+                      "item:slug:divine-wrath",
+                      "item:slug:divine-immolation",
+                      "item:slug:blessed-boundary",
+                      "item:slug:divine-decree",
+                      "item:slug:moment-of-renewal",
+                      "item:slug:foresight"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["8c157611-1f2b-5859-9717-66e3897d411a"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["f447ea13-5739-518e-9406-0b5a136f6b20"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -4698,7 +4803,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["f3650c53-6a3e-5789-bf46-42614f9d404d"]
   },
   {
     "id": "067a7a3e-4e3f-5e7d-8339-9e2b56eae5b1",
@@ -4933,6 +5039,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["fff1f582-3284-5d8b-8e21-7575626c178d"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["37c62d4f-3a53-5a2e-a8c2-13f55239c28c"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["5c3f7099-e5cf-57ec-9bce-03d159f74fb9"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "divine",
         "attribute": "cha",
@@ -4982,51 +5132,52 @@
             "rank": 9,
             "spell": "c59f4c18-32ac-5cd1-b3d2-7215c3e00868"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["fff1f582-3284-5d8b-8e21-7575626c178d"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:divine",
+                  {
+                    "or": [
+                      "item:slug:fear",
+                      "item:slug:enlarge",
+                      "item:slug:slow",
+                      "item:slug:divine-wrath",
+                      "item:slug:blister",
+                      "item:slug:disintegrate",
+                      "item:slug:divine-decree",
+                      "item:slug:canticle-of-everlasting-grief",
+                      "item:slug:implosion"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["37c62d4f-3a53-5a2e-a8c2-13f55239c28c"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["5c3f7099-e5cf-57ec-9bce-03d159f74fb9"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -5034,7 +5185,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["656d3961-7272-5e07-8237-f85347c4717d"]
   },
   {
     "id": "1c219019-e394-5e59-9277-09f32272dcbf",
@@ -5269,6 +5421,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["8e121447-9045-5f59-928d-5fedd0026b2b"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["a2a8cef5-b3e9-52bd-9f9b-9ec30ce7f724"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["61284d6a-794a-5cd1-a735-a7565191341c"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "divine",
         "attribute": "cha",
@@ -5318,51 +5514,52 @@
             "rank": 9,
             "spell": "6096b768-43d9-56ca-a7f1-8317781601df"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["8e121447-9045-5f59-928d-5fedd0026b2b"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:divine",
+                  {
+                    "or": [
+                      "item:slug:charm",
+                      "item:slug:floating-flame",
+                      "item:slug:enthrall",
+                      "item:slug:suggestion",
+                      "item:slug:wave-of-despair",
+                      "item:slug:truesight",
+                      "item:slug:divine-decree",
+                      "item:slug:divine-inspiration",
+                      "item:slug:falling-stars"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["a2a8cef5-b3e9-52bd-9f9b-9ec30ce7f724"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["61284d6a-794a-5cd1-a735-a7565191341c"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -5370,7 +5567,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["f539b332-d1a4-50da-be2e-c35a74a0e9c6"]
   },
   {
     "id": "7744cda9-5784-53d2-a79e-d357b9826f75",
@@ -5802,6 +6000,90 @@
         ]
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "arcane",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "draconic-exemplar:arcane"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "draconic-exemplar:divine"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "occult",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "draconic-exemplar:occult"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "primal",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "draconic-exemplar:primal"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["980b15bd-35e0-5599-8b31-547fc30635dc"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["46e30c8e-85f6-547a-a779-8d059ef67d3d"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["c39b2362-3615-59be-915d-ef624506077e"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
         "key": "ChoiceSet",
         "flag": "draconic-exemplar",
         "choices": [
@@ -5933,6 +6215,11 @@
             "rank": 9,
             "spell": "b6dff26a-ff68-54a5-bdeb-8ac98bea8879"
           }
+        ],
+        "predicate": [
+          {
+            "not": "feat:sorcerer-dedication"
+          }
         ]
       },
       {
@@ -5952,7 +6239,12 @@
             "spell": "9cbca3a7-5a5f-55f3-b53c-29e1dabc9ac2"
           }
         ],
-        "predicate": ["draconic-exemplar:arcane"]
+        "predicate": [
+          "draconic-exemplar:arcane",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -5971,7 +6263,12 @@
             "spell": "35abf662-f81d-5277-8d0b-c80d65dc8538"
           }
         ],
-        "predicate": ["draconic-exemplar:divine"]
+        "predicate": [
+          "draconic-exemplar:divine",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -5990,7 +6287,12 @@
             "spell": "5cd8e86f-9a06-59b4-a2fd-7a1cc14b4c3e"
           }
         ],
-        "predicate": ["draconic-exemplar:occult"]
+        "predicate": [
+          "draconic-exemplar:occult",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6009,90 +6311,11 @@
             "spell": "1001faa9-fabc-5445-b281-5716b5ccab6d"
           }
         ],
-        "predicate": ["draconic-exemplar:primal"]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "arcane",
-        "attribute": "cha",
-        "preparation": "focus",
         "predicate": [
+          "draconic-exemplar:primal",
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:arcane"
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:divine"
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "occult",
-        "attribute": "cha",
-        "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:occult"
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "primal",
-        "attribute": "cha",
-        "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:primal"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["980b15bd-35e0-5599-8b31-547fc30635dc"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["46e30c8e-85f6-547a-a779-8d059ef67d3d"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["c39b2362-3615-59be-915d-ef624506077e"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
         ]
       }
     ],
@@ -6101,7 +6324,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["a070b3ab-a23b-5f4c-8933-de30423c89d4"]
   },
   {
     "id": "26001412-1b08-5d20-b5c4-eaeb737fd9fb",
@@ -6662,6 +6886,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "primal",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["87889c0f-1a02-511d-91d3-390744da4fb7"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["c40ee852-ac07-5a59-af68-e0383d5bde1e"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["bfdb0911-2ba1-5913-8f75-0b6f1cb7ce36"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "primal",
         "attribute": "cha",
@@ -6727,6 +6995,11 @@
             "rank": 9,
             "spell": "05d5f598-dca0-5144-b846-56f387c85245"
           }
+        ],
+        "predicate": [
+          {
+            "not": "feat:sorcerer-dedication"
+          }
         ]
       },
       {
@@ -6750,7 +7023,12 @@
             "spell": "088c1f48-de0f-5b8a-83b3-24ce61a928bc"
           }
         ],
-        "predicate": ["elemental-influence:air"]
+        "predicate": [
+          "elemental-influence:air",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6773,7 +7051,12 @@
             "spell": "86c529b1-5a2f-5bac-9c74-674544b5bd32"
           }
         ],
-        "predicate": ["elemental-influence:earth"]
+        "predicate": [
+          "elemental-influence:earth",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6796,7 +7079,12 @@
             "spell": "ef82adde-90cc-5a59-9424-8690ccf303e7"
           }
         ],
-        "predicate": ["elemental-influence:fire"]
+        "predicate": [
+          "elemental-influence:fire",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6819,7 +7107,12 @@
             "spell": "088c1f48-de0f-5b8a-83b3-24ce61a928bc"
           }
         ],
-        "predicate": ["elemental-influence:metal"]
+        "predicate": [
+          "elemental-influence:metal",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6842,7 +7135,12 @@
             "spell": "abeac3de-816d-5bf4-b439-cdf69d369efd"
           }
         ],
-        "predicate": ["elemental-influence:water"]
+        "predicate": [
+          "elemental-influence:water",
+          {
+            "not": "feat:sorcerer-dedication"
+          }
+        ]
       },
       {
         "key": "RepertoireSpells",
@@ -6865,51 +7163,105 @@
             "spell": "3dcf91db-01f1-596c-96b5-d635c0248044"
           }
         ],
-        "predicate": ["elemental-influence:wood"]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "primal",
-        "attribute": "cha",
-        "preparation": "focus",
         "predicate": [
+          "elemental-influence:wood",
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["87889c0f-1a02-511d-91d3-390744da4fb7"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:primal",
+                  {
+                    "or": [
+                      "item:slug:resist-energy",
+                      "item:slug:unfettered-movement",
+                      "item:slug:elemental-form",
+                      "item:slug:energy-aegis",
+                      "item:slug:earthquake",
+                      "item:slug:wrathful-storm",
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:air",
+                          {
+                            "or": ["item:slug:tailwind", "item:slug:wall-of-wind", "item:slug:chain-lightning"]
+                          }
+                        ]
+                      },
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:earth",
+                          {
+                            "or": ["item:slug:pummeling-rubble", "item:slug:earthbind", "item:slug:petrify"]
+                          }
+                        ]
+                      },
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:fire",
+                          {
+                            "or": ["item:slug:breathe-fire", "item:slug:fireball", "item:slug:tree-of-seasons"]
+                          }
+                        ]
+                      },
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:metal",
+                          {
+                            "or": ["item:slug:thunderstrike", "item:slug:lightning-bolt", "item:slug:chain-lightning"]
+                          }
+                        ]
+                      },
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:water",
+                          {
+                            "or": [
+                              "item:slug:hydraulic-push",
+                              "item:slug:aqueous-orb",
+                              "item:slug:scintillating-safeguard"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "and": [
+                          "feature:bloodline:elemental:wood",
+                          {
+                            "or": [
+                              "item:slug:cleanse-cuisine",
+                              "item:slug:wall-of-thorns",
+                              "item:slug:tangling-creepers"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["c40ee852-ac07-5a59-af68-e0383d5bde1e"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["bfdb0911-2ba1-5913-8f75-0b6f1cb7ce36"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -6917,7 +7269,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["ee906916-8267-5eba-9245-3d942a8d231b"]
   },
   {
     "id": "bf3e70a1-bc08-59ee-a2f0-86b9c5d272ba",
@@ -7164,6 +7517,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "primal",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["af8ee728-af1c-5a6b-b950-6f9f2c2997c8"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["5941ff1f-a24f-50bd-ba9e-4da95ebb23f8"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["6e16cfbf-2261-5cde-b110-a1d2758bc20e"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "primal",
         "attribute": "cha",
@@ -7213,51 +7610,52 @@
             "rank": 9,
             "spell": "a38c5303-30ba-573f-ba85-624c5dc04dc1"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "primal",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["af8ee728-af1c-5a6b-b950-6f9f2c2997c8"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:primal",
+                  {
+                    "or": [
+                      "item:slug:charm",
+                      "item:slug:laughing-fit",
+                      "item:slug:enthrall",
+                      "item:slug:suggestion",
+                      "item:slug:hallucination",
+                      "item:slug:mislead",
+                      "item:slug:visions-of-danger",
+                      "item:slug:uncontrollable-dance",
+                      "item:slug:resplendent-mansion"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["5941ff1f-a24f-50bd-ba9e-4da95ebb23f8"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["6e16cfbf-2261-5cde-b110-a1d2758bc20e"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -7265,7 +7663,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["c279bb2a-2217-5e1d-b048-2fb3a8d0c086"]
   },
   {
     "id": "a3d2ad6b-dce3-5a06-bf40-6486488962e8",
@@ -7491,6 +7890,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "occult",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["b320c9de-f7fc-5de7-a5b8-1cf3b0c76024"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["2706542c-ca39-559b-a0e8-004e9c3e008a"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["1edc43e5-0a9d-55df-90f9-8b86732575f8"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "occult",
         "attribute": "cha",
@@ -7540,51 +7983,52 @@
             "rank": 9,
             "spell": "e551a4eb-8b73-5a89-979e-a15f470a28ce"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "occult",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["b320c9de-f7fc-5de7-a5b8-1cf3b0c76024"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:occult",
+                  {
+                    "or": [
+                      "item:slug:illusory-disguise",
+                      "item:slug:stupefy",
+                      "item:slug:blindness",
+                      "item:slug:outcasts-curse",
+                      "item:slug:mariners-curse",
+                      "item:slug:cursed-metamorphosis",
+                      "item:slug:warp-mind",
+                      "item:slug:quandary",
+                      "item:slug:phantasmagoria"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["2706542c-ca39-559b-a0e8-004e9c3e008a"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["1edc43e5-0a9d-55df-90f9-8b86732575f8"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -7592,7 +8036,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["bca3422b-602d-542c-aac2-de3415dc9be6"]
   },
   {
     "id": "f516e37e-17f1-52a9-ae68-f1295bac3981",
@@ -7827,6 +8272,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "arcane",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["8d5216bd-ffc0-5d10-accf-153abc93fd34"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["47d04609-efd1-5a84-89aa-17a06ba6c820"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["a6214318-8cea-54ff-ae3c-5feadb6433fd"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "arcane",
         "attribute": "cha",
@@ -7876,51 +8365,52 @@
             "rank": 9,
             "spell": "c59f4c18-32ac-5cd1-b3d2-7215c3e00868"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "arcane",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["8d5216bd-ffc0-5d10-accf-153abc93fd34"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:arcane",
+                  {
+                    "or": [
+                      "item:slug:force-barrage",
+                      "item:slug:dispel-magic",
+                      "item:slug:haste",
+                      "item:slug:translocate",
+                      "item:slug:scouting-eye",
+                      "item:slug:disintegrate",
+                      "item:slug:retrocognition",
+                      "item:slug:quandary",
+                      "item:slug:implosion"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["47d04609-efd1-5a84-89aa-17a06ba6c820"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["a6214318-8cea-54ff-ae3c-5feadb6433fd"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -7928,7 +8418,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["5b83bc6e-a8a0-5db7-85ff-6a50bfd6d3c5"]
   },
   {
     "id": "8cb9780e-aa61-54ed-b65c-c6c0bb51955c",
@@ -7975,7 +8466,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.feCnVrPPlKhl701x"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["e825f670-ca26-5e2d-bae8-264644bd01eb"]
   },
   {
     "id": "80a7e8b2-eaf7-582a-9bb1-b5e786b2333f",
@@ -8114,7 +8606,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.H6ziAPvCipTPG8SH"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["4dfb8ee0-3f9a-5f3b-a4dc-08cfc22bc7ee"]
   },
   {
     "id": "afabffee-3894-5f19-aaaa-e2b35c07c132",
@@ -8340,6 +8833,50 @@
       },
       {
         "key": "SpellcastingEntry",
+        "slug": "sorcerer-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus",
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["f217d095-238b-5bbc-a4a2-53cb7828541e"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          }
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["68822a0f-0688-5d7a-8c14-045807fee942"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:advanced-bloodline"
+        ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "sorcerer-focus",
+        "spells": ["066aba54-4456-581c-8fc8-fd8e590e2eb3"],
+        "predicate": [
+          {
+            "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          "feat:greater-bloodline"
+        ]
+      },
+      {
+        "key": "SpellcastingEntry",
         "slug": "sorcerer",
         "tradition": "divine",
         "attribute": "cha",
@@ -8389,51 +8926,52 @@
             "rank": 9,
             "spell": "c23eeb10-88b1-58d0-9b0e-326d9538d589"
           }
-        ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "sorcerer-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus",
+        ],
         "predicate": [
           {
-            "not": "parent:granter:slug:crossblooded-evolution"
+            "not": "feat:sorcerer-dedication"
           }
         ]
       },
       {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["f217d095-238b-5bbc-a4a2-53cb7828541e"],
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "blood-magic-spell",
         "predicate": [
           {
             "not": "parent:granter:slug:crossblooded-evolution"
+          },
+          {
+            "or": [
+              {
+                "and": ["item:trait:focus", "item:trait:sorcerer"]
+              },
+              {
+                "and": [
+                  "item:spell-slot",
+                  "spellcasting:category:spontaneous",
+                  "spellcasting:tradition:divine",
+                  {
+                    "or": [
+                      "item:slug:harm",
+                      "item:slug:see-the-unseen",
+                      "item:slug:bind-undead",
+                      "item:slug:talking-corpse",
+                      "item:slug:invoke-spirits",
+                      "item:slug:vampiric-exsanguination",
+                      "item:slug:execute",
+                      "item:slug:canticle-of-everlasting-grief",
+                      "item:slug:wails-of-the-damned"
+                    ]
+                  }
+                ]
+              }
+            ]
           }
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["68822a0f-0688-5d7a-8c14-045807fee942"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "sorcerer-focus",
-        "spells": ["066aba54-4456-581c-8fc8-fd8e590e2eb3"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        ],
+        "priority": 121
       }
     ],
     "externalIds": {
@@ -8441,7 +8979,8 @@
     },
     "data": {
       "tags": ["sorcerer-bloodline"]
-    }
+    },
+    "supersedes": ["0cf34f9c-4d24-57d4-96b4-0e7a7bd320d6"]
   },
   {
     "id": "01898f88-49ce-5eb6-8d2e-948ad8e197dc",
@@ -8901,6 +9440,30 @@
         "item": "f2561e46-20d1-55ef-aa22-012ef49b0ca8"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["6901a0c0-97db-5150-b426-9c8896e8f4d7"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["89a09daa-0da7-556a-8354-4dd77c3defd5"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["d949b7b2-ced3-5c77-9391-0c5459094859"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -8947,30 +9510,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["6901a0c0-97db-5150-b426-9c8896e8f4d7"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["89a09daa-0da7-556a-8354-4dd77c3defd5"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["d949b7b2-ced3-5c77-9391-0c5459094859"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -9101,12 +9640,17 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["self:effect:rage", "item:melee"]
       }
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.EEUTd0jAyfwTLzjk"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["19e6fb74-5a63-5323-9669-62b1e2d0cc89"]
   },
   {
     "id": "58ad3ae5-80f9-5eb2-8296-d09d380169d4",
@@ -9307,7 +9851,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.VgmfNKtQLgBaNi5r"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6e5f9073-4c78-5aec-9f2c-b992c1d352be"]
   },
   {
     "id": "af13a15a-a438-5444-ac83-0b17e337dad9",
@@ -9350,7 +9895,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.z5G0o04uV65zyxDB"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["a0fd4553-2bbb-5386-babf-3af4be105853"]
   },
   {
     "id": "b732d376-aca5-5c2d-818d-e13827f0996e",
@@ -9596,7 +10142,41 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Your versatile vials can be used to heal a living creature "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(ternary(gte(@item.level,18),4,ternary(gte(@item.level,12),3,ternary(gte(@item.level,4),2,1))))d6"
+                  }
+                ],
+                "healing": true
+              },
+              {
+                "type": "text",
+                "text": " Hit Points. A creature can drink the vial for this benefit, or you can throw the vial at a willing creature within 20 feet as an Interact action to heal that creature. In either case, a vial used this way loses the acid and splash traits and gains the coagulant and healing traits, plus the elixir trait if a creature drinks it."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Field Vials"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.eNZnx4LISDNftbx2"
     },
@@ -9718,7 +10298,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.pyo0vmxUFIFX2GNl"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["19aa4ef3-529c-5b9d-9ab7-53a4ecb27d7c"]
   },
   {
     "id": "ff6a2f07-0b7d-5b06-8b8e-69d318098f26",
@@ -9750,7 +10331,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.13QpCrR8a8XULbJa"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["391bd2f1-0714-5923-8b82-ff2e8cebf706"]
   },
   {
     "id": "8d7b6ab1-d15e-503f-a6db-6eaaa37457ef",
@@ -10021,6 +10603,30 @@
         "item": "232063d2-a0ab-588a-8dd5-aa90edad1f75"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["93c888b1-1d38-5ab1-a90f-ca5f14bf5c19"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["0479bfa9-6558-52c5-9517-18fb56a2a2c8"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["fd12c1df-87bd-5b3d-9c57-8b3e5ccfc11e"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -10067,30 +10673,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["93c888b1-1d38-5ab1-a90f-ca5f14bf5c19"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["0479bfa9-6558-52c5-9517-18fb56a2a2c8"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["fd12c1df-87bd-5b3d-9c57-8b3e5ccfc11e"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -10686,7 +11268,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.malYpr0CYL4fDGhr"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6421caf6-3497-5925-84b7-01bea699111d"]
   },
   {
     "id": "552d916e-991d-5aca-932e-88196ec2bf8a",
@@ -10730,7 +11313,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.FeBsYn2mHfMVDZvw"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["60cf4c6d-5485-5f2f-8180-e359fa7d96c3"]
   },
   {
     "id": "4f8f1bd4-977d-5f57-88a9-93c275a8c25c",
@@ -11057,7 +11641,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.VLiT503OLOM3vaDx"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["066da884-e18b-5c71-a6b2-858790239493"]
   },
   {
     "id": "c3ee01bb-5f4a-5fa6-b2a2-d68bcac75b69",
@@ -11111,7 +11696,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.lgo65ldX7WkXC8Ir"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["2ce1f5ef-0da0-5b9c-a19a-0d117ee37f33"]
   },
   {
     "id": "bb935777-523b-59b9-8bcc-0e4380e28003",
@@ -11260,7 +11846,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Q1VfQZp49hkhY0HY"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9e13b8c6-f5f3-5538-bb60-1901e72cc78f"]
   },
   {
     "id": "1e44b18f-3bea-5e91-bc59-0937980d5a3a",
@@ -11344,7 +11931,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.xygfZopqXBJ6dKBA"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["4f9d4173-b79a-5a6b-af81-ac8611fd95f7"]
   },
   {
     "id": "15f06395-2660-5244-8f22-7641d4249ab4",
@@ -11438,7 +12026,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.76cwNLJEm4Yetnee"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["243661bf-b1d1-5c17-a790-3852709ec04a"]
   },
   {
     "id": "f1a2c4d9-5dad-53c0-9c28-7ef519ed6a14",
@@ -12572,7 +13161,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["34f79156-eaf8-5883-a5cc-6f165e86d821"]
   },
   {
     "id": "b98f06e4-3971-5db5-a6ca-53b12cd567de",
@@ -12671,7 +13261,8 @@
     },
     "data": {
       "tags": ["investigator-methodology"]
-    }
+    },
+    "supersedes": ["85df7f3d-e3f3-5477-8a66-e09a01c355e9"]
   },
   {
     "id": "1d261035-f1db-5239-8f72-d99b76441661",
@@ -12760,7 +13351,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ypfT3iybew6ZSIUl"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["fd227112-60a1-59a5-929e-3968ff622956"]
   },
   {
     "id": "5ccd6137-5839-527e-a447-213aec993c68",
@@ -12788,7 +13380,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:selfish-shield"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Each enemy in your champion's aura takes a –1 status penalty to attack rolls against you until the start of your next turn. Effect: Exalted Reaction (Desecrator)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.uptzvOLrZ3fctrl2"
     },
@@ -12974,7 +13584,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.KxpaxUSuBC7hr4F7"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["8be4a333-1205-53c6-9d6a-c15382501958"]
   },
   {
     "id": "3c05aa17-9603-5c37-bb84-8173d9955ead",
@@ -13012,12 +13623,17 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:category:unarmed", "item:group:brawling"]
       }
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.VgZIutWjFl8oZQFi"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["7946ec7d-aa4d-5a70-87c2-be75d22f6686"]
   },
   {
     "id": "d5d901f6-538b-56ff-bb29-a0c96843dc74",
@@ -13102,7 +13718,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.F4brPlp1tHGUqyuI"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["d6dbbf89-dd29-523e-90fe-5d573badfdb4"]
   },
   {
     "id": "ad1ca39f-4245-5a3e-a0dc-b1fcb4c94f75",
@@ -13231,7 +13848,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.IxxPEahbqXwIXum7"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["afec2666-3400-5eac-a4ad-1e0345f129f5"]
   },
   {
     "id": "9086046b-62e1-505a-94ca-d60c04b53861",
@@ -13259,11 +13877,20 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["alchemical-bomb-damage"],
+        "slug": "splash",
+        "mode": "upgrade",
+        "value": "@attr.int"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.8QAFgy9U8PxEa7Dw"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["696986f3-7759-53c2-a54a-6753080efb63"]
   },
   {
     "id": "4e0ac1c5-e994-5bf8-b3fe-0bccfa57c98d",
@@ -13304,7 +13931,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.qC0Iz6SlG2i9gv6g"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6539b0fd-86e8-5320-a3ba-dc4e89613983"]
   },
   {
     "id": "56293a49-1aa2-5884-b11c-4d69f3dff437",
@@ -13336,7 +13964,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.V4Jt7eDnJBLv5bDj"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["ee08c6ed-8f1e-5497-bf29-53f8c1998253"]
   },
   {
     "id": "f7c2289c-8482-5d29-a14b-71d79ded3695",
@@ -13374,7 +14003,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.6zo2PJGYoig7nFpR"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["f936e316-8971-5750-a0f2-ff3d7d06eb72"]
   },
   {
     "id": "9bda42ad-2179-5f7a-a7f4-5267f693ed66",
@@ -13645,6 +14275,30 @@
         "item": "20fd42c2-903d-5a05-936b-85ebf57f4714"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["97ec82bf-f942-55b2-b9e7-d1d4f1197f24"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["41ef5551-6398-5366-b133-e2a5ebd1bdd5"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["722396c4-f707-5d59-b11a-ed2a67b3f6e6"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -13691,30 +14345,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["97ec82bf-f942-55b2-b9e7-d1d4f1197f24"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["41ef5551-6398-5366-b133-e2a5ebd1bdd5"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["722396c4-f707-5d59-b11a-ed2a67b3f6e6"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -13758,7 +14388,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["ebacd816-747c-54c4-8345-9e5819351bca"]
   },
   {
     "id": "685dee31-9d1b-59a1-a900-12bfdf0ddf95",
@@ -13831,7 +14462,8 @@
     },
     "data": {
       "tags": ["investigator-methodology"]
-    }
+    },
+    "supersedes": ["d0480e94-885b-5bfd-9bfe-883972d695a6"]
   },
   {
     "id": "73c2f5a3-ca9f-5702-92c3-d8560e5d1a5d",
@@ -13902,7 +14534,12 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "08a9699f-907a-5703-9b93-50f54043a095"
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.XPPG7nN9pxt0sjMg"
     },
@@ -14088,7 +14725,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["ea7e1bec-e2e0-56fa-b136-72ee9914d16e"]
   },
   {
     "id": "584fc2ce-e31e-522b-9a0d-a850d2aa5059",
@@ -14202,6 +14840,27 @@
         "mode": "upgrade",
         "value": 18,
         "predicate": ["class:barbarian", "feature:greater-weapon-specialization", "item:oversized"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "energy",
+        "choices": [
+          {
+            "value": "cold",
+            "label": "Cold"
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity"
+          },
+          {
+            "value": "fire",
+            "label": "Fire"
+          }
+        ],
+        "prompt": "Select an energy type for Raging Resistance.",
+        "rollOption": "giant-instinct-energy",
+        "predicate": ["feature:giant-instinct", "class:barbarian"]
       }
     ],
     "externalIds": {
@@ -14209,7 +14868,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["db75655f-1c22-5db8-9ef6-bc3c484159c6"]
   },
   {
     "id": "66762403-046a-5213-bda8-33392fee4dab",
@@ -14258,7 +14918,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.JWDfzYub3JfuEtth"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6e3bc94c-bd5e-5af3-bd61-d70d129b1110"]
   },
   {
     "id": "a6e04aa5-951c-533c-b901-0ba7c6b77bde",
@@ -14296,7 +14957,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.95LI24ZSx0d4qfKX"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["1948fbdf-8daf-5eee-9319-984fee2566f6"]
   },
   {
     "id": "ab17c277-98d3-5b43-bd83-d525cde7f866",
@@ -14522,7 +15184,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.MEwvBnT2VsO5lQ6I"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["ac4cf930-418e-5408-8ddb-040930094e0c"]
   },
   {
     "id": "538b2444-4cc7-5bd7-8ff6-149ffd5112e2",
@@ -14580,7 +15243,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.RGs4uR3CAvgbtBAA"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["e80ca624-8e82-5a9b-b9de-917106732273"]
   },
   {
     "id": "9a0f3902-c0a6-5b4b-bd74-95d7c80c34ab",
@@ -14708,7 +15372,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.JJcaVijwRt9dsnac"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["41e5a172-6004-5a07-9bf8-9f040b7397eb"]
   },
   {
     "id": "f000c13f-9324-5f6d-b6fc-80370ba0db0e",
@@ -14767,7 +15432,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.1BKdOJ0HNL6Eg3xw"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["be98bb39-8d39-5ff9-8151-f22c1f7459b6"]
   },
   {
     "id": "01bfa449-1a9f-57e6-a8f2-7ec20a31ef56",
@@ -14817,7 +15483,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.tnqyQrhrZeDtDvcO"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9c0cc665-cc26-523d-9317-e9212f9edfee"]
   },
   {
     "id": "92f23a7a-b929-534c-9d8f-8d944a674737",
@@ -14880,7 +15547,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.TuL0UfqH14MtqYVh"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["77c453e2-e70f-5b4e-bcd0-ba33809b8cf7"]
   },
   {
     "id": "19e6a96b-8678-514f-9c84-aa4e295835c0",
@@ -14989,7 +15657,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.7JjhxMFo8DMwpGx0"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["bbd80f08-e76c-52ee-b120-f6e2ea634d56"]
   },
   {
     "id": "b1ee9aad-a9ac-5f32-8194-ad0a829020f2",
@@ -15169,7 +15838,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Cq6NjvcKZOMySBVj"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["cf4d8175-e0e8-5d12-b2dc-9ade8aa08b78"]
   },
   {
     "id": "4dc74cb4-369c-50a6-b07e-529b34d4c808",
@@ -15214,7 +15884,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.BZnqKnqKVImjSIFE"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["fb9e1b52-aafb-5d9f-8583-5828ad4aabb7"]
   },
   {
     "id": "56818b0c-847e-5795-bcd6-1412fee448da",
@@ -15384,7 +16055,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.dU7xRpg4kFd01hwZ"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["c7140088-a963-555e-b109-4704f18451f8"]
   },
   {
     "id": "732657df-1221-51c5-bcc6-062e76d56eef",
@@ -15449,7 +16121,8 @@
     },
     "data": {
       "tags": ["investigator-methodology"]
-    }
+    },
+    "supersedes": ["8d508168-2509-5fb2-bb46-e8b6ab7fac80"]
   },
   {
     "id": "9b70b421-92f8-5e7e-a202-f14d879e708a",
@@ -15497,12 +16170,20 @@
         "key": "Proficiency",
         "selector": "class-dc",
         "rank": "expert"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:clue-in"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "investigator-expertise"
       }
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.PFvB79O2VFdiAeSj"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["8a0ee6e0-98c4-5e81-97a9-0f6af66cf215"]
   },
   {
     "id": "ef512500-0ff3-5c27-85f4-c2328b3a2c7a",
@@ -15547,7 +16228,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.OMZs5y16jZRW9KQK"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["5fefe9e8-181a-5a9b-a34a-7ec5bd77836d"]
   },
   {
     "id": "a88d3661-5329-5b59-a7d1-c0049f20859b",
@@ -15710,7 +16392,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Pk3Ht0KZyFxSeL07"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["b2fe733e-7dcf-5369-bd59-ac6be9c09fcc"]
   },
   {
     "id": "43a43263-2595-5289-8367-d6aa3d98cd71",
@@ -15811,7 +16494,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.voiSCh7ZXA2ogwiC"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9956b4f3-479d-58f6-b56f-11d5c5d1f5da"]
   },
   {
     "id": "5311da0e-05a2-5fc1-b672-19a3e744276a",
@@ -16236,6 +16920,30 @@
         "item": "afe1fd2b-9f6e-5c54-8677-b3c176cf4dc4"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["794fae16-e55f-57c8-ba13-abb022e6c5d4"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["e36b2171-4a83-5e50-8cea-7374c656557e"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["d2ec7cec-a755-51f3-9e36-e446fb1bfd05"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -16282,30 +16990,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["794fae16-e55f-57c8-ba13-abb022e6c5d4"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["e36b2171-4a83-5e50-8cea-7374c656557e"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["d2ec7cec-a755-51f3-9e36-e446fb1bfd05"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -16584,6 +17268,30 @@
         "item": "7b46ae75-e3e9-5f7b-9c55-6e385b0c28c5"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["bd189974-9a9b-52d2-b1f8-fd146a47570a"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["69529bad-93f5-560c-b96a-958a2e9c7071"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["ea00e787-61b2-5192-8ed7-618f16415173"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -16630,30 +17338,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["bd189974-9a9b-52d2-b1f8-fd146a47570a"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["69529bad-93f5-560c-b96a-958a2e9c7071"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["ea00e787-61b2-5192-8ed7-618f16415173"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -16746,7 +17430,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.rrzItB68Er0DzKx7"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["81305eed-14b1-5ea2-aaee-cbafacc1cb89"]
   },
   {
     "id": "d6291ae8-15bf-5df7-b0b2-71ca0bcf6bcf",
@@ -16802,7 +17487,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.flEx8eY0NinF9XZU"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["db613ee7-aba4-5367-b34c-48d0ded695a2"]
   },
   {
     "id": "ab81d6d0-31ed-513e-8b96-b91cda51f134",
@@ -16845,7 +17531,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.0iidKkzC2yy13lIf"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["e37bd2bd-6856-5465-8cf2-416ebf149059"]
   },
   {
     "id": "66baaaff-a45f-5600-942f-fd30206196d7",
@@ -16908,7 +17595,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.CoRfFkisEsHE1e43"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9b415754-c008-57b0-b8d4-fc5bc506ce61"]
   },
   {
     "id": "0dc1a0cb-8e7f-5869-91bc-2ffb8120f06b",
@@ -17006,7 +17694,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.uhHg9BXBiHpL5ndS"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["c513a70a-95a1-583b-a2f7-6e04dd6e8aa2"]
   },
   {
     "id": "35479ea5-3285-5a24-949b-f5e3232e5025",
@@ -17066,7 +17755,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.88Q33X2a0iYPkbzd"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["97fd9c1d-901b-5632-8740-38fd283b1da7"]
   },
   {
     "id": "1d512236-985d-5fea-b3c7-802d0825bb6f",
@@ -17110,7 +17800,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.lxImO5D0qWp0gXFB"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["f071d96d-17ba-5493-be0d-285945b6d6d3"]
   },
   {
     "id": "bb0b9fe3-12e7-5019-830e-0c40de7a29d2",
@@ -17245,7 +17936,62 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can drink the contents of one your versatile vials to suppress the drawback you take from one mutagen currently affecting you for 1 minute. A vial used this way loses the acid, bomb, and splash traits and gains the elixir trait. If you have more than one drawback due to Combine Elixirs or a similar ability, drinking the vial suppresses one drawback of your choice."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Field Vials"
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:consumable", "item:trait:mutagen"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you use a mutagen, you gain a number of temporary Hit Points equal to your Intelligence modifier (minimum 0) plus half your level. These temporary Hit Points last for 1 minute or until the mutagen's duration expires, whichever comes first. You can't gain temporary HP from drinking a mutagen again for 1 minute."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Mutagenist Field Benefit"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "not": "self:effect:mutagenist-field-benefit"
+          }
+        ],
+        "display": {
+          "label": "Field Benefit"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.tvdb1jkjl2bRZjSp"
     },
@@ -17494,8 +18240,12 @@
               "type": "paragraph",
               "content": [
                 {
+                  "type": "ref",
+                  "id": "06237a2b-da11-5816-a0b5-74e643f79584"
+                },
+                {
                   "type": "text",
-                  "text": "Time Whether by accident, fate, or purposeful meddling, you exist slightly outside of time."
+                  "text": " Whether by accident, fate, or purposeful meddling, you exist slightly outside of time."
                 }
               ]
             }
@@ -17612,7 +18362,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.PRJYLksQEwT39bTl"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6dbb9d46-98b3-541f-9d77-01f202ba5471"]
   },
   {
     "id": "0892168d-0dcd-5994-9b59-bf72b582aab4",
@@ -17669,7 +18420,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.D2AE8RfMlZ3D1FuV"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["55580c56-e13c-577d-8164-10f1c52fbafc"]
   },
   {
     "id": "737e99da-744c-53bf-86cf-d8dd593bcf72",
@@ -17856,7 +18608,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.6FasgIXUJ1X8ekRn"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["8992b6a2-7215-5858-8fc7-f295da99d47d"]
   },
   {
     "id": "d47bb8af-52db-55ca-ba9d-955810f90c7f",
@@ -17901,7 +18654,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.Jtn7IugykXDlIoZq"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["12812def-09b5-58f4-aa95-ba38de35b3af"]
   },
   {
     "id": "d4877c70-8138-5fab-ad1f-621831a6f9f6",
@@ -18290,7 +19044,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.571c1aGnvNVwfF6b"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["1a4b75e5-3809-5ce0-bcc1-15e4b091f6f6"]
   },
   {
     "id": "7b37047f-2d16-53f0-a76d-b7f42c031ac9",
@@ -18411,7 +19166,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ibX2EhKkyUtbOHLj"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["cc6f0fea-585b-5d14-8886-2a8cf36b19ea"]
   },
   {
     "id": "9a99861e-9d1e-5cdd-896a-1a22f0174d11",
@@ -18592,7 +19348,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.LzYi0OuOoypNb6jd"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["73f3e3aa-76b9-5b53-8fad-5404ddabab6a"]
   },
   {
     "id": "abddbe82-6e56-578f-ac42-2bee968ceeb5",
@@ -18624,7 +19381,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.1K6m6AVmn3r8XZ9d"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["fe9583cc-1969-515b-8074-cf72f41447e1"]
   },
   {
     "id": "b6917cf4-49ba-59e7-88ed-2671b0d67c30",
@@ -18688,7 +19446,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.7JK2a1D3VeWDcObo"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["d21b41f5-873e-5c3c-888e-0b5ccbd3d3da"]
   },
   {
     "id": "2cfcb8c9-464e-52cf-b94e-a9b7f28197a3",
@@ -18725,7 +19484,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.SB8UJ8rZmvbcBweJ"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["256e47ea-d517-5bab-84ea-166132873620"]
   },
   {
     "id": "fd752ef0-7894-5d19-acce-c3f5bcf71268",
@@ -18766,7 +19526,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.RQH6vigvhmiYKKjg"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["d3f74ba1-7766-5291-a72c-2019956e9470"]
   },
   {
     "id": "9207b045-fbee-54ae-a6c7-b7d5f982e108",
@@ -18849,7 +19610,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.sPtl05wwTpqFI0lL"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["f2921ae0-2bef-5e21-ba32-4ba0d26e55af"]
   },
   {
     "id": "e689385d-5fb7-5212-8343-0ecffac779a2",
@@ -18947,7 +19709,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.WZUCvxqbigXos1L9"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["ebadb975-ec58-5919-a388-14c510b4ecc8"]
   },
   {
     "id": "b56df669-1b6d-50a7-8127-9afb3cbcd813",
@@ -18988,7 +19751,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.ie6xDX9GMEcA2Iuq"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["bf4fd636-475a-55b0-aec2-f156bb4e4aaf"]
   },
   {
     "id": "b9b20798-cd94-521f-9c34-4b1d401dd78a",
@@ -19272,7 +20036,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.TUOeATt52P43r5W0"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["380fd931-b5f6-5820-b37a-4cd9f894f39e"]
   },
   {
     "id": "280d606f-4827-5c9f-b790-235d4a0c97f9",
@@ -19345,7 +20110,70 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:flash-of-grandeur"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The enemy also takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "@attr.cha",
+                    "damageType": "spirit",
+                    "category": "persistent"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage, and it can't recover from this persistent damage while affected by the _revealing light_ from your Flash of Grandeur."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:destructive-vengeance"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An enemy damaged by the initial reaction's damage also takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "@attr.cha",
+                    "damageType": "spirit",
+                    "category": "persistent"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.3XK573A7GH1rrLgO"
     },
@@ -19397,7 +20225,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.cU2ofQLj7pg6wTSi"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["6bfe8e5b-9a02-5bb0-ba3f-12e6d1fec694"]
   },
   {
     "id": "3739d302-62c3-5083-93de-9c8fc8f7c7d5",
@@ -19456,7 +20285,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.NXUOtO9NytHQurlg"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["9233352f-bd47-5b74-9411-927a4621b799"]
   },
   {
     "id": "9574d8bf-4ce7-515f-bedc-c0d63a8d588e",
@@ -19610,7 +20440,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.y6qnbUc8y0815QNE"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["8b635e8b-1e81-5d33-bb73-7f848c1e275b"]
   },
   {
     "id": "d4a886f5-3153-5914-8ea6-d292a1144414",
@@ -19642,7 +20473,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.dmK1wya8GBi9MmCB"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["2a26b36d-43a7-5a88-9a36-6879b37d635b"]
   },
   {
     "id": "61fe137b-36af-55f7-bc01-cc5668f5768a",
@@ -19950,7 +20782,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.gmnx7e1g08bppbqt"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["97537530-2d20-5a35-8a92-fed8efb16404"]
   },
   {
     "id": "05ebb301-a963-53c7-a973-df922d7fd099",
@@ -20110,7 +20943,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["b338b0ce-19e8-5d69-b279-8c03999f67a9"]
   },
   {
     "id": "4d12310b-0747-5805-8fce-945a1e24bc9a",
@@ -20169,7 +21003,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.2Fe4YZCvAr9Yf6w7"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["d975957e-940b-56c4-a8f0-0b65ce9e9a54"]
   },
   {
     "id": "3d5efc92-0962-5bf7-b01f-53e6d80540dc",
@@ -20269,7 +21104,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.pthjQIK9pDxnbER6"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["55e433d4-ba7b-52a6-8b82-91e8d83291c1"]
   },
   {
     "id": "0ebd8f7f-c43e-5809-a1f6-61a504e94504",
@@ -20479,7 +21315,8 @@
     },
     "data": {
       "tags": ["barbarian-instinct"]
-    }
+    },
+    "supersedes": ["d3f2c30b-d892-54bc-9301-920315d21dbe"]
   },
   {
     "id": "52e48ccd-7388-5f74-9607-42520281c19b",
@@ -20524,7 +21361,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.U74JoAcLHTOsZG6q"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["360528de-3425-5916-8f9e-a18735106b70"]
   },
   {
     "id": "4476c91a-3c03-556a-8740-6fd8ac441f39",
@@ -20572,7 +21410,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.beW1OqibVQ3fBvRw"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["965732cf-2791-5dc8-aad1-3360489b4514"]
   },
   {
     "id": "cde76fa8-b709-5548-91d9-059d1c57d554",
@@ -20843,6 +21682,30 @@
         "item": "1bb97dac-c5b1-59d6-b7ad-47faa61e6015"
       },
       {
+        "key": "SpellcastingEntry",
+        "slug": "oracle-focus",
+        "tradition": "divine",
+        "attribute": "cha",
+        "preparation": "focus"
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["f2daa081-afed-5c16-9f60-5d0ee3bdfce1"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["0e6aa125-cfdc-5559-83ac-6d7b69e51bc9"],
+        "predicate": ["feat:advanced-revelation"]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "oracle-focus",
+        "spells": ["1a23d936-4d61-5009-9a88-a96af45ce325"],
+        "predicate": ["feat:greater-revelation"]
+      },
+      {
         "key": "RepertoireSpells",
         "entry": "oracle",
         "spells": [
@@ -20889,30 +21752,6 @@
             "gte": ["self:level", 11]
           }
         ]
-      },
-      {
-        "key": "SpellcastingEntry",
-        "slug": "oracle-focus",
-        "tradition": "divine",
-        "attribute": "cha",
-        "preparation": "focus"
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["f2daa081-afed-5c16-9f60-5d0ee3bdfce1"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["0e6aa125-cfdc-5559-83ac-6d7b69e51bc9"],
-        "predicate": ["feat:advanced-revelation"]
-      },
-      {
-        "key": "FocusSpells",
-        "entry": "oracle-focus",
-        "spells": ["1a23d936-4d61-5009-9a88-a96af45ce325"],
-        "predicate": ["feat:greater-revelation"]
       }
     ],
     "externalIds": {
@@ -21030,7 +21869,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.haoTkr2U5k7kaAKN"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["14305674-9462-5795-affd-3fe7d4f9735d"]
   },
   {
     "id": "70a9f509-9d25-5818-8ab6-facb500ccea4",
@@ -21205,6 +22045,26 @@
             ]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can apply the contents of a versatile vial to a weapon or piece of ammunition as an injury poison. Add the versatile vial's initial damage to the first successful Strike with that weapon or ammunition. The substance becomes inert at the end of your current turn."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Field Vials"
+        }
       }
     ],
     "externalIds": {
@@ -21331,7 +22191,8 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.8BOFeRE7ZfJ02N0O"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["a203d7d0-5295-5e7c-b2cc-b5280ce48bf9"]
   },
   {
     "id": "78a6f9d9-5f9c-5fa1-b8ec-1561525fb8d5",
@@ -21386,12 +22247,21 @@
         "key": "Proficiency",
         "selector": "attack:unarmed",
         "rank": "expert"
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": [
+          {
+            "gte": ["item:proficiency:rank", 2]
+          }
+        ]
       }
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.F5BHEav90oOJ2LwN"
     },
-    "data": {}
+    "data": {},
+    "supersedes": ["d635c08c-1088-54fb-bef4-762d4fbedcca"]
   },
   {
     "id": "db43ce0f-9654-54cd-aab5-5efad0921d95",

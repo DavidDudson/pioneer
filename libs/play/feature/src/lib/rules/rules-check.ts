@@ -24,6 +24,7 @@ import * as z from 'zod';
 
 import { EXAMPLE_ACTIONS } from './actions-example';
 import { EXAMPLE_CONTENT_ENTRIES } from './content-entry-examples';
+import type { JsonValue } from './example-json';
 import { EXAMPLE_FILTER_ENTRIES } from './filter-examples';
 import { EXAMPLE_GRANT_ENTRIES } from './grant-examples';
 import { pointAt } from './point-at';
@@ -42,6 +43,7 @@ export const RulesSchema = {
   RichText: 'rich-text',
   ContentEntry: 'content-entry',
 } as const;
+
 export type RulesSchema = ValueOf<typeof RulesSchema>;
 
 const SCHEMAS: Readonly<Record<RulesSchema, z.ZodType>> = {
@@ -84,6 +86,7 @@ export const RulesTool = {
   Filters: 'filters',
   Actions: 'actions',
 } as const;
+
 export type RulesTool = ValueOf<typeof RulesTool>;
 
 export const RULES_TOOL_KEYS: Readonly<Record<RulesTool, string>> = {
@@ -100,8 +103,10 @@ const PLAYER_CORE = PackId.parse('player-core');
 const playerCoreId = (slug: string): string => contentId(PLAYER_CORE, EntrySlug.parse(slug));
 const playerCorePage = { kind: 'book', book: 'player-core', page: 1 };
 const JSON_INDENT = 2;
+
 /** The level the example predicate tests for. */
 const EXAMPLE_LEVEL = 5;
+
 /** Raise a Shield's circumstance bonus to AC. */
 const RAISED_SHIELD_BONUS = 2;
 
@@ -109,7 +114,7 @@ const RAISED_SHIELD_BONUS = 2;
 const EXAMPLE_FORMULA = '10 + @attr.dex.capped + @prof.ac';
 
 /** A valid starting value per schema, so the page opens on something that passes. */
-const EXAMPLE_VALUES: Readonly<Record<RulesSchema, unknown>> = {
+const EXAMPLE_VALUES: Readonly<Record<RulesSchema, JsonValue>> = {
   [RulesSchema.Predicate]: [
     'self:condition:frightened',
     { or: ['action:seek', 'terrain:forest'] },
@@ -188,52 +193,74 @@ export function rulesExample(tool: RulesTool): string {
   if (tool === RulesTool.Formula) {
     return EXAMPLE_FORMULA;
   }
+
   if (tool === RulesTool.Statistics) {
     return JSON.stringify(EXAMPLE_STATISTICS, undefined, JSON_INDENT);
   }
+
   if (tool === RulesTool.Grants) {
     return EXAMPLE_GRANT_ENTRIES;
   }
+
   if (tool === RulesTool.Filters) {
     return EXAMPLE_FILTER_ENTRIES;
   }
+
   if (tool === RulesTool.Actions) {
     return EXAMPLE_ACTIONS;
   }
+
   const schema = tool === RulesTool.Verdict ? RulesSchema.Predicate : tool;
+
   return JSON.stringify(EXAMPLE_VALUES[schema], undefined, JSON_INDENT);
 }
 
 export const CheckStatus = { Valid: 'valid', NotJson: 'not-json', Invalid: 'invalid' } as const;
+
 export type CheckStatus = ValueOf<typeof CheckStatus>;
 
 export type CheckOutcome =
   /** `parsed` is the validated value encoded back to JSON, as Pioneer would store or send it. */
   | { readonly status: typeof CheckStatus.Valid; readonly parsed: string }
   | { readonly status: typeof CheckStatus.NotJson }
-  | { readonly status: typeof CheckStatus.Invalid; readonly issues: readonly CheckIssue[] };
+  | { readonly status: typeof CheckStatus.Invalid; readonly issues: ReadonlyArray<CheckIssue> };
 
 /** A problem with the checked value; one in a formula also has the formula with a caret under the mistake. */
 interface CheckIssue extends FieldIssue {
   readonly pointer?: string;
 }
 
-type JsonParse = { readonly ok: true; readonly value: unknown } | { readonly ok: false };
+/** Any JSON value. */
+const Json = z.json();
+
+type Json = z.infer<typeof Json>;
+
+type JsonParse = { readonly ok: true; readonly value: Json } | { readonly ok: false };
 
 function parseJson(text: string): JsonParse {
   try {
-    return { ok: true, value: JSON.parse(text) };
+    const json = Json.safeParse(JSON.parse(text));
+
+    return json.success ? { ok: true, value: json.data } : { ok: false };
   } catch {
     return { ok: false };
   }
 }
 
+/** What holds other values by key or position. */
+const Container = z.union([z.array(Json), z.record(z.string(), Json)]);
+
 /** The value at `path` inside `value`, or undefined when the path leads nowhere. */
-function valueAt(value: unknown, path: FieldIssue['path']): unknown {
-  let inside = value;
+function valueAt(value: Json, path: FieldIssue['path']): Json | undefined {
+  let inside: Json | undefined = value;
+
   for (const segment of path) {
-    inside = typeof inside === 'object' && inside !== null ? Reflect.get(inside, segment) : undefined;
+    const container = Container.safeParse(inside);
+    inside = container.success
+      ? Object.entries(container.data).find(([name]) => name === String(segment))?.[1]
+      : undefined;
   }
+
   return inside;
 }
 
@@ -241,12 +268,11 @@ function valueAt(value: unknown, path: FieldIssue['path']): unknown {
  * The issue, with a pointer when its descriptor names a formula position (`FormulaSource`) and the field holds
  * the formula's text.
  */
-function withPointer(json: unknown, issue: FieldIssue): CheckIssue {
-  const formula = valueAt(json, issue.path);
+function withPointer(json: Json, issue: FieldIssue): CheckIssue {
+  const formula = z.string().safeParse(valueAt(json, issue.path));
   const position = TextPosition.safeParse(issue.message.params?.['position']);
-  return typeof formula === 'string' && position.success
-    ? { ...issue, pointer: pointAt(formula, position.data) }
-    : issue;
+
+  return formula.success && position.success ? { ...issue, pointer: pointAt(formula.data, position.data) } : issue;
 }
 
 /** What stops JSON text from reading: it is not JSON, or the value has issues. */
@@ -257,10 +283,13 @@ export type JsonRead<Value> = { readonly status: typeof CheckStatus.Valid; reado
 /** Parse `text` as JSON, then decode it with `target`, pointing into formulas that fail. Never throws. */
 export function readJson<Value>(target: z.ZodType<Value>, text: string): JsonRead<Value> {
   const json = parseJson(text);
+
   if (!json.ok) {
     return { status: CheckStatus.NotJson };
   }
+
   const result = target.safeParse(json.value);
+
   return result.success
     ? { status: CheckStatus.Valid, value: result.data }
     : {
@@ -272,6 +301,7 @@ export function readJson<Value>(target: z.ZodType<Value>, text: string): JsonRea
 /** Parse `text` as JSON, then validate it against `schema`. Never throws. */
 export function checkRulesJson(schema: RulesSchema, text: string): CheckOutcome {
   const target = SCHEMAS[schema];
+
   return checkOutcome(target, readJson(target, text));
 }
 

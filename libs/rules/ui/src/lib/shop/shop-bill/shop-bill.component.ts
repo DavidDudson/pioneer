@@ -1,9 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { DescriptionItem, DescriptionList, LocaleFormat, Stack, Text } from '@pioneer/frontier';
-import { filter, merge } from 'rxjs';
+import { DescriptionItem, DescriptionList, injectTranslate, LocaleFormat, Stack, Text } from '@pioneer/frontier';
 
 import { coinsText, ShopBillFor, ShopMessage } from '../shop-offer';
 import type { CoinCount } from '../shop-offer';
@@ -26,9 +24,9 @@ const UNAFFORDABLE: Readonly<Record<ShopBillFor, string>> = {
 })
 export class ShopBill {
   /** The cost of the quantity picked; none for an item with no price. */
-  public readonly cost = input.required<readonly CoinCount[]>();
+  public readonly cost = input.required<ReadonlyArray<CoinCount>>();
   /** The character's coins; none when they have no coins. */
-  public readonly coins = input.required<readonly CoinCount[]>();
+  public readonly coins = input.required<ReadonlyArray<CoinCount>>();
   public readonly affordable = input.required<boolean>();
   /** Id of the reason shown when they can't afford it. */
   public readonly reasonId = input.required<string>();
@@ -37,9 +35,8 @@ export class ShopBill {
 
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
-  readonly #loaded = this.#i18n.events$.pipe(filter((event) => event.type === 'translationLoadSuccess'));
   /** Re-read when the messages load or the language changes, so a line is never a raw key. */
-  readonly #messages = toSignal(merge(this.#i18n.langChanges$, this.#loaded));
+  readonly #messages = injectTranslate();
 
   protected readonly Message = ShopMessage;
   protected readonly reason: Signal<string> = computed(() => UNAFFORDABLE[this.subject()]);
@@ -47,16 +44,18 @@ export class ShopBill {
   protected readonly costText: Signal<string> = computed(() => {
     this.#messages();
     const cost = this.cost();
+
     return cost.length === 0 ? this.#i18n.translate(ShopMessage.Free) : this.#text(cost);
   });
 
   protected readonly coinsText: Signal<string> = computed(() => {
     this.#messages();
     const coins = this.coins();
+
     return coins.length === 0 ? this.#i18n.translate(ShopMessage.NoCoins) : this.#text(coins);
   });
 
-  #text(counts: readonly CoinCount[]): string {
+  #text(counts: ReadonlyArray<CoinCount>): string {
     return coinsText(counts, (coin, count) =>
       this.#i18n.translate(ShopMessage.Coin, { coin, count: this.#format.number(count) }),
     );

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
+import type { ComponentInputs } from '../../testing/component-inputs';
 import { ImageAspect, ImageDisplay, ImageFit, ImageLoading, ImageSize } from './image.component';
 
 const PORTRAIT = 'https://example.test/portrait.webp';
@@ -12,18 +13,23 @@ interface Rendered {
   readonly img: HTMLImageElement;
 }
 
-async function render(inputs: Readonly<Record<string, unknown>>): Promise<Rendered> {
+async function render(inputs: ComponentInputs<ImageDisplay>): Promise<Rendered> {
   const fixture = TestBed.createComponent(ImageDisplay);
+
   for (const [name, value] of Object.entries({ src: PORTRAIT, ...inputs })) {
     fixture.componentRef.setInput(name, value);
   }
+
   await fixture.whenStable();
+  // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   const host = fixture.nativeElement as HTMLElement;
   const frame = host.querySelector('span');
   const img = host.querySelector('img');
+
   if (frame === null || img === null) {
     throw new Error('fr-image rendered no frame or <img>');
   }
+
   return { fixture, frame, img };
 }
 
@@ -74,9 +80,9 @@ describe(ImageDisplay, () => {
     [ImageAspect.Portrait, 'aspect-portrait'],
     [ImageAspect.Landscape, 'aspect-landscape'],
     [ImageAspect.Wide, 'aspect-wide'],
-  ])('shapes the %s frame from a token', async (aspect, shape) => {
+  ])('shapes the %s frame from a token', async (aspect, frameClass) => {
     const { frame } = await render({ alt: 'Art', aspect });
-    expect(frame.classList).toContain(shape);
+    expect(frame.classList).toContain(frameClass);
   });
 
   it.each([

@@ -8,27 +8,31 @@ import mordredFixture from './fixtures/mordred.json';
 import { ImportKind, PathbuilderName } from './import-kind';
 import type { ImportKind as ImportKindType } from './import-kind';
 import { PathbuilderProblem, readPathbuilderExport } from './read-pathbuilder-export';
-import type { PathbuilderImport } from './read-pathbuilder-export';
+import type { PathbuilderImport, PathbuilderInput } from './read-pathbuilder-export';
 
-function read(input: unknown): PathbuilderImport {
+function read(input: PathbuilderInput): PathbuilderImport {
   const result = readPathbuilderExport(input);
+
   if (!result.ok) {
     throw new Error(`Expected a readable export, got ${result.problem}`);
   }
+
   return result.value;
 }
 
-function problemOf(input: unknown): PathbuilderProblem | undefined {
+function problemOf(input: PathbuilderInput): PathbuilderProblem | undefined {
   const result = readPathbuilderExport(input);
+
   return result.ok ? undefined : result.problem;
 }
 
-function issuePaths(input: unknown): readonly (readonly PropertyKey[])[] {
+function issuePaths(input: PathbuilderInput): ReadonlyArray<ReadonlyArray<PropertyKey>> {
   const result = readPathbuilderExport(input);
+
   return result.ok ? [] : result.issues.map((issue) => issue.path);
 }
 
-function namesOf(value: PathbuilderImport, kind: ImportKindType): readonly string[] {
+function namesOf(value: PathbuilderImport, kind: ImportKindType): ReadonlyArray<string> {
   return value.names.filter((entry) => entry.kind === kind).map((entry) => entry.name);
 }
 
@@ -90,7 +94,12 @@ describe('readPathbuilderExport: golden fixture (Briar Rose)', () => {
   test('skips placeholders: unset deity and Pathbuilder\'s "Unarmored" armour rows', () => {
     expect(namesOf(briar, ImportKind.Deity)).toEqual([]);
     expect(namesOf(briar, ImportKind.Item)).not.toContain('Unarmored');
-    expect(namesOf(briar, ImportKind.Item)).toHaveLength(18);
+    expect(namesOf(briar, ImportKind.Item)).toHaveLength(19);
+  });
+
+  test('keeps the runes of the "Unarmored" clothing row on worn Explorer\'s Clothing', () => {
+    const clothing = briar.items.find((item) => item.name === "Explorer's Clothing");
+    expect(clothing).toMatchObject({ worn: true, runes: { potency: 2, resilient: 1, property: ['Raiment'] } });
   });
 
   test('carries rituals, languages and lores with ranks', () => {
@@ -145,7 +154,7 @@ describe('readPathbuilderExport: golden fixture (Mordred)', () => {
   });
 
   test('reads boosts by set: ancestry free boosts with the ancestry, each class of a dual class a set, gradual boosts folded into the next free set', () => {
-    expect<readonly (readonly unknown[])[]>(
+    expect<ReadonlyArray<ReadonlyArray<unknown>>>(
       mordred.boosts.map(({ source, level, attributes }) => [source, level, attributes]),
     ).toStrictEqual([
       [BoostSource.Ancestry, 1, [Attribute.Strength, Attribute.Charisma]],
@@ -159,6 +168,7 @@ describe('readPathbuilderExport: golden fixture (Mordred)', () => {
     ]);
   });
 });
+
 describe('readPathbuilderExport', () => {
   test('reads JSON text as well as a parsed object', () => {
     expect(read(JSON.stringify(minimal))).toEqual(read(minimal));
@@ -168,7 +178,7 @@ describe('readPathbuilderExport', () => {
     const value = read(minimal);
     expect(value.boosts).toEqual([]);
     expect(value.flaws).toEqual([]);
-    expect<readonly string[]>(value.identity.classes).toEqual(['Fighter']);
+    expect<ReadonlyArray<string>>(value.identity.classes).toEqual(['Fighter']);
     expect(value.lores).toEqual([]);
     expect(namesOf(value, ImportKind.Spell)).toEqual([]);
     expect(value.reported.proficiencies).toEqual({});
@@ -183,6 +193,7 @@ describe('readPathbuilderExport', () => {
       classBoosts: [],
       mapLevelledBoosts: {},
     };
+
     const abilities = { ...minimal.build.abilities, breakdown };
     const value = read({ ...minimal, build: { ...minimal.build, abilities } });
     expect(value.flaws).toStrictEqual([Attribute.Intelligence, Attribute.Charisma]);

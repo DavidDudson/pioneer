@@ -1,92 +1,22 @@
-import { TestBed } from '@angular/core/testing';
-import type { ComponentFixture } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
+import {
+  add,
+  button,
+  chips,
+  LEVELS,
+  menuFields,
+  menuGroups,
+  menuHasSearch,
+  operator,
+  panel,
+  press,
+  RARE,
+  render,
+  type,
+} from './filter-bar-testing';
 import { FilterBar } from './filter-bar.component';
-import { FilterKind, FilterOperator, isComplete, operatorsFor, valueText } from './filter-bar.types';
-import type { FilterCondition, FilterField } from './filter-bar.types';
-
-const RARITY: FilterField = {
-  id: 'rarity',
-  label: 'Rarity',
-  kind: FilterKind.Set,
-  options: [
-    { value: 'common', label: 'Common', count: 12 },
-    { value: 'rare', label: 'Rare', count: 3 },
-    { value: 'unique', label: 'Unique' },
-  ],
-};
-
-const FIELDS: readonly FilterField[] = [
-  RARITY,
-  { id: 'level', label: 'Level', kind: FilterKind.Range },
-  {
-    id: 'consumable',
-    label: 'Consumable',
-    kind: FilterKind.Flag,
-    options: [
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No' },
-    ],
-  },
-];
-
-interface Rendered {
-  readonly fixture: ComponentFixture<FilterBar>;
-  readonly host: HTMLElement;
-  /** The value, as the last change left it. */
-  readonly value: () => readonly FilterCondition[];
-}
-
-async function render(value: readonly FilterCondition[] = []): Promise<Rendered> {
-  TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
-  const fixture = TestBed.createComponent(FilterBar);
-  fixture.componentRef.setInput('fields', FIELDS);
-  fixture.componentRef.setInput('value', value);
-  await fixture.whenStable();
-  return { fixture, host: fixture.nativeElement as HTMLElement, value: () => fixture.componentInstance.value() };
-}
-
-function button(host: HTMLElement, name: string | RegExp): HTMLButtonElement {
-  const found = [...host.querySelectorAll<HTMLButtonElement>('button')].find((candidate) => {
-    const text = (candidate.getAttribute('aria-label') ?? candidate.textContent).trim();
-    return typeof name === 'string' ? text === name : name.test(text);
-  });
-  if (found === undefined) {
-    throw new Error(`Expected a button named ${String(name)}`);
-  }
-  return found;
-}
-
-async function press(rendered: Rendered, name: string | RegExp): Promise<void> {
-  button(rendered.host, name).click();
-  await rendered.fixture.whenStable();
-}
-
-async function type(rendered: Rendered, label: string, text: string): Promise<void> {
-  const input = rendered.host.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`);
-  if (input === null) {
-    throw new Error(`Expected a ${label} box`);
-  }
-  input.value = text;
-  input.dispatchEvent(new Event('input'));
-  await rendered.fixture.whenStable();
-}
-
-function chips(host: HTMLElement): string[] {
-  return [...host.querySelectorAll('button')]
-    .map((candidate) => candidate.getAttribute('aria-label') ?? '')
-    .filter((label) => label.startsWith('Edit filter'))
-    .map((label) => label.replace('Edit filter: ', ''));
-}
-
-function echo(key: string): string {
-  return key;
-}
-
-const RARE: FilterCondition = { field: 'rarity', operator: FilterOperator.Is, values: ['rare'] };
-const LEVELS: FilterCondition = { field: 'level', operator: FilterOperator.Between, values: ['3', '5'] };
+import { FilterOperator } from './filter-bar.types';
 
 describe(FilterBar, () => {
   it('shows each filter as a chip reading field, operator and values', async () => {
@@ -97,85 +27,144 @@ describe(FilterBar, () => {
   it('has only the Add filter button when nothing is set', async () => {
     const { host } = await render();
     expect(chips(host)).toStrictEqual([]);
-    expect(() => button(host, 'Clear all')).toThrow('Expected a button named Clear all');
-    expect(host.querySelector('fr-filter-editor')).toBeNull();
+    expect(() => button('Clear all')).toThrow('Expected a button named Clear all');
+    expect(panel(host)).toBeNull();
   });
 
-  it('adds a set filter: field, operator, value, apply', async () => {
+  it('lists the properties in a searchable menu, grouped, ungrouped first', async () => {
     const rendered = await render();
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Rarity');
-    await press(rendered, 'is not');
+    await press(rendered, /^Add filter/u);
+
+    expect(menuGroups()).toContain('Filter by');
+    expect(menuGroups()).toContain('Details');
+    expect(menuHasSearch()).toBe(true);
+    expect(menuFields().slice(0, 2)).toStrictEqual(['Rarity', 'Trait']);
+  });
+
+  it('makes a draft chip from a picked property and opens its editor, with no filter yet', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
+
+    expect(rendered.value()).toStrictEqual([]);
+    expect(chips(rendered.host)).toStrictEqual(['Rarity is']);
+    expect(panel(rendered.host)).not.toBeNull();
+  });
+
+  it('adds a set filter as its value is picked, with no Apply', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
     await press(rendered, 'Rare (3)');
-    await press(rendered, 'Apply');
+    expect(rendered.value()).toStrictEqual([RARE]);
+    expect(() => button('Apply')).toThrow('Expected a button named Apply');
+  });
+
+  it('adds is empty with no value, as a finished chip with no editor to fill', async () => {
+    const rendered = await render();
+    await add(rendered, 'Holder');
+    expect(rendered.value()).toStrictEqual([]);
+    await operator(rendered, 'Holder', 'is empty');
+
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+    expect(chips(rendered.host)).toStrictEqual(['Holder is empty']);
+  });
+
+  it('keeps is empty until a holder is chosen again', async () => {
+    const rendered = await render([{ field: 'holder', operator: FilterOperator.Is, values: ['kyra'] }]);
+    await operator(rendered, 'Holder', 'is empty');
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+    await operator(rendered, 'Holder', 'is');
+    expect(rendered.value()).toStrictEqual([{ field: 'holder', operator: 'isEmpty', values: [] }]);
+  });
+
+  it('keeps the editor open on the filter just added, and closes it on Done', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
+    await press(rendered, 'Common (12)');
+    expect(panel(rendered.host)).not.toBeNull();
+    await operator(rendered, 'Rarity', 'is any of');
+    await press(rendered, 'Rare (3)');
+    expect(rendered.value()).toStrictEqual([{ field: 'rarity', operator: 'isAnyOf', values: ['common', 'rare'] }]);
+    await press(rendered, 'Done');
+    expect(panel(rendered.host)).toBeNull();
+    expect(rendered.value()).toHaveLength(1);
+  });
+
+  it('changes the operator of a draft before it has a value', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
+    await operator(rendered, 'Rarity', 'is not');
+    await press(rendered, 'Rare (3)');
     expect(rendered.value()).toStrictEqual([{ field: 'rarity', operator: 'isNot', values: ['rare'] }]);
-    expect(rendered.host.querySelector('fr-filter-editor')).toBeNull();
   });
 
-  it('defaults to the first operator of the field', async () => {
-    const rendered = await render();
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Rarity');
-    await press(rendered, 'Common (12)');
-    await press(rendered, 'Apply');
-    expect(rendered.value()).toStrictEqual([{ field: 'rarity', operator: 'is', values: ['common'] }]);
-  });
-
-  it('keeps one value for is, and several for is any of', async () => {
-    const rendered = await render();
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Rarity');
-    await press(rendered, 'Common (12)');
-    await press(rendered, 'Rare (3)');
-    await press(rendered, 'Apply');
-    expect(rendered.value()[0]?.values).toStrictEqual(['rare']);
-
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Rarity');
-    await press(rendered, 'is any of');
-    await press(rendered, 'Common (12)');
-    await press(rendered, 'Rare (3)');
-    await press(rendered, 'Apply');
-    expect(rendered.value()[1]).toStrictEqual({ field: 'rarity', operator: 'isAnyOf', values: ['common', 'rare'] });
+  it('keeps the first value when is any of narrows to is', async () => {
+    const rendered = await render([{ field: 'rarity', operator: FilterOperator.IsAnyOf, values: ['rare', 'common'] }]);
+    await operator(rendered, 'Rarity', 'is');
+    expect(rendered.value()).toStrictEqual([RARE]);
   });
 
   it('adds a range filter with an open end', async () => {
     const rendered = await render();
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Level');
-    await press(rendered, 'is between');
+    await add(rendered, 'Level');
+    await operator(rendered, 'Level', 'is between');
     await type(rendered, 'Minimum', '3');
-    await press(rendered, 'Apply');
     expect(rendered.value()).toStrictEqual([{ field: 'level', operator: 'between', values: ['3', ''] }]);
     expect(chips(rendered.host)).toStrictEqual(['Level is between from 3']);
   });
 
-  it('adds a flag filter', async () => {
+  it('adds a flag filter from a segmented yes or no', async () => {
     const rendered = await render();
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Consumable');
+    await add(rendered, 'Consumable');
     await press(rendered, 'Yes');
-    await press(rendered, 'Apply');
     expect(rendered.value()).toStrictEqual([{ field: 'consumable', operator: 'is', values: ['yes'] }]);
   });
 
-  it('will not apply a filter with no value', async () => {
+  it('adds a date filter from date boxes', async () => {
     const rendered = await render();
-    await press(rendered, 'Add filter');
-    expect(button(rendered.host, 'Apply').disabled).toBe(true);
-    await press(rendered, 'Rarity');
-    expect(button(rendered.host, 'Apply').disabled).toBe(true);
-    await press(rendered, 'Common (12)');
-    expect(button(rendered.host, 'Apply').disabled).toBe(false);
+    await add(rendered, 'Released');
+    await operator(rendered, 'Released', 'is between');
+    await type(rendered, 'Minimum', '2026-01-02');
+    await type(rendered, 'Maximum', '2026-03-04');
+    expect(rendered.value()).toStrictEqual([
+      { field: 'released', operator: 'between', values: ['2026-01-02', '2026-03-04'] },
+    ]);
   });
 
-  it('changes a filter in place, starting from its values', async () => {
+  it('adds a text filter once the typing settles', async () => {
+    const rendered = await render();
+    await add(rendered, 'Name');
+    await type(rendered, 'Name', 'kyra');
+    await vi.waitFor(() => {
+      expect(rendered.value()).toStrictEqual([{ field: 'name', operator: 'is', values: ['kyra'] }]);
+    });
+  });
+
+  it('shows up to 8 options as a toggle group and more as a searchable list', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
+    expect(rendered.host.querySelector('fr-toggle-group')).not.toBeNull();
+    expect(rendered.host.querySelector('fr-combobox')).toBeNull();
+    await press(rendered, 'Done');
+    await add(rendered, 'Trait');
+    expect(rendered.host.querySelector('fr-toggle-group')).toBeNull();
+    expect(rendered.host.querySelector('fr-combobox')).not.toBeNull();
+  });
+
+  it('changes a filter in place as its values change, starting from its values', async () => {
     const rendered = await render([RARE, LEVELS]);
-    await press(rendered, 'Edit filter: Rarity is Rare');
-    expect(button(rendered.host, 'Rare (3)').getAttribute('aria-pressed')).toBe('true');
+    await press(rendered, 'Rare');
+    expect(button('Rare (3)').getAttribute('aria-pressed')).toBe('true');
     await press(rendered, 'Common (12)');
-    await press(rendered, 'Apply');
     expect(rendered.value()).toStrictEqual([{ field: 'rarity', operator: 'is', values: ['common'] }, LEVELS]);
+  });
+
+  it('drops a filter whose values were all cleared when the editor is closed', async () => {
+    const rendered = await render([RARE, LEVELS]);
+    await press(rendered, 'Rare');
+    await press(rendered, 'Rare (3)');
+    expect(rendered.value()).toStrictEqual([RARE, LEVELS]);
+    await press(rendered, 'Done');
+    expect(rendered.value()).toStrictEqual([LEVELS]);
   });
 
   it('removes one filter, or all of them', async () => {
@@ -186,32 +175,25 @@ describe(FilterBar, () => {
     expect(rendered.value()).toStrictEqual([]);
   });
 
-  it('closes the panel on cancel without changing anything', async () => {
-    const rendered = await render([RARE]);
-    await press(rendered, 'Add filter');
-    await press(rendered, 'Cancel');
-    expect(rendered.host.querySelector('fr-filter-editor')).toBeNull();
-    expect(rendered.value()).toStrictEqual([RARE]);
-  });
-});
-
-describe('filter bar types', () => {
-  it('offers each kind its operators, the default first', () => {
-    expect(operatorsFor(FilterKind.Set)).toStrictEqual(['is', 'isNot', 'isAnyOf']);
-    expect(operatorsFor(FilterKind.Flag)).toStrictEqual(['is', 'isNot']);
-    expect(operatorsFor(FilterKind.Range)).toStrictEqual(['is', 'between']);
+  it('drops a draft chip that is removed', async () => {
+    const rendered = await render();
+    await add(rendered, 'Rarity');
+    await press(rendered, 'Remove filter: Rarity is');
+    expect(chips(rendered.host)).toStrictEqual([]);
+    expect(panel(rendered.host)).toBeNull();
   });
 
-  it('calls a filter complete once it has what its operator needs', () => {
-    expect(isComplete({ field: 'a', operator: FilterOperator.Is, values: [] })).toBe(false);
-    expect(isComplete({ field: 'a', operator: FilterOperator.Is, values: ['x'] })).toBe(true);
-    expect(isComplete({ field: 'a', operator: FilterOperator.IsAnyOf, values: [] })).toBe(false);
-    expect(isComplete({ field: 'a', operator: FilterOperator.Between, values: ['', ''] })).toBe(false);
-    expect(isComplete({ field: 'a', operator: FilterOperator.Between, values: ['', '4'] })).toBe(true);
-  });
+  it('opens Add filter on a slash, but not while typing in a box', async () => {
+    const rendered = await render();
+    const input = document.createElement('input');
+    document.body.append(input);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+    await rendered.fixture.whenStable();
+    expect(document.querySelector('.cdk-overlay-container fr-filter-menu')).toBeNull();
+    input.remove();
 
-  it('reads option labels, falling back to the value', () => {
-    const condition: FilterCondition = { field: 'rarity', operator: FilterOperator.IsAnyOf, values: ['common', 'x'] };
-    expect(valueText(RARITY, condition, echo)).toBe('Common, x');
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+    await rendered.fixture.whenStable();
+    expect(document.querySelector('.cdk-overlay-container fr-filter-menu')).not.toBeNull();
   });
 });

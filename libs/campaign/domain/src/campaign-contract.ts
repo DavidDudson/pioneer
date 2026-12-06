@@ -14,8 +14,12 @@ import {
 } from './campaign-fields';
 import { InviteSummary } from './campaign-invite';
 import { CampaignItemApprovalContract } from './campaign-item-approval-contract';
+import { CampaignItemTransferContract } from './campaign-item-transfer-contract';
+import { CampaignKeyItemContract } from './campaign-key-item-contract';
 import { CampaignPacks } from './campaign-packs';
+import { CampaignPage, CampaignPageQuery } from './campaign-page';
 import { CampaignParty } from './campaign-party';
+import { CampaignPartyStashContract } from './campaign-party-stash-contract';
 import { CampaignRoster } from './campaign-roster';
 import { CampaignRuleLimitContract } from './campaign-rule-limit-contract';
 import { CampaignVariantRules, EnableVariantRuleBody } from './campaign-variant-rules';
@@ -31,37 +35,43 @@ const ByVariantRule = z.object({ id: CampaignId, variantId: EnabledVariantRuleId
 const Done = z.strictObject({});
 
 export const CreateCampaignBody = z.object({ name: CampaignName });
+
 export type CreateCampaignBody = z.infer<typeof CreateCampaignBody>;
 
 /** What creating an invite returns: the invite, and its token, which is never shown again. */
 export const IssuedInvite = z.object({ invite: InviteSummary, token: InviteToken });
+
 export type IssuedInvite = z.output<typeof IssuedInvite>;
 
 export const JoinCampaignBody = z.object({ token: InviteToken });
+
 export type JoinCampaignBody = z.infer<typeof JoinCampaignBody>;
 
 /** Who becomes the GM: one of the campaign's members. */
 export const TransferGmBody = z.object({ memberId: CampaignMemberId });
+
 export type TransferGmBody = z.infer<typeof TransferGmBody>;
 
 /** Which of the actor's characters joins the party. */
 export const AttachCharacterBody = z.object({ characterId: CharacterId });
+
 export type AttachCharacterBody = z.infer<typeof AttachCharacterBody>;
 
 /** Which pack the GM enables. */
 export const EnablePackBody = z.object({ packId: EnabledPackId });
+
 export type EnablePackBody = z.infer<typeof EnablePackBody>;
 
 /** The campaign HTTP API, shared by `campaign-infrastructure` and `campaign-feature`. */
 export const CampaignContract = {
-  /** The actor's campaigns, in the order they joined them. */
+  /** A page of the actor's campaigns, in the order they joined them, narrowed by the filters; the page says how many there are. */
   list: new Endpoint({
     method: HttpMethod.Get,
     path: '/campaigns',
     params: NoParams,
-    query: NoQuery,
+    query: CampaignPageQuery,
     body: NoBody,
-    response: z.array(Campaign.codec),
+    response: CampaignPage,
   }),
   /** The campaigns the actor runs and has archived (ADR-0062), in the order they joined them. */
   archived: new Endpoint({
@@ -239,6 +249,9 @@ export const CampaignContract = {
     response: CampaignVariantRules,
   }),
   ...CampaignItemApprovalContract,
+  ...CampaignItemTransferContract,
+  ...CampaignKeyItemContract,
+  ...CampaignPartyStashContract,
   ...CampaignRuleLimitContract,
   /** GM only: invites that still work, newest first. */
   invites: new Endpoint({

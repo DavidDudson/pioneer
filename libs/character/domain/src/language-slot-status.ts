@@ -27,8 +27,9 @@ function languageSubject({ level, feature }: LanguageSlot): SlotSubject {
  * Each language slot up to 20th level, read in order (#470): a pick is invalid when the character knows the language
  * already, or it is rarer than the slot offers; one naming no loaded language reads as any other pick does.
  */
-export function languageStatuses(document: CharacterDocument, content: SlotContent): CharacterSlot[] {
+export function languageStatuses(document: CharacterDocument, content: SlotContent): Array<CharacterSlot> {
   const level = Level.parse(document.level);
+
   return languageSlots(document, languageReads(document, content)).map((slot) => {
     const read: SlotRead = {
       key: slot.key,
@@ -36,13 +37,16 @@ export function languageStatuses(document: CharacterDocument, content: SlotConte
       stored: slot.stored,
       planned: slot.level > level ? slot.level : undefined,
     };
+
     if (slot.stored === undefined || slot.pick !== undefined) {
       return validSlot(read, slot.pick?.name);
     }
+
     const reason =
       slot.problem === undefined
         ? invalidReason(slot.stored, content.lookup)
         : message(LANGUAGE_PROBLEMS[slot.problem]);
+
     return invalidSlot(read, slot.stored, reason);
   });
 }

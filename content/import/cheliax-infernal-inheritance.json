@@ -111,15 +111,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "GrantItem",
-          "raw": {
-            "allowDuplicate": false,
-            "key": "GrantItem",
-            "uuid": "Compendium.pf2e.classfeatures.Item.Censer Implement"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -256,6 +247,390 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:animate-aria",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.GXp4UmJtU7y5W0Sl",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "effects": [
+              {
+                "affects": "allies",
+                "includesSelf": false,
+                "uuid": "Compendium.pf2e.bestiary-effects.Item.Effect: Aura Forte"
+              }
+            ],
+            "key": "Aura",
+            "level": 9,
+            "radius": 30,
+            "traits": ["auditory", "mental", "sonic"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:cephalophix",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.aseZMeOX7zahFwss",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "alwaysActive": true,
+            "key": "RollOption",
+            "option": "reactive-resistance",
+            "selection": "fire",
+            "suboptions": [
+              {
+                "label": "PF2E.TraitAcid",
+                "value": "acid"
+              },
+              {
+                "label": "PF2E.TraitCold",
+                "value": "cold"
+              },
+              {
+                "label": "PF2E.TraitElectricity",
+                "value": "electricity"
+              },
+              {
+                "label": "PF2E.TraitFire",
+                "value": "fire"
+              },
+              {
+                "label": "PF2E.TraitSonic",
+                "value": "sonic"
+              },
+              {
+                "label": "PF2E.TraitSpirit",
+                "value": "spirit"
+              }
+            ],
+            "toggleable": true,
+            "value": true
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "key": "Resistance",
+            "type": "{item|flags.system.rulesSelections.reactiveResistance}",
+            "value": 5
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:cerberus",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.IJNmrR6Xl5OWvkGp",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "darkvision, scent (imprecise) 120 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Can't speak any language"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:enfiron",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.dTCCc0qV1bUG3TZ7",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "truesight"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet, Truespeech"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:erinys",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.KrxJlsL2iG1cuaYq",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "Telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:kophos",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.AwjII9OV7U9Lx5oz",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "painsight, truesight"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.FastHealing",
+          "raw": {
+            "deactivatedBy": ["holy", "silver"],
+            "key": "FastHealing",
+            "type": "regeneration",
+            "value": 25
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.ItemAlteration",
+          "raw": {
+            "itemType": "spell",
+            "key": "ItemAlteration",
+            "mode": "add",
+            "property": "description",
+            "value": [
+              {
+                "text": "{item|description}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "silver"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:living-effigy",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.CAh3tIdAo90ZmM3H",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.speed.details",
+          "raw": "earth glide, forest passage"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "darkvision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Aura",
+          "raw": {
+            "key": "Aura",
+            "level": 11,
+            "predicate": ["ensnaring-vines"],
+            "radius": 30,
+            "traits": ["primal"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:munagola",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.mbu0D45HPRNAwgEU",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "resources",
+          "raw": {
+            "focus": {
+              "max": 1,
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "spellcasting",
+          "raw": {
+            "rituals": {
+              "dc": 27
+            }
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "details.languages.details",
+          "raw": "telepathy 100 feet"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Note",
+          "raw": {
+            "key": "Note",
+            "outcome": ["criticalSuccess", "success"],
+            "selector": "melee-attack-roll",
+            "text": "{item|system.description.value}",
+            "title": "{item|name}",
+            "visibility": "gm"
+          }
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:shadowbound-mare",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.SIQiiVPX1M0RWiGn",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "darkvision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.Resistance",
+          "raw": {
+            "doubleVs": ["non-magical"],
+            "exceptions": ["force", "ghost-touch", "spirit", "vitality"],
+            "key": "Resistance",
+            "predicate": ["shadow-form"],
+            "type": "all-damage",
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:strix-hunter",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.pdGunu9U8dHDSjeI",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "abilities.rules.RollOption",
+          "raw": {
+            "disabledIf": [
+              {
+                "not": "self:effect:stalk-prey"
+              }
+            ],
+            "disabledValue": false,
+            "key": "RollOption",
+            "label": "First hit against prey",
+            "option": "stalk-prey",
+            "toggleable": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "cheliax-infernal-inheritance",
+      "slug": "creature:umbral-shepherd",
+      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.3is3lYgxI3ZrC0ck",
+      "gaps": [
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "perception.details",
+          "raw": "darkvision"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-value",
+          "field": "attributes.weaknesses.type",
+          "raw": "holy"
+        },
+        {
+          "type": "field",
+          "reason": "unmapped-field",
+          "field": "attributes.resistances.doubleVs",
+          "raw": ["non-magical"]
         }
       ]
     },
@@ -452,40 +827,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:spell-effect-diabolical-mantle",
-      "foundry": "Compendium.pf2e.spell-effects.Item.9f5lG32k5RKHtImU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "holy",
-            "value": 5
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:spell-effect-shadow-form",
-      "foundry": "Compendium.pf2e.spell-effects.Item.n5U2OoIzV7Gxdm3K",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "type": "light",
-            "value": "ternary(gte(@item.level,9),10,5)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "equipment:censer-implement",
       "foundry": "Compendium.pf2e.classfeatures.Item.iVBCLXJt3bxf2ERM",
       "gaps": [
@@ -550,38 +891,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:ancestors-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3X8BkDZEDWp90U4u",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:aerial-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:aerial-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:strix"
-          }
         }
       ]
     },
@@ -685,28 +994,6 @@
       "slug": "feat:bugbear-weapon-familiarity",
       "foundry": "Compendium.pf2e.feats-srd.Item.8LfVSVfvaFPAAzyy",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": [
-              {
-                "gte": ["self:level", 5]
-              },
-              {
-                "or": [
-                  "item:base:bastard-sword",
-                  "item:base:capturing-spetum",
-                  "item:base:falchion",
-                  "item:base:scourge",
-                  "item:base:scythe",
-                  "item:base:whip"
-                ]
-              }
-            ]
-          }
-        },
         {
           "type": "text",
           "reason": "missing-key",
@@ -1074,22 +1361,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.pe6cHJzzMm5Tr25G",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:fledgling-flight"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "selfEffect",
@@ -1154,38 +1425,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:pierce-the-light",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ABx8keV4c43gEmeN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fetchling"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:pin-the-spears-in-the-lamb",
       "foundry": "Compendium.pf2e.feats-srd.Item.63HiyXoIndq7yYmV",
       "gaps": [
@@ -1242,48 +1481,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:rokoan-arts",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Xwk41o4fERfM07NR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:status", "item:slug:speak-with-animals"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:status", "item:slug:speak-with-animals"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:strix"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:scarecrow",
       "foundry": "Compendium.pf2e.feats-srd.Item.RivbJYEBUyfLwPh7",
       "gaps": [
@@ -1303,108 +1500,12 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:shadows-assault",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8Qn80RunXaChOM5p",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:shadow-blast", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:shadow-blast", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fetchling"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:shadowy-disguise",
-      "foundry": "Compendium.pf2e.feats-srd.Item.oSA1Ii6gTRGobeSO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:illusory-disguise", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fetchling"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:silo-crop",
       "foundry": "Compendium.pf2e.feats-srd.Item.BoDfpvHIRHXheOyM",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:skirt-the-light",
-      "foundry": "Compendium.pf2e.feats-srd.Item.dor2F3g8gL2KVwX6",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:umbral-journey", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:umbral-journey", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fetchling"
-          }
         }
       ]
     },
@@ -1451,24 +1552,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:swamp-gas-form",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rjPSDCxSbWuQ6LaR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Weakness",
-          "raw": {
-            "key": "Weakness",
-            "predicate": ["self:effect:vapor-form"],
-            "type": "type",
-            "value": "@actor.level"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:symphony-of-agony",
       "foundry": "Compendium.pf2e.feats-srd.Item.pfJXDXtkCTtLT6CL",
       "gaps": [
@@ -1495,38 +1578,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:thrown-voice",
-      "foundry": "Compendium.pf2e.feats-srd.Item.oEvcWFvBnsZ03OGW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:ventriloquism", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:ventriloquism", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:strix"
-          }
         }
       ]
     },
@@ -1565,74 +1616,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:bright-fetchling",
-      "foundry": "Compendium.pf2e.heritages.Item.wHO5luJMODbDLXNi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:light", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:light", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:fetchling"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:deep-fetchling",
-      "foundry": "Compendium.pf2e.heritages.Item.k4AU5tjtngDOIqrB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": [
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitVoid",
-                "value": "void"
-              }
-            ],
-            "flag": "heritageDeepFetchling",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Fetchling.DeepFetchling.Prompt"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Resistance",
-          "raw": {
-            "key": "Resistance",
-            "type": "{item|flags.system.rulesSelections.heritageDeepFetchling}",
-            "value": "max(1,floor(@actor.level/2))"
-          }
         }
       ]
     },
