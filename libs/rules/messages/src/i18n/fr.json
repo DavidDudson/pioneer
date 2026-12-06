@@ -81,10 +81,12 @@
         "clawsOfTheTyrant": "Claws of the Tyrant",
         "clockworkMystery": "Pathfinder Society Clockwork Mystery",
         "tianXiaWorldGuide": "Lost Omens Tian Xia World Guide",
-        "foolishHousekeeping": "Foolish Housekeeping and Other Articles"
+        "foolishHousekeeping": "Foolish Housekeeping and Other Articles",
+        "pioneerExtraRules": "Pioneer Extra Rules"
       },
       "publisher": {
-        "paizo": "Paizo"
+        "paizo": "Paizo",
+        "pioneer": "Pioneer"
       },
       "productLine": {
         "rulebooks": "Livre de règles",
