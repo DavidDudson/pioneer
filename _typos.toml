@@ -12,6 +12,9 @@ extend-exclude = [
   ".agents/**",
   # German terms beside their English source (translator glossary).
   "docs/translation-glossary.md",
+  # Translated catalogs: typos checks English only.
+  "**/i18n/de.json",
+  "**/i18n/fr.json",
 ]
 
 [default]

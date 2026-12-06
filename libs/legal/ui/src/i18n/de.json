@@ -1,0 +1,9 @@
+{
+  "legalCaches": {
+    "loadError": "Die Inhaltscaches konnten nicht geladen werden.",
+    "untitled": "Pioneer-Paket: {pack}",
+    "downloadLabel": "{file}: Download von {pack}",
+    "summary": "{title}: {count, plural, one {# Datei} other {# Dateien}}, {size}",
+    "release": "Foundry-Release {release}"
+  }
+}

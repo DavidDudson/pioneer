@@ -6,7 +6,7 @@ export { ApiError } from './api-error';
 
 export { UNAUTHORIZED_HANDLER, type UnauthorizedHandler } from './unauthorized-handler';
 
-export { type LocaleMessages, provideI18n } from './i18n';
+export { type LocaleMessages, type RootLocaleMessages, provideI18n } from './i18n';
 
 export { IdlePreloading, PREFETCH_WHEN_IDLE } from './idle-preloading';
 

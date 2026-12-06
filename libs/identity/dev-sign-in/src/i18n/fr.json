@@ -1,0 +1,11 @@
+{
+  "identityDev": {
+    "signIn": {
+      "heading": "Utilisateurs de dev",
+      "description": "Développement local uniquement. Connecte en tant qu'utilisateur prédéfini sans fournisseur."
+    },
+    "switch": {
+      "heading": "Utilisateur"
+    }
+  }
+}

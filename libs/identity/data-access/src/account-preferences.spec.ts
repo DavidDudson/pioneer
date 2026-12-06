@@ -48,22 +48,33 @@ interface Harness {
   readonly http: HttpTestingController;
   readonly adopt: Mock<(choices: DisplayChoices) => Promise<void>>;
   readonly reset: Mock<() => Promise<void>>;
+  readonly chooseAsVisitor: Mock<(locale: Locale) => Promise<void>>;
+  readonly forgetVisitor: Mock<() => void>;
 }
 
 function setup(): Harness {
   const adopt = vi.fn<(choices: DisplayChoices) => Promise<void>>(async () => undefined);
   const reset = vi.fn<() => Promise<void>>(async () => undefined);
+  const chooseAsVisitor = vi.fn<(locale: Locale) => Promise<void>>(async () => undefined);
+  const forgetVisitor = vi.fn<() => void>();
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       provideHttpClient(),
       provideHttpClientTesting(),
       provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { retry: false } } })),
-      { provide: LocalePreferences, useValue: { adopt, reset } },
+      { provide: LocalePreferences, useValue: { adopt, reset, chooseAsVisitor, forgetVisitor } },
     ],
   });
 
-  return { preferences: TestBed.inject(AccountPreferences), http: TestBed.inject(HttpTestingController), adopt, reset };
+  return {
+    preferences: TestBed.inject(AccountPreferences),
+    http: TestBed.inject(HttpTestingController),
+    adopt,
+    reset,
+    chooseAsVisitor,
+    forgetVisitor,
+  };
 }
 
 /** Answers `/api/me`, then waits for the preferences request. */
@@ -128,6 +139,47 @@ describe(AccountPreferences, () => {
 
     expect(adopt).not.toHaveBeenCalled();
     expect(reset).not.toHaveBeenCalled();
+  });
+
+  it("keeps a signed-out visitor's language in the browser, not on an account", async () => {
+    const { preferences, http, chooseAsVisitor, forgetVisitor } = setup();
+    const choosing = preferences.chooseLanguage(Locale.English);
+
+    await vi.waitFor(() => {
+      http.expectOne('/api/me').flush(unauthorized, { status: 401, statusText: 'Unauthorized' });
+    });
+    await choosing;
+
+    expect(chooseAsVisitor).toHaveBeenCalledWith(Locale.English);
+    expect(forgetVisitor).not.toHaveBeenCalled();
+    http.expectNone('/api/me/preferences');
+  });
+
+  it("forgets the visitor's language once the account has saved its own choice", async () => {
+    const { preferences, http, forgetVisitor } = setup();
+    const updating = preferences.update({ uiLocale: Locale.English });
+
+    await vi.waitFor(() => {
+      expect(forgetVisitor).not.toHaveBeenCalled();
+      http.expectOne({ method: 'PATCH', url: '/api/me/preferences' }).flush({ uiLocale: 'en' });
+    });
+    await updating;
+
+    expect(forgetVisitor).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the visitor's language when the account cannot save its choice", async () => {
+    const { preferences, http, forgetVisitor } = setup();
+    const updating = preferences.update({ uiLocale: Locale.English });
+
+    await vi.waitFor(() => {
+      http
+        .expectOne({ method: 'PATCH', url: '/api/me/preferences' })
+        .flush({}, { status: 503, statusText: 'Unavailable' });
+    });
+
+    await expect(updating).rejects.toBeInstanceOf(ApiError);
+    expect(forgetVisitor).not.toHaveBeenCalled();
   });
 
   it('shows a change at once, then what the account saved', async () => {

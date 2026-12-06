@@ -2,6 +2,7 @@ import { effect, inject, Injectable, provideAppInitializer, untracked } from '@a
 import type { EnvironmentProviders } from '@angular/core';
 import { IdentityContract, NO_PREFERENCES, patchPreferences } from '@pioneer/identity/domain';
 import type { Preferences } from '@pioneer/identity/domain';
+import type { Locale } from '@pioneer/shared/kernel';
 import { ApiClient, ApiError, LocalePreferences } from '@pioneer/shared/web';
 import type { DisplayChoices } from '@pioneer/shared/web';
 
@@ -125,6 +126,23 @@ export class AccountPreferences {
     return saving;
   }
 
+  /**
+   * Switches the UI language from the shell. A signed-in user saves it to their account, like the settings page; a
+   * visitor keeps it in this browser alone.
+   */
+  public async chooseLanguage(locale: Locale): Promise<void> {
+    // Until the session is known nobody is known to be signed in or out.
+    const user = await this.#session.whenKnown();
+
+    if (user === undefined) {
+      await this.#locale.chooseAsVisitor(locale);
+
+      return;
+    }
+
+    await this.update({ uiLocale: locale });
+  }
+
   async #save(patch: Preferences, generation: number): Promise<void> {
     try {
       await this.#show(patchPreferences(this.#showing, patch), generation);
@@ -132,6 +150,12 @@ export class AccountPreferences {
 
       if (generation === this.#generation) {
         this.#saved = saved;
+
+        if (patch.uiLocale !== undefined) {
+          // The account kept an explicit choice, which replaces what this browser's visitor chose (ADR-0013).
+          this.#locale.forgetVisitor();
+        }
+
         await this.#show(saved, generation);
       }
     } catch (error: unknown) {

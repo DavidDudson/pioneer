@@ -25,3 +25,5 @@ export { RollLogLauncher } from './lib/roll-stage/roll-log-launcher';
 export { RollPresenter } from './lib/roll-stage/roll-presenter';
 
 export { RollStage } from './lib/roll-stage/roll-stage.component';
+
+export { rollMessageLoaders } from './message-loaders';

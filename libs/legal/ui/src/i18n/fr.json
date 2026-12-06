@@ -1,0 +1,9 @@
+{
+  "legalCaches": {
+    "loadError": "Impossible de charger les caches de contenu.",
+    "untitled": "Pack Pioneer : {pack}",
+    "downloadLabel": "{file} : télécharger depuis {pack}",
+    "summary": "{title} : {count, plural, one {# fichier} many {# de fichiers} other {# fichiers}}, {size}",
+    "release": "Version Foundry {release}"
+  }
+}

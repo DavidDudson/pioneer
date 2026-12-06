@@ -1,0 +1,226 @@
+{
+  "frontier": {
+    "alert": {
+      "dismiss": "Schließen"
+    },
+    "async": {
+      "pending": "In Arbeit",
+      "loading": "Wird geladen",
+      "success": "Fertig",
+      "loadFailed": "Das konnte nicht geladen werden. Versuchen Sie es später erneut.",
+      "empty": "Hier ist noch nichts.",
+      "noMatches": "Nichts passt.",
+      "clearFilters": "Filter zurücksetzen",
+      "actionFailed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+      "saveFailed": "Speichern war nicht möglich. Versuchen Sie es erneut."
+    },
+    "inlineField": {
+      "edit": "{label} bearbeiten: {value}"
+    },
+    "saveStatus": {
+      "saving": "{label} wird gespeichert",
+      "saved": "Gespeichert",
+      "revert": "Zurücksetzen"
+    },
+    "sheet": {
+      "close": "{title} schließen"
+    },
+    "tableToolbar": {
+      "filters": "Filter",
+      "columns": "Spalten"
+    },
+    "drawer": {
+      "resize": "Größe von {title} ändern",
+      "width": {
+        "narrow": "Schmal",
+        "default": "Standardbreite",
+        "wide": "Breit"
+      }
+    },
+    "table": {
+      "loadMore": "Mehr laden",
+      "cardMore": "Weitere Details",
+      "loadingMore": "Weitere werden geladen",
+      "retry": "Erneut versuchen",
+      "sortRank": "Sortierposition {rank}",
+      "menu": {
+        "label": "Optionen für {column}",
+        "labelGeneric": "Spaltenoptionen",
+        "sortAscending": "Aufsteigend sortieren",
+        "sortDescending": "Absteigend sortieren",
+        "clearSort": "Sortierung aufheben",
+        "hide": "Spalte ausblenden",
+        "addFilter": "Filter hinzufügen"
+      },
+      "sample": {
+        "groupIdentity": "Identität",
+        "groupPlay": "Spiel",
+        "name": "Name",
+        "ancestry": "Abstammung",
+        "class": "Klasse",
+        "level": "Stufe",
+        "rarity": "Seltenheit",
+        "added": "Hinzugefügt",
+        "id": "ID"
+      },
+      "density": {
+        "label": "Zeilendichte",
+        "compact": "Kompakt",
+        "comfortable": "Komfortabel"
+      }
+    },
+    "viewTabs": {
+      "label": "Gespeicherte Ansichten",
+      "name": "Name der Ansicht",
+      "save": "Ansicht speichern",
+      "remove": "Ansicht {name} entfernen"
+    },
+    "viewOptions": {
+      "trigger": "Spalten",
+      "title": "Spalten",
+      "order": "Reihenfolge",
+      "search": "Spalten suchen",
+      "showAll": "Alle anzeigen",
+      "reset": "Zurücksetzen",
+      "defaultGroup": "Spalten",
+      "density": "Dichte",
+      "presets": "Voreinstellungen",
+      "presetName": "Name der Voreinstellung",
+      "savePreset": "Spalten als Voreinstellung speichern",
+      "removePreset": "Voreinstellung {name} entfernen",
+      "moveUp": "{column} nach oben",
+      "moveDown": "{column} nach unten"
+    },
+    "property": {
+      "bool": {
+        "yes": "Ja",
+        "no": "Nein"
+      }
+    },
+    "breadcrumbs": {
+      "label": "Brotkrumennavigation"
+    },
+    "combobox": {
+      "noMatches": "Keine Treffer"
+    },
+    "toggleGroup": {
+      "clearAll": "Alle abwählen",
+      "clearAllNamed": "Alle {label} abwählen"
+    },
+    "loadMore": {
+      "label": "Mehr laden",
+      "failed": "Weitere konnten nicht geladen werden. Versuchen Sie es erneut."
+    },
+    "meter": {
+      "valueText": "{value} von {max}",
+      "fraction": "{value}/{max}"
+    },
+    "numberInput": {
+      "decrease": "{label} verringern",
+      "increase": "{label} erhöhen"
+    },
+    "picker": {
+      "modalTitle": "Option wählen",
+      "placeholder": "Auswählen …",
+      "search": "Suchen",
+      "trigger": "{label}: {value}"
+    },
+    "pips": {
+      "place": "{label} {place}"
+    },
+    "refreshableInput": {
+      "refresh": "Aktualisieren"
+    },
+    "searchInput": {
+      "clear": "Suche löschen"
+    },
+    "select": {
+      "placeholder": "Auswählen …"
+    },
+    "shell": {
+      "skipToContent": "Zum Inhalt springen",
+      "openSearch": "Suchen",
+      "hidePanel": "{{panel}} ausblenden",
+      "showPanel": "{{panel}} anzeigen"
+    },
+    "inlineEdit": {
+      "conflict": "Anderswo geändert. Die neueste Version wird angezeigt.",
+      "saveFailed": "Speichern war nicht möglich. Versuchen Sie es erneut."
+    },
+    "filterBar": {
+      "label": "Filter",
+      "add": "Filter hinzufügen",
+      "clearAll": "Alle abwählen",
+      "filtersButton": "Filter ({count})",
+      "menu": {
+        "label": "Filtern nach",
+        "search": "Eigenschaften suchen",
+        "noMatches": "Keine passenden Eigenschaften"
+      },
+      "drawer": {
+        "title": "Filter",
+        "remove": "Filter entfernen: {filter}",
+        "removeCaption": "Entfernen"
+      },
+      "editor": "Filter",
+      "done": "Fertig",
+      "search": "Suchen",
+      "text": "Enthält",
+      "min": "Minimum",
+      "max": "Maximum",
+      "value": "Wert",
+      "any": "Beliebig",
+      "optionCount": "{label} ({count})",
+      "operator": {
+        "label": "Operator",
+        "is": "ist",
+        "isNot": "ist nicht",
+        "isAnyOf": "ist eines von",
+        "between": "liegt zwischen",
+        "isEmpty": "ist leer"
+      },
+      "range": {
+        "between": "{min} bis {max}",
+        "from": "ab {value}",
+        "upTo": "bis {value}"
+      }
+    },
+    "filterChip": {
+      "phrase": {
+        "is": "{property} ist {value}",
+        "isNot": "{property} ist nicht {value}",
+        "isAnyOf": "{property} ist eines von {value}",
+        "between": "{property} liegt zwischen {value}",
+        "isEmpty": "{property} ist leer"
+      },
+      "draftPhrase": "{property} {operator}",
+      "operatorMenu": "Operator für {property}",
+      "emptyValue": "Wert wählen",
+      "remove": "Filter entfernen: {phrase}"
+    },
+    "stepper": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "finish": "Abschließen",
+      "edit": "Bearbeiten",
+      "editNamed": "{label} bearbeiten"
+    },
+    "theme": {
+      "frontier": "Frontier",
+      "veil": "Veil",
+      "desert": "Wüste",
+      "arctic": "Arktis",
+      "mountain": "Gebirge",
+      "plains": "Ebene",
+      "tide": "Gezeiten",
+      "cirrus": "Cirrus",
+      "swamp": "Sumpf",
+      "underground": "Untergrund",
+      "forest": "Wald",
+      "jungle": "Dschungel",
+      "family": {
+        "environment": "Umgebungen"
+      }
+    }
+  }
+}

@@ -71,7 +71,9 @@
       "coverage": "Translated"
     },
     "locales": {
-      "en": "English"
+      "en": "English",
+      "de": "German",
+      "fr": "French"
     },
     "saveFailed": "Could not save that to your account. Your previous choice is back."
   },

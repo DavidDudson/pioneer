@@ -1,0 +1,41 @@
+{
+  "engine": {
+    "statistic": {
+      "cycle": "« {found} » à la position {position} ferme une boucle : {count, plural, one {{statistics} dépend de lui-même} other {{statistics} dépendent les uns des autres}}.",
+      "missing": "« {found} » à la position {position} lit {selector}, mais aucune statistique n’a ce sélecteur.",
+      "failedDependency": "« {found} » à la position {position} lit {selector}, qui a lui-même une erreur.",
+      "noAncestry": "« {found} » à la position {position} lit l’ascendance du personnage, mais aucune n’est encore choisie.",
+      "noClass": "« {found} » à la position {position} lit la classe du personnage, mais aucune n’est encore choisie.",
+      "duplicateSource": "Une autre arme ou une autre entrée de lancement de sorts utilise déjà le slug {slug}. Chacune nomme ses propres statistiques, les slugs doivent donc être différents.",
+      "sourceSlugLength": "Le slug d’une arme ou d’une entrée de lancement de sorts ne peut pas dépasser {maximum} caractères.",
+      "outOfRange": "Le total est hors limites. Les valeurs doivent rester entre −{maximum} et {maximum}."
+    },
+    "modifier": {
+      "outOfRange": "Un ajustement place ce modificateur hors limites. Les valeurs doivent rester entre −{maximum} et {maximum}.",
+      "weaponPotency": "Bonus d’objet de {weapon}"
+    },
+    "form": {
+      "replaces": "{value} de {form} ; le vôtre : {own}",
+      "ownHigher": "Votre valeur {own} est plus élevée que les {value} de {form}"
+    },
+    "movementCost": {
+      "reduces": "{name} : une Foulée couvre {value} pieds au lieu de {was} ; chaque case coûte {extra} pieds de plus"
+    },
+    "change": {
+      "outOfRange": "Ce changement place la valeur hors limites. Les valeurs doivent rester entre −{maximum} et {maximum}."
+    },
+    "defence": {
+      "outOfRange": "Une faiblesse ou une résistance ne peut pas dépasser {maximum}."
+    },
+    "action": {
+      "requirementsNotMet": "Ses conditions requises ne sont pas remplies.",
+      "requirementsUnknown": "Le respect de ses conditions requises dépend de la situation.",
+      "requirementsText": "Vérifiez ses conditions requises avant de l’utiliser.",
+      "untrained": "Demande la maîtrise {rank} en {skills}.",
+      "frequencySpent": "Déjà utilisé {per, select, turn {ce tour} round {ce round} minute {cette minute} hour {cette heure} day {aujourd’hui} week {cette semaine} month {ce mois-ci} year {cette année} other {sur la période en cours}}.",
+      "formCantCast": "Impossible de lancer des sorts sous {form}.",
+      "formCantSpeak": "Impossible de parler sous {form}.",
+      "formNoHands": "Aucune main utilisable sous {form}."
+    }
+  }
+}
