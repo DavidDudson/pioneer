@@ -108,6 +108,8 @@ export class LocalePreferences {
   readonly #cached = readCached(this.#storage);
   /** The visitor's own choice; it applies wherever the account chose nothing. */
   #visitor = readVisitor(this.#storage);
+  /** The visitor's switch under way; the next one waits for it, so a slower switch finishing late cannot undo a newer one. */
+  #visitorSwitch: Promise<void> = Promise.resolve();
   readonly #ui = signal(this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
   readonly #content = signal(this.#cached.content ?? this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
   readonly #distanceUnit = signal(this.#cached.distanceUnit ?? DistanceUnit.Feet);
@@ -149,6 +151,24 @@ export class LocalePreferences {
    * A signed-in account's own choice wins over it, and choosing a language on the account forgets it.
    */
   public async chooseAsVisitor(locale: Locale): Promise<void> {
+    const before = this.#visitorSwitch;
+
+    const switching = (async (): Promise<void> => {
+      try {
+        await before;
+      } catch {
+        // An earlier switch failed; it reported to its own caller.
+      }
+
+      await this.#showVisitor(locale);
+    })();
+
+    this.#visitorSwitch = switching;
+
+    return switching;
+  }
+
+  async #showVisitor(locale: Locale): Promise<void> {
     await this.#activate(locale);
     this.#ui.set(locale);
     this.#content.set(locale);

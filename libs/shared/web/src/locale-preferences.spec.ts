@@ -97,8 +97,15 @@ describe(LocalePreferences, () => {
   });
 
   it("forgets the visitor's language when the account chooses one", async () => {
-    const preferences = await setup();
-    await preferences.chooseAsVisitor(Locale.English);
+    TestBed.configureTestingModule({
+      providers: [
+        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
+        { provide: PREFERENCE_STORAGE, useValue: localStorage },
+      ],
+    });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
+    const preferences = TestBed.inject(LocalePreferences);
+    await preferences.chooseAsVisitor(Locale.German);
 
     preferences.forgetVisitor();
     await preferences.reset();

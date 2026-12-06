@@ -43,7 +43,7 @@ export class LanguageMenu {
     try {
       await this.#account.chooseLanguage(locale);
     } catch {
-      // The account could not save it; what it last saved is back on screen.
+      // The account could not save it, or the language could not load: the language that was showing stays.
     }
   }
 }

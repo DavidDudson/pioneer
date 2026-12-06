@@ -142,23 +142,44 @@ describe(AccountPreferences, () => {
   });
 
   it("keeps a signed-out visitor's language in the browser, not on an account", async () => {
-    const { preferences, http, chooseAsVisitor } = setup();
+    const { preferences, http, chooseAsVisitor, forgetVisitor } = setup();
+    const choosing = preferences.chooseLanguage(Locale.English);
 
-    await preferences.chooseLanguage(Locale.English);
+    await vi.waitFor(() => {
+      http.expectOne('/api/me').flush(unauthorized, { status: 401, statusText: 'Unauthorized' });
+    });
+    await choosing;
 
     expect(chooseAsVisitor).toHaveBeenCalledWith(Locale.English);
+    expect(forgetVisitor).not.toHaveBeenCalled();
     http.expectNone('/api/me/preferences');
   });
 
-  it("forgets the visitor's language when the account chooses one", async () => {
+  it("forgets the visitor's language once the account has saved its own choice", async () => {
     const { preferences, http, forgetVisitor } = setup();
     const updating = preferences.update({ uiLocale: Locale.English });
 
-    expect(forgetVisitor).toHaveBeenCalledTimes(1);
     await vi.waitFor(() => {
+      expect(forgetVisitor).not.toHaveBeenCalled();
       http.expectOne({ method: 'PATCH', url: '/api/me/preferences' }).flush({ uiLocale: 'en' });
     });
     await updating;
+
+    expect(forgetVisitor).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the visitor's language when the account cannot save its choice", async () => {
+    const { preferences, http, forgetVisitor } = setup();
+    const updating = preferences.update({ uiLocale: Locale.English });
+
+    await vi.waitFor(() => {
+      http
+        .expectOne({ method: 'PATCH', url: '/api/me/preferences' })
+        .flush({}, { status: 503, statusText: 'Unavailable' });
+    });
+
+    await expect(updating).rejects.toBeInstanceOf(ApiError);
+    expect(forgetVisitor).not.toHaveBeenCalled();
   });
 
   it('shows a change at once, then what the account saved', async () => {

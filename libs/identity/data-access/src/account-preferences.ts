@@ -112,11 +112,6 @@ export class AccountPreferences {
    * account can't save them, what it last saved comes back and the error reaches the caller.
    */
   public async update(patch: Preferences): Promise<void> {
-    if (patch.uiLocale !== undefined) {
-      // An explicit account choice replaces what this browser's visitor chose (ADR-0013).
-      this.#locale.forgetVisitor();
-    }
-
     this.#changes += 1;
     const generation = this.#generation;
     const before = this.#saving;
@@ -136,7 +131,10 @@ export class AccountPreferences {
    * visitor keeps it in this browser alone.
    */
   public async chooseLanguage(locale: Locale): Promise<void> {
-    if (this.#session.user() === undefined) {
+    // Until the session is known nobody is known to be signed in or out.
+    const user = await this.#session.whenKnown();
+
+    if (user === undefined) {
       await this.#locale.chooseAsVisitor(locale);
 
       return;
@@ -152,6 +150,12 @@ export class AccountPreferences {
 
       if (generation === this.#generation) {
         this.#saved = saved;
+
+        if (patch.uiLocale !== undefined) {
+          // The account kept an explicit choice, which replaces what this browser's visitor chose (ADR-0013).
+          this.#locale.forgetVisitor();
+        }
+
         await this.#show(saved, generation);
       }
     } catch (error: unknown) {
