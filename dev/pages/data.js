@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796556476730,
+  "lastUpdate": 1796557083080,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9658,6 +9658,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f7e35d59ce3c20637da5deb8808464809c49f11f",
+          "message": "perf(test): stop character spec builds bundling every content pack (#2834)\n\nThe character specs reached every official pack through officialPacks, so each\nspec build bundled all 57 packs' JSON (about 99 MB) as lazy chunks even though\nthe specs read seven. They now import @pioneer/rules/catalog/spec-packs: core\nrules, Player Core 1 and 2, Divine Mysteries, Howl of the Wild, Mwangi Expanse,\nGM Core and Evergreen. The Pathbuilder import spec keeps officialPacks.\n\nThe trained-marks spec listed backgrounds from five books outside spec-packs; it\nnow names the two (Acolyte, Pilgrim) the spec packs hold.\n\nCloses #2819\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:33:16+10:00",
+          "tree_id": "d59f5a22d945f094dcb021942e4cfbb04a6d33cf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/f7e35d59ce3c20637da5deb8808464809c49f11f"
+        },
+        "date": 1796557078383,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4841,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7084,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 223,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
