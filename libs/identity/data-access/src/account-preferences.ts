@@ -2,6 +2,7 @@ import { effect, inject, Injectable, provideAppInitializer, untracked } from '@a
 import type { EnvironmentProviders } from '@angular/core';
 import { IdentityContract, NO_PREFERENCES, patchPreferences } from '@pioneer/identity/domain';
 import type { Preferences } from '@pioneer/identity/domain';
+import type { Locale } from '@pioneer/shared/kernel';
 import { ApiClient, ApiError, LocalePreferences } from '@pioneer/shared/web';
 import type { DisplayChoices } from '@pioneer/shared/web';
 
@@ -111,6 +112,11 @@ export class AccountPreferences {
    * account can't save them, what it last saved comes back and the error reaches the caller.
    */
   public async update(patch: Preferences): Promise<void> {
+    if (patch.uiLocale !== undefined) {
+      // An explicit account choice replaces what this browser's visitor chose (ADR-0013).
+      this.#locale.forgetVisitor();
+    }
+
     this.#changes += 1;
     const generation = this.#generation;
     const before = this.#saving;
@@ -123,6 +129,20 @@ export class AccountPreferences {
     this.#saving = settled(saving);
 
     return saving;
+  }
+
+  /**
+   * Switches the UI language from the shell. A signed-in user saves it to their account, like the settings page; a
+   * visitor keeps it in this browser alone.
+   */
+  public async chooseLanguage(locale: Locale): Promise<void> {
+    if (this.#session.user() === undefined) {
+      await this.#locale.chooseAsVisitor(locale);
+
+      return;
+    }
+
+    await this.update({ uiLocale: locale });
   }
 
   async #save(patch: Preferences, generation: number): Promise<void> {

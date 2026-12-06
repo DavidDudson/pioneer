@@ -48,22 +48,33 @@ interface Harness {
   readonly http: HttpTestingController;
   readonly adopt: Mock<(choices: DisplayChoices) => Promise<void>>;
   readonly reset: Mock<() => Promise<void>>;
+  readonly chooseAsVisitor: Mock<(locale: Locale) => Promise<void>>;
+  readonly forgetVisitor: Mock<() => void>;
 }
 
 function setup(): Harness {
   const adopt = vi.fn<(choices: DisplayChoices) => Promise<void>>(async () => undefined);
   const reset = vi.fn<() => Promise<void>>(async () => undefined);
+  const chooseAsVisitor = vi.fn<(locale: Locale) => Promise<void>>(async () => undefined);
+  const forgetVisitor = vi.fn<() => void>();
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       provideHttpClient(),
       provideHttpClientTesting(),
       provideTanStackQuery(new QueryClient({ defaultOptions: { queries: { retry: false } } })),
-      { provide: LocalePreferences, useValue: { adopt, reset } },
+      { provide: LocalePreferences, useValue: { adopt, reset, chooseAsVisitor, forgetVisitor } },
     ],
   });
 
-  return { preferences: TestBed.inject(AccountPreferences), http: TestBed.inject(HttpTestingController), adopt, reset };
+  return {
+    preferences: TestBed.inject(AccountPreferences),
+    http: TestBed.inject(HttpTestingController),
+    adopt,
+    reset,
+    chooseAsVisitor,
+    forgetVisitor,
+  };
 }
 
 /** Answers `/api/me`, then waits for the preferences request. */
@@ -128,6 +139,26 @@ describe(AccountPreferences, () => {
 
     expect(adopt).not.toHaveBeenCalled();
     expect(reset).not.toHaveBeenCalled();
+  });
+
+  it("keeps a signed-out visitor's language in the browser, not on an account", async () => {
+    const { preferences, http, chooseAsVisitor } = setup();
+
+    await preferences.chooseLanguage(Locale.English);
+
+    expect(chooseAsVisitor).toHaveBeenCalledWith(Locale.English);
+    http.expectNone('/api/me/preferences');
+  });
+
+  it("forgets the visitor's language when the account chooses one", async () => {
+    const { preferences, http, forgetVisitor } = setup();
+    const updating = preferences.update({ uiLocale: Locale.English });
+
+    expect(forgetVisitor).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => {
+      http.expectOne({ method: 'PATCH', url: '/api/me/preferences' }).flush({ uiLocale: 'en' });
+    });
+    await updating;
   });
 
   it('shows a change at once, then what the account saved', async () => {

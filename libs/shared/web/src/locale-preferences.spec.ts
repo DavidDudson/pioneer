@@ -9,6 +9,7 @@ import { provideI18n } from './i18n';
 import { LocalePreferences, PREFERENCE_STORAGE } from './locale-preferences';
 
 const STORAGE_KEY = 'pioneer.locale';
+const VISITOR_KEY = 'pioneer.locale.visitor';
 
 async function setup(storage: Storage | undefined = localStorage): Promise<LocalePreferences> {
   TestBed.configureTestingModule({
@@ -61,6 +62,49 @@ describe(LocalePreferences, () => {
     await preferences.adopt({ ui: Locale.German, content: Locale.English });
 
     expect(preferences.content()).toBe('en');
+  });
+
+  it("keeps a visitor's language across a reload, and the account's choice wins over it", async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
+        { provide: PREFERENCE_STORAGE, useValue: localStorage },
+      ],
+    });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
+    await TestBed.inject(LocalePreferences).chooseAsVisitor(Locale.German);
+    expect(localStorage.getItem(VISITOR_KEY)).toBe('"de"');
+
+    // A reload: a new injector over the same storage.
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
+        { provide: PREFERENCE_STORAGE, useValue: localStorage },
+      ],
+    });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
+    const preferences = TestBed.inject(LocalePreferences);
+    const i18n = TestBed.inject(TranslocoService);
+
+    expect([preferences.ui(), i18n.translate('hello')]).toStrictEqual(['de', 'Hallo']);
+
+    await preferences.adopt({ ui: Locale.English });
+    expect(preferences.ui()).toBe('en');
+
+    await preferences.adopt({});
+    expect(preferences.ui()).toBe('de');
+  });
+
+  it("forgets the visitor's language when the account chooses one", async () => {
+    const preferences = await setup();
+    await preferences.chooseAsVisitor(Locale.English);
+
+    preferences.forgetVisitor();
+    await preferences.reset();
+
+    expect(preferences.ui()).toBe('en');
+    expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
   });
 
   it('shows the thematic fonts by default and tells the CSS which faces to use', async () => {

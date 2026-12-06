@@ -30,7 +30,8 @@
         "system": "Système",
         "dark": "Sombre",
         "light": "Clair"
-      }
+      },
+      "language": "Langue"
     },
     "account": {
       "menu": "Menu du compte",

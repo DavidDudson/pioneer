@@ -30,7 +30,8 @@
         "system": "System",
         "dark": "Dunkel",
         "light": "Hell"
-      }
+      },
+      "language": "Sprache"
     },
     "account": {
       "menu": "Kontomenü",

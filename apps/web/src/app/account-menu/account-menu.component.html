@@ -24,6 +24,12 @@
         </fr-box>
         <fr-box paddingInline="sm">
           <fr-stack direction="horizontal" align="center" justify="between" gap="sm">
+            <fr-text variant="caption" tone="subtle">{{ 'shell.appearance.language' | transloco }}</fr-text>
+            <pio-language-menu />
+          </fr-stack>
+        </fr-box>
+        <fr-box paddingInline="sm">
+          <fr-stack direction="horizontal" align="center" justify="between" gap="sm">
             <fr-text variant="caption" tone="subtle">{{ 'shell.appearance.darkMode' | transloco }}</fr-text>
             <pio-dark-mode-toggle />
           </fr-stack>
