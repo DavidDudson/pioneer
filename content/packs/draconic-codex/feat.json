@@ -1525,12 +1525,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9fTmP4NuLwSoNl8f"
     },
