@@ -2,7 +2,6 @@ import { ApplicationRef, signal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { Mock } from 'vitest';
 import * as z from 'zod';
 
 import { InlineFieldHost } from '../../testing/inline-field-host';
@@ -19,7 +18,8 @@ interface Rendered {
   readonly host: HTMLElement;
   readonly edit: InlineEdit<string>;
   readonly source: WritableSignal<string | undefined>;
-  readonly save: Mock<(value: string) => Promise<void>>;
+  /** Every value the save was asked for, in order. */
+  readonly saved: Array<string>;
   readonly stable: () => Promise<void>;
 }
 
@@ -40,18 +40,23 @@ async function render({ loading = false, save, notice, leading = false }: Option
   const appRef = TestBed.inject(ApplicationRef);
   const source = signal<string | undefined>(loading ? undefined : 'Valeros');
 
-  const saveMock = vi.fn<(value: string) => Promise<void>>(
-    save ??
-      (async (value): Promise<void> => {
-        source.set(value);
-      }),
-  );
+  const saved: Array<string> = [];
+
+  const saveAndRecord = async (value: string): Promise<void> => {
+    saved.push(value);
+    await (
+      save ??
+      (async (stored): Promise<void> => {
+        source.set(stored);
+      })
+    )(value);
+  };
 
   const edit = new InlineEdit<string>({
     source,
     empty: '',
     schema: z.string().trim().min(1),
-    save: saveMock,
+    save: saveAndRecord,
     isConflict: (error): boolean => error instanceof ConflictError,
   });
 
@@ -76,7 +81,7 @@ async function render({ loading = false, save, notice, leading = false }: Option
     throw new Error('Expected the field to render');
   }
 
-  return { host, edit, source, save: saveMock, stable };
+  return { host, edit, source, saved, stable };
 }
 
 function readButton(rendered: Rendered): HTMLButtonElement | null {
@@ -166,7 +171,7 @@ describe(InlineField, () => {
     const editor = await open(rendered);
     await type(rendered, editor, 'Seelah');
     await press(rendered, editor, 'Enter');
-    expect(rendered.save).toHaveBeenCalledExactlyOnceWith('Seelah');
+    expect(rendered.saved).toStrictEqual(['Seelah']);
     expect(rendered.edit.status()).toBe(InlineEditStatus.Success);
     expect(rendered.host.querySelector('[role="status"]')?.textContent.trim()).toBe('Saved');
   });
@@ -176,7 +181,7 @@ describe(InlineField, () => {
     const editor = await open(rendered);
     await type(rendered, editor, 'Seelah');
     await press(rendered, editor, 'Escape');
-    expect(rendered.save).not.toHaveBeenCalled();
+    expect(rendered.saved).toStrictEqual([]);
     expect(editorInput(rendered)).toBeNull();
     expect(readButton(rendered)?.textContent.trim()).toBe('Valeros');
   });
@@ -188,7 +193,7 @@ describe(InlineField, () => {
     editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
     await rendered.edit.settled();
     await rendered.stable();
-    expect(rendered.save).toHaveBeenCalledExactlyOnceWith('Seelah');
+    expect(rendered.saved).toStrictEqual(['Seelah']);
     expect(readButton(rendered)?.textContent.trim()).toBe('Seelah');
   });
 
@@ -211,7 +216,7 @@ describe(InlineField, () => {
     expect(rendered.host.querySelector('[role="alert"]')?.parentElement?.classList).toContain(toneVariants.danger);
     editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
     await press(rendered, editor, 'Enter');
-    expect(rendered.save).not.toHaveBeenCalled();
+    expect(rendered.saved).toStrictEqual([]);
     expect(editorInput(rendered)).not.toBeNull();
   });
 

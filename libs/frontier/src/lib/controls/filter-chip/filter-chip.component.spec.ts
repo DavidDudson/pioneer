@@ -72,13 +72,13 @@ describe(FilterChip, () => {
 
   it('does not drop is empty when focus leaves it', () => {
     const fixture = render({ operator: FilterOperator.IsEmpty, value: '' });
-    const dropped = vi.fn<() => void>();
+    let dropped = 0;
     fixture.componentInstance.dropped.subscribe(() => {
-      dropped();
+      dropped += 1;
     });
     host(fixture).dispatchEvent(new FocusEvent('focusout', { relatedTarget: document.body }));
 
-    expect(dropped).not.toHaveBeenCalled();
+    expect(dropped).toBe(0);
   });
 
   it('is one control-size token tall', () => {

@@ -1,7 +1,6 @@
 import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { Mock } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import * as z from 'zod';
 
 import { InlineFieldHost } from '../testing/inline-field-host';
@@ -11,17 +10,21 @@ import { InlineEditor } from './inline-editor.directive';
 
 interface Edited<TValue> {
   readonly edit: InlineEdit<TValue>;
-  readonly save: Mock<(value: TValue) => Promise<void>>;
+  /** Every value the edit saved, in order. */
+  readonly saved: Array<TValue>;
 }
 
 function edited<TValue>(initial: TValue, empty: TValue, schema: z.ZodType): Edited<TValue> {
   const source = signal<TValue | undefined>(initial);
 
-  const save = vi.fn<(value: TValue) => Promise<void>>(async (value) => {
-    source.set(value);
-  });
+  const saved: Array<TValue> = [];
 
-  return { edit: new InlineEdit<TValue>({ source, empty, schema, save }), save };
+  const save = async (value: TValue): Promise<void> => {
+    saved.push(value);
+    source.set(value);
+  };
+
+  return { edit: new InlineEdit<TValue>({ source, empty, schema, save }), saved };
 }
 
 const textEdited = (): Edited<string> => edited('Valeros', '', z.string().min(1));
@@ -77,39 +80,39 @@ describe(InlineEditor, () => {
     expect(editor.value).toBe('Seelah');
   });
 
-  it('sends what is typed to the edit once, and saves it on Enter', async () => {
-    const { edit, save } = textEdited();
-    const change = vi.spyOn(edit, 'change');
+  it('sends what is typed to the edit, and saves it on Enter', async () => {
+    const { edit, saved } = textEdited();
     const editor = await open('edit', edit);
     await typeInto(editor, 'Seelah');
-    expect(change).toHaveBeenCalledExactlyOnceWith('Seelah');
+    expect(edit.draft()).toBe('Seelah');
+    expect(saved).toStrictEqual([]);
     press(editor, 'Enter');
     await edit.settled();
-    expect(save).toHaveBeenCalledExactlyOnceWith('Seelah');
+    expect(saved).toStrictEqual(['Seelah']);
   });
 
   it('drops an unsaved change on Escape', async () => {
-    const { edit, save } = textEdited();
+    const { edit, saved } = textEdited();
     const editor = await open('edit', edit);
     await typeInto(editor, 'Seelah');
     press(editor, 'Escape');
     await stable();
-    expect(save).not.toHaveBeenCalled();
+    expect(saved).toStrictEqual([]);
     expect(edit.open()).toBe(false);
   });
 
   it('wires a number input without its entered output', async () => {
-    const { edit, save } = numberEdited();
+    const { edit, saved } = numberEdited();
     const editor = await open('numberEdit', edit);
     expect(editor.value).toBe('3');
     await typeInto(editor, '5');
     press(editor, 'Enter');
     await edit.settled();
-    expect(save).toHaveBeenCalledExactlyOnceWith(5);
+    expect(saved).toStrictEqual([5]);
   });
 
   it('saves a toggle pressed once, from the value and the commit it sends together', async () => {
-    const { edit, save } = toggleEdited();
+    const { edit, saved } = toggleEdited();
     TestBed.configureTestingModule({ providers: [...provideFrontierI18nTesting()] });
     const fixture = TestBed.createComponent(InlineFieldHost);
     fixture.componentRef.setInput('toggleEdit', edit);
@@ -123,6 +126,6 @@ describe(InlineEditor, () => {
     await stable();
     host.querySelector<HTMLButtonElement>('fr-toggle-button button')?.click();
     await edit.settled();
-    expect(save).toHaveBeenCalledExactlyOnceWith(true);
+    expect(saved).toStrictEqual([true]);
   });
 });

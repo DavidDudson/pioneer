@@ -38,6 +38,7 @@ class FakeResizeObserver {
   /** Every observer made, since other parts of a table (the truncation tooltip) watch their own sizes. */
   public static readonly all: Array<FakeResizeObserver> = [];
 
+  // A browser global: the call itself is the behaviour, nothing to read back.
   public readonly unobserve = vi.fn<() => void>();
   public readonly disconnect = vi.fn<() => void>();
   readonly #notify: () => void;
@@ -221,18 +222,22 @@ describe('table card mode states', () => {
 
   it('offers Clear filters on an empty, filtered table, and reports it', async () => {
     const { fixture, host } = await renderFixture(PHONE, { data: [], filtered: true });
-    const cleared = vi.fn<() => void>();
-    fixture.componentInstance.cleared.subscribe(cleared);
+    const emitted: Array<unknown> = [];
+    fixture.componentInstance.cleared.subscribe((event) => {
+      emitted.push(event);
+    });
     host.querySelector<HTMLButtonElement>('fr-table-cards button')?.click();
-    expect(cleared).toHaveBeenCalledTimes(1);
+    expect(emitted).toHaveLength(1);
   });
 
   it('offers Retry when the rows could not load, and reports it', async () => {
     const { fixture, host } = await renderFixture(PHONE, { data: [], failed: true });
-    const retried = vi.fn<() => void>();
-    fixture.componentInstance.retried.subscribe(retried);
+    const emitted: Array<unknown> = [];
+    fixture.componentInstance.retried.subscribe((event) => {
+      emitted.push(event);
+    });
     host.querySelector<HTMLButtonElement>('fr-table-cards button')?.click();
-    expect(retried).toHaveBeenCalledTimes(1);
+    expect(emitted).toHaveLength(1);
   });
 });
 
