@@ -6,7 +6,7 @@ import { readFoundryRelease } from './foundry-release';
 import type { FoundryRelease } from './foundry-release';
 import { replacedLegacy } from './replaced-legacy';
 import type { ReplacedLegacy } from './replaced-legacy';
-import { selectReplacedLegacy, SkipReason } from './select-entries';
+import { placeMisfiled, selectReplacedLegacy, SkipReason } from './select-entries';
 import type { Selection } from './select-entries';
 import { LEGACY } from './testing/legacy';
 import type { Fields } from './translate-choice-reads';
@@ -42,8 +42,12 @@ const replaced: ReplacedLegacy = new Map([
   [secrets, new Map([['dubious-knowledge', url(1)]])],
 ]);
 
-function select(documents: Record<string, object>, targets: Array<BookId>): Selection {
-  return selectReplacedLegacy(release(documents), { targets: new Set(targets), books: LEGACY, replaced });
+function select(
+  documents: Record<string, object>,
+  targets: Array<BookId>,
+  listed: ReplacedLegacy = replaced,
+): Selection {
+  return selectReplacedLegacy(release(documents), { targets: new Set(targets), books: LEGACY, replaced: listed });
 }
 
 describe('replacedLegacy', () => {
@@ -84,6 +88,34 @@ describe('replacedLegacy with two replaced entries of one slug', () => {
   });
 });
 
+function dubious(title: string): FoundryRelease {
+  return release({ 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', title) });
+}
+
+describe('placeMisfiled', () => {
+  const listed: ReplacedLegacy = new Map([[secrets, new Map([['dubious-knowledge', url(1)]])]]);
+
+  test('lists the entry under the legacy book that holds its document', () => {
+    const placed = placeMisfiled(dubious(GUIDE_TITLE), listed, LEGACY);
+
+    expect(placed.get(guide)?.get('dubious-knowledge')).toEqual(url(1));
+    expect(placed.get(secrets)?.get('dubious-knowledge')).toEqual(url(1));
+  });
+
+  test('leaves the entry where it is listed when that book holds the document', () => {
+    const own: ReplacedLegacy = new Map([[guide, new Map([['dubious-knowledge', url(1)]])]]);
+    const placed = placeMisfiled(dubious(GUIDE_TITLE), own, LEGACY);
+
+    expect([...placed.keys()]).toEqual([guide]);
+  });
+
+  test('does not place a document into a book the registry does not flag legacy', () => {
+    const placed = placeMisfiled(dubious('Pathfinder Secrets of Magic'), listed, LEGACY);
+
+    expect(placed.has(guide)).toBe(false);
+  });
+});
+
 describe('selectReplacedLegacy', () => {
   test('keeps a replaced pre-remaster document of a legacy book', () => {
     const { selected } = select({ 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', GUIDE_TITLE) }, [guide]);
@@ -103,6 +135,18 @@ describe('selectReplacedLegacy', () => {
     const { selected } = select({ 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', title) }, [secrets]);
 
     expect(selected).toEqual([]);
+  });
+
+  test('keeps a document filed under another book than the one AoN lists the replaced entry under', () => {
+    const elsewhere: ReplacedLegacy = new Map([[secrets, new Map([['dubious-knowledge', url(1)]])]]);
+
+    const { selected } = select(
+      { 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', GUIDE_TITLE) },
+      [guide],
+      elsewhere,
+    );
+
+    expect(selected.map(({ book }) => book)).toEqual([guide]);
   });
 
   test('takes a remaster document by the remaster rules, not as a replaced one', () => {
