@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ConditionEffect, ConditionTrigger, ContentEntryFile, ContentKind, slugName } from '@pioneer/rules/sdk';
+import { ConditionEffect, ConditionTrigger, ContentKind, slugName } from '@pioneer/rules/sdk';
 import type { ConditionEnding, ContentId } from '@pioneer/rules/sdk';
 
 import { conditions } from './testing/condition-entries';
+import { packEntries } from './testing/pack-entries';
 
-const actionFile = await import('@pioneer/content/packs/player-core/action.json');
-const actions = ContentEntryFile.parse(actionFile.default).filter((each) => each.kind === ContentKind.Action);
+const actionFile = await packEntries('player-core', 'action');
+const actions = actionFile.filter((each) => each.kind === ContentKind.Action);
 const actionIds = new Set(actions.map((each) => each.id));
 
 function endingsOf(slug: string): ReadonlyArray<ConditionEnding> {

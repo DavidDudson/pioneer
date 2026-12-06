@@ -1,13 +1,15 @@
 import type { GrantEntry } from '@pioneer/rules/grants';
-import { ContentEntryFile, ContentKind, slugName } from '@pioneer/rules/sdk';
+import { ContentKind, slugName } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
 
-const file = await import('@pioneer/content/packs/player-core/condition.json');
+import { packEntries } from './pack-entries';
+
+const file = await packEntries('player-core', 'condition');
 
 export type ConditionEntry = Extract<ContentEntry, { readonly kind: typeof ContentKind.Condition }>;
 
 /** Every Player Core condition. */
-export const conditions: ReadonlyArray<ConditionEntry> = ContentEntryFile.parse(file.default).filter(
+export const conditions: ReadonlyArray<ConditionEntry> = file.filter(
   (each): each is ConditionEntry => each.kind === ContentKind.Condition,
 );
 

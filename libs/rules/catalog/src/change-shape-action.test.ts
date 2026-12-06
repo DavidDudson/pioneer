@@ -1,11 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
 import type { SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { coreNamespaces } from './testing/fighter';
+import { packEntries } from './testing/pack-entries';
 
 /** An effect an action offers under a predicate. */
 const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
@@ -20,10 +21,8 @@ interface Offer {
 
 /** What Change Shape, the action Werecreature Dedication grants, lists for the werecreature effect. */
 async function offerOfWerecreatureForm(): Promise<Offer> {
-  const actionFile = await import('@pioneer/content/packs/mwangi-expanse/action.json');
-  const effectFile = await import('@pioneer/content/packs/howl-of-the-wild/effect.json');
-  const actions = ContentEntryFile.parse(actionFile.default);
-  const effects = ContentEntryFile.parse(effectFile.default);
+  const actions = await packEntries('mwangi-expanse', 'action');
+  const effects = await packEntries('howl-of-the-wild', 'effect');
   const action = actions.find((entry) => entry.kind === ContentKind.Action && entry.slug === 'action:change-shape');
   const were = effects.find((entry) => entry.slug === WEREFORM);
 

@@ -1,21 +1,20 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
 import type { ContentEntry, SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
+
+import { packEntries } from './testing/pack-entries';
 
 /** An effect a spell offers under a predicate. */
 const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
 
 /** The spells and effects of the player-core pack, read from their JSON files. */
-async function packEntries(): Promise<ReadonlyArray<ContentEntry>> {
-  const files = await Promise.all([
-    import('@pioneer/content/packs/player-core/spell.json'),
-    import('@pioneer/content/packs/player-core/effect.json'),
-  ]);
+async function spellAndEffectEntries(): Promise<ReadonlyArray<ContentEntry>> {
+  const files = await Promise.all([packEntries('player-core', 'spell'), packEntries('player-core', 'effect')]);
 
-  return files.flatMap((file) => ContentEntryFile.parse(file.default));
+  return files.flat();
 }
 
 /** Whether `entry` is offered to a character with the roll options `facts`. */
@@ -27,7 +26,7 @@ function isOffered(entry: SpellEffectEntry, facts: PredicateFacts): boolean {
 
 /** The effect ids the spell `slug` offers a character with exactly the roll options `options`. */
 async function offered(slug: string, options: ReadonlyArray<string>): Promise<ReadonlySet<ContentId>> {
-  const entries = await packEntries();
+  const entries = await spellAndEffectEntries();
   const spell = entries.find((entry) => entry.kind === ContentKind.Spell && entry.slug === slug);
 
   const facts = new PredicateFacts(
@@ -42,7 +41,7 @@ async function offered(slug: string, options: ReadonlyArray<string>): Promise<Re
 
 /** The ids of the effects whose slug starts with `prefix`. */
 async function effectsNamed(prefix: string): Promise<ReadonlyArray<ContentId>> {
-  const entries = await packEntries();
+  const entries = await spellAndEffectEntries();
 
   return entries
     .filter((entry) => entry.kind === ContentKind.Effect && entry.slug.startsWith(prefix))

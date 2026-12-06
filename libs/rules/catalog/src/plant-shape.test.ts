@@ -1,20 +1,19 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentKind, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentKind, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
 import type { RuleElement } from '@pioneer/rules/sdk';
 
 import { coreNamespaces } from './testing/fighter';
+import { packEntries } from './testing/pack-entries';
 
 const PLANT_FORM_RANK_CAP = 10;
 
 /** The rule elements of the Plant Shape feat, read from the player-core pack. */
 async function plantFormRules(): Promise<ReadonlyArray<RuleElement>> {
-  const file = await import('@pioneer/content/packs/player-core/feat.json');
+  const file = await packEntries('player-core', 'feat');
 
-  const feat = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Feat && entry.slug === 'feat:plant-shape',
-  );
+  const feat = file.find((entry) => entry.kind === ContentKind.Feat && entry.slug === 'feat:plant-shape');
 
   return feat?.rules ?? [];
 }

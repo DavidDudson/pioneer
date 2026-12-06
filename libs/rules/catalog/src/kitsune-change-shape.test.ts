@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentId, ContentKind, Predicate, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, Predicate, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { coreNamespaces } from './testing/fighter';
+import { packEntries } from './testing/pack-entries';
 
 /** An effect a form is offered with a predicate. */
 const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
@@ -17,11 +18,9 @@ const KITSUNE_FORM = ContentId.parse('957551d2-bd91-56eb-a759-5ed56187dd90');
 
 /** The forms Change Shape offers a character with `options`, as the entry ids of their effects. */
 async function formsFor(options: ReadonlyArray<string>): Promise<ReadonlyArray<ContentId>> {
-  const file = await import('@pioneer/content/packs/mwangi-expanse/action.json');
+  const file = await packEntries('mwangi-expanse', 'action');
 
-  const action = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Action && entry.slug === 'action:change-shape',
-  );
+  const action = file.find((entry) => entry.kind === ContentKind.Action && entry.slug === 'action:change-shape');
 
   const facts = new PredicateFacts(
     options.map((option) => RollOption.parse(option)),
@@ -41,9 +40,9 @@ async function formsFor(options: ReadonlyArray<string>): Promise<ReadonlyArray<C
 
 /** The items the kitsune Change Shape ancestry feature grants. */
 async function grantedByFeature(): Promise<ReadonlyArray<unknown>> {
-  const file = await import('@pioneer/content/packs/ancestry-guide/ancestry-feature.json');
+  const file = await packEntries('ancestry-guide', 'ancestry-feature');
 
-  const feature = ContentEntryFile.parse(file.default).find(
+  const feature = file.find(
     (entry) => entry.kind === ContentKind.AncestryFeature && entry.slug === 'ancestry-feature:change-shape',
   );
 
