@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796552308761,
+  "lastUpdate": 1796556042301,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9478,6 +9478,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0351be3669f4fc856b3390afa81ed879e5adaade",
+          "message": "perf(web): keep the content packs out of the web bundle (#2830)\n\nThe web app reached every official pack through the @pioneer/rules/catalog\nbarrel (officialPacks, contentCatalog), so esbuild bundled 99 MB of pack\nJSON as lazy chunks. The barrel now exports only coreRulesCatalog, the one\npack the web reads; officialPacks, contentCatalog and checkedLoader move to\n@pioneer/rules/catalog/official-packs for the api, tools and specs.\n\nCloses #2818\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:16:23+10:00",
+          "tree_id": "8c87b4324ac3e95a0962487d8ba5c70e256dd5a5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/0351be3669f4fc856b3390afa81ed879e5adaade"
+        },
+        "date": 1796556036806,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4841,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7084,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
