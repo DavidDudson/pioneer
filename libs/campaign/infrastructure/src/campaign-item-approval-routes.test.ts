@@ -21,9 +21,10 @@ import {
 } from '@pioneer/campaign/domain';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -42,12 +43,25 @@ const stranger = UserId.parse(newId());
 const kyra = CharacterId.parse(newId());
 const caliburn = ReviewedItemId.parse(newId());
 
-interface Table {
-  readonly handler: AnyElysia;
-  readonly flagged: InMemoryFlaggedItems;
+const FlaggedLine = z.object({ item: z.string(), rule: z.string() });
+const ApprovedLine = z.object({ item: z.string(), approval: z.string(), approvedCount: z.number() });
+
+const Review = z.object({
+  manageable: z.boolean(),
+  needsReview: z.array(FlaggedLine),
+  approved: z.array(ApprovedLine),
+});
+
+type Review = z.infer<typeof Review>;
+
+/** The routes over a campaign run by Amiri with Ezren as a player, whose party has Kyra's Caliburn with seven property runes. */
+interface SetUp {
+  readonly web: RouteClient;
+  /** The campaign's item approvals path. */
+  readonly path: string;
 }
 
-function table(): Table {
+async function setUp(): Promise<SetUp> {
   const clock = fixedClock('2026-10-17T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
@@ -75,57 +89,14 @@ function table(): Table {
     partyStash: partyStashService(campaigns),
   };
 
-  return { handler: new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator())), flagged };
-}
+  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
 
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-interface Approved {
-  readonly item: string;
-  readonly approval: string;
-  readonly approvedCount: number;
-}
-
-interface ReviewJson {
-  readonly manageable: boolean;
-  readonly needsReview: ReadonlyArray<{ readonly item: string; readonly rule: string }>;
-  readonly approved: ReadonlyArray<Approved>;
-}
-
-async function statusOf(handler: AnyElysia, call: Request): Promise<number> {
-  const response = await handler.handle(call);
-
-  return response.status;
-}
-
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
-}
-
-/** A campaign run by Amiri with Ezren as a player, whose party has Kyra's Caliburn with seven property runes. */
-async function campaign({ handler, flagged }: Table): Promise<string> {
-  const created = await handler.handle(
-    request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
-  );
-
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json<{ readonly token: string }>(issued);
-  await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
+  const web = routeClient(api);
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  const { id } = z.object({ id: z.string() }).parse(created.body);
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  const { token } = z.object({ token: z.string() }).parse(issued.body);
+  await web.status('POST', '/campaigns/join', { as: ezren, body: { token } });
   flagged.flag(CampaignId.parse(id), [
     FlaggedItem.parse({
       character: kyra,
@@ -137,34 +108,37 @@ async function campaign({ handler, flagged }: Table): Promise<string> {
     }),
   ]);
 
-  return id;
+  return { web, path: `/campaigns/${id}/item-approvals` };
+}
+
+/** The review in a route's answer. */
+function reviewIn({ body }: RouteJson): Review {
+  return Review.parse(body);
 }
 
 const approving = { character: kyra, item: caliburn, rule: ItemRule.PropertyRunes };
 
+/** One status case: what is sent, to which path after the base path, and the status it earns. */
+interface Case {
+  readonly name: string;
+  readonly status: number;
+  readonly method: string;
+  readonly suffix: string;
+  readonly init: RouteRequestInit;
+}
+
 describe('item approval routes', () => {
   test('the GM sees what needs review, approves it, and revokes it; a player sees the approved item', async () => {
-    const { handler, flagged } = table();
-    const id = await campaign({ handler, flagged });
-
-    const before = await json<ReviewJson>(
-      await handler.handle(request('GET', `/campaigns/${id}/item-approvals`, { as: amiri })),
-    );
-
+    const { web, path } = await setUp();
+    const before = reviewIn(await web.json('GET', path, { as: amiri }));
     expect(before.needsReview.map(({ item }) => item)).toStrictEqual([caliburn]);
 
-    const approved = await handler.handle(
-      request('POST', `/campaigns/${id}/item-approvals`, { as: amiri, body: approving }),
-    );
-
+    const approved = await web.send('POST', path, { as: amiri, body: approving });
     expect(approved.status).toBe(200);
-    const review = await json<ReviewJson>(approved);
+    const review = Review.parse(await approved.json());
     expect([review.needsReview, review.approved.map(({ approvedCount }) => approvedCount)]).toStrictEqual([[], [7]]);
 
-    const seen = await json<ReviewJson>(
-      await handler.handle(request('GET', `/campaigns/${id}/item-approvals`, { as: ezren })),
-    );
-
+    const seen = reviewIn(await web.json('GET', path, { as: ezren }));
     expect([seen.manageable, seen.needsReview, seen.approved.map(({ item }) => item)]).toStrictEqual([
       false,
       [],
@@ -172,47 +146,35 @@ describe('item approval routes', () => {
     ]);
 
     const approval = review.approved.map((each) => each.approval).join(',');
-
-    const revoked = await handler.handle(
-      request('DELETE', `/campaigns/${id}/item-approvals/${approval}`, { as: amiri }),
-    );
-
-    const after = await json<ReviewJson>(revoked);
+    const after = reviewIn(await web.json('DELETE', `${path}/${approval}`, { as: amiri }));
     expect(after.needsReview.map(({ item }) => item)).toStrictEqual([caliburn]);
   });
 
-  test('a player gets a 403, a non-member a 404 and no user a 401', async () => {
-    const { handler, flagged } = table();
-    const id = await campaign({ handler, flagged });
-    const path = `/campaigns/${id}/item-approvals`;
-    const revoking = `${path}/${newId()}`;
+  test.each<Case>([
+    { name: 'a player approving', status: 403, method: 'POST', suffix: '', init: { as: ezren, body: approving } },
+    { name: 'a player revoking', status: 403, method: 'DELETE', suffix: `/${newId()}`, init: { as: ezren } },
+    { name: 'a non-member reading', status: 404, method: 'GET', suffix: '', init: { as: stranger } },
+    {
+      name: 'a non-member approving',
+      status: 404,
+      method: 'POST',
+      suffix: '',
+      init: { as: stranger, body: approving },
+    },
+    { name: 'no user reading', status: 401, method: 'GET', suffix: '', init: {} },
+  ])('$name is a $status', async ({ status, method, suffix, init }) => {
+    const { web, path } = await setUp();
 
-    const statuses = await Promise.all(
-      [
-        request('POST', path, { as: ezren, body: approving }),
-        request('DELETE', revoking, { as: ezren }),
-        request('GET', path, { as: stranger }),
-        request('POST', path, { as: stranger, body: approving }),
-        new Request(`http://localhost${path}`),
-      ].map(async (each) => statusOf(handler, each)),
-    );
-
-    expect(statuses).toStrictEqual([403, 403, 404, 404, 401]);
+    expect(await web.status(method, `${path}${suffix}`, init)).toBe(status);
   });
 
-  test('approving an item that is not flagged is a 404, and a rule that is not one is a 422', async () => {
-    const { handler, flagged } = table();
-    const id = await campaign({ handler, flagged });
-    const path = `/campaigns/${id}/item-approvals`;
+  test.each([
+    ['an item that is not flagged', { ...approving, item: newId() }, 404],
+    ['a rule the item does not break', { ...approving, rule: ItemRule.Hands }, 404],
+    ['a rule that is not one', { ...approving, rule: 'spoons' }, 422],
+  ])('approving %s is a %i', async (_name, body, status) => {
+    const { web, path } = await setUp();
 
-    const statuses = await Promise.all(
-      [
-        { ...approving, item: newId() },
-        { ...approving, rule: ItemRule.Hands },
-        { ...approving, rule: 'spoons' },
-      ].map(async (body) => statusOf(handler, request('POST', path, { as: amiri, body }))),
-    );
-
-    expect(statuses).toStrictEqual([404, 404, 422]);
+    expect(await web.status('POST', path, { as: amiri, body })).toBe(status);
   });
 });

@@ -16,9 +16,9 @@ import { ContentPackId } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterPackRoutes } from './character-pack-routes';
 
@@ -36,7 +36,7 @@ function known(id: ContentPackId, title: string): KnownPack {
 
 /** The routes over a character Amiri owns. */
 interface SetUp {
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   readonly campaigns: InMemoryAttachedCampaignPacks;
   /** Kyra's packs path. */
   readonly path: string;
@@ -69,30 +69,11 @@ async function setUp(): Promise<SetUp> {
 
   const api = new Elysia().use(problemHandler).use(characterPackRoutes(service, new FakeAuthenticator()));
 
-  return { api, campaigns, path: `/characters/${kyra.id}/packs`, characterId: kyra.id };
+  return { web: routeClient(api), campaigns, path: `/characters/${kyra.id}/packs`, characterId: kyra.id };
 }
 
-interface Sent {
-  /** The acting user; undefined sends none. */
-  readonly as: UserId | undefined;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: Sent): Request {
-  const headers = new Headers(as === undefined ? undefined : actingAs(as));
-  headers.set('content-type', 'application/json');
-
-  const init: RequestInit = {
-    method,
-    headers,
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
+/** Sent as Amiri, who owns Kyra. */
+const AS_AMIRI = { as: amiri };
 
 interface PackJson {
   readonly packId: string;
@@ -120,8 +101,8 @@ async function json<TBody>(response: Response): Promise<TBody> {
 
 describe('character pack routes', () => {
   test('the owner enables a pack with the packs it extends, then disables them', async () => {
-    const { api, path } = await setUp();
-    const enabled = await api.handle(request('POST', path, { as: amiri, body: { packId: feats } }));
+    const { web, path } = await setUp();
+    const enabled = await web.send('POST', path, { ...AS_AMIRI, body: { packId: feats } });
     expect(enabled.status).toBe(200);
     const packs = await json<PacksJson>(enabled);
     expect(packs.decidedBy).toBe('character');
@@ -132,66 +113,62 @@ describe('character pack routes', () => {
       ['Spells', false],
     ]);
 
-    await api.handle(request('DELETE', `${path}/${feats}`, { as: amiri }));
-    const disabled = await api.handle(request('DELETE', `${path}/${spells}`, { as: amiri }));
+    await web.send('DELETE', `${path}/${feats}`, AS_AMIRI);
+    const disabled = await web.send('DELETE', `${path}/${spells}`, AS_AMIRI);
     const remaining = await json<PacksJson>(disabled);
     expect(remaining.enabled.map((pack) => pack.title)).toStrictEqual(['Player Core']);
   });
 
-  test('a pack another enabled pack extends cannot be disabled: a 409 naming it', async () => {
-    const { api, path } = await setUp();
-    await api.handle(request('POST', path, { as: amiri, body: { packId: feats } }));
-    const response = await api.handle(request('DELETE', `${path}/${spells}`, { as: amiri }));
+  test.each([
+    ['a pack another enabled pack extends', spells, 'character.packs.requiredByRefusal'],
+    ['an official pack, which is always on', core, 'character.packs.alwaysOnRefusal'],
+  ])('disabling %s is a 409 naming why', async (_name, packId, key) => {
+    const { web, path } = await setUp();
+    await web.send('POST', path, { ...AS_AMIRI, body: { packId: feats } });
+    const response = await web.send('DELETE', `${path}/${packId}`, AS_AMIRI);
     expect(response.status).toBe(409);
     const problem = await json<ProblemJson>(response);
-    expect(problem.message.key).toBe('character.packs.requiredByRefusal');
-  });
-
-  test('an official pack is always on: a 409', async () => {
-    const { api, path } = await setUp();
-    const response = await api.handle(request('DELETE', `${path}/${core}`, { as: amiri }));
-    expect(response.status).toBe(409);
-    const problem = await json<ProblemJson>(response);
-    expect(problem.message.key).toBe('character.packs.alwaysOnRefusal');
+    expect(problem.message.key).toBe(key);
   });
 
   test('a pack the owner may not read is a 404', async () => {
-    const { api, path } = await setUp();
-    const response = await api.handle(request('POST', path, { as: amiri, body: { packId: foreign } }));
-    expect(response.status).toBe(404);
+    const { web, path } = await setUp();
+
+    expect(await web.status('POST', path, { ...AS_AMIRI, body: { packId: foreign } })).toBe(404);
   });
 
   test('attaching to a campaign switches the effective set, and refuses changes', async () => {
-    const { api, campaigns, path, characterId } = await setUp();
-    await api.handle(request('POST', path, { as: amiri, body: { packId: spells } }));
+    const { web, campaigns, path, characterId } = await setUp();
+    await web.send('POST', path, { ...AS_AMIRI, body: { packId: spells } });
     campaigns.attach(characterId, {
       name: AttachedCampaignName.parse('Abomination Vaults'),
       packs: [foreign],
       variants: [],
     });
 
-    const read = await json<PacksJson>(await api.handle(request('GET', path, { as: amiri })));
+    const read = await json<PacksJson>(await web.send('GET', path, AS_AMIRI));
     expect(read.decidedBy).toBe('campaign');
     expect(read.campaign).toBe('Abomination Vaults');
     expect(read.manageable).toBe(false);
     expect(read.enabled.map((pack) => pack.title)).toStrictEqual(['Player Core', 'Foreign']);
 
-    const refused = await api.handle(request('POST', path, { as: amiri, body: { packId: feats } }));
+    const refused = await web.send('POST', path, { ...AS_AMIRI, body: { packId: feats } });
     expect(refused.status).toBe(409);
     const problem = await json<ProblemJson>(refused);
     expect(problem.message.key).toBe('character.packs.campaignDecides');
 
     campaigns.detach(characterId);
-    const back = await json<PacksJson>(await api.handle(request('GET', path, { as: amiri })));
+    const back = await json<PacksJson>(await web.send('GET', path, AS_AMIRI));
     expect(back.decidedBy).toBe('character');
     expect(back.enabled.map((pack) => pack.title)).toStrictEqual(['Player Core', 'Spells']);
   });
 
-  test("another user's character is a 404, and no user is a 401", async () => {
-    const { api, path } = await setUp();
-    const stranger = await api.handle(request('GET', path, { as: ezren }));
-    const nobody = await api.handle(request('GET', path, { as: undefined }));
-    expect(stranger.status).toBe(404);
-    expect(nobody.status).toBe(401);
+  test.each([
+    ["another user's character", { as: ezren }, 404],
+    ['no user', {}, 401],
+  ])('%s is a %d', async (_name, init, status) => {
+    const { web, path } = await setUp();
+
+    expect(await web.status('GET', path, init)).toBe(status);
   });
 });

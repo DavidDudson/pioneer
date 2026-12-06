@@ -23,19 +23,27 @@ function app(): AnyElysia {
   return new Elysia().use(problemHandler).use(preferenceRoutes(preferences, new FakeAuthenticator()));
 }
 
-async function read(api: AnyElysia, user?: UserId): Promise<Response> {
+/** Reads the signed-in `user`'s preferences, or changes them when there is a `body`; with no user there is no session. */
+async function send(api: AnyElysia, user: UserId | undefined, body?: JsonBody): Promise<Response> {
   const headers = new Headers(user === undefined ? undefined : actingAs(user));
 
-  return api.handle(new Request('http://localhost/me/preferences', { headers }));
-}
+  if (body === undefined) {
+    return api.handle(new Request('http://localhost/me/preferences', { headers }));
+  }
 
-async function patch(api: AnyElysia, body: JsonBody, user?: UserId): Promise<Response> {
-  const headers = new Headers(user === undefined ? undefined : actingAs(user));
   headers.set('content-type', 'application/json');
 
   return api.handle(
     new Request('http://localhost/me/preferences', { method: 'PATCH', headers, body: JSON.stringify(body) }),
   );
+}
+
+async function read(api: AnyElysia, user?: UserId): Promise<Response> {
+  return send(api, user);
+}
+
+async function patch(api: AnyElysia, body: JsonBody, user?: UserId): Promise<Response> {
+  return send(api, user, body);
 }
 
 /** JSON null, which removing a choice would send. */
@@ -53,10 +61,11 @@ describe('preference routes', () => {
     const amiri = UserId.parse(newId());
     await patch(api, { uiLocale: 'en' }, amiri);
     const patched = await patch(api, { distanceUnit: 'metres' }, amiri);
+    const chosen = { uiLocale: 'en', distanceUnit: 'metres' };
     expect(patched.status).toBe(200);
-    expect(await patched.json()).toStrictEqual({ uiLocale: 'en', distanceUnit: 'metres' });
+    expect(await patched.json()).toStrictEqual(chosen);
     const again = await read(api, amiri);
-    expect(await again.json()).toStrictEqual({ uiLocale: 'en', distanceUnit: 'metres' });
+    expect(await again.json()).toStrictEqual(chosen);
   });
 
   test("one user's preferences never show for another", async () => {

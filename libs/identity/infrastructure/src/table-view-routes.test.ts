@@ -3,120 +3,93 @@ import { describe, expect, test } from 'bun:test';
 import { InMemoryTableViewRepository, TableViewService } from '@pioneer/identity/application';
 import { TableViewPreferences, UserId } from '@pioneer/identity/domain';
 import { fixedClock, newId } from '@pioneer/shared/kernel';
-import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 import * as z from 'zod';
 
 import { tableViewRoutes } from './table-view-routes';
 
-const JsonBody = z.record(z.string(), z.json());
+const ProblemType = z.object({ type: z.string() });
 
-/** A request body as JSON, before the route parses it. */
-type JsonBody = z.infer<typeof JsonBody>;
-
-function app(): AnyElysia {
+function setUp(): RouteClient {
   const views = new TableViewService(new InMemoryTableViewRepository(), fixedClock('2026-10-09T08:00:00Z'));
 
-  return new Elysia().use(problemHandler).use(tableViewRoutes(views, new FakeAuthenticator()));
+  const routes = tableViewRoutes(views, new FakeAuthenticator());
+
+  return routeClient(new Elysia().use(problemHandler).use(routes));
 }
 
-function url(entity: string): string {
-  return `http://localhost/me/table-views/${entity}`;
-}
-
-/** One request: the table, the body a PUT sends, and who asks (nobody, when absent). */
-interface Ask {
-  readonly entity: string;
-  readonly body?: JsonBody;
-  readonly user?: UserId;
-}
-
-function headersFor(user: UserId | undefined): Headers {
-  return new Headers(user === undefined ? undefined : actingAs(user));
-}
-
-async function read(api: AnyElysia, { entity, user }: Ask): Promise<Response> {
-  return api.handle(new Request(url(entity), { headers: headersFor(user) }));
-}
-
-async function save(api: AnyElysia, { entity, body, user }: Ask): Promise<Response> {
-  const headers = headersFor(user);
-  headers.set('content-type', 'application/json');
-
-  return api.handle(new Request(url(entity), { method: 'PUT', headers, body: JSON.stringify(body ?? {}) }));
-}
-
-/** What a read of `entity` answers with, as JSON. */
-async function stored(api: AnyElysia, ask: Ask): Promise<TableViewPreferences> {
-  const response = await read(api, ask);
-
-  return TableViewPreferences.parse(await response.json());
+function viewsPath(entity: string): string {
+  return `/me/table-views/${entity}`;
 }
 
 function amiri(): UserId {
   return UserId.parse(newId());
 }
 
+/** What a read of `entity` by `as` answers with. */
+async function stored(web: RouteClient, entity: string, as: UserId): Promise<TableViewPreferences> {
+  const { body } = await web.json('GET', viewsPath(entity), { as });
+
+  return TableViewPreferences.parse(body);
+}
+
 describe('table view routes', () => {
   test('a table nobody changed has nothing chosen', async () => {
-    const response = await read(app(), { entity: 'characters', user: amiri() });
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({});
+    const read = await setUp().json('GET', viewsPath('characters'), { as: amiri() });
+
+    expect(read).toStrictEqual({ status: 200, body: {} });
   });
 
   test('PUT replaces the whole preference and GET reads it back', async () => {
-    const api = app();
-    const user = amiri();
-    await save(api, { entity: 'characters', body: { columns: ['name', 'level'], density: 'compact' }, user });
-    const replaced = await save(api, { entity: 'characters', body: { columns: ['name'] }, user });
-    expect(replaced.status).toBe(200);
-    expect(await replaced.json()).toStrictEqual({ columns: ['name'] });
-    expect(await stored(api, { entity: 'characters', user })).toStrictEqual(
-      TableViewPreferences.parse({ columns: ['name'] }),
-    );
+    const web = setUp();
+    const as = amiri();
+    await web.status('PUT', viewsPath('characters'), { as, body: { columns: ['name', 'level'], density: 'compact' } });
+
+    const replaced = await web.json('PUT', viewsPath('characters'), { as, body: { columns: ['name'] } });
+
+    expect(replaced).toStrictEqual({ status: 200, body: { columns: ['name'] } });
+    expect(await stored(web, 'characters', as)).toStrictEqual(TableViewPreferences.parse({ columns: ['name'] }));
   });
 
   test('tables keep their own preferences', async () => {
-    const api = app();
-    const user = amiri();
-    await save(api, { entity: 'characters', body: { density: 'compact' }, user });
-    expect(await stored(api, { entity: 'campaigns', user })).toStrictEqual({});
+    const web = setUp();
+    const as = amiri();
+    await web.status('PUT', viewsPath('characters'), { as, body: { density: 'compact' } });
+
+    expect(await stored(web, 'campaigns', as)).toStrictEqual({});
   });
 
   test("one user's preferences never show for another", async () => {
-    const api = app();
-    await save(api, { entity: 'characters', body: { density: 'compact' }, user: amiri() });
-    expect(await stored(api, { entity: 'characters', user: amiri() })).toStrictEqual({});
+    const web = setUp();
+    await web.status('PUT', viewsPath('characters'), { as: amiri(), body: { density: 'compact' } });
+
+    expect(await stored(web, 'characters', amiri())).toStrictEqual({});
   });
 
-  test('saved views round-trip by name', async () => {
-    const api = app();
-    const user = amiri();
-    const body = { savedViews: [{ name: 'Casters', columns: ['name', 'traits'], density: 'compact' }] };
-    await save(api, { entity: 'characters', body, user });
-    expect(await stored(api, { entity: 'characters', user })).toStrictEqual(TableViewPreferences.parse(body));
-  });
+  test.each([
+    ['by name', { savedViews: [{ name: 'Casters', columns: ['name', 'traits'], density: 'compact' }] }],
+    [
+      'with their sort and filters',
+      {
+        savedViews: [
+          {
+            name: 'Casters',
+            columns: ['name', 'level'],
+            sort: [{ column: 'level', descending: true }],
+            facets: 'class:wizard',
+          },
+        ],
+      },
+    ],
+  ])('saved views round-trip %s', async (_case, body) => {
+    const web = setUp();
+    const as = amiri();
+    await web.status('PUT', viewsPath('characters'), { as, body });
 
-  test('a saved view keeps its sort and filters with its columns', async () => {
-    const api = app();
-    const user = amiri();
-
-    const body = {
-      savedViews: [
-        {
-          name: 'Casters',
-          columns: ['name', 'level'],
-          sort: [{ column: 'level', descending: true }],
-          facets: 'class:wizard',
-        },
-      ],
-    };
-
-    await save(api, { entity: 'characters', body, user });
-    expect(await stored(api, { entity: 'characters', user })).toStrictEqual(TableViewPreferences.parse(body));
+    expect(await stored(web, 'characters', as)).toStrictEqual(TableViewPreferences.parse(body));
   });
 
   test.each([
@@ -150,27 +123,21 @@ describe('table view routes', () => {
     ['a saved view with filters too long to keep', { savedViews: [{ name: 'A', facets: 'x'.repeat(1001) }] }],
     ['a saved view name that is blank', { savedViews: [{ name: '   ' }] }],
   ])('PUT with %s is a 422 problem', async (_case, body) => {
-    const response = await save(app(), { entity: 'characters', body, user: amiri() });
+    const response = await setUp().json('PUT', viewsPath('characters'), { as: amiri(), body });
+
     expect(response.status).toBe(422);
-    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
-    const problem = (await response.json()) as Problem;
-    expect(problem.type).toBe('validation');
+    expect(ProblemType.parse(response.body).type).toBe('validation');
   });
 
   test('an entity that is not a slug is a 422 problem', async () => {
-    const response = await save(app(), { entity: 'Not%20A%20Slug', user: amiri() });
-    expect(response.status).toBe(422);
+    expect(await setUp().status('PUT', viewsPath('Not%20A%20Slug'), { as: amiri(), body: {} })).toBe(422);
   });
 
-  test('views need a session, and a bad body without one is still a 401', async () => {
-    const api = app();
-
-    const responses = await Promise.all([
-      read(api, { entity: 'characters' }),
-      save(api, { entity: 'characters' }),
-      save(api, { entity: 'characters', body: { density: 'tiny' } }),
-    ]);
-
-    expect(responses.map((response) => response.status)).toStrictEqual([401, 401, 401]);
+  test.each([
+    ['GET', undefined],
+    ['PUT', {}],
+    ['PUT', { density: 'tiny' }],
+  ])('views need a session: %s with body %j is a 401, even when the body is bad', async (method, body) => {
+    expect(await setUp().status(method, viewsPath('characters'), { body })).toBe(401);
   });
 });

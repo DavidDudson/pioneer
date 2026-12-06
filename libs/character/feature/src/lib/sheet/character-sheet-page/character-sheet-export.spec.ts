@@ -1,6 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, openSheet, present } from '../../testing/sheet-page-harness';
@@ -21,22 +21,45 @@ function exportButton(panel: HTMLElement): HTMLButtonElement {
   return button;
 }
 
+/** Records downloads instead of saving them, by standing in for the browser's object URL and anchor click. */
+class FakeDownloads {
+  public readonly blobs: Array<Blob | MediaSource> = [];
+  public readonly revoked: Array<string> = [];
+  public clicks = 0;
+
+  public constructor() {
+    const { createObjectURL, revokeObjectURL } = URL;
+    const { click } = HTMLAnchorElement.prototype;
+
+    URL.createObjectURL = (blob): string => {
+      this.blobs.push(blob);
+
+      return 'blob:export';
+    };
+
+    URL.revokeObjectURL = (url): void => {
+      this.revoked.push(url);
+    };
+
+    HTMLAnchorElement.prototype.click = (): void => {
+      this.clicks += 1;
+    };
+
+    onTestFinished(() => {
+      URL.createObjectURL = createObjectURL;
+      URL.revokeObjectURL = revokeObjectURL;
+      HTMLAnchorElement.prototype.click = click;
+    });
+  }
+}
+
 describe('CharacterSheetPage export', () => {
   beforeAll(async () => {
     await prebuildServerStateTesting([], TEST_PACKS);
   }, PREBUILD_TIMEOUT);
 
   it('downloads the character the server wrote, named after it', async () => {
-    const saved: Array<Blob | MediaSource> = [];
-
-    const created = vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
-      saved.push(blob);
-
-      return 'blob:export';
-    });
-
-    const revoked = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue();
-    const clicked = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue();
+    const downloads = new FakeDownloads();
     const { root } = await openSheet();
     const button = exportButton(await openSheetActions(root));
     expect(textOf(button)).toBe('Export as JSON');
@@ -46,19 +69,16 @@ describe('CharacterSheetPage export', () => {
     request.flush(FILE);
 
     await vi.waitFor(() => {
-      expect(clicked).toHaveBeenCalledTimes(1);
+      expect(downloads.clicks).toBe(1);
     });
-    const [blob] = saved;
+    const [blob] = downloads.blobs;
     expect(blob).toBeInstanceOf(Blob);
     expect(blob).toMatchObject({ type: 'application/json', size: JSON.stringify(FILE, undefined, 2).length });
-    expect(revoked).toHaveBeenCalledWith('blob:export');
-    created.mockRestore();
-    revoked.mockRestore();
-    clicked.mockRestore();
+    expect(downloads.revoked).toStrictEqual(['blob:export']);
   });
 
   it("says why when the server won't write the file, and downloads nothing", async () => {
-    const clicked = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue();
+    const downloads = new FakeDownloads();
     const { root } = await openSheet();
     const panel = await openSheetActions(root);
     const button = exportButton(panel);
@@ -81,7 +101,6 @@ describe('CharacterSheetPage export', () => {
       const exporter = present(panel.querySelector('pio-sheet-export'));
       expect(textOf(exporter)).toContain('The character could not be exported. Try again.');
     });
-    expect(clicked).not.toHaveBeenCalled();
-    clicked.mockRestore();
+    expect(downloads).toMatchObject({ blobs: [], clicks: 0, revoked: [] });
   });
 });

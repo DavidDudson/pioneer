@@ -14,9 +14,10 @@ import {
 import { CharacterId, PartyStashQuantity, ReviewedItemId, ReviewedName } from '@pioneer/campaign/domain';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -40,7 +41,7 @@ const rope = {
   quantity: PartyStashQuantity.parse(1),
 };
 
-function table(): AnyElysia {
+function table(): RouteClient {
   const clock = fixedClock('2026-10-17T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
@@ -65,83 +66,52 @@ function table(): AnyElysia {
     }),
   };
 
-  return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+
+  return routeClient(api);
 }
 
-interface RequestOptions {
-  readonly as?: UserId;
-  readonly body?: unknown;
-}
+/** A campaign run by Amiri that Ezren has joined; its stash path. */
+async function campaign(web: RouteClient): Promise<string> {
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  const { id } = z.object({ id: z.string() }).parse(created.body);
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  const { token } = z.object({ token: z.string() }).parse(issued.body);
+  await web.status('POST', '/campaigns/join', { as: ezren, body: { token } });
 
-function request(method: string, path: string, { as, body }: RequestOptions = {}): Request {
-  const headers = { 'content-type': 'application/json' };
-
-  if (as !== undefined) {
-    Object.assign(headers, actingAs(as));
-  }
-
-  const init: RequestInit = { method, headers };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-/** A campaign run by Amiri that Ezren has joined. */
-async function campaign(handler: AnyElysia): Promise<string> {
-  const created = await handler.handle(
-    request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
-  );
-
-  // SAFETY: the create route answers with the new campaign as JSON, which carries its `id`.
-  const { id } = (await created.json()) as { readonly id: string };
-  const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  // SAFETY: the invite route answers with the issued invite as JSON, which carries its `token`.
-  const { token } = (await issued.json()) as { readonly token: string };
-  await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
-
-  return id;
+  return `/campaigns/${id}/party-stash`;
 }
 
 describe('party stash routes', () => {
-  test('a signed-out request is a 401', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+  test('every member reads the stash', async () => {
+    const web = table();
+    const path = await campaign(web);
 
-    const response = await handler.handle(request('GET', `/campaigns/${id}/party-stash`));
+    const member = await web.json('GET', path, { as: ezren });
 
-    expect(response.status).toBe(401);
-  });
-
-  test('every member reads the stash, and someone outside the campaign gets a 404', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-
-    const member = await handler.handle(request('GET', `/campaigns/${id}/party-stash`, { as: ezren }));
-    const outsider = await handler.handle(request('GET', `/campaigns/${id}/party-stash`, { as: stranger }));
-
-    expect(member.status).toBe(200);
-    expect(await member.json()).toStrictEqual({
-      lines: [{ id: rope.id, name: 'Rope', quantity: 1 }],
-      characters: [],
+    expect(member).toStrictEqual({
+      status: 200,
+      body: { lines: [{ id: rope.id, name: 'Rope', quantity: 1 }], characters: [] },
     });
-    expect(outsider.status).toBe(404);
   });
 
-  test('a character outside the party can neither deposit nor take (404)', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+  test.each([
+    ['a signed-out request', 401, {}],
+    ['someone outside the campaign', 404, { as: stranger }],
+  ])('reading the stash as %s is a %i', async (_name, status, init) => {
+    const web = table();
+    const path = await campaign(web);
 
-    const deposit = await handler.handle(
-      request('POST', `/campaigns/${id}/party-stash/deposit`, { as: ezren, body: { from: kyra, item: rope.id } }),
-    );
+    expect(await web.status('GET', path, init)).toBe(status);
+  });
 
-    const take = await handler.handle(
-      request('POST', `/campaigns/${id}/party-stash/take`, { as: ezren, body: { to: kyra, item: rope.id } }),
-    );
+  test.each([
+    ['deposit', { from: kyra, item: rope.id }],
+    ['take', { to: kyra, item: rope.id }],
+  ])('a character outside the party cannot %s (404)', async (action, body) => {
+    const web = table();
+    const path = await campaign(web);
 
-    expect([deposit.status, take.status]).toStrictEqual([404, 404]);
+    expect(await web.status('POST', `${path}/${action}`, { as: ezren, body })).toBe(404);
   });
 });

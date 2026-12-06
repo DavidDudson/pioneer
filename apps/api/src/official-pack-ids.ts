@@ -19,6 +19,7 @@ export const OFFICIAL_PACK_IDS = [
   'dark-archive-remastered',
   'divine-mysteries',
   'draconic-codex',
+  'evergreen',
   'foolish-housekeeping',
   'gamemastery-guide',
   'gatewalkers',

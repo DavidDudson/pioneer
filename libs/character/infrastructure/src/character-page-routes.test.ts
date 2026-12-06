@@ -5,9 +5,9 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterRoutes } from './character-routes';
 
@@ -22,39 +22,31 @@ interface PageBody {
   readonly pageSize: number;
 }
 
-function app(): AnyElysia {
-  const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
-  const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-07T10:00:00Z'));
-
-  return new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
-}
-
 interface FacetBody {
   readonly items: ReadonlyArray<{ readonly value: string; readonly count: number }>;
   readonly total: number;
   readonly page: number;
 }
 
-async function get(api: AnyElysia, path: string): Promise<Response> {
-  return api.handle(new Request(`http://localhost${path}`, { headers: actingAs(amiri) }));
+function app(): RouteClient {
+  const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
+  const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-07T10:00:00Z'));
+
+  const api = new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
+
+  return routeClient(api);
 }
 
-async function pageAt(api: AnyElysia, path: string): Promise<PageBody> {
-  const response = await get(api, path);
+/** GET `path` as Amiri, or as `as`, and read the body as `TBody`, the shape its route's contract gives. */
+async function read<TBody>(web: RouteClient, path: string, as: UserId = amiri): Promise<TBody> {
+  const response = await web.send('GET', path, { as });
 
-  // SAFETY: Response.json() is typed any.
-  // This route's body has the shape its contract gives, and the test reads only the fields named here.
-  return (await response.json()) as PageBody;
+  // SAFETY: Response.json() is typed any; the caller names the body type its route returns.
+  return (await response.json()) as TBody;
 }
 
-async function create(api: AnyElysia, name: string): Promise<void> {
-  await api.handle(
-    new Request('http://localhost/characters', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', ...actingAs(amiri) },
-      body: JSON.stringify({ name, ancestry: humanAncestryId }),
-    }),
-  );
+async function create(web: RouteClient, name: string): Promise<void> {
+  await web.send('POST', '/characters', { as: amiri, body: { name, ancestry: humanAncestryId } });
 }
 
 /** The list's path with one condition on it, as a client writes it. */
@@ -64,29 +56,29 @@ function withFilter(property: string, operator: string, values: ReadonlyArray<st
   return `/characters?filters=${encodeURIComponent(filters)}`;
 }
 
-async function facetsAt(api: AnyElysia, path: string): Promise<FacetBody> {
-  const response = await get(api, path);
+/** The facet counts' path for `property`, narrowed by one condition on `filtered`. */
+function facetPath(filtered: string, operator: string, value: string): string {
+  const filters = JSON.stringify([{ property: filtered, operator, values: [value] }]);
 
-  // SAFETY: Response.json() is typed any; the route's body has the contract's shape.
-  return (await response.json()) as FacetBody;
+  return `/characters/facets?property=level&filters=${encodeURIComponent(filters)}`;
 }
 
 describe('the character list page', () => {
   test('a page comes back with its total, and the name filter narrows it', async () => {
-    const api = app();
-    await create(api, 'Amiri');
-    await create(api, 'Kyra');
-    const everyone = await pageAt(api, '/characters');
+    const web = app();
+    await create(web, 'Amiri');
+    await create(web, 'Kyra');
+    const everyone = await read<PageBody>(web, '/characters');
     expect(everyone).toMatchObject({ total: 2, page: 1, pageSize: 24 });
-    const named = await pageAt(api, withFilter('name', 'contains', ['kyr']));
+    const named = await read<PageBody>(web, withFilter('name', 'contains', ['kyr']));
     expect(named.items.map((character) => character.name)).toStrictEqual(['Kyra']);
     expect(named.total).toBe(1);
   });
 
   test('a level range that nobody is in is an empty page', async () => {
-    const api = app();
-    await create(api, 'Amiri');
-    const page = await pageAt(api, withFilter('level', 'gte', ['2']));
+    const web = app();
+    await create(web, 'Amiri');
+    const page = await read<PageBody>(web, withFilter('level', 'gte', ['2']));
     expect(page).toMatchObject({ items: [], total: 0 });
   });
 
@@ -98,56 +90,44 @@ describe('the character list page', () => {
     ['a property the list lacks', withFilter('owner', 'is', ['someone'])],
     ['filters that are not JSON', '/characters?filters=level'],
     ['a filter that is not one', '/characters?owner=someone'],
+    ['a text property of the facets', '/characters/facets?property=name'],
+    ['no property of the facets', '/characters/facets'],
+    ['a facets page below the first', '/characters/facets?property=level&page=0'],
   ])('%s is a 422', async (_name, path) => {
-    const response = await get(app(), path);
-    expect(response.status).toBe(422);
+    expect(await app().status('GET', path, { as: amiri })).toBe(422);
   });
 });
 
 describe('the character facets', () => {
   test('counts the values of a property, most common first', async () => {
-    const api = app();
-    await create(api, 'Amiri');
-    await create(api, 'Kyra');
+    const web = app();
+    await create(web, 'Amiri');
+    await create(web, 'Kyra');
 
-    const body = await facetsAt(api, '/characters/facets?property=level');
+    const body = await read<FacetBody>(web, '/characters/facets?property=level');
     expect(body).toMatchObject({ items: [{ value: '1', count: 2 }], total: 1, page: 1 });
   });
 
   test('counts leave out the property’s own conditions', async () => {
-    const api = app();
-    await create(api, 'Amiri');
-    const own = JSON.stringify([{ property: 'level', operator: 'gte', values: ['5'] }]);
-    const body = await facetsAt(api, `/characters/facets?property=level&filters=${encodeURIComponent(own)}`);
+    const web = app();
+    await create(web, 'Amiri');
+    const body = await read<FacetBody>(web, facetPath('level', 'gte', '5'));
     expect(body.items).toStrictEqual([{ value: '1', count: 1 }]);
   });
 
   test('another property’s conditions narrow the counts', async () => {
-    const api = app();
-    await create(api, 'Amiri');
-    const other = JSON.stringify([{ property: 'name', operator: 'contains', values: ['zzz'] }]);
-    const body = await facetsAt(api, `/characters/facets?property=level&filters=${encodeURIComponent(other)}`);
+    const web = app();
+    await create(web, 'Amiri');
+    const body = await read<FacetBody>(web, facetPath('name', 'contains', 'zzz'));
     expect(body).toMatchObject({ items: [], total: 0 });
   });
 
   test('counts cover only the caller’s own characters', async () => {
-    const api = app();
-    await create(api, 'Amiri');
+    const web = app();
+    await create(web, 'Amiri');
 
-    const response = await api.handle(
-      new Request('http://localhost/characters/facets?property=level', { headers: actingAs(kyra) }),
-    );
+    const body = await read<FacetBody>(web, '/characters/facets?property=level', kyra);
 
-    // SAFETY: Response.json() is typed any; the route's body has the contract's shape.
-    expect(((await response.json()) as FacetBody).items).toStrictEqual([]);
-  });
-
-  test.each([
-    ['a text property', '/characters/facets?property=name'],
-    ['no property', '/characters/facets'],
-    ['a page below the first', '/characters/facets?property=level&page=0'],
-  ])('%s is a 422', async (_name, path) => {
-    const response = await get(app(), path);
-    expect(response.status).toBe(422);
+    expect(body.items).toStrictEqual([]);
   });
 });

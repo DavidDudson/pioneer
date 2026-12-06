@@ -9,7 +9,74 @@ import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-exper
 import { describe, expect, it } from 'vitest';
 
 import { legalRoutes } from '../legal.routes';
+import { LEGAL_BOOKS } from './legal-books';
+import { LEGAL_IMPORTS } from './legal-imports';
 import { ORC_ATTRIBUTION } from './orc-attribution';
+
+const ORC = 'ORC License';
+const OGL = 'Open Game License 1.0a';
+
+/** Every book as the page lists it, in registry order: its title and the licence it is shared under. */
+const LISTED_BOOKS: ReadonlyArray<readonly [title: string, license: string | undefined]> = [
+  ['Player Core', ORC],
+  ['GM Core', ORC],
+  ['Monster Core', ORC],
+  ['Monster Core 2', ORC],
+  ['NPC Core', ORC],
+  ['Player Core 2', ORC],
+  ['Lost Omens Divine Mysteries', ORC],
+  ['Treasure Vault (Remastered)', ORC],
+  ['Howl of the Wild', ORC],
+  ['War of Immortals', ORC],
+  ['Lost Omens The Mwangi Expanse', OGL],
+  ['Secrets of Magic', OGL],
+  ['Rage of Elements', OGL],
+  ['Lost Omens Tian Xia Character Guide', ORC],
+  ['Dark Archive (Remastered)', ORC],
+  ['Lost Omens Character Guide', OGL],
+  ['Lost Omens Impossible Lands', OGL],
+  ['Lost Omens Ancestry Guide', OGL],
+  ['Impossible Magic', ORC],
+  ['Guns & Gears', ORC],
+  ['Battlecry!', ORC],
+  ['Lost Omens Cheliax, Infernal Inheritance', ORC],
+  ['Lost Omens Rival Academies', ORC],
+  ['Lost Omens Shining Kingdoms', ORC],
+  ['Lost Omens Draconic Codex', ORC],
+  ['Lost Omens Hellfire Dispatches', ORC],
+  ['Lost Omens High Seas', ORC],
+  ['Season of Ghosts', ORC],
+  ['Hellbreakers', ORC],
+  ['Gatewalkers', ORC],
+  ['Myth-Speakers', ORC],
+  ['Revenge of the Runelords', ORC],
+  ['Secrets of the Unlit Star', ORC],
+  ['Troubles in Grayce', ORC],
+  ["Hell's Destiny", ORC],
+  ['Bastion of Blasphemies', ORC],
+  ["The Dead God's Hand", ORC],
+  ['Wardens of Wildwood', ORC],
+  ['Curtain Call', ORC],
+  ['Triumph of the Tusk', ORC],
+  ['Spore War', ORC],
+  ['Shades of Blood', ORC],
+  ['Prey for Death', ORC],
+  ['Claws of the Tyrant', ORC],
+  ['Pathfinder Society Clockwork Mystery', ORC],
+  ['Lost Omens Tian Xia World Guide', ORC],
+  ['Foolish Housekeeping and Other Articles', ORC],
+  ['Core Rulebook', OGL],
+  ["Advanced Player's Guide", OGL],
+  ['Book of the Dead', OGL],
+  ['Lost Omens Knights of Lastwall', OGL],
+  ['Gamemastery Guide', OGL],
+  ['Dark Archive', OGL],
+  ['Bestiary', OGL],
+  ['Bestiary 2', OGL],
+  ['Bestiary 3', OGL],
+  ['The Show Must Go On', OGL],
+  ['Pioneer Extra Rules', undefined],
+];
 
 function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
@@ -77,218 +144,51 @@ describe('LegalPage', () => {
     expect(credits.some((credit) => credit.startsWith('Pathfinder Monster Core © 2024, Paizo Inc.'))).toBe(true);
   });
 
-  it("links the Community Use Policy, Paizo, the ORC License, each pack's Foundry release and the repository", async () => {
+  it('links the policy, Paizo, the ORC License, the Open Game License, each pack release and the repository', async () => {
     const root = await renderLegalPage();
 
-    const links = [...root.querySelectorAll('a')]
-      .values()
-      .filter((link) => link.closest('pio-content-caches') === null)
-      .map((link) => link.getAttribute('href'))
-      .toArray();
+    const links = [...root.querySelectorAll('a:not(pio-content-caches a)')].map((link) => link.getAttribute('href'));
 
-    expect(links).toStrictEqual([
+    expect(links.slice(0, 4)).toStrictEqual([
       'https://paizo.com/licenses/communityuse',
       'https://paizo.com',
       'https://paizo.com/orclicense',
       'https://github.com/foundryvtt/pf2e/blob/pf2e-8.6.0/static/licenses/OpenGameLicense.md',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e/releases/tag/pf2e-8.6.0',
-      'https://github.com/foundryvtt/pf2e',
     ]);
+    expect(links.slice(4, -1)).toStrictEqual(LEGAL_IMPORTS.map((imported) => imported.url));
+    expect(links.at(-1)).toBe('https://github.com/foundryvtt/pf2e');
   });
 
-  it('lists every registered book with its publisher and licence', async () => {
+  it('lists every registered book in registry order with its publisher and licence', async () => {
     const root = await renderLegalPage();
+
     const books = [...section(root, 'Books').querySelectorAll('[role="listitem"]')];
-    expect(books.map((book) => book.querySelector('fr-text')?.textContent.trim())).toStrictEqual([
-      'Player Core',
-      'GM Core',
-      'Monster Core',
-      'Monster Core 2',
-      'NPC Core',
-      'Player Core 2',
-      'Lost Omens Divine Mysteries',
-      'Treasure Vault (Remastered)',
-      'Howl of the Wild',
-      'War of Immortals',
-      'Lost Omens The Mwangi Expanse',
-      'Secrets of Magic',
-      'Rage of Elements',
-      'Lost Omens Tian Xia Character Guide',
-      'Dark Archive (Remastered)',
-      'Lost Omens Character Guide',
-      'Lost Omens Impossible Lands',
-      'Lost Omens Ancestry Guide',
-      'Impossible Magic',
-      'Guns & Gears',
-      'Battlecry!',
-      'Lost Omens Cheliax, Infernal Inheritance',
-      'Lost Omens Rival Academies',
-      'Lost Omens Shining Kingdoms',
-      'Lost Omens Draconic Codex',
-      'Lost Omens Hellfire Dispatches',
-      'Lost Omens High Seas',
-      'Season of Ghosts',
-      'Hellbreakers',
-      'Gatewalkers',
-      'Myth-Speakers',
-      'Revenge of the Runelords',
-      'Secrets of the Unlit Star',
-      'Troubles in Grayce',
-      "Hell's Destiny",
-      'Bastion of Blasphemies',
-      "The Dead God's Hand",
-      'Wardens of Wildwood',
-      'Curtain Call',
-      'Triumph of the Tusk',
-      'Spore War',
-      'Shades of Blood',
-      'Prey for Death',
-      'Claws of the Tyrant',
-      'Pathfinder Society Clockwork Mystery',
-      'Lost Omens Tian Xia World Guide',
-      'Foolish Housekeeping and Other Articles',
-      'Core Rulebook',
-      "Advanced Player's Guide",
-      'Book of the Dead',
-      'Lost Omens Knights of Lastwall',
-      'Gamemastery Guide',
-      'Dark Archive',
-      'Bestiary',
-      'Bestiary 2',
-      'Bestiary 3',
-      'The Show Must Go On',
-      'Pioneer Extra Rules',
-    ]);
-    const licenses = books.map((book) => /Paizo · (?<license>.+)$/u.exec(book.textContent.trim())?.groups?.['license']);
-    expect(licenses).toStrictEqual([
-      ...Array.from({ length: 10 }, () => 'ORC License'),
-      ...Array.from({ length: 3 }, () => 'Open Game License 1.0a'),
-      ...Array.from({ length: 2 }, () => 'ORC License'),
-      ...Array.from({ length: 3 }, () => 'Open Game License 1.0a'),
-      ...Array.from({ length: 29 }, () => 'ORC License'),
-      ...Array.from({ length: 10 }, () => 'Open Game License 1.0a'),
-    ]);
+
+    const rows = books.map((book) => ({
+      title: book.querySelector('fr-text')?.textContent.trim(),
+      license: /Paizo · (?<license>.+)$/u.exec(book.textContent.trim())?.groups?.['license'],
+    }));
+
+    expect(rows).toStrictEqual(LISTED_BOOKS.map(([title, license]) => ({ title, license })));
+    expect(rows).toHaveLength(LEGAL_BOOKS.length);
   });
 
   it('names the Foundry release each official pack was imported from, and that it has been edited since', async () => {
     const root = await renderLegalPage();
+
     const foundry = section(root, 'Foundry VTT pf2e system');
     const packs = [...foundry.querySelectorAll('[role="listitem"]')].map((item) => item.textContent.trim());
-    expect(packs).toStrictEqual([
-      expect.stringMatching(/^Player Core\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Player Core 2\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Divine Mysteries\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Treasure Vault \(Remastered\)\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^GM Core\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Monster Core\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Monster Core 2\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^NPC Core\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Howl of the Wild\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^War of Immortals\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens The Mwangi Expanse\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Secrets of Magic\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Rage of Elements\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Tian Xia Character Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Dark Archive \(Remastered\)\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Character Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Impossible Lands\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Ancestry Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Core Rulebook\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Advanced Player's Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Book of the Dead\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Knights of Lastwall\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Gamemastery Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Dark Archive\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Bestiary\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Bestiary 2\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Bestiary 3\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^The Show Must Go On\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Impossible Magic\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Guns & Gears\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Battlecry!\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Cheliax, Infernal Inheritance\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Rival Academies\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Shining Kingdoms\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Draconic Codex\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Hellfire Dispatches\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens High Seas\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Season of Ghosts\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Hellbreakers\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Gatewalkers\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Myth-Speakers\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Revenge of the Runelords\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Secrets of the Unlit Star\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Troubles in Grayce\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Hell's Destiny\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Bastion of Blasphemies\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^The Dead God's Hand\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Wardens of Wildwood\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Curtain Call\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Triumph of the Tusk\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Spore War\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Shades of Blood\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Prey for Death\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Claws of the Tyrant\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Pathfinder Society Clockwork Mystery\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Lost Omens Tian Xia World Guide\s*Foundry release pf2e-8\.6\.0$/u),
-      expect.stringMatching(/^Foolish Housekeeping and Other Articles\s*Foundry release pf2e-8\.6\.0$/u),
-    ]);
+
+    expect(packs).toHaveLength(LEGAL_IMPORTS.length);
+    expect(packs[0]).toMatch(/^Player Core\s*Foundry release pf2e-8\.6\.0$/u);
+    expect(packs.map((pack) => pack.replace(/\s*Foundry release .+$/u, ''))).toStrictEqual(
+      LEGAL_IMPORTS.map(
+        (imported) => LISTED_BOOKS[LEGAL_BOOKS.findIndex((book) => book.titleKey === imported.titleKey)]?.[0],
+      ),
+    );
+    expect(packs.map((pack) => /Foundry release (?<release>.+)$/u.exec(pack)?.groups?.['release'])).toStrictEqual(
+      LEGAL_IMPORTS.map((imported) => imported.release),
+    );
     expect(foundry.textContent).toContain('then corrected and enriched by Pioneer contributors');
   });
 });

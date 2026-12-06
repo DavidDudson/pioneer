@@ -31,13 +31,13 @@ describe('level 20 builds', () => {
     expect(builds.length).toBeGreaterThan(0);
   });
 
-  describe.each([...builds])('$name', ({ name, document }) => {
+  describe.each([...builds])('$name', ({ name, book, document }) => {
     test(
       'has no invalid slot, and no open one but those no build can fill yet',
       () => {
         const read = characterSlots(document, slots);
         expect(read.filter(({ status }) => status === SlotStatus.Invalid)).toEqual([]);
-        expect(read.filter(({ status }) => status === SlotStatus.Open)).toHaveLength(unfillableSlots(name));
+        expect(read.filter(({ status }) => status === SlotStatus.Open)).toHaveLength(unfillableSlots(name, book));
       },
       BUILD_TIMEOUT_MS,
     );

@@ -3,8 +3,7 @@ import { ContentLoader } from '@pioneer/rules/data-access';
 import { ContentId, contentId, ContentKind, EntrySlug, PackId, SpellRank, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentRegistry, SpellData } from '@pioneer/rules/sdk';
 import type { EntryPreviews, PreviewRanks } from '@pioneer/rules/ui';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
   PREBUILD_TIMEOUT,
@@ -153,8 +152,31 @@ describe(sheetEntryPreviews, () => {
   });
 });
 
+/** A loader that keeps the kinds it was asked for and answers with each outcome in turn, the last one for good. */
+class FakeRegistryLoader {
+  public readonly requests: Array<ReadonlyArray<ContentKind>> = [];
+  private readonly outcomes: ReadonlyArray<ContentRegistry | Error>;
+  private answered = 0;
+
+  public constructor(...outcomes: ReadonlyArray<ContentRegistry | Error>) {
+    this.outcomes = outcomes;
+  }
+
+  public async registry(kinds: ReadonlyArray<ContentKind>): Promise<ContentRegistry> {
+    this.requests.push(kinds);
+    const outcome = this.outcomes[Math.min(this.answered, this.outcomes.length - 1)];
+    this.answered += 1;
+
+    if (outcome === undefined || outcome instanceof Error) {
+      throw outcome ?? new Error('no outcome');
+    }
+
+    return outcome;
+  }
+}
+
 function fetching(
-  registry: Mock<LoadRegistry>,
+  loader: FakeRegistryLoader,
   held: () => ContentRegistry | undefined = () => undefined,
   sidePanel?: SheetSidePanelState,
 ): EntryPreviews {
@@ -162,7 +184,7 @@ function fetching(
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({
     providers: [
-      { provide: ContentLoader, useValue: { registry } },
+      { provide: ContentLoader, useValue: loader },
       ...(sidePanel === undefined ? [] : [{ provide: SheetSidePanelState, useValue: sidePanel }]),
     ],
   });
@@ -176,19 +198,17 @@ function firstFeat(registry: ContentRegistry): ContentId {
   return ContentId.parse(feat?.id);
 }
 
-type LoadRegistry = (kinds: ReadonlyArray<ContentKind>) => Promise<ContentRegistry>;
-
 describe(sheetFetchingPreviews, () => {
   it('loads only the named kinds, once for concurrent calls', async () => {
     const registry = await featRegistry();
     const id = firstFeat(registry);
-    const load = vi.fn<LoadRegistry>(async () => registry);
-    const previews = fetching(load);
+    const loader = new FakeRegistryLoader(registry);
+    const previews = fetching(loader);
 
     const [first, second] = await Promise.all([previews.load?.(id), previews.load?.(id)]);
 
-    expect(load).toHaveBeenCalledTimes(1);
-    expect(load.mock.calls[0]?.[0]).not.toContain(ContentKind.Feat);
+    expect(loader.requests).toHaveLength(1);
+    expect(loader.requests[0]).not.toContain(ContentKind.Feat);
     expect(first?.name).toBe(second?.name);
     expect(first).toBeDefined();
   });
@@ -196,19 +216,19 @@ describe(sheetFetchingPreviews, () => {
   it('retries after a rejection', async () => {
     const registry = await featRegistry();
     const id = firstFeat(registry);
-    const load = vi.fn<LoadRegistry>().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(registry);
-    const previews = fetching(load);
+    const loader = new FakeRegistryLoader(new Error('offline'), registry);
+    const previews = fetching(loader);
 
     await expect(previews.load?.(id)).rejects.toThrow('offline');
     const preview = await previews.load?.(id);
     expect(preview?.name).toBeDefined();
-    expect(load).toHaveBeenCalledTimes(2);
+    expect(loader.requests).toHaveLength(2);
   });
 
   it('has no preview for an id the bundles do not hold', async () => {
     const registry = await featRegistry();
     const missing = ContentId.parse(contentId(PackId.parse('player-core'), EntrySlug.parse('feat:no-such-feat')));
-    const previews = fetching(vi.fn<LoadRegistry>(async () => registry));
+    const previews = fetching(new FakeRegistryLoader(registry));
 
     await expect(previews.load?.(missing)).resolves.toBeUndefined();
   });
@@ -217,7 +237,7 @@ describe(sheetFetchingPreviews, () => {
     const registry = await featRegistry();
     const id = firstFeat(registry);
     const missing = ContentId.parse(contentId(PackId.parse('player-core'), EntrySlug.parse('feat:no-such-feat')));
-    const previews = fetching(vi.fn<LoadRegistry>(async () => registry));
+    const previews = fetching(new FakeRegistryLoader(registry));
 
     expect(previews.target?.(id)).toBeUndefined();
     await previews.load?.(id);
@@ -231,11 +251,7 @@ describe(sheetFetchingPreviews, () => {
     const slug = registry.packs.flatMap((pack) => pack.otherEntries).find((entry) => entry.id === id)?.slug;
     const sidePanel = new SheetSidePanelState();
 
-    const previews = fetching(
-      vi.fn<LoadRegistry>(async () => registry),
-      () => registry,
-      sidePanel,
-    );
+    const previews = fetching(new FakeRegistryLoader(registry), () => registry, sidePanel);
 
     expect(previews.panel?.(id)).toBeUndefined();
     sidePanel.panel.set(SheetSidePanelState);
@@ -245,10 +261,7 @@ describe(sheetFetchingPreviews, () => {
   it('opens nothing in a side panel the app does not provide', async () => {
     const registry = await featRegistry();
 
-    const previews = fetching(
-      vi.fn<LoadRegistry>(async () => registry),
-      () => registry,
-    );
+    const previews = fetching(new FakeRegistryLoader(registry), () => registry);
 
     expect(previews.panel?.(firstFeat(registry))).toBeUndefined();
   });

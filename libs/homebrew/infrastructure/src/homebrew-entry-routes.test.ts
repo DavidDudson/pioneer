@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
-import type { Problem } from '@pioneer/shared/kernel';
+import { routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteRequestInit } from '@pioneer/shared/server/testing';
 import type { AnyElysia } from 'elysia';
 import * as z from 'zod';
 
-import { app, ezren, feats, makePack, request } from './testing/homebrew-route-fixtures';
+import { amiri, app, ezren, makePack } from './testing/homebrew-route-fixtures';
 
 const EntryJson = z.object({
   id: z.string(),
@@ -14,86 +15,102 @@ const EntryJson = z.object({
   archivedAt: z.string().optional(),
 });
 
-/** The entries a GET on `path` lists. */
-async function listed(api: AnyElysia, path: string): Promise<Array<z.infer<typeof EntryJson>>> {
-  const response = await api.handle(request('GET', path));
+const ProblemBody = z.object({ message: z.unknown() });
 
-  return z.array(EntryJson).parse(await response.json());
+/** Amiri acts unless a request names someone else (`as: undefined` is signed out). */
+function actor(init: RouteRequestInit = {}): RouteRequestInit {
+  return 'as' in init ? init : { ...init, as: amiri };
+}
+
+function webOf(api: AnyElysia): RouteClient {
+  const client = routeClient(api);
+
+  return {
+    send: async (method, path, init) => client.send(method, path, actor(init)),
+    status: async (method, path, init) => client.status(method, path, actor(init)),
+    json: async (method, path, init) => client.json(method, path, actor(init)),
+  };
 }
 
 const rendingStrike = { kind: 'feat', name: 'Rending Strike', level: 1, rarity: 'common', traits: ['fighter'] };
 
+/** Amiri's pack, its entries path and a client over it. */
+interface SetUp {
+  readonly web: RouteClient;
+  readonly path: string;
+}
+
+async function setUp(): Promise<SetUp> {
+  const api = app();
+  const pack = await makePack(api);
+
+  return { web: webOf(api), path: `/homebrew/packs/${pack.id}/entries` };
+}
+
+/** The entry ids a GET on `path` lists. */
+async function idsListed(web: RouteClient, path: string): Promise<ReadonlyArray<string>> {
+  const { body } = await web.json('GET', path);
+
+  return z
+    .array(EntryJson)
+    .parse(body)
+    .map(({ id }) => id);
+}
+
 describe('homebrew entry routes', () => {
   test('the author creates, edits, archives and restores an entry, and the pack lists it', async () => {
-    const api = app();
-    const pack = await makePack(api);
-    const path = `/homebrew/packs/${pack.id}/entries`;
+    const { web, path } = await setUp();
 
-    const created = await api.handle(request('POST', path, { body: rendingStrike }));
+    const created = await web.json('POST', path, { body: rendingStrike });
     expect(created.status).toBe(200);
-    const entry = EntryJson.parse(await created.json());
+    const entry = EntryJson.parse(created.body);
     expect(entry).toMatchObject({ kind: 'feat', slug: 'feat:rending-strike' });
 
-    const edited = await api.handle(
-      request('PATCH', `${path}/${entry.id}`, { body: { ...rendingStrike, name: 'Rending Blow' } }),
-    );
+    const edited = await web.json('PATCH', `${path}/${entry.id}`, {
+      body: { ...rendingStrike, name: 'Rending Blow' },
+    });
 
-    expect(EntryJson.parse(await edited.json())).toMatchObject({
+    expect(EntryJson.parse(edited.body)).toMatchObject({
       id: entry.id,
       slug: 'feat:rending-strike',
       name: 'Rending Blow',
     });
 
-    await api.handle(request('POST', `${path}/${entry.id}/archive`));
-    const live = await listed(api, path);
-    const archived = await listed(api, `${path}?archived=true`);
-    expect(live).toStrictEqual([]);
-    expect(archived.map(({ id }) => id)).toStrictEqual([entry.id]);
+    await web.status('POST', `${path}/${entry.id}/archive`);
+    expect(await idsListed(web, path)).toStrictEqual([]);
+    expect(await idsListed(web, `${path}?archived=true`)).toStrictEqual([entry.id]);
 
-    await api.handle(request('POST', `${path}/${entry.id}/restore`));
-    const restored = await listed(api, path);
-    expect(restored.map(({ id }) => id)).toStrictEqual([entry.id]);
+    await web.status('POST', `${path}/${entry.id}/restore`);
+    expect(await idsListed(web, path)).toStrictEqual([entry.id]);
   });
 
-  test('another user gets 404 on every entry route', async () => {
-    const api = app();
-    const pack = await makePack(api);
-    const path = `/homebrew/packs/${pack.id}/entries`;
-    const created = await api.handle(request('POST', path, { body: rendingStrike }));
-    const entry = EntryJson.parse(await created.json());
+  test.each([
+    ['GET', '', undefined],
+    ['POST', '', rendingStrike],
+    ['PATCH', '/:entry', rendingStrike],
+    ['POST', '/:entry/archive', undefined],
+    ['POST', '/:entry/restore', undefined],
+  ])('another user gets 404 on %s %s', async (method, suffix, body) => {
+    const { web, path } = await setUp();
+    const created = await web.json('POST', path, { body: rendingStrike });
+    const entry = EntryJson.parse(created.body);
 
-    const statuses = await Promise.all([
-      api.handle(request('GET', path, { as: ezren })),
-      api.handle(request('POST', path, { as: ezren, body: rendingStrike })),
-      api.handle(request('PATCH', `${path}/${entry.id}`, { as: ezren, body: rendingStrike })),
-      api.handle(request('POST', `${path}/${entry.id}/archive`, { as: ezren })),
-      api.handle(request('POST', `${path}/${entry.id}/restore`, { as: ezren })),
-    ]);
-
-    expect(statuses.map(({ status }) => status)).toStrictEqual([404, 404, 404, 404, 404]);
+    expect(await web.status(method, path + suffix.replace(':entry', entry.id), { as: ezren, body })).toBe(404);
   });
 
   test('a name the kind already holds is 409 with a message key', async () => {
-    const api = app();
-    const pack = await makePack(api, undefined, feats);
-    const path = `/homebrew/packs/${pack.id}/entries`;
-    await api.handle(request('POST', path, { body: rendingStrike }));
+    const { web, path } = await setUp();
+    await web.status('POST', path, { body: rendingStrike });
 
-    const response = await api.handle(request('POST', path, { body: rendingStrike }));
+    const response = await web.json('POST', path, { body: rendingStrike });
 
     expect(response.status).toBe(409);
-    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
-    expect(((await response.json()) as Problem).message).toStrictEqual({ key: 'homebrew.entry.slugTaken' });
+    expect(ProblemBody.parse(response.body).message).toStrictEqual({ key: 'homebrew.entry.slugTaken' });
   });
 
   test('a level the kind refuses is 422', async () => {
-    const api = app();
-    const pack = await makePack(api);
+    const { web, path } = await setUp();
 
-    const response = await api.handle(
-      request('POST', `/homebrew/packs/${pack.id}/entries`, { body: { ...rendingStrike, level: undefined } }),
-    );
-
-    expect(response.status).toBe(422);
+    expect(await web.status('POST', path, { body: { ...rendingStrike, level: undefined } })).toBe(422);
   });
 });

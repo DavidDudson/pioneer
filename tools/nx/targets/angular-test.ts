@@ -1,6 +1,7 @@
 import type { TargetConfiguration } from '@nx/devkit';
 
 import type { ProjectFacts } from '../project-facts.ts';
+import { timingsReport } from './spec-timings.ts';
 
 /** Every Angular project's specs compile with the web app's development build, so they share its providers and polyfills. */
 const BUILD_TARGET = 'web:build:development';
@@ -17,7 +18,10 @@ const BROWSERS = ['ChromiumHeadless'];
 const RUNNER_CONFIG = 'tools/vitest/browser.config.ts';
 
 /** `test` for an Angular project with a spec tsconfig: the Angular unit-test builder on Vitest, in a browser. `nx.json` `targetDefaults` give its caching. */
-export function inferAngularTest({ root, isAngular, exists }: ProjectFacts): TargetConfiguration | undefined {
+export function inferAngularTest(
+  { root, isAngular, exists }: ProjectFacts,
+  report: string | false = timingsReport(root),
+): TargetConfiguration | undefined {
   const hasSpecConfig = isAngular && exists(SPEC_CONFIG);
 
   if (!hasSpecConfig) {
@@ -32,10 +36,15 @@ export function inferAngularTest({ root, isAngular, exists }: ProjectFacts): Tar
     runnerConfig: RUNNER_CONFIG,
   };
 
+  const setup = exists(SETUP_FILE) ? { ...options, setupFiles: [`${root}/${SETUP_FILE}`] } : options;
+  // With a timings directory (CI), the console report stays and a JUnit file with each spec's duration is added.
+
+  const reported = report === false ? setup : { ...setup, reporters: ['default', ['junit', { outputFile: report }]] };
+
   return {
     executor: '@angular/build:unit-test',
     // A browser spec run peaks near 10 GB, so no other task runs beside it.
     parallelism: false,
-    options: exists(SETUP_FILE) ? { ...options, setupFiles: [`${root}/${SETUP_FILE}`] } : options,
+    options: reported,
   };
 }

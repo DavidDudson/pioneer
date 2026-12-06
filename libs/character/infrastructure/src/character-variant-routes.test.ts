@@ -22,11 +22,12 @@ import {
 } from '@pioneer/rules/sdk';
 import type { ContentPackId, ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterVariantRoutes } from './character-variant-routes';
 
@@ -65,7 +66,7 @@ class OfficialOnly extends EffectivePacks {
 }
 
 interface SetUp {
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   readonly campaigns: InMemoryAttachedCampaignPacks;
   /** Kyra's variant rules path. */
   readonly path: string;
@@ -97,30 +98,11 @@ async function setUp(): Promise<SetUp> {
 
   const api = new Elysia().use(problemHandler).use(characterVariantRoutes(service, new FakeAuthenticator()));
 
-  return { api, campaigns, path: `/characters/${kyra.id}/variant-rules`, characterId: kyra.id };
+  return { web: routeClient(api), campaigns, path: `/characters/${kyra.id}/variant-rules`, characterId: kyra.id };
 }
 
-interface Sent {
-  /** The acting user; undefined sends none. */
-  readonly as: UserId | undefined;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: Sent): Request {
-  const headers = new Headers(as === undefined ? undefined : actingAs(as));
-  headers.set('content-type', 'application/json');
-
-  const init: RequestInit = {
-    method,
-    headers,
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
+/** Sent as Amiri, who owns Kyra. */
+const AS_AMIRI = { as: amiri };
 
 interface VariantRulesJson {
   readonly decidedBy: string;
@@ -139,15 +121,22 @@ async function json<TBody>(response: Response): Promise<TBody> {
   return (await response.json()) as TBody;
 }
 
+/** A request Amiri's character refuses. */
+interface Refused {
+  readonly method: string;
+  readonly suffix?: string;
+  readonly body?: JsonObject;
+}
+
 describe('character variant rule routes', () => {
   test('the owner enables a variant rule, then disables it', async () => {
-    const { api, path } = await setUp();
-    const listed = await json<VariantRulesJson>(await api.handle(request('GET', path, { as: amiri })));
+    const { web, path } = await setUp();
+    const listed = await json<VariantRulesJson>(await web.send('GET', path, AS_AMIRI));
     expect(listed.decidedBy).toBe('character');
     expect(listed.manageable).toBe(true);
     expect(listed.available.map(({ name }) => name)).toStrictEqual(['Proficiency Without Level']);
 
-    const enabled = await api.handle(request('POST', path, { as: amiri, body: { variantId: withoutLevel } }));
+    const enabled = await web.send('POST', path, { ...AS_AMIRI, body: { variantId: withoutLevel } });
     expect(enabled.status).toBe(200);
     const after = await json<VariantRulesJson>(enabled);
     expect(after.enabled.map(({ name, packTitle }) => [name, packTitle])).toStrictEqual([
@@ -155,50 +144,51 @@ describe('character variant rule routes', () => {
     ]);
     expect(after.available).toStrictEqual([]);
 
-    const disabled = await api.handle(request('DELETE', `${path}/${withoutLevel}`, { as: amiri }));
+    const disabled = await web.send('DELETE', `${path}/${withoutLevel}`, AS_AMIRI);
     expect(disabled.status).toBe(200);
     const remaining = await json<VariantRulesJson>(disabled);
     expect(remaining.enabled).toStrictEqual([]);
   });
 
-  test('a variant rule no pack in use defines is a 404, a malformed id a 422', async () => {
-    const { api, path } = await setUp();
-    const unknown = await api.handle(request('POST', path, { as: amiri, body: { variantId: newId() } }));
-    expect(unknown.status).toBe(404);
-    const malformed = await api.handle(request('POST', path, { as: amiri, body: { variantId: 'nope' } }));
-    expect(malformed.status).toBe(422);
-    const disable = await api.handle(request('DELETE', `${path}/nope`, { as: amiri }));
-    expect(disable.status).toBe(422);
+  const refusals: ReadonlyArray<readonly [string, Refused, number]> = [
+    ['enabling a variant rule no pack in use defines', { method: 'POST', body: { variantId: newId() } }, 404],
+    ['enabling a malformed id', { method: 'POST', body: { variantId: 'nope' } }, 422],
+    ['disabling a malformed id', { method: 'DELETE', suffix: '/nope' }, 422],
+  ];
+
+  test.each(refusals)('%s is a %d', async (_name, { method, suffix = '', body }, status) => {
+    const { web, path } = await setUp();
+
+    expect(await web.status(method, `${path}${suffix}`, { ...AS_AMIRI, body })).toBe(status);
   });
 
   test('another user gets a 404 and no user a 401', async () => {
-    const { api, path } = await setUp();
+    const { web, path } = await setUp();
     const body = { variantId: withoutLevel };
-    const read = await api.handle(request('GET', path, { as: ezren }));
-    const enable = await api.handle(request('POST', path, { as: ezren, body }));
-    const disable = await api.handle(request('DELETE', `${path}/${withoutLevel}`, { as: ezren }));
-    const anonymous = await api.handle(request('GET', path, { as: undefined }));
-    expect([read.status, enable.status, disable.status, anonymous.status]).toStrictEqual([404, 404, 404, 401]);
+    const read = await web.status('GET', path, { as: ezren });
+    const enable = await web.status('POST', path, { as: ezren, body });
+    const disable = await web.status('DELETE', `${path}/${withoutLevel}`, { as: ezren });
+    const anonymous = await web.status('GET', path);
+    expect([read, enable, disable, anonymous]).toStrictEqual([404, 404, 404, 401]);
   });
 
   test('the campaign decides while the character is in one: a 409 naming it', async () => {
-    const { api, campaigns, path, characterId } = await setUp();
+    const { web, campaigns, path, characterId } = await setUp();
     campaigns.attach(characterId, {
       name: AttachedCampaignName.parse('Tuesday Table'),
       packs: [],
       variants: [withoutLevel],
     });
-    const listed = await json<VariantRulesJson>(await api.handle(request('GET', path, { as: amiri })));
+    const listed = await json<VariantRulesJson>(await web.send('GET', path, AS_AMIRI));
     expect(listed.decidedBy).toBe('campaign');
     expect(listed.campaign).toBe('Tuesday Table');
     expect(listed.manageable).toBe(false);
     expect(listed.enabled.map(({ name }) => name)).toStrictEqual(['Proficiency Without Level']);
 
-    const refused = await api.handle(request('POST', path, { as: amiri, body: { variantId: withoutLevel } }));
+    const refused = await web.send('POST', path, { ...AS_AMIRI, body: { variantId: withoutLevel } });
     expect(refused.status).toBe(409);
     const problem = await json<ProblemJson>(refused);
     expect(problem.message.key).toBe('character.variantRules.campaignDecides');
-    const disable = await api.handle(request('DELETE', `${path}/${withoutLevel}`, { as: amiri }));
-    expect(disable.status).toBe(409);
+    expect(await web.status('DELETE', `${path}/${withoutLevel}`, AS_AMIRI)).toBe(409);
   });
 });

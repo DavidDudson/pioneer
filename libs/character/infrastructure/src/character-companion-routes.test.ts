@@ -11,9 +11,9 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterCompanionRoutes } from './character-companion-routes';
 import { characterRoutes } from './character-routes';
@@ -22,7 +22,7 @@ const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const NOW = '2026-11-15T10:00:00Z';
 
-function api(): AnyElysia {
+function api(): RouteClient {
   const clock = fixedClock(NOW);
   const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
   const repository = new InMemoryCharacterRepository();
@@ -34,25 +34,12 @@ function api(): AnyElysia {
 
   const auth = new FakeAuthenticator();
 
-  return new Elysia()
+  const server = new Elysia()
     .use(problemHandler)
     .use(characterRoutes(new CharacterService(repository, content, clock), auth))
     .use(characterCompanionRoutes(companions, auth));
-}
 
-interface Init {
-  readonly method?: string;
-  readonly body?: object;
-}
-
-function request(path: string, as: UserId, { method = 'GET', body }: Init = {}): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
+  return routeClient(server);
 }
 
 interface Created {
@@ -60,10 +47,9 @@ interface Created {
   readonly version: number;
 }
 
-async function createdBy(server: AnyElysia, owner: UserId): Promise<Created> {
-  const response = await server.handle(
-    request('/characters', owner, { method: 'POST', body: { name: 'Seelah', ancestry: humanAncestryId } }),
-  );
+async function createdBy(web: RouteClient, owner: UserId): Promise<Created> {
+  const body = { name: 'Seelah', ancestry: humanAncestryId };
+  const response = await web.send('POST', '/characters', { as: owner, body });
 
   // SAFETY: the create endpoint answers with the character it made, whose id and version `Created` names.
   return (await response.json()) as Created;
@@ -85,69 +71,59 @@ function pip(version: number): PipBody {
 
 describe('character companion routes', () => {
   test('a character without a familiar lists none', async () => {
-    const server = api();
-    const { id } = await createdBy(server, amiri);
+    const web = api();
+    const { id } = await createdBy(web, amiri);
 
-    const response = await server.handle(request(`/characters/${id}/companions`, amiri));
+    const response = await web.json('GET', `/characters/${id}/companions`, { as: amiri });
 
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({ companions: [] });
+    expect(response).toStrictEqual({ status: 200, body: { companions: [] } });
   });
 
   test('the owner adds a familiar and reads it back', async () => {
-    const server = api();
-    const { id, version } = await createdBy(server, amiri);
+    const web = api();
+    const { id, version } = await createdBy(web, amiri);
+    const path = `/characters/${id}/companions`;
 
-    const added = await server.handle(
-      request(`/characters/${id}/companions`, amiri, { method: 'POST', body: pip(version) }),
-    );
+    const added = await web.status('POST', path, { as: amiri, body: pip(version) });
+    const listed = await web.send('GET', path, { as: amiri });
 
-    const listed = await server.handle(request(`/characters/${id}/companions`, amiri));
-
-    expect(added.status).toBe(200);
+    expect(added).toBe(200);
     // SAFETY: the list endpoint answers with the companions, of which the test reads the name and kind.
     const { companions } = (await listed.json()) as { companions: Array<{ name: string; kind: string }> };
     expect(companions.map((each) => [each.name, each.kind])).toStrictEqual([['Pip', 'familiar']]);
   });
 
   test('a second live familiar is a 409', async () => {
-    const server = api();
-    const { id, version } = await createdBy(server, amiri);
+    const web = api();
+    const { id, version } = await createdBy(web, amiri);
+    const path = `/characters/${id}/companions`;
 
-    const first = await server.handle(
-      request(`/characters/${id}/companions`, amiri, { method: 'POST', body: pip(version) }),
-    );
+    const first = await web.status('POST', path, { as: amiri, body: pip(version) });
+    const second = await web.status('POST', path, { as: amiri, body: pip(version) });
 
-    const second = await server.handle(
-      request(`/characters/${id}/companions`, amiri, { method: 'POST', body: pip(version) }),
-    );
-
-    expect(first.status).toBe(200);
-    expect(second.status).toBe(409);
+    expect([first, second]).toStrictEqual([200, 409]);
   });
 
   test('another user reads and writes as if the character were missing', async () => {
-    const server = api();
-    const { id, version } = await createdBy(server, amiri);
+    const web = api();
+    const { id, version } = await createdBy(web, amiri);
+    const path = `/characters/${id}/companions`;
 
-    const read = await server.handle(request(`/characters/${id}/companions`, ezren));
+    const read = await web.status('GET', path, { as: ezren });
+    const write = await web.status('POST', path, { as: ezren, body: pip(version) });
 
-    const write = await server.handle(
-      request(`/characters/${id}/companions`, ezren, { method: 'POST', body: pip(version) }),
-    );
-
-    expect(read.status).toBe(404);
-    expect(write.status).toBe(404);
+    expect([read, write]).toStrictEqual([404, 404]);
   });
 
   test('a familiar with no name is a 422', async () => {
-    const server = api();
-    const { id, version } = await createdBy(server, amiri);
+    const web = api();
+    const { id, version } = await createdBy(web, amiri);
 
-    const response = await server.handle(
-      request(`/characters/${id}/companions`, amiri, { method: 'POST', body: { ...pip(version), name: ' ' } }),
-    );
+    const status = await web.status('POST', `/characters/${id}/companions`, {
+      as: amiri,
+      body: { ...pip(version), name: ' ' },
+    });
 
-    expect(response.status).toBe(422);
+    expect(status).toBe(422);
   });
 });

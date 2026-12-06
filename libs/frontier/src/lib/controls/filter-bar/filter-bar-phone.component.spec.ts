@@ -5,6 +5,7 @@ import { FilterBar } from './filter-bar.component';
 
 /** Stands in for the browser's observer, which the test DOM lacks and the drawer watches its row with. */
 class StubResizeObserver {
+  // A browser global: the call itself is the behaviour, nothing to read back.
   public readonly observe = vi.fn<() => void>();
   public readonly unobserve = vi.fn<() => void>();
   public readonly disconnect = vi.fn<() => void>();
@@ -18,7 +19,7 @@ describe(`${FilterBar.name} below lg`, () => {
     vi.stubGlobal('ResizeObserver', StubResizeObserver);
 
     for (const name of DIALOG_METHODS) {
-      Object.defineProperty(HTMLDialogElement.prototype, name, { configurable: true, value: vi.fn<() => void>() });
+      Object.defineProperty(HTMLDialogElement.prototype, name, { configurable: true, value: (): void => undefined });
     }
   });
 

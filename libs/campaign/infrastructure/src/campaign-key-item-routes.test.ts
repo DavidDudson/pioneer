@@ -13,9 +13,10 @@ import {
 import { CharacterId } from '@pioneer/campaign/domain';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -34,7 +35,7 @@ const stranger = UserId.parse(newId());
 const kyra = CharacterId.parse(newId());
 const mordred = CharacterId.parse(newId());
 
-function table(): AnyElysia {
+function table(): RouteClient {
   const clock = fixedClock('2026-10-17T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
@@ -58,44 +59,23 @@ function table(): AnyElysia {
     partyStash: partyStashService(campaigns),
   };
 
-  return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+
+  return routeClient(api);
 }
 
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
+const Runes = z.object({ property: z.array(z.unknown()) });
 
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
+const KeyItem = z.object({
+  id: z.string(),
+  name: z.string(),
+  holder: z.string().optional(),
+  runes: Runes,
+});
 
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
+const KeyItems = z.object({ manageable: z.boolean(), keyItems: z.array(KeyItem) });
 
-  return new Request(`http://localhost${path}`, init);
-}
-
-interface KeyItemsJson {
-  readonly manageable: boolean;
-  readonly keyItems: ReadonlyArray<{
-    readonly id: string;
-    readonly name: string;
-    readonly holder?: string;
-    readonly runes: { readonly property: ReadonlyArray<unknown> };
-  }>;
-}
-
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
-}
-
-async function statusOf(handler: AnyElysia, call: Request): Promise<number> {
-  const response = await handler.handle(call);
-
-  return response.status;
-}
+type KeyItems = z.infer<typeof KeyItems>;
 
 const PROPERTY_RUNES = ['Flaming', 'Frost', 'Shock', 'Corrosive', 'Ghost Touch', 'Grievous'];
 
@@ -106,49 +86,65 @@ const caliburn = {
   notes: 'Drawn from the stone.',
 };
 
-/** A campaign run by Amiri with Ezren as a player, whose Kyra and Mordred are in the party. */
-async function campaign(handler: AnyElysia): Promise<string> {
-  const created = await handler.handle(
-    request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
-  );
+/** The key items in a route's answer. */
+function keyItemsOf({ body }: RouteJson): KeyItems {
+  return KeyItems.parse(body);
+}
 
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json<{ readonly token: string }>(issued);
-  await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
+/** A campaign run by Amiri with Ezren as a player, whose Kyra and Mordred are in the party; its key items path. */
+async function campaign(web: RouteClient): Promise<string> {
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  const { id } = z.object({ id: z.string() }).parse(created.body);
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  const { token } = z.object({ token: z.string() }).parse(issued.body);
+  await web.status('POST', '/campaigns/join', { as: ezren, body: { token } });
   await Promise.all(
     [kyra, mordred].map(async (characterId) =>
-      handler.handle(request('POST', `/campaigns/${id}/characters`, { as: ezren, body: { characterId } })),
+      web.status('POST', `/campaigns/${id}/characters`, { as: ezren, body: { characterId } }),
     ),
   );
 
-  return id;
+  return `/campaigns/${id}/key-items`;
 }
 
-async function createdIn(handler: AnyElysia, id: string): Promise<string> {
-  const response = await handler.handle(request('POST', `/campaigns/${id}/key-items`, { as: amiri, body: caliburn }));
-  const list = await json<KeyItemsJson>(response);
+/** Ezren reads the key items at `path` narrowed by `filters`. */
+async function filtered(web: RouteClient, path: string, filters: ReadonlyArray<unknown>): Promise<Response> {
+  const query = encodeURIComponent(JSON.stringify(filters));
 
-  return list.keyItems.map((each) => each.id).join(',');
+  return web.send('GET', `${path}?filters=${query}`, { as: ezren });
 }
 
-/** Ezren reads the campaign's key items narrowed by `filters`. */
-function filtered(id: string, filters: ReadonlyArray<unknown>): Request {
-  return request('GET', `/campaigns/${id}/key-items?filters=${encodeURIComponent(JSON.stringify(filters))}`, {
-    as: ezren,
-  });
+/** The routes over a campaign with Caliburn created in it. */
+interface SetUp {
+  readonly web: RouteClient;
+  /** The key items path. */
+  readonly path: string;
+  /** Caliburn's id. */
+  readonly keyItem: string;
+}
+
+async function setUp(): Promise<SetUp> {
+  const web = table();
+  const path = await campaign(web);
+  const list = keyItemsOf(await web.json('POST', path, { as: amiri, body: caliburn }));
+
+  return { web, path, keyItem: list.keyItems.map((each) => each.id).join(',') };
+}
+
+/** One status case: what is sent, to which path after the base path, and the status it earns. */
+interface Case {
+  readonly name: string;
+  readonly status: number;
+  readonly method: string;
+  readonly suffix: string;
+  readonly init: RouteRequestInit;
 }
 
 describe('key item routes', () => {
   test('the GM creates Caliburn runes and all; a player reads it', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+    const { web, path } = await setUp();
 
-    await createdIn(handler, id);
-
-    const seen = await json<KeyItemsJson>(
-      await handler.handle(request('GET', `/campaigns/${id}/key-items`, { as: ezren })),
-    );
+    const seen = keyItemsOf(await web.json('GET', path, { as: ezren }));
 
     expect(seen.manageable).toBe(false);
     expect(seen.keyItems.map((each) => each.name)).toStrictEqual(['Caliburn']);
@@ -156,82 +152,76 @@ describe('key item routes', () => {
   });
 
   test('the GM gives, transfers, takes back and archives it', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const keyItem = await createdIn(handler, id);
-    const holder = `/campaigns/${id}/key-items/${keyItem}/holder`;
+    const { web, path, keyItem } = await setUp();
+    const holder = `${path}/${keyItem}/holder`;
 
-    const given = await json<KeyItemsJson>(
-      await handler.handle(request('POST', holder, { as: amiri, body: { characterId: kyra } })),
-    );
-
-    const moved = await json<KeyItemsJson>(
-      await handler.handle(request('POST', holder, { as: amiri, body: { characterId: mordred } })),
-    );
-
-    const back = await json<KeyItemsJson>(await handler.handle(request('DELETE', holder, { as: amiri })));
-
-    const archived = await json<KeyItemsJson>(
-      await handler.handle(request('POST', `/campaigns/${id}/key-items/${keyItem}/archive`, { as: amiri })),
-    );
+    const given = keyItemsOf(await web.json('POST', holder, { as: amiri, body: { characterId: kyra } }));
+    const moved = keyItemsOf(await web.json('POST', holder, { as: amiri, body: { characterId: mordred } }));
+    const back = keyItemsOf(await web.json('DELETE', holder, { as: amiri }));
+    const archived = keyItemsOf(await web.json('POST', `${path}/${keyItem}/archive`, { as: amiri }));
 
     expect(given.keyItems.map((each) => each.holder)).toStrictEqual([kyra]);
     expect(moved.keyItems.map((each) => each.holder)).toStrictEqual([mordred]);
     expect(back.keyItems.map((each) => each.holder)).toStrictEqual([undefined]);
     expect(archived.keyItems).toStrictEqual([]);
   });
+  test.each<Case>([
+    { name: 'a player creating', status: 403, method: 'POST', suffix: '', init: { as: ezren, body: caliburn } },
+    {
+      name: 'a player giving',
+      status: 403,
+      method: 'POST',
+      suffix: '/$item/holder',
+      init: { as: ezren, body: { characterId: kyra } },
+    },
+    { name: 'a player taking back', status: 403, method: 'DELETE', suffix: '/$item/holder', init: { as: ezren } },
+    { name: 'a player archiving', status: 403, method: 'POST', suffix: '/$item/archive', init: { as: ezren } },
+    { name: 'a non-member reading', status: 404, method: 'GET', suffix: '', init: { as: stranger } },
+    { name: 'a non-member creating', status: 404, method: 'POST', suffix: '', init: { as: stranger, body: caliburn } },
+    { name: 'no user reading', status: 401, method: 'GET', suffix: '', init: {} },
+    {
+      name: 'a character outside the party',
+      status: 404,
+      method: 'POST',
+      suffix: '/$item/holder',
+      init: { as: amiri, body: { characterId: newId() } },
+    },
+    {
+      name: 'an unknown key item',
+      status: 404,
+      method: 'POST',
+      suffix: `/${newId()}/holder`,
+      init: { as: amiri, body: { characterId: kyra } },
+    },
+    {
+      name: 'an empty name',
+      status: 422,
+      method: 'POST',
+      suffix: '',
+      init: { as: amiri, body: { ...caliburn, name: '  ' } },
+    },
+  ])('$name is a $status', async ({ status, method, suffix, init }) => {
+    const { web, path, keyItem } = await setUp();
 
-  test('a player gets a 403, a non-member a 404 and no user a 401', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const keyItem = await createdIn(handler, id);
-    const path = `/campaigns/${id}/key-items`;
-    const holder = `${path}/${keyItem}/holder`;
-
-    const statuses = await Promise.all(
-      [
-        request('POST', path, { as: ezren, body: caliburn }),
-        request('POST', holder, { as: ezren, body: { characterId: kyra } }),
-        request('DELETE', holder, { as: ezren }),
-        request('POST', `${path}/${keyItem}/archive`, { as: ezren }),
-        request('GET', path, { as: stranger }),
-        request('POST', path, { as: stranger, body: caliburn }),
-        new Request(`http://localhost${path}`),
-      ].map(async (each) => statusOf(handler, each)),
-    );
-
-    expect(statuses).toStrictEqual([403, 403, 403, 403, 404, 404, 401]);
-  });
-
-  test('a character outside the party is a 404, a name that is empty a 422', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const keyItem = await createdIn(handler, id);
-    const path = `/campaigns/${id}/key-items`;
-
-    const statuses = await Promise.all(
-      [
-        request('POST', `${path}/${keyItem}/holder`, { as: amiri, body: { characterId: newId() } }),
-        request('POST', `${path}/${newId()}/holder`, { as: amiri, body: { characterId: kyra } }),
-        request('POST', path, { as: amiri, body: { ...caliburn, name: '  ' } }),
-      ].map(async (each) => statusOf(handler, each)),
-    );
-
-    expect(statuses).toStrictEqual([404, 404, 422]);
+    expect(await web.status(method, `${path}${suffix.replace('$item', keyItem)}`, init)).toBe(status);
   });
 
   describe('filters', () => {
-    async function heldByKyra(handler: AnyElysia): Promise<string> {
-      const id = await campaign(handler);
-      const keyItem = await createdIn(handler, id);
-      await handler.handle(
-        request('POST', `/campaigns/${id}/key-items/${keyItem}/holder`, { as: amiri, body: { characterId: kyra } }),
-      );
-      await handler.handle(
-        request('POST', `/campaigns/${id}/key-items`, { as: amiri, body: { ...caliburn, name: 'Aegis' } }),
-      );
+    /** Caliburn held by Kyra and Aegis in the party stash; the key items path. */
+    async function heldByKyra(): Promise<SetUp> {
+      const arranged = await setUp();
+      const { web, path, keyItem } = arranged;
+      await web.status('POST', `${path}/${keyItem}/holder`, { as: amiri, body: { characterId: kyra } });
+      await web.status('POST', path, { as: amiri, body: { ...caliburn, name: 'Aegis' } });
 
-      return id;
+      return arranged;
+    }
+
+    /** Ezren reads the key items narrowed by `filters`. */
+    async function heldAndFiltered(filters: ReadonlyArray<unknown>): Promise<Response> {
+      const { web, path } = await heldByKyra();
+
+      return filtered(web, path, filters);
     }
 
     test.each([
@@ -241,9 +231,8 @@ describe('key item routes', () => {
       ['in the party stash', [{ property: 'holder', operator: 'isEmpty', values: [] }], ['Aegis']],
       ['no filters', [], ['Caliburn', 'Aegis']],
     ])('keeps what is %s', async (_name, filters, names) => {
-      const handler = table();
-      const id = await heldByKyra(handler);
-      const seen = await json<KeyItemsJson>(await handler.handle(filtered(id, filters)));
+      const response = await heldAndFiltered(filters);
+      const seen = KeyItems.parse(await response.json());
 
       // The list has no order the filters change, so which items it keeps is what is compared.
       expect(seen.keyItems.map((each) => each.name).toSorted()).toStrictEqual(names.toSorted());
@@ -255,10 +244,9 @@ describe('key item routes', () => {
       ['a holder that is not an id', [{ property: 'holder', operator: 'is', values: ['kyra'] }]],
       ['is empty with a value', [{ property: 'holder', operator: 'isEmpty', values: [kyra] }]],
     ])('refuses %s with a 422', async (_name, filters) => {
-      const handler = table();
-      const id = await heldByKyra(handler);
+      const response = await heldAndFiltered(filters);
 
-      expect(await statusOf(handler, filtered(id, filters))).toBe(422);
+      expect(response.status).toBe(422);
     });
   });
 });

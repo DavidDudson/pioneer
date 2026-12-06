@@ -13,9 +13,9 @@ import {
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -31,8 +31,9 @@ import {
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const seelah = UserId.parse(newId());
+const stranger = UserId.parse(newId());
 
-function app(): AnyElysia {
+function app(): RouteClient {
   const clock = fixedClock('2026-10-10T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren').name(seelah, 'Seelah');
@@ -50,7 +51,7 @@ function app(): AnyElysia {
     clock,
   );
 
-  return new Elysia().use(problemHandler).use(
+  const api = new Elysia().use(problemHandler).use(
     campaignRoutes(
       {
         campaigns: service,
@@ -67,21 +68,8 @@ function app(): AnyElysia {
       new FakeAuthenticator(),
     ),
   );
-}
 
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
+  return routeClient(api);
 }
 
 interface MemberJson {
@@ -95,30 +83,39 @@ interface RosterJson {
   readonly members: ReadonlyArray<MemberJson>;
 }
 
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
+function rosterOf({ body }: RouteJson): RosterJson {
+  // SAFETY: the roster routes answer with `RosterJson`, the shape their response schema describes.
+  return body as RosterJson;
+}
+
+function problemOf({ body }: RouteJson): Problem {
+  // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body.
+  return body as Problem;
 }
 
 /** A campaign run by Amiri with Ezren and Seelah as players, joined through an invite. */
 interface Party {
+  readonly web: RouteClient;
   readonly id: string;
   readonly memberIds: ReadonlyMap<UserId, string>;
   /** The invite everyone joined with, still open. */
   readonly token: string;
 }
 
-async function party(api: AnyElysia): Promise<Party> {
-  const created = await api.handle(request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }));
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await api.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json<{ readonly token: string }>(issued);
-  await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
-  await api.handle(request('POST', '/campaigns/join', { as: seelah, body: { token } }));
-  const roster = await json<RosterJson>(await api.handle(request('GET', `/campaigns/${id}/members`, { as: amiri })));
+async function party(): Promise<Party> {
+  const web = app();
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  // SAFETY: the create route answers with the new campaign, whose `id` is read here.
+  const { id } = created.body as { readonly id: string };
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  // SAFETY: the invite route answers with the issued `token`.
+  const { token } = issued.body as { readonly token: string };
+  await web.send('POST', '/campaigns/join', { as: ezren, body: { token } });
+  await web.send('POST', '/campaigns/join', { as: seelah, body: { token } });
+  const roster = rosterOf(await web.json('GET', `/campaigns/${id}/members`, { as: amiri }));
   const memberIds = new Map(roster.members.map((member) => [UserId.parse(member.userId), member.id] as const));
 
-  return { id, memberIds, token };
+  return { web, id, memberIds, token };
 }
 
 function memberId({ memberIds }: Party, userId: UserId): string {
@@ -131,92 +128,108 @@ function memberId({ memberIds }: Party, userId: UserId): string {
   return found;
 }
 
+/** A request the member routes refuse, built from the campaign it is sent to. */
+interface Refusal {
+  readonly status: number;
+  readonly method: string;
+  readonly path: (vaults: Party) => string;
+  readonly init: (vaults: Party) => RouteRequestInit;
+}
+
+function removing(as: UserId, status: number): Refusal {
+  return {
+    status,
+    method: 'DELETE',
+    path: (vaults) => `/campaigns/${vaults.id}/members/${memberId(vaults, seelah)}`,
+    init: () => ({ as }),
+  };
+}
+
+function handingOver(as: UserId, status: number, target: (vaults: Party) => string): Refusal {
+  return {
+    status,
+    method: 'POST',
+    path: (vaults) => `/campaigns/${vaults.id}/gm`,
+    init: (vaults) => ({ as, body: { memberId: target(vaults) } }),
+  };
+}
+
+const REFUSALS: ReadonlyArray<readonly [string, Refusal]> = [
+  ['a player removing a member', removing(ezren, 403)],
+  ['a stranger removing a member', removing(stranger, 404)],
+  ['a player handing over the GM role', handingOver(ezren, 403, (vaults) => memberId(vaults, seelah))],
+  ['handing the role to someone not in the campaign', handingOver(amiri, 404, () => newId())],
+  ['handing the role to a malformed id', handingOver(amiri, 422, () => 'nope')],
+  [
+    'a stranger leaving',
+    {
+      status: 404,
+      method: 'POST',
+      path: (vaults) => `/campaigns/${vaults.id}/leave`,
+      init: () => ({ as: stranger }),
+    },
+  ],
+];
+
 describe('member routes', () => {
   test('the GM removes a player, who then gets a 404 on the campaign', async () => {
-    const api = app();
-    const vaults = await party(api);
+    const vaults = await party();
+    const { web } = vaults;
 
-    const removed = await api.handle(
-      request('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, ezren)}`, { as: amiri }),
-    );
+    const removed = await web.json('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, ezren)}`, {
+      as: amiri,
+    });
 
     expect(removed.status).toBe(200);
-    const roster = await json<RosterJson>(removed);
-    expect(roster.members.map((member) => member.userId)).toStrictEqual([amiri, seelah]);
-
-    const got = await api.handle(request('GET', `/campaigns/${vaults.id}`, { as: ezren }));
-    expect(got.status).toBe(404);
+    expect(rosterOf(removed).members.map((member) => member.userId)).toStrictEqual([amiri, seelah]);
+    expect(await web.status('GET', `/campaigns/${vaults.id}`, { as: ezren })).toBe(404);
   });
 
   test('removing a player revokes the open invites, so they cannot rejoin with the old link', async () => {
-    const api = app();
-    const vaults = await party(api);
-    await api.handle(request('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, ezren)}`, { as: amiri }));
+    const vaults = await party();
+    const { web } = vaults;
+    await web.send('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, ezren)}`, { as: amiri });
 
-    const rejoin = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: vaults.token } }));
-    expect(rejoin.status).toBe(410);
-
-    const open = await json<ReadonlyArray<unknown>>(
-      await api.handle(request('GET', `/campaigns/${vaults.id}/invites`, { as: amiri })),
-    );
-
-    expect(open).toStrictEqual([]);
+    expect(await web.status('POST', '/campaigns/join', { as: ezren, body: { token: vaults.token } })).toBe(410);
+    const open = await web.json('GET', `/campaigns/${vaults.id}/invites`, { as: amiri });
+    expect(open.body).toStrictEqual([]);
   });
 
   test('a player who left may rejoin with a link that still works', async () => {
-    const api = app();
-    const vaults = await party(api);
-    await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: seelah }));
-    const rejoin = await api.handle(request('POST', '/campaigns/join', { as: seelah, body: { token: vaults.token } }));
-    expect(rejoin.status).toBe(200);
+    const { web, id, token } = await party();
+    await web.send('POST', `/campaigns/${id}/leave`, { as: seelah });
+
+    expect(await web.status('POST', '/campaigns/join', { as: seelah, body: { token } })).toBe(200);
   });
 
   test('removing the GM is a 403 that says why', async () => {
-    const api = app();
-    const vaults = await party(api);
+    const vaults = await party();
 
-    const response = await api.handle(
-      request('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, amiri)}`, { as: amiri }),
-    );
+    const response = await vaults.web.json('DELETE', `/campaigns/${vaults.id}/members/${memberId(vaults, amiri)}`, {
+      as: amiri,
+    });
 
     expect(response.status).toBe(403);
-    const problem = await json<Problem>(response);
-    expect(problem.message).toStrictEqual({ key: 'campaign.members.gmNotRemovable' });
+    expect(problemOf(response).message).toStrictEqual({ key: 'campaign.members.gmNotRemovable' });
   });
 
-  test('a player gets 403 on GM actions; a stranger gets 404', async () => {
-    const api = app();
-    const vaults = await party(api);
-    const stranger = UserId.parse(newId());
-    const seelahId = memberId(vaults, seelah);
-    const asPlayer = await api.handle(request('DELETE', `/campaigns/${vaults.id}/members/${seelahId}`, { as: ezren }));
-    expect(asPlayer.status).toBe(403);
+  test.each(REFUSALS)('%s is refused', async (_label, { status, method, path, init }) => {
+    const vaults = await party();
 
-    const handOver = await api.handle(
-      request('POST', `/campaigns/${vaults.id}/gm`, { as: ezren, body: { memberId: seelahId } }),
-    );
-
-    expect(handOver.status).toBe(403);
-
-    const asStranger = await api.handle(
-      request('DELETE', `/campaigns/${vaults.id}/members/${seelahId}`, { as: stranger }),
-    );
-
-    expect(asStranger.status).toBe(404);
-    const leave = await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: stranger }));
-    expect(leave.status).toBe(404);
+    expect(await vaults.web.status(method, path(vaults), init(vaults))).toBe(status);
   });
 
   test('the GM hands the role over and becomes a player', async () => {
-    const api = app();
-    const vaults = await party(api);
+    const vaults = await party();
+    const { web, id } = vaults;
 
-    const response = await api.handle(
-      request('POST', `/campaigns/${vaults.id}/gm`, { as: amiri, body: { memberId: memberId(vaults, ezren) } }),
-    );
+    const response = await web.json('POST', `/campaigns/${id}/gm`, {
+      as: amiri,
+      body: { memberId: memberId(vaults, ezren) },
+    });
 
     expect(response.status).toBe(200);
-    const roster = await json<RosterJson>(response);
+    const roster = rosterOf(response);
     expect(roster.viewerRole).toBe('player');
     expect(roster.members.map((member) => [member.userId, member.role])).toStrictEqual([
       [amiri, 'player'],
@@ -224,46 +237,21 @@ describe('member routes', () => {
       [seelah, 'player'],
     ]);
 
-    const got = await json<{ readonly gmId: string }>(
-      await api.handle(request('GET', `/campaigns/${vaults.id}`, { as: ezren })),
-    );
-
-    expect(got.gmId).toBe(ezren);
-  });
-
-  test('handing the role to someone not in the campaign is a 404, and a malformed id a 422', async () => {
-    const api = app();
-    const vaults = await party(api);
-
-    const unknown = await api.handle(
-      request('POST', `/campaigns/${vaults.id}/gm`, { as: amiri, body: { memberId: newId() } }),
-    );
-
-    expect(unknown.status).toBe(404);
-
-    const malformed = await api.handle(
-      request('POST', `/campaigns/${vaults.id}/gm`, { as: amiri, body: { memberId: 'nope' } }),
-    );
-
-    expect(malformed.status).toBe(422);
+    const got = await web.json('GET', `/campaigns/${id}`, { as: ezren });
+    expect(got.body).toMatchObject({ gmId: ezren });
   });
 
   test('a player leaves; the GM is told to hand the role over first', async () => {
-    const api = app();
-    const vaults = await party(api);
-    const left = await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: seelah }));
+    const { web, id } = await party();
+    const left = await web.json('POST', `/campaigns/${id}/leave`, { as: seelah });
     expect(left.status).toBe(200);
-    expect(await left.json()).toStrictEqual({});
+    expect(left.body).toStrictEqual({});
 
-    const listed = await json<{ readonly items: ReadonlyArray<unknown> }>(
-      await api.handle(request('GET', '/campaigns', { as: seelah })),
-    );
+    const listed = await web.json('GET', '/campaigns', { as: seelah });
+    expect(listed.body).toMatchObject({ items: [] });
 
-    expect(listed.items).toStrictEqual([]);
-
-    const gm = await api.handle(request('POST', `/campaigns/${vaults.id}/leave`, { as: amiri }));
+    const gm = await web.json('POST', `/campaigns/${id}/leave`, { as: amiri });
     expect(gm.status).toBe(403);
-    const refusal = await json<Problem>(gm);
-    expect(refusal.message).toStrictEqual({ key: 'campaign.members.gmCannotLeave' });
+    expect(problemOf(gm).message).toStrictEqual({ key: 'campaign.members.gmCannotLeave' });
   });
 });

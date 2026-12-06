@@ -2810,20 +2810,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "effectMercifulBalmWeapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
           "key": "ItemAlteration",
           "raw": {
             "itemId": "{item|flags.system.rulesSelections.effectMercifulBalmWeapon}",
@@ -2968,28 +2954,6 @@
             "selector": "{item|flags.system.rulesSelections.effectPhantasmalDoorknobWeapon}-damage",
             "text": "PF2E.SpecificRule.Spellheart.PhantasmalDoorknob.CriticalHitNote.GreaterOrMajor",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "effect:effect-rime-crystal-weapon",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.IiDpW99zrh7zHxmQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "rimeCrystalWeapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
           }
         }
       ]

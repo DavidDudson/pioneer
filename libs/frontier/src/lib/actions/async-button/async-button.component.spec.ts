@@ -16,6 +16,22 @@ interface Deferred {
   readonly reject: (error: Error) => void;
 }
 
+/** An action that counts its runs and settles with the given promise. */
+class CountingAction {
+  public runs = 0;
+  readonly #result: Promise<undefined>;
+
+  public constructor(result: Promise<undefined> = Promise.resolve(undefined)) {
+    this.#result = result;
+  }
+
+  public readonly run = async (): Promise<undefined> => {
+    this.runs += 1;
+
+    return this.#result;
+  };
+}
+
 function deferred(): Deferred {
   const { promise, resolve, reject } = Promise.withResolvers<undefined>();
 
@@ -67,8 +83,8 @@ describe(AsyncButton, () => {
 
   it('is busy while pending and ignores a second press', async () => {
     const pending = deferred();
-    const action = vi.fn<() => Promise<undefined>>(async () => pending.promise);
-    const fixture = await render(action);
+    const action = new CountingAction(pending.promise);
+    const fixture = await render(action.run);
 
     button(fixture).click();
     await settle();
@@ -77,7 +93,7 @@ describe(AsyncButton, () => {
 
     button(fixture).click();
     await settle();
-    expect(action).toHaveBeenCalledTimes(1);
+    expect(action.runs).toBe(1);
     pending.resolve();
     await settle();
   });
@@ -142,8 +158,8 @@ describe(AsyncButton, () => {
   });
 
   it('with a confirmLabel, runs only on the second press, in the same focused button', async () => {
-    const action = vi.fn<() => Promise<undefined>>(async () => undefined);
-    const fixture = await render(action);
+    const action = new CountingAction();
+    const fixture = await render(action.run);
     fixture.componentRef.setInput('confirmLabel', 'Remove Ezren? Press again');
     TestBed.tick();
     const pressed = button(fixture);
@@ -151,19 +167,19 @@ describe(AsyncButton, () => {
 
     pressed.click();
     await settle();
-    expect(action).not.toHaveBeenCalled();
+    expect(action.runs).toBe(0);
     expect(button(fixture)).toBe(pressed);
     expect(pressed.textContent).toContain('Remove Ezren? Press again');
 
     pressed.click();
     await settle();
-    expect(action).toHaveBeenCalledTimes(1);
+    expect(action.runs).toBe(1);
     expect(pressed.textContent).not.toContain('Press again');
   });
 
   it('stands down when the user leaves the button or presses Escape', async () => {
-    const action = vi.fn<() => Promise<undefined>>(async () => undefined);
-    const fixture = await render(action);
+    const action = new CountingAction();
+    const fixture = await render(action.run);
     fixture.componentRef.setInput('confirmLabel', 'Remove Ezren? Press again');
     TestBed.tick();
 
@@ -179,6 +195,6 @@ describe(AsyncButton, () => {
     TestBed.tick();
     button(fixture).click();
     await settle();
-    expect(action).not.toHaveBeenCalled();
+    expect(action.runs).toBe(0);
   });
 });

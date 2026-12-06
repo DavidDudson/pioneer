@@ -1,7 +1,6 @@
 import { signal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
 import * as z from 'zod';
 
 import { InlineEdit, InlineEditStatus, REVERT_WINDOW, SAVE_DEBOUNCE } from './inline-edit';
@@ -13,20 +12,29 @@ class ConflictError extends Error {
 interface Harness {
   readonly source: WritableSignal<number | undefined>;
   readonly edit: InlineEdit<number>;
-  readonly save: Mock<(value: number) => Promise<void>>;
+  /** Every value the save was asked for, in order. */
+  readonly saved: Array<number>;
+  /** Makes the next save wait for `gate` before it stores. */
+  readonly holdNext: (gate: Promise<unknown>) => void;
 }
 
 /** A save that behaves like the store: on success the source becomes the saved value. */
 function setup(fail?: () => Error): Harness {
   const source = signal<number | undefined>(undefined);
 
-  const save = vi.fn<(value: number) => Promise<void>>(async (value) => {
+  const saved: Array<number> = [];
+  const gates: Array<Promise<unknown>> = [];
+
+  const save = async (value: number): Promise<void> => {
+    saved.push(value);
+    await gates.shift();
+
     if (fail !== undefined) {
       throw fail();
     }
 
     source.set(value);
-  });
+  };
 
   const edit = new InlineEdit<number>({
     source,
@@ -36,7 +44,14 @@ function setup(fail?: () => Error): Harness {
     isConflict: (error): boolean => error instanceof ConflictError,
   });
 
-  return { source, edit, save };
+  return {
+    source,
+    edit,
+    saved,
+    holdNext: (gate) => {
+      gates.push(gate);
+    },
+  };
 }
 
 function opened(fail?: () => Error): Harness {
@@ -69,23 +84,21 @@ describe(InlineEdit, () => {
 
   describe('autosave', () => {
     it('saves once input has been quiet for the debounce', async () => {
-      const { edit, save } = opened();
+      const { edit, saved } = opened();
       edit.change(4);
       await vi.advanceTimersByTimeAsync(SAVE_DEBOUNCE - 1);
       edit.change(5);
       await vi.advanceTimersByTimeAsync(SAVE_DEBOUNCE - 1);
-      expect(save).not.toHaveBeenCalled();
+      expect(saved).toStrictEqual([]);
       await vi.advanceTimersByTimeAsync(1);
-      expect(save).toHaveBeenCalledExactlyOnceWith(5);
+      expect(saved).toStrictEqual([5]);
       expect(edit.status()).toBe(InlineEditStatus.Success);
     });
 
     it('goes saving → saved', async () => {
       const gate = Promise.withResolvers<undefined>();
-      const { edit, save } = opened();
-      save.mockImplementationOnce(async (): Promise<void> => {
-        await gate.promise;
-      });
+      const { edit, holdNext } = opened();
+      holdNext(gate.promise);
       edit.change(4);
       const pending = edit.flush();
       expect(edit.status()).toBe(InlineEditStatus.Pending);
@@ -96,7 +109,7 @@ describe(InlineEdit, () => {
     });
 
     it('never saves a draft the shared schema rejects', async () => {
-      const { edit, save } = opened();
+      const { edit, saved } = opened();
       edit.change(25);
       expect(edit.validationError()).toStrictEqual({
         key: 'validation.tooBig',
@@ -106,35 +119,32 @@ describe(InlineEdit, () => {
       await edit.flush();
       edit.close();
       await edit.settled();
-      expect(save).not.toHaveBeenCalled();
+      expect(saved).toStrictEqual([]);
       expect(edit.open()).toBe(true);
     });
 
     it('saves a change made during a save after that save finishes', async () => {
       const gate = Promise.withResolvers<undefined>();
-      const { source, edit, save } = opened();
-      save.mockImplementationOnce(async (value): Promise<void> => {
-        await gate.promise;
-        source.set(value);
-      });
+      const { source, edit, saved, holdNext } = opened();
+      holdNext(gate.promise);
       edit.change(4);
       const first = edit.flush();
       edit.change(5);
       await edit.flush();
       gate.resolve(undefined);
       await first;
-      expect(save.mock.calls).toStrictEqual([[4], [5]]);
+      expect(saved).toStrictEqual([4, 5]);
       expect(source()).toBe(5);
     });
   });
 
   describe('closing', () => {
     it('blur saves the pending change at once and shows the read view', async () => {
-      const { edit, save } = opened();
+      const { edit, saved } = opened();
       edit.change(4);
       edit.close();
       await edit.settled();
-      expect(save).toHaveBeenCalledExactlyOnceWith(4);
+      expect(saved).toStrictEqual([4]);
       expect(edit.open()).toBe(false);
       expect(edit.display()).toBe('4');
     });
@@ -151,11 +161,11 @@ describe(InlineEdit, () => {
     });
 
     it('escape drops an unsaved change and closes', async () => {
-      const { edit, save } = opened();
+      const { edit, saved } = opened();
       edit.change(9);
       edit.cancel();
       await vi.advanceTimersByTimeAsync(SAVE_DEBOUNCE);
-      expect(save).not.toHaveBeenCalled();
+      expect(saved).toStrictEqual([]);
       expect(edit.draft()).toBe(3);
       expect(edit.open()).toBe(false);
     });
@@ -163,7 +173,7 @@ describe(InlineEdit, () => {
 
   describe('revert', () => {
     it('restores the value from before the edit session, for a limited time', async () => {
-      const { source, edit, save } = opened();
+      const { source, edit, saved } = opened();
       edit.change(4);
       await edit.flush();
       edit.change(5);
@@ -171,7 +181,7 @@ describe(InlineEdit, () => {
       await edit.settled();
       expect(edit.canRevert()).toBe(true);
       await edit.revert();
-      expect(save).toHaveBeenLastCalledWith(3);
+      expect(saved).toStrictEqual([4, 5, 3]);
       expect(source()).toBe(3);
       expect(edit.canRevert()).toBe(false);
     });

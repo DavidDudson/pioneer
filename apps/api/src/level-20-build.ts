@@ -143,6 +143,8 @@ function started(classId: ContentId, name: string): CharacterDocument {
 /** What a build bench is given for one class. */
 export interface Level20Build {
   readonly name: string;
+  /** The book the class is from, which tells a legacy class from the remaster one of the same name. */
+  readonly book: string;
   readonly document: CharacterDocument;
 }
 
@@ -155,6 +157,9 @@ export function level20Builds(registry: ContentRegistry): ReadonlyArray<Level20B
     const name = String(entry.name);
     const document = repaired(started(ContentId.parse(entry.id), name), content);
 
-    return { name, document: { ...document, inventory } };
+    const [source] = entry.sources;
+    const book = source.kind === 'book' ? String(source.book) : '';
+
+    return { name, book, document: { ...document, inventory } };
   });
 }

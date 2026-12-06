@@ -13,6 +13,17 @@ interface Model {
   readonly name: string;
 }
 
+/** An action that keeps the values it ran with. */
+class FakeAction {
+  public readonly runs: Array<Model> = [];
+
+  public readonly run = async (value: Model): Promise<undefined> => {
+    this.runs.push(value);
+
+    return undefined;
+  };
+}
+
 async function render(
   name: string,
   action: (value: Model) => Promise<undefined>,
@@ -50,24 +61,24 @@ describe(AsyncForm, () => {
   });
 
   it('does not run the action for an invalid form, and shows no success', async () => {
-    const action = vi.fn<(value: Model) => Promise<undefined>>(async () => undefined);
-    const fixture = await render('', action);
+    const action = new FakeAction();
+    const fixture = await render('', action.run);
 
     fixture.componentInstance.submission.run();
     await settle();
 
-    expect(action).not.toHaveBeenCalled();
+    expect(action.runs).toStrictEqual([]);
     expect(fixture.componentInstance.submission.status()).toBe(AsyncStatus.Idle);
   });
 
   it('runs the action with the model value when valid, then succeeds', async () => {
-    const action = vi.fn<(value: Model) => Promise<undefined>>(async () => undefined);
-    const fixture = await render('Valeros', action);
+    const action = new FakeAction();
+    const fixture = await render('Valeros', action.run);
 
     fixture.componentInstance.submission.run();
     await settle();
 
-    expect(action).toHaveBeenCalledWith({ name: 'Valeros' });
+    expect(action.runs).toStrictEqual([{ name: 'Valeros' }]);
     expect(fixture.componentInstance.submission.status()).toBe(AsyncStatus.Success);
   });
 
@@ -75,8 +86,8 @@ describe(AsyncForm, () => {
     { disabled: false, runs: 1 },
     { disabled: true, runs: 0 },
   ])('Mod+Enter submits through the submit button, unless it is disabled ($disabled)', async ({ disabled, runs }) => {
-    const action = vi.fn<(value: Model) => Promise<undefined>>(async () => undefined);
-    const fixture = await render('Valeros', action);
+    const action = new FakeAction();
+    const fixture = await render('Valeros', action.run);
     // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
     const element = (fixture.nativeElement as HTMLElement).querySelector('form');
     const submit = document.createElement('button');
@@ -90,7 +101,7 @@ describe(AsyncForm, () => {
 
     await settle();
 
-    expect(action).toHaveBeenCalledTimes(runs);
+    expect(action.runs).toHaveLength(runs);
   });
 
   it('reports the action failure through describeError', async () => {

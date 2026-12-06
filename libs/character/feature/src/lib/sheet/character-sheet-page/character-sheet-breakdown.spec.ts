@@ -30,6 +30,7 @@ function fakeDialog(): void {
   vi.stubGlobal(
     'ResizeObserver',
     class {
+      // A browser API with no state to read: only that the drawer observes is behaviour.
       public readonly observe = vi.fn<() => void>();
       public readonly unobserve = vi.fn<() => void>();
       public readonly disconnect = vi.fn<() => void>();

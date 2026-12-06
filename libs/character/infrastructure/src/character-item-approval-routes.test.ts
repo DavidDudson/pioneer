@@ -14,9 +14,9 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterItemApprovalRoutes } from './character-item-approval-routes';
 import { characterRoutes } from './character-routes';
@@ -27,7 +27,7 @@ const SOME_ITEM = newId();
 const SOME_ACKNOWLEDGEMENT = newId();
 
 interface Fixture {
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   readonly campaigns: InMemoryAttachedCampaignPacks;
 }
 
@@ -54,99 +54,74 @@ function fixture(): Fixture {
     .use(characterRoutes(new CharacterService(repository, content, clock), auth))
     .use(characterItemApprovalRoutes(approvals, auth));
 
-  return { api, campaigns };
+  return { web: routeClient(api), campaigns };
 }
 
-interface Init {
-  readonly method?: string;
-  readonly body?: object;
-}
-
-function request(path: string, as: UserId, { method = 'GET', body }: Init = {}): Request {
-  const init: RequestInit = {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-async function createdBy(api: AnyElysia, owner: UserId): Promise<CharacterId> {
-  const response = await api.handle(
-    request('/characters', owner, { method: 'POST', body: { name: 'Seelah', ancestry: humanAncestryId } }),
-  );
+async function createdBy(web: RouteClient, owner: UserId): Promise<CharacterId> {
+  const response = await web.send('POST', '/characters', {
+    as: owner,
+    body: { name: 'Seelah', ancestry: humanAncestryId },
+  });
 
   // SAFETY: Response.json() is typed any.
   // This route's body has the shape its contract gives, and the test reads only the fields named here.
   return ((await response.json()) as { id: CharacterId }).id;
 }
 
+const NO_APPROVALS = { acknowledgeable: true, approvals: [] };
+const ACK_BODY = { item: SOME_ITEM, rule: 'invested' };
+
 describe('character item-approval routes', () => {
   test('the owner of a character outside a campaign reads its approvals and may acknowledge', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
+    const { web } = fixture();
+    const id = await createdBy(web, ezren);
 
-    const response = await api.handle(request(`/characters/${id}/item-approvals`, ezren));
+    const response = await web.json('GET', `/characters/${id}/item-approvals`, { as: ezren });
 
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({ acknowledgeable: true, approvals: [] });
+    expect(response).toStrictEqual({ status: 200, body: NO_APPROVALS });
   });
 
   test('acknowledging a line that breaks no rule is a 404', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
-    const body = { item: SOME_ITEM, rule: 'invested' };
+    const { web } = fixture();
+    const id = await createdBy(web, ezren);
 
-    const response = await api.handle(
-      request(`/characters/${id}/item-acknowledgements`, ezren, { method: 'POST', body }),
+    expect(await web.status('POST', `/characters/${id}/item-acknowledgements`, { as: ezren, body: ACK_BODY })).toBe(
+      404,
     );
-
-    expect(response.status).toBe(404);
   });
 
   test('revoking an acknowledgement that does not exist is no change', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
+    const { web } = fixture();
+    const id = await createdBy(web, ezren);
 
-    const response = await api.handle(
-      request(`/characters/${id}/item-acknowledgements/${SOME_ACKNOWLEDGEMENT}`, ezren, { method: 'DELETE' }),
-    );
+    const response = await web.json('DELETE', `/characters/${id}/item-acknowledgements/${SOME_ACKNOWLEDGEMENT}`, {
+      as: ezren,
+    });
 
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({ acknowledgeable: true, approvals: [] });
+    expect(response).toStrictEqual({ status: 200, body: NO_APPROVALS });
   });
 
   test('another user gets a 404 to read, acknowledge and revoke', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
-    const body = { item: SOME_ITEM, rule: 'invested' };
+    const { web } = fixture();
+    const id = await createdBy(web, ezren);
+    const base = `/characters/${id}`;
+    const as = { as: amiri };
+    const read = await web.status('GET', `${base}/item-approvals`, as);
+    const acknowledge = await web.status('POST', `${base}/item-acknowledgements`, { ...as, body: ACK_BODY });
+    const revoke = await web.status('DELETE', `${base}/item-acknowledgements/${SOME_ACKNOWLEDGEMENT}`, as);
 
-    const read = await api.handle(request(`/characters/${id}/item-approvals`, amiri));
-
-    const acknowledge = await api.handle(
-      request(`/characters/${id}/item-acknowledgements`, amiri, { method: 'POST', body }),
-    );
-
-    const revoke = await api.handle(
-      request(`/characters/${id}/item-acknowledgements/${SOME_ACKNOWLEDGEMENT}`, amiri, { method: 'DELETE' }),
-    );
-
-    expect([read.status, acknowledge.status, revoke.status]).toStrictEqual([404, 404, 404]);
+    expect([read, acknowledge, revoke]).toStrictEqual([404, 404, 404]);
   });
 
   test('a campaign’s GM approves, so the owner’s acknowledgement is a 409 naming the campaign', async () => {
-    const { api, campaigns } = fixture();
-    const id = await createdBy(api, ezren);
+    const { web, campaigns } = fixture();
+    const id = await createdBy(web, ezren);
     campaigns.attach(id, { name: AttachedCampaignName.parse('Abomination Vaults'), packs: [], variants: [] });
-    const body = { item: SOME_ITEM, rule: 'invested' };
 
-    const response = await api.handle(
-      request(`/characters/${id}/item-acknowledgements`, ezren, { method: 'POST', body }),
-    );
+    const response = await web.send('POST', `/characters/${id}/item-acknowledgements`, {
+      as: ezren,
+      body: ACK_BODY,
+    });
 
     expect(response.status).toBe(409);
     // SAFETY: Response.json() is typed any.

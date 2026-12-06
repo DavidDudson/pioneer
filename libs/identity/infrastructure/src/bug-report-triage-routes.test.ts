@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 
 import {
   BugReportService,
@@ -21,9 +21,10 @@ import type { BugReport } from '@pioneer/identity/domain';
 import { ProfileBuilder } from '@pioneer/identity/domain/testing';
 import { fixedClock, newId, Temporal } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { bugReportRoutes } from './bug-report-routes';
 
@@ -40,19 +41,11 @@ const DETAILS = BugReportSubmission.omit({ shareCharacter: true }).parse({
 });
 
 interface Fixture {
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   readonly maintainer: UserId;
   readonly member: UserId;
   readonly older: BugReport;
   readonly newer: BugReport;
-}
-
-/** One request to the API, as `user` (signed out when absent). */
-interface Call {
-  readonly method: string;
-  readonly path: string;
-  readonly user?: UserId;
-  readonly body?: unknown;
 }
 
 function reportFrom(reporter: UserId, createdAt: Temporal.Instant, snapshot?: BugReport['snapshot']): BugReport {
@@ -87,88 +80,81 @@ async function fixture(): Promise<Fixture> {
   const reports = new BugReportService(repository, new InMemoryCharacterSnapshotSource(), fixedClock(NOW.toString()));
   const triage = new BugReportTriageService(repository, users);
   const api = new Elysia().use(problemHandler).use(bugReportRoutes(reports, triage, new FakeAuthenticator()));
+  const web = routeClient(api);
 
-  return { api, maintainer, member, older, newer };
+  return { web, maintainer, member, older, newer };
 }
 
-async function call(api: AnyElysia, { method, path, user, body }: Call): Promise<Response> {
-  const headers = new Headers(user === undefined ? undefined : actingAs(user));
-  headers.set('content-type', 'application/json');
-
-  const init: RequestInit = { method, headers };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return api.handle(new Request(`http://localhost${path}`, init));
-}
+const TriageItem = z.object({ id: z.string(), hasSnapshot: z.boolean() });
 
 describe('bug report triage routes', () => {
-  let setup: Fixture;
-
-  beforeEach(async () => {
-    setup = await fixture();
-  });
-
   test('a maintainer lists the reports newest first, saying which carry a snapshot', async () => {
-    const response = await call(setup.api, { method: 'GET', path: '/bug-reports', user: setup.maintainer });
+    const { web, maintainer, newer, older } = await fixture();
+    const response = await web.json('GET', '/bug-reports', { as: maintainer });
     expect(response.status).toBe(200);
-    // SAFETY: the triage list route answers with one item per report, each carrying `id` and `hasSnapshot`; the status is asserted above.
-    const items = (await response.json()) as Array<{ id: string; hasSnapshot: boolean }>;
-    expect(items.map(({ id }) => id)).toStrictEqual([setup.newer.id, setup.older.id]);
+    const items = z.array(TriageItem).parse(response.body);
+
+    expect(items.map(({ id }) => id)).toStrictEqual([newer.id, older.id]);
     expect(items.map(({ hasSnapshot }) => hasSnapshot)).toStrictEqual([true, false]);
   });
 
   test('a maintainer reads one report in full, with its snapshot', async () => {
-    const path = `/bug-reports/${setup.newer.id}`;
-    const response = await call(setup.api, { method: 'GET', path, user: setup.maintainer });
+    const { web, maintainer, newer } = await fixture();
+    const response = await web.json('GET', `/bug-reports/${newer.id}`, { as: maintainer });
+
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ id: setup.newer.id, steps: 'Open the sheet', snapshot: SNAPSHOT });
+    expect(response.body).toMatchObject({ id: newer.id, steps: 'Open the sheet', snapshot: SNAPSHOT });
   });
 
   test('a maintainer sets where a report stands, and it stays', async () => {
-    const path = `/bug-reports/${setup.older.id}`;
-    const body = { status: BugReportStatus.Confirmed };
-    const changed = await call(setup.api, { method: 'PATCH', path, user: setup.maintainer, body });
+    const { web, maintainer, older } = await fixture();
+    const path = `/bug-reports/${older.id}`;
+    const changed = await web.json('PATCH', path, { as: maintainer, body: { status: BugReportStatus.Confirmed } });
     expect(changed.status).toBe(200);
-    expect(await changed.json()).toMatchObject({ status: 'confirmed' });
-    const read = await call(setup.api, { method: 'GET', path, user: setup.maintainer });
-    expect(await read.json()).toMatchObject({ status: 'confirmed' });
+    expect(changed.body).toMatchObject({ status: 'confirmed' });
+
+    const read = await web.json('GET', path, { as: maintainer });
+
+    expect(read.body).toMatchObject({ status: 'confirmed' });
   });
 
   test.each([
-    ['lists', { method: 'GET', path: '/bug-reports' }],
-    ['reads', { method: 'GET', path: '/bug-reports/:newer' }],
-    ['triages', { method: 'PATCH', path: '/bug-reports/:newer', body: { status: 'fixed' } }],
-  ])('a member who %s gets a 404, as if there were no such page', async (_what, request) => {
-    const path = request.path.replace(':newer', setup.newer.id);
-    const response = await call(setup.api, { ...request, path, user: setup.member });
-    expect(response.status).toBe(404);
+    ['GET', '/bug-reports', undefined],
+    ['GET', '/bug-reports/:newer', undefined],
+    ['PATCH', '/bug-reports/:newer', { status: 'fixed' }],
+  ])('a member on %s %s gets a 404, as if there were no such page', async (method, route, body) => {
+    const { web, member, newer } = await fixture();
+
+    expect(await web.status(method, route.replace(':newer', newer.id), { as: member, body })).toBe(404);
   });
 
   test('a member cannot change a status even on their own report', async () => {
-    const path = `/bug-reports/${setup.newer.id}`;
-    await call(setup.api, { method: 'PATCH', path, user: setup.member, body: { status: 'declined' } });
-    const read = await call(setup.api, { method: 'GET', path, user: setup.maintainer });
-    expect(await read.json()).toMatchObject({ status: 'open' });
+    const { web, maintainer, member, newer } = await fixture();
+    const path = `/bug-reports/${newer.id}`;
+    await web.status('PATCH', path, { as: member, body: { status: 'declined' } });
+
+    const read = await web.json('GET', path, { as: maintainer });
+
+    expect(read.body).toMatchObject({ status: 'open' });
   });
 
   test('a signed-out request is a 401', async () => {
-    const response = await call(setup.api, { method: 'GET', path: '/bug-reports' });
-    expect(response.status).toBe(401);
+    const { web } = await fixture();
+
+    expect(await web.status('GET', '/bug-reports')).toBe(401);
   });
 
   test('a report that does not exist is a 404', async () => {
-    const path = `/bug-reports/${newId()}`;
-    const response = await call(setup.api, { method: 'GET', path, user: setup.maintainer });
-    expect(response.status).toBe(404);
+    const { web, maintainer } = await fixture();
+
+    expect(await web.status('GET', `/bug-reports/${newId()}`, { as: maintainer })).toBe(404);
   });
 
   test('a status that is not one of the four is a 422', async () => {
-    const path = `/bug-reports/${setup.newer.id}`;
-    const body = { status: 'closed' };
-    const response = await call(setup.api, { method: 'PATCH', path, user: setup.maintainer, body });
-    expect(response.status).toBe(422);
+    const { web, maintainer, newer } = await fixture();
+
+    expect(await web.status('PATCH', `/bug-reports/${newer.id}`, { as: maintainer, body: { status: 'closed' } })).toBe(
+      422,
+    );
   });
 });

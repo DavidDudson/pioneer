@@ -28,7 +28,6 @@ const EXEMPTIONS = {
   },
   'actions/tab-panel/tab-panel.component.ts': {
     reason: 'The panel of one fr-tab; it needs the fr-tabs that holds the chosen value.',
-    spec: 'actions/tabs/tabs.component.spec.ts',
     story: 'actions/tabs/tabs.stories.ts',
   },
   'actions/tab/tab.component.ts': {

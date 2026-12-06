@@ -1,59 +1,72 @@
 import { describe, expect, test } from 'bun:test';
 
 import { newId } from '@pioneer/shared/kernel';
+import type { UserId } from '@pioneer/shared/kernel';
+import { routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 
-import { amiri, Answer, campaign, ezren, json, offered, request, table } from './testing/transfer-route-fixtures';
+import { amiri, campaign, ezren, offered, table } from './testing/transfer-route-fixtures';
+
+/** The routes over a campaign with an offer Ezren made. */
+interface SetUp {
+  readonly web: RouteClient;
+  /** Makes another offer from Ezren; its id. */
+  readonly offer: () => Promise<string>;
+  /** The campaign's transfers path. */
+  readonly path: string;
+}
+
+async function setUp(): Promise<SetUp> {
+  const handler = table();
+  const id = await campaign(handler);
+
+  return { web: routeClient(handler), offer: async () => offered(handler, id), path: `/campaigns/${id}/transfers` };
+}
+
+/** An answer: who gives it, whether the offer exists, and the status it earns. */
+interface Answering {
+  readonly name: string;
+  readonly status: number;
+  readonly known: boolean;
+  readonly as: UserId | undefined;
+}
 
 describe('withdrawing an offer', () => {
   test("the giver's owner withdraws an offer, and withdrawing again answers the same", async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const transfer = await offered(handler, id);
+    const { web, offer, path } = await setUp();
+    const transfer = await offer();
+    const withdraw = `${path}/${transfer}/withdraw`;
 
-    const withdrawn = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${transfer}/withdraw`, { as: ezren }),
-    );
+    const withdrawn = await web.json('POST', withdraw, { as: ezren });
+    const again = await web.json('POST', withdraw, { as: ezren });
 
-    const again = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${transfer}/withdraw`, { as: ezren }),
-    );
-
-    expect([withdrawn.status, again.status]).toStrictEqual([200, 200]);
-    expect(await json(withdrawn, Answer)).toStrictEqual({ id: transfer, status: 'withdrawn' });
-    expect(await json(again, Answer)).toStrictEqual({ id: transfer, status: 'withdrawn' });
+    expect([withdrawn, again]).toStrictEqual([
+      { status: 200, body: { id: transfer, status: 'withdrawn' } },
+      { status: 200, body: { id: transfer, status: 'withdrawn' } },
+    ]);
   });
 
   test('withdrawing after accept is a 409, and a withdrawn offer cannot be accepted', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const accepted = await offered(handler, id);
-    await handler.handle(request('POST', `/campaigns/${id}/transfers/${accepted}/accept`, { as: ezren }));
-    const withdrawn = await offered(handler, id);
-    await handler.handle(request('POST', `/campaigns/${id}/transfers/${withdrawn}/withdraw`, { as: ezren }));
+    const { web, offer, path } = await setUp();
+    const accepted = await offer();
+    await web.status('POST', `${path}/${accepted}/accept`, { as: ezren });
+    const withdrawn = await offer();
+    await web.status('POST', `${path}/${withdrawn}/withdraw`, { as: ezren });
 
-    const late = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${accepted}/withdraw`, { as: ezren }),
-    );
+    const late = await web.status('POST', `${path}/${accepted}/withdraw`, { as: ezren });
+    const refused = await web.status('POST', `${path}/${withdrawn}/accept`, { as: ezren });
 
-    const refused = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${withdrawn}/accept`, { as: ezren }),
-    );
-
-    expect([late.status, refused.status]).toStrictEqual([409, 409]);
+    expect([late, refused]).toStrictEqual([409, 409]);
   });
 
-  test('a signed-out request is a 401, and a user outside the campaign or an unknown offer a 404', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const transfer = await offered(handler, id);
+  test.each<Answering>([
+    { name: 'a signed-out request', status: 401, known: true, as: undefined },
+    { name: 'a user outside the campaign', status: 404, known: true, as: amiri },
+    { name: 'an unknown offer', status: 404, known: false, as: ezren },
+  ])('$name is a $status', async ({ status, known, as }) => {
+    const { web, offer, path } = await setUp();
+    const transfer = known ? await offer() : newId();
 
-    const anonymous = await handler.handle(request('POST', `/campaigns/${id}/transfers/${transfer}/withdraw`, {}));
-    const gm = await handler.handle(request('POST', `/campaigns/${id}/transfers/${transfer}/withdraw`, { as: amiri }));
-
-    const unknown = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${newId()}/withdraw`, { as: ezren }),
-    );
-
-    expect([anonymous.status, gm.status, unknown.status]).toStrictEqual([401, 404, 404]);
+    expect(await web.status('POST', `${path}/${transfer}/withdraw`, { as })).toBe(status);
   });
 });

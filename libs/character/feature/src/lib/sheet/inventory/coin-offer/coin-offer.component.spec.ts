@@ -40,6 +40,18 @@ class StubCoinOffer {
   public readonly purse = input.required<Coins>();
 }
 
+/** A loader of the campaign's control that keeps how often it was asked. */
+class CountingOfferLoader {
+  public calls = 0;
+
+  /** Bound, so it can be provided as the loader function itself. */
+  public readonly load: LoadOffer = async () => {
+    this.calls += 1;
+
+    return StubCoinOffer;
+  };
+}
+
 /** The part of the selected character the store stub answers with. */
 interface SelectedCharacter {
   readonly id: string;
@@ -85,22 +97,22 @@ describe(CoinOffer, () => {
   });
 
   it('shows nothing, and loads nothing, for an empty purse', async () => {
-    const loader = vi.fn<LoadOffer>(async () => StubCoinOffer);
-    const fixture = render(campaign, loader, empty);
+    const loader = new CountingOfferLoader();
+    const fixture = render(campaign, loader.load, empty);
     await Promise.resolve();
     fixture.detectChanges();
 
     expect(control(fixture)).toBeUndefined();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.calls).toBe(0);
   });
 
   it('shows nothing, and loads nothing, outside a campaign', async () => {
-    const loader = vi.fn<LoadOffer>(async () => StubCoinOffer);
-    const fixture = render(undefined, loader, held);
+    const loader = new CountingOfferLoader();
+    const fixture = render(undefined, loader.load, held);
     await Promise.resolve();
     fixture.detectChanges();
 
     expect(control(fixture)).toBeUndefined();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.calls).toBe(0);
   });
 });

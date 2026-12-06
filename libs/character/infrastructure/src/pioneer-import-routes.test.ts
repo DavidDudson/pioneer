@@ -11,13 +11,11 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
 import type { ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
-import type { JsonValue } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
-import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 import * as z from 'zod';
 
 import { characterRoutes } from './character-routes';
@@ -30,16 +28,22 @@ const kyra = CharacterName.parse('Kyra');
 const NEWER_FORMAT = 99;
 const everything = CharacterListQuery.parse({});
 
+const IMPORT = '/characters/import/pioneer';
+
+const IssueMessage = z.object({ key: z.string() });
+const Issue = z.object({ message: IssueMessage });
+const ProblemBody = z.object({ issues: z.array(Issue) });
+
 /** One pack loaded; `player-core` has the human ancestry Kyra is. */
 function contentOf(pack: string): ContentSource {
   return fixedContent(new ContentPackBuilder().withId(pack).withAncestry('human').build());
 }
 
-/** A server over a repository with `pack` loaded: the character service, the file service and the routes of both. */
+/** A server over a repository with `pack` loaded: a client of the character and Pioneer file routes, and both services. */
 interface Server {
   readonly characters: CharacterService;
   readonly files: PioneerFileService;
-  readonly app: AnyElysia;
+  readonly web: RouteClient;
 }
 
 function serverOver(repository: InMemoryCharacterRepository, pack = 'player-core'): Server {
@@ -58,18 +62,7 @@ function serverOver(repository: InMemoryCharacterRepository, pack = 'player-core
     .use(characterRoutes(characters, auth))
     .use(pioneerFileRoutes(files, auth));
 
-  return { characters, files, app };
-}
-
-function request(path: string, body: JsonValue, as?: UserId): Request {
-  const headers = new Headers(as === undefined ? undefined : actingAs(as));
-  headers.set('content-type', 'application/json');
-
-  return new Request(`http://localhost${path}`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body),
-  });
+  return { characters, files, web: routeClient(app) };
 }
 
 /** Kyra exported by `amiri` from a server that has the `player-core` pack. */
@@ -80,72 +73,79 @@ async function exportedKyra(): Promise<PioneerCharacterFile> {
   return files.export(amiri, id);
 }
 
+/** Asserts a refusal with the first issue's message `key`. */
+function expectRefusal(response: RouteJson, key: string): void {
+  expect(response.status).toBe(422);
+  expect(ProblemBody.parse(response.body).issues[0]?.message.key).toBe(key);
+}
+
 describe('POST /characters/import/pioneer', () => {
   test("makes a new character of the importer with the exported character's stored inputs", async () => {
     const file = await exportedKyra();
-    const { app, files } = serverOver(new InMemoryCharacterRepository());
+    const { web, files } = serverOver(new InMemoryCharacterRepository());
 
-    const response = await app.handle(request('/characters/import/pioneer', file, ezren));
+    const response = await web.json('POST', IMPORT, { as: ezren, body: file });
     expect(response.status).toBe(200);
 
-    const saved = z.object({ id: CharacterId, ownerId: UserId }).parse(await response.json());
+    const saved = z.object({ id: CharacterId, ownerId: UserId }).parse(response.body);
     expect(saved.ownerId).toBe(ezren);
     const exportedAgain = await files.export(ezren, saved.id);
     expect(exportedAgain).toStrictEqual(file);
   });
 
   test('is a 401 with no signed-in user', async () => {
-    const response = await serverOver(new InMemoryCharacterRepository()).app.handle(
-      request('/characters/import/pioneer', await exportedKyra()),
-    );
+    const { web } = serverOver(new InMemoryCharacterRepository());
 
-    expect(response.status).toBe(401);
+    expect(await web.status('POST', IMPORT, { body: await exportedKyra() })).toBe(401);
   });
 
   test('refuses a newer format version with its own problem, saving nothing', async () => {
-    const { app, characters } = serverOver(new InMemoryCharacterRepository());
+    const { web, characters } = serverOver(new InMemoryCharacterRepository());
     const file = { ...(await exportedKyra()), formatVersion: NEWER_FORMAT };
 
-    const response = await app.handle(request('/characters/import/pioneer', file, ezren));
-    expect(response.status).toBe(422);
-    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
-    const problem = (await response.json()) as Problem;
-    expect(problem.issues?.[0]?.message.key).toBe('character.import.pioneer.problem.newerFormat');
+    expectRefusal(
+      await web.json('POST', IMPORT, { as: ezren, body: file }),
+      'character.import.pioneer.problem.newerFormat',
+    );
     expect(await characters.list(ezren, everything)).toStrictEqual([]);
   });
 
   test('refuses anything that is not a Pioneer file as malformed', async () => {
-    const response = await serverOver(new InMemoryCharacterRepository()).app.handle(
-      request('/characters/import/pioneer', { hello: 'world' }, ezren),
-    );
+    const { web } = serverOver(new InMemoryCharacterRepository());
 
-    expect(response.status).toBe(422);
-    // SAFETY: Response.json() is typed any; a refused request's body is the Problem the problem handler writes.
-    const problem = (await response.json()) as Problem;
-    expect(problem.issues?.[0]?.message.key).toBe('character.import.pioneer.problem.malformed');
+    expectRefusal(
+      await web.json('POST', IMPORT, { as: ezren, body: { hello: 'world' } }),
+      'character.import.pioneer.problem.malformed',
+    );
   });
 });
 
 describe('POST /characters/import/pioneer/preview', () => {
   test('lists no unmatched content when every entry is loaded, and saves nothing', async () => {
-    const { app, characters } = serverOver(new InMemoryCharacterRepository());
+    const { web, characters } = serverOver(new InMemoryCharacterRepository());
 
-    const response = await app.handle(request('/characters/import/pioneer/preview', await exportedKyra(), ezren));
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({ name: 'Kyra', level: 1, homebrew: [], unmatched: [] });
+    const response = await web.json('POST', `${IMPORT}/preview`, { as: ezren, body: await exportedKyra() });
+
+    expect(response).toStrictEqual({
+      status: 200,
+      body: { name: 'Kyra', level: 1, homebrew: [], unmatched: [] },
+    });
     expect(await characters.list(ezren, everything)).toStrictEqual([]);
   });
 
   test('lists what no loaded pack has by kind', async () => {
-    const { app } = serverOver(new InMemoryCharacterRepository(), 'other-pack');
+    const { web } = serverOver(new InMemoryCharacterRepository(), 'other-pack');
 
-    const response = await app.handle(request('/characters/import/pioneer/preview', await exportedKyra(), ezren));
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({
-      name: 'Kyra',
-      level: 1,
-      homebrew: [],
-      unmatched: [{ kind: 'ancestry', entries: [{ source: 'player-core', slug: 'ancestry:human' }] }],
+    const response = await web.json('POST', `${IMPORT}/preview`, { as: ezren, body: await exportedKyra() });
+
+    expect(response).toStrictEqual({
+      status: 200,
+      body: {
+        name: 'Kyra',
+        level: 1,
+        homebrew: [],
+        unmatched: [{ kind: 'ancestry', entries: [{ source: 'player-core', slug: 'ancestry:human' }] }],
+      },
     });
   });
 });
@@ -153,13 +153,12 @@ describe('POST /characters/import/pioneer/preview', () => {
 describe('a character imported with content no loaded pack has', () => {
   test('opens as a sheet and lists, keeping the content as ids', async () => {
     const file = await exportedKyra();
-    const { app, characters } = serverOver(new InMemoryCharacterRepository(), 'other-pack');
+    const { web, characters } = serverOver(new InMemoryCharacterRepository(), 'other-pack');
 
-    const created = await app.handle(request('/characters/import/pioneer', file, ezren));
-    const { id } = z.object({ id: CharacterId }).parse(await created.json());
+    const created = await web.json('POST', IMPORT, { as: ezren, body: file });
+    const { id } = z.object({ id: CharacterId }).parse(created.body);
 
-    const sheet = await app.handle(new Request(`http://localhost/characters/${id}`, { headers: actingAs(ezren) }));
-    expect(sheet.status).toBe(200);
+    expect(await web.status('GET', `/characters/${id}`, { as: ezren })).toBe(200);
     expect(await characters.list(ezren, everything)).toHaveLength(1);
   });
 });

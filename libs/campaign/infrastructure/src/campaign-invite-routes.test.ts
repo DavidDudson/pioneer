@@ -15,9 +15,9 @@ import { newId, UserId } from '@pioneer/shared/kernel';
 import type { Clock, Problem } from '@pioneer/shared/kernel';
 import { ManualClock } from '@pioneer/shared/kernel/testing';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -34,7 +34,7 @@ const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const seelah = UserId.parse(newId());
 
-function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia {
+function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): RouteClient {
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
   const inviteRepository = new InMemoryCampaignInviteRepository();
@@ -51,7 +51,7 @@ function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia 
     clock,
   );
 
-  return new Elysia().use(problemHandler).use(
+  const api = new Elysia().use(problemHandler).use(
     campaignRoutes(
       {
         campaigns: service,
@@ -68,25 +68,18 @@ function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): AnyElysia 
       new FakeAuthenticator(),
     ),
   );
+
+  return routeClient(api);
 }
 
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
+interface InviteJson {
+  readonly id: string;
+  readonly expiresAt: string;
+  readonly revokedAt?: string;
 }
 
 interface IssuedJson {
-  readonly invite: { readonly id: string; readonly expiresAt: string; readonly revokedAt?: string };
+  readonly invite: InviteJson;
   readonly token: string;
 }
 
@@ -95,41 +88,84 @@ interface RosterJson {
   readonly members: ReadonlyArray<{ readonly displayName: string; readonly role: string }>;
 }
 
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
+function issuedOf({ body }: RouteJson): IssuedJson {
+  // SAFETY: the invite route answers with `IssuedJson`, the shape its response schema describes.
+  return body as IssuedJson;
+}
+
+function rosterOf({ body }: RouteJson): RosterJson {
+  // SAFETY: the roster route answers with `RosterJson`, the shape its response schema describes.
+  return body as RosterJson;
+}
+
+function problemOf({ body }: RouteJson): Problem {
+  // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body.
+  return body as Problem;
 }
 
 /** A campaign run by Amiri, and an invite to it. */
 interface CampaignWithInvite {
+  readonly web: RouteClient;
   readonly id: string;
   readonly issued: IssuedJson;
 }
 
-async function campaignWithInvite(api: AnyElysia): Promise<CampaignWithInvite> {
-  const created = await api.handle(request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }));
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await json<IssuedJson>(await api.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri })));
+async function campaignWithInvite(clock?: Clock): Promise<CampaignWithInvite> {
+  const web = app(clock);
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  // SAFETY: the create route answers with the new campaign, whose `id` is read here.
+  const { id } = created.body as { readonly id: string };
+  const issued = issuedOf(await web.json('POST', `/campaigns/${id}/invites`, { as: amiri }));
 
-  return { id, issued };
+  return { web, id, issued };
 }
+
+/** A request the invite routes refuse, built from the campaign it is sent to. */
+interface Refusal {
+  readonly status: number;
+  readonly method: string;
+  readonly path: (campaign: CampaignWithInvite) => string;
+  readonly as: UserId;
+}
+
+const REFUSALS: ReadonlyArray<readonly [string, Refusal]> = [
+  [
+    'a player creating an invite',
+    { status: 403, method: 'POST', path: ({ id }) => `/campaigns/${id}/invites`, as: ezren },
+  ],
+  [
+    'a player revoking an invite',
+    {
+      status: 403,
+      method: 'DELETE',
+      path: ({ id, issued }) => `/campaigns/${id}/invites/${issued.invite.id}`,
+      as: ezren,
+    },
+  ],
+  [
+    'a stranger listing invites',
+    { status: 404, method: 'GET', path: ({ id }) => `/campaigns/${id}/invites`, as: seelah },
+  ],
+  [
+    'a stranger reading the roster',
+    { status: 404, method: 'GET', path: ({ id }) => `/campaigns/${id}/members`, as: seelah },
+  ],
+];
 
 describe('invite routes', () => {
   test('the GM creates an invite, a user joins with it, and the roster names both', async () => {
-    const api = app();
-    const { id, issued } = await campaignWithInvite(api);
+    const { web, id, issued } = await campaignWithInvite();
     expect(issued.invite.expiresAt).toBe('2026-10-17T10:00:00.000Z');
     expect(Object.keys(issued.invite)).not.toContain('tokenHash');
 
-    const listed = await api.handle(request('GET', `/campaigns/${id}/invites`, { as: amiri }));
-    expect(await json<unknown>(listed)).toStrictEqual([issued.invite]);
+    const listed = await web.json('GET', `/campaigns/${id}/invites`, { as: amiri });
+    expect(listed.body).toStrictEqual([issued.invite]);
 
-    const joined = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
+    const joined = await web.json('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } });
     expect(joined.status).toBe(200);
-    const joinedCampaign = await json<{ readonly id: string }>(joined);
-    expect(joinedCampaign.id).toBe(id);
+    expect(joined.body).toMatchObject({ id });
 
-    const roster = await json<RosterJson>(await api.handle(request('GET', `/campaigns/${id}/members`, { as: ezren })));
+    const roster = rosterOf(await web.json('GET', `/campaigns/${id}/members`, { as: ezren }));
     expect(roster.viewerRole).toBe('player');
     expect(roster.members.map(({ displayName, role }) => [displayName, role])).toStrictEqual([
       ['Amiri', 'gm'],
@@ -138,72 +174,54 @@ describe('invite routes', () => {
   });
 
   test('joining twice is the same campaign, not an error', async () => {
-    const api = app();
-    const { issued } = await campaignWithInvite(api);
-    const first = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
-    const second = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
+    const { web, issued } = await campaignWithInvite();
+    const join = { as: ezren, body: { token: issued.token } };
+    const first = await web.json('POST', '/campaigns/join', join);
+    const second = await web.json('POST', '/campaigns/join', join);
+
     expect(second.status).toBe(200);
-    expect(await json<unknown>(second)).toStrictEqual(await json<unknown>(first));
+    expect(second.body).toStrictEqual(first.body);
   });
 
   test('a revoked invite is a 410 with its own message', async () => {
-    const api = app();
-    const { id, issued } = await campaignWithInvite(api);
-    const revoked = await api.handle(request('DELETE', `/campaigns/${id}/invites/${issued.invite.id}`, { as: amiri }));
-    const revokedInvite = await json<IssuedJson['invite']>(revoked);
-    expect(revokedInvite.revokedAt).toBe('2026-10-10T10:00:00.000Z');
+    const { web, id, issued } = await campaignWithInvite();
+    const revoked = await web.json('DELETE', `/campaigns/${id}/invites/${issued.invite.id}`, { as: amiri });
+    expect(revoked.body).toMatchObject({ revokedAt: '2026-10-10T10:00:00.000Z' });
 
-    const response = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
+    const response = await web.json('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } });
     expect(response.status).toBe(410);
-    const problem = await json<Problem>(response);
+    const problem = problemOf(response);
     expect(problem.type).toBe('gone');
     expect(problem.message).toStrictEqual({ key: 'campaign.join.revokedInvite' });
   });
 
   test('an expired invite is a 410 with its own message', async () => {
     const clock = new ManualClock('2026-10-10T10:00:00Z');
-    const api = app(clock);
-    const { issued } = await campaignWithInvite(api);
+    const { web, issued } = await campaignWithInvite(clock);
     clock.advance(INVITE_LIFETIME);
 
-    const response = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
+    const response = await web.json('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } });
     expect(response.status).toBe(410);
-    const problem = await json<Problem>(response);
+    const problem = problemOf(response);
     expect(problem.type).toBe('gone');
     expect(problem.message).toStrictEqual({ key: 'campaign.join.expiredInvite' });
   });
 
-  test('an unknown token is a 404 with its own message; a malformed one is a 422', async () => {
-    const api = app();
+  test('an unknown token is a 404 with its own message', async () => {
+    const response = await app().json('POST', '/campaigns/join', { as: ezren, body: { token: 'A'.repeat(43) } });
 
-    const unknown = await api.handle(
-      request('POST', '/campaigns/join', { as: ezren, body: { token: 'A'.repeat(43) } }),
-    );
-
-    expect(unknown.status).toBe(404);
-    const unknownProblem = await json<Problem>(unknown);
-    expect(unknownProblem.message).toStrictEqual({ key: 'campaign.join.unknownInvite' });
-    const malformed = await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: 'short' } }));
-    expect(malformed.status).toBe(422);
+    expect(response.status).toBe(404);
+    expect(problemOf(response).message).toStrictEqual({ key: 'campaign.join.unknownInvite' });
   });
 
-  test('a player may not manage invites (403); a stranger finds nothing (404)', async () => {
-    const api = app();
-    const { id, issued } = await campaignWithInvite(api);
-    await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token: issued.token } }));
+  test('a malformed token is a 422', async () => {
+    expect(await app().status('POST', '/campaigns/join', { as: ezren, body: { token: 'short' } })).toBe(422);
+  });
 
-    const asPlayer = await api.handle(request('POST', `/campaigns/${id}/invites`, { as: ezren }));
-    expect(asPlayer.status).toBe(403);
+  test.each(REFUSALS)('%s is refused', async (_label, { status, method, path, as }) => {
+    const campaign = await campaignWithInvite();
+    await campaign.web.send('POST', '/campaigns/join', { as: ezren, body: { token: campaign.issued.token } });
 
-    const playerRevoke = await api.handle(
-      request('DELETE', `/campaigns/${id}/invites/${issued.invite.id}`, { as: ezren }),
-    );
-
-    expect(playerRevoke.status).toBe(403);
-
-    const asStranger = await api.handle(request('GET', `/campaigns/${id}/invites`, { as: seelah }));
-    expect(asStranger.status).toBe(404);
-    const strangerRoster = await api.handle(request('GET', `/campaigns/${id}/members`, { as: seelah }));
-    expect(strangerRoster.status).toBe(404);
+    expect(await campaign.web.status(method, path(campaign), { as })).toBe(status);
   });
 });

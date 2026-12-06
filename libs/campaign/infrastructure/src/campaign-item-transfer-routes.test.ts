@@ -1,99 +1,130 @@
 import { describe, expect, test } from 'bun:test';
 
 import { newId, UserId } from '@pioneer/shared/kernel';
+import { routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteRequestInit } from '@pioneer/shared/server/testing';
+import type { AnyElysia } from 'elysia';
 
 import {
   amiri,
-  Answer,
   caliburn,
   campaign,
   ezren,
-  json,
   kyra,
   longsword,
   mordred,
   offered,
-  request,
   table,
 } from './testing/transfer-route-fixtures';
 
+const outsider = UserId.parse(newId());
+
+/** The routes over a campaign run by Amiri with Ezren's Kyra and Mordred in the party. */
+interface SetUp {
+  readonly web: RouteClient;
+  /** The campaign's handler, for the fixtures. */
+  readonly handler: AnyElysia;
+  /** The campaign's transfers path. */
+  readonly path: string;
+  /** The campaign's id. */
+  readonly id: string;
+}
+
+async function setUp(): Promise<SetUp> {
+  const handler = table();
+  const id = await campaign(handler);
+
+  return { web: routeClient(handler), handler, path: `/campaigns/${id}/transfers`, id };
+}
+
+/** An offer of a line, or of coins, from Kyra to Mordred, sent by Ezren. */
+function offer(kind: 'coins' | 'items', content: RouteRequestInit['body']): RouteRequestInit {
+  return { as: ezren, body: { from: kyra, to: mordred, [kind === 'items' ? 'item' : 'coins']: content } };
+}
+
+/** One status case: what is sent, to which path after the base path, and the status it earns. */
+interface Case {
+  readonly name: string;
+  readonly status: number;
+  readonly method: string;
+  readonly suffix: string;
+  readonly init: RouteRequestInit;
+}
+
+/** An answer: who gives it, whether the offer exists, and the status it earns. */
+interface Answering {
+  readonly name: string;
+  readonly status: number;
+  readonly known: boolean;
+  readonly as: UserId | undefined;
+}
+
 describe('item transfer routes', () => {
   test('a player offers a line of their character to another, and it comes back pending', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+    const { web, path } = await setUp();
 
-    const response = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/items`, {
-        as: ezren,
-        body: { from: kyra, to: mordred, item: longsword },
-      }),
-    );
+    const response = await web.json('POST', `${path}/items`, offer('items', longsword));
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ from: kyra, to: mordred, item: longsword, status: 'pending' });
+    expect(response.body).toMatchObject({ from: kyra, to: mordred, item: longsword, status: 'pending' });
   });
 
-  test('a signed-out caller gets 401, a stranger to the campaign 404, and a key item 409', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const body = { from: kyra, to: mordred, item: longsword };
+  test.each<Case>([
+    {
+      name: 'a signed-out caller',
+      status: 401,
+      method: 'POST',
+      suffix: '/items',
+      init: { ...offer('items', longsword), as: undefined },
+    },
+    {
+      name: 'a stranger to the campaign',
+      status: 404,
+      method: 'POST',
+      suffix: '/items',
+      init: { ...offer('items', longsword), as: outsider },
+    },
+    { name: 'a key item', status: 409, method: 'POST', suffix: '/items', init: offer('items', caliburn) },
+    {
+      name: 'a body that is not an offer',
+      status: 422,
+      method: 'POST',
+      suffix: '/items',
+      init: { as: ezren, body: { from: kyra } },
+    },
+  ])('offering an item as $name is a $status', async ({ status, method, suffix, init }) => {
+    const { web, path } = await setUp();
 
-    const anonymous = await handler.handle(request('POST', `/campaigns/${id}/transfers/items`, { body }));
-    const outsider = UserId.parse(newId());
-    const stranger = await handler.handle(request('POST', `/campaigns/${id}/transfers/items`, { as: outsider, body }));
-
-    const key = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/items`, {
-        as: ezren,
-        body: { from: kyra, to: mordred, item: caliburn },
-      }),
-    );
-
-    expect([anonymous.status, stranger.status, key.status]).toStrictEqual([401, 404, 409]);
-  });
-
-  test('a body that is not an offer is refused', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-
-    const response = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/items`, { as: ezren, body: { from: kyra } }),
-    );
-
-    expect(response.status).toBeGreaterThanOrEqual(400);
-    expect(response.status).toBeLessThan(500);
+    expect(await web.status(method, `${path}${suffix}`, init)).toBe(status);
   });
 });
 
 describe('pending transfer list route', () => {
-  test("lists the pending offer to the giver's owner, and a signed-out caller gets 401", async () => {
-    const handler = table();
-    const id = await campaign(handler);
+  test("lists the pending offer to the giver's owner", async () => {
+    const { web, handler, id, path } = await setUp();
     const transferId = await offered(handler, id);
 
-    const response = await handler.handle(request('GET', `/campaigns/${id}/transfers`, { as: ezren }));
-    const anonymous = await handler.handle(request('GET', `/campaigns/${id}/transfers`, {}));
+    const response = await web.json('GET', path, { as: ezren });
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject([{ id: transferId, from: kyra, to: mordred, item: longsword }]);
-    expect(anonymous.status).toBe(401);
+    expect(response.body).toMatchObject([{ id: transferId, from: kyra, to: mordred, item: longsword }]);
+  });
+
+  test('a signed-out caller gets 401', async () => {
+    const { web, path } = await setUp();
+
+    expect(await web.status('GET', path)).toBe(401);
   });
 });
 
 describe('coin transfer routes', () => {
   test('a player offers coins of their character to another, and it comes back pending', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+    const { web, path } = await setUp();
 
-    const response = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/coins`, {
-        as: ezren,
-        body: { from: kyra, to: mordred, coins: { gp: 4 } },
-      }),
-    );
+    const response = await web.json('POST', `${path}/coins`, offer('coins', { gp: 4 }));
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({
+    expect(response.body).toMatchObject({
       from: kyra,
       to: mordred,
       coins: { pp: 0, gp: 4, sp: 0, cp: 0 },
@@ -101,92 +132,62 @@ describe('coin transfer routes', () => {
     });
   });
 
-  test('a signed-out caller gets 401, a stranger to the campaign 404, and a short purse 409', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const body = { from: kyra, to: mordred, coins: { gp: 4 } };
+  test.each<Case>([
+    {
+      name: 'a signed-out caller',
+      status: 401,
+      method: 'POST',
+      suffix: '/coins',
+      init: { ...offer('coins', { gp: 4 }), as: undefined },
+    },
+    {
+      name: 'a stranger to the campaign',
+      status: 404,
+      method: 'POST',
+      suffix: '/coins',
+      init: { ...offer('coins', { gp: 4 }), as: outsider },
+    },
+    { name: 'a short purse', status: 409, method: 'POST', suffix: '/coins', init: offer('coins', { gp: 11 }) },
+    { name: 'no coins', status: 422, method: 'POST', suffix: '/coins', init: offer('coins', {}) },
+    { name: 'a negative amount', status: 422, method: 'POST', suffix: '/coins', init: offer('coins', { gp: -1 }) },
+    { name: 'an unknown coin', status: 422, method: 'POST', suffix: '/coins', init: offer('coins', { gp: 1, xp: 1 }) },
+  ])('offering coins as $name is a $status', async ({ status, method, suffix, init }) => {
+    const { web, path } = await setUp();
 
-    const anonymous = await handler.handle(request('POST', `/campaigns/${id}/transfers/coins`, { body }));
-    const outsider = UserId.parse(newId());
-    const stranger = await handler.handle(request('POST', `/campaigns/${id}/transfers/coins`, { as: outsider, body }));
-
-    const short = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/coins`, {
-        as: ezren,
-        body: { from: kyra, to: mordred, coins: { gp: 11 } },
-      }),
-    );
-
-    expect([anonymous.status, stranger.status, short.status]).toStrictEqual([401, 404, 409]);
-  });
-
-  test('no coins, a negative amount or an unknown coin is refused', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-
-    const statuses = await Promise.all(
-      [{}, { gp: -1 }, { gp: 1, xp: 1 }].map(async (coins) =>
-        handler
-          .handle(
-            request('POST', `/campaigns/${id}/transfers/coins`, {
-              as: ezren,
-              body: { from: kyra, to: mordred, coins },
-            }),
-          )
-          .then((response) => response.status),
-      ),
-    );
-
-    expect(Math.min(...statuses)).toBeGreaterThanOrEqual(400);
-    expect(Math.max(...statuses)).toBeLessThan(500);
+    expect(await web.status(method, `${path}${suffix}`, init)).toBe(status);
   });
 });
 
 describe('answering an offer', () => {
   test("the recipient's owner accepts an offer, and a second answer is a 409", async () => {
-    const handler = table();
-    const id = await campaign(handler);
+    const { web, handler, id, path } = await setUp();
     const transfer = await offered(handler, id);
+    const accept = `${path}/${transfer}/accept`;
 
-    const accepted = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${transfer}/accept`, { as: ezren }),
-    );
+    const accepted = await web.json('POST', accept, { as: ezren });
+    const again = await web.status('POST', accept, { as: ezren });
 
-    const again = await handler.handle(request('POST', `/campaigns/${id}/transfers/${transfer}/accept`, { as: ezren }));
-    const answer = await json(accepted, Answer);
-
-    expect(accepted.status).toBe(200);
-    expect(answer).toStrictEqual({ id: transfer, status: 'accepted' });
-    expect(again.status).toBe(409);
+    expect(accepted).toStrictEqual({ status: 200, body: { id: transfer, status: 'accepted' } });
+    expect(again).toBe(409);
   });
 
   test('the recipient declines an offer', async () => {
-    const handler = table();
-    const id = await campaign(handler);
+    const { web, handler, id, path } = await setUp();
     const transfer = await offered(handler, id);
 
-    const declined = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${transfer}/decline`, { as: ezren }),
-    );
+    const declined = await web.json('POST', `${path}/${transfer}/decline`, { as: ezren });
 
-    const answer = await json(declined, Answer);
-
-    expect(declined.status).toBe(200);
-    expect(answer).toStrictEqual({ id: transfer, status: 'declined' });
+    expect(declined).toStrictEqual({ status: 200, body: { id: transfer, status: 'declined' } });
   });
 
-  test('a signed-out request is a 401, and a member who does not own the recipient or an unknown offer a 404', async () => {
-    const handler = table();
-    const id = await campaign(handler);
-    const transfer = await offered(handler, id);
+  test.each<Answering>([
+    { name: 'a signed-out request', status: 401, known: true, as: undefined },
+    { name: 'a member who does not own the recipient', status: 404, known: true, as: amiri },
+    { name: 'an unknown offer', status: 404, known: false, as: ezren },
+  ])('answering as $name is a $status', async ({ status, known, as }) => {
+    const { web, handler, id, path } = await setUp();
+    const transfer = known ? await offered(handler, id) : newId();
 
-    const anonymous = await handler.handle(request('POST', `/campaigns/${id}/transfers/${transfer}/accept`, {}));
-    const gm = await handler.handle(request('POST', `/campaigns/${id}/transfers/${transfer}/accept`, { as: amiri }));
-
-    const unknown = await handler.handle(
-      request('POST', `/campaigns/${id}/transfers/${newId()}/decline`, { as: ezren }),
-    );
-
-    expect([anonymous.status, gm.status, unknown.status]).toStrictEqual([401, 404, 404]);
+    expect(await web.status('POST', `${path}/${transfer}/accept`, { as })).toBe(status);
   });
 });

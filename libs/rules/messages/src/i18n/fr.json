@@ -1795,7 +1795,7 @@
       "rollSkill": "Lancer {name} {modifier}",
       "rollAttack": "Lancer l'attaque {name} {modifier}",
       "rollDamage": "Lancer les dégâts",
-      "rollDamageLabel": "Lancer les dégâts de {name}",
+      "rollDamageLabel": "Lancer les dégâts pour {name}",
       "support": "Avantage de soutien",
       "maneuver": "Manœuvre avancée"
     }

@@ -55,6 +55,10 @@ the others wait. Check `uptime` first if you are unsure how busy the machine is.
 `--timeout-seconds 360` only after they say yes. Never raise the limit on your own. Never wrap the call in a longer
 timeout or run it in the background to get round it.
 
+**Specs:** route tests send requests through `routeClient` from `@pioneer/shared/server/testing`. Other specs keep a
+small stateful fake instead of `vi.fn`/`mock` spies (assert its state or the output). `bun run audit:specs` lists the
+offenders.
+
 **Never run Prettier**, with `bunx prettier` or any other way: the formatter is `bun fmt`, and one Prettier pass
 rewrites unrelated files. The agent shell does not load direnv: commit and push through
 `overbridge shell pioneer -- git ...`, because the commit hooks need `typos`, `prek` and the rest. The tool table, hooks

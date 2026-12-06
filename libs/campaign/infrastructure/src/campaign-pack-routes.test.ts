@@ -16,9 +16,9 @@ import { EnabledPackId, PackPublisher, PackTitle } from '@pioneer/campaign/domai
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -45,7 +45,7 @@ function known(id: EnabledPackId, title: string): KnownPack {
   return { id, title: PackTitle.parse(title), publisher: PackPublisher.parse('Paizo') };
 }
 
-function app(): AnyElysia {
+function app(): RouteClient {
   const clock = fixedClock('2026-10-10T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
@@ -82,23 +82,9 @@ function app(): AnyElysia {
     partyStash: partyStashService(campaigns),
   };
 
-  return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
-}
+  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
 
-/** Who sends a request, and what. */
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
+  return routeClient(api);
 }
 
 interface PackJson {
@@ -115,29 +101,66 @@ interface PacksJson {
   readonly candidates: ReadonlyArray<PackJson & { readonly private: boolean }>;
 }
 
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
+function packsOf({ body }: RouteJson): PacksJson {
+  // SAFETY: the packs routes answer with `PacksJson`, the shape their response schema describes.
+  return body as PacksJson;
+}
+
+function problemOf({ body }: RouteJson): Problem {
+  // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body.
+  return body as Problem;
 }
 
 /** A campaign run by Amiri with Ezren as a player; its id. */
-async function campaign(api: AnyElysia): Promise<string> {
-  const created = await api.handle(request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }));
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await api.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json<{ readonly token: string }>(issued);
-  await api.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
+async function campaign(web: RouteClient): Promise<string> {
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  // SAFETY: the create route answers with the new campaign, whose `id` is read here.
+  const { id } = created.body as { readonly id: string };
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  // SAFETY: the invite route answers with the issued `token`.
+  const { token } = issued.body as { readonly token: string };
+  await web.send('POST', '/campaigns/join', { as: ezren, body: { token } });
 
   return id;
 }
 
+/** A request the packs routes refuse, as a path under the campaign. */
+interface Refusal {
+  readonly status: number;
+  readonly method: string;
+  readonly suffix: string;
+  readonly init: RouteRequestInit;
+}
+
+const REFUSALS: ReadonlyArray<readonly [string, Refusal]> = [
+  [
+    'an unreadable pack',
+    { status: 404, method: 'POST', suffix: '/packs', init: { as: amiri, body: { packId: foreign } } },
+  ],
+  [
+    'a malformed pack id',
+    { status: 422, method: 'POST', suffix: '/packs', init: { as: amiri, body: { packId: 'nope' } } },
+  ],
+  ['disabling a malformed pack id', { status: 422, method: 'DELETE', suffix: '/packs/nope', init: { as: amiri } }],
+  [
+    'a player enabling a pack',
+    { status: 403, method: 'POST', suffix: '/packs', init: { as: ezren, body: { packId: spells } } },
+  ],
+  ['a player disabling a pack', { status: 403, method: 'DELETE', suffix: `/packs/${spells}`, init: { as: ezren } }],
+  [
+    'a stranger enabling a pack',
+    { status: 404, method: 'POST', suffix: '/packs', init: { as: stranger, body: { packId: spells } } },
+  ],
+  ['a stranger listing packs', { status: 404, method: 'GET', suffix: '/packs', init: { as: stranger } }],
+];
+
 describe('pack routes', () => {
   test('the GM enables a pack with the packs it extends; a player sees them', async () => {
-    const api = app();
-    const id = await campaign(api);
-    const enabled = await api.handle(request('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: feats } }));
+    const web = app();
+    const id = await campaign(web);
+    const enabled = await web.json('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: feats } });
     expect(enabled.status).toBe(200);
-    const asGm = await json<PacksJson>(enabled);
+    const asGm = packsOf(enabled);
     expect(asGm.manageable).toBe(true);
     expect(asGm.enabled.map((pack) => [pack.title, pack.removable])).toStrictEqual([
       ['Player Core', false],
@@ -147,85 +170,50 @@ describe('pack routes', () => {
     expect(asGm.enabled.find((pack) => pack.title === 'Spells')?.requiredBy).toStrictEqual(['Feats']);
     expect(asGm.candidates.map((pack) => pack.title)).toStrictEqual(['Secret']);
 
-    const seen = await api.handle(request('GET', `/campaigns/${id}/packs`, { as: ezren }));
-    const asPlayer = await json<PacksJson>(seen);
+    const seen = await web.json('GET', `/campaigns/${id}/packs`, { as: ezren });
+    const asPlayer = packsOf(seen);
     expect(asPlayer.manageable).toBe(false);
     expect(asPlayer.enabled.map((pack) => pack.title)).toStrictEqual(['Player Core', 'Feats', 'Spells']);
     expect(asPlayer.candidates).toStrictEqual([]);
   });
 
   test('a private pack is a 409 that says why', async () => {
-    const api = app();
-    const id = await campaign(api);
+    const web = app();
+    const id = await campaign(web);
 
-    const response = await api.handle(
-      request('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: secret } }),
-    );
+    const response = await web.json('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: secret } });
 
     expect(response.status).toBe(409);
-    const problem = await json<Problem>(response);
+    const problem = problemOf(response);
     expect(problem.type).toBe('conflict');
     expect(problem.message).toStrictEqual({ key: 'campaign.packs.private', params: { pack: 'Secret' } });
   });
 
-  test('an unreadable pack is a 404 and a malformed id a 422', async () => {
-    const api = app();
-    const id = await campaign(api);
+  test.each(REFUSALS)('%s is refused', async (_label, { status, method, suffix, init }) => {
+    const web = app();
+    const id = await campaign(web);
 
-    const unreadable = await api.handle(
-      request('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: foreign } }),
-    );
-
-    expect(unreadable.status).toBe(404);
-
-    const malformed = await api.handle(
-      request('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: 'nope' } }),
-    );
-
-    expect(malformed.status).toBe(422);
-    const disable = await api.handle(request('DELETE', `/campaigns/${id}/packs/nope`, { as: amiri }));
-    expect(disable.status).toBe(422);
-  });
-
-  test('a player gets a 403 and a stranger a 404', async () => {
-    const api = app();
-    const id = await campaign(api);
-
-    const byPlayer = await api.handle(
-      request('POST', `/campaigns/${id}/packs`, { as: ezren, body: { packId: spells } }),
-    );
-
-    expect(byPlayer.status).toBe(403);
-    const disabledByPlayer = await api.handle(request('DELETE', `/campaigns/${id}/packs/${spells}`, { as: ezren }));
-    expect(disabledByPlayer.status).toBe(403);
-
-    const byStranger = await api.handle(
-      request('POST', `/campaigns/${id}/packs`, { as: stranger, body: { packId: spells } }),
-    );
-
-    expect(byStranger.status).toBe(404);
-    const unseen = await api.handle(request('GET', `/campaigns/${id}/packs`, { as: stranger }));
-    expect(unseen.status).toBe(404);
+    expect(await web.status(method, `/campaigns/${id}${suffix}`, init)).toBe(status);
   });
 
   test('the GM disables a pack, but not an official one or one another still extends', async () => {
-    const api = app();
-    const id = await campaign(api);
-    await api.handle(request('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: feats } }));
+    const web = app();
+    const id = await campaign(web);
+    await web.send('POST', `/campaigns/${id}/packs`, { as: amiri, body: { packId: feats } });
 
-    const official = await api.handle(request('DELETE', `/campaigns/${id}/packs/${core}`, { as: amiri }));
+    const official = await web.json('DELETE', `/campaigns/${id}/packs/${core}`, { as: amiri });
     expect(official.status).toBe(409);
-    const alwaysOn = await json<Problem>(official);
-    expect(alwaysOn.message).toStrictEqual({ key: 'campaign.packs.alwaysOnRefusal' });
+    expect(problemOf(official).message).toStrictEqual({ key: 'campaign.packs.alwaysOnRefusal' });
 
-    const extended = await api.handle(request('DELETE', `/campaigns/${id}/packs/${spells}`, { as: amiri }));
+    const extended = await web.json('DELETE', `/campaigns/${id}/packs/${spells}`, { as: amiri });
     expect(extended.status).toBe(409);
-    const requiredBy = await json<Problem>(extended);
-    expect(requiredBy.message).toStrictEqual({ key: 'campaign.packs.requiredByRefusal', params: { packs: 'Feats' } });
+    expect(problemOf(extended).message).toStrictEqual({
+      key: 'campaign.packs.requiredByRefusal',
+      params: { packs: 'Feats' },
+    });
 
-    const disabled = await api.handle(request('DELETE', `/campaigns/${id}/packs/${feats}`, { as: amiri }));
+    const disabled = await web.json('DELETE', `/campaigns/${id}/packs/${feats}`, { as: amiri });
     expect(disabled.status).toBe(200);
-    const remaining = await json<PacksJson>(disabled);
-    expect(remaining.enabled.map((pack) => pack.title)).toStrictEqual(['Player Core', 'Spells']);
+    expect(packsOf(disabled).enabled.map((pack) => pack.title)).toStrictEqual(['Player Core', 'Spells']);
   });
 });
