@@ -6,8 +6,8 @@ import { ContentLicense, ContentLicenseSchema } from './license';
 import { RulesMessage } from './messages';
 import { BookId } from './source-ref';
 
-/** Who published a book. Only Paizo for now; third-party books join as they are imported. */
-export const Publisher = { Paizo: 'paizo' } as const;
+/** Who published a book: Paizo, or Pioneer for the rules it adds itself. Third-party books join as they are imported. */
+export const Publisher = { Paizo: 'paizo', Pioneer: 'pioneer' } as const;
 
 export type Publisher = ValueOf<typeof Publisher>;
 
@@ -87,6 +87,7 @@ export const BOOK_TITLES: ReadonlyMap<BookId, BookLabel> = new Map([
   [BookId.parse('clockwork-mystery'), BookLabel.parse('rules.book.title.clockworkMystery')],
   [BookId.parse('tian-xia-world-guide'), BookLabel.parse('rules.book.title.tianXiaWorldGuide')],
   [BookId.parse('foolish-housekeeping'), BookLabel.parse('rules.book.title.foolishHousekeeping')],
+  [BookId.parse('pioneer-extra-rules'), BookLabel.parse('rules.book.title.pioneerExtraRules')],
 ]);
 
 /**
@@ -121,6 +122,7 @@ export const PRODUCT_LINE_LABELS: Readonly<Record<ProductLine, BookLabel>> = {
 
 export const PUBLISHER_LABELS: Readonly<Record<Publisher, BookLabel>> = {
   [Publisher.Paizo]: BookLabel.parse('rules.book.publisher.paizo'),
+  [Publisher.Pioneer]: BookLabel.parse('rules.book.publisher.pioneer'),
 };
 
 export const LICENSE_LABELS: Readonly<Record<ContentLicense, BookLabel>> = {
