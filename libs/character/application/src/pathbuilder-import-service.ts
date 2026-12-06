@@ -11,7 +11,7 @@ import {
   unplacedFeatBreaks,
   unplacedPickBreaks,
 } from '@pioneer/character/domain';
-import type { Inventory } from '@pioneer/character/domain';
+import type { Inventory, SlotContent } from '@pioneer/character/domain';
 import {
   characterImportReport,
   entryLookup,
@@ -46,6 +46,15 @@ import {
 import type { Create } from './pathbuilder-import';
 import { importedInventory } from './pathbuilder-inventory';
 import type { InventoryContent } from './pathbuilder-inventory';
+import { noEncumbranceVariant } from './pathbuilder-no-encumbrance';
+
+/** The character an import made, with the content its variants are chosen against. */
+interface Placement {
+  readonly character: Character;
+  readonly content: ContentRegistry;
+  readonly slots: SlotContent;
+  readonly dualClass: boolean;
+}
 
 /** What a new character starts from beside the export's name and level. */
 interface Start {
@@ -104,6 +113,24 @@ function importVariants(value: PathbuilderImport, content: ContentRegistry, look
   return { dual, wanted: [dual, free, unlocked, progression].filter((each) => each !== undefined) };
 }
 
+/** The variants an import enables, and the slot content they put in force. */
+interface EnabledVariants {
+  readonly enabled: ReadonlyArray<VariantRuleEntry>;
+  readonly derivedSlots: SlotContent;
+}
+
+/** The variants to enable for `character`: those the export asked for, and No Encumbrance when its gear is too heavy. */
+function enabledVariants(
+  variants: ImportVariants,
+  { character, content, slots, dualClass }: Placement,
+): EnabledVariants {
+  const heavy = noEncumbranceVariant(character, content, slots);
+  const asked = dualClass ? variants.wanted : variants.wanted.filter((each) => each !== variants.dual);
+  const enabled = heavy === undefined ? asked : [...asked, heavy];
+
+  return { enabled, derivedSlots: heavy === undefined ? slots : slotContent(content, enabled, true) };
+}
+
 export class PathbuilderImportService {
   readonly #characters: CharacterRepository;
   readonly #content: ContentSource;
@@ -147,7 +174,8 @@ export class PathbuilderImportService {
     );
 
     const saved = await this.#characters.insert(character, { actor, command: CharacterCommand.ImportPathbuilder });
-    const enabled = dualClass ? variants.wanted : variants.wanted.filter((each) => each !== variants.dual);
+    const { enabled, derivedSlots } = enabledVariants(variants, { character, content, slots, dualClass });
+
     await this.#enable(actor, saved, enabled);
 
     const report = characterImportReport(value, lookup, {
@@ -158,7 +186,7 @@ export class PathbuilderImportService {
       modifierDifferences: modifierDifferences(value.attributes, attributeModifiers(character.document, slots.boosts)),
       discrepancies: importDiscrepancies(value, character, {
         registry: content,
-        slots,
+        slots: derivedSlots,
         variants: enabled,
       }),
       ruleBreaking: ruleBreaking(character.document.inventory, content),
