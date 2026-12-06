@@ -1795,7 +1795,7 @@
       "rollSkill": "Roll {name} {modifier}",
       "rollAttack": "Roll {name} attack {modifier}",
       "rollDamage": "Roll damage",
-      "rollDamageLabel": "Roll {name} damage",
+      "rollDamageLabel": "Roll damage for {name}",
       "support": "Support Benefit",
       "maneuver": "Advanced Maneuver"
     }

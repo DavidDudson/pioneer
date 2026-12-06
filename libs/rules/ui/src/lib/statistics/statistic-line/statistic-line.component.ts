@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Disclosure, Stack, Text } from '@pioneer/frontier';
+import { Badge, Disclosure, Stack, Text } from '@pioneer/frontier';
 import type { StatisticValue } from '@pioneer/rules/engine';
 import type { ContentId, EntrySlug, Proficiency, StatisticKind } from '@pioneer/rules/sdk';
 
@@ -22,7 +22,7 @@ import { StatisticTotal } from '../statistic-total/statistic-total.component';
  */
 @Component({
   selector: 'pio-statistic-line',
-  imports: [BreakdownView, Disclosure, ProficiencyBadge, SkillLine, Stack, StatisticRoll, StatisticTotal, Text],
+  imports: [Badge, BreakdownView, Disclosure, ProficiencyBadge, SkillLine, Stack, StatisticRoll, StatisticTotal, Text],
   templateUrl: './statistic-line.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -64,7 +64,7 @@ describe(CompanionStrikes, () => {
     const lines = [{ name: 'Proficiency', value: 4 }];
     const { host, events } = await render([{ ...JAWS, attackLines: lines, damageLines: lines }]);
     buttonNamed(host, 'Roll Jaws attack +9')?.click();
-    buttonNamed(host, 'Roll Jaws damage')?.click();
+    buttonNamed(host, 'Roll damage for Jaws')?.click();
 
     expect(events).toStrictEqual([
       { name: 'Jaws', modifier: 9, sources: ['Proficiency +4'] },
@@ -74,7 +74,7 @@ describe(CompanionStrikes, () => {
 
   it('asks to roll the damage with its dice', async () => {
     const { host, events } = await render([JAWS]);
-    buttonNamed(host, 'Roll Jaws damage')?.click();
+    buttonNamed(host, 'Roll damage for Jaws')?.click();
 
     expect(events).toStrictEqual([{ name: 'Jaws', expression: '1d8+2', sources: [] }]);
   });
@@ -82,6 +82,6 @@ describe(CompanionStrikes, () => {
   it('offers no damage roll for flat damage', async () => {
     const { host } = await render([{ ...JAWS, expression: undefined, damage: '3 bludgeoning' }]);
 
-    expect(buttonNamed(host, 'Roll Jaws damage')?.hasAttribute('disabled')).toBe(true);
+    expect(buttonNamed(host, 'Roll damage for Jaws')?.hasAttribute('disabled')).toBe(true);
   });
 });

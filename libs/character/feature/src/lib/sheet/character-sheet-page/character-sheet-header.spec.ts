@@ -32,6 +32,11 @@ const PNG_HEADER = [
 ];
 
 const PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER));
+
+/** A whole 1x1 PNG, which the browser can decode: the header alone is not an image, so the avatar would fall back. */
+const DECODABLE_PORTRAIT =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+
 const WIDE_PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER.with(19, 2)));
 
 /** Chooses a file whose bytes are `base64` in the character block's portrait button. */
@@ -107,11 +112,11 @@ describe('CharacterSheetPage header', () => {
   });
 
   it('shows the portrait in the avatar when the character has one', async () => {
-    const { root } = await openSheet({ ...MERISIEL, portrait: PORTRAIT });
+    const { root } = await openSheet({ ...MERISIEL, portrait: DECODABLE_PORTRAIT });
 
     await vi.waitFor(() => {
       const picture = present(root.querySelector('pio-sheet-character-block fr-avatar img'));
-      expect(picture.getAttribute('src')).toBe(`data:image/png;base64,${PORTRAIT}`);
+      expect(picture.getAttribute('src')).toBe(`data:image/png;base64,${DECODABLE_PORTRAIT}`);
     });
   });
 

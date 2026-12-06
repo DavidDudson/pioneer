@@ -8968,7 +8968,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-merciful-balm-weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.ycKxoeZwg7g9Ivh5"
     },
@@ -10510,6 +10520,15 @@
         "dieSize": "d8",
         "damageType": "cold",
         "predicate": ["rime-crystal:rime-crystal-major"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "rime-crystal-weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
       }
     ],
     "externalIds": {

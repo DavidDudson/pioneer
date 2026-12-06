@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { Button, ButtonVariant, HoverCard, HoverCardContent, Link, Stack, Text } from '@pioneer/frontier';
+import { Badge, Button, ButtonVariant, HoverCard, HoverCardContent, Link, Stack, Text } from '@pioneer/frontier';
 import type { StatisticValue } from '@pioneer/rules/engine';
 import { StatisticKind } from '@pioneer/rules/sdk';
 import type { ContentId, EntrySlug, Proficiency } from '@pioneer/rules/sdk';
@@ -26,6 +26,7 @@ import { StatisticTotal } from '../statistic-total/statistic-total.component';
 @Component({
   selector: 'pio-skill-line',
   imports: [
+    Badge,
     BreakdownView,
     Button,
     HoverCard,

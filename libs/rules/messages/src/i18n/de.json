@@ -1795,7 +1795,7 @@
       "rollSkill": "{name} {modifier} würfeln",
       "rollAttack": "Angriff {name} {modifier} würfeln",
       "rollDamage": "Schaden würfeln",
-      "rollDamageLabel": "Schaden von {name} würfeln",
+      "rollDamageLabel": "Schaden würfeln für {name}",
       "support": "Unterstützungsvorteil",
       "maneuver": "Fortgeschrittenes Manöver"
     }
