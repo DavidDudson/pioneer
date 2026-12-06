@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541799193,
+  "lastUpdate": 1796541811640,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9118,6 +9118,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bce3dc9fafd6cba309f39d484a24f41cd274856f",
+          "message": "fix(content): familiar feats no longer grant the Pet feat (#2786)\n\nFamiliar, Animal Accomplice, Leshy Familiar, Familiar (Witch),\nDraconic Familiar, Spirit Familiar (Animist) and Emissary Familiar\neach carried a GrantItem that resolved to the Pet feat, so taking\none also gave the character Pet. Drop those grants and add a\ncommitted-pack check that no familiar entry grants Pet.\n\nCloses #2266\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:11:30+10:00",
+          "tree_id": "e23ae64a34f0de86dc2997202d8aaeeef3d3ea5a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/bce3dc9fafd6cba309f39d484a24f41cd274856f"
+        },
+        "date": 1796541808289,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4666,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6810,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
