@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796559068705,
+  "lastUpdate": 1796589678467,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9898,6 +9898,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d09278aa044cf593d3cfcf6f05578fb49500e96e",
+          "message": "chore(testing): audit specs against the unit-test rules and fix them (#2845)\n\n* ci(test): report per-spec durations and add a spec audit tool\n\nCI sets SPEC_TIMINGS_DIR on its test jobs; the Nx test inference then adds a\nJUnit reporter to each bun and Angular test target, and the directory is\nuploaded as an artifact. tools/spec-audit-run.ts measures every spec against\nthe unit-test rules (size against the unit, doubles, call asserts, repeated\nsetup, snapshots, wall clock, tests with no assertion) and merges the\ndurations. docs/testing/spec-audit.md holds the baseline.\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(identity): replace spies with stateful fakes in the account specs\n\naccount-preferences, account-table-views and account-page now use small fakes\nthat keep what they were told (what is showing, what was saved, who is signed\nin) and assert that, in place of vi.fn call-count asserts. The same 14, 7 and 5\nbehaviours are kept; preference-routes shares one request helper.\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): replace spies with recording fakes in nine specs\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(character): use fakes and whenStable in sheet specs\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(legal): import constants and builders in specs\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(routes): share one request client across the route tests\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(testing): record the spec audit totals and the spec rule\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(testing): tighten specs after review\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(testing): address review feedback on the audit tool\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(routes): unexport the fixtures routeClient replaced\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(testing): read regex literals, comments and callbacks in the audit\n\nSkip regex literals and comments when matching parentheses, allow\nwhitespace before the call a table returns, and check assertions only\ninside the callback, not the title.\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(testing): repair the specs and checks CI found failing\n\n- Foundry book titles test skips Pioneer's own book\n- tab-panel component coverage exemption keeps only its story\n- evergreen joins the official pack ids\n- level-20 Cleric build leaves two Domain Initiate picks unfilled\n- rime crystal and merciful balm get owned-weapon ChoiceSets\n- roll damage label names its target, matching the visible text\n- rolled statistics show their \"from form\" badge again\n- header portrait spec uses a decodable PNG\n\nRefs #2837\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T06:36:30+10:00",
+          "tree_id": "26297a6a9798325c2600cbbfc3ca5ccec86b1355",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d09278aa044cf593d3cfcf6f05578fb49500e96e"
+        },
+        "date": 1796589674835,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4845,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7089,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
