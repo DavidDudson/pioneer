@@ -1565,6 +1565,58 @@
         "display": {
           "label": "The Boastful Hunter is Insulted"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "predicate": ["target:trait:animal"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "bleed",
+        "category": "persistent",
+        "critical": true,
+        "predicate": ["target:trait:animal"]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-attack"],
+        "title": "Boastful Hunter",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "All attacks with an insulted "
+              },
+              {
+                "type": "text",
+                "text": "boastful hunter",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " incur a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " misfire chance until the weapon is appeased."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:insulted-weapon"]
       }
     ],
     "externalIds": {
@@ -3047,6 +3099,32 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Success",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the target becomes Sickened 1"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "acid",
+        "category": "persistent",
+        "critical": true
       }
     ],
     "externalIds": {
@@ -3254,6 +3332,32 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Success",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the target takes a -10-foot status penalty to their Speeds for 1 minute (Effect: Drake Rifle (Cold))"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "cold",
+        "category": "persistent",
+        "critical": true
       }
     ],
     "externalIds": {
@@ -3469,6 +3573,32 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Success",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the target becomes Dazzled and Off-Guard for 1d4 rounds"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "electricity",
+        "category": "persistent",
+        "critical": true
       }
     ],
     "externalIds": {
@@ -3676,6 +3806,32 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Success",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the target is pushed 10 feet away from you, and if it's on the ground, it falls Prone"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "fire",
+        "category": "persistent",
+        "critical": true
       }
     ],
     "externalIds": {
@@ -3893,6 +4049,32 @@
             ]
           }
         ]
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Success",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a hit, the target becomes Enfeebled 1 and Clumsy 1 for 1 minute"
+              }
+            ]
+          }
+        ],
+        "outcome": ["success", "criticalSuccess"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "poison",
+        "category": "persistent",
+        "critical": true
       }
     ],
     "externalIds": {
@@ -4245,6 +4427,14 @@
         "type": "circumstance",
         "value": 2,
         "predicate": ["action:disarm"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d8",
+        "category": "precision",
+        "predicate": ["option:alkenstar-criminal"]
       }
     ],
     "externalIds": {
@@ -5537,7 +5727,40 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "damageType": "fire"
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 3,
+        "dieSize": "d10",
+        "damageType": "fire",
+        "category": "persistent",
+        "critical": true
+      },
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Hyldarf's Fang",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, you deal an additional 2d10 persistent fire damage. Fire damage dealt by this weapon (including the persistent fire damage) ignores the target's fire resistance."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.O7pgJB6M5UqUZ9Qq"
     },
@@ -6122,6 +6345,31 @@
         "display": {
           "label": "Iris of the Sky - Sear the Sky"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire",
+        "predicate": ["option:solar-flame"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "override": {
+          "damageType": "fire"
+        },
+        "predicate": ["option:solar-flame"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire",
+        "category": "persistent",
+        "predicate": ["option:solar-flame"]
       }
     ],
     "externalIds": {
@@ -10235,7 +10483,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Spider Gun",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, the venom clings to the target and they take Persistent Poison Damage equal to (1d4+@item.system.damage.dice)[persistent,poison]. A "
+              },
+              {
+                "type": "text",
+                "text": "spider gun",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " does not add critical specialization effects."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.70H54rIRjO9fJkdt"
     },
@@ -10447,7 +10722,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Spider Gun (Greater)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, the venom clings to the target and they take Persistent Poison Damage equal to (1d4+@item.system.damage.dice)[persistent,poison]. A "
+              },
+              {
+                "type": "text",
+                "text": "spider gun",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " does not add critical specialization effects."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ET88qMrIBXBCWI5J"
     },
@@ -10671,7 +10973,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Note",
+        "selectors": ["etched-damage"],
+        "title": "Spider Gun (Major)",
+        "text": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On a critical hit, the venom clings to the target and they take Persistent Poison Damage equal to (1d4+@item.system.damage.dice)[persistent,poison]. A "
+              },
+              {
+                "type": "text",
+                "text": "spider gun",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " does not add critical specialization effects."
+              }
+            ]
+          }
+        ],
+        "outcome": ["criticalSuccess"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LGbyZ4z6SLRC1cuB"
     },
@@ -12578,7 +12907,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "bleed",
+        "category": "persistent",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.EtIXWXnfYdV5AGzy"
     },

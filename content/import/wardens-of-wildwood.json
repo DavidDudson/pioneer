@@ -3257,25 +3257,6 @@
     {
       "type": "entry",
       "pack": "wardens-of-wildwood",
-      "slug": "weapon:lance-of-suns-radiance",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.mVjHOSH8ydCmqRQ7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "diceNumber": "1",
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["target:trait:dragon"],
-            "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
       "slug": "weapon:nail-bomb-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.YZ8WY378H1WFaD6s",
       "gaps": [

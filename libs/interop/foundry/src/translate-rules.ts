@@ -38,7 +38,7 @@ import {
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
 import { withMartialProficiency } from './translate-martial-proficiency';
-import { withDiceFormula, withModifierFields, withNamespacedOptions } from './translate-modifiers';
+import { withDiceFormula, withModifierFields } from './translate-modifiers';
 // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 import { withNoteText } from './translate-notes';
 import {
@@ -49,7 +49,7 @@ import {
   pickedFlagsIn,
   withOwnedPicks,
 } from './translate-owned-picks';
-import { suboptionOptionsOf, withRollOption, withSuboptionPredicates } from './translate-roll-options';
+import { suboptionOptionsOf, withRollScope } from './translate-roll-options';
 import { withSkillPathChoices } from './translate-skill-raises';
 import { withoutStrikeExtras, withStrikeDamage, withStrikeScope } from './translate-strike';
 import { withoutDropped } from './translate-token-rules';
@@ -155,6 +155,8 @@ export interface RuleContext {
   readonly senses?: FoundrySenses;
   /** The actor flags the import's items fill, which a `ChoiceSet` reading one lists; none when the caller made none. */
   readonly pools?: ChoicePools;
+  /** The slug of the weapon entry the elements are on: its own attack and damage rolls are named by it. */
+  readonly weapon?: boolean;
 }
 
 export interface RuleTranslation {
@@ -198,7 +200,7 @@ function prepareRule(
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
   const text = withLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
-  const rolled = withRollOption(withNamespacedOptions(withSuboptionPredicates(text, suboptioned)), context.values.item);
+  const rolled = withRollScope(text, { item: context.values.item, suboptioned, weapon: context.weapon });
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
   const granted = withGrants(withPioneerFormula(options), references, entry);

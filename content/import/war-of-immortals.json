@@ -5428,55 +5428,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "effect:effect-celestial-armaments",
-      "foundry": "Compendium.pf2e.feat-effects.Item.h8BLaHUFnzCDJf5I",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "spirit",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|flags.system.rulesSelections.weapon}-attack",
-            "text": "PF2E.SpecificRule.AscendedCelestial.CelestialArmaments.Note",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "effect:effect-celestial-armaments-allies",
-      "foundry": "Compendium.pf2e.feat-effects.Item.ORbgwLZpFFHsaJxm",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "spirit",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "effect:effect-channel-divine-spark",
       "foundry": "Compendium.pf2e.feat-effects.Item.kyX0DvZEXR4Xrbdp",
       "gaps": [
@@ -9561,22 +9512,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "precision",
-            "diceNumber": 2,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": [
-              {
-                "or": ["target:trait:incorporeal", "target:trait:shadow"]
-              }
-            ],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "GrantItem",
           "raw": {
             "alterations": [
@@ -9619,29 +9554,6 @@
       "slug": "weapon:shard-of-self-destruction",
       "foundry": "Compendium.pf2e.equipment-srd.Item.bL0FbIMucp28oocF",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": true,
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|id}-damage",
-            "text": "PF2E.SpecificRule.Equipment.ShardOfSelfDestruction.Note",
-            "title": "{item|name}"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[traits]"

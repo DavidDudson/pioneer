@@ -106,6 +106,15 @@
         "display": {
           "label": "Blood-Drinker Blade — Drink Life"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "bleed",
+        "category": "persistent",
+        "predicate": ["option:drink-life"]
       }
     ],
     "externalIds": {
@@ -334,6 +343,15 @@
         "display": {
           "label": "Blood-Drinker Blade — Drink Life"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d8",
+        "damageType": "bleed",
+        "category": "persistent",
+        "predicate": ["option:drink-life"]
       }
     ],
     "externalIds": {

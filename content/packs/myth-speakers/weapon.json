@@ -551,6 +551,13 @@
         "display": {
           "label": "Hydra Head Club — Reactive Snap"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "predicate": ["option:reactive-snap"]
       }
     ],
     "externalIds": {
