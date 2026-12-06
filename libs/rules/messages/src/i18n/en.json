@@ -1795,7 +1795,8 @@
       "rollDamage": "Roll damage",
       "rollDamageLabel": "Roll {name} damage",
       "support": "Support Benefit",
-      "maneuver": "Advanced Maneuver"
+      "maneuver": "Advanced Maneuver",
+      "supportActive": "Active until your next turn"
     }
   }
 }

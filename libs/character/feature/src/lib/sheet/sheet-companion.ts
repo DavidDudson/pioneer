@@ -160,5 +160,6 @@ export function companionCardView({
     traits: ANIMAL_TRAITS,
     support: statistics.support,
     maneuver: statistics.maneuver,
+    supporting: entry.supported,
   };
 }
