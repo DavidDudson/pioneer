@@ -1229,6 +1229,51 @@
         "item": "b14bc078-c689-57e5-b54d-9a11486ec899"
       },
       {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:vitality"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain a +1 status bonus to saving throws against the spells and abilities of haunts and undead creatures for 1 round."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Gravelands)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:gravelands",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:gravelands",
+              "option:attunement-shift:gravelands"
+            ]
+          }
+        ],
+        "display": {
+          "label": "Geomancer Dedication"
+        }
+      },
+      {
         "key": "RollOption",
         "option": "option:attunement-shift",
         "toggleable": true,

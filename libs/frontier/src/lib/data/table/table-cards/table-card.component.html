@@ -1,0 +1,28 @@
+<fr-surface padding="none">
+  @if (card().title; as title) {
+    <div [class]="titleClasses(title)">
+      <ng-container *flexRenderCell="title; let value">{{ value }}</ng-container>
+    </div>
+  }
+  <div [class]="bodyClasses()">
+    <fr-description-list>
+      @for (cell of card().terms; track cell.id) {
+        <fr-description-item [term]="termOf(cell)">
+          <ng-container *flexRenderCell="cell; let value">{{ value }}</ng-container>
+        </fr-description-item>
+      }
+    </fr-description-list>
+    @if (card().more.length > 0) {
+      <fr-disclosure>
+        <fr-text frDisclosureSummary>{{ 'frontier.table.cardMore' | transloco }}</fr-text>
+        <fr-description-list>
+          @for (cell of card().more; track cell.id) {
+            <fr-description-item [term]="termOf(cell)">
+              <ng-container *flexRenderCell="cell; let value">{{ value }}</ng-container>
+            </fr-description-item>
+          }
+        </fr-description-list>
+      </fr-disclosure>
+    }
+  </div>
+</fr-surface>

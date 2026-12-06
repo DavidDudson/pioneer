@@ -7,96 +7,9 @@
     {
       "type": "entry",
       "pack": "triumph-of-the-tusk",
-      "slug": "action:floodslain-drowning-touch",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.529SPxfajGnUO5Aw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Floodslain.DrowningTouch.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "triumph-of-the-tusk",
-      "slug": "action:floodslain-floodslain-spawn",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Er6lawGn6pPbhYuk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Floodslain.FloodslainSpawn.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "triumph-of-the-tusk",
-      "slug": "action:floodslain-hard-to-burn",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.njqGmYb9I0QakRWD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Floodslain.HardToBurn.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "triumph-of-the-tusk",
-      "slug": "action:floodslain-sodden-ground",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.oFLIc3Rnm68rEm72",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Floodslain.SoddenGround.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "triumph-of-the-tusk",
       "slug": "action:floodslain-vomit-flotsam",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.zXpmQxDNYYvxhgye",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Floodslain.VomitFlotsam.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"

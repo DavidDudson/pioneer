@@ -12,27 +12,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "change-formation:loose",
-              {
-                "not": "item:slug:change-formation"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.NPCAbility.ChangeFormation.Loose.Drawback"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "Weakness",
           "raw": {
             "key": "Weakness",
@@ -47,39 +26,9 @@
     {
       "type": "entry",
       "pack": "npc-core",
-      "slug": "action:halfling-keen-eyes",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mrFrAaCFB4ZhnkCT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Halfling.KeenEyes.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
       "slug": "action:leshy-verdant-burst",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mMfvpqD6hqrjqKEz",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Leshy.VerdantBurst.Name"
-          }
-        },
         {
           "type": "markup",
           "markup": "table[border]"
@@ -97,39 +46,9 @@
     {
       "type": "entry",
       "pack": "npc-core",
-      "slug": "action:martial-artist-blazing-gate",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.oPD06BSNbKA34Zoy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.BlazingGate.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
       "slug": "action:martial-artist-competitive-taunt",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.03L72Xz3efBz7fSJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.CompetitiveTaunt.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]]"
@@ -143,76 +62,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qkwZCQBAldlO29Nx",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.ConstantFeintStance.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:martial-artist-defensive-side-kick",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Jn4PgQJwnn5p6hK7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.DefensiveSideKick.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:martial-artist-dirty-fighting-concealed-spikes",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wtyCnF83CCxeeCIw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.ConcealedSpikes.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:martial-artist-dirty-fighting-contraband-substance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.1fg4aDbE5LCJVkqL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.ContrabandSubstance.Name"
-          }
         }
       ]
     },
@@ -222,17 +73,6 @@
       "slug": "action:martial-artist-dirty-fighting-illegal-bite",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8dC2Zg0l0aUNzyTe",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.IllegalBite.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[against]"
@@ -246,17 +86,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yTtnzqVA1yYnJiQB",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.SandInYourEye.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }
@@ -268,17 +97,6 @@
       "slug": "action:martial-artist-grandmaster-life-burn-aura",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AhSTA79huGDDe8x1",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.LifeBurnAura.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -292,95 +110,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.lgwcXtBfqLtv6xVZ",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.SolarSurge.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:martial-artist-grandmaster-super-qi-blast",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.WGpv23G4FFSGDMC5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.SuperQiBlast.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:martial-artist-kiai",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YZ9CI5ejw6jqnJoU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MartialArtist.Kiai.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:retired-rusty",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.NmiklEFz8kLCvF6L",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Retired.Rusty.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "action:retired-still-got-it",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.eM0wkvhSx2xXpz04",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Retired.StillGotIt.Name"
-          }
         }
       ]
     },
@@ -390,17 +121,6 @@
       "slug": "action:union-organizer-solidarity",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.EDjWNsh3EbT7nAIB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.UnionOrganizer.Solidarity.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "Aura",
@@ -8183,26 +7903,6 @@
             "selector": "saving-throw",
             "type": "circumstance",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "effect:effect-super-qi-blast",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.f1w5p5AVfAajZi9t",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["item:slug:qi-blast", "item:cast:actions:2", "super-qi-blast"],
-            "property": "area-size",
-            "value": 120
           }
         }
       ]

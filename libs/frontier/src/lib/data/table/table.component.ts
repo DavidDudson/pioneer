@@ -12,6 +12,9 @@ import { TableDensity } from '../table-view/table-view-store';
 import type { TableViewSort } from '../table-view/table-view.types';
 import { TableHeaderCell } from './header-cell/header-cell.component';
 import { SKELETON_ROWS, TableBody } from './table-body';
+import { toRowCard } from './table-cards/table-card';
+import { injectCardMode } from './table-cards/table-card-mode';
+import { TableCards } from './table-cards/table-cards.component';
 import { TableDensityControl } from './table-density/table-density.component';
 import { TABLE_FEATURES } from './table-features';
 import type { TableColumn, TableFeatureSet } from './table-features';
@@ -64,6 +67,11 @@ const TableMessage = {
  * With no rows, `failed` shows an inline error and *Retry* (`retried`), and otherwise an empty state that offers
  * *Clear filters* (`cleared`) when `filtered`. Rows already loaded stay on screen whatever these say.
  * `stickyHeader` and `stickyFirstColumn` keep the header row and the first column in view as the table scrolls.
+ *
+ * Below the table's own `md` container size the rows reflow as cards, so a phone never scrolls sideways: the first
+ * visible column is the card's title, the next three are terms drawn with the same cells, and any others sit in a
+ * disclosure. Cards follow the same ordered visible list as the grid. The headers, and so click-to-sort, belong to
+ * the grid: a page that needs an order on a phone sets `sorting` itself.
  */
 @Component({
   selector: 'fr-table',
@@ -73,6 +81,7 @@ const TableMessage = {
     RovingFocus,
     RovingFocusItem,
     Skeleton,
+    TableCards,
     TableDensityControl,
     TableHeaderCell,
     TableNotice,
@@ -160,6 +169,12 @@ export class Table<TData extends RowData> {
   );
   protected readonly footerClasses = computed(() =>
     footerVariants({ shown: this.hasMore() && this.body() === TableBody.Rows }),
+  );
+  /** Below the `md` container size the rows are cards. */
+  protected readonly cardMode = injectCardMode();
+  /** Each row as a card, from the same visible cells the grid renders. */
+  protected readonly cards = computed(() =>
+    this.cardMode() ? this.table.getRowModel().rows.map((row) => toRowCard<TData>(row.id, row.getVisibleCells())) : [],
   );
   protected readonly tableClasses = tableClasses;
   protected readonly densitySwitchClasses = computed(() => densitySwitchVariants({ shown: this.showDensity() }));

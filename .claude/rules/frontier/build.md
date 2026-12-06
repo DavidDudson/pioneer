@@ -46,7 +46,7 @@ paths:
 - **Hotkeys:** Enter / Escape on plain controls (scoped to the control), Mod+Enter in `fr-async-form`.
 - **Table:** `fr-table`: sorting, semantic table, token styling. Build columns with `tableColumns<Row>()`. Cells of
   table and picker take their padding, type and alignment from `dataCellVariants` (`/data`; its `card` role is
-  reserved for card mode); never set cell padding by hand.
+  the title of a card in card mode); never set cell padding by hand.
 - **Charts:** `fr-chart`: series use `--fr-chart-1…6`, axes use the text colour; both follow dark mode.
 - **Virtual:** `fr-virtual-list`: window-scrolled, measured rows; the page scrolls, not the list. `fr-combobox`,
   `fr-picker`: rows scroll inside the panel.

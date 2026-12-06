@@ -649,6 +649,89 @@
           "all": "to-critical-failure"
         },
         "predicate": ["item:trait:auditory"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:auditory"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:auditory"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "not": "item:trait:subtle"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you perform an action that has the auditory trait, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or the action is lost."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -1759,6 +1842,84 @@
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you attempt a manipulate action while grabbed, you must succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat",
+                "dc": 5
+              },
+              {
+                "type": "text",
+                "text": " or it is lost."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3072,6 +3233,57 @@
             "nor": ["action:escape", "action:force-open"]
           }
         ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:manipulate"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3163,6 +3375,37 @@
         "type": "status",
         "value": "-@item.value",
         "slug": "sickened"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:consumable",
+          {
+            "or": [
+              "item:tag:alchemical-food",
+              "item:trait:elixir",
+              "item:trait:ingested",
+              "item:trait:potion",
+              "item:trait:serum"
+            ]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can't willingly ingest anything—including elixirs and potions—while sickened."
+              }
+            ]
+          }
+        ],
+        "display": {
+          "label": "Sickened"
+        }
       }
     ],
     "externalIds": {
@@ -3538,6 +3781,31 @@
         "type": "status",
         "value": "-@item.value",
         "slug": "stupefied"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Any time you attempt to Cast a Spell while stupefied, the spell is disrupted unless you succeed at a "
+              },
+              {
+                "type": "check",
+                "statistic": "flat"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {

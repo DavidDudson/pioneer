@@ -1,11 +1,23 @@
+// oxlint-disable import/max-dependencies -- the one panel of column toggles, order, density and presets, each a frontier part
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, model, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  model,
+  output,
+  signal,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { RowData } from '@tanstack/angular-table';
-import { ArrowDown, ArrowUp } from 'lucide';
+import { ArrowDown, ArrowUp, X } from 'lucide';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { SearchInput } from '../../controls/search-input/search-input.component';
+import { TextInput } from '../../controls/text-input/text-input.component';
 import { ToggleButton } from '../../controls/toggle-button/toggle-button.component';
 import { Icon } from '../../icon/icon.component';
 import { Box } from '../../layout/box/box.component';
@@ -16,6 +28,9 @@ import { ListItem } from '../../list/list-item/list-item.component';
 import { List } from '../../list/list/list.component';
 import { injectTranslate } from '../../locale/inject-translate';
 import { Heading, HeadingLevel } from '../../text/heading/heading.component';
+import type { ViewPreset } from '../table-view/table-view-state';
+import { TableDensity } from '../table-view/table-view-store';
+import { TableDensityControl } from '../table/table-density/table-density.component';
 import type { TableColumn } from '../table/table-features';
 import { defaultVisible, describeColumn, resolveVisible, sameIds } from '../table/table-parts';
 import type { KnownColumn } from '../table/table-parts';
@@ -29,7 +44,15 @@ const ViewOptionsMessage = {
   ShowAll: 'frontier.viewOptions.showAll',
   Reset: 'frontier.viewOptions.reset',
   DefaultGroup: 'frontier.viewOptions.defaultGroup',
+  Density: 'frontier.viewOptions.density',
+  Presets: 'frontier.viewOptions.presets',
+  PresetName: 'frontier.viewOptions.presetName',
+  SavePreset: 'frontier.viewOptions.savePreset',
 } as const;
+
+/** What the account keeps by default: the most presets per table, and the longest name. */
+const DEFAULT_MAX_PRESETS = 20;
+const DEFAULT_MAX_PRESET_NAME = 60;
 
 /** The drawer's query parameter, apart from the `drawer` a page's detail panel uses. */
 const DRAWER_PARAM = 'view';
@@ -48,6 +71,10 @@ function columnLabel(column: KnownColumn, translate: (key: string) => string): s
  * `hideable`, and the last one shown, are locked on. The shown columns are listed again in order, each with
  * *Move up* and *Move down*. *Show all* and *Reset* sit at the foot. The panel is a dropdown from `lg` up and a
  * `fr-drawer` below it.
+ *
+ * `showDensity` adds a *Density* switch bound to `[(density)]`. `presets` lists saved column sets, each applied in
+ * one press; `presetsEditable` adds a name box to save the current columns (`(presetSaved)`) and a remove button on
+ * each (`(presetRemoved)`). Keep both with `injectTableView`: neither is part of a link.
  */
 @Component({
   selector: 'fr-view-options',
@@ -63,6 +90,8 @@ function columnLabel(column: KnownColumn, translate: (key: string) => string): s
     NgTemplateOutlet,
     SearchInput,
     Stack,
+    TableDensityControl,
+    TextInput,
     ToggleButton,
     TranslocoPipe,
   ],
@@ -74,11 +103,25 @@ export class ViewOptions<TData extends RowData> {
   public readonly columns = input.required<ReadonlyArray<TableColumn<TData>>>();
   /** The ids of the shown columns, in order; `undefined` is the table's default. */
   public readonly visible = model<ReadonlyArray<string> | undefined>(undefined);
+  /** Shows the *Density* switch. */
+  public readonly showDensity = input(false, { transform: booleanAttribute });
+  public readonly density = model<TableDensity>(TableDensity.Comfortable);
+  /** The saved column sets, each with the ids of its columns. */
+  public readonly presets = input<ReadonlyArray<ViewPreset>>([]);
+  /** Lets the user save the current columns under a name and remove a preset. */
+  /** The most presets the account keeps; saving is off once the list is this long. */
+  public readonly maxPresets = input(DEFAULT_MAX_PRESETS);
+  /** The longest preset name the account keeps. */
+  public readonly maxPresetNameLength = input(DEFAULT_MAX_PRESET_NAME);
+  public readonly presetsEditable = input(false, { transform: booleanAttribute });
+  public readonly presetSaved = output<ViewPreset>();
+  public readonly presetRemoved = output<string>();
 
   protected readonly Message = ViewOptionsMessage;
   protected readonly ButtonVariant = ButtonVariant;
   protected readonly HeadingLevel = HeadingLevel;
   protected readonly drawerParam = DRAWER_PARAM;
+  protected readonly removeIcon = X;
   protected readonly upIcon = ArrowUp;
   protected readonly downIcon = ArrowDown;
   protected readonly dropdownOpen = signal(false);
@@ -92,6 +135,27 @@ export class ViewOptions<TData extends RowData> {
   readonly #known = computed(() => this.columns().flatMap((column) => describeColumn(column)));
   readonly #shown = computed(() => resolveVisible(this.#known(), this.visible()));
 
+  protected readonly presetName = signal('');
+  protected readonly presetRows = computed(() =>
+    this.presets().map((preset) => {
+      const available = preset.columns.length > 0;
+      const columns = available ? resolveVisible(this.#known(), preset.columns) : [];
+
+      return { name: preset.name, columns, available, active: available && sameIds(columns, this.#shown()) };
+    }),
+  );
+  protected readonly showPresets = computed(() => this.presetRows().length > 0 || this.presetsEditable());
+  protected readonly canSavePreset = computed(() => {
+    const name = this.presetName().trim();
+
+    const replaces = this.presets().some((preset) => preset.name === name);
+
+    return (
+      name !== '' &&
+      name.length <= this.maxPresetNameLength() &&
+      (replaces || this.presets().length < this.maxPresets())
+    );
+  });
   protected readonly searchable = computed(() => this.#known().length > SEARCH_THRESHOLD);
   protected readonly groups = computed(() => {
     const translate = this.#translate();
@@ -121,6 +185,19 @@ export class ViewOptions<TData extends RowData> {
 
   protected showAll(): void {
     this.visible.set(allShown(this.#known(), this.#shown()));
+  }
+
+  protected applyPreset(columns: ReadonlyArray<string>): void {
+    this.visible.set(columns);
+  }
+
+  protected savePreset(): void {
+    const name = this.presetName().trim();
+
+    if (this.canSavePreset()) {
+      this.presetSaved.emit({ name, columns: this.#shown() });
+      this.presetName.set('');
+    }
   }
 
   protected reset(): void {

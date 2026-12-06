@@ -397,15 +397,7 @@ export {
   type ValuesSelection,
 } from './facet-filter';
 
-export {
-  FilterParam,
-  FilterParamText,
-  type FilterQuery,
-  filterFromQuery,
-  filterParamName,
-  filterToQuery,
-  type QueryParams,
-} from './filter-query';
+export type { QueryParams } from './query-params';
 
 export {
   type AncestryEntry,
@@ -595,7 +587,9 @@ export {
 
 export {
   ItemAlterationElement,
+  DescriptionAlterationMode,
   ItemProperty,
+  ItemTag,
   NumericAlterationMode,
   NumericItemProperty,
   TraitAlterationMode,
@@ -642,6 +636,8 @@ export type { CriticalDuration, CriticalSave } from './rule-element-critical-eff
 export { CriticalRangeElement, NaturalRoll } from './rule-element-critical-range';
 
 export { CriticalWeaknessElement } from './rule-element-critical-weakness';
+
+export { HitEffectElement, HitEffectKind } from './rule-element-hit-effect';
 
 export { CriticalSpecializationElement } from './rule-element-critical-specialization';
 

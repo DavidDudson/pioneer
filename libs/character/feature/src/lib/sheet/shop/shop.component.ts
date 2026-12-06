@@ -18,10 +18,11 @@ import {
   ToggleButton,
   ToolbarFilters,
 } from '@pioneer/frontier';
-import { availableItems, filterFromQuery, filterToQuery, Level } from '@pioneer/rules/sdk';
+import { availableItems, Level } from '@pioneer/rules/sdk';
 import type { ContentId, FilterState, QueryParams } from '@pioneer/rules/sdk';
-import { ENTRY_PREVIEWS, FacetFilterView, ShopOffersView } from '@pioneer/rules/ui';
-import type { EntryPreviews } from '@pioneer/rules/ui';
+import { ENTRY_PREVIEWS, FacetBar, facetLink, ShopOffersView } from '@pioneer/rules/ui';
+import type { EntryPreviews, FacetLink } from '@pioneer/rules/ui';
+import * as z from 'zod';
 
 import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';
@@ -35,15 +36,24 @@ import { ShopOrder } from './shop-order.component';
 
 const NO_PARAMS: QueryParams = {};
 
-/** Every facet's query param cleared, so a facet the new state drops leaves the URL. */
-const CLEARED: Readonly<Record<string, undefined>> = Object.fromEntries(
-  SHOP_FACETS.map((facet) => [`f.${facet.id}`, undefined]),
-);
+/** The filters in the link, one param for the whole bar: `f=item-kind:armor~level:..3`. */
+const FILTERS_PARAM = 'f';
+
+const LINK: FacetLink = facetLink(SHOP_FACETS);
+
+/** The text of the filters param: the router gives an array when it repeats. */
+function filtersText(params: QueryParams): string {
+  const value: unknown = params[FILTERS_PARAM];
+  const first: unknown = Array.isArray(value) ? value[0] : value;
+  const text = z.string().safeParse(first);
+
+  return text.success ? text.data : '';
+}
 
 /**
  * The shop (character-model.md, "Shop"): the items the loaded packs offer, opening on **Available to you** for this
  * character, with a toggle that shows everything, a name search and the equipment filters, whose state is in the URL
- * (`f.<facet>`), so a filtered shop can be linked. Pick an item, then buy it or add it without paying. Kits sit below
+ * (`f`), so a filtered shop can be linked. Pick an item, then buy it or add it without paying. Kits sit below
  * the items, each bought or added whole (`pio-shop-kits`). The Downtime tab adopts it when sheet modes land (#517).
  */
 @Component({
@@ -53,7 +63,7 @@ const CLEARED: Readonly<Record<string, undefined>> = Object.fromEntries(
     AsyncPending,
     AsyncRegion,
     CoinLoot,
-    FacetFilterView,
+    FacetBar,
     Heading,
     SearchInput,
     ShopKits,
@@ -97,7 +107,7 @@ export class Shop {
     return level === undefined ? undefined : Level.parse(level);
   });
   /** Whether the URL holds the player's own filters, rather than the shop opening fresh. */
-  readonly #linked = computed(() => filterFromQuery(this.#params(), SHOP_FACETS).size > 0);
+  readonly #linked = computed(() => LINK.fromText(filtersText(this.#params())).size > 0);
   /** The preset is in force: no filters of the player's yet, and everything isn't shown. */
   protected readonly preset = computed(() => !this.#linked() && !this.everything());
 
@@ -112,7 +122,7 @@ export class Shop {
       return availableItems(level);
     }
 
-    return filterFromQuery(this.#params(), SHOP_FACETS);
+    return LINK.fromText(filtersText(this.#params()));
   });
 
   /** Undefined while the items or the character load: the preset needs the character's level. */
@@ -161,7 +171,7 @@ export class Shop {
   async #write(state: FilterState): Promise<void> {
     await this.#router.navigate([], {
       relativeTo: this.#route,
-      queryParams: { ...CLEARED, ...filterToQuery(state, SHOP_FACETS) },
+      queryParams: { [FILTERS_PARAM]: LINK.toText(state) || undefined },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

@@ -21,6 +21,12 @@ export const AdjustedCheck = { Skill: 'skill', Save: 'save' } as const;
 export type AdjustedCheck = ValueOf<typeof AdjustedCheck>;
 
 /**
+ * Set when the roll spends the effect that carries the element (Foundry's `removeAfterRoll`): the first targeted check
+ * uses it and the effect then ends. Foundry's `if-enabled` (ends only when the effect was toggled on) is read as the same.
+ */
+const endsAfterRoll = z.literal(true).optional();
+
+/**
  * Shifts the degree of success of the targeted checks, as Foundry pf2e's `AdjustDegreeOfSuccess` does: each degree in
  * `adjustment` (or `all`) moves one or two steps, or straight to a degree. `checkType` limits it to skill checks or
  * saves among the targets.
@@ -31,6 +37,7 @@ export const AdjustDegreeOfSuccessElement = z
     selectors: ModifierTargets,
     adjustment: DegreeAdjustments,
     checkType: z.enum(AdjustedCheck).optional(),
+    endsAfterRoll,
     ...ruleElementBase,
   })
   .refine(
@@ -50,6 +57,7 @@ export const RollTwiceElement = z.strictObject({
   key: z.literal(RuleElementKey.RollTwice),
   selectors: ModifierTargets,
   keep: z.enum(RollKept),
+  endsAfterRoll,
   ...ruleElementBase,
 });
 
@@ -71,6 +79,12 @@ export const SubstituteRollElement = z.strictObject({
   selectors: ModifierTargets,
   slug: RuleSlug,
   value: SubstitutedRoll,
+  /**
+   * The substitution applies on its own, with no choice to use it or not (Foundry's `required`). The sheet offers every
+   * substitution as a choice for now, so this is carried as data.
+   */
+  required: z.literal(true).optional(),
+  endsAfterRoll,
   ...ruleElementBase,
 });
 

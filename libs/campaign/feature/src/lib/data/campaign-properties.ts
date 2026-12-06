@@ -3,6 +3,8 @@ import { PropertyKindId } from '@pioneer/frontier/data';
 import type { PropertyDescriptor } from '@pioneer/frontier/data';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
+import { CampaignNameCell } from './cells/campaign-name-cell.component';
+
 /** The ids of a campaign's properties, which a table is asked to show by. */
 export const CampaignPropertyId = {
   Name: 'name',
@@ -26,6 +28,7 @@ const NAME_PROPERTY: PropertyDescriptor<Campaign, unknown, CampaignPropertyId> =
   value: (campaign) => campaign.name,
   hideable: false,
   width: 'md',
+  cell: CampaignNameCell,
 };
 
 const MEMBERS_PROPERTY: PropertyDescriptor<Campaign, unknown, CampaignPropertyId> = {

@@ -29,6 +29,7 @@ const meta: Meta<CharacterListView> = {
     sorting: [],
     visible: undefined,
     density: COMFORTABLE,
+    presets: [],
     list: loaded(ALL_CHARACTERS),
     pages: pagesOf(false),
   },

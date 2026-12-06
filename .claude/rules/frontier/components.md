@@ -95,8 +95,9 @@ paths:
 - **Inline edit:** `InlineEdit<T>` controller + `fr-inline-field` with `frInlineEditor` on its control (the field's
   label and description reach the control through `FieldContext`), which shows the save status (Saving, Saved, Revert
   icon while the window is open)
-- **Data (`/data`):** `fr-table` (TanStack Table), `fr-chart` (TanStack Charts), `fr-virtual-list` (TanStack Virtual)
-  with `ng-template [frVirtualItem]` for its rows
+- **Data (`/data`):** `fr-table` (TanStack Table; below its own `md` container size the rows are cards: the first
+  visible column is the title, the next three are terms and the rest sit in a disclosure, from the same visible list),
+  `fr-chart` (TanStack Charts), `fr-virtual-list` (TanStack Virtual) with `ng-template [frVirtualItem]` for its rows
 
 ### Heading depth
 

@@ -43,6 +43,7 @@ export {
   type FacetTextCodec,
   type TableViewOptions,
   type TableViewState,
+  type ViewPreset,
 } from './lib/data/table-view/table-view-state';
 
 export { TableDensity } from './lib/data/table-view/table-view-store';

@@ -1,6 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { frontierMessages } from '@pioneer/frontier';
 import { rulesMessages } from '@pioneer/rules/messages';
@@ -25,7 +26,7 @@ function slotFilter(preset: boolean, everything = false): SlotFilter {
 
 async function render(filter: SlotFilter | undefined): Promise<ComponentFixture<SheetSlotFilterPanel>> {
   TestBed.configureTestingModule({
-    providers: [provideI18n({ en: async () => frontierMessages })],
+    providers: [provideI18n({ en: async () => frontierMessages }), provideRouter([])],
   });
   TestBed.inject(TranslocoService).setTranslation({ character: en, ...rulesMessages }, 'en', {
     merge: true,

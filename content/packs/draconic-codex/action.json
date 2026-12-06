@@ -3451,6 +3451,27 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:teleportation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:second-glance"],
+        "display": {
+          "label": "Second Glance"
+        }
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,

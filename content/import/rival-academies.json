@@ -98,23 +98,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Wizard.Runelord.ArcaneBond.Label",
-            "mode": "add",
-            "predicate": ["item:slug:arcane-bond"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Wizard.Runelord.ArcaneBond.DescriptionAddendum"
-              }
-            ]
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "subfeatures.suppressedFeatures",
@@ -940,28 +923,6 @@
       "slug": "feat:sinbladed-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.2oZYzQnrmKCpMH0V",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:tag:runelord-curriculum-spell",
-              "spellshape:sinbladed-spell",
-              {
-                "not": "item:trait:cantrip"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SinbladedSpell"
-              }
-            ]
-          }
-        },
         {
           "type": "field",
           "reason": "unresolved-reference",

@@ -2801,6 +2801,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:acid-splash"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:elf",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -3260,6 +3268,23 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": "max(6, @level - 3)"
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:energy-emanation"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3719,6 +3744,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:invisibility", "item:slug:disguise-magic"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:halfling",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -4420,7 +4458,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:feat", "item:slug:unexpected-shift"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Twhkz2FfzaZezVnG"
     },
@@ -5464,6 +5520,45 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heroism"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:dwarf",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:heroism", "item:tag:ancestral-spell:dwarf"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you Cast the Spell when you have half or fewer Hit Points, you also gain temporary Hit Points equal to twice your level."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Heroes' Call"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "lt": ["option:hp-percent", 50]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -6084,6 +6179,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:wall-of-ice"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:human",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -7096,6 +7199,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:illusory-disguise", "item:slug:item-facade", "item:slug:ventriloquism"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:gnome",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -8314,6 +8430,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mind-reading"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:elf",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -8398,6 +8522,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:creation"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:human",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -9394,6 +9526,24 @@
       }
     ],
     "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:cast:actions:2"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can Cast another Spell as a free action. This spell must be cast from one of your halcyon spell slots."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:synergistic-spell"]
+      },
       {
         "key": "RollOption",
         "option": "option:spellshape",
@@ -11111,6 +11261,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:light", "item:slug:tangle-vine", "item:slug:vitality-lash"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:elf",
         "predicate": ["spellcasting:innate"]
       }
     ],

@@ -46,6 +46,7 @@ export class FilterBoundValues {
   );
   protected readonly min = computed(() => this.values()[0] ?? '');
   protected readonly max = computed(() => this.values()[1] ?? '');
+  protected readonly step = computed(() => this.field().step ?? 1);
   protected readonly minNumber = computed(() => toNumber(this.values()[0]));
   protected readonly maxNumber = computed(() => toNumber(this.values()[1]));
 

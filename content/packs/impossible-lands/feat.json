@@ -345,6 +345,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -414,6 +427,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:teleport"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -494,6 +515,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:chain-lightning"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nagaji",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -2392,6 +2421,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:calm", "item:slug:sanctuary"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -3957,6 +3999,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -4280,6 +4335,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:natures-reprisal"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -5491,6 +5554,19 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nephilim",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -5710,6 +5786,19 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "or": ["item:slug:enlarge", "item:slug:shrink"]
+          }
+        ],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -6469,6 +6558,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:mad-monkeys"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -7885,6 +7982,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:prismatic-armor"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:nagaji",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -8246,6 +8351,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:dreaming-potential"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:kashrishi",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -10222,6 +10335,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -10523,6 +10644,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:unfettered-pack"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:vanara",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -11144,6 +11273,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:murderous-vine"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:ghoran",
         "predicate": ["spellcasting:innate"]
       }
     ],

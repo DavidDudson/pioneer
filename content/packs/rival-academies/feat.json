@@ -4104,6 +4104,30 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:tag:runelord-curriculum-spell",
+          {
+            "not": "item:trait:cantrip"
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If you either succeed on your attack roll or the target fails its saving throw against the spell, you deal (@item.rank)[bleed] damage to the target."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:sinbladed-spell"]
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,

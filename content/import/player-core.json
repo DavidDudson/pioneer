@@ -2540,122 +2540,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "condition:deafened",
-      "foundry": "Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:auditory"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.deafened.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:auditory"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.deafened.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "not": "item:trait:subtle"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.deafened.note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "condition:grabbed",
-      "foundry": "Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.grabbed.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.grabbed.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.grabbed.note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "condition:paralyzed",
       "foundry": "Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF",
       "gaps": [
@@ -2686,89 +2570,6 @@
             "path": "system.attributes.flanking.canFlank",
             "value": false
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.restrained.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.restrained.note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.restrained.note"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "condition:sickened",
-      "foundry": "Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "consumable",
-            "key": "ItemAlteration",
-            "label": "PF2E.condition.sickened.name",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": [
-                  "item:tag:alchemical-food",
-                  "item:trait:elixir",
-                  "item:trait:ingested",
-                  "item:trait:potion",
-                  "item:trait:serum"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.sickened.note"
-              }
-            ]
-          }
         }
       ]
     },
@@ -2778,21 +2579,6 @@
       "slug": "condition:stupefied",
       "foundry": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.condition.stupefied.note"
-              }
-            ]
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -3672,62 +3458,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "effect:effect-manacles",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.OJg3cA6viR3sA3jB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["manacles:wrists", "item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Equipment.Manacles.WristsNote"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["manacles:wrists", "item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Equipment.Manacles.WristsNote"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["manacles:wrists", "item:trait:manipulate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Equipment.Manacles.WristsNote"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "effect:effect-monster-hunter",
       "foundry": "Compendium.pf2e.feat-effects.Item.W2tWq0gdAcnoz2MO",
       "gaps": [
@@ -3964,42 +3694,6 @@
                     "not": "item:trait:subtle"
                   }
                 ],
-                "text": "PF2E.SpecificRule.RemainingAir.Speak"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.RemainingAir.Label",
-            "mode": "add",
-            "predicate": ["item:trait:auditory"],
-            "priority": 121,
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.RemainingAir.Speak"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.RemainingAir.Label",
-            "mode": "add",
-            "predicate": ["item:trait:auditory"],
-            "priority": 121,
-            "property": "description",
-            "value": [
-              {
                 "text": "PF2E.SpecificRule.RemainingAir.Speak"
               }
             ]
@@ -6656,35 +6350,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:animal-companion-ranger",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1JnERVwnPtX620f2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:hunt-prey",
-              {
-                "not": "feat:masterful-companion"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Ranger.AnimalCompanion.HuntPreyAddendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:armor-proficiency",
       "foundry": "Compendium.pf2e.feats-srd.Item.BStw1cANwx5baL6d",
       "gaps": [
@@ -6834,31 +6499,6 @@
               "label": "{item|name}",
               "rank": "match(when(gte(@actor.system.skills.occultism.rank, 4), 2),1)"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:bark-and-tendril",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2kAyZ3LB28BDhXKa",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:entangling-flora", "item:slug:oaken-resilience"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
           }
         }
       ]
@@ -7160,30 +6800,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:bond-conservation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vhHKUooXX3PYqGaU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["feature:arcane-bond", "spellshape:bond-conservation"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.BondConservation"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:bonded-animal",
       "foundry": "Compendium.pf2e.feats-srd.Item.pLjvgeqwHrYdg411",
       "gaps": [
@@ -7279,50 +6895,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:call-and-response",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JOq4Xe49A04YycRz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:call-and-response"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CallAndResponse"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:call-of-the-green-man",
-      "foundry": "Compendium.pf2e.feats-srd.Item.uDFgL6uCwJsaTHi3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:plant-form", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:callow-may",
       "foundry": "Compendium.pf2e.feats-srd.Item.IFvjnLMw3ht8f84U",
       "gaps": [
@@ -7391,35 +6963,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:cast-down",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lGCFVYjL9Lp5m9Ex",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:cast-down",
-              {
-                "or": ["item:slug:harm", "item:slug:heal"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CastDown"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:cauldron",
       "foundry": "Compendium.pf2e.feats-srd.Item.zUtdBd3IbM7UX0AD",
       "gaps": [
@@ -7437,31 +6980,6 @@
             "label": "PF2E.SpecificRule.Witch.Cauldron.CraftingEntry",
             "maxSlots": "ternary(eq(@actor.system.proficiencies.spellcasting.rank,4),3,ternary(eq(@actor.system.proficiencies.spellcasting.rank,3),2,1))",
             "slug": "cauldron"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:cautious-curiosity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZPK2Un5ChzeNc9Dx",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:disguise-magic", "item:slug:silence"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
           }
         }
       ]
@@ -7520,26 +7038,6 @@
             "predicate": ["item:slug:{item|flags.system.rulesSelections.spell}", "spellcasting:innate"],
             "property": "other-tags",
             "value": "ancestral-spell:nephilim"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:celestial-mercy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.V6iJ4v15Qc8awVCH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:cleanse-affliction", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:dwarf"
           }
         }
       ]
@@ -7614,108 +7112,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:conceal-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sIeuPW0j39fTZm08",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:conceal-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ConcealSpell"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:convincing-illusion",
       "foundry": "Compendium.pf2e.feats-srd.Item.bSXcyu7ExWq9qUzG",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-advance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sv3ywEHaab9oZ3Nj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:courageous-anthem", "spellshape:courageous-advance"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CourageousAdvance"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-assault",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Asb0UsQqeATsxqFJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:courageous-anthem", "spellshape:courageous-assault"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CourageousAssault"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-onslaught",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8C9qo5LL9J0UTNGc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:courageous-anthem", "spellshape:courageous-onslaught"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CourageousOnslaught"
-              }
-            ]
-          }
         }
       ]
     },
@@ -7744,35 +7146,6 @@
           "raw": {
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.feat}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:current-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ajesR7y0jWzqjAgc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:current-spell",
-              {
-                "or": ["item:trait:air", "item:trait:water"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.CurrentSpell"
-              }
-            ]
           }
         }
       ]
@@ -7840,54 +7213,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:defensive-coordination",
-      "foundry": "Compendium.pf2e.feats-srd.Item.515N9nl9ChZwLWKR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:rallying-anthem", "spellshape:courageous-advance"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.DefensiveCoordination"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:defensive-recovery",
-      "foundry": "Compendium.pf2e.feats-srd.Item.d1ktdX1Fk37dG5ms",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:defensive-recovery"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.DefensiveRecovery"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:defy-death",
       "foundry": "Compendium.pf2e.feats-srd.Item.OXhrwQgnZdOi81Yi",
       "gaps": [
@@ -7910,62 +7235,6 @@
             "path": "system.attributes.dying.recoveryDC",
             "predicate": ["feat:toughness"],
             "value": 8
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:deitys-protection",
-      "foundry": "Compendium.pf2e.feats-srd.Item.DUb1VWSbTjdsbAkQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:focus", "item:trait:cleric"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Cleric.DeitysProtection.Description"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Deity's Protection]"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:directed-channel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.iojlXjVdbzi1fZGt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:heal", "item:slug:harm"]
-              },
-              "item:cast:actions:3"
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Cleric.DirectedChannel.ItemAlterationNote"
-              }
-            ]
           }
         }
       ]
@@ -7996,55 +7265,6 @@
             "mode": "add",
             "path": "flags.system.fighterDedicationCount",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:divine-declaration",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KL3Pk10ReItAHTw9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:divine-decree", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:divine-infusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JcXzKwrdMkNszrJQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:divine-infusion",
-              {
-                "or": ["item:slug:harm", "item:slug:heal"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.DivineInfusion"
-              }
-            ]
           }
         }
       ]
@@ -8091,35 +7311,6 @@
             "mode": "upgrade",
             "path": "system.crafting.entries.cauldron.batchSize",
             "value": 2
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:double-prey",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pbD4lfAPkK1NNag0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:hunt-prey",
-              {
-                "not": "feat:triple-threat"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Ranger.DoublePrey.HuntPreyAddendum"
-              }
-            ]
           }
         }
       ]
@@ -8315,64 +7506,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:ebb-and-flow",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xSJaOcdhqDF1CBs3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:ebb-and-flow",
-              {
-                "or": ["item:slug:harm", "item:slug:heal"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.EbbAndFlow"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:echoing-channel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.T4Xm8vYtnGMOM0Cw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:echoing-channel",
-              {
-                "or": ["item:slug:harm", "item:slug:heal"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.EchoingChannel"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:elemental-shape",
       "foundry": "Compendium.pf2e.feats-srd.Item.F0MYBfiyOD8YHq5t",
       "gaps": [
@@ -8409,46 +7542,6 @@
               "label": "PF2E.SpecificLore.Elf",
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:energy-ablation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.iS4Vc2zv7vgL5mnX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:energy-ablation",
-              {
-                "or": [
-                  "item:trait:acid",
-                  "item:trait:cold",
-                  "item:trait:electricity",
-                  "item:trait:force",
-                  "item:trait:sonic",
-                  "item:trait:vitality",
-                  "item:trait:void"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.EnergyAblation"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Energy Ablation]"
-              }
-            ]
           }
         }
       ]
@@ -8605,53 +7698,12 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:summon", "spellshape:explosive-arrival"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ExplosiveArrival"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
             "mode": "override",
             "path": "flags.system.spellshape.explosiveArrivalDamage",
             "value": "{item|flags.system.rulesSelections.arrivalDamage}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:extraplanar-supplication",
-      "foundry": "Compendium.pf2e.feats-srd.Item.n3CbbtK4fgBznIMf",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:bless", "item:slug:bane"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
           }
         }
       ]
@@ -8951,121 +8003,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:first-world-adept",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WUVNZoIZvr9XFv2x",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:invisibility", "item:slug:revealing-light"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:gnome"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:flourish-and-ruin",
-      "foundry": "Compendium.pf2e.feats-srd.Item.U9nJy5suyYDE0b20",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:slug:field-of-life", "item:slug:tangling-creepers"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:folksy-patter",
       "foundry": "Compendium.pf2e.feats-srd.Item.0YXRPqCaOQ3G73hh",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:forcible-energy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UJafwv306v75Syy7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:forcible-energy",
-              {
-                "or": [
-                  "item:damage:acid",
-                  "item:damage:cold",
-                  "item:damage:electricity",
-                  "item:damage:fire",
-                  "item:damage:sonic"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ForcibleEnergy"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:form-control",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RsluSLtSWq1vN8Hc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:form-control", "item:slug:untamed-form"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.FormControl"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9093,27 +8036,6 @@
       "slug": "feat:garland-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.qUoAthRX9cNVHT9s",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:garland-spell",
-              {
-                "or": ["item:trait:fungus", "item:trait:plant"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.GarlandSpell"
-              }
-            ]
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -9239,30 +8161,6 @@
           "raw": {
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.lesson}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:guiding-luck",
-      "foundry": "Compendium.pf2e.feats-srd.Item.k0sXAn4PPq5nW9al",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:halfling-luck"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Halfling.GuidingLuck"
-              }
-            ]
           }
         }
       ]
@@ -9430,30 +8328,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:harmonize",
-      "foundry": "Compendium.pf2e.feats-srd.Item.21YWBdoXGmj60vdI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:harmonize"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.Harmonize"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:healing-hands",
       "foundry": "Compendium.pf2e.feats-srd.Item.zYhcEX4JnrZ08HfV",
       "gaps": [
@@ -9467,36 +8341,6 @@
             },
             "predicate": ["item:slug:heal"],
             "selector": ["spell-damage", "spell-healing"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:healing-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.85V3vdew0gykEtmu",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:healing-transformation",
-              "item:trait:polymorph",
-              {
-                "not": "item:trait:cantrip"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.HealingTransformation"
-              }
-            ]
           }
         }
       ]
@@ -9535,25 +8379,6 @@
       "slug": "feat:heroic-recovery",
       "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:heroic-recovery", "item:slug:heal"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.HeroicRecovery"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Heroic Recovery]"
-              }
-            ]
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
@@ -9616,30 +8441,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:in-tune",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6FCWkhOo9NqfLKqV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:in-tune"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.InTune"
-              }
-            ]
-          }
         }
       ]
     },
@@ -9852,39 +8653,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:ley-line-conduit",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BQkk7qSSRTFc5jNG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:ley-line-conduit",
-              "item:duration:0",
-              {
-                "lte": ["item:rank", 5]
-              },
-              {
-                "not": "cantrip"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.LeyLineConduit"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:lightning-swap",
       "foundry": "Compendium.pf2e.feats-srd.Item.657SMUB2N9VZOgYp",
       "gaps": [
@@ -10036,35 +8804,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:martyr",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fFfRsvDavUsTBDF2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:martyr",
-              {
-                "or": ["item:slug:harm", "item:slug:heal"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.Martyr"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:master-bard-spellcasting",
       "foundry": "Compendium.pf2e.feats-srd.Item.eJNzP21lFPV3zWkm",
       "gaps": [
@@ -10104,22 +8843,6 @@
       "slug": "feat:master-monster-hunter",
       "foundry": "Compendium.pf2e.feats-srd.Item.5csEOLLbYUWJDJoS",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:monster-hunter"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
@@ -10177,49 +8900,9 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:masterful-companion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.AwxJcaIrutqMcUC8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hunt-prey"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Ranger.MasterfulCompanion.HuntPreyAddendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:melodious-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.kh4bTBgi3C9CjwHK",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:melodious-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.MelodiousSpell"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -10243,30 +8926,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] Pathfinder Advanced Player's Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:monster-warden",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2yq3l8e2Vzz34yRV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:monster-hunter"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -10454,35 +9113,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:nonlethal-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6QOcQ8ooP1vjQACX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:nonlethal-spell",
-              {
-                "nor": ["item:trait:death", "item:trait:void"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.NonLethal"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:oddity-identification",
       "foundry": "Compendium.pf2e.feats-srd.Item.hDGosy2ZTwnyctEP",
       "gaps": [
@@ -10510,41 +9140,6 @@
               "label": "{item|name}",
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:overwhelming-energy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tXNfWDa6P7bCKrCt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:overwhelming-energy",
-              {
-                "or": [
-                  "item:trait:acid",
-                  "item:trait:cold",
-                  "item:trait:electricity",
-                  "item:trait:fire",
-                  "item:trait:sonic"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.OverwhelmingEnergy"
-              }
-            ]
           }
         }
       ]
@@ -10750,83 +9345,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:pristine-weapon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nWxNV9pFeBHV671W",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:verdant-weapon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Druid.PristineWeapon.DescriptionAlteration"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:quick-recognition",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2rSyTfPgAmNAo01r",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:recognize-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:quickened-casting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.z2ptq23nNBOeEI7H",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:quickened-casting",
-              {
-                "or": ["item:cast:actions:1", "item:cast:actions:2", "item:cast:actions:3"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.QuickenedCasting"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:ranger-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.R00qiDE5pBctgtyU",
       "gaps": [
@@ -10917,30 +9435,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:reach-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BWomK7EVY0WXxWgh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:reach-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ReachSpell"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:reactive-striker",
       "foundry": "Compendium.pf2e.feats-srd.Item.OqU6QXkMrZqToEEi",
       "gaps": [
@@ -10985,50 +9479,6 @@
             "selector": "reflex",
             "type": "circumstance",
             "value": "@actor.system.attributes.shield.ac"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:regrowth",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ffjoPXtAoIR2Drwe",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:regenerate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:leshy"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:remediate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.H5uZqYVClk3s62ce",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:courageous-anthem", "spellshape:remediate"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.Remediate"
-              }
-            ]
           }
         }
       ]
@@ -11195,36 +9645,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:scintillating-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.DSmYJvCHMvZCP0aD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:scintillating-spell",
-              "item:duration:0",
-              {
-                "not": "item:trait:darkness"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ScintillatingSpell"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:scion-of-many-planes",
       "foundry": "Compendium.pf2e.feats-srd.Item.oM5TORDkpchJF0R2",
       "gaps": [
@@ -11257,22 +9677,6 @@
       "slug": "feat:secondary-detonation-array",
       "foundry": "Compendium.pf2e.feats-srd.Item.cFQKqLf6InMDzADv",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:secondary-detonation-array"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SecondaryDetonationArray"
-              }
-            ]
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -11337,35 +9741,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:selective-energy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yyt2I2lGbRndXjbc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "area-effect",
-              {
-                "or": ["item:slug:heal", "item:slug:harm"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Cleric.SelectiveEnergy.ItemAlterationNote"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:shared-clarity",
       "foundry": "Compendium.pf2e.feats-srd.Item.ybrx1nsg5J0L8d3j",
       "gaps": [
@@ -11378,59 +9753,6 @@
             "selector": "saving-throw",
             "text": "{item|description}",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:shared-prey",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Aqhsx5duEpBgaPB0",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:hunt-prey",
-              {
-                "not": "feat:triple-threat"
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Ranger.SharedPrey.HuntPreyAddendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:shield-of-faith",
-      "foundry": "Compendium.pf2e.feats-srd.Item.w3qyriA1YnzXaas3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:focus", "item:trait:cleric"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
           }
         }
       ]
@@ -11571,26 +9893,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:slip-sideways",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rCajlx2KjGxzabAJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:translocate", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:sly-disarm",
       "foundry": "Compendium.pf2e.feats-srd.Item.C9QVzHuUznMfFQ7C",
       "gaps": [
@@ -11656,42 +9958,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:snowdrift-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ds9dNclMMiDBKRtm",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:snowdrift-spell",
-              {
-                "or": [
-                  {
-                    "or": ["item:trait:air", "item:trait:water", "item:trait:cold"]
-                  },
-                  {
-                    "not": "item:trait:fire"
-                  }
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SnowdriftSpell"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:soaring-shape",
       "foundry": "Compendium.pf2e.feats-srd.Item.wNHUryoRzlfDCFAd",
       "gaps": [
@@ -11745,22 +10011,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.TyWFsX9DliAdAVs8",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:sow-spell", "spellshape:courageous-advance"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SowSpell"
-              }
-            ]
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
         }
@@ -11796,30 +10046,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:split-hex",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KpF7RenGBXIMMGPX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:hex", "spellshape:split-hex"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SplitHex"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:stay-down",
       "foundry": "Compendium.pf2e.feats-srd.Item.2KBKXkRthBXpw48X",
       "gaps": [
@@ -11832,97 +10058,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:stonegate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UquGIEFKhutgJsEz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:magic-passage", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:dwarf"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:stonewalker",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KTLdk65OOAVixqtY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:one-with-stone", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:dwarf"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:streetwise",
       "foundry": "Compendium.pf2e.feats-srd.Item.X2jGFfLU5qI5XVot",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:summon-nephilim-kin",
-      "foundry": "Compendium.pf2e.feats-srd.Item.L231BR4815B6hwKT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:summon-monitor", "item:summon-celestial", "item:summon-fiend"]
-              },
-              "spellcasting:innate"
-            ],
-            "property": "other-tags",
-            "value": "ancestral-spell:nephilim"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:supernatural-charm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Rr7GdUjXhGhV04Pe",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:charm", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:aiuvarin"
-          }
         }
       ]
     },
@@ -11996,35 +10137,6 @@
             "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
             "option": "target:condition:off-guard",
             "toggleable": "totm"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:thunderclap-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vYfRgneZnHYBzUy5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "spellshape:thunderclap-spell",
-              {
-                "or": ["item:damage:type:electricity", "item:trait:electricity", "item:duration:0"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ThunderclapSpell"
-              }
-            ]
           }
         }
       ]
@@ -12122,30 +10234,6 @@
             "selector": "ranged-attack-roll",
             "slug": "double-shot",
             "value": -4
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:triple-threat",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EHorYedQ8r05qAtk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:hunt-prey"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Ranger.TripleThreat.HuntPreyAddendum"
-              }
-            ]
           }
         }
       ]
@@ -12272,26 +10360,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:unhampered-passage",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RFXzsfEgz7WbDCQO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:unfettered-movement", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:halfling"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:untamed-form",
       "foundry": "Compendium.pf2e.feats-srd.Item.VaIHQzOE5ibmbtqU",
       "gaps": [
@@ -12392,58 +10460,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:unusual-composition",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tonJdHGheKZ16tMI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:unusual-composition"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.UnusualComposition"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:uplifting-winds",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZaEK0IGhxqd1yH6Q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": ["item:trait:air", "item:trait:electricity"]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:verdant-weapon",
       "foundry": "Compendium.pf2e.feats-srd.Item.qPFWEyihvbWsCcUv",
       "gaps": [
@@ -12524,22 +10540,6 @@
             "property": "other-tags",
             "value": "verdant-weapon"
           }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "weapon",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:verdant-weapon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Druid.VerdantWeapon.DescriptionAlteration"
-              }
-            ]
-          }
         }
       ]
     },
@@ -12558,66 +10558,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:vigorous-anthem",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4SKech3n0F38HrR5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:courageous-anthem", "spellshape:vigorous-anthem"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.VigorousAnthem"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:virtuosic-performer",
       "foundry": "Compendium.pf2e.feats-srd.Item.lFwfUvH2708rl6i3",
       "gaps": [
         {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:void-siphon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SxxL4YROFOqvOo9n",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "damaging-effect",
-              "item:slug:harm",
-              {
-                "gte": ["item:cast:actions", 1]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Cleric.VoidSiphon.Note"
-              }
-            ]
-          }
         }
       ]
     },
@@ -12672,73 +10618,6 @@
                 "text": "{item|description}"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:widen-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FoWO4RnHRwfEIC7Q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:duration:0",
-              {
-                "or": [
-                  {
-                    "and": [
-                      "item:area:type:burst",
-                      {
-                        "gte": ["item:area:size", 10]
-                      }
-                    ]
-                  },
-                  {
-                    "and": [
-                      {
-                        "or": ["item:area:type:cone", "item:area:type:line"]
-                      },
-                      {
-                        "lte": ["item:area:size", 15]
-                      }
-                    ]
-                  }
-                ]
-              },
-              "spellshape:widen-spell"
-            ],
-            "property": "area-size",
-            "value": 5
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:duration:0",
-              {
-                "or": ["item:area:type:line", "item:area:type:cone"]
-              },
-              {
-                "gt": ["item:area:size", 15]
-              },
-              "spellshape:widen-spell"
-            ],
-            "priority": 119,
-            "property": "area-size",
-            "value": 10
           }
         }
       ]
@@ -12989,36 +10868,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "heritage:irongut-goblin",
-      "foundry": "Compendium.pf2e.heritages.Item.gyoN45SVfRZwHMkk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "consumable",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "self:condition:sickened",
-              {
-                "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
-              }
-            ],
-            "priority": 121,
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Conditions.Sickened.AllowEatOrDrink"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "heritage:nomadic-halfling",
       "foundry": "Compendium.pf2e.heritages.Item.idGDjqi1q3Ft8bAZ",
       "gaps": [
@@ -13060,26 +10909,6 @@
             "mode": "override",
             "path": "system.attributes.ancestryhp",
             "value": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "heritage:seer-elf",
-      "foundry": "Compendium.pf2e.heritages.Item.jEtVesbqYcWGbBYk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:detect-magic", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:elf"
           }
         }
       ]

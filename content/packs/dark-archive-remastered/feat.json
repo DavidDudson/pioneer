@@ -1389,6 +1389,33 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:untamed-form"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to cast Untamed Form, you can change the damage type of a single unarmed attack granted by the "
+              },
+              {
+                "type": "text",
+                "text": "untamed form",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " form to one of the following: acid, bludgeoning, cold, electricity, fire, poison, piercing, or slashing. The chosen attack gains the appropriate trait."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:bizarre-transformation"]
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,
@@ -3402,6 +3429,24 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you take is to Cast a Spell, attempt a Nature check against all observers' Perception DCs. If you succeed at your check against an observer's Perception DC, that observer doesn't notice that you're Casting a Spell, even though verbal, somatic, and material components are usually noticeable, and spells normally have sensory manifestations that would make spellcasting obvious to those nearby. All of these are instead hidden in the natural sights and sounds of the environment. This ability hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see you transform into a giant bear."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:cryptic-spell"]
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,
@@ -4051,6 +4096,37 @@
         "key": "RollOption",
         "option": "option:imposes-controlled",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When you Cast a Spell that imposes the controlled condition or otherwise forces the target to take certain actions (such as Command), you can choose one target that critically failed its save. When that target finishes fulfilling any commands issued by your spell, or when the spell is dispelled or counteracted, the target takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(@item.level)d6",
+                    "damageType": "mental"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:imposes-controlled"]
       }
     ],
     "externalIds": {
@@ -8130,7 +8206,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one creature hit by the spell (if the spell has a spell attack roll) or that fails its save against the spell (if the spell requires a save). A psychic beacon emits from the creature's location, making it easier to notice the creature as the mind and attention of onlookers is subtly drawn to it. For 1 minute, if the target would be Invisible, it's instead merely Concealed, and if it would be concealed, it's no longer concealed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:homing-beacon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.MU9qS0QuBdcyLkza"
     },
@@ -8479,7 +8574,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You or one target of the spell gains resistance to physical damage equal to 2 + the spell's rank until the start of your next turn."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Inertial Barrier"
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:inertial-barrier"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Nm4yeoJVXRy0Wyth"
     },
@@ -8929,6 +9052,29 @@
       }
     ],
     "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          {
+            "lte": ["item:cast:actions", 2]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that takes 1 or 2 actions to cast, the spell's effects occur 1 round later, at the beginning of your next turn, rather than immediately. Targets and choices about the spell must be determined when the spell is cast, and requirements, such as line of sight and line of effect, must be valid both when the spell is cast and when its effects occur. Consequences for the action of Casting the Spell itself, such as an Attack of Opportunity reaction or ending a foe's Fascinated condition by taking a hostile action, aren't delayed."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:into-the-future"]
+      },
       {
         "key": "RollOption",
         "option": "option:spellshape",
@@ -9689,7 +9835,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You or one ally within 30 feet gains a +2 status bonus to Will saves against emotion effects for 1 minute. You can also have the amped psi cantrip attempt to counteract one effect imposing the frightened condition on yourself or the chosen ally, or an effect imposing the stupefied condition that has a duration of 1 hour or less. If you successfully counteract the effect, you remove only the frightened and stupefied conditions, not any other part of the effect."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Mental Balm"
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:mental-balm"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.pEFcWRYiWLSjxvkW"
     },
@@ -12517,7 +12691,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:mental"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After you Cast a Spell with the mental trait, until the start of your next turn, you gain a +1 circumstance bonus to Deception, Diplomacy, and Intimidation checks, and to Perception checks to sense-motive."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Psychic Rapport"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9oKtrUzXixj58hOg"
     },
@@ -12750,6 +12951,14 @@
         "mode": "add",
         "value": "ancestral-spell",
         "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:duplicate-foe"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reflection",
+        "predicate": ["spellcasting:innate"]
       }
     ],
     "externalIds": {
@@ -12888,7 +13097,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one target of the spell or one creature in its area. If that enemy fails its save or the spell hits it, you become undetected by that creature, disappearing from its senses for 1 minute or until you use a hostile action. This is similar to being Invisible, but effects like see the unseen don't reveal you—you're affecting the target's mind, not its vision. _Truesight_ can still see through this illusion if the counteract check succeeds."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:remove-presence"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.c1QTcMtI9957gQoB"
     },
@@ -12940,6 +13168,14 @@
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
+        "predicate": ["spellcasting:innate"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "property": "other-tags",
+        "mode": "add",
+        "value": "ancestral-spell:reflection",
         "predicate": ["spellcasting:innate"]
       }
     ],
@@ -14675,7 +14911,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:action", "item:slug:binding-vow"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "{item|description}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.NADqgn78Rvl7TUG8"
     },
@@ -15254,6 +15508,33 @@
         "key": "RollOption",
         "option": "option:strain-mind",
         "toggleable": true
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You add an amp that costs 1 Focus Point to the spell. Instead of paying the normal Focus Point cost, you lose Hit Points equal to four times the spell rank of the amped psi cantrip as you bleed from your nose or suffer some other visible sign of strain."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Strain Mind"
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:strain-mind", "option:amp-spell"]
       }
     ],
     "externalIds": {
@@ -15917,7 +16198,48 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one target of the spell. Psychic phenomena turn themselves on the target—typically, objects fling themselves at the creature. At the beginning of each of the target's turns, it takes "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "(@item.level)d4",
+                    "damageType": "bludgeoning"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage, with a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:reflex",
+                "basic": true
+              },
+              {
+                "type": "text",
+                "text": " save. The target remains marked by psychic ire for 3 rounds. The effect persists even if you fall Unconscious or leave the area."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:target-of-psychic-ire", "option:amp-spell"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.wwvz79Hwp9qx96lL"
     },
@@ -16363,7 +16685,34 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Whenever you summon a creature, you can choose to instead create a psychic construct of that creature. This grants it resistance to physical damage equal to half its level, weakness 5 to force and mental damage, and the ability to pass through enemies' spaces without needing to Tumble Through (though it can't end its turn in an occupied space)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Thoughtform Summoning"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.pqVG9mRKcXg5Rsjc"
     },
@@ -17502,6 +17851,35 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:duration:0",
+          {
+            "lte": ["item:rank", 5]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell of 5th level or lower that has no duration, you don't expend the prepared spell as you cast it."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          "option:spellshape:unlimited-potential",
+          {
+            "not": "option:cantrip"
+          }
+        ]
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,
@@ -18582,7 +18960,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose a square within 30 feet to which you have line of effect and line of sight. Determine your spell's line of effect and line of sight from there, as well as whether creatures have cover against the spell. The spell can exceed its normal range as measured from you, as long as it's within its normal range from the square you chose."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:warp-space"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.eJPu2Sj7XYCM0h0R"
     },
@@ -18833,6 +19230,24 @@
     ],
     "rules": [
       {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:summon"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If your next action is to Cast a Spell that summons a creature, that creature is another version of you. This creature remains the type of creature you summoned and has largely the same abilities (plus the following adjustments), but it clearly resembles you, likely sharing some distinguishing features, such as mannerisms, speech patterns, tattoos, or clothing. The summoned creature gains a +1 status bonus to any skill check in which you're trained, a +2 status bonus if you're an expert, a +3 status bonus if you're a master, or a +4 status bonus if you're legendary. The creature also takes a –2 penalty to all skills in which you're untrained."
+              }
+            ]
+          }
+        ],
+        "predicate": ["option:spellshape:what-could-have-been"]
+      },
+      {
         "key": "RollOption",
         "option": "option:spellshape",
         "toggleable": true,
@@ -18924,7 +19339,26 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose one enemy who is a target of the spell. If that enemy fails its save or the spell hits it, you whisper in the creature's mind, forcing it to Stride up to half its Speed in a direction of your choosing; as this is forced movement, you can't force the creature to move into hazardous terrain, off a ledge, or the like. After it moves, the creature becomes temporarily immune to this amp for 24 hours."
+              }
+            ]
+          }
+        ],
+        "predicate": ["alternate-amp:whispering-steps"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nwcsv54Vs4YBGFs9"
     },

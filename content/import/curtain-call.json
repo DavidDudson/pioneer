@@ -7,58 +7,9 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "action:nemesis-additional-damage",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.2kgvmo7z0nRQVNGy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.AdditionalDamage.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
-      "slug": "action:nemesis-enhanced-sense",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hrX8wChrtscSGkkN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.EnhancedSense.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "action:nemesis-explosive-blast",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.v8DDA7RFIt7ayv3z",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.ExplosiveBlast.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -76,58 +27,9 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "action:nemesis-fast-healing",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.95GtEVW0qI1h9oPq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.FastHealing.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
-      "slug": "action:nemesis-ghostly-flicker",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.glb03wxLyMzzeH13",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.GhostlyFlicker.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "action:nemesis-immunity",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.dYDrrBn5sNgoo4Au",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.Immunity.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "Immunity",
@@ -141,39 +43,9 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "action:nemesis-ravage-mind",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.N6OADmxP3Y1qUZKv",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.RavageMind.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "action:nemesis-resilient",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.nq282ijl9aKm2JST",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.Nemesis.Resilient.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "AdjustDegreeOfSuccess",
@@ -190,101 +62,9 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "action:pitch-perfect-projection",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.ri6ZVR7nhFOvZfVa",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:auditory", "spellshape:pitch-perfect-projection"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.PitchPerfectProjection"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
-      "slug": "action:risen-nemesis-euphoric-cackle",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.d5gy2aWgkM95fTN4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RisenNemesis.EuphoricCackle.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
-      "slug": "action:risen-nemesis-fixated-obsession",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sLhidNrdrlnBpIcH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RisenNemesis.FixatedObsession.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
-      "slug": "action:risen-nemesis-indignant-curse",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.JrDcRygSLTr6IekW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RisenNemesis.IndignantCurse.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "action:risen-nemesis-pained-retribution",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.w4RUMCiHixgqJiy7",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RisenNemesis.PainedRetribution.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][dc]"

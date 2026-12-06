@@ -27,17 +27,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rraWyBNnO9PepelJ",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.AdamantineDragon.CrateringSmash.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         },
@@ -54,17 +43,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9rwssyPzNfxuqX5d",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.AdamantineDragon.MagneticRoar.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
@@ -76,17 +54,6 @@
       "slug": "action:adamantine-dragon-petrifying-blow",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hNwFT7H3Zd2eHsi4",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.AdamantineDragon.PetrifyingBlow.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -100,38 +67,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.atbn1J9kkvGuH9U7",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.AdamantineDragon.RepellingBlast.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:adamantine-dragon-scything-wings",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8UbjOjhhGGrTAWMq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.AdamantineDragon.ScythingWings.Name"
-          }
         }
       ]
     },
@@ -157,77 +94,9 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:cinder-dragon-cloud-of-ashes",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.D54bMK3tv4232W0X",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CinderDragon.CloudOfAshes.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:cinder-dragon-inextinguishable-aura",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qI1dHuib2vuitFMJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CinderDragon.InextinguishableAura.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:cinder-dragon-inflame-emotions",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SBnCmBgRgdh0nBRM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CinderDragon.InflameEmotions.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:conspirator-dragon-apex-paranoids",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OrWZVlCohFRGzWsB",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ConspiratorDragon.ApexParanoids.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -253,77 +122,9 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:conspirator-dragon-mental-feedback",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Y9tkwsBQKbXTFxjT",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ConspiratorDragon.MentalFeedback.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:conspirator-dragon-obscure-revelations",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.k9R1zUe2GCWci5Gd",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ConspiratorDragon.ObscureRevelations.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:conspirator-dragon-occult-whisperers",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.WG1csSWO85nU7mce",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ConspiratorDragon.OccultWhisperers.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:coral-dragon-grasping-waves",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rviye8dQX9vCsVm8",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CoralDragon.GraspingWaves.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[against]"
@@ -337,17 +138,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.VmiXrvmqg7JdKopn",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CoralDragon.Palytoxin.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
@@ -359,17 +149,6 @@
       "slug": "action:coral-dragon-primal-tide",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.VpXDP2fGKgYSU9uJ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.CoralDragon.PrimalTide.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -383,96 +162,9 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:despair-dragon-cursed-memories",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.DvBztBzWQQco4nWs",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DespairDragon.CursedMemories.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:despair-dragon-lights-out",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.SctZqyzjpNLVas9Z",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DespairDragon.LightsOut.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:despair-dragon-manifest-fear",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.zup3V3RgZJ1sy9Vy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DespairDragon.ManifestFear.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:diabolic-dragon-diabolic-disguise",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.VL0wMhHgm7NJKDHZ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DiabolicDragon.DiabolicDisguise.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:diabolic-dragon-infernal-rift",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.6F56Okhz5aRzUmZV",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DiabolicDragon.InfernalRift.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -480,25 +172,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:diabolic-dragon-intercept-summons",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.RLqgyWn86ZyB9CBL",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.DiabolicDragon.InterceptSummons.Name"
-          }
         }
       ]
     },
@@ -524,77 +197,9 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:empyreal-dragon-restorative-halo",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ZdlH2u3E1EAHchVP",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.EmpyrealDragon.RestorativeHalo.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:empyreal-dragon-sacrificial-shield",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9Gt3bYla9VqLrOPB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.EmpyrealDragon.SacrificialShield.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:empyreal-dragon-wreath-of-holy-light",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.MUQT8abHdjAP1OeQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.EmpyrealDragon.WreathOfHolyLight.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:fortune-dragon-chimeric-nature",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3olcA5ZNYWKBYkRA",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FortuneDragon.ChimericNature.Name"
-          }
-        },
         {
           "type": "rule",
           "key": "DamageAlteration",
@@ -628,57 +233,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.bAYATJsZVkQw636K",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FortuneDragon.HiddenWealth.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:fortune-dragon-shield-of-fortune",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9LwWHRazIImJYvD3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.FortuneDragon.ShieldOfFortune.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:horned-dragon-apex-dominance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.STynsk9Ro0kAQTxr",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.HornedDragon.ApexDominance.Name"
-          }
         }
       ]
     },
@@ -689,57 +245,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.FRIgZwQtHqp1rEo3",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.HornedDragon.HornProjectile.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:horned-dragon-invigorating-spores",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.KINhG5lnnok03UKZ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.HornedDragon.InvigoratingSpores.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:mirage-dragon-afterimage",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.8FJ0GmjLaxAT3H25",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MirageDragon.Afterimage.Name"
-          }
         }
       ]
     },
@@ -749,17 +256,6 @@
       "slug": "action:mirage-dragon-phantasmal-terror",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.edpWHUorHAO5Z7SF",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MirageDragon.PhantasmalTerror.Name"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -773,38 +269,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.4JD49GKrvl2aR6j7",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.MirageDragon.ReshapeTerrain.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:omen-dragon-forewarned-and-forearmed",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Z7BKGKMsvkZBg9XN",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.OmenDragon.ForewarnedAndForearmed.Name"
-          }
         }
       ]
     },
@@ -815,93 +281,8 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ACtEZDv5sogaOgcG",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.OmenDragon.LinkFates.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:phase-dragon-afterimage-jumps",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OgtpOXZuyzuSyZ1j",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.PhaseDragon.AfterimageJumps.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:phase-dragon-dematerialize",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hjToSb8qs12q0K3M",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.PhaseDragon.Dematerialize.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:phase-dragon-second-glance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.HqT1fM4S5kmCLrBU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.PhaseDragon.SecondGlance.Name"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "label": "PF2E.NPCAbility.PhaseDragon.SecondGlance.Label",
-            "mode": "add",
-            "predicate": ["item:trait:teleportation", "spellshape:second-glance"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -911,17 +292,6 @@
       "slug": "action:requiem-dragon-die-together",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.695gtfH7p2H0G6Ch",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RequiemDragon.DieTogether.Name"
-          }
-        },
         {
           "type": "field",
           "reason": "unmapped-field",
@@ -945,61 +315,12 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.6vq8c3BM9Haf5dcH",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RequiemDragon.SoulRoar.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:resurrection-dragon-deathless-servant",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9dCKA0ld81TuubR5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ResurrectionDragon.DeathlessServant.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:resurrection-dragon-harmful-claw",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.F1MbFmS07oKnJdIw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ResurrectionDragon.HarmfulClaw.Name"
-          }
         }
       ]
     },
@@ -1010,118 +331,12 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.V3xivGSkm73pdnu1",
       "gaps": [
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.ResurrectionDragon.ShredSouls.Name"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:rune-dragon-catalyzing-rune",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.NoWUUKD9HK7Tu945",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RuneDragon.CatalyzingRune.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:rune-dragon-runic-jail",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.MKeRtn8lAPs098qk",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.RuneDragon.RunicJail.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:whisper-dragon-change-shape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.N2RrmpcKHBpqZ3ud",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.WhisperDragon.ChangeShape.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:whisper-dragon-draft-contract",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Tro2ZR9B7SgFbZps",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.WhisperDragon.DraftContract.Name"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "action:whisper-dragon-share-sight",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.2LRP9Pm34qOvlo0V",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.NPCAbility.WhisperDragon.ShareSight.Name"
-          }
         }
       ]
     },
@@ -10917,35 +10132,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "effect:effect-dragon-eye",
-      "foundry": "Compendium.pf2e.equipment-effects.Item.K3nzzDkz8dNwAd1a",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              "item:slug:breathe-fire",
-              {
-                "gte": ["item:rank", 3]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Equipment.DragonEye.Addendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "effect:effect-eldritch-interference-critical-failure",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.iG3d3Bma7knjUWjw",
       "gaps": [
@@ -11377,26 +10563,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "feat:ascendant-blood",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TafPYNuDBD2GEAxQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:interplanar-teleport", "spellcasting:innate"],
-            "property": "other-tags",
-            "value": "ancestral-spell:dragonblood"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "feat:ascended-dragonet-heritage",
       "foundry": "Compendium.pf2e.feats-srd.Item.glu6XiN7A3C5jMA9",
       "gaps": [
@@ -11497,22 +10663,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:kobold-breath", "breath-unleashed"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageAlteration",
           "raw": {
             "key": "DamageAlteration",
@@ -11534,30 +10684,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "feat:debilitating-breath",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6VvvcS067uytDv76",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:breath-of-the-dragon-dragonblood"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -11616,30 +10742,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "feat:draconic-paragon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PF8qHT4zd0loLQeJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:kobold-breath"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Kobold.DraconicParagon.KoboldBreath.Addendum"
-              }
-            ]
-          }
         }
       ]
     },

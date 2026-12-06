@@ -1139,42 +1139,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Geomancer.Dedication.Label",
-            "mode": "add",
-            "predicate": [
-              "item:trait:vitality",
-              {
-                "or": [
-                  {
-                    "and": [
-                      "terrain:gravelands",
-                      {
-                        "not": "attunement-shift"
-                      }
-                    ]
-                  },
-                  "terrain-attunement:gravelands",
-                  "attunement-shift:gravelands"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Geomancer.TerrainAttunement.Gravelands"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Effect: Terrain Attunement (Gravelands)]"
-              }
-            ]
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",

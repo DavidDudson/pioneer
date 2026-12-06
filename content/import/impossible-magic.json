@@ -99,17 +99,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemId": "{item|id}",
-            "key": "ItemAlteration",
-            "mode": "override",
-            "property": "name",
-            "value": "PF2E.SpecificRule.Summoner.Eidolon.Dragon.DragonBreath.Label"
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         }
@@ -251,36 +240,6 @@
             "mode": "add",
             "property": "traits",
             "value": "{actor|flags.system.eidolon.tradition}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "action:spellstrike",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.QDW9H8XLIjuW2fE4",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "gte": ["item:cast:actions", 1]
-              },
-              "item:trait:focus",
-              "item:trait:magus"
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Magus.Spellstrike.RechargeNote"
-              }
-            ]
           }
         }
       ]
@@ -616,30 +575,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "class-feature:instant-manifestation",
-      "foundry": "Compendium.pf2e.classfeatures.Item.H0iWhiyP0QqgmAKs",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:manifest-eidolon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "class-feature:laughing-shadow",
       "foundry": "Compendium.pf2e.classfeatures.Item.3gVDqDPSz4fB5T9G",
       "gaps": [
@@ -664,30 +599,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "class-feature:mastery-of-life-and-death",
-      "foundry": "Compendium.pf2e.classfeatures.Item.P6jOiGkQYSmalYNB",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["mastery-of-life-and-death"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -728,56 +639,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "class-feature:puppeteer",
-      "foundry": "Compendium.pf2e.classfeatures.Item.vt0idZAV9EDD1UN1",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Necromancer.FatalMethod.Puppeteer.ThrallProliferation.Label",
-            "mode": "add",
-            "predicate": ["item:slug:create-thrall"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Necromancer.FatalMethod.Puppeteer.ThrallProliferation.Addendum"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "class-feature:reaper",
-      "foundry": "Compendium.pf2e.classfeatures.Item.u9U4ySRgjX77gwsq",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "label": "PF2E.SpecificRule.Necromancer.FatalMethod.Reaper.ThrallTeamwork.Label",
-            "mode": "add",
-            "predicate": ["item:slug:create-thrall"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Necromancer.FatalMethod.Reaper.ThrallTeamwork.Addendum"
-              }
-            ]
-          }
         }
       ]
     },
@@ -908,34 +769,6 @@
         {
           "type": "markup",
           "markup": "section"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "class-feature:studious-spells",
-      "foundry": "Compendium.pf2e.classfeatures.Item.6HCI2iHyBZAr7a4P",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:tag:studious-spell"],
-            "priority": 130,
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Magus.StudiousSpells.Addendum"
-              },
-              {
-                "text": "@UUID[Compendium.pf2e.feat-effects.Item.Stance: Arcane Cascade]"
-              }
-            ]
-          }
         }
       ]
     },
@@ -2303,54 +2136,6 @@
             "selector": "{item|flags.system.rulesSelections.effectThirstyChaliceWeapon}-damage",
             "slug": "thirsty-chalice-bonus",
             "value": 4
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "effect:effect-tracing-trance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.dR7tU1vX5yZ9bC3q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:invocation"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Runesmith.TracingTrance.Note"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": [
-              {
-                "or": [
-                  "item:trait:invocation",
-                  "item:slug:dance-of-bloody-ink",
-                  "item:slug:song-of-glorious-invocation"
-                ]
-              }
-            ],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Runesmith.TracingTrance.Note"
-              }
-            ]
           }
         }
       ]
@@ -4523,38 +4308,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:ostentatious-arrival", "item:trait:summon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.OstentatiousArrivalSummonSpell"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "action",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:ostentatious-arrival", "item:manifest-eidolon"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.OstentatiousArrivalManifestEidolon"
-              }
-            ]
-          }
-        },
-        {
-          "type": "rule",
           "key": "ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -4572,80 +4325,12 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "feat:overburdening-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.dqzpn2ApipUI6cOl",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:overburdening-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.OverburdeningSpell"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:overwhelming-harm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.n0k48pnJWIl9kMem",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "upgrade",
-            "predicate": ["item:cast:actions:3", "item:slug:harm", "overwhelming-harm"],
-            "property": "area-size",
-            "value": 60
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "feat:phase-out",
       "foundry": "Compendium.pf2e.feats-srd.Item.axGS5bBJ9vl5AePc",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:power-hungry",
-      "foundry": "Compendium.pf2e.feats-srd.Item.J5HRgWdM6IfhQ0hY",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "feat",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:slug:reclaim-power"],
-            "property": "description",
-            "value": [
-              {
-                "text": "{item|description}"
-              }
-            ]
-          }
         }
       ]
     },
@@ -4792,30 +4477,6 @@
             "flag": "rangedCombatant",
             "key": "ChoiceSet",
             "prompt": "PF2E.SpecificRule.Prompt.DamageType"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:reach-of-the-dead",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Vc3TsH5y2vsCawLy",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:reach-of-the-dead"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.ReachOfTheDead"
-              }
-            ]
           }
         }
       ]
@@ -4993,30 +4654,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:skeletal-extension",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KMbCpuGO6dvdSaBD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["item:trait:focus", "item:trait:necromancer", "spellshape:skeletal-extension"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.SkeletalExtension"
-              }
-            ]
-          }
         }
       ]
     },
@@ -5335,30 +4972,6 @@
           "type": "text",
           "reason": "missing-key",
           "key": "PF2E.SpecificRule.Automaton.EnhanceableFeats.UndeadHunter"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:vampiric-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.YhTYFymFFVceP7ti",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ItemAlteration",
-          "raw": {
-            "itemType": "spell",
-            "key": "ItemAlteration",
-            "mode": "add",
-            "predicate": ["spellshape:reach-spell"],
-            "property": "description",
-            "value": [
-              {
-                "text": "PF2E.SpecificRule.Spellshape.VampiricSpell"
-              }
-            ]
-          }
         }
       ]
     },

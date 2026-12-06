@@ -4971,7 +4971,397 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:water"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain a swim Speed equal to your land Speed. If you're on a surface, temporary waves of water follow your movements, allowing you to use your swim Speed—if you have one—as your land Speed. This effect lasts 1 round."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Aquatic)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:aquatic",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:aquatic",
+              "attunement-shift:aquatic"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:cold"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Enemies must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude"
+              },
+              {
+                "type": "text",
+                "text": " save. They take a –5-foot status penalty to their Speeds for 2 rounds (–10-foot on a critical failure)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Arctic)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:arctic",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:arctic",
+              "attunement-shift:arctic"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:fire"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Enemies must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude"
+              },
+              {
+                "type": "text",
+                "text": " save. On a failure, they're Fatigued until they drink water or another potable liquid."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:desert",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:desert",
+              "attunement-shift:desert"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:plant"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Branches and vines reach out to get in your foes' way. Enemies must attempt a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:reflex"
+              },
+              {
+                "type": "text",
+                "text": " save. On a failure, they become Clumsy 1 for 1 round (Clumsy 2 on a critical failure)."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:forest",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:forest",
+              "attunement-shift:forest"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:earth"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain resistance to physical damage (except adamantine) equal to the spell level for 1 round."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Mountain)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:mountain",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:mountain",
+              "attunement-shift:mountain"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:plant"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You gain temporary Hit Points equal to the spell level for 1 round."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Plains)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:plains",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:plains",
+              "attunement-shift:plains"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:air"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You can Fly up to 10 feet. If you're in the air at the end of the turn and don't have a fly Speed, you fall."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:sky",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:sky",
+              "attunement-shift:sky"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:plant"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Affected foes take "
+              },
+              {
+                "type": "damage",
+                "instances": [
+                  {
+                    "formula": "max(1,floor(@item.level/2))",
+                    "damageType": "poison",
+                    "category": "persistent"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " damage with a "
+              },
+              {
+                "type": "check",
+                "statistic": "save:fortitude",
+                "basic": true
+              },
+              {
+                "type": "text",
+                "text": " save."
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:swamp",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:swamp",
+              "attunement-shift:swamp"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": ["item:type:spell", "item:trait:earth"],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For 1 round, you gain darkvision as well as imprecise tremorsense out to 15 feet."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Effect: Terrain Attunement (Underground)"
+              }
+            ]
+          }
+        ],
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  "terrain:underground",
+                  {
+                    "not": "option:attunement-shift"
+                  }
+                ]
+              },
+              "terrain-attunement:underground",
+              "attunement-shift:underground"
+            ]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.E8SDesgMD6Zbye2j"
     },
@@ -7365,6 +7755,30 @@
         "property": "traits",
         "mode": "add",
         "value": "water",
+        "predicate": ["option:spellshape:purifying-spell"]
+      },
+      {
+        "key": "ItemAlteration",
+        "items": [
+          "item:type:spell",
+          "item:slug:heal",
+          {
+            "lte": ["item:cast:actions", 2]
+          }
+        ],
+        "property": "description",
+        "mode": "add",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If the next action you use is to cast _heal_ targeting a single living creature, you can attempt to counteract a disease or poison affecting the target, in addition to the other benefits of _heal_. If you do, _heal_ gains the water trait."
+              }
+            ]
+          }
+        ],
         "predicate": ["option:spellshape:purifying-spell"]
       },
       {

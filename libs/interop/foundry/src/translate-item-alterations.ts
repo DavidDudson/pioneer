@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { NumericItemProperty, RuleElementKey } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
 import { htmlToRichText } from './html-rich-text';
@@ -10,8 +10,24 @@ import type { Fields } from './translate-choice-reads';
  * their own roll options. `itemType` is `item:type:<type>`, and the statements of Foundry's predicate that read only
  * the item (`item:trait:shield`) move there too, while the rest stay the element's predicate over the character. What
  * this cannot carry over (an alteration of the item that holds it, `itemId`, a property the engine has no number or
- * trait for, such as `other-tags`, and a value read from the actor or a pick) is left
- * as it is, so the element fails and is kept for the backlog.
+ * trait for, and a value read from the actor or a pick) is left as it is, so the element fails and is kept for the backlog.
+ *
+ * Left for the backlog on purpose, each for a reason the engine has no answer to yet:
+ * - a tag, trait or text read from a pick (`{item|flags.system.rulesSelections.*}`), or an item chosen by one: the
+ *   element would need the pick to name an owned item or spell, which a `ChoiceSet` over owned items does not offer here;
+ * - `damage-dice-faces` and `damage-dice-number`: a die stepped up or down (d6 to d8) is a size step, and
+ *   `NumericItemProperty` holds counts and feet, not die sizes;
+ * - `pd-recovery-dc`: the flat check to end persistent damage is not a number of any item Pioneer holds;
+ * - `frequency-per` and `frequency-max`: a duration or use count of an ability's frequency, which the character
+ *   domain reads from the entry's own frequency rather than from an alteration;
+ * - `bulk`, `category`, `defense-passive`, `focus-point-cost` and `badge-max`: no item number or condition field of those names;
+ * - description blocks with a predicate, a title or a divider, and ones that embed another entry (`@Embed`): rich text
+ *   has no conditional block;
+ * - an alteration of the item that holds it with a predicate (a rename depending on the character), as Pioneer's
+ *   items have one name.
+ *
+ * An unconditional rename of the item that holds it to a lang key is dropped (`DroppedReason.Restated`): the entry's
+ * name already is that text.
  */
 
 const ITEM_NAMESPACE = 'item:';
@@ -55,19 +71,44 @@ function splitPredicate(raw: Fields): SplitPredicate {
   };
 }
 
-/** An `ItemAlteration` whose description is Foundry's list of one text block, with that text as rich text; any other element as it is. */
+/** The text of a block of Foundry's description list that is only text (no predicate, title or divider); otherwise undefined. */
+function plainText(block: unknown): string | undefined {
+  if (typeof block !== 'object' || block === null || !('text' in block) || typeof block.text !== 'string') {
+    return undefined;
+  }
+
+  return Object.keys(block).length === 1 ? block.text : undefined;
+}
+
+/** An `ItemAlteration` whose description is Foundry's list of text blocks, with that text as rich text; any other element as it is. */
 function withDescriptionText(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null || !('property' in raw) || raw.property !== 'description') {
     return raw;
   }
 
   const blocks: ReadonlyArray<unknown> = 'value' in raw && Array.isArray(raw.value) ? raw.value : [];
-  const [block] = blocks;
-  const text = typeof block === 'object' && block !== null && 'text' in block ? block.text : undefined;
+  const texts = blocks.map((block) => plainText(block));
 
-  return blocks.length === 1 && typeof text === 'string'
-    ? { ...raw, value: htmlToRichText(`<p>${text}</p>`).richText }
+  const perBlock = texts.map((text) => (text === undefined ? [] : htmlToRichText(`<p>${text}</p>`).richText));
+
+  // A block that holds only an `@Embed` has no text to carry over: with one such block the alteration would lose it.
+  return blocks.length > 0 && perBlock.every((richText) => richText.length > 0)
+    ? { ...raw, value: perBlock.flat() }
     : raw;
+}
+
+/** What Foundry calls the grade of a rune an alteration changes, in Pioneer's spelling of the item number. */
+const RUNE_GRADES: ReadonlyMap<string, string> = new Map([
+  ['runes-potency', NumericItemProperty.Potency],
+  ['runes-striking', NumericItemProperty.Striking],
+  ['runes-resilient', NumericItemProperty.Resilient],
+]);
+
+/** An `ItemAlteration` of a rune grade with the item number it changes as its property; any other element as it is. */
+function withRuneGrade(raw: Fields): Fields {
+  const property = typeof raw['property'] === 'string' ? RUNE_GRADES.get(raw['property']) : undefined;
+
+  return property === undefined ? raw : { ...raw, property };
 }
 
 /** An `ItemAlteration` with `items` in Pioneer's spelling; any other element, or one reaching no item, as it is. */
@@ -76,7 +117,7 @@ export function withItemScope<Raw>(scoped: Raw): Raw | Fields {
     return scoped;
   }
 
-  const described = withDescriptionText(scoped);
+  const described = withDescriptionText(withRuneGrade(scoped));
   const raw = isFields(described) ? described : scoped;
   const { item, actor } = splitPredicate(raw);
   const type = typeof raw['itemType'] === 'string' ? [`${ITEM_NAMESPACE}type:${raw['itemType']}`] : [];

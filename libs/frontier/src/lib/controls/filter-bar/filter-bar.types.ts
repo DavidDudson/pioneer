@@ -44,6 +44,8 @@ export interface FilterField {
   readonly group?: string;
   /** The values of a `set` or `flag` field; the other kinds have none. */
   readonly options?: ReadonlyArray<FilterOption>;
+  /** The smallest step of a `range` field's number boxes; a whole number when unset. */
+  readonly step?: number;
   /** There are options past the loaded ones: a long `set` asks for them as its list is scrolled. */
   readonly hasMore?: boolean;
   /** The next options are loading. */
