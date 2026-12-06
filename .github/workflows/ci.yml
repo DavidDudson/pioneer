@@ -108,12 +108,17 @@ jobs:
       # main, for a new branch) is restored instead of run. Pull requests read main's entries but write only their own.
       # The cache is only read through the task database in workspace-data, so both are kept.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: nx-cache
         with:
           path: |
             .nx/cache
             .nx/workspace-data/*.db
           key: nx-${{ runner.os }}-${{ matrix.id }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-${{ matrix.id }}-
+      # What the cache holds when the job starts, for the report after the run.
+      - name: Nx cache size
+        shell: bash
+        run: echo "NX_CACHE_BYTES_BEFORE=$(du -sb .nx/cache 2>/dev/null | cut -f1 || true)" >> "$GITHUB_ENV"
       # The devshell on its own line, so the step timings show what it costs and Base commit shows the fetch alone.
       - name: Devshell
         run: 'true'
@@ -131,13 +136,24 @@ jobs:
         run: |
           # ARGS is unquoted so an empty one adds no argument.
           # shellcheck disable=SC2086
-          bun run "$SCRIPT" $ARGS
+          bun run "$SCRIPT" $ARGS 2>&1 | tee "$RUNNER_TEMP/nx.log"
         env:
           NX_BASE: ${{ needs.plan.outputs.base }}
           SCRIPT: ${{ matrix.script }}
           ARGS: ${{ matrix.args }}
           # The Angular compiler (ngc) runs out of its default heap typechecking the web projects.
           NODE_OPTIONS: --max-old-space-size=6144
+      # Hits, misses and cache size in the job summary, and one nx-cache line in the log. Never fails the job.
+      - name: Nx cache report
+        if: always()
+        continue-on-error: true
+        run: |
+          NX_CACHE_BYTES_AFTER="$(du -sb .nx/cache 2>/dev/null | cut -f1 || true)"
+          export NX_CACHE_BYTES_AFTER
+          bun tools/nx-cache-report-run.ts "$RUNNER_TEMP/nx.log"
+        env:
+          JOB_ID: ${{ matrix.id }}
+          EXACT: ${{ steps.nx-cache.outputs.cache-hit }}
 
   # `ci:test` split by project group so each job stays under 5 minutes: the character feature (its specs open pages
   # over Player Core's import), the other web projects (Angular unit tests), the api (its DB and compiled-binary
@@ -192,12 +208,17 @@ jobs:
       # main, for a new branch) is restored instead of run. Pull requests read main's entries but write only their own.
       # The cache is only read through the task database in workspace-data, so both are kept.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: nx-cache
         with:
           path: |
             .nx/cache
             .nx/workspace-data/*.db
           key: nx-${{ runner.os }}-test-${{ matrix.id }}-${{ github.sha }}
           restore-keys: nx-${{ runner.os }}-test-${{ matrix.id }}-
+      # What the cache holds when the job starts, for the report after the run.
+      - name: Nx cache size
+        shell: bash
+        run: echo "NX_CACHE_BYTES_BEFORE=$(du -sb .nx/cache 2>/dev/null | cut -f1 || true)" >> "$GITHUB_ENV"
       - name: Devshell
         run: 'true'
       # nx affected measures against the plan's base commit; only its tree is needed, not its history.
@@ -228,12 +249,23 @@ jobs:
         run: |
           # ARGS holds several nx flags, so it is split on spaces.
           # shellcheck disable=SC2086
-          bun run ci:test $ARGS
+          bun run ci:test $ARGS 2>&1 | tee "$RUNNER_TEMP/nx.log"
         env:
           NX_BASE: ${{ needs.plan.outputs.base }}
           ARGS: ${{ matrix.args }}
           # The Angular compiler worker ran out of its default heap compiling several projects at once.
           NODE_OPTIONS: --max-old-space-size=6144
+      # Hits, misses and cache size in the job summary, and one nx-cache line in the log. Never fails the job.
+      - name: Nx cache report
+        if: always()
+        continue-on-error: true
+        run: |
+          NX_CACHE_BYTES_AFTER="$(du -sb .nx/cache 2>/dev/null | cut -f1 || true)"
+          export NX_CACHE_BYTES_AFTER
+          bun tools/nx-cache-report-run.ts "$RUNNER_TEMP/nx.log"
+        env:
+          JOB_ID: test-${{ matrix.id }}
+          EXACT: ${{ steps.nx-cache.outputs.cache-hit }}
       - name: Processes after a stopped test run
         if: failure() || cancelled()
         run: ps -eo pid,ppid,pcpu,pmem,etime,args --sort=-pcpu | head -25 && free -m
