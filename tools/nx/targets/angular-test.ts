@@ -34,6 +34,8 @@ export function inferAngularTest({ root, isAngular, exists }: ProjectFacts): Tar
 
   return {
     executor: '@angular/build:unit-test',
+    // A browser spec run peaks near 10 GB, so no other task runs beside it.
+    parallelism: false,
     options: exists(SETUP_FILE) ? { ...options, setupFiles: [`${root}/${SETUP_FILE}`] } : options,
   };
 }
