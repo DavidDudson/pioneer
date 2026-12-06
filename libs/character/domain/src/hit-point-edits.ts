@@ -111,6 +111,24 @@ export function afterHitPointLoss(
   return damage === play.hp.damage ? play : { ...play, hp: { ...play.hp, damage: HitPoints.parse(damage) } };
 }
 
+/**
+ * `play` after the maximum went from `before` to `after` by an effect easing (Drained lowered): the Hit Points the
+ * character had are kept, so the damage grows by what the maximum gained. A maximum that fell or stayed leaves it as it is.
+ */
+export function afterMaximumRise(
+  play: PlayState,
+  { before, after }: { readonly before: HitPoints; readonly after: HitPoints },
+): PlayState {
+  if (after <= before) {
+    return play;
+  }
+
+  const kept = currentHitPoints(play.hp, before);
+  const damage = HitPoints.parse(Math.max(play.hp.damage, after - kept));
+
+  return damage === play.hp.damage ? play : { ...play, hp: { ...play.hp, damage } };
+}
+
 /** `play` with Hit Points set to `current`: a drop to 0 is knocked out, a rise above it ends dying. */
 export function afterSetting(play: PlayState, current: HitPoints, max: HitPoints): PlayState {
   const { hp } = play;
