@@ -11,7 +11,7 @@ import {
   unplacedFeatBreaks,
   unplacedPickBreaks,
 } from '@pioneer/character/domain';
-import type { Inventory, SlotContent } from '@pioneer/character/domain';
+import type { CustomEffect, Inventory, SlotContent } from '@pioneer/character/domain';
 import {
   characterImportReport,
   entryLookup,
@@ -34,6 +34,7 @@ import type { CharacterRepository } from './character-repository';
 import type { CharacterVariantRepository } from './character-variant-repository';
 import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
 import { importedBoons } from './pathbuilder-boons';
+import { bonusHitPointsEffects } from './pathbuilder-bonus-hp';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
 import {
   dualClassVariant,
@@ -61,6 +62,7 @@ interface Start {
   readonly ancestry: AncestryId;
   readonly inventory: Inventory;
   readonly boons: ReadonlyArray<ContentId>;
+  readonly customEffects: ReadonlyArray<CustomEffect>;
 }
 
 /** The items and property runes of `registry`, to match an export's gear against. */
@@ -162,6 +164,7 @@ export class PathbuilderImportService {
       ancestry: matchedAncestry(value, lookup),
       inventory: importedInventory(value, inventoryContent(content, lookup)),
       boons: importedBoons(value, content),
+      customEffects: bonusHitPointsEffects(value, actor, this.#clock.now()),
     });
 
     const variants = importVariants(value, content, lookup);
@@ -198,7 +201,7 @@ export class PathbuilderImportService {
   }
 
   /** The character `value` makes, owned by `actor`, with the choices it is given picked. */
-  #newCharacter(actor: UserId, value: PathbuilderImport, { ancestry, inventory, boons }: Start): Create {
+  #newCharacter(actor: UserId, value: PathbuilderImport, { ancestry, inventory, boons, customEffects }: Start): Create {
     const id = CharacterId.parse(newId());
     const now = this.#clock.now();
 
@@ -211,6 +214,7 @@ export class PathbuilderImportService {
         level: value.level,
         choices,
         inventory,
+        customEffects,
         unplaced,
         boons,
         now,

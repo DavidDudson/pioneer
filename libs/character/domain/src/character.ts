@@ -126,6 +126,7 @@ export class Character {
     readonly inventory?: Inventory;
     readonly unplaced?: UnplacedPicks | undefined;
     readonly boons?: ReadonlyArray<ContentId> | undefined;
+    readonly customEffects?: CharacterDocument['customEffects'] | undefined;
     readonly now: Temporal.Instant;
   }): Character {
     return new Character({
@@ -141,6 +142,7 @@ export class Character {
           ...input.unplaced,
         },
         inventory: input.inventory === undefined ? undefined : withOpeningEntry(input.inventory),
+        customEffects: input.customEffects,
       }),
       version: FIRST_VERSION,
       createdAt: input.now,
