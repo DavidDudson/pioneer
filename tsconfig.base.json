@@ -54,6 +54,7 @@
       "@pioneer/rules/grants/testing": ["./libs/rules/grants/src/testing/index.ts"],
       "@pioneer/rules/catalog": ["./libs/rules/catalog/src/index.ts"],
       "@pioneer/rules/catalog/official-packs": ["./libs/rules/catalog/src/official-packs.ts"],
+      "@pioneer/rules/catalog/spec-packs": ["./libs/rules/catalog/src/spec-packs.ts"],
       "@pioneer/rules/books": ["./libs/rules/catalog/src/book-registry.ts"],
       "@pioneer/rules/infrastructure": ["./libs/rules/infrastructure/src/index.ts"],
       "@pioneer/content/packs/*": ["./content/packs/*"],
