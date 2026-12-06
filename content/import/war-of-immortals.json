@@ -125,19 +125,6 @@
         },
         {
           "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "override",
-            "predicate": ["fracture-mountains"],
-            "relabel": "{item|name}",
-            "selector": "strike-damage",
-            "slug": "titans-breaker-immanence",
-            "value": "ternary(gte(@actor.level,18),8,ternary(gte(@actor.level,10),6,4))"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageDice",
           "raw": {
             "damageType": "spirit",
@@ -209,16 +196,6 @@
             "option": "liars-hidden-blade",
             "priority": 51,
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"],
-            "selectors": ["weapon-damage", "weapon-attack-roll"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
           }
         }
       ]
@@ -5807,22 +5784,6 @@
             "property": "other-tags",
             "value": "manifest-will:{item|flags.system.rulesSelections.manifestWillTradition}"
           }
-        },
-        {
-          "type": "rule",
-          "key": "Aura",
-          "raw": {
-            "effects": [
-              {
-                "affects": "allies",
-                "predicate": ["parent:origin:item:tag:multifaceted-will"],
-                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Multifaceted Will"
-              }
-            ],
-            "key": "Aura",
-            "radius": 10,
-            "slug": "manifest-will"
-          }
         }
       ]
     },
@@ -8351,24 +8312,6 @@
             "property": "other-tags",
             "value": "thrown-from-hurl-at-the-horizon"
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              "item:thrown",
-              "item:tag:physical-ikon:{item|flags.system.rulesSelections.ikon}",
-              {
-                "not": "item:tag:thrown-from-hurl-at-the-horizon"
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["divine-spark:{item|flags.system.rulesSelections.ikon}"],
-            "property": "range-increment",
-            "value": 10
-          }
         }
       ]
     },
@@ -9889,24 +9832,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:we-are-one",
-      "foundry": "Compendium.pf2e.feats-srd.Item.N46mQi4Av0HDJmfS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["we-are-one"],
-            "selectors": "strike-attack-roll",
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
         }
       ]
     },

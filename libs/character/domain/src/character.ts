@@ -125,6 +125,7 @@ export class Character {
     readonly choices?: Readonly<Record<SlotKey, ChoiceValue>>;
     readonly inventory?: Inventory;
     readonly unplaced?: UnplacedPicks | undefined;
+    readonly boons?: ReadonlyArray<ContentId> | undefined;
     readonly now: Temporal.Instant;
   }): Character {
     return new Character({
@@ -136,6 +137,7 @@ export class Character {
         level: input.level ?? CharacterLevel.parse(CHARACTER_LEVEL_MIN),
         build: {
           choices: { ...input.choices, [ANCESTRY_SLOT]: ChoiceValue.parse(input.ancestry) },
+          boons: input.boons,
           ...input.unplaced,
         },
         inventory: input.inventory === undefined ? undefined : withOpeningEntry(input.inventory),

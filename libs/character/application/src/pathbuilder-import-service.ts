@@ -26,12 +26,14 @@ import type {
   PathbuilderImport,
   PathbuilderImportResponse,
 } from '@pioneer/interop/pathbuilder';
-import type { AncestryId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { AncestryId, ContentId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 
 import type { CharacterRepository } from './character-repository';
 import type { CharacterVariantRepository } from './character-variant-repository';
+import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
+import { importedBoons } from './pathbuilder-boons';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
 import {
   dualClassVariant,
@@ -49,6 +51,7 @@ import type { InventoryContent } from './pathbuilder-inventory';
 interface Start {
   readonly ancestry: AncestryId;
   readonly inventory: Inventory;
+  readonly boons: ReadonlyArray<ContentId>;
 }
 
 /** The items and property runes of `registry`, to match an export's gear against. */
@@ -83,7 +86,7 @@ export interface PathbuilderImportPorts {
  */
 /**
  * The variant rules an export asks for: Dual Class for a second class, Free Archetype for its free feat slots, No
- * Dedication Lock for dedications that break the lock.
+ * Dedication Lock for dedications that break the lock, Automatic Bonus Progression for Potency Bonus mods.
  */
 interface ImportVariants {
   readonly dual: VariantRuleEntry | undefined;
@@ -96,7 +99,9 @@ function importVariants(value: PathbuilderImport, content: ContentRegistry, look
   const free = freeArchetypeVariant(value, content);
   const unlocked = noDedicationLockVariant(value, content, lookup);
 
-  return { dual, wanted: [dual, free, unlocked].filter((each) => each !== undefined) };
+  const progression = automaticBonusProgressionVariant(value, content);
+
+  return { dual, wanted: [dual, free, unlocked, progression].filter((each) => each !== undefined) };
 }
 
 export class PathbuilderImportService {
@@ -129,6 +134,7 @@ export class PathbuilderImportService {
     const create = this.#newCharacter(actor, value, {
       ancestry: matchedAncestry(value, lookup),
       inventory: importedInventory(value, inventoryContent(content, lookup)),
+      boons: importedBoons(value, content),
     });
 
     const variants = importVariants(value, content, lookup);
@@ -164,7 +170,7 @@ export class PathbuilderImportService {
   }
 
   /** The character `value` makes, owned by `actor`, with the choices it is given picked. */
-  #newCharacter(actor: UserId, value: PathbuilderImport, { ancestry, inventory }: Start): Create {
+  #newCharacter(actor: UserId, value: PathbuilderImport, { ancestry, inventory, boons }: Start): Create {
     const id = CharacterId.parse(newId());
     const now = this.#clock.now();
 
@@ -178,6 +184,7 @@ export class PathbuilderImportService {
         choices,
         inventory,
         unplaced,
+        boons,
         now,
       });
   }

@@ -5579,7 +5579,8 @@
       "bulk": "negligible",
       "category": "ammunition",
       "ammunition": ["bolts"]
-    }
+    },
+    "supersedes": ["e607dcef-7805-5128-87f2-700c4f92f5ac"]
   },
   {
     "id": "3475e569-1e1c-591a-8159-b23312fc5ed5",
@@ -18674,7 +18675,8 @@
       "bulk": "negligible",
       "category": "ammunition",
       "ammunition": ["arrows"]
-    }
+    },
+    "supersedes": ["f6af5a1a-f78f-5ceb-b85b-c9dcc2e901ec"]
   },
   {
     "id": "06bbccc2-e988-5973-9ea8-6be5efc18aee",
@@ -20686,7 +20688,8 @@
       "bulk": "negligible",
       "category": "ammunition",
       "ammunition": ["arrows"]
-    }
+    },
+    "supersedes": ["01aea8e7-fa56-544e-830f-95c3204576cc"]
   },
   {
     "id": "49f682ce-80b3-5e62-9479-87a6ea584c0e",

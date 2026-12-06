@@ -507,7 +507,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:arcane-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.j86sLZkEN6TVfW1E"
     },
@@ -637,7 +655,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:arcane-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.eX15uF7JR1jWDFHs"
     },
@@ -889,7 +925,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.BkC3xfOIOZ365gST"
     },
@@ -1016,7 +1070,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-lesser"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.VkbmZ9gkhuPTz6dn"
     },
@@ -1143,7 +1215,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 19,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 19,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.eFIReVuLOx0GzArc"
     },
@@ -1270,7 +1360,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 9,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-creeping-death-moderate"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 9,
+        "predicate": ["magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.qssQ3oMvONWZCX8u"
     },
@@ -1388,7 +1496,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 8,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 8,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.rEuz05qaDTX5oxMi"
     },
@@ -1506,7 +1632,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.FSr3pbQJpaENl59R"
     },
@@ -1624,7 +1768,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-piercing-shards-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.oknxWGSQPJzN2SvX"
     },
@@ -1675,7 +1837,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-the-restful"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.xldy59c3WDGYlAYs"
     },
@@ -1880,7 +2072,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:banner-of-the-rising-star"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.J9CaXPcb931XRZev"
     },
@@ -2164,7 +2374,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:beacon-of-the-wilds"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.aZXfzcH3Es2ezs6T"
     },
@@ -2735,7 +2963,38 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "traits": [],
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:blazing-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LTepkOAQfuMKj401"
     },
@@ -4488,7 +4747,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 3,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:dawnfire-beacon"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 3,
+        "predicate": ["magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.GhIBjLO1h90L7BCp"
     },
@@ -4538,7 +4815,35 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:dawnfire-beacon-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.a0qkmzbhgq6o1eSU"
     },
@@ -5724,7 +6029,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:flag-of-the-stronghold"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.iJuY7fH2l0rkl5it"
     },
@@ -5765,7 +6088,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:flag-of-the-stronghold-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.Or69xk2mRbwnOP4r"
     },
@@ -6442,7 +6783,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:hexwise-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.VGsfKBMHnz1gDPdg"
     },
@@ -7704,7 +8075,37 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:knaves-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.itn5hOuobNvNaHw1"
     },
@@ -10009,7 +10410,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:quickened-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.pXMofNAbzT3QbOlJ"
     },
@@ -11947,7 +12366,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.de8DDy0Qi5tdeNWh"
     },
@@ -12068,7 +12505,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.rZJipZrmJzfoROZI"
     },
@@ -12189,7 +12644,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 17,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:stalwarts-banner-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 17,
+        "predicate": ["magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.uUIbYZgT6c74F6T7"
     },
@@ -12293,7 +12766,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 11,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:standard-of-the-sure-footed"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 11,
+        "predicate": ["magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.BxoCXx6VpeS3puog"
     },
@@ -12344,7 +12835,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:standard-of-the-true-ally"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.dUKVwr8nwMgn7CiJ"
     },
@@ -12635,7 +13144,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["magical-commanders-banner:swift-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.5dM1ysuBsLj0OWIv"
     },
@@ -12685,7 +13212,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 15,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 15,
+        "predicate": ["magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.WJkVwjoSsGU2fAgi"
     },
@@ -12735,7 +13280,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:swift-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.i2krvXNn4QQfh3ov"
     },
@@ -12899,7 +13462,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:timepiece-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.E8enukNHPfK86DGc"
     },
@@ -12949,7 +13530,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:timepiece-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.LLJy5YpLULtzyXWu"
     },
@@ -13296,7 +13895,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:titans-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["magical-commanders-banner:titans-standard", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hIDRnAzAACHOoCZS"
     },
@@ -13658,7 +14275,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:vandals-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.76G48WrYc7DHoJRI"
     },
@@ -14461,7 +15096,25 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "magical-commanders-banner:zealous-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.ZOhmP9diADFlkUfG"
     },

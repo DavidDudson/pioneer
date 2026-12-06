@@ -1714,7 +1714,8 @@
       "bulk": "negligible",
       "category": "ammunition",
       "ammunition": ["sling-bullets"]
-    }
+    },
+    "supersedes": ["369ef868-42b1-5c52-8d8c-3262bfdfca13"]
   },
   {
     "id": "97660141-af07-50d8-a59c-25bc762c5ff1",
@@ -3977,7 +3978,8 @@
       "bulk": "negligible",
       "category": "ammunition",
       "ammunition": ["sling-bullets"]
-    }
+    },
+    "supersedes": ["acb998df-3c0a-5081-8426-c2dae32a66bb"]
   },
   {
     "id": "8b95a43e-29d9-5aa6-9cc0-9ccc063613f3",
