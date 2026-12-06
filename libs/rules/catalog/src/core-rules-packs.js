@@ -29,6 +29,7 @@ function earlierVocabulary() {
     import('@pioneer/content/packs/core-rules/imported/ancestry-guide/language.json'),
     import('@pioneer/content/packs/core-rules/imported/ancestry-guide/trait.json'),
     import('@pioneer/content/packs/core-rules/imported/mwangi-expanse/language.json'),
+    import('@pioneer/content/packs/core-rules/imported/core-rulebook/trait.json'),
   ];
 }
 
