@@ -71,7 +71,8 @@ anonymous pulls from runners get `429`. After the first `tofu apply`, set the ro
 gh variable set AWS_MIRROR_ROLE_ARN --body "$(tofu output -raw mirror_role_arn)"
 ```
 
-The package must be public (or readable by this repository) for local builds.
+Local builds pull the mirror too. Make the package public, or run `docker login ghcr.io` with an
+account and token that can read it (`read:packages`).
 
 ## Without Compose
 
