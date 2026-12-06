@@ -87,6 +87,7 @@ describe('book registry', () => {
         'myth-speakers',
         'npc-core',
         'player-core',
+        'pioneer-extra-rules',
         'player-core-2',
         'prey-for-death',
         'rage-of-elements',
