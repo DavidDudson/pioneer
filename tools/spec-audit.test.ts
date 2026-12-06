@@ -57,6 +57,16 @@ describe('measureSpec', () => {
     expect(measureSpec('a.spec.ts', spec)).toMatchObject({ tests: 3, zeroAssertionTests: 1 });
   });
 
+  test('reads a table call on the next line, a regex literal with a parenthesis, and a title that names expect', () => {
+    const spec = [
+      "test.each(ROWS)\n('a', () => expect(1).toBe(1));",
+      String.raw`it('b', () => { expect(text).toMatch(/a\)b/u); expect(1).toBe(1); });`,
+      "it('does not call expect(value)', () => { run(); });",
+    ].join('\n');
+
+    expect(measureSpec('a.spec.ts', spec)).toMatchObject({ tests: 3, zeroAssertionTests: 1 });
+  });
+
   test('reads a table-driven test body, not its destructured parameter', () => {
     const spec = "test.each(ROWS)('a %s', async (_label, { status }) => { expect(await run(status)).toBe(1); });";
 

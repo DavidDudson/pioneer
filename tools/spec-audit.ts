@@ -30,6 +30,30 @@ export interface SpecMetrics {
 const TEST_CALL = /\b(?:it|test)(?:\.[a-z]+)?\(\s*['"`]|\b(?:it|test)\.each\(/gv;
 const EACH_THEN_CALL = /^\(\s*['"`]/v;
 const QUOTES = new Set(["'", '"', '`']);
+
+const REGEX_PRECEDERS = new Set([
+  '(',
+  ',',
+  '=',
+  ':',
+  '[',
+  '!',
+  '&',
+  '|',
+  '?',
+  '{',
+  '}',
+  ';',
+  '+',
+  '-',
+  '*',
+  '%',
+  '<',
+  '>',
+  '~',
+  '^',
+]);
+
 const DOUBLES = /\bvi\.(?:fn|spyOn|mock)\b|jasmine\.createSpy|\bmock\(|\bspyOn\(/gv;
 const CALL_ASSERTS = /toHaveBeen(?:Called|CalledTimes|CalledWith|LastCalledWith|NthCalledWith)\b|toHaveBeenCalled\w*/gv;
 const SNAPSHOTS = /toMatch(?:Inline)?Snapshot/gv;
@@ -55,21 +79,64 @@ function stringEnd(text: string, open: number): number {
   return index;
 }
 
-/** The index of the `)` that closes the `(` at `open`, skipping strings; the end of the text when it never closes. */
+/** Where the regex literal that opens at `open` ends: its closing `/`, past escapes and character classes. */
+function regexEnd(text: string, open: number): number {
+  let index = open + 1;
+  let inClass = false;
+
+  while (index < text.length && (inClass || text[index] !== '/')) {
+    if (text[index] === '\\') {
+      index += 1;
+    } else if (text[index] === '[') {
+      inClass = true;
+    } else if (text[index] === ']') {
+      inClass = false;
+    }
+
+    index += 1;
+  }
+
+  return index;
+}
+
+/** Whether a `/` at `index` starts a regex literal: it follows an operator or an opening delimiter, not a value. */
+function startsRegex(text: string, index: number): boolean {
+  const before = text.slice(0, index).trimEnd();
+
+  return before === '' || REGEX_PRECEDERS.has(before.at(-1) ?? '');
+}
+
+/** The index to carry on from when `index` starts a string, regex literal or comment; `index` itself otherwise. */
+function skipLiteral(text: string, index: number): number {
+  const char = text[index] ?? '';
+  const next = text[index + 1];
+
+  if (QUOTES.has(char)) {
+    return stringEnd(text, index);
+  }
+
+  if (char === '/' && next === '/') {
+    return text.includes('\n', index) ? text.indexOf('\n', index) : text.length;
+  }
+
+  if (char === '/' && next === '*') {
+    return text.includes('*/', index) ? text.indexOf('*/', index) + 1 : text.length;
+  }
+
+  return char === '/' && startsRegex(text, index) ? regexEnd(text, index) : index;
+}
+
+/** The index of the `)` that closes the `(` at `open`, skipping strings, regex literals and comments. */
 function closingParen(text: string, open: number): number {
   let depth = 0;
   let index = open;
 
   while (index < text.length) {
-    const char = text[index] ?? '';
+    index = skipLiteral(text, index);
+    const char = text[index];
 
-    if (QUOTES.has(char)) {
-      index = stringEnd(text, index);
-    } else if (char === '(') {
-      depth += 1;
-    } else if (char === ')') {
-      depth -= 1;
-    }
+    depth += char === '(' ? 1 : 0;
+    depth -= char === ')' ? 1 : 0;
 
     if (depth === 0 && char === ')') {
       return index;
@@ -81,22 +148,29 @@ function closingParen(text: string, open: number): number {
   return text.length;
 }
 
+/** What follows the title of the test call whose `(` is at `open`: its callback, up to the call's closing `)`. */
+function callbackOf(text: string, open: number): string {
+  const quote = text.slice(open + 1).search(/['"`]/v) + open + 1;
+
+  return text.slice(stringEnd(text, quote) + 1, closingParen(text, open));
+}
+
 /**
- * The argument list of every test call, from its `(` to the matching `)`: a plain `it('a', () => …)`, or the call a
- * `test.each(table)` returns, however the table is written. A block or an expression body both fall inside it.
+ * The callback of every test call, after its title: a plain `it('a', () => …)`, or the call a `test.each(table)`
+ * returns, however the table is written. A block or an expression body both fall inside it.
  */
 function testCalls(text: string): Array<string> {
   return [...text.matchAll(TEST_CALL)].flatMap((match) => {
     const open = text.indexOf('(', match.index);
 
     if (!match[0].endsWith('.each(')) {
-      return [text.slice(open, closingParen(text, open) + 1)];
+      return [callbackOf(text, open)];
     }
 
-    const tableEnd = closingParen(text, open);
-    const rest = text.slice(tableEnd + 1);
+    const afterTable = closingParen(text, open) + 1;
+    const invoked = afterTable + (text.slice(afterTable).length - text.slice(afterTable).trimStart().length);
 
-    return EACH_THEN_CALL.test(rest) ? [text.slice(tableEnd + 1, closingParen(text, tableEnd + 1) + 1)] : [];
+    return EACH_THEN_CALL.test(text.slice(invoked)) ? [callbackOf(text, invoked)] : [];
   });
 }
 
