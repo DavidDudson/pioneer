@@ -1,10 +1,4 @@
-/**
- * What a CI job reports about Nx's local cache: how many of its tasks were restored from the cache and how many ran,
- * and how big the cache was when the job began and ended. It reads the log of the Nx run (static output, so each
- * task is a `> nx run <project>:<target>` line that ends in a marker when the cache answered) and shapes the job
- * summary table plus one stable `nx-cache ...` line, for counting hit rates across runs from the job logs.
- * `nx-cache-report-run.ts` is the CI entry point.
- */
+/** Counts Nx cache hits and misses from a CI job's log and formats the job's cache report. */
 
 const BYTES_PER_MEGABYTE = 1_048_576;
 const CAP_MEGABYTES = 512;

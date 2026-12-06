@@ -7,9 +7,15 @@ const MISS = '> nx run rules:typecheck';
 
 describe('parseNxLog', () => {
   test('counts hits and misses from the task lines', () => {
-    const log = [HIT, 'output', MISS, '> nx run api:lint  [existing outputs match the cache, left as is]'].join('\n');
+    const log = [
+      HIT,
+      'output',
+      MISS,
+      '> nx run api:lint  [existing outputs match the cache, left as is]',
+      '> nx run web:lint  [remote cache]',
+    ].join('\n');
 
-    expect(parseNxLog(log)).toEqual({ hits: 2, misses: 1, total: 3 });
+    expect(parseNxLog(log)).toEqual({ hits: 3, misses: 1, total: 4 });
   });
 
   test('all misses', () => {
@@ -48,6 +54,14 @@ describe('report', () => {
     expect(toLogLine(report)).toBe(
       'nx-cache job=build hits=1 misses=1 total=2 rate=0.50 size_before=1048576 size_after=2097152 cap=536870912 exact=false',
     );
+  });
+
+  test('exact key and a zero total show in the log line and summary', () => {
+    const exact = { ...report, exactKey: true, counts: { hits: 0, misses: 0, total: 0 } };
+
+    expect(toLogLine(exact)).toContain('rate=n/a');
+    expect(toLogLine(exact)).toContain('exact=true');
+    expect(toMarkdown({ ...report, exactKey: true })).toContain('| yes |');
   });
 
   test('summary has the counts and sizes', () => {
