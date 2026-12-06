@@ -66,7 +66,7 @@ export function app(
 }
 
 /** No signed-in user. */
-export const anonymous = Symbol('anonymous');
+const anonymous = Symbol('anonymous');
 
 interface RequestOptions {
   /** The acting user; `anonymous` sends none. */
@@ -74,7 +74,7 @@ interface RequestOptions {
   readonly body?: unknown;
 }
 
-export function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
+function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
   const headers = new Headers(as === anonymous ? undefined : actingAs(as));
   headers.set('content-type', 'application/json');
 

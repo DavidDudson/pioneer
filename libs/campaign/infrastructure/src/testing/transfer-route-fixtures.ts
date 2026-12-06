@@ -67,12 +67,12 @@ export function table(): AnyElysia {
   return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
 }
 
-export interface RequestOptions {
+interface RequestOptions {
   readonly as?: UserId;
   readonly body?: unknown;
 }
 
-export function request(method: string, path: string, { as, body }: RequestOptions): Request {
+function request(method: string, path: string, { as, body }: RequestOptions): Request {
   const headers = { 'content-type': 'application/json' };
 
   if (as !== undefined) {
@@ -88,7 +88,7 @@ export function request(method: string, path: string, { as, body }: RequestOptio
   return new Request(`http://localhost${path}`, init);
 }
 
-export async function json<Output>(response: Response, schema: z.ZodType<Output>): Promise<Output> {
+async function json<Output>(response: Response, schema: z.ZodType<Output>): Promise<Output> {
   return schema.parse(await response.json());
 }
 
@@ -111,7 +111,7 @@ export async function campaign(handler: AnyElysia): Promise<string> {
   return id;
 }
 
-export const Answer = z.object({ id: z.string(), status: z.string() });
+const Answer = z.object({ id: z.string(), status: z.string() });
 
 /** Ezren offers Kyra's longsword to Mordred, whom he also owns, and gets the offer's id. */
 export async function offered(handler: AnyElysia, id: string): Promise<string> {
