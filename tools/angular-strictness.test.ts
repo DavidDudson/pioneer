@@ -24,6 +24,16 @@ describe('declaresComponent', () => {
     expect(declaresComponent('@Directive ({})\nexport class A {}')).toBe(true);
   });
 
+  test('ignores a decorator named in a comment or string', () => {
+    expect(declaresComponent('// Example: @Component({})\nexport class A {}')).toBe(false);
+    expect(declaresComponent('/**\n * @Directive({})\n */\nexport class A {}')).toBe(false);
+    expect(declaresComponent("const text = '@Component({})';")).toBe(false);
+  });
+
+  test('finds an indented decorator', () => {
+    expect(declaresComponent('  @Component({})\nclass A {}')).toBe(true);
+  });
+
   test('ignores other decorators', () => {
     expect(declaresComponent('@Injectable()\nexport class A {}')).toBe(false);
   });

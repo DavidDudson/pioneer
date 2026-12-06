@@ -10,7 +10,7 @@ import type { AngularProject } from './angular-strictness.ts';
 const IGNORED = /(?:^|\/)(?:node_modules|dist)\//u;
 
 async function readProject(root: string): Promise<AngularProject> {
-  const parsed = TSCONFIG.safeParse(await Bun.file(`${root}/tsconfig.json`).json());
+  const parsed = TSCONFIG.safeParse(Bun.JSONC.parse(await Bun.file(`${root}/tsconfig.json`).text()));
 
   if (!parsed.success) {
     throw new Error(`${root}/tsconfig.json: angularCompilerOptions is malformed`, { cause: parsed.error });
