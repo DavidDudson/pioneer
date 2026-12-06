@@ -20,7 +20,7 @@ const RUNNER_CONFIG = 'tools/vitest/browser.config.ts';
 /** `test` for an Angular project with a spec tsconfig: the Angular unit-test builder on Vitest, in a browser. `nx.json` `targetDefaults` give its caching. */
 export function inferAngularTest(
   { root, isAngular, exists }: ProjectFacts,
-  report: string | undefined = timingsReport(root),
+  report: string | false = timingsReport(root),
 ): TargetConfiguration | undefined {
   const hasSpecConfig = isAngular && exists(SPEC_CONFIG);
 
@@ -39,8 +39,7 @@ export function inferAngularTest(
   const setup = exists(SETUP_FILE) ? { ...options, setupFiles: [`${root}/${SETUP_FILE}`] } : options;
   // With a timings directory (CI), the console report stays and a JUnit file with each spec's duration is added.
 
-  const reported =
-    report === undefined ? setup : { ...setup, reporters: ['default', ['junit', { outputFile: report }]] };
+  const reported = report === false ? setup : { ...setup, reporters: ['default', ['junit', { outputFile: report }]] };
 
   return {
     executor: '@angular/build:unit-test',

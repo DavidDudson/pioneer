@@ -137,25 +137,50 @@ export interface SpecTiming {
   readonly seconds: number;
 }
 
-const SUITE = /<testsuite(?<attributes>\s[^>]*)>(?<body>[\s\S]*?)<\/testsuite>/gv;
-const CASE_TIME = /<testcase\s[^>]*\stime="(?<seconds>[\d.]+)"/gv;
+// oxlint-disable-next-line security/detect-unsafe-regex -- one optional group whose repeat is a class that excludes `>`, read only from CI's own JUnit reports
+const JUNIT_TAG = /<(?<closing>\/)?(?<tag>testsuite|testcase)(?<attributes>\s[^>]*)?>/gv;
+const TIME_ATTRIBUTE = /\stime="(?<value>[\d.]+)"/v;
 const FILE_ATTRIBUTE = /\sfile="(?<value>[^"]*)"/v;
 const NAME_ATTRIBUTE = /\sname="(?<value>[^"]*)"/v;
 
-/** Seconds per spec file in a JUnit report: a suite's test cases summed under its `file` (or else its `name`). */
+/** The `.ts` file a suite's attributes name: its `file`, or else its `name`. */
+function suiteFile(attributes: string): string | undefined {
+  const file = FILE_ATTRIBUTE.exec(attributes)?.groups?.['value'] ?? NAME_ATTRIBUTE.exec(attributes)?.groups?.['value'];
+
+  return file?.endsWith('.ts') === true ? file : undefined;
+}
+
+/** Adds a test case's time to the file whose suite encloses it; a case outside any file's suite is not counted. */
+function addCase(totals: Map<string, number>, file: string | undefined, attributes: string): void {
+  if (file !== undefined) {
+    const seconds = Number(TIME_ATTRIBUTE.exec(attributes)?.groups?.['value'] ?? 0);
+
+    totals.set(file, (totals.get(file) ?? 0) + seconds);
+  }
+}
+
+/**
+ * Seconds per spec file in a JUnit report: each test case's time, added to the nearest enclosing suite that names a
+ * `.ts` file. Bun nests a suite per `describe` inside its file's suite, so suites are tracked by depth.
+ */
 export function parseJunit(xml: string): Array<SpecTiming> {
   const totals = new Map<string, number>();
+  const open: Array<string | undefined> = [];
 
-  for (const suite of xml.matchAll(SUITE)) {
-    const { attributes = '', body = '' } = suite.groups ?? {};
+  for (const match of xml.matchAll(JUNIT_TAG)) {
+    const { closing, tag, attributes = '' } = match.groups ?? {};
+    const selfClosing = attributes.endsWith('/');
 
-    const file =
-      FILE_ATTRIBUTE.exec(attributes)?.groups?.['value'] ?? NAME_ATTRIBUTE.exec(attributes)?.groups?.['value'];
-
-    const seconds = [...body.matchAll(CASE_TIME)].reduce((sum, match) => sum + Number(match.groups?.['seconds']), 0);
-
-    if (file?.endsWith('.ts') === true) {
-      totals.set(file, (totals.get(file) ?? 0) + seconds);
+    if (tag === 'testsuite' && closing !== undefined) {
+      open.pop();
+    } else if (tag === 'testsuite' && !selfClosing) {
+      open.push(suiteFile(attributes));
+    } else if (tag === 'testcase' && closing === undefined) {
+      addCase(
+        totals,
+        open.findLast((each) => each !== undefined),
+        attributes,
+      );
     }
   }
 

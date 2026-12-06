@@ -19,8 +19,8 @@ describe('timingsReport', () => {
     expect(timingsReport('libs/a/ui', 'test-results')).toBe('test-results/libs-a-ui.xml');
   });
 
-  test.each([undefined, ''])('has no file for the directory %p', (directory) => {
-    expect(timingsReport('libs/a/ui', directory)).toBeUndefined();
+  test.each([false, ''])('has no file for the directory %p', (directory) => {
+    expect(timingsReport('libs/a/ui', directory)).toBe(false);
   });
 });
 
@@ -38,11 +38,11 @@ describe('test targets with a report', () => {
   });
 
   test('without a report neither target changes', () => {
-    expect(inferBunTest(projectOf('libs/a/domain', false, ['a.test.ts']), undefined)?.command).toBe(
+    expect(inferBunTest(projectOf('libs/a/domain', false, ['a.test.ts']), false)?.command).toBe(
       'bun test libs/a/domain',
     );
-    expect(
-      inferAngularTest(projectOf('libs/a/ui', true, ['tsconfig.spec.json']), undefined)?.options,
-    ).not.toHaveProperty('reporters');
+    expect(inferAngularTest(projectOf('libs/a/ui', true, ['tsconfig.spec.json']), false)?.options).not.toHaveProperty(
+      'reporters',
+    );
   });
 });

@@ -13,6 +13,71 @@ import { LEGAL_BOOKS } from './legal-books';
 import { LEGAL_IMPORTS } from './legal-imports';
 import { ORC_ATTRIBUTION } from './orc-attribution';
 
+const ORC = 'ORC License';
+const OGL = 'Open Game License 1.0a';
+
+/** Every book as the page lists it, in registry order: its title and the licence it is shared under. */
+const LISTED_BOOKS: ReadonlyArray<readonly [title: string, license: string | undefined]> = [
+  ['Player Core', ORC],
+  ['GM Core', ORC],
+  ['Monster Core', ORC],
+  ['Monster Core 2', ORC],
+  ['NPC Core', ORC],
+  ['Player Core 2', ORC],
+  ['Lost Omens Divine Mysteries', ORC],
+  ['Treasure Vault (Remastered)', ORC],
+  ['Howl of the Wild', ORC],
+  ['War of Immortals', ORC],
+  ['Lost Omens The Mwangi Expanse', OGL],
+  ['Secrets of Magic', OGL],
+  ['Rage of Elements', OGL],
+  ['Lost Omens Tian Xia Character Guide', ORC],
+  ['Dark Archive (Remastered)', ORC],
+  ['Lost Omens Character Guide', OGL],
+  ['Lost Omens Impossible Lands', OGL],
+  ['Lost Omens Ancestry Guide', OGL],
+  ['Impossible Magic', ORC],
+  ['Guns & Gears', ORC],
+  ['Battlecry!', ORC],
+  ['Lost Omens Cheliax, Infernal Inheritance', ORC],
+  ['Lost Omens Rival Academies', ORC],
+  ['Lost Omens Shining Kingdoms', ORC],
+  ['Lost Omens Draconic Codex', ORC],
+  ['Lost Omens Hellfire Dispatches', ORC],
+  ['Lost Omens High Seas', ORC],
+  ['Season of Ghosts', ORC],
+  ['Hellbreakers', ORC],
+  ['Gatewalkers', ORC],
+  ['Myth-Speakers', ORC],
+  ['Revenge of the Runelords', ORC],
+  ['Secrets of the Unlit Star', ORC],
+  ['Troubles in Grayce', ORC],
+  ["Hell's Destiny", ORC],
+  ['Bastion of Blasphemies', ORC],
+  ["The Dead God's Hand", ORC],
+  ['Wardens of Wildwood', ORC],
+  ['Curtain Call', ORC],
+  ['Triumph of the Tusk', ORC],
+  ['Spore War', ORC],
+  ['Shades of Blood', ORC],
+  ['Prey for Death', ORC],
+  ['Claws of the Tyrant', ORC],
+  ['Pathfinder Society Clockwork Mystery', ORC],
+  ['Lost Omens Tian Xia World Guide', ORC],
+  ['Foolish Housekeeping and Other Articles', ORC],
+  ['Core Rulebook', OGL],
+  ["Advanced Player's Guide", OGL],
+  ['Book of the Dead', OGL],
+  ['Lost Omens Knights of Lastwall', OGL],
+  ['Gamemastery Guide', OGL],
+  ['Dark Archive', OGL],
+  ['Bestiary', OGL],
+  ['Bestiary 2', OGL],
+  ['Bestiary 3', OGL],
+  ['The Show Must Go On', OGL],
+  ['Pioneer Extra Rules', undefined],
+];
+
 function present<TValue>(value: TValue | null | undefined): TValue {
   if (value === null || value === undefined) {
     throw new Error('Expected element to be rendered');
@@ -104,16 +169,8 @@ describe('LegalPage', () => {
       license: /Paizo · (?<license>.+)$/u.exec(book.textContent.trim())?.groups?.['license'],
     }));
 
+    expect(rows).toStrictEqual(LISTED_BOOKS.map(([title, license]) => ({ title, license })));
     expect(rows).toHaveLength(LEGAL_BOOKS.length);
-    expect(rows[0]).toStrictEqual({ title: 'Player Core', license: 'ORC License' });
-    expect(rows.find((row) => row.title === 'Bestiary')).toStrictEqual({
-      title: 'Bestiary',
-      license: 'Open Game License 1.0a',
-    });
-    expect(new Set(rows.map((row) => row.license))).toStrictEqual(
-      new Set(['ORC License', 'Open Game License 1.0a', undefined]),
-    );
-    expect(rows.find((row) => row.title === 'Pioneer Extra Rules')?.license).toBeUndefined();
   });
 
   it('names the Foundry release each official pack was imported from, and that it has been edited since', async () => {
@@ -124,7 +181,12 @@ describe('LegalPage', () => {
 
     expect(packs).toHaveLength(LEGAL_IMPORTS.length);
     expect(packs[0]).toMatch(/^Player Core\s*Foundry release pf2e-8\.6\.0$/u);
-    expect(packs.every((pack) => pack.endsWith('Foundry release pf2e-8.6.0'))).toBe(true);
+    expect(packs.map((pack) => pack.replace(/\s*Foundry release .+$/u, ''))).toStrictEqual(
+      expect.arrayContaining(['Player Core', 'Bestiary']),
+    );
+    expect(packs.map((pack) => /Foundry release (?<release>.+)$/u.exec(pack)?.groups?.['release'])).toStrictEqual(
+      LEGAL_IMPORTS.map((imported) => imported.release),
+    );
     expect(foundry.textContent).toContain('then corrected and enriched by Pioneer contributors');
   });
 });

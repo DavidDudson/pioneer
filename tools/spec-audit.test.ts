@@ -82,6 +82,22 @@ describe('worst', () => {
   });
 });
 
+describe('parseJunit nesting', () => {
+  test('sums the cases of every describe under the file suite, and skips suites outside a file', () => {
+    const xml = [
+      '<testsuites>',
+      '<testsuite name="a.test.ts" file="a.test.ts">',
+      '<testsuite name="one"><testcase name="x" time="0.5"/><testcase name="y" time="0.25"></testcase></testsuite>',
+      '<testsuite name="two"><testcase name="z" time="1"/></testsuite>',
+      '</testsuite>',
+      '<testsuite name="loose"><testcase name="w" time="9"/></testsuite>',
+      '</testsuites>',
+    ].join('');
+
+    expect(parseJunit(xml)).toStrictEqual([{ file: 'a.test.ts', seconds: 1.75 }]);
+  });
+});
+
 describe('parseJunit', () => {
   test("sums a suite's test cases under its file", () => {
     const xml = [

@@ -51,8 +51,11 @@ const offlineLoader = (): CountingLoader =>
     throw new Error('offline');
   });
 
-/** Lets the microtasks in which the host handles a loader's result run. */
+/** Lets every microtask in which the host handles a loader's result run: the host's load is not an Angular pending task, so `whenStable` alone resolves too early. */
 async function settle(): Promise<void> {
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 0);
+  });
   await TestBed.inject(ApplicationRef).whenStable();
 }
 

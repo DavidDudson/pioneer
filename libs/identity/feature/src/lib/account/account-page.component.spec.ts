@@ -44,12 +44,17 @@ class FakeSession {
   // oxlint-disable-next-line eslint/class-methods-use-this -- `SessionStore.known` is a signal the page calls; the fake has nothing to read
   public readonly known = (): boolean => true;
 
+  /** Which sign-out ran, in order, so a spec tells signing out here from signing out everywhere. */
+  public readonly signOuts: Array<'here' | 'everywhere'> = [];
+
   public readonly signedOut = (): void => {
     this.signedIn = false;
+    this.signOuts.push('here');
   };
 
   public readonly signOutEverywhere = async (): Promise<void> => {
     this.signedIn = false;
+    this.signOuts.push('everywhere');
   };
 
   public readonly showSignIn = async (): Promise<void> => {
@@ -149,7 +154,7 @@ describe('AccountPage', () => {
     await listing(root, 1);
 
     expect(api.sessions).toStrictEqual([THIS_BROWSER]);
-    expect(session.signedIn).toBe(true);
+    expect(session.signOuts).toStrictEqual([]);
   });
 
   it('revoking this browser signs it out', async () => {
@@ -158,7 +163,7 @@ describe('AccountPage', () => {
     button(root, 'Sign out').click();
 
     await vi.waitFor(() => {
-      expect(session.signedIn).toBe(false);
+      expect(session.signOuts).toStrictEqual(['here']);
     });
   });
 
@@ -168,12 +173,12 @@ describe('AccountPage', () => {
     await vi.waitFor(() => {
       expect(root.textContent).toContain('this one included?');
     });
-    expect(session.signedIn).toBe(true);
+    expect(session.signOuts).toStrictEqual([]);
 
     const asking = [...root.querySelectorAll('button')].find((each) => each.textContent.includes('Press again'));
     asking?.click();
     await vi.waitFor(() => {
-      expect(session.signedIn).toBe(false);
+      expect(session.signOuts).toStrictEqual(['everywhere']);
     });
   });
 

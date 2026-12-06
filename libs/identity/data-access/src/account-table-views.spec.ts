@@ -27,6 +27,8 @@ const COMFORTABLE: TableViewPreferences = { density: TableDensity.Comfortable };
 class FakeAccount {
   /** The bodies of the saves it accepted. */
   public readonly saved: Array<TableViewPreferences | undefined> = [];
+  /** The table each accepted save was for, beside `saved`. */
+  public readonly savedFor: Array<string> = [];
   /** How many requests are still to fail, with the error each gets, read or save. */
   public readonly failures: Array<Error> = [];
   /** The endpoints asked of it. */
@@ -51,6 +53,7 @@ class FakeAccount {
     }
 
     this.saved.push(input.body);
+    this.savedFor.push(input.params.entity);
 
     return {};
   };
@@ -100,6 +103,7 @@ describe('account table views', () => {
     await views.update('characters', () => COMPACT);
     expect(views.stored('characters')).toStrictEqual(COMPACT);
     expect(account.saved).toStrictEqual([COMPACT]);
+    expect(account.savedFor).toStrictEqual(['characters']);
   });
 
   it('applies a change to what the account stored, not to nothing', async () => {
