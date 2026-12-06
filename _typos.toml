@@ -10,6 +10,8 @@ extend-exclude = [
   "content/import/*.json",
   # Vendored agent skills (skills-lock.json), kept as published.
   ".agents/**",
+  # German terms beside their English source (translator glossary).
+  "docs/translation-glossary.md",
 ]
 
 [default]
