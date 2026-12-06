@@ -786,6 +786,7 @@ export default defineConfig({
         'tools/enrich-triggers.ts',
         'tools/enrich-removals.ts',
         'tools/bench.ts',
+        'tools/nx-cache-report-run.ts',
         'tools/page-budget.ts',
         'tools/check-message-keys.ts',
         'tools/check-angular-strictness.ts',
