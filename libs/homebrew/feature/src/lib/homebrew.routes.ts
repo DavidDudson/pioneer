@@ -9,7 +9,14 @@ import { HomebrewStore } from './data/homebrew-store';
 
 /** What every homebrew page needs: its server state and its messages. */
 function homebrewProviders(): Array<Provider | EnvironmentProviders> {
-  return [HomebrewStore, provideMessageScope('homebrew', { [Locale.English]: async () => import('../i18n/en.json') })];
+  return [
+    HomebrewStore,
+    provideMessageScope('homebrew', {
+      [Locale.English]: async () => import('../i18n/en.json'),
+      [Locale.German]: async () => import('../i18n/de.json'),
+      [Locale.French]: async () => import('../i18n/fr.json'),
+    }),
+  ];
 }
 
 /** Lazy routes for the homebrew bounded context. */

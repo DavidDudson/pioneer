@@ -1,0 +1,68 @@
+{
+  "roll": {
+    "card": {
+      "total": "Total {total}",
+      "die": "{face}",
+      "droppedDie": "{face} écarté",
+      "termValue": "= {value}",
+      "keptRoll": "Jet {number} : {total}, conservé",
+      "discardedRoll": "Jet {number} : {total}, écarté",
+      "damageTaken": "Dégâts subis : {taken}",
+      "persistentTaken": "Dégâts persistants : {taken} à la fin de chaque tour",
+      "instanceTaken": "{dealt} infligés, {taken} subis",
+      "adjusted": "{from} à {to}, de {source}",
+      "dcLabel": "DD",
+      "dcInvalid": "Saisissez un DD sous forme de nombre entier.",
+      "rolledWith": "Jet effectué avec"
+    },
+    "toggles": {
+      "perRoll": "Ne compte que pour ce jet",
+      "remembered": "Conservé entre les jets"
+    },
+    "degree": {
+      "criticalSuccess": "Réussite critique",
+      "success": "Réussite",
+      "failure": "Échec",
+      "criticalFailure": "Échec critique"
+    },
+    "natural": {
+      "high": "20 naturel !",
+      "low": "1 naturel !"
+    },
+    "toast": {
+      "unadjusted": "sur {total}",
+      "openLog": "Journal des jets"
+    },
+    "outcome": {
+      "basicSave": {
+        "criticalSuccess": "Ne subit aucun dégât",
+        "success": "Subit la moitié des dégâts",
+        "failure": "Subit tous les dégâts",
+        "criticalFailure": "Subit le double des dégâts"
+      }
+    },
+    "damageCategory": {
+      "persistent": "Persistant",
+      "splash": "Éclaboussure"
+    },
+    "damageType": {
+      "bludgeoning": "Contondant",
+      "piercing": "Perforant",
+      "slashing": "Tranchant",
+      "acid": "Acide",
+      "cold": "Froid",
+      "electricity": "Électricité",
+      "fire": "Feu",
+      "sonic": "Sonique",
+      "vitality": "Vitalité",
+      "void": "Vide",
+      "force": "Force",
+      "spirit": "Spirituel",
+      "mental": "Mental",
+      "poison": "Poison",
+      "bleed": "Saignement",
+      "precision": "Précision",
+      "untyped": "Sans type"
+    }
+  }
+}

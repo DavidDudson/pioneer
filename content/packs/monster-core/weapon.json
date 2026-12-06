@@ -247,7 +247,18 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 2,
+        "dieSize": "d6",
+        "predicate": ["target:trait:plant"],
+        "display": {
+          "label": "vs. plants"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.o9IErbpmItz9NZT3"
     },

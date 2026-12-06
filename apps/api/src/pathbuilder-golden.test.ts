@@ -14,8 +14,7 @@ import type {
 } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { ContentRegistry } from '@pioneer/rules/sdk';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 /** Time for the first import of an export over every official pack; later tests reuse it. */
@@ -73,24 +72,31 @@ const summary = (differences: ReadonlyArray<Discrepancy>): Array<string> =>
  */
 describe('Pathbuilder exports over the official packs', () => {
   test(
-    'Briar Rose differs in Hit Points, focus points and the skill ranks her build does not reach',
+    'Briar Rose differs in focus points and the skill ranks her build does not reach',
     async () => {
       const { report } = await imported(briarRoseExport);
       expect(report.discrepancies.compared).toBe(COMPARED_BRIAR);
       /**
+       * Skills: the import enables Automatic Bonus Progression (her export lists Potency Bonus mods), whose skill item bonus the content gives to every skill; Pathbuilder lists it on the skills the player chose, so the rest read 2 high.
        * Dream Magic DC: accepted, not a bug. Pioneer has one spellcasting rank for every tradition (ADR-0040, as Foundry's pf2e keeps it), so the DC reads that one rank (30); Pathbuilder computes it differently (28).
        */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'hp:max: Pathbuilder 151, Pioneer 140',
         'focus-points: Pathbuilder 3, Pioneer 1',
-        'perception: Pathbuilder 21, Pioneer 20',
-        'skill:diplomacy: Pathbuilder 15, Pioneer 13',
-        'skill:medicine: Pathbuilder 18, Pioneer 5',
-        'skill:nature: Pathbuilder 24, Pioneer 20',
-        'skill:performance: Pathbuilder 13, Pioneer 0',
-        'skill:religion: Pathbuilder 23, Pioneer 20',
-        'skill:society: Pathbuilder 16, Pioneer 3',
-        'skill:thievery: Pathbuilder 16, Pioneer 3',
+        'skill:acrobatics: Pathbuilder 16, Pioneer 18',
+        'skill:arcana: Pathbuilder 18, Pioneer 20',
+        'skill:athletics: Pathbuilder 0, Pioneer 2',
+        'skill:crafting: Pathbuilder 16, Pioneer 18',
+        'skill:deception: Pathbuilder 0, Pioneer 2',
+        'skill:intimidation: Pathbuilder 13, Pioneer 15',
+        'skill:medicine: Pathbuilder 18, Pioneer 7',
+        'skill:nature: Pathbuilder 24, Pioneer 22',
+        'skill:occultism: Pathbuilder 18, Pioneer 20',
+        'skill:performance: Pathbuilder 13, Pioneer 2',
+        'skill:religion: Pathbuilder 23, Pioneer 22',
+        'skill:society: Pathbuilder 16, Pioneer 5',
+        'skill:stealth: Pathbuilder 16, Pioneer 18',
+        'skill:survival: Pathbuilder 18, Pioneer 20',
+        'skill:thievery: Pathbuilder 16, Pioneer 5',
         'spell-dc:dream-magic: Pathbuilder 28, Pioneer 30',
         'skill:diplomacy: Pathbuilder expert, Pioneer trained',
         'skill:medicine: Pathbuilder trained, Pioneer untrained',
@@ -105,30 +111,32 @@ describe('Pathbuilder exports over the official packs', () => {
   );
 
   test(
-    'Mordred differs in AC, the champion focus spell DC, the class DC and the skill ranks his build does not reach',
+    'Mordred differs in the champion focus spell DC, the class DC and the skill ranks his build does not reach',
     async () => {
       const { report } = await imported(mordredExport);
       expect(report.discrepancies.compared).toBe(COMPARED);
       /**
        * Class DC: accepted. Champion Expertise raises the champion class DC to expert (Player Core 2), so Pioneer's 30 follows the rules; Pathbuilder keeps it trained (28).
-       * Champion focus spell DC: 1 low because the Cha modifier is 5 for the level 5 free boost that has no slot (#1608).
-       * Perception: 1 low in both builds. Pathbuilder's mods give Perception a +1 potency bonus that no item in the content grants, and it is not Mordred's Encumbered condition (that is Dex only).
+       * Champion focus spell DC: 1 low because the Cha modifier is 5 for the repeated gradual Cha boost that has no slot (#2782).
+       * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
-      /** AC: Pioneer's engine is 34 before Encumbered's Clumsy 1 (-1 on Dex-based AC). He carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, and the No Encumbrance variant rule lifts the condition. */
+      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match. */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'ac: Pathbuilder 34, Pioneer 33',
-        'perception: Pathbuilder 20, Pioneer 19',
-        'save:reflex: Pathbuilder 17, Pioneer 16',
-        'skill:acrobatics: Pathbuilder 0, Pioneer -1',
-        'skill:athletics: Pathbuilder 23, Pioneer 22',
-        'skill:deception: Pathbuilder 20, Pioneer 19',
-        'skill:diplomacy: Pathbuilder 27, Pioneer 21',
-        'skill:intimidation: Pathbuilder 22, Pioneer 19',
-        'skill:occultism: Pathbuilder 17, Pioneer 15',
-        'skill:performance: Pathbuilder 20, Pioneer 5',
-        'skill:stealth: Pathbuilder 0, Pioneer -1',
-        'skill:survival: Pathbuilder 17, Pioneer 3',
-        'skill:thievery: Pathbuilder 0, Pioneer -1',
+        'skill:acrobatics: Pathbuilder 0, Pioneer 2',
+        'skill:arcana: Pathbuilder 15, Pioneer 17',
+        'skill:athletics: Pathbuilder 23, Pioneer 24',
+        'skill:crafting: Pathbuilder 15, Pioneer 17',
+        'skill:deception: Pathbuilder 20, Pioneer 21',
+        'skill:diplomacy: Pathbuilder 27, Pioneer 23',
+        'skill:intimidation: Pathbuilder 22, Pioneer 21',
+        'skill:medicine: Pathbuilder 17, Pioneer 19',
+        'skill:nature: Pathbuilder 17, Pioneer 19',
+        'skill:performance: Pathbuilder 20, Pioneer 7',
+        'skill:religion: Pathbuilder 19, Pioneer 21',
+        'skill:society: Pathbuilder 1, Pioneer 3',
+        'skill:stealth: Pathbuilder 0, Pioneer 2',
+        'skill:survival: Pathbuilder 17, Pioneer 5',
+        'skill:thievery: Pathbuilder 0, Pioneer 2',
         'class-dc: Pathbuilder 28, Pioneer 30',
         'spell-dc:champion-focus: Pathbuilder 32, Pioneer 31',
         'class-dc: Pathbuilder trained, Pioneer expert',
@@ -170,6 +178,21 @@ describe('Pathbuilder feats over the official packs', () => {
       const { character } = await imported(mordredExport);
       const picked = new Set<unknown>(Object.values(character.document.build.choices));
       expect(MORDRED_PLACED.filter((id) => !picked.has(id))).toStrictEqual([]);
+    },
+    LOAD_TIMEOUT_MS,
+  );
+});
+
+describe('Pathbuilder gradual attribute boosts over the official packs', () => {
+  test(
+    "Mordred's boosts sit in the slot of the level each was taken at, under the Gradual Attribute Boosts variant",
+    async () => {
+      const { character } = await imported(mordredExport);
+      const { choices } = character.document.build;
+      const picked = [2, 3, 7, 10, 12].map((level) => choices[SlotKey.parse(`boost:${level}:free:0`)]);
+      expect<ReadonlyArray<ChoiceValue | undefined>>(picked).toStrictEqual(
+        ['wis', 'cha', 'con', 'str', 'cha'].map((attribute) => ChoiceValue.parse(attribute)),
+      );
     },
     LOAD_TIMEOUT_MS,
   );
@@ -279,6 +302,29 @@ describe('Pathbuilder item names over the official packs', () => {
         .flatMap((group) => group.names.map(({ name }) => name));
 
       expect(unmatched).not.toContain("Healer's Tools");
+    },
+    LOAD_TIMEOUT_MS,
+  );
+
+  test(
+    'a graded or parenthesised variant of a loaded item matches it',
+    async () => {
+      const reports = await Promise.all([briarRoseExport, mordredExport].map(async (exported) => imported(exported)));
+
+      const unmatched = reports.flatMap(({ report }) =>
+        report.unmatched
+          .filter((group) => group.kind === ImportKind.Item)
+          .flatMap((group) => group.names.map(({ name }) => name)),
+      );
+
+      const variants = new Set([
+        "Staff of Nature's Vengeance (Greater)",
+        'Rope of Climbing (Lesser)',
+        'Feather Token (Bird)',
+        'Feather Token (Holly Bush)',
+      ]);
+
+      expect(unmatched.filter((name) => variants.has(name))).toStrictEqual([]);
     },
     LOAD_TIMEOUT_MS,
   );

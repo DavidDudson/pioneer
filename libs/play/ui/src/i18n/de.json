@@ -1,0 +1,68 @@
+{
+  "roll": {
+    "card": {
+      "total": "Gesamt {total}",
+      "die": "{face}",
+      "droppedDie": "{face} gestrichen",
+      "termValue": "= {value}",
+      "keptRoll": "Wurf {number}: {total}, behalten",
+      "discardedRoll": "Wurf {number}: {total}, verworfen",
+      "damageTaken": "Erlittener Schaden: {taken}",
+      "persistentTaken": "Andauernder Schaden: {taken} am Ende jeder Runde",
+      "instanceTaken": "{dealt} verursacht, {taken} erlitten",
+      "adjusted": "{from} zu {to}, von {source}",
+      "dcLabel": "SG",
+      "dcInvalid": "Geben Sie einen SG als ganze Zahl ein.",
+      "rolledWith": "Gewürfelt mit"
+    },
+    "toggles": {
+      "perRoll": "Zählt nur für diesen Wurf",
+      "remembered": "Bleibt zwischen Würfen erhalten"
+    },
+    "degree": {
+      "criticalSuccess": "Kritischer Erfolg",
+      "success": "Erfolg",
+      "failure": "Fehlschlag",
+      "criticalFailure": "Kritischer Fehlschlag"
+    },
+    "natural": {
+      "high": "Natürliche 20!",
+      "low": "Natürliche 1!"
+    },
+    "toast": {
+      "unadjusted": "von {total}",
+      "openLog": "Wurfprotokoll"
+    },
+    "outcome": {
+      "basicSave": {
+        "criticalSuccess": "Erleidet keinen Schaden",
+        "success": "Erleidet halben Schaden",
+        "failure": "Erleidet vollen Schaden",
+        "criticalFailure": "Erleidet doppelten Schaden"
+      }
+    },
+    "damageCategory": {
+      "persistent": "Andauernd",
+      "splash": "Streuschaden"
+    },
+    "damageType": {
+      "bludgeoning": "Wucht",
+      "piercing": "Stich",
+      "slashing": "Hieb",
+      "acid": "Säure",
+      "cold": "Kälte",
+      "electricity": "Elektrizität",
+      "fire": "Feuer",
+      "sonic": "Schall",
+      "vitality": "Vitalität",
+      "void": "Leere",
+      "force": "Kraft",
+      "spirit": "Geist",
+      "mental": "Mental",
+      "poison": "Gift",
+      "bleed": "Blutung",
+      "precision": "Präzision",
+      "untyped": "Ungetypt"
+    }
+  }
+}

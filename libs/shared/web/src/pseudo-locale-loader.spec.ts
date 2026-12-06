@@ -26,11 +26,10 @@ describe(loaderFor, () => {
 
 describe('a shipped translation', () => {
   it('drops untranslated messages so the source shows for them', async () => {
-    // SAFETY: `Locale` has only `en` until the locales layer, so a second language is cast in to exercise the filter.
     const loaders = withPseudoLocale({
       en: async () => english,
       de: async () => ({ greeting: '', other: 'Ja' }),
-    } as never);
+    });
 
     await expect(loaders['de']?.()).resolves.toStrictEqual({ other: 'Ja' });
   });

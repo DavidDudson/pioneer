@@ -1413,7 +1413,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:bizarre-transformation"]
+        "predicate": ["option:spellshape:bizarre-transformation"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bizarre-transformation",
+            "label": "Bizarre Transformation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -3429,7 +3444,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:cryptic-spell"]
+        "predicate": ["option:spellshape:cryptic-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "cryptic-spell",
+            "label": "Cryptic Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -9043,7 +9073,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:into-the-future"]
+        "predicate": ["option:spellshape:into-the-future"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "into-the-future",
+            "label": "Into the Future"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -17828,11 +17873,26 @@
           }
         ],
         "predicate": [
-          "spellshape:unlimited-potential",
+          "option:spellshape:unlimited-potential",
           {
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unlimited-potential",
+            "label": "Unlimited Potential"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -19185,7 +19245,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:what-could-have-been"]
+        "predicate": ["option:spellshape:what-could-have-been"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "what-could-have-been",
+            "label": "What Could Have Been"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

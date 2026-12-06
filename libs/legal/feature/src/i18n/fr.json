@@ -1,0 +1,59 @@
+{
+  "page": {
+    "title": "",
+    "description": ""
+  },
+  "communityUse": {
+    "heading": "",
+    "beforePolicyLink": "",
+    "policyLink": "",
+    "afterPolicyLink": "",
+    "siteLink": "",
+    "end": "",
+    "free": ""
+  },
+  "orc": {
+    "heading": "",
+    "scope": "",
+    "reserved": "",
+    "notice": "",
+    "licenseLink": "",
+    "designated": "",
+    "attribution": {
+      "heading": "",
+      "intro": "",
+      "rulebooks": "",
+      "lostOmens": "",
+      "adventures": "",
+      "society": "",
+      "blog": ""
+    }
+  },
+  "ogl": {
+    "heading": "",
+    "scope": "",
+    "notice": "",
+    "licenseLink": "",
+    "attribution": {
+      "heading": "",
+      "intro": ""
+    }
+  },
+  "books": {
+    "heading": "",
+    "intro": "",
+    "detail": ""
+  },
+  "foundry": {
+    "heading": "",
+    "derived": "",
+    "edited": "",
+    "release": "",
+    "affiliation": "",
+    "repositoryLink": ""
+  },
+  "caches": {
+    "heading": "",
+    "intro": ""
+  }
+}

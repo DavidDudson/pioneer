@@ -1,0 +1,130 @@
+{
+  "account": {
+    "title": "Konto",
+    "signedOut": "Melden Sie sich an, um Ihr Konto zu sehen.",
+    "signIn": "Anmelden",
+    "sessions": {
+      "heading": "Wo Sie angemeldet sind",
+      "description": "Ein Browser, den Sie nicht mehr nutzen, wird innerhalb von 30 Tagen abgemeldet. Melden Sie unbekannte Browser ab.",
+      "loadError": "Die Anmeldungen konnten nicht geladen werden.",
+      "current": "Dieser Browser",
+      "other": "Anderer Browser",
+      "signedIn": "Angemeldet",
+      "lastSeen": "Zuletzt verwendet",
+      "revoke": "Abmelden",
+      "signOutHere": "Abmelden"
+    },
+    "everywhere": {
+      "action": "Überall abmelden",
+      "confirm": "Von allen Browsern abmelden, auch von diesem? Erneut drücken"
+    }
+  },
+  "signIn": {
+    "title": "Anmelden",
+    "description": "Melden Sie sich an, um Charaktere zu speichern. Regeln und Inhalte bleiben für alle offen.",
+    "continueWith": {
+      "github": "Weiter mit GitHub",
+      "discord": "Weiter mit Discord",
+      "google": "Weiter mit Google"
+    },
+    "unavailable": "Die Anmeldung ist auf diesem Server nicht eingerichtet.",
+    "loadError": "Die Anmeldeoptionen konnten nicht geladen werden."
+  },
+  "signInFailed": {
+    "title": "Anmeldung nicht abgeschlossen",
+    "body": "Der Anbieter hat Ihre Identität nicht bestätigt, oder der Versuch hat zu lange gedauert. Es wurde nichts gespeichert. Sie können es erneut versuchen.",
+    "retry": "Erneut versuchen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "uiLocale": "Sprache",
+    "uiLocaleHint": "Menüs, Schaltflächen und Meldungen.",
+    "translateHelp": "Helfen Sie bei der Übersetzung von Pioneer",
+    "contentLocale": "Regelsprache",
+    "contentLocaleHint": "Regeltext, Talente, Zauber und Gegenstände. Kann von der Sprache oben abweichen.",
+    "distanceUnit": "Entfernungen",
+    "distanceUnitHint": "Meter: 1,5 m pro 5-ft-Feld, wie in übersetzten Büchern.",
+    "bodyFont": "Textschrift",
+    "bodyFontColumn": "Schrift",
+    "bodyFontHint": "Die Schrift für den Großteil des Textes. Lexend und OpenDyslexic sind für leichteres Lesen gestaltet.",
+    "bodyFonts": {
+      "thematic": "Crimson Pro (Standard)",
+      "readable": "Atkinson Hyperlegible",
+      "lexend": "Lexend",
+      "opendyslexic": "OpenDyslexic",
+      "system": "Schrift Ihres Geräts"
+    },
+    "monoFont": "Code-Schrift",
+    "monoFontHint": "Die Schrift für Code, Schlüssel und Würfelnotation.",
+    "monoFonts": {
+      "standard": "Fira Code",
+      "typewriter": "Courier Prime",
+      "system": "Gerät"
+    },
+    "distanceUnits": {
+      "feet": "Fuß",
+      "metres": "Meter"
+    },
+    "localeColumns": {
+      "native": "Sprache",
+      "english": "Auf Englisch",
+      "coverage": "Übersetzt"
+    },
+    "locales": {
+      "en": "Englisch",
+      "de": "Deutsch",
+      "fr": "Französisch"
+    },
+    "saveFailed": "Das konnte nicht in Ihrem Konto gespeichert werden. Ihre vorherige Auswahl ist wieder aktiv."
+  },
+  "reportBug": {
+    "title": "Fehler melden",
+    "description": "Sagen Sie uns, was schiefgelaufen ist. Wir lesen dazu die Seite, von der Sie kamen, Ihre Sprache und Ihren Browser.",
+    "attachedHeading": "Charakter angehängt",
+    "attached": "Eine Kopie von {{ name }} in ihrem aktuellen Zustand geht mit dieser Meldung an die Betreuer, damit wir sehen, was Sie gesehen haben. Spätere Änderungen am Charakter ändern die Kopie nicht.",
+    "shareLabel": "{{ name }} mit den Betreuern teilen",
+    "shareHint": "Deaktivieren Sie das Häkchen, um die Meldung ohne den Charakter zu senden.",
+    "descriptionLabel": "Was ist schiefgelaufen?",
+    "descriptionHint": "Was Sie erwartet haben und was stattdessen passiert ist.",
+    "stepsLabel": "Schritte zum Nachstellen",
+    "stepsHint": "Optional. Was Sie getan haben, bevor es passiert ist.",
+    "send": "Meldung senden",
+    "sending": "Wird gesendet",
+    "sentLabel": "Gesendet",
+    "sent": "Danke. Ihre Meldung wurde gesendet.",
+    "sentWithoutCharacter": "Danke. Ihre Meldung wurde gesendet, aber ohne den Charakter: Er konnte nicht kopiert werden.",
+    "failed": "Ihre Meldung konnte nicht gesendet werden. Nichts ging verloren; versuchen Sie es erneut.",
+    "tooMany": "Sie haben in dieser Stunde viele Meldungen gesendet. Versuchen Sie es später erneut."
+  },
+  "bugReports": {
+    "title": "Fehlermeldungen",
+    "description": "Was Leute gemeldet haben, neueste zuerst. Öffnen Sie eine Meldung, um sie zu lesen, ihren Stand zu setzen und den Charakter zu übernehmen.",
+    "empty": "Noch keine Fehlermeldungen.",
+    "loadError": "Die Fehlermeldungen konnten nicht geladen werden.",
+    "reporterGone": "ein nicht mehr vorhandenes Konto",
+    "hasCharacter": "Charakter geteilt",
+    "status": {
+      "open": "Offen",
+      "confirmed": "Bestätigt",
+      "fixed": "Behoben",
+      "declined": "Abgelehnt"
+    }
+  },
+  "bugReport": {
+    "title": "Fehlermeldung",
+    "loadError": "Diese Fehlermeldung konnte nicht geladen werden.",
+    "descriptionHeading": "Was schiefgelaufen ist",
+    "stepsHeading": "Schritte zum Nachstellen",
+    "noSteps": "Keine Schritte angegeben.",
+    "route": "Seite",
+    "build": "Build und Sprache",
+    "browser": "Browser",
+    "reporter": "Gemeldet von",
+    "statusHeading": "Aktueller Stand",
+    "statusError": "Der Stand konnte nicht geändert werden. Versuchen Sie es erneut.",
+    "characterHeading": "Charakter",
+    "characterHint": "Eine eingefrorene Kopie des Charakters, wie er beim Senden der Meldung war. Speichern Sie sie und öffnen Sie sie dann auf der Charakterseite mit Importieren: Sie wird zu einer Kopie Ihres eigenen Charakters.",
+    "saveCharacter": "Charakterdatei speichern",
+    "noCharacter": "Der Melder hat keinen Charakter geteilt."
+  }
+}

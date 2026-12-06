@@ -14,7 +14,7 @@
           "matchingUrlPattern": "/characters$",
           "assertions": {
             "resource-summary:total:count": ["error", { "aggregationMethod": "median", "maxNumericValue": 510 }],
-            "resource-summary:total:size": ["error", { "aggregationMethod": "median", "maxNumericValue": 4800000 }],
+            "resource-summary:total:size": ["error", { "aggregationMethod": "median", "maxNumericValue": 4700000 }],
             "largest-contentful-paint": ["error", { "aggregationMethod": "median", "maxNumericValue": 1000 }]
           }
         },

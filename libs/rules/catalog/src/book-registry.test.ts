@@ -86,6 +86,7 @@ describe('book registry', () => {
         'mwangi-expanse',
         'myth-speakers',
         'npc-core',
+        'pioneer-extra-rules',
         'player-core',
         'player-core-2',
         'prey-for-death',
@@ -111,10 +112,10 @@ describe('book registry', () => {
     );
   });
 
-  test('every registered book has a title key and its AoN Sources page', () => {
+  test('every registered book has a title key, and every Paizo book its AoN Sources page', () => {
     for (const book of bookRegistry.books) {
       expect(BOOK_TITLES.has(book.id)).toBe(true);
-      expect(book.aonSourceUrl).toBeDefined();
+      expect(book.aonSourceUrl !== undefined || book.publisher === Publisher.Pioneer).toBe(true);
     }
   });
 

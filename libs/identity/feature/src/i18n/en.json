@@ -39,6 +39,7 @@
     "title": "Settings",
     "uiLocale": "Language",
     "uiLocaleHint": "Menus, buttons and messages.",
+    "translateHelp": "Help translate Pioneer",
     "contentLocale": "Rules language",
     "contentLocaleHint": "Rules text, feats, spells and items. Can differ from the language above.",
     "distanceUnit": "Distances",
@@ -70,7 +71,9 @@
       "coverage": "Translated"
     },
     "locales": {
-      "en": "English"
+      "en": "English",
+      "de": "German",
+      "fr": "French"
     },
     "saveFailed": "Could not save that to your account. Your previous choice is back."
   },

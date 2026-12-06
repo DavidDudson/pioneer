@@ -1587,7 +1587,22 @@
         "property": "traits",
         "mode": "add",
         "value": "fire",
-        "predicate": ["spellshape:burning-spell"]
+        "predicate": ["option:spellshape:burning-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "burning-spell",
+            "label": "Burning Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -3272,7 +3287,22 @@
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["spellshape:dousing-spell"]
+        "predicate": ["option:spellshape:dousing-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "dousing-spell",
+            "label": "Dousing Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -6041,7 +6071,22 @@
         "property": "traits",
         "mode": "add",
         "value": "wood",
-        "predicate": ["spellshape:growth-spell"]
+        "predicate": ["option:spellshape:growth-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "growth-spell",
+            "label": "Growth Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -10066,7 +10111,22 @@
         "property": "traits",
         "mode": "add",
         "value": "sonic",
-        "predicate": ["spellshape:reverberating-spell"]
+        "predicate": ["option:spellshape:reverberating-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reverberating-spell",
+            "label": "Reverberating Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -10397,7 +10457,22 @@
         "property": "traits",
         "mode": "add",
         "value": "earth",
-        "predicate": ["spellshape:rockslide-spell"]
+        "predicate": ["option:spellshape:rockslide-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "rockslide-spell",
+            "label": "Rockslide Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -14730,7 +14805,22 @@
         "property": "traits",
         "mode": "add",
         "value": "air",
-        "predicate": ["spellshape:wind-tossed-spell"]
+        "predicate": ["option:spellshape:wind-tossed-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "wind-tossed-spell",
+            "label": "Wind-Tossed Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

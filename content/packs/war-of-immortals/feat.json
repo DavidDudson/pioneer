@@ -6022,7 +6022,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "cleansing-spell",
+            "label": "Cleansing Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.f5P6TYwCnf56iwX7"
     },
@@ -6392,7 +6408,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "contagious-spell",
+            "label": "Contagious Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ad5MsrMMu721NH59"
     },
@@ -8685,6 +8717,75 @@
           }
         ],
         "rollOption": "energized-spark"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:energized-spark-damage",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bludgeoning",
+            "label": "Bludgeoning",
+            "predicate": [
+              {
+                "or": ["energized-spark:earth", "energized-spark:water"]
+              }
+            ]
+          },
+          {
+            "value": "cold",
+            "label": "Cold",
+            "predicate": ["energized-spark:cold"]
+          },
+          {
+            "value": "electricity",
+            "label": "Electricity",
+            "predicate": ["energized-spark:electricity"]
+          },
+          {
+            "value": "fire",
+            "label": "Fire",
+            "predicate": ["energized-spark:fire"]
+          },
+          {
+            "value": "piercing",
+            "label": "Piercing",
+            "predicate": ["energized-spark:wood"]
+          },
+          {
+            "value": "poison",
+            "label": "Poison",
+            "predicate": ["energized-spark:poison"]
+          },
+          {
+            "value": "slashing",
+            "label": "Slashing",
+            "predicate": [
+              {
+                "or": ["energized-spark:air", "energized-spark:metal"]
+              }
+            ]
+          },
+          {
+            "value": "sonic",
+            "label": "Sonic",
+            "predicate": ["energized-spark:sonic"]
+          },
+          {
+            "value": "vitality",
+            "label": "Vitality",
+            "predicate": ["energized-spark:vitality"]
+          },
+          {
+            "value": "void",
+            "label": "Void",
+            "predicate": ["energized-spark:void"]
+          }
+        ],
+        "display": {
+          "label": "Energized Spark"
+        }
       }
     ],
     "externalIds": {
@@ -11734,7 +11835,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "grasping-spirits-spell",
+            "label": "Grasping Spirits Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qcILhNRHqIbW3xRN"
     },
@@ -21994,7 +22111,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "value": true,
+        "suboptions": [
+          {
+            "value": "seneschal-spell",
+            "label": "Seneschal Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.b91gmCBK63u52VSj"
     },
@@ -23835,12 +23969,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.8VvRnIQI2x9bmlmQ"
     },
@@ -24142,7 +24271,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "spiritual-expansion-spell",
+            "label": "Spiritual Expansion Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ZH4gpcvVTAD157fn"
     },
@@ -24205,7 +24350,7 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
       },
       {
         "key": "ItemAlteration",
@@ -24213,7 +24358,7 @@
         "property": "traits",
         "mode": "add",
         "value": "sanctified",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
       },
       {
         "key": "ItemAlteration",
@@ -24221,7 +24366,23 @@
         "property": "traits",
         "mode": "add",
         "value": "spirit",
-        "predicate": ["spellshape:spiritual-secret"]
+        "predicate": ["option:spellshape:spiritual-secret"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "value": true,
+        "suboptions": [
+          {
+            "value": "spiritual-secret",
+            "label": "Spiritual Secret"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

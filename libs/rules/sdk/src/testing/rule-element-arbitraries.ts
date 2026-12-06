@@ -73,7 +73,7 @@ const rollOption = element('RollOption', { option: rollOptionText }, { domain: k
 const toggle = element(
   'RollOption',
   { option: rollOptionText, toggleable: constant(true) },
-  { domain: keyPathText, value: boolean(), suboptions },
+  { domain: keyPathText, value: boolean(), mergeable: boolean(), suboptions },
 );
 
 const numericAlteration = element('ItemAlteration', {

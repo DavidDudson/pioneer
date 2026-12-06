@@ -62,22 +62,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qkwZCQBAldlO29Nx",
       "gaps": [
         {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "mergeable": true,
-            "option": "stance-shift",
-            "suboptions": [
-              {
-                "label": "PF2E.NPCAbility.MixedMartialArtist.StanceShift.ConstantFeintStance",
-                "value": "constant-feint-stance"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }

@@ -12,6 +12,19 @@ import { SpendCommandField } from './spend-log';
 import { isToggleCommand } from './toggle-commands';
 import { isShiftCommand } from './weapon-shifts';
 
+/** Whether `command` can ease a condition that lowers the maximum Hit Points (Drained): a condition edit or a rest. */
+export function mayRaiseMaxHitPoints(command: PlayCommand): boolean {
+  if (isRestCommand(command)) {
+    return true;
+  }
+
+  return (
+    command.field === PlayCommandField.AddCondition ||
+    command.field === PlayCommandField.SetConditionValue ||
+    command.field === PlayCommandField.RemoveCondition
+  );
+}
+
 /** Whether `command` reads or moves Hit Points, and so needs the maximum the engine derives. Temp Hit Points and the death track don't. */
 // oxlint-disable-next-line complexity, max-lines-per-function -- a case for each play command, with the toggle edit told apart first
 export function needsMaxHitPoints(command: PlayCommand): boolean {

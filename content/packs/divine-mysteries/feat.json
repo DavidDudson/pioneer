@@ -1897,15 +1897,6 @@
         "key": "GrantItem",
         "item": "f71d7de3-e812-5b9b-a5b8-873248b692de",
         "predicate": ["self:has-familiar"]
-      },
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d",
-        "predicate": [
-          {
-            "not": "self:has-familiar"
-          }
-        ]
       }
     ],
     "externalIds": {
@@ -3999,7 +3990,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "heraldic-proclamation",
+            "label": "Heraldic Proclamation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.5uzu5u5UFSfRRBSs"
     },
@@ -4747,7 +4754,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "kaleidoscopic-entreaty",
+            "label": "Kaleidoscopic Entreaty"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.3zcjIjJ7ujldN3zr"
     },
@@ -5183,7 +5206,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "marked-for-rebuke",
+            "label": "Marked for Rebuke"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.k8c0E7YyeIQJjRzB"
     },

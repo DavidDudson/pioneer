@@ -9462,11 +9462,26 @@
           }
         ],
         "predicate": [
-          "spellshape:bloodline-conduit",
+          "option:spellshape:bloodline-conduit",
           {
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bloodline-conduit",
+            "label": "Bloodline Conduit"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -22041,6 +22056,15 @@
             "not": "item:trait:agile"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:dual-finisher-second",
+        "toggleable": true,
+        "predicate": ["option:finisher:dual"],
+        "display": {
+          "label": "Dual Finisher — Second Attack"
+        }
       }
     ],
     "externalIds": {
@@ -22849,11 +22873,26 @@
           }
         ],
         "predicate": [
-          "spellshape:echoing-spell",
+          "option:spellshape:echoing-spell",
           {
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "echoing-spell",
+            "label": "Echoing Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -24304,7 +24343,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:energy-fusion"]
+        "predicate": ["option:spellshape:energy-fusion"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "energy-fusion",
+            "label": "Energy Fusion"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -26480,6 +26534,26 @@
         "mode": "override",
         "value": "fire",
         "predicate": ["option:explosion-of-power", "feature:bloodline:tradition:primal"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "explosion-of-power",
+            "label": "Explosion of Power"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {
@@ -37957,7 +38031,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:interweave-dispel"]
+        "predicate": ["option:spellshape:interweave-dispel"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "interweave-dispel",
+            "label": "Interweave Dispel"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -40099,7 +40188,7 @@
           {
             "or": ["feat:widen-spell", "feat:reach-spell"]
           },
-          "spellshape:knowledge-of-shapes"
+          "option:spellshape:knowledge-of-shapes"
         ]
       },
       {
@@ -40122,8 +40211,23 @@
           {
             "or": ["feat:widen-spell", "feat:reach-spell"]
           },
-          "spellshape:knowledge-of-shapes"
+          "option:spellshape:knowledge-of-shapes"
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "knowledge-of-shapes",
+            "label": "Knowledge of Shapes"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -46590,7 +46694,7 @@
         "mode": "add",
         "value": "cursebound",
         "predicate": [
-          "spellshape:mystery-conduit",
+          "option:spellshape:mystery-conduit",
           {
             "not": "option:cantrip"
           }
@@ -46619,11 +46723,26 @@
           }
         ],
         "predicate": [
-          "spellshape:mystery-conduit",
+          "option:spellshape:mystery-conduit",
           {
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "mystery-conduit",
+            "label": "Mystery Conduit"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -48710,7 +48829,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:overwhelming-breath"]
+        "predicate": ["option:spellshape:overwhelming-breath"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "overwhelming-breath",
+            "label": "Overwhelming Breath"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -51234,7 +51368,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:portentous-spell"]
+        "predicate": ["option:spellshape:portentous-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "portentous-spell",
+            "label": "Portentous Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -52405,7 +52554,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "propelling-sorcery",
+            "label": "Propelling Sorcery"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.3JebYAYEYPdOf4kS"
     },
@@ -54394,7 +54564,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reflect-harm",
+            "label": "Reflect Harm"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.Qy25HbkFgoUn4Vb3"
     },
@@ -56917,7 +57108,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:safeguard-spell"]
+        "predicate": ["option:spellshape:safeguard-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "safeguard-spell",
+            "label": "Safeguard Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -62399,7 +62605,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:spell-shroud"]
+        "predicate": ["option:spellshape:spell-shroud"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "spell-shroud",
+            "label": "Spell Shroud"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -63084,7 +63305,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:split-shot"]
+        "predicate": ["option:spellshape:split-shot"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "split-shot",
+            "label": "Split Shot"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -66034,7 +66270,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:surging-might"]
+        "predicate": ["option:spellshape:surging-might"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "surging-might",
+            "label": "Surging Might"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -68812,7 +69063,28 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "terraforming-trickery",
+            "label": "Terraforming Trickery"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.AmKUbCrBUImXNP0Z"
     },
@@ -72273,6 +72545,12 @@
         ],
         "outcome": ["failure", "success", "criticalSuccess"],
         "predicate": ["finisher:twirling-throw"]
+      },
+      {
+        "key": "RollOption",
+        "domain": "ranged-attack-roll",
+        "option": "ignore-range-penalty:3",
+        "predicate": ["option:finisher:twirling-throw"]
       }
     ],
     "externalIds": {

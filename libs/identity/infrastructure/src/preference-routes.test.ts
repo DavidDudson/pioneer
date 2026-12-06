@@ -68,7 +68,7 @@ describe('preference routes', () => {
 
   test.each([
     ['an unknown UI locale', { uiLocale: 'xx' }],
-    ['an unknown content locale', { contentLocale: 'de' }],
+    ['an unknown content locale', { contentLocale: 'ja' }],
     ['an unknown distance unit', { distanceUnit: 'leagues' }],
     ['an unknown field', { theme: 'tavern' }],
     // JSON null, which removing a choice would send.

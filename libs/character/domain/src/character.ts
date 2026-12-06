@@ -125,6 +125,8 @@ export class Character {
     readonly choices?: Readonly<Record<SlotKey, ChoiceValue>>;
     readonly inventory?: Inventory;
     readonly unplaced?: UnplacedPicks | undefined;
+    readonly boons?: ReadonlyArray<ContentId> | undefined;
+    readonly customEffects?: CharacterDocument['customEffects'] | undefined;
     readonly now: Temporal.Instant;
   }): Character {
     return new Character({
@@ -136,9 +138,11 @@ export class Character {
         level: input.level ?? CharacterLevel.parse(CHARACTER_LEVEL_MIN),
         build: {
           choices: { ...input.choices, [ANCESTRY_SLOT]: ChoiceValue.parse(input.ancestry) },
+          boons: input.boons,
           ...input.unplaced,
         },
         inventory: input.inventory === undefined ? undefined : withOpeningEntry(input.inventory),
+        customEffects: input.customEffects,
       }),
       version: FIRST_VERSION,
       createdAt: input.now,
@@ -150,8 +154,7 @@ export class Character {
    * Apply one edit. Version bump is the repository's job. An added item takes `inputs.newItemId`, an added kit adds
    * `inputs.kitItems` and a bought one costs `inputs.cost`, which the caller works out, as it gives `now`. An edit that
    * leaves the document invalid (an inventory edit `inventoryRefusal` refuses, an add with no id or lines, a purchase
-   * with no cost or one the coins don't cover) is a caller's bug and throws before anything is stored; the service
-   * checks edits first.
+   * with no cost or one the coins don't cover) is a caller's bug and throws; the service checks edits first.
    */
   public apply(patch: CharacterPatch, now: Temporal.Instant, inputs: EditInputs = {}): Character {
     const { document } = { ...this.toProps(), ...this.#changes(patch, inputs, now) };

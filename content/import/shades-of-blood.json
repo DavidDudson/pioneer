@@ -4947,46 +4947,6 @@
       ]
     },
     {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "weapon:blood-drinker-blade",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.V9e6G1ZolN7Ncg7g",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "predicate": ["drink-life"],
-            "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shades-of-blood",
-      "slug": "weapon:blood-drinker-blade-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vtPf23T4O6fPIF4P",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "bleed",
-            "diceNumber": 1,
-            "dieSize": "d8",
-            "key": "DamageDice",
-            "predicate": ["drink-life"],
-            "selector": "{item|id}-damage"
-          }
-        }
-      ]
-    },
-    {
       "type": "vocabulary",
       "kind": "damage-type",
       "slug": "untyped",

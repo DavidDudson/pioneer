@@ -83,6 +83,14 @@
         "display": {
           "label": "Glacier Hammer — Grow Icicles"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "cold",
+        "predicate": ["option:grow-icicles"]
       }
     ],
     "externalIds": {
@@ -149,6 +157,24 @@
         "display": {
           "label": "Hunter's Bow — Target can't see you"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "critical": true,
+        "predicate": [
+          {
+            "or": [
+              "option:hunters-bow-extra-dice",
+              "self:condition:hidden",
+              "self:condition:undetected",
+              "self:condition:unnoticed",
+              "target:condition:blinded"
+            ]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -221,7 +247,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "poison",
+        "category": "persistent",
+        "critical": true
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.hK5xPjOFd2hb81mi"
     },
@@ -402,6 +438,14 @@
         "display": {
           "label": "Smoking Sword — Stoke Flames"
         }
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["etched-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "fire",
+        "predicate": ["option:stoke-flames"]
       }
     ],
     "externalIds": {

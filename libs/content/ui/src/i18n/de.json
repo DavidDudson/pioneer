@@ -1,0 +1,32 @@
+{
+  "contentBrowser": {
+    "search": {
+      "label": "Namen und Beschreibungen durchsuchen"
+    },
+    "kinds": {
+      "label": "Arten"
+    },
+    "list": {
+      "caption": "Einträge",
+      "loadError": "Der Inhalt konnte nicht geladen werden.",
+      "searchError": "Die Suche konnte nicht abgeschlossen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
+      "more": "Mehr anzeigen",
+      "emptyTitle": "Keine Treffer",
+      "emptyDescription": "Kein Eintrag erfüllt alle gewählten Filter. Entfernen Sie einen Filter, um die Liste zu erweitern.",
+      "searchEmptyDescription": "Kein Eintrag passt zu diesen Wörtern und Filtern. Versuchen Sie weniger Wörter oder entfernen Sie einen Filter."
+    },
+    "legacy": {
+      "label": "Veraltet",
+      "replacedBy": "Ersetzt durch"
+    },
+    "entry": {
+      "back": "Zurück zur Liste",
+      "store": "{title} bei Paizo kaufen",
+      "untranslated": "Noch nicht übersetzt: auf Englisch angezeigt",
+      "loadError": "Der Eintrag konnte nicht geladen werden.",
+      "missingTitle": "Kein solcher Eintrag",
+      "missingDescription": "Zu diesem Link gibt es keinen Eintrag. Er wurde möglicherweise umbenannt, oder sein Paket ist nicht verfügbar."
+    }
+  }
+}

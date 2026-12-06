@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { CampaignRole } from '@pioneer/campaign/domain';
 import { campaignMembers, campaigns } from '@pioneer/campaign/infrastructure';
+import { CharacterId, characterSlots, CompanionName, slotContent, SlotStatus } from '@pioneer/character/domain';
+import { DrizzleCharacterCompanionRepository, DrizzleCharacterRepository } from '@pioneer/character/infrastructure';
 import { IdentityService } from '@pioneer/identity/application';
 import { DEV_USERS, DevSignInPath, DevUser } from '@pioneer/identity/dev-users';
 import {
@@ -10,6 +12,8 @@ import {
   oauthAccounts,
   users,
 } from '@pioneer/identity/infrastructure';
+import { contentCatalog } from '@pioneer/rules/catalog';
+import { CompanionKind, ContentRegistry } from '@pioneer/rules/sdk';
 import { fixedClock, Temporal } from '@pioneer/shared/kernel';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';
@@ -60,6 +64,34 @@ describe.skipIf(adminUrl === undefined)('seedDevData (postgres)', () => {
       { userId: DevUser.PlayerOne.id, role: CampaignRole.Player },
       { userId: DevUser.PlayerTwo.id, role: CampaignRole.Player },
     ]);
+  });
+
+  test('seeds a druid whose animal companion is a mature wolf, once', async () => {
+    await seedDevData(database.db, clock);
+    await seedDevData(database.db, clock);
+
+    const character = await new DrizzleCharacterRepository(database.db).findById(
+      CharacterId.parse('00000000-0000-4000-8000-00000000cc01'),
+    );
+
+    expect(character?.ownerId).toBe(DevUser.PlayerOne.id);
+
+    const companions = await new DrizzleCharacterCompanionRepository(database.db).listForCharacter(
+      CharacterId.parse('00000000-0000-4000-8000-00000000cc01'),
+    );
+
+    expect(companions.map(({ kind, name }) => ({ kind, name }))).toStrictEqual([
+      { kind: CompanionKind.AnimalCompanion, name: CompanionName.parse('Ash') },
+    ]);
+
+    const registry = new ContentRegistry();
+    await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
+    const slots = characterSlots(character?.document ?? expect.unreachable(), slotContent(registry, [], false));
+    const granting = slots.find(({ key }) => key === companions[0]?.grantedBy);
+
+    expect(granting?.status).toBe(SlotStatus.Filled);
+
+    expect(slots.filter(({ status }) => status === SlotStatus.Invalid)).toStrictEqual([]);
   });
 
   test('a session started for a seeded user authenticates as them', async () => {

@@ -2701,32 +2701,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:gusting-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gusting-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:heightened-instincts",
       "foundry": "Compendium.pf2e.feats-srd.Item.WlFJyOz73m67HmW2",
       "gaps": [
@@ -4116,25 +4090,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "weapon:black-scorpion-stingmace",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jkwhiuaoSsJAgkgi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Note",
-          "raw": {
-            "key": "Note",
-            "outcome": ["criticalSuccess"],
-            "selector": "{item|id}-attack",
-            "text": "PF2E.SpecificRule.Equipment.BlackScorpionStingmace.BlackScorpionVenomNote",
-            "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "weapon:catoblepas-maul",
       "foundry": "Compendium.pf2e.equipment-srd.Item.DlvJ0PgEGTGfEgUi",
       "gaps": [
@@ -4210,22 +4165,6 @@
         },
         {
           "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "key": "DamageDice",
-            "override": {
-              "damageType": "piercing"
-            },
-            "predicate": [
-              {
-                "or": ["chimera-flail:head:dragon", "chimera-flail:head:lion"]
-              }
-            ],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
           "key": "FlatModifier",
           "raw": {
             "damageType": "{item|flags.system.rulesSelections.dragonHeadDamage}",
@@ -4255,48 +4194,6 @@
             ],
             "selector": "{item|id}-damage",
             "value": 1
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "precision",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "predicate": ["chimera-flail:head:lion", "chimera-flail:pouncing-whirl", "target:condition:off-guard"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "force",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "predicate": [
-              "chimera-flail:head:goat",
-              "chimera-flail:stride-half",
-              {
-                "not": "chimera-flail:charging-horns-used"
-              }
-            ],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "damageType": "force",
-            "diceNumber": 1,
-            "dieSize": "d6",
-            "key": "DamageDice",
-            "predicate": ["chimera-flail:head:goat", "chimera-flail:charging-horns"],
-            "selector": "{item|id}-damage"
           }
         },
         {
@@ -4437,32 +4334,6 @@
       "slug": "weapon:tidal-crossbow",
       "foundry": "Compendium.pf2e.equipment-srd.Item.oKq9ClcnLQZi1EPF",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "critical": false,
-            "damageType": "bludgeoning",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "predicate": ["check:outcome:success"],
-            "selector": "{item|id}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "DamageDice",
-          "raw": {
-            "category": "splash",
-            "critical": true,
-            "damageType": "bludgeoning",
-            "diceNumber": 1,
-            "dieSize": "d4",
-            "key": "DamageDice",
-            "selector": "{item|id}-damage"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"

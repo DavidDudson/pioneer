@@ -1,7 +1,7 @@
 import type { Routes } from '@angular/router';
-import { contentBrowserMessages } from '@pioneer/content/ui';
+import { contentBrowserMessageLoaders } from '@pioneer/content/ui';
 import { CRUMB } from '@pioneer/frontier';
-import { rulesMessages } from '@pioneer/rules/messages';
+import { rulesMessageLoaders } from '@pioneer/rules/messages';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
 
@@ -14,11 +14,15 @@ export const contentRoutes: Routes = [
     path: '',
     data: { [CRUMB]: 'content.crumb.browser' },
     providers: [
-      provideMessageScope('content', { [Locale.English]: async () => import('../i18n/en.json') }),
+      provideMessageScope('content', {
+        [Locale.English]: async () => import('../i18n/en.json'),
+        [Locale.German]: async () => import('../i18n/de.json'),
+        [Locale.French]: async () => import('../i18n/fr.json'),
+      }),
       // The browser's own text: its search, list and entry.
-      provideMessageScope('contentBrowser', { [Locale.English]: async () => contentBrowserMessages.contentBrowser }),
+      provideMessageScope('contentBrowser', contentBrowserMessageLoaders),
       // Facet labels and their values.
-      provideMessageScope('rules', { [Locale.English]: async () => rulesMessages.rules }),
+      provideMessageScope('rules', rulesMessageLoaders),
     ],
     children: [
       {

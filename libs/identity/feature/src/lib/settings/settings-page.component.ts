@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   Field,
@@ -6,6 +8,7 @@ import {
   FieldHint,
   injectTranslate,
   Label,
+  Link,
   Page,
   PageBody,
   PageHeader,
@@ -20,6 +23,7 @@ import { AccountPreferences } from '@pioneer/identity/data-access';
 import type { Preferences } from '@pioneer/identity/domain';
 import { BodyFont, DistanceUnit, Locale, MonoFont, SOURCE_LOCALE } from '@pioneer/shared/kernel';
 import { LocalePreferences } from '@pioneer/shared/web';
+import { catchError, EMPTY } from 'rxjs';
 
 import { bodyFontColumns, bodyFontLabel, bodyFontValue } from './font-picker-table';
 import type { BodyFontRow } from './font-picker-table';
@@ -36,6 +40,8 @@ import type { LocaleRow } from './locale-picker-table';
 /** Each locale's name, spelled out so the message check sees every key. */
 const LOCALE_NAMES = {
   [Locale.English]: 'identity.settings.locales.en',
+  [Locale.German]: 'identity.settings.locales.de',
+  [Locale.French]: 'identity.settings.locales.fr',
 } as const satisfies Record<Locale, string>;
 
 const DISTANCE_UNIT_NAMES = {
@@ -73,6 +79,7 @@ type PreferenceField = keyof Preferences;
     FieldError,
     FieldHint,
     Label,
+    Link,
     Page,
     PageBody,
     PageHeader,
@@ -85,10 +92,11 @@ type PreferenceField = keyof Preferences;
   templateUrl: './settings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SettingsPage {
+export class SettingsPage implements OnInit {
   protected readonly shown = inject(LocalePreferences);
   readonly #account = inject(AccountPreferences);
   readonly #i18n = inject(TranslocoService);
+  readonly #destroyRef = inject(DestroyRef);
   /** Ticks when the locale changes or the `identity` message scope finishes loading. */
   readonly #messages = injectTranslate();
 
@@ -188,6 +196,20 @@ export class SettingsPage {
   protected async chooseMonoFont(font: MonoFont | undefined): Promise<void> {
     if (font !== undefined) {
       await this.#save({ monoFont: font }, 'monoFont');
+    }
+  }
+
+  /** Loads each locale's root messages so the pickers can say how much of the UI each one translates. */
+  public ngOnInit(): void {
+    // A locale that fails to load shows no coverage; it must not break the page.
+    for (const locale of Object.values(Locale)) {
+      this.#i18n
+        .load(locale)
+        .pipe(
+          catchError(() => EMPTY),
+          takeUntilDestroyed(this.#destroyRef),
+        )
+        .subscribe();
     }
   }
 

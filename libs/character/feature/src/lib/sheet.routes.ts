@@ -2,12 +2,12 @@ import type { EnvironmentProviders, Provider } from '@angular/core';
 import type { Route } from '@angular/router';
 import { SheetMode } from '@pioneer/character/domain';
 import { CRUMB } from '@pioneer/frontier';
-import { rollMessages } from '@pioneer/play/ui';
-import { diceMessages } from '@pioneer/rules/dice';
-import { engineMessages } from '@pioneer/rules/engine';
-import { formulaMessages } from '@pioneer/rules/formula';
-import { rulesMessages } from '@pioneer/rules/messages';
-import { predicateMessages } from '@pioneer/rules/predicate';
+import { rollMessageLoaders } from '@pioneer/play/ui';
+import { diceMessageLoaders } from '@pioneer/rules/dice';
+import { engineMessageLoaders } from '@pioneer/rules/engine';
+import { formulaMessageLoaders } from '@pioneer/rules/formula';
+import { rulesMessageLoaders } from '@pioneer/rules/messages';
+import { predicateMessageLoaders } from '@pioneer/rules/predicate';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, PREFETCH_WHEN_IDLE, provideMessageScope } from '@pioneer/shared/web';
 
@@ -18,7 +18,11 @@ import { firstSectionPath } from './sheet/sheet-sections';
 
 /** The `character` message scope: the keys of this lib's `i18n/en.json`, shared with the flows that lazy-load it. */
 export function provideCharacterMessages(): EnvironmentProviders {
-  return provideMessageScope('character', { [Locale.English]: async () => import('../i18n/en.json') });
+  return provideMessageScope('character', {
+    [Locale.English]: async () => import('../i18n/en.json'),
+    [Locale.German]: async () => import('../i18n/de.json'),
+    [Locale.French]: async () => import('../i18n/fr.json'),
+  });
 }
 
 type RouteProviders = Array<Provider | EnvironmentProviders>;
@@ -33,12 +37,12 @@ export function provideSheetScopes(): RouteProviders {
     CharacterStore,
     CharacterGenerator,
     provideCharacterMessages(),
-    provideMessageScope('roll', { [Locale.English]: async () => rollMessages.roll }),
-    provideMessageScope('dice', { [Locale.English]: async () => diceMessages.dice }),
-    provideMessageScope('rules', { [Locale.English]: async () => rulesMessages.rules }),
-    provideMessageScope('formula', { [Locale.English]: async () => formulaMessages.formula }),
-    provideMessageScope('predicate', { [Locale.English]: async () => predicateMessages.predicate }),
-    provideMessageScope('engine', { [Locale.English]: async () => engineMessages.engine }),
+    provideMessageScope('roll', rollMessageLoaders),
+    provideMessageScope('dice', diceMessageLoaders),
+    provideMessageScope('rules', rulesMessageLoaders),
+    provideMessageScope('formula', formulaMessageLoaders),
+    provideMessageScope('predicate', predicateMessageLoaders),
+    provideMessageScope('engine', engineMessageLoaders),
   ];
 }
 

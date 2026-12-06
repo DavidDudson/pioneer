@@ -108,6 +108,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 24 → 25: the portrait (#1528). A version 24 document has none. */
   (document) => document,
+  /** 25 → 26: the permanent boons a build carries (#1619). A version 25 build carries none. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

@@ -62,32 +62,6 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "action:pitch-perfect-projection",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.ri6ZVR7nhFOvZfVa",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "pitch-perfect-projection"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "action:risen-nemesis-pained-retribution",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.w4RUMCiHixgqJiy7",
       "gaps": [
