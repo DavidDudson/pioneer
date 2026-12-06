@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541328969,
+  "lastUpdate": 1796541383113,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8818,6 +8818,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cbaa764e2208bb834ffb52e08e84d4e5e709b62f",
+          "message": "fix(character): keep slot-reads under the dependency cap (#2776)\n\n* fix(character): keep slot-reads under the dependency cap\n\nThe companion tier work added an engine import to slot-reads.ts and took\nit to 21 dependencies, failing the max-dependencies lint on main. Read the\ntiers through companionTiersOfPicks in feat-content, which already sits in\nthe import list.\n\nRefs 1881\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(character): type companionTiersOfPicks by the picks map\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:06:36+10:00",
+          "tree_id": "ccb139e5ed812f17f186d98e6ffdbcbdf0e0206a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/cbaa764e2208bb834ffb52e08e84d4e5e709b62f"
+        },
+        "date": 1796541377369,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4665,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6808,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 224,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
