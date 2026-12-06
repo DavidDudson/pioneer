@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796546718318,
+  "lastUpdate": 1796546747296,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9358,6 +9358,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8408104a1202c22db8790e886657f9f6c67b74f3",
+          "message": "test(interop): pin the Pathbuilder item name variants that match (#2791)\n\n* test(interop): pin the item name variants the import matches\n\nStaff of Nature's Vengeance (Greater), Rope of Climbing (Lesser) and\nthe Feather Token variants already resolve to their items; keep them\nfrom regressing. Aeon Stone (Azure Briolette) has no loaded item.\n\nRefs #1596\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(interop): act on review findings for the pathbuilder import stack\n\nRefs #1596\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(interop): derive the import report from the enabled variants\n\nRefs #1596\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(interop): rebase the pathbuilder import stack onto current main\n\nSkip the bonus HP effect when Harvestman's Blessing already covers it, and\nrefresh the Mordred baselines for the Automatic Bonus Progression.\n\nRefs #1596\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T18:30:22+10:00",
+          "tree_id": "42f628b5650563f60289cade0b9e3257368f14db",
+          "url": "https://github.com/DavidDudson/pioneer/commit/8408104a1202c22db8790e886657f9f6c67b74f3"
+        },
+        "date": 1796546741289,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 480,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4672,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1270,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6814,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 224,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
