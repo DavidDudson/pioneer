@@ -3153,6 +3153,15 @@
             "gte": ["self:level", 2]
           }
         ]
+      },
+      {
+        "key": "MartialProficiency",
+        "slug": "martial-weapons",
+        "definition": ["item:category:martial"],
+        "sameAs": "simple",
+        "display": {
+          "label": "Martial Weapons"
+        }
       }
     ],
     "externalIds": {

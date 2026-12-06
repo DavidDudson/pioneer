@@ -788,6 +788,7 @@ export default defineConfig({
         'tools/bench.ts',
         'tools/page-budget.ts',
         'tools/check-message-keys.ts',
+        'tools/check-angular-strictness.ts',
         'tools/extract-catalogs.ts',
         'libs/shared/bench/src/bench.ts',
       ],
