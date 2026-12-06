@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { Button, ButtonVariant, DescriptionItem, DescriptionList, LocaleFormat, Size, Text } from '@pioneer/frontier';
+import { DescriptionItem, DescriptionList, LocaleFormat } from '@pioneer/frontier';
 
-import { signedModifier } from './companion-card';
+import { lineWords, signedModifier } from './companion-card';
 import type { CompanionCardCheck, CompanionCardSkill } from './companion-card';
+import { CompanionRoll } from './companion-roll.component';
 
 /** Message keys the skills render with, spelled out so the key check sees them. */
 const CompanionSkillsMessage = {
@@ -13,7 +14,7 @@ const CompanionSkillsMessage = {
 /** The skills a companion is trained in, each a button that asks to roll it. */
 @Component({
   selector: 'pio-companion-skills',
-  imports: [Button, DescriptionItem, DescriptionList, Text],
+  imports: [CompanionRoll, DescriptionItem, DescriptionList],
   templateUrl: './companion-skills.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,10 +28,11 @@ export class CompanionSkills {
   readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
 
-  protected readonly cueVariant = ButtonVariant.Cue;
-  protected readonly small = Size.Sm;
-
   protected readonly signed = (value: number): string => signedModifier(this.#format, value);
+
+  protected readonly roll = ({ name, modifier, lines }: CompanionCardSkill): void => {
+    this.checked.emit({ name, modifier, sources: lineWords(this.#format, lines) });
+  };
 
   protected readonly label = ({ name, modifier }: CompanionCardSkill): string =>
     this.#i18n.translate(CompanionSkillsMessage.RollSkill, { name, modifier: this.signed(modifier) });

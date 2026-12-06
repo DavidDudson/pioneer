@@ -1,0 +1,7 @@
+<fr-description-list>
+  @for (line of lines(); track $index) {
+    <fr-description-item [term]="line.name">
+      <fr-text numeric>{{ signed(line.value) }}</fr-text>
+    </fr-description-item>
+  }
+</fr-description-list>

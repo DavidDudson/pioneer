@@ -142,19 +142,19 @@ export class SheetRolls implements StatisticRoller {
    * Rolls damage or healing named in text: no statistic and no DC. Right after a basic save the damage follows its
    * degree (none, half rounded down, full, double); the save is let go either way, so it never scales a later roll.
    */
-  public rollDamage(name: string, expression: DiceExpression): void {
+  public rollDamage(name: string, expression: DiceExpression, reasons: ReadonlyArray<string> = []): void {
     const save = this.#save;
     this.#save = undefined;
-    this.#cast(name, expression, (roll) => ({ dc: undefined, damage: savedDamage(roll, save) }));
+    this.#cast(name, expression, (roll) => ({ dc: undefined, damage: savedDamage(roll, save), reasons }));
   }
 
   /** Rolls a flat check, one d20 plus `modifier` with no statistic behind it; the card compares it to the typed DC. */
-  public rollFlat(name: string, modifier: number): void {
+  public rollFlat(name: string, modifier: number, reasons: ReadonlyArray<string> = []): void {
     const outcome = parseDiceExpression(checkText(modifier));
 
     if (outcome.ok) {
       this.#save = undefined;
-      this.#cast(name, outcome.expression, () => ({ dc: this.dc() }));
+      this.#cast(name, outcome.expression, () => ({ dc: this.dc(), reasons }));
     }
   }
 
@@ -290,18 +290,18 @@ export class SheetRolls implements StatisticRoller {
     this.#count += 1;
     const roll = rollWithFortune(expression, NO_FORTUNE, this.#random);
     const placed = against(roll);
-    const { damage } = placed;
+    const { damage, reasons = [] } = placed;
     this.#rolled.set({
       id: this.#count,
       name,
       statistic: undefined,
       expression,
       roll,
-      reasons: [],
+      reasons,
       dc: undefined,
       damage,
     });
-    this.#history.append({ name, expression, roll, reasons: [], damage });
+    this.#history.append({ name, expression, roll, reasons, damage });
     this.#present(name, roll, placed);
   }
   #finish({ name, statistic, reasons, dc, check }: CheckRoll): void {

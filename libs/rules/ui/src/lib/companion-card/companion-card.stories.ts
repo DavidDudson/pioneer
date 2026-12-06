@@ -62,6 +62,35 @@ export const WithSupportAndManeuver: CompanionCardStory = {
   },
 };
 
+/** Each number opens in place onto what it is made of; the roll buttons show the same lines on hover. */
+export const WithBreakdown: CompanionCardStory = {
+  args: {
+    companion: {
+      ...BRUNO,
+      breakdowns: {
+        hitPoints: [
+          { name: 'Species', value: 8 },
+          { name: 'Level', value: 24 },
+          { name: 'CON modifier', value: 8 },
+        ],
+        armorClass: [
+          { name: 'Base', value: 10 },
+          { name: 'DEX modifier', value: 2 },
+          { name: 'Trained proficiency', value: 6 },
+          { name: 'Mature tier', value: 4 },
+        ],
+        fortitude: [{ name: 'CON modifier', value: 4 }],
+        reflex: [{ name: 'DEX modifier', value: 2 }],
+        will: [{ name: 'WIS modifier', value: 1 }],
+        perception: [{ name: 'WIS modifier', value: 1 }],
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText('Base')).toBeVisible();
+  },
+};
+
 /** A hurt companion with temporary Hit Points. */
 export const Injured: CompanionCardStory = {
   args: { companion: { ...BRUNO, hitPoints: { current: 12, max: 38, temp: 5 } } },

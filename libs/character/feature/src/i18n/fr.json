@@ -661,6 +661,16 @@
       "senses": "Sens : {list}",
       "special": "Spécial : {line}",
       "strike": "Frappe {attack}, {dice}{die} {bonus} {type}",
+      "lines": {
+        "statBlock": "Espèce",
+        "tier": "Palier {tier}",
+        "level": "Niveau",
+        "proficiency": "Maîtrise {rank}",
+        "attribute": "Modificateur de {attribute}",
+        "base": "Base",
+        "master": "Le vôtre",
+        "ability": "Capacité de familier"
+      },
       "replace": "Remplacer",
       "release": "Libérer"
     },

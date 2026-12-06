@@ -1762,6 +1762,7 @@
     },
     "companionCard": {
       "hitPoints": "Trefferpunkte",
+      "maxHitPoints": "Maximale Trefferpunkte",
       "temp": "{count} temporäre Trefferpunkte",
       "armorClass": "RK",
       "fortitude": "Zähigkeit",
