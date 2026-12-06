@@ -9,6 +9,7 @@ import {
   EffectRounds,
   PlayCommandField,
   SELF,
+  TurnCommandField,
   untypedDamage,
 } from '@pioneer/character/domain';
 import type { Character, PlayCommand } from '@pioneer/character/domain';
@@ -27,6 +28,7 @@ const clock = fixedClock('2026-10-13T10:00:00Z');
 const FORTITUDE = 'false-vitality';
 const INSPIRE = 'inspire';
 const MUTAGEN = 'bitter-mutagen';
+const DRAINING_REGENERATION = 'draining-regeneration';
 
 const builder = new ContentPackBuilder()
   .withId('player-core')
@@ -48,6 +50,13 @@ const builder = new ContentPackBuilder()
     rules: [
       { key: 'LoseHitPoints', value: 6, recoverable: false },
       { key: 'LoseHitPoints', value: 2 },
+    ],
+  })
+  .withMagicItem(ContentKind.Effect, DRAINING_REGENERATION, {
+    data: { category: 'equipment', duration: { type: 'time', count: 1, unit: 'hour' } },
+    rules: [
+      { key: 'LoseHitPoints', value: 6, recoverable: false },
+      { key: 'FastHealing', value: 10 },
     ],
   })
   .withMagicItem(ContentKind.Effect, INSPIRE, {
@@ -140,6 +149,24 @@ describe('PlayService effects', () => {
     const healed = await play.patch(amiri, kyra.id, { expectedRevision: applied.revision, command: heal });
 
     expect(healed.play.hp.damage).toBe(HitPoints.parse(6));
+  });
+
+  test('healing at the start of a turn stops at what is not recoverable', async () => {
+    const effect = ContentId.parse(builder.idOf(ContentKind.Effect, DRAINING_REGENERATION));
+    const applied = await play.patch(amiri, kyra.id, { expectedRevision: FIRST_VERSION, command: applyEffect(effect) });
+    expect(applied.play.hp.damage).toBe(HitPoints.parse(6));
+
+    const entered = await play.patch(amiri, kyra.id, {
+      expectedRevision: applied.revision,
+      command: { field: TurnCommandField.EnterEncounter },
+    });
+
+    const started = await play.patch(amiri, kyra.id, {
+      expectedRevision: entered.revision,
+      command: { field: TurnCommandField.StartTurn },
+    });
+
+    expect(started.play.hp.damage).toBe(HitPoints.parse(6));
   });
 
   test('an effect raises the maximum Hit Points the engine derives, until it is removed', async () => {

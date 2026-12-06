@@ -561,8 +561,9 @@ nothing in value; it is refused (`character.validation.nothingToSimplify`) when 
 section shows the purse's worth in gold and the entries, newest first.
 
 `inventory.customItems` lists the items an import found no content for (schema version 19, #310): an id, the name
-Pathbuilder gave, a quantity and `origin: import`. A custom item weighs nothing, takes no container, carry state, rune
-or investment, and is never dropped by the import. `removeItem` takes it off by its id.
+Pathbuilder gave, a quantity and `origin: import`. A custom item weighs nothing until the player sets its Bulk
+(`bulk`), takes no container, carry state, rune or investment, and is never dropped by the import. `removeItem`
+takes it off by its id.
 
 - **Containers.** An item can go in another item whose content is equipment with a `container` (a backpack), and
   containers nest. The document refuses an item in one it hasn't and containers that hold each other.
@@ -571,7 +572,8 @@ or investment, and is never dropped by the import. `removeItem` takes it off by 
   content, see [Shop](#shop)), `giftKit { kit, container? }` and `buyKit { kit, container? }` (add every item in a
   kit; see [Shop](#shop)),
   `removeItem { id }`, `setItemQuantity`, `moveItem { id, container? }` (no container takes it out),
-  `renameItem { id, name? }` (no name goes back to the content's) and `setCoins { coins }`. Each is a PATCH audited
+  `renameItem { id, name? }` (no name goes back to the content's), `setCustomItemBulk { id, bulk }` (what one of an
+  import's custom items weighs: negligible, light or whole Bulk) and `setCoins { coins }`. Each is a PATCH audited
   by name. The server refuses an item the character hasn't (`character.validation.itemNotFound`), a container that
   isn't there
   (`containerNotFound`), one inside itself or something it holds (`containerInsideItself`), content no loaded pack
@@ -634,8 +636,9 @@ or investment, and is never dropped by the import. `removeItem` takes it off by 
   up first (5 arrows and 5 more are light, 9 are nothing). A container adds what it holds less the Bulk it ignores
   (`ignored`, a backpack's first 2) however it is carried, unless it holds more than its `capacity`; its own Bulk is its
   `heldBulk` when it isn't worn. Coins weigh 1 Bulk a thousand, of every kind together. Dropped items, and what they
-  hold, weigh nothing, and so does an item no loaded pack has. The limits drop the fraction: a character carrying
-  more than 5 plus its Strength modifier is encumbered, and more than 10 plus it is over its maximum
+  hold, weigh nothing, and so does an item no loaded pack has. A custom item weighs the Bulk its player set, or
+  nothing before that. The limits drop the fraction: a character carrying more than 5 plus its Strength modifier is
+  encumbered, and more than 10 plus it is over its maximum
   (`inventoryBulk`). Over the maximum is shown, never refused, since a drop in Strength or a Foundry sync can put a
   character there. While encumbered, the packs' `condition:encumbered` is a grant root with a `condition` hop, never stored
   ([ADR-0039](../adr/0039-derived-conditions-are-grant-roots.md)), so its rule elements reach the statistics beside

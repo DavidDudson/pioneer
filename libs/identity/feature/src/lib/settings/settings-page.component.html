@@ -15,7 +15,12 @@
             (searched)="uiQuery.set($event)"
             (sorted)="uiSort.set($event)"
           />
-          <fr-field-hint>{{ 'identity.settings.uiLocaleHint' | transloco }}</fr-field-hint>
+          <fr-field-hint
+            >{{ 'identity.settings.uiLocaleHint' | transloco }}
+            <fr-link href="https://github.com/DavidDudson/pioneer/blob/main/docs/translating.md">{{
+              'identity.settings.translateHelp' | transloco
+            }}</fr-link></fr-field-hint
+          >
           <fr-field-error>{{ uiError() }}</fr-field-error>
         </fr-field>
         <fr-field>

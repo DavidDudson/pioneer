@@ -21,11 +21,17 @@ export interface GrantedLine {
 const FAST_HEALING_KEY = 'character.sheet.hp.fastHealing';
 const REGENERATION_KEY = 'character.sheet.hp.regeneration';
 const TEMP_KEY = 'character.sheet.hp.grantedTemp';
+const UNRECOVERABLE_KEY = 'character.sheet.hp.unrecoverable';
 const SIZE_KEY = 'character.sheet.hp.size';
 const FORM_SIZE_KEY = 'character.sheet.hp.sizeFromForm';
 
-/** The lines for the fast healing, temporary Hit Points and size the character's rule elements give. */
-export function grantedLines({ recovery, temporaryHitPoints, size }: VitalsInPlay): ReadonlyArray<GrantedLine> {
+/** The lines for the fast healing, temporary Hit Points, Hit Points healing can't restore and size the character's rule elements give. */
+export function grantedLines({
+  recovery,
+  temporaryHitPoints,
+  lostHitPoints,
+  size,
+}: VitalsInPlay): ReadonlyArray<GrantedLine> {
   return [
     ...recovery.map(({ type, amount, deactivatedBy }): GrantedLine => ({
       key: type === FastHealingType.Regeneration ? REGENERATION_KEY : FAST_HEALING_KEY,
@@ -35,6 +41,9 @@ export function grantedLines({ recovery, temporaryHitPoints, size }: VitalsInPla
     ...(temporaryHitPoints === undefined
       ? []
       : [{ key: TEMP_KEY, amount: temporaryHitPoints.amount, stoppedBy: [] } satisfies GrantedLine]),
+    ...(lostHitPoints === undefined || lostHitPoints.unrecoverable === 0
+      ? []
+      : [{ key: UNRECOVERABLE_KEY, amount: lostHitPoints.unrecoverable, stoppedBy: [] } satisfies GrantedLine]),
     ...(size === undefined ? [] : [sizeLine(size)]),
   ];
 }

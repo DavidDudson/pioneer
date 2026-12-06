@@ -4,7 +4,7 @@ import type { UserId } from '@pioneer/shared/kernel';
 import { CharacterPatchField } from './character-patch';
 import type { CharacterPatch, KitPatch } from './character-patch';
 import type { CustomEffectId } from './custom-effect-schema';
-import { addItem } from './inventory';
+import { addItem, EditLine, moveItem, removeItem, renameItem, setCustomItemBulk, setItemQuantity } from './inventory';
 import type { Inventory, InventoryItemId, NewItem } from './inventory';
 import type { OverrideId, OverrideRole } from './override-schema';
 import { payCost } from './purse';
@@ -80,4 +80,69 @@ export function withAddedKit(inventory: Inventory, patch: KitPatch, { kitItems, 
   }
 
   return patch.field === CharacterPatchField.GiftKit ? added : paid(added, cost);
+}
+
+/** The edits that change one line of the inventory by its id. */
+export type LinePatch = Extract<
+  CharacterPatch,
+  {
+    readonly field:
+      | typeof CharacterPatchField.RemoveItem
+      | typeof CharacterPatchField.SetItemQuantity
+      | typeof CharacterPatchField.MoveItem
+      | typeof CharacterPatchField.RenameItem
+      | typeof CharacterPatchField.SetCustomItemBulk;
+  }
+>;
+
+/** `inventory` with the line `patch` names changed. */
+export function withLineEdit(inventory: Inventory, patch: LinePatch): Inventory {
+  switch (patch.field) {
+    case CharacterPatchField.RemoveItem: {
+      return removeItem(inventory, patch.id);
+    }
+
+    case CharacterPatchField.SetItemQuantity: {
+      return setItemQuantity(inventory, patch.id, patch.quantity);
+    }
+
+    case CharacterPatchField.MoveItem: {
+      return moveItem(inventory, patch.id, patch.container);
+    }
+
+    case CharacterPatchField.RenameItem: {
+      return renameItem(inventory, patch.id, patch.name);
+    }
+
+    case CharacterPatchField.SetCustomItemBulk: {
+      return setCustomItemBulk(inventory, patch.id, patch.bulk);
+    }
+
+    default: {
+      return patch satisfies never;
+    }
+  }
+}
+
+/** Which lines of the inventory `patch` may name: a removal either kind, a custom Bulk only a custom item. */
+export function lineOf(patch: LinePatch): EditLine {
+  switch (patch.field) {
+    case CharacterPatchField.RemoveItem: {
+      return EditLine.Either;
+    }
+
+    case CharacterPatchField.SetCustomItemBulk: {
+      return EditLine.Custom;
+    }
+
+    case CharacterPatchField.SetItemQuantity:
+    case CharacterPatchField.MoveItem:
+    case CharacterPatchField.RenameItem: {
+      return EditLine.Item;
+    }
+
+    default: {
+      return patch satisfies never;
+    }
+  }
 }
