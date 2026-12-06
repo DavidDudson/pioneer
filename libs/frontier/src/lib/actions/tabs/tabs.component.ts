@@ -9,8 +9,8 @@ import type { TabsContext } from './tabs-context';
  *
  * **Panel mode** switches what one page shows. The `fr-tab-list` is a `role="tablist"` of `role="tab"` buttons (each
  * `value`), the chosen one `aria-selected` and `aria-controls` its `fr-tab-panel`, which is a `role="tabpanel"`
- * `aria-labelledby` its tab. `[(value)]` is the chosen tab. Give every tab a panel; put the panel's content behind an
- * `@if` on `value` so only the chosen one renders.
+ * `aria-labelledby` its tab. `[(value)]` is the chosen tab. Give every tab a panel; put the panel's content in an
+ * `<ng-template frTabBody>` and it is built when its tab is first chosen, then kept.
  *
  * ```html
  * <fr-tabs [(value)]="kind">
@@ -18,8 +18,8 @@ import type { TabsContext } from './tabs-context';
  *     <fr-tab value="strikes">{{ 'actions.strikes' | transloco }}</fr-tab>
  *     <fr-tab value="spells">{{ 'actions.spells' | transloco }}</fr-tab>
  *   </fr-tab-list>
- *   <fr-tab-panel value="strikes">@if (kind() === 'strikes') { … }</fr-tab-panel>
- *   <fr-tab-panel value="spells">@if (kind() === 'spells') { … }</fr-tab-panel>
+ *   <fr-tab-panel value="strikes"><ng-template frTabBody>…</ng-template></fr-tab-panel>
+ *   <fr-tab-panel value="spells"><ng-template frTabBody>…</ng-template></fr-tab-panel>
  * </fr-tabs>
  * ```
  *
