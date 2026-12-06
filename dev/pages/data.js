@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541811640,
+  "lastUpdate": 1796542130136,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9178,6 +9178,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4d479ebce133fdb91e375aec78fcf19e9d2fe07f",
+          "message": "feat(content): Evergreen Harvestman's Blessing as a permanent boon (#2814)\n\n* feat(content): Evergreen Harvestman's Blessing as a permanent boon\n\nAdd the homebrew Evergreen pack with Harvestman's Blessing (+1 Hit Point\nper level). Characters carry boons in build.boons (schema version 26);\nthey join the grant roots like effects. A Pathbuilder import whose bonus\nHit Points equal the level takes the boon, so Briar Rose reaches 151.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(interop): cover boon import boundaries and a missing pack\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(api): Briar Rose's Max HP now matches Pathbuilder\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:15:02+10:00",
+          "tree_id": "3ad279b2e9cf75755bbbd1ab4759b1cdf06abe6a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4d479ebce133fdb91e375aec78fcf19e9d2fe07f"
+        },
+        "date": 1796542124741,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 480,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4667,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1269,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6811,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 207,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
