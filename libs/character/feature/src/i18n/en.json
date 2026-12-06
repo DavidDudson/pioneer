@@ -625,6 +625,7 @@
       "amount": "Hit Points for the familiar",
       "command": "Command",
       "commanded": "Commanded: 2 actions this turn",
+      "supporting": "Supporting",
       "noConditions": "No conditions on the familiar",
       "replaceNote": "{name} is dead. Your patron replaces your familiar at your next daily preparations, and the new one knows the same spells.",
       "replace": "Have the patron replace it"
@@ -635,6 +636,7 @@
       "command": "Command {name}",
       "commanded": "Commanded: 2 actions this turn",
       "support": "Support {name}",
+      "supporting": "Supporting: its Support Benefit applies until the start of your next turn",
       "noConditions": "No conditions on the companion"
     },
     "companions": {
@@ -1060,7 +1062,9 @@
     "effectRank": "Only a polymorph effect is cast at a rank.",
     "effectNoUses": "This effect has no uses to spend.",
     "companionUnknown": "That companion is not one this character has. Reload the sheet and try again.",
-    "companionInactive": "Only a companion that is with its master can be commanded.",
+    "companionInactive": "Only a companion that is with its master can be commanded or use Support.",
+    "companionCommanded": "A commanded companion has used its actions this turn, so it can't Support.",
+    "companionSupporting": "A companion that is supporting can't be commanded this turn.",
     "companionIllegal": "A companion can't move to that status from where it is. A dead companion can only be raised.",
     "consumableNotHeld": "That item is not a consumable you hold.",
     "consumableWrongAction": "That spend is not this consumable's activation.",

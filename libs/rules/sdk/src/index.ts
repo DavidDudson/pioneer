@@ -185,6 +185,7 @@ export {
   CompanionMovements,
   CompanionSkill,
   CompanionSkillSchema,
+  CompanionManeuver,
   CompanionStatBlock,
 } from './companion-stat-block';
 
@@ -565,6 +566,8 @@ export {
 export { ModifierType, ModifierTypeSchema } from './modifier-type';
 
 export { RuleElement, RuleElements } from './rule-element';
+
+export { RuleReferences } from './rule-reference';
 
 export {
   ModifierTarget,

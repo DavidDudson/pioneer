@@ -2,6 +2,9 @@
   @if (support(); as text) {
     <fr-description-item [term]="Message.Support | transloco">
       <fr-text>{{ text }}</fr-text>
+      @if (active()) {
+        <fr-badge tone="accent">{{ Message.SupportActive | transloco }}</fr-badge>
+      }
     </fr-description-item>
   }
   @if (maneuver(); as text) {

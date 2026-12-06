@@ -16467,5 +16467,39 @@
       "category": "offensive",
       "modes": ["encounter"]
     }
+  },
+  {
+    "id": "0af475b6-143d-5987-8705-5a9a29ce2bbb",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:support",
+    "name": "Support",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 211
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You spend an action to have your animal companion support you. Until the start of your next turn, you gain your companion's Support Benefit. The companion can take only basic move actions this turn, and it cannot support if you commanded it this turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {},
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
   }
 ]
