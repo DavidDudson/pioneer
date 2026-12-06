@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   addItem,
   CoinAmount,
+  EditLine,
   EMPTY_INVENTORY,
   INVENTORY_ITEMS_MAX,
   InventoryItemId,
@@ -24,6 +25,7 @@ const backpackId = InventoryItemId.parse('11111111-1111-4111-8111-111111111111')
 const pouchId = InventoryItemId.parse('22222222-2222-4222-8222-222222222222');
 const ropeId = InventoryItemId.parse('33333333-3333-4333-8333-333333333333');
 const missingId = InventoryItemId.parse('99999999-9999-4999-8999-999999999999');
+const twineId = InventoryItemId.parse('88888888-8888-4888-8888-888888888888');
 const one = ItemQuantity.parse(1);
 
 /** A backpack holding a pouch holding a rope. */
@@ -112,7 +114,33 @@ describe('inventory edits', () => {
     const inventory = setCustomItemBulk({ ...packed(), customItems: [custom] }, missingId, 'light');
 
     expect(inventory.customItems[0]?.bulk).toBe('light');
-    expect(inventoryRefusal(inventory, { id: missingId })).toBeUndefined();
+    expect(inventoryRefusal(inventory, { id: missingId, line: EditLine.Custom })).toBeUndefined();
+  });
+
+  test('a custom id is refused for edits of items with content, and a content id for a custom Bulk', () => {
+    const custom = {
+      id: missingId,
+      name: InventoryItemName.parse('Moon-silver comb'),
+      quantity: one,
+      origin: 'import',
+    } as const;
+
+    const inventory = { ...packed(), customItems: [custom] };
+
+    expect(inventoryRefusal(inventory, { id: missingId })?.field).toBe(InventoryRefusalField.Id);
+    expect(inventoryRefusal(inventory, { id: ropeId, line: EditLine.Custom })?.field).toBe(InventoryRefusalField.Id);
+    expect(inventoryRefusal(inventory, { id: ropeId, line: EditLine.Either })).toBeUndefined();
+  });
+
+  test('setting the Bulk of one custom item leaves the other and the content items alone', () => {
+    const other = { id: twineId, name: InventoryItemName.parse('Twine'), quantity: one, origin: 'import' } as const;
+    const custom = { ...other, id: missingId, name: InventoryItemName.parse('Comb') };
+    const base = { ...packed(), customItems: [custom, other] };
+
+    const inventory = setCustomItemBulk(base, missingId, 'light');
+
+    expect(inventory.customItems[1]?.bulk).toBeUndefined();
+    expect(inventory.items).toStrictEqual(base.items);
   });
 
   test('removing a container moves what it held out to where it was', () => {

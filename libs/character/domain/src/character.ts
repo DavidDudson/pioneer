@@ -21,7 +21,7 @@ import { withEarnedIncome } from './earn-income';
 import { equipmentChange } from './equipment-change';
 import { inventoryRefusal } from './inventory';
 import type { Inventory, InventoryEdit } from './inventory';
-import { withAddedItem, withAddedKit, withLineEdit } from './item-purchase';
+import { lineOf, withAddedItem, withAddedKit, withLineEdit } from './item-purchase';
 import type { EditInputs } from './item-purchase';
 import { storableLimits } from './rule-limits';
 import type { RuleLimits } from './rule-limits';
@@ -248,7 +248,11 @@ export class Character {
       case CharacterPatchField.MoveItem:
       case CharacterPatchField.RenameItem:
       case CharacterPatchField.SetCustomItemBulk: {
-        return this.#stock(patch, (inventory) => withLineEdit(inventory, patch), inputs.limits);
+        return this.#stock(
+          { ...patch, line: lineOf(patch) },
+          (inventory) => withLineEdit(inventory, patch),
+          inputs.limits,
+        );
       }
 
       case CharacterPatchField.SetCoins: {

@@ -4,7 +4,7 @@ import type { UserId } from '@pioneer/shared/kernel';
 import { CharacterPatchField } from './character-patch';
 import type { CharacterPatch, KitPatch } from './character-patch';
 import type { CustomEffectId } from './custom-effect-schema';
-import { addItem, moveItem, removeItem, renameItem, setCustomItemBulk, setItemQuantity } from './inventory';
+import { addItem, EditLine, moveItem, removeItem, renameItem, setCustomItemBulk, setItemQuantity } from './inventory';
 import type { Inventory, InventoryItemId, NewItem } from './inventory';
 import type { OverrideId, OverrideRole } from './override-schema';
 import { payCost } from './purse';
@@ -116,6 +116,29 @@ export function withLineEdit(inventory: Inventory, patch: LinePatch): Inventory 
 
     case CharacterPatchField.SetCustomItemBulk: {
       return setCustomItemBulk(inventory, patch.id, patch.bulk);
+    }
+
+    default: {
+      return patch satisfies never;
+    }
+  }
+}
+
+/** Which lines of the inventory `patch` may name: a removal either kind, a custom Bulk only a custom item. */
+export function lineOf(patch: LinePatch): EditLine {
+  switch (patch.field) {
+    case CharacterPatchField.RemoveItem: {
+      return EditLine.Either;
+    }
+
+    case CharacterPatchField.SetCustomItemBulk: {
+      return EditLine.Custom;
+    }
+
+    case CharacterPatchField.SetItemQuantity:
+    case CharacterPatchField.MoveItem:
+    case CharacterPatchField.RenameItem: {
+      return EditLine.Item;
     }
 
     default: {
