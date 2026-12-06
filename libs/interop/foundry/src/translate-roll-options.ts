@@ -101,7 +101,7 @@ export function suboptionOptionsOf(raws: ReadonlyArray<unknown>): ReadonlySet<st
  * An element whose predicates read `<option>:<suboption>` of a toggle of its own entry (`divine-spark:bands`), with the
  * option under the `option` namespace the toggle gives it, as a bare roll option is. Foundry writes the option bare.
  */
-export function withSuboptionPredicates(raw: unknown, options: ReadonlySet<string>): unknown {
+function withSuboptionPredicates(raw: unknown, options: ReadonlySet<string>): unknown {
   return options.size === 0 ? raw : suboptionPredicates(raw, options);
 }
 
@@ -110,7 +110,7 @@ export function withSuboptionPredicates(raw: unknown, options: ReadonlySet<strin
  * it), its `domain` as a selector, a suboption labelled `{item|name}` by the name of its item, and the placement
  * fields dropped. An `EphemeralEffect` that gives the target a condition is first the `RollOption` `target:condition:<slug>`. Any other element is as it is.
  */
-export function withRollOption(source: unknown, item: string): unknown {
+function withRollOption(source: unknown, item: string): unknown {
   const raw = withEphemeralCondition(source);
 
   if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.RollOption) {
