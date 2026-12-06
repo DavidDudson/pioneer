@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { backfillEntryFacets, contentEntries } from '@pioneer/rules/infrastructure';
 import {
   ContentKind,

@@ -12,7 +12,7 @@ import {
   slotContent,
 } from '@pioneer/character/domain';
 import type { CharacterLevel, Generated, RunedContent, SlotContent } from '@pioneer/character/domain';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { AncestryId, ChoiceValue, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 import { derivedId, fixedClock, FixtureNamespace, UserId } from '@pioneer/shared/kernel';
 

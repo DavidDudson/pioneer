@@ -8,7 +8,7 @@ import {
 import { LanguageName } from '@pioneer/character/domain';
 import { ImportKind, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport } from '@pioneer/interop/pathbuilder/testing';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 

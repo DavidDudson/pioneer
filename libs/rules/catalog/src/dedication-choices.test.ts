@@ -6,7 +6,7 @@ import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import { ChoiceValue, ContentKind, ContentRegistry, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /**
  * Bard, Druid and Witch Dedication let the character pick a muse, order or patron as the classes do, so a prerequisite

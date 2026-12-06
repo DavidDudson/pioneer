@@ -13,7 +13,7 @@ import {
   Selector,
 } from '@pioneer/rules/sdk';
 
-import { checkedLoader, contentCatalog } from './index';
+import { checkedLoader, contentCatalog } from './official-packs';
 import { SourceCheckError } from './source-check';
 
 const coreRules = PackId.parse('core-rules');

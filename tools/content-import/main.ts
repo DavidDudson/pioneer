@@ -49,7 +49,8 @@ import type {
   Selection,
   Sha256,
 } from '@pioneer/interop/foundry';
-import { bookRegistry, officialPacks } from '@pioneer/rules/catalog';
+import { bookRegistry } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 
 import { appendEntries } from './append-entries-write.ts';

@@ -1,4 +1,5 @@
-import { FOUNDRY_IMPORTS, officialPacks } from '@pioneer/rules/catalog';
+import { FOUNDRY_IMPORTS } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import type { ContentKind, PackContents, PackContentsLoader, PackId } from '@pioneer/rules/sdk';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';

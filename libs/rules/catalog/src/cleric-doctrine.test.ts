@@ -5,7 +5,7 @@ import type { GrantResolution } from '@pioneer/rules/grants';
 import { ChoiceValue, ContentRegistry, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /**
  * A cleric's doctrine grants its doctrine features at their levels. Foundry wires them through `flags.system.cleric`;

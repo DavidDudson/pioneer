@@ -6,7 +6,7 @@ import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import { ContentRegistry, EntrySlug, Level, RuleIndex, Selector, SlotKey } from '@pioneer/rules/sdk';
 import type { Proficiency } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /**
  * Player Core's class features and feats raise ranks as Foundry's `subfeatures.proficiencies` did (#567): the

@@ -7,7 +7,7 @@ import {
   slotContent,
   slotPrerequisiteStatus,
 } from '@pioneer/character/domain';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import {
   ChoiceValue,
   ContentId,

@@ -6,7 +6,7 @@ import { Glob } from 'bun';
 
 import { bookRegistry } from './book-registry';
 import { checkEnrichment } from './enrichment-check';
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 import { packEntries } from './source-check';
 
 const ENRICHMENT = `${import.meta.dir}/../../../../content/enrichment`;

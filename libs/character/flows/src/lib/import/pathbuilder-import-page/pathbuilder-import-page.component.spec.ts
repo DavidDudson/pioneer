@@ -12,7 +12,7 @@ import {
 import { frontierMessages } from '@pioneer/frontier';
 import { RuleBreakingCount } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { MemoryBundleStore } from '@pioneer/rules/data-access';
 import { provideContentTesting, TestContentDelivery } from '@pioneer/rules/data-access/testing';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';

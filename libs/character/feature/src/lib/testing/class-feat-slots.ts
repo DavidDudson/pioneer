@@ -1,6 +1,6 @@
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import type { PlayerCoreClass } from '@pioneer/character/domain/testing';
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { RuleElementKey } from '@pioneer/rules/sdk';
 import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
 
