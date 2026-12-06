@@ -167,11 +167,7 @@ export interface ReplacedScope {
   readonly replaced: ReplacedLegacy;
 }
 
-/**
- * The document types an entry AoN lists under another book can be filed as: the ones the audit found (feats, deities,
- * heritages, spells, weapons, backgrounds and equipment). A monster ability or an effect shares its name with others,
- * so a name alone does not say it is the replaced entry.
- */
+/** The document types AoN and Foundry file under different books; monster abilities and effects share names across books. */
 const MISFILED_TYPES: ReadonlySet<string> = new Set([
   'armor',
   'background',
@@ -207,11 +203,16 @@ function legacyFilings(release: FoundryRelease): ReadonlyMap<string, ReadonlySet
 function listUnder(
   moved: Map<BookId, Map<string, AonUrl | undefined>>,
   holders: Iterable<BookId>,
-  entry: readonly [string, AonUrl | undefined],
+  [slug, url]: readonly [string, AonUrl | undefined],
 ): void {
   for (const holder of holders) {
     const held = moved.get(holder) ?? new Map<string, AonUrl | undefined>();
-    moved.set(holder, held.has(entry[0]) ? held : held.set(...entry));
+
+    if (!held.has(slug)) {
+      held.set(slug, url);
+    }
+
+    moved.set(holder, held);
   }
 }
 

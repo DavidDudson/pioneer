@@ -407,12 +407,14 @@ const documentFiles = pins.documents === pins.config ? files : await archiveFile
 const release = readFoundryRelease(documentFiles);
 const config = await loadFoundryConfig(files, path.join(CACHE, pins.config.tag));
 const listed = replacedLegacy ? await loadReplacedLegacy() : undefined;
+
+// `selectReplacedLegacy` places the entries itself; the links need the same placement.
 const replaced = listed === undefined ? undefined : placeMisfiled(release, listed, bookRegistry.books);
 
 const selection =
-  replaced === undefined
+  listed === undefined
     ? selectEntries(release, books, bookRegistry.books)
-    : selectReplacedLegacy(release, { targets: books, books: bookRegistry.books, replaced: listed ?? replaced });
+    : selectReplacedLegacy(release, { targets: books, books: bookRegistry.books, replaced: listed });
 
 console.log(`${pack} at ${pins.documents.tag}, books ${[...books].join(', ')}`);
 

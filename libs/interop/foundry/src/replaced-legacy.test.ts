@@ -6,7 +6,7 @@ import { readFoundryRelease } from './foundry-release';
 import type { FoundryRelease } from './foundry-release';
 import { replacedLegacy } from './replaced-legacy';
 import type { ReplacedLegacy } from './replaced-legacy';
-import { selectReplacedLegacy, SkipReason } from './select-entries';
+import { placeMisfiled, selectReplacedLegacy, SkipReason } from './select-entries';
 import type { Selection } from './select-entries';
 import { LEGACY } from './testing/legacy';
 import type { Fields } from './translate-choice-reads';
@@ -85,6 +85,34 @@ describe('replacedLegacy with two replaced entries of one slug', () => {
     const slugs = replacedLegacy([{ book: guide, replaced: [url(1), url(2)], names }]);
 
     expect(slugs).toEqual(new Map([[guide, new Map([['heal', undefined]])]]));
+  });
+});
+
+function dubious(title: string): FoundryRelease {
+  return release({ 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', title) });
+}
+
+describe('placeMisfiled', () => {
+  const listed: ReplacedLegacy = new Map([[secrets, new Map([['dubious-knowledge', url(1)]])]]);
+
+  test('lists the entry under the legacy book that holds its document', () => {
+    const placed = placeMisfiled(dubious(GUIDE_TITLE), listed, LEGACY);
+
+    expect(placed.get(guide)?.get('dubious-knowledge')).toEqual(url(1));
+    expect(placed.get(secrets)?.get('dubious-knowledge')).toEqual(url(1));
+  });
+
+  test('leaves the entry where it is listed when that book holds the document', () => {
+    const own: ReplacedLegacy = new Map([[guide, new Map([['dubious-knowledge', url(1)]])]]);
+    const placed = placeMisfiled(dubious(GUIDE_TITLE), own, LEGACY);
+
+    expect([...placed.keys()]).toEqual([guide]);
+  });
+
+  test('does not place a document into a book the registry does not flag legacy', () => {
+    const placed = placeMisfiled(dubious('Pathfinder Secrets of Magic'), listed, LEGACY);
+
+    expect(placed.has(guide)).toBe(false);
   });
 });
 
