@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541759796,
+  "lastUpdate": 1796541799193,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9058,6 +9058,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a6c2f4dd533f755d3e266c865ece6baffa9f89de",
+          "message": "docs(i18n): add translator guide and glossary seed (#2780)\n\nContributors had no written path for adding or fixing a translation.\nThe guide covers catalog layout, adding a locale, ICU basics, tone,\nthe pseudo-locale and the pull request workflow from ADR-0084. The\nglossary seeds core German terms with licence notes; French waits for\na confirmed official source. The account language picker links to it.\n\nRefs #2211\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:10:05+10:00",
+          "tree_id": "a0b86277ffb42aa1273acc054da9d0c0194424fb",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a6c2f4dd533f755d3e266c865ece6baffa9f89de"
+        },
+        "date": 1796541793628,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4666,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6810,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 210,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
