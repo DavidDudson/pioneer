@@ -37,6 +37,41 @@ Before any fix, on the commit this audit started from. Runtime is added once a C
 | ----- | ----- | ---------- | ------- | ------------ | -------------------- | --------- | -------------------- | ----------------------- |
 | 1504  | 10257 | 184681     | 146     | 159          | 4297                 | 0         | 15                   | 35                      |
 
+The 35 _no assertion_ tests were measured before `test.each` bodies were read correctly (the tool took the destructured
+parameter for the body), so most are false positives; the real figure is 0 after the fix to the tool.
+
+## After
+
+After the fixes in this item (identity account specs, nine frontier specs, six character sheet specs, the legal page,
+foundry strikes, scoped query, and every `*-routes.test.ts` moved onto `routeClient` from
+`@pioneer/shared/server/testing`):
+
+| Specs | Tests | Spec lines | Doubles | Call asserts | Repeated setup lines | Snapshots | Wall clock or random | Tests with no assertion |
+| ----- | ----- | ---------- | ------- | ------------ | -------------------- | --------- | -------------------- | ----------------------- |
+| 1505  | 10242 | 184271     | 101     | 66           | 4143                 | 0         | 12                   | 0                       |
+
+| Measure                            | Before | After  | Change |
+| ---------------------------------- | ------ | ------ | ------ |
+| Tests (a `test.each` counts once)  | 10257  | 10242  | -15    |
+| Spec lines                         | 184681 | 184271 | -410   |
+| Doubles (mocks and spies)          | 146    | 101    | -45    |
+| Call asserts (`toHaveBeenCalled*`) | 159    | 66     | -93    |
+| Repeated setup lines               | 4297   | 4143   | -154   |
+| Wall clock or random               | 15     | 12     | -3     |
+
+Test counts fall slightly because route status tables became `test.each` rows, which the tool counts once; the cases
+run went up (the route files the agents counted went from 280 to 376 tests, agent-reported). Per-project wall time
+comes from
+the first CI run's `spec-timings-*` artifacts, read with the steps above, and is not in this table yet.
+
+### How coverage was checked
+
+- Test names and counts compared per file before and after: no test dropped, only merged into a table or renamed to
+  name its behaviour.
+- Every touched spec run, plus oxlint and the project `typecheck`.
+- Mutation spot-check on the identity account preferences spec: breaking the unit made the rewritten spec fail.
+- Not done: coverage diff, and mutation checks on the frontier, character and routes rewrites.
+
 ### Spec lines per line of the unit
 
 | Spec                                                                       | Value | Tests | Lines |

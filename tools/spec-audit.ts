@@ -52,7 +52,8 @@ function braceDelta(char: string | undefined): number {
 
 /** The body of the test callback that starts at `from`: from its first `{` to the matching `}`. */
 function testBody(text: string, from: number): string {
-  const open = text.indexOf('{', from);
+  const arrow = text.indexOf('=>', from);
+  const open = text.indexOf('{', arrow === -1 ? from : arrow);
 
   if (open === -1) {
     return '';

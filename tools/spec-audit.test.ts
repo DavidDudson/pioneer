@@ -47,6 +47,12 @@ describe('measureSpec', () => {
     expect(measureSpec('a.spec.ts', [line, line].join('\n')).repeatedLines).toBe(0);
   });
 
+  test('reads a table-driven test body, not its destructured parameter', () => {
+    const spec = "test.each(ROWS)('a %s', async (_label, { status }) => { expect(await run(status)).toBe(1); });";
+
+    expect(measureSpec('a.spec.ts', spec).zeroAssertionTests).toBe(0);
+  });
+
   test('counts a table-driven test once', () => {
     const spec = "test.each([1, 2])('a %p', (n) => { expect(n).toBeGreaterThan(0); });";
 
