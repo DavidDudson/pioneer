@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796546747296,
+  "lastUpdate": 1796552308761,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9418,6 +9418,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 224,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6935797d857ec47ea064d316868d5c7fb2941632",
+          "message": "feat(content): map renamed legacy entries to their Foundry documents (#2807)\n\n* feat(content): add the legacy-only traits chaotic, evil, good, lawful, open\n\nLegacy and a few remaster NPC entries use these traits, but the vocabulary\nhad no entries for them, so the import reported them as outside it. Add\nthem as OGL entries cited to the Core Rulebook. The pre-remaster pin has no\ndescription for them, so the catalog test lists them as without one.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): register the legacy traits in the core-rules catalog\n\nThe trait file was committed but not imported by core-rules-packs, so\nthe importer and the catalog did not see the new traits.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): add the legacy school, metamagic and half-ancestry traits\n\nA dry run of the Core Rulebook at the 5.8.3 pin also meets the spell\nschools, metamagic, half-elf and half-orc, none of them in the\nvocabulary. Add them as OGL entries beside the alignment traits.\n\nRefs #1874\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): link six more remaster entries to the legacy ones they replace\n\nRe-running content-supersedes after the latest imports finds six pairs\nwhere both entries are now in the packs (ammunition and one spell).\n\nRefs #1875\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): import the legacy entries Foundry rewrote in place\n\nFoundry rewrote Dwarf, Bola and the other replaced entries as remaster\ndocuments in 5.9.0. 5.8.3 is the last release that still holds their\npre-remaster text with OGL publication data, so pin it as the legacy\nrelease of the books that take them (core-rulebook, advanced-players-\nguide, secrets-of-magic, rage-of-elements) and re-run --replaced-legacy.\nIt adds 1,936 entries and the supersedes links they allow; the rest of\nthe books gain nothing and keep their pin.\n\nLegacy runes stay out: they share slugs with the remaster runes and the\nrune catalog tests assume one rune per slug. The seven legacy classes\nthe import brings in take the roles of their remaster namesakes, and the\ncatalog lists aasimar and tiefling as feat traits without an entry.\n\nRefs #1887, #1875\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): map renamed legacy entries to their Foundry documents\n\nAdd content/import/aliases/<book>.json, AoN name to Foundry slug, and let\nselectReplacedLegacy match a replaced entry through it. Most of the 510\npairs the audit listed have no Foundry document to map to (domains,\nlanguages, hazards, familiar abilities, grade variants), so the table\nholds the 19 real renames. Those documents were already imported but had\nno AoN link; set it, which gives 16 supersedes links. Oath of the Slayer\nnow replaces nine oaths, so the supersedes limit rises from 8 to 10.\n\nRefs #1888\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): take replaced legacy entries Foundry files elsewhere (#2808)\n\n* feat(content): take replaced legacy entries Foundry files elsewhere\n\nAoN lists some replaced entries under a different book than Foundry\nfiles their documents in. Place each such entry under the legacy book\nthat holds its document, so the document's own book wins, and import\nthe 8 feats that were left out.\n\nRefs #1889\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(content): tidy replaced-legacy placement after review\n\nName the placed map once in the importer, simplify listUnder and cover\nplaceMisfiled with tests.\n\nRefs #1889\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(web): raise the initial bundle error budget for the new content pack chunks\n\nFour more lazy pack imports in ogl-packs.js grow the chunk manifest in the\ninitial bundle, which put it 133 bytes over the 1.25 MB error limit. Fail\nat 1.26 MB; the warning stays at 1.20 MB.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T20:13:51+10:00",
+          "tree_id": "1814724ce29da7a5163b0774bf13ae2f89e13817",
+          "url": "https://github.com/DavidDudson/pioneer/commit/6935797d857ec47ea064d316868d5c7fb2941632"
+        },
+        "date": 1796552304530,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4841,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7084,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
