@@ -7,6 +7,7 @@ import briarRose from './fixtures/briar-rose.json';
 import mordredFixture from './fixtures/mordred.json';
 import { ImportKind, PathbuilderName } from './import-kind';
 import type { ImportKind as ImportKindType } from './import-kind';
+import { usesGradualBoosts } from './read-boosts';
 import { PathbuilderProblem, readPathbuilderExport } from './read-pathbuilder-export';
 import type { PathbuilderImport, PathbuilderInput } from './read-pathbuilder-export';
 
@@ -166,6 +167,21 @@ describe('readPathbuilderExport: golden fixture (Mordred)', () => {
       [BoostSource.Free, 10, [Attribute.Constitution, Attribute.Wisdom, Attribute.Charisma, Attribute.Strength]],
       [BoostSource.Free, 15, [Attribute.Charisma]],
     ]);
+  });
+
+  test('keeps the level each gradual boost was taken at, for the sets after 1st level only', () => {
+    expect<ReadonlyArray<ReadonlyArray<number> | undefined>>(mordred.boosts.map(({ taken }) => taken)).toStrictEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      [2, 3, 4, 5],
+      [7, 8, 9, 10],
+      [12],
+    ]);
+
+    expect(usesGradualBoosts(mordred.boosts)).toBe(true);
   });
 });
 

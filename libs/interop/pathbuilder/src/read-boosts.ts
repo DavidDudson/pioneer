@@ -13,6 +13,16 @@ export interface ImportedBoosts {
   readonly source: BoostSource;
   readonly level: Level;
   readonly attributes: ReadonlyArray<Attribute>;
+  /**
+   * The level each of `attributes` was taken at, for a set of Gradual Attribute Boosts, where the free boosts come one
+   * a level; absent for a set whose boosts all come at `level`.
+   */
+  readonly taken?: ReadonlyArray<Level> | undefined;
+}
+
+/** Whether any of `boosts` was taken at its own level: the export uses Gradual Attribute Boosts. */
+export function usesGradualBoosts(boosts: ReadonlyArray<ImportedBoosts>): boolean {
+  return boosts.some(({ taken }) => taken !== undefined);
 }
 
 const FIRST_LEVEL = Level.parse(1);
@@ -34,6 +44,11 @@ function freeSetLevel(level: Level): Level {
   return level <= FIRST_LEVEL ? FIRST_LEVEL : Level.parse(Math.ceil(level / FREE_BOOST_INTERVAL) * FREE_BOOST_INTERVAL);
 }
 
+/** Whether a free boost at `level` is not at 1st or a fifth level: only Gradual Attribute Boosts takes one there. */
+function isGradualLevel(level: Level): boolean {
+  return level > FIRST_LEVEL && level % FREE_BOOST_INTERVAL !== 0;
+}
+
 function freeBoosts(levelled: Readonly<Record<string, ReadonlyArray<string>>>): Array<ImportedBoosts> {
   const levels = Object.entries(levelled)
     .flatMap(([key, names]) => {
@@ -43,14 +58,21 @@ function freeBoosts(levelled: Readonly<Record<string, ReadonlyArray<string>>>): 
     })
     .toSorted((left, right) => left.level - right.level);
 
-  const bySet = new Map<Level, Array<Attribute>>();
+  const gradual = levels.some(({ level }) => isGradualLevel(level));
+  const bySet = new Map<Level, Array<{ attribute: Attribute; taken: Level }>>();
 
   for (const { level, names } of levels) {
     const set = freeSetLevel(level);
-    bySet.set(set, [...(bySet.get(set) ?? []), ...namedAttributes(names)]);
+    const boosts = namedAttributes(names).map((attribute) => ({ attribute, taken: level }));
+    bySet.set(set, [...(bySet.get(set) ?? []), ...boosts]);
   }
 
-  return [...bySet].map(([level, attributes]) => ({ source: BoostSource.Free, level, attributes }));
+  return [...bySet].map(([level, boosts]) => ({
+    source: BoostSource.Free,
+    level,
+    attributes: boosts.map(({ attribute }) => attribute),
+    taken: gradual && level > FIRST_LEVEL ? boosts.map(({ taken }) => taken) : undefined,
+  }));
 }
 
 /**

@@ -36,6 +36,7 @@ import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-
 import { importedBoons } from './pathbuilder-boons';
 import { bonusHitPointsEffects } from './pathbuilder-bonus-hp';
 import { importDiscrepancies } from './pathbuilder-discrepancies';
+import { gradualBoostsVariant } from './pathbuilder-gradual-boosts';
 import {
   dualClassVariant,
   freeArchetypeVariant,
@@ -109,10 +110,11 @@ function importVariants(value: PathbuilderImport, content: ContentRegistry, look
   const dual = dualClassVariant(value, content);
   const free = freeArchetypeVariant(value, content);
   const unlocked = noDedicationLockVariant(value, content, lookup);
+  const gradual = gradualBoostsVariant(value, content);
 
   const progression = automaticBonusProgressionVariant(value, content);
 
-  return { dual, wanted: [dual, free, unlocked, progression].filter((each) => each !== undefined) };
+  return { dual, wanted: [dual, free, unlocked, progression, gradual].filter((each) => each !== undefined) };
 }
 
 /** The variants an import enables, and the slot content they put in force. */
