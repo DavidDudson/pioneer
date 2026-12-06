@@ -698,6 +698,7 @@
       "heal": "Heilen",
       "fromEffect": "Durch Zauber oder Effekt: +{amount} von {source}",
       "unnamedHealingSource": "einem Effekt",
+      "unrecoverable": "{amount} Trefferpunkte können nicht geheilt werden, solange diese Effekte wirken.",
       "set": "TP festlegen",
       "setTemp": "Temporäre TP festlegen",
       "fastHealing": "Schnelle Heilung {amount}.",

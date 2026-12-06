@@ -698,6 +698,7 @@
       "heal": "Soigner",
       "fromEffect": "D'un sort ou d'un effet : +{amount} de {source}",
       "unnamedHealingSource": "un effet",
+      "unrecoverable": "{amount} points de vie ne peuvent pas être soignés tant que ces effets durent.",
       "set": "Définir les PV",
       "setTemp": "Définir les PV temporaires",
       "fastHealing": "Guérison accélérée {amount}.",
