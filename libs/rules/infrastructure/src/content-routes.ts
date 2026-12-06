@@ -1,4 +1,4 @@
-import { bundleEtag, ContentContract, ManifestQuery } from '@pioneer/rules/elements';
+import { bundleEtag, ContentContract, ManifestQuery } from '@pioneer/rules/sdk';
 import { ContractRouter } from '@pioneer/shared/server';
 
 import type { StoredContentBundles } from './stored-content-bundles';

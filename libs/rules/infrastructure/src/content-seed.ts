@@ -1,6 +1,5 @@
-import { PackVisibility } from '@pioneer/rules/elements';
 import type { ContentEntry, PackContents, PackContentsLoader } from '@pioneer/rules/elements';
-import { contentPackId, entryFacets, EntryTextField } from '@pioneer/rules/sdk';
+import { contentPackId, entryFacets, EntryTextField, PackVisibility } from '@pioneer/rules/sdk';
 import type { ContentLevel, ContentPackId, Level, PackId } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, newId, nextVersion, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { Clock, ValueOf, Version } from '@pioneer/shared/kernel';

@@ -1,4 +1,4 @@
-import type { BundleBody } from '@pioneer/rules/elements';
+import type { BundleBody } from '@pioneer/rules/sdk';
 
 import type { BundleStore, StoredKey } from './bundle-store';
 

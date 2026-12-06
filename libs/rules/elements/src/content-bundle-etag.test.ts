@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { BundleEtag, bundleEtag, BundleFile } from './content-bundle';
+import { BundleEtag, bundleEtag, BundleFile } from '@pioneer/rules/sdk';
 
 describe('bundleEtag', () => {
   test('is the quoted hash in the file name, so new contents are a new validator', () => {

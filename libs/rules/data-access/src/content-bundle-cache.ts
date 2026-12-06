@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { BundleBody, bundlePath, ContentManifest } from '@pioneer/rules/elements';
-import type { BundleFile, BundlePath } from '@pioneer/rules/elements';
-import type { ContentPackId, PackId } from '@pioneer/rules/sdk';
+import { BundleBody, bundlePath, ContentManifest } from '@pioneer/rules/sdk';
+import type { BundleFile, BundlePath, ContentPackId, PackId } from '@pioneer/rules/sdk';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 import { CONTENT_LOCALE } from '@pioneer/shared/web';
 

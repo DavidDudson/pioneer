@@ -1,15 +1,16 @@
 import { inject, InjectionToken } from '@angular/core';
-import { ContentContract, ContentListContract, HomebrewContentContract } from '@pioneer/rules/elements';
+import { ContentListContract } from '@pioneer/rules/elements';
+import type { ContentFacetQuery, ContentListPage, ContentListQuery } from '@pioneer/rules/elements';
+import { ContentContract, ContentSearchContract, HomebrewContentContract } from '@pioneer/rules/sdk';
 import type {
   BundleBody,
   BundleFile,
-  ContentFacetQuery,
-  ContentListPage,
-  ContentListQuery,
   ContentManifest,
-} from '@pioneer/rules/elements';
-import { ContentSearchContract } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentSearchQuery, ContentSearchResult, PackId } from '@pioneer/rules/sdk';
+  ContentPackId,
+  ContentSearchQuery,
+  ContentSearchResult,
+  PackId,
+} from '@pioneer/rules/sdk';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
 

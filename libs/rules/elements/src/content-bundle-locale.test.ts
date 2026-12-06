@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentText, RichTextString } from '@pioneer/rules/sdk';
+import { BundleFile, bundleLocale, ContentText, RichTextString } from '@pioneer/rules/sdk';
 import { ContentLocale, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 
-import { BundleFile, bundleLocale } from './content-bundle';
 import { contentBundles } from './content-bundle-write';
 import type { ContentBundles, LocaleTexts } from './content-bundle-write';
 import { packContentsFromFiles } from './content-pack-file';

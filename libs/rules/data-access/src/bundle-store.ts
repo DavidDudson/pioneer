@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import type { BundleBody, BundlePath } from '@pioneer/rules/elements';
+import type { BundleBody, BundlePath } from '@pioneer/rules/sdk';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 
 import { IndexedDbBundleStore } from './indexed-db-bundle-store';

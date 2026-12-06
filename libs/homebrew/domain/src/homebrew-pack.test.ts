@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { PackVisibility } from '@pioneer/rules/elements';
+import { PackVisibility } from '@pioneer/rules/sdk';
 import { FIRST_VERSION } from '@pioneer/shared/kernel';
 
 import { NO_ENTRIES } from './homebrew-fields';

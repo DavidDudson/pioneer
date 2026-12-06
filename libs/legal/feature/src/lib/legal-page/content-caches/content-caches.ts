@@ -1,7 +1,6 @@
 import type { CacheFile, CachePack } from '@pioneer/legal/ui';
-import { BundleFile } from '@pioneer/rules/elements';
-import type { ContentManifest } from '@pioneer/rules/elements';
-import type { PackId } from '@pioneer/rules/sdk';
+import { BundleFile } from '@pioneer/rules/sdk';
+import type { ContentManifest, PackId } from '@pioneer/rules/sdk';
 
 import type { LegalImport } from '../legal-imports';
 

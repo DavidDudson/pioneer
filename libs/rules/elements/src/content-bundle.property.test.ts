@@ -1,13 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, PackId, REGISTERED_KINDS } from '@pioneer/rules/sdk';
-import type { RegisteredKind } from '@pioneer/rules/sdk';
+import { BundleHash, contentId, EntrySlug, PackId, REGISTERED_KINDS } from '@pioneer/rules/sdk';
+import type { CanonicalJson, RegisteredKind } from '@pioneer/rules/sdk';
 import { EntryIdentityJson } from '@pioneer/rules/sdk/testing';
 import { assert, property, shuffledSubarray, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import type { CanonicalJson } from './content-bundle';
-import { BundleHash } from './content-bundle';
 import { contentBundles } from './content-bundle-write';
 import { packContentsFromFiles } from './content-pack-file';
 import { contentEntryJson } from './testing/content-entry-arbitraries';

@@ -1,6 +1,7 @@
-import { BundleHash, bundleLocale, bundlePath, CanonicalJson, contentBundles } from '@pioneer/rules/elements';
-import type { BundleBody, BundleFile, ContentBundles, ContentManifest } from '@pioneer/rules/elements';
-import type { PackId } from '@pioneer/rules/sdk';
+import { contentBundles } from '@pioneer/rules/elements';
+import type { ContentBundles } from '@pioneer/rules/elements';
+import { BundleHash, bundleLocale, bundlePath, CanonicalJson } from '@pioneer/rules/sdk';
+import type { BundleBody, BundleFile, ContentManifest, PackId } from '@pioneer/rules/sdk';
 import { NotFoundError, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 

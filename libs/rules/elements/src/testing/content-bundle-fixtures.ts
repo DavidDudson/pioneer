@@ -1,12 +1,13 @@
-import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-
 import {
   BundleHash,
   bundlePath,
-  contentPackFromBundles,
+  ContentId,
+  contentId,
   descriptionFromBundle,
   descriptionShard,
-} from '../content-bundle';
+  EntrySlug,
+  PackId,
+} from '@pioneer/rules/sdk';
 import type {
   BundleBody,
   BundleFile,
@@ -14,7 +15,9 @@ import type {
   KindBundles,
   LocalisedDescription,
   PackBundles,
-} from '../content-bundle';
+} from '@pioneer/rules/sdk';
+
+import { contentPackFromBundles } from '../content-bundle-read';
 import { contentBundles } from '../content-bundle-write';
 import type { ContentBundles } from '../content-bundle-write';
 import type { ContentPack } from '../content-pack';

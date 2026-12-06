@@ -1,5 +1,4 @@
-import { PackVisibility } from '@pioneer/rules/elements';
-import { ContentId, ContentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
+import { ContentId, ContentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import { Endpoint, HttpMethod, NoBody, NoParams, NoQuery } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

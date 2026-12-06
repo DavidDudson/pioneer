@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 
-import { ContentManifest } from '@pioneer/rules/elements';
-import type { PackBundles } from '@pioneer/rules/elements';
+import { ContentManifest } from '@pioneer/rules/sdk';
+import type { PackBundles } from '@pioneer/rules/sdk';
 import { fixedClock } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { createTestDatabase, FakeAuthenticator, testDatabaseUrl } from '@pioneer/shared/server/testing';

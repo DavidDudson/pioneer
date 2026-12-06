@@ -1,20 +1,25 @@
 import type { Provider } from '@angular/core';
-import { BundleHash, bundleLocale, bundlePath, contentBundles } from '@pioneer/rules/elements';
+import { contentBundles } from '@pioneer/rules/elements';
 import type {
-  BundleBody,
-  BundleFile,
-  CanonicalJson,
   ContentBundles,
   ContentEntry,
   ContentFacetQuery,
   ContentListPage,
   ContentListQuery,
-  ContentManifest,
   LocaleTexts,
   PackContentsLoader,
 } from '@pioneer/rules/elements';
-import { contentPackId, isLegacyLicense, SearchTotal } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentSearchQuery, ContentSearchResult, PackId } from '@pioneer/rules/sdk';
+import { BundleHash, bundleLocale, bundlePath, contentPackId, isLegacyLicense, SearchTotal } from '@pioneer/rules/sdk';
+import type {
+  BundleBody,
+  BundleFile,
+  CanonicalJson,
+  ContentManifest,
+  ContentPackId,
+  ContentSearchQuery,
+  ContentSearchResult,
+  PackId,
+} from '@pioneer/rules/sdk';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 

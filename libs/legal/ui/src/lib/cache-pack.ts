@@ -1,5 +1,4 @@
-import type { BundleFile } from '@pioneer/rules/elements';
-import type { BookLabel, PackId } from '@pioneer/rules/sdk';
+import type { BookLabel, BundleFile, PackId } from '@pioneer/rules/sdk';
 
 /** One bundle a pack offers for download: its file name already carries the kind and the content hash. */
 export interface CacheFile {

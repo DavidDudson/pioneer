@@ -6,7 +6,6 @@ export {
   PackAncestry,
   PackCreature,
   PackStatistic,
-  PackVisibility,
 } from './content-pack';
 
 export {
@@ -21,42 +20,6 @@ export {
 export { ContentEntry } from './typed-content-entry';
 
 export { CreatureAbility, CreatureData, CreatureDefinition, KIND_DATA, VariantRuleDefinition } from './typed-content';
-
-export {
-  BundleBody,
-  ByteCount,
-  BundleEtag,
-  BundleFile,
-  BundleHash,
-  BundlePath,
-  bundleEtag,
-  bundleLocale,
-  bundlePath,
-  ContentContract,
-  ContentManifest,
-  HomebrewContentContract,
-  HomebrewManifestRequest,
-  ManifestQuery,
-} from './content-bundle';
-
-export {
-  CanonicalJson,
-  canonicalJson,
-  contentPackFromBundles,
-  contentPackFromKindEntries,
-  descriptionFromBundle,
-  descriptionShard,
-  entriesFromBundles,
-} from './content-bundle';
-
-export type {
-  DescriptionBundle,
-  DescriptionShard,
-  FetchedKind,
-  KindBundles,
-  LocalisedDescription,
-  PackBundles,
-} from './content-bundle';
 
 export {
   ContentEntryFile,
@@ -227,3 +190,7 @@ export { contentBundles } from './content-bundle-write';
 export type { ContentBundles, EntryTexts, LocaleTexts } from './content-bundle-write';
 
 export { putUnsupportedPacks, unsupportedPacksOf } from './unsupported-packs';
+
+export { contentPackFromBundles, contentPackFromKindEntries, entriesFromBundles } from './content-bundle-read';
+
+export type { FetchedKind } from './content-bundle-read';

@@ -17,8 +17,7 @@ import {
   DrizzlePackDependencyRepository,
   DrizzlePackDirectory,
 } from '@pioneer/homebrew/infrastructure';
-import { PackVisibility } from '@pioneer/rules/elements';
-import { ContentPackId } from '@pioneer/rules/sdk';
+import { ContentPackId, PackVisibility } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';
@@ -27,7 +26,6 @@ import { sql } from 'drizzle-orm';
 
 import { CampaignPackDirectory } from './attached-campaign-pack-directory';
 import { CampaignPackEnablementDirectory } from './campaign-pack-enablement-directory';
-// oxlint-disable-next-line import/max-dependencies -- imports rules-elements and rules-sdk, the one library this file used to import split in two
 import { HomebrewPackCatalog } from './homebrew-pack-catalog';
 
 /** Uses the disposable TEST_DATABASE_URL (see AGENTS.md). */

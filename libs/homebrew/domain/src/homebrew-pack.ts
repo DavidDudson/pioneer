@@ -1,5 +1,4 @@
-import { PackVisibility } from '@pioneer/rules/elements';
-import { ContentLicense, ContentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
+import { ContentLicense, ContentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, InstantCodec, UserId, Version } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';
 import * as z from 'zod';

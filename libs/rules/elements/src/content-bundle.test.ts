@@ -1,18 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
-import type { ContentId, RichText } from '@pioneer/rules/sdk';
-import { RichTextString } from '@pioneer/rules/sdk';
-
+import type { BundleFile, ContentId, RichText } from '@pioneer/rules/sdk';
 import {
   bundlePath,
   ByteCount,
   canonicalJson,
-  contentPackFromBundles,
   descriptionFromBundle,
   descriptionShard,
   PackBundles,
-} from './content-bundle';
-import type { BundleFile } from './content-bundle';
+  RichTextString,
+} from '@pioneer/rules/sdk';
+
+import { contentPackFromBundles } from './content-bundle-read';
 import type { ContentBundles } from './content-bundle-write';
 import { contentPackFromFiles } from './content-pack-file';
 import {

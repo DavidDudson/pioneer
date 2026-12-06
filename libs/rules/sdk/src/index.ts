@@ -574,3 +574,33 @@ export { LanguageCount } from './language-count';
 export { SpellPreparation } from './spell-preparation';
 
 export { ArmorCategory, WeaponCategory } from './martial-category';
+
+export {
+  BundleBody,
+  ByteCount,
+  BundleEtag,
+  BundleFile,
+  BundleHash,
+  BundlePath,
+  bundleEtag,
+  bundleLocale,
+  bundlePath,
+  ContentContract,
+  ContentManifest,
+  HomebrewContentContract,
+  HomebrewManifestRequest,
+  ManifestQuery,
+  CanonicalJson,
+  canonicalJson,
+  descriptionFromBundle,
+  descriptionShard,
+  DescriptionBundle,
+  DescriptionShard,
+  KindBundles,
+  PackBundles,
+  MechanicsBundle,
+} from './content-bundle';
+
+export type { LocalisedDescription, NamesBundle } from './content-bundle';
+
+export { PackVisibility } from './pack-visibility';
