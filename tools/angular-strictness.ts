@@ -30,19 +30,19 @@ export interface AngularProject {
   readonly root: string;
   readonly tsconfig: z.infer<typeof TSCONFIG>;
   /** Whether a file in the project declares a `@Component` or `@Directive`. */
-  readonly hasDecorators: boolean;
+  readonly hasComponents: boolean;
 }
 
 const DECORATOR = /@(?:Component|Directive)\s*\(/u;
 
 /** Whether source text declares a `@Component` or `@Directive`. */
-export function declaresDecorator(source: string): boolean {
+export function declaresComponent(source: string): boolean {
   return DECORATOR.test(source);
 }
 
 /** Whether the project is checked as Angular: it has decorators or already sets the block. */
-export function isAngularProject({ tsconfig, hasDecorators }: AngularProject): boolean {
-  return hasDecorators || tsconfig.angularCompilerOptions !== undefined;
+export function isAngularProject({ tsconfig, hasComponents }: AngularProject): boolean {
+  return hasComponents || tsconfig.angularCompilerOptions !== undefined;
 }
 
 /** What is wrong with a project's template checking; empty when it is strict or not Angular. */
@@ -50,7 +50,7 @@ export function strictnessProblems(project: AngularProject): Array<string> {
   const options = project.tsconfig.angularCompilerOptions;
 
   if (options === undefined) {
-    return project.hasDecorators
+    return project.hasComponents
       ? [`${project.root}: has components or directives but no angularCompilerOptions, so templates go unchecked`]
       : [];
   }

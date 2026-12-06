@@ -4,13 +4,19 @@
  */
 import { Glob } from 'bun';
 
-import { declaresDecorator, isAngularProject, strictnessProblems, TSCONFIG } from './angular-strictness.ts';
+import { declaresComponent, isAngularProject, strictnessProblems, TSCONFIG } from './angular-strictness.ts';
 import type { AngularProject } from './angular-strictness.ts';
 
 const IGNORED = /(?:^|\/)(?:node_modules|dist)\//u;
 
 async function readProject(root: string): Promise<AngularProject> {
-  const tsconfig = TSCONFIG.parse(await Bun.file(`${root}/tsconfig.json`).json());
+  const parsed = TSCONFIG.safeParse(await Bun.file(`${root}/tsconfig.json`).json());
+
+  if (!parsed.success) {
+    throw new Error(`${root}/tsconfig.json: angularCompilerOptions is malformed`, { cause: parsed.error });
+  }
+
+  const tsconfig = parsed.data;
   const sources = await Array.fromAsync(new Glob('**/*.ts').scan({ cwd: root, onlyFiles: true }));
 
   const texts = await Promise.all(
@@ -19,7 +25,7 @@ async function readProject(root: string): Promise<AngularProject> {
       .map(async (source) => Bun.file(`${root}/${source}`).text()),
   );
 
-  return { root, tsconfig, hasDecorators: texts.some((text) => declaresDecorator(text)) };
+  return { root, tsconfig, hasComponents: texts.some((text) => declaresComponent(text)) };
 }
 
 const manifests = await Array.fromAsync(new Glob('{apps,libs}/**/project.json').scan({ onlyFiles: true }));

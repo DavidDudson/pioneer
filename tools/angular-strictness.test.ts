@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { declaresDecorator, isAngularProject, strictnessProblems } from './angular-strictness.ts';
+import { declaresComponent, isAngularProject, strictnessProblems } from './angular-strictness.ts';
 import type { AngularProject } from './angular-strictness.ts';
 
 type Tsconfig = AngularProject['tsconfig'];
@@ -14,18 +14,18 @@ const STRICT = {
   extendedDiagnostics: { defaultCategory: 'error' },
 };
 
-function project(angularCompilerOptions: Tsconfig['angularCompilerOptions'], hasDecorators = true): AngularProject {
-  return { root: 'libs/x/ui', tsconfig: { angularCompilerOptions }, hasDecorators };
+function project(angularCompilerOptions: Tsconfig['angularCompilerOptions'], hasComponents = true): AngularProject {
+  return { root: 'libs/x/ui', tsconfig: { angularCompilerOptions }, hasComponents };
 }
 
-describe('declaresDecorator', () => {
+describe('declaresComponent', () => {
   test('finds a component and a directive', () => {
-    expect(declaresDecorator('@Component({ selector: "a" })\nexport class A {}')).toBe(true);
-    expect(declaresDecorator('@Directive ({})\nexport class A {}')).toBe(true);
+    expect(declaresComponent('@Component({ selector: "a" })\nexport class A {}')).toBe(true);
+    expect(declaresComponent('@Directive ({})\nexport class A {}')).toBe(true);
   });
 
   test('ignores other decorators', () => {
-    expect(declaresDecorator('@Injectable()\nexport class A {}')).toBe(false);
+    expect(declaresComponent('@Injectable()\nexport class A {}')).toBe(false);
   });
 });
 
