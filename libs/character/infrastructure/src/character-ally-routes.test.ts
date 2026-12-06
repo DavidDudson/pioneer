@@ -11,9 +11,9 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { characterAllyRoutes } from './character-ally-routes';
 
@@ -22,7 +22,7 @@ const ezren = UserId.parse(newId());
 const seoni = CampaignAlly.parse({ characterId: newId(), name: 'Seoni' });
 
 interface SetUp {
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   readonly path: string;
 }
 
@@ -45,26 +45,25 @@ async function setUp(): Promise<SetUp> {
   const service = new CharacterAllyService({ characters: repository, campaigns });
   const api = new Elysia().use(problemHandler).use(characterAllyRoutes(service, new FakeAuthenticator()));
 
-  return { api, path: `/characters/${kyra.id}/allies` };
-}
-
-function get(path: string, as: UserId | undefined): Request {
-  return new Request(`http://localhost${path}`, { headers: as === undefined ? {} : actingAs(as) });
+  return { web: routeClient(api), path: `/characters/${kyra.id}/allies` };
 }
 
 describe('character ally routes', () => {
   test('the owner reads the rest of the party', async () => {
-    const { api, path } = await setUp();
-    const response = await api.handle(get(path, amiri));
-    expect(response.status).toBe(200);
-    expect(await response.json()).toStrictEqual({ campaign: 'Abomination Vaults', allies: [seoni] });
+    const { web, path } = await setUp();
+
+    expect(await web.json('GET', path, { as: amiri })).toStrictEqual({
+      status: 200,
+      body: { campaign: 'Abomination Vaults', allies: [seoni] },
+    });
   });
 
-  test('another user gets a 404 and nobody signed in a 401', async () => {
-    const { api, path } = await setUp();
-    const other = await api.handle(get(path, ezren));
-    const anonymous = await api.handle(get(path, undefined));
-    expect(other.status).toBe(404);
-    expect(anonymous.status).toBe(401);
+  test.each([
+    ['another user', ezren, 404],
+    ['nobody signed in', undefined, 401],
+  ])('%s gets a %i', async (_who, as, status) => {
+    const { web, path } = await setUp();
+
+    expect(await web.status('GET', path, { as })).toBe(status);
   });
 });

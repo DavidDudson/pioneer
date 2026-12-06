@@ -3,52 +3,51 @@ import { describe, expect, test } from 'bun:test';
 import { CharacterService, InMemoryCharacterRepository } from '@pioneer/character/application';
 import { CORE_RULE_LIMITS } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import type { JsonObject } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { characterRoutes } from './character-routes';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 
-function app(): AnyElysia {
-  const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
-  const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-17T10:00:00Z'));
+const CreatedBody = z.object({ id: z.string() });
 
-  return new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
+/** Ezren's character, with the rule-limits path over it. */
+interface SetUp {
+  readonly web: RouteClient;
+  readonly path: string;
 }
 
-function request(path: string, as: UserId, body?: JsonObject): Request {
-  const init: RequestInit = {
-    method: body === undefined ? 'GET' : 'POST',
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-  };
+async function setUp(): Promise<SetUp> {
+  const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
+  const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-17T10:00:00Z'));
+  const routes = characterRoutes(service, new FakeAuthenticator());
+  const web = routeClient(new Elysia().use(problemHandler).use(routes));
 
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
+  const created = await web.json('POST', '/characters', {
+    as: ezren,
+    body: { name: 'Seelah', ancestry: humanAncestryId },
+  });
 
-  return new Request(`http://localhost${path}`, init);
+  return { web, path: `/characters/${CreatedBody.parse(created.body).id}/rule-limits` };
 }
 
 describe('character rule-limit routes', () => {
-  test('the owner reads the core rules’ limits, and another user gets a 404', async () => {
-    const api = app();
-    const created = await api.handle(request('/characters', ezren, { name: 'Seelah', ancestry: humanAncestryId }));
-    // SAFETY: Response.json() is typed any.
-    // This route's body has the shape its contract gives, and the test reads only the fields named here.
-    const { id } = (await created.json()) as { id: string };
+  test('the owner reads the core rules’ limits', async () => {
+    const { web, path } = await setUp();
 
-    const own = await api.handle(request(`/characters/${id}/rule-limits`, ezren));
-    expect(own.status).toBe(200);
-    expect(await own.json()).toStrictEqual(CORE_RULE_LIMITS);
+    expect(await web.json('GET', path, { as: ezren })).toStrictEqual({ status: 200, body: CORE_RULE_LIMITS });
+  });
 
-    const refused = await api.handle(request(`/characters/${id}/rule-limits`, amiri));
-    expect(refused.status).toBe(404);
+  test('another user gets a 404', async () => {
+    const { web, path } = await setUp();
+
+    expect(await web.status('GET', path, { as: amiri })).toBe(404);
   });
 });

@@ -8,15 +8,15 @@ import {
   InMemoryCharacterRuleLimitRepository,
   InMemoryVariantLimits,
 } from '@pioneer/character/application';
-import { AttachedCampaignName, CORE_RULE_LIMITS } from '@pioneer/character/domain';
-import type { CharacterId } from '@pioneer/character/domain';
+import { AttachedCampaignName, CharacterId, CORE_RULE_LIMITS } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { characterRoutes } from './character-routes';
 import { characterRuleLimitRoutes } from './character-rule-limit-routes';
@@ -24,113 +24,85 @@ import { characterRuleLimitRoutes } from './character-rule-limit-routes';
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 
-interface Fixture {
-  readonly api: AnyElysia;
+const CreatedBody = z.object({ id: z.string() });
+const LimitRow = z.object({ value: z.number(), custom: z.boolean() });
+const SettingsBody = z.object({ limits: z.array(LimitRow) });
+
+/** Ezren's character: a client, the campaigns it can attach to and the settings path. */
+interface SetUp {
+  readonly web: RouteClient;
   readonly campaigns: InMemoryAttachedCampaignPacks;
+  readonly id: CharacterId;
+  readonly path: string;
 }
 
-function fixture(): Fixture {
+async function setUp(): Promise<SetUp> {
   const clock = fixedClock('2026-10-17T10:00:00Z');
   const content = fixedContent(new ContentPackBuilder().withId('player-core').withAncestry('human').build());
   const repository = new InMemoryCharacterRepository();
   const campaigns = new InMemoryAttachedCampaignPacks();
 
-  const limits = new CharacterRuleLimitService(
-    {
-      characters: repository,
-      limits: new InMemoryCharacterRuleLimitRepository(),
-      campaigns,
-      variantLimits: new InMemoryVariantLimits(),
-    },
-    clock,
-  );
+  const stores = {
+    characters: repository,
+    limits: new InMemoryCharacterRuleLimitRepository(),
+    campaigns,
+    variantLimits: new InMemoryVariantLimits(),
+  };
 
   const auth = new FakeAuthenticator();
 
   const api = new Elysia()
     .use(problemHandler)
     .use(characterRoutes(new CharacterService(repository, content, clock), auth))
-    .use(characterRuleLimitRoutes(limits, auth));
+    .use(characterRuleLimitRoutes(new CharacterRuleLimitService(stores, clock), auth));
 
-  return { api, campaigns };
-}
+  const web = routeClient(api);
 
-interface Init {
-  readonly method?: string;
-  readonly body?: object;
-}
+  const created = await web.json('POST', '/characters', {
+    as: ezren,
+    body: { name: 'Seelah', ancestry: humanAncestryId },
+  });
 
-function request(path: string, as: UserId, { method = 'GET', body }: Init = {}): Request {
-  const init: RequestInit = {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(as) },
-  };
+  const id = CharacterId.parse(CreatedBody.parse(created.body).id);
 
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-async function createdBy(api: AnyElysia, owner: UserId): Promise<CharacterId> {
-  const response = await api.handle(
-    request('/characters', owner, { method: 'POST', body: { name: 'Seelah', ancestry: humanAncestryId } }),
-  );
-
-  // SAFETY: Response.json() is typed any.
-  // This route's body has the shape its contract gives, and the test reads only the fields named here.
-  return ((await response.json()) as { id: CharacterId }).id;
+  return { web, campaigns, id, path: `/characters/${id}/rule-limit-settings` };
 }
 
 describe('character rule-limit settings routes', () => {
   test('the owner reads, sets and resets a limit', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
-    const path = `/characters/${id}/rule-limit-settings`;
+    const { web, path } = await setUp();
 
-    const set = await api.handle(request(`${path}/investedMax`, ezren, { method: 'POST', body: { value: 12 } }));
+    const set = await web.json('POST', `${path}/investedMax`, { as: ezren, body: { value: 12 } });
     expect(set.status).toBe(200);
-    // SAFETY: Response.json() is typed any.
-    // This route's body has the shape its contract gives, and the test reads only the fields named here.
-    expect(((await set.json()) as { limits: Array<{ value: number }> }).limits[0]?.value).toBe(12);
+    expect(SettingsBody.parse(set.body).limits[0]?.value).toBe(12);
 
-    const reset = await api.handle(request(`${path}/investedMax`, ezren, { method: 'DELETE' }));
-    // SAFETY: Response.json() is typed any.
-    // This route's body has the shape its contract gives, and the test reads only the fields named here.
-    const settings = (await reset.json()) as { limits: Array<{ value: number; custom: boolean }> };
-    expect(settings.limits[0]).toMatchObject({ value: CORE_RULE_LIMITS.investedMax, custom: false });
+    const reset = await web.json('DELETE', `${path}/investedMax`, { as: ezren });
+
+    expect(SettingsBody.parse(reset.body).limits[0]).toStrictEqual({
+      value: CORE_RULE_LIMITS.investedMax,
+      custom: false,
+    });
   });
 
   test('a number past the ceiling is a 422', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
+    const { web, path } = await setUp();
 
-    const response = await api.handle(
-      request(`/characters/${id}/rule-limit-settings/handsMax`, ezren, { method: 'POST', body: { value: 11 } }),
-    );
-
-    expect(response.status).toBe(422);
+    expect(await web.status('POST', `${path}/handsMax`, { as: ezren, body: { value: 11 } })).toBe(422);
   });
 
-  test('another user gets a 404', async () => {
-    const { api } = fixture();
-    const id = await createdBy(api, ezren);
-    const path = `/characters/${id}/rule-limit-settings`;
-    const read = await api.handle(request(path, amiri));
-    const set = await api.handle(request(`${path}/itemsMax`, amiri, { method: 'POST', body: { value: 9 } }));
-    expect([read.status, set.status]).toStrictEqual([404, 404]);
+  test.each([
+    ['GET', '', undefined],
+    ['POST', '/itemsMax', { value: 9 }],
+  ])('another user gets a 404 on %s settings%s', async (method, suffix, body) => {
+    const { web, path } = await setUp();
+
+    expect(await web.status(method, path + suffix, { as: amiri, body })).toBe(404);
   });
 
   test('a campaign decides, so the owner’s change is a 409', async () => {
-    const { api, campaigns } = fixture();
-    const id = await createdBy(api, ezren);
+    const { web, campaigns, id, path } = await setUp();
     campaigns.attach(id, { name: AttachedCampaignName.parse('Abomination Vaults'), packs: [], variants: [] });
 
-    const response = await api.handle(
-      request(`/characters/${id}/rule-limit-settings/itemsMax`, ezren, { method: 'POST', body: { value: 9 } }),
-    );
-
-    expect(response.status).toBe(409);
+    expect(await web.status('POST', `${path}/itemsMax`, { as: ezren, body: { value: 9 } })).toBe(409);
   });
 });

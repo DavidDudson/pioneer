@@ -12,9 +12,10 @@ import {
 } from '@pioneer/campaign/application';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteRequestInit } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { campaignRoutes } from './campaign-routes';
 import {
@@ -31,7 +32,17 @@ const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const stranger = UserId.parse(newId());
 
-function app(): AnyElysia {
+const Limit = z.object({ limit: z.string(), value: z.number(), custom: z.boolean() });
+const RuleLimits = z.object({ manageable: z.boolean(), limits: z.array(Limit) });
+
+/** The routes over a campaign run by Amiri with Ezren as a player. */
+interface SetUp {
+  readonly web: RouteClient;
+  /** The campaign's rule limits path. */
+  readonly path: string;
+}
+
+async function setUp(): Promise<SetUp> {
   const clock = fixedClock('2026-10-17T10:00:00Z');
   const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
@@ -58,114 +69,84 @@ function app(): AnyElysia {
     partyStash: partyStashService(campaigns),
   };
 
-  return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
+
+  const web = routeClient(api);
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  const { id } = z.object({ id: z.string() }).parse(created.body);
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  const { token } = z.object({ token: z.string() }).parse(issued.body);
+  await web.status('POST', '/campaigns/join', { as: ezren, body: { token } });
+
+  return { web, path: `/campaigns/${id}/rule-limits` };
 }
 
-interface RequestOptions {
-  readonly as: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...actingAs(as) } };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-interface RuleLimitsJson {
-  readonly manageable: boolean;
-  readonly limits: ReadonlyArray<{ readonly limit: string; readonly value: number; readonly custom: boolean }>;
-}
-
-/** The status `handler` answers `call` with. */
-async function statusOf(handler: AnyElysia, call: Request): Promise<number> {
-  const response = await handler.handle(call);
-
-  return response.status;
-}
-
-async function json<TBody>(response: Response): Promise<TBody> {
-  // SAFETY: each caller names the body type of the route it called, and this test helper only reads the response as that type.
-  return (await response.json()) as TBody;
-}
-
-/** A campaign run by Amiri with Ezren as a player; its id. */
-async function campaign(handler: AnyElysia): Promise<string> {
-  const created = await handler.handle(
-    request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
-  );
-
-  const { id } = await json<{ readonly id: string }>(created);
-  const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json<{ readonly token: string }>(issued);
-  await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
-
-  return id;
-}
-
-function invested(limits: RuleLimitsJson): number | undefined {
+function invested(limits: z.infer<typeof RuleLimits>): number | undefined {
   return limits.limits.find(({ limit }) => limit === 'investedMax')?.value;
+}
+
+/** One status case: what is sent, to which path after the base path, and the status it earns. */
+interface Case {
+  readonly name: string;
+  readonly status: number;
+  readonly method: string;
+  readonly suffix: string;
+  readonly init: RouteRequestInit;
 }
 
 describe('rule limit routes', () => {
   test('the GM sets a limit and resets it; a player sees it', async () => {
-    const handler = app();
-    const id = await campaign(handler);
+    const { web, path } = await setUp();
 
-    const set = await handler.handle(
-      request('POST', `/campaigns/${id}/rule-limits/investedMax`, { as: amiri, body: { value: 12 } }),
-    );
-
+    const set = await web.send('POST', `${path}/investedMax`, { as: amiri, body: { value: 12 } });
     expect(set.status).toBe(200);
-    expect(invested(await json<RuleLimitsJson>(set))).toBe(12);
+    const limits = RuleLimits.parse(await set.json());
+    expect(invested(limits)).toBe(12);
 
-    const seen = await json<RuleLimitsJson>(
-      await handler.handle(request('GET', `/campaigns/${id}/rule-limits`, { as: ezren })),
-    );
+    const seen = await web.json('GET', path, { as: ezren });
+    const asPlayer = RuleLimits.parse(seen.body);
+    expect([asPlayer.manageable, invested(asPlayer)]).toStrictEqual([false, 12]);
 
-    expect([seen.manageable, invested(seen)]).toStrictEqual([false, 12]);
-
-    const reset = await handler.handle(request('DELETE', `/campaigns/${id}/rule-limits/investedMax`, { as: amiri }));
-    expect(invested(await json<RuleLimitsJson>(reset))).toBe(10);
+    const reset = await web.json('DELETE', `${path}/investedMax`, { as: amiri });
+    expect(invested(RuleLimits.parse(reset.body))).toBe(10);
   });
 
-  test('a player gets a 403, a non-member a 404 and no user a 401', async () => {
-    const handler = app();
-    const id = await campaign(handler);
-    const body = { value: 12 };
-    const path = `/campaigns/${id}/rule-limits/investedMax`;
+  test.each<Case>([
+    {
+      name: 'a player setting',
+      status: 403,
+      method: 'POST',
+      suffix: '/investedMax',
+      init: { as: ezren, body: { value: 12 } },
+    },
+    { name: 'a player resetting', status: 403, method: 'DELETE', suffix: '/investedMax', init: { as: ezren } },
+    { name: 'a non-member reading', status: 404, method: 'GET', suffix: '', init: { as: stranger } },
+    {
+      name: 'a non-member setting',
+      status: 404,
+      method: 'POST',
+      suffix: '/investedMax',
+      init: { as: stranger, body: { value: 12 } },
+    },
+    { name: 'no user reading', status: 401, method: 'GET', suffix: '', init: {} },
+    {
+      name: 'a number past the ceiling',
+      status: 422,
+      method: 'POST',
+      suffix: '/investedMax',
+      init: { as: amiri, body: { value: 101 } },
+    },
+    { name: 'zero', status: 422, method: 'POST', suffix: '/investedMax', init: { as: amiri, body: { value: 0 } } },
+    {
+      name: 'an unknown limit',
+      status: 422,
+      method: 'POST',
+      suffix: '/spoons',
+      init: { as: amiri, body: { value: 3 } },
+    },
+  ])('$name is a $status', async ({ status, method, suffix, init }) => {
+    const { web, path } = await setUp();
 
-    const statuses = await Promise.all(
-      [
-        request('POST', path, { as: ezren, body }),
-        request('DELETE', path, { as: ezren }),
-        request('GET', `/campaigns/${id}/rule-limits`, { as: stranger }),
-        request('POST', path, { as: stranger, body }),
-        new Request(`http://localhost/campaigns/${id}/rule-limits`),
-      ].map(async (each) => statusOf(handler, each)),
-    );
-
-    expect(statuses).toStrictEqual([403, 403, 404, 404, 401]);
-  });
-
-  test('a number past the ceiling, zero, or an unknown limit is a 422', async () => {
-    const handler = app();
-    const id = await campaign(handler);
-
-    const statuses = await Promise.all(
-      [
-        ['investedMax', 101],
-        ['investedMax', 0],
-        ['spoons', 3],
-      ].map(async ([limit, value]) =>
-        statusOf(handler, request('POST', `/campaigns/${id}/rule-limits/${limit}`, { as: amiri, body: { value } })),
-      ),
-    );
-
-    expect(statuses).toStrictEqual([422, 422, 422]);
+    expect(await web.status(method, `${path}${suffix}`, init)).toBe(status);
   });
 });

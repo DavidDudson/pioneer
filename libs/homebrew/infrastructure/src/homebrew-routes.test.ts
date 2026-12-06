@@ -3,222 +3,202 @@ import { describe, expect, test } from 'bun:test';
 import { InMemoryPackEnablementDirectory } from '@pioneer/homebrew/application';
 import { ContentPackId } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
-import type { Problem } from '@pioneer/shared/kernel';
+import { routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient, RouteRequestInit } from '@pioneer/shared/server/testing';
 import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import {
   amiri,
-  anonymous,
   app,
   coreDependency,
   ezren,
   feats,
   makePack,
   playerCore,
-  request,
   shareWithAll,
   visibilityPath,
 } from './testing/homebrew-route-fixtures';
-import type { PackJson } from './testing/homebrew-route-fixtures';
+
+/** The fields of a response body the specs read. */
+const IdBody = z.object({ id: z.string() });
+const ProblemBody = z.object({ message: z.unknown() });
+
+/** Amiri acts unless a request names someone else (`as: undefined` is signed out). */
+function actor(init: RouteRequestInit = {}): RouteRequestInit {
+  return 'as' in init ? init : { ...init, as: amiri };
+}
+
+function webOf(api: AnyElysia): RouteClient {
+  const client = routeClient(api);
+
+  return {
+    send: async (method, path, init) => client.send(method, path, actor(init)),
+    status: async (method, path, init) => client.status(method, path, actor(init)),
+    json: async (method, path, init) => client.json(method, path, actor(init)),
+  };
+}
+
+const unknownId = newId();
+
+/** Amiri's pack with the routes over it, and the campaign directory to enable it in. */
+interface PackOfAmiri {
+  readonly web: RouteClient;
+  readonly path: string;
+  readonly enablement: InMemoryPackEnablementDirectory;
+  readonly id: string;
+}
+
+async function packOfAmiri(): Promise<PackOfAmiri> {
+  const enablement = new InMemoryPackEnablementDirectory();
+  const api = app(enablement);
+  const pack = await makePack(api);
+
+  return { web: webOf(api), path: visibilityPath(pack), enablement, id: pack.id };
+}
+
+/** The ids a GET on `path` lists. */
+async function idsFrom(web: RouteClient, path: string): Promise<ReadonlyArray<string>> {
+  const { body } = await web.json('GET', path);
+
+  return z
+    .array(IdBody)
+    .parse(body)
+    .map(({ id }) => id);
+}
 
 describe('homebrew routes', () => {
   test('create, then get and list it', async () => {
-    const api = app();
-    const created = await api.handle(request('POST', '/homebrew/packs', { body: feats }));
+    const web = webOf(app());
+    const created = await web.json('POST', '/homebrew/packs', { body: feats });
     expect(created.status).toBe(200);
-    // SAFETY: this route answers with `PackJson` JSON, the shape the route's response schema describes.
-    const pack = (await created.json()) as PackJson;
-    expect(pack).toMatchObject({ slug: 'amiri-feats', ownerId: amiri, visibility: 'private', entryCount: 0 });
+    expect(created.body).toMatchObject({ slug: 'amiri-feats', ownerId: amiri, visibility: 'private', entryCount: 0 });
+    const { id } = IdBody.parse(created.body);
 
-    const got = await api.handle(request('GET', `/homebrew/packs/${pack.id}`));
-    // SAFETY: this route answers with `PackJson` JSON, the shape the route's response schema describes.
-    expect(((await got.json()) as PackJson).id).toBe(pack.id);
-    const listed = await api.handle(request('GET', '/homebrew/packs'));
-    // SAFETY: this route answers with an array of `PackJson` JSON, the shape the route's response schema describes.
-    expect(((await listed.json()) as Array<PackJson>).map(({ id }) => id)).toStrictEqual([pack.id]);
+    const got = await web.json('GET', `/homebrew/packs/${id}`);
+    expect(IdBody.parse(got.body).id).toBe(id);
+    expect(await idsFrom(web, '/homebrew/packs')).toStrictEqual([id]);
   });
 
   test('a slug in use is 409', async () => {
-    const api = app();
-    await api.handle(request('POST', '/homebrew/packs', { body: feats }));
-    const response = await api.handle(request('POST', '/homebrew/packs', { as: ezren, body: feats }));
+    const web = webOf(app());
+    await web.status('POST', '/homebrew/packs', { body: feats });
+    const response = await web.json('POST', '/homebrew/packs', { as: ezren, body: feats });
+
     expect(response.status).toBe(409);
-    // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
-    expect(((await response.json()) as Problem).message).toStrictEqual({ key: 'homebrew.pack.slugTaken' });
+    expect(ProblemBody.parse(response.body).message).toStrictEqual({ key: 'homebrew.pack.slugTaken' });
   });
 
   test('another user’s pack is 404', async () => {
     const api = app();
-    const created = await api.handle(request('POST', '/homebrew/packs', { body: feats }));
-    // SAFETY: this route answers with `PackJson` JSON, the shape the route's response schema describes.
-    const pack = (await created.json()) as PackJson;
-    const response = await api.handle(request('GET', `/homebrew/packs/${pack.id}`, { as: ezren }));
-    expect(response.status).toBe(404);
+    const pack = await makePack(api);
+
+    expect(await webOf(api).status('GET', `/homebrew/packs/${pack.id}`, { as: ezren })).toBe(404);
   });
 
   test('a bad slug is 422', async () => {
-    const response = await app().handle(
-      request('POST', '/homebrew/packs', { body: { title: 'Amiri feats', slug: 'Not A Slug' } }),
-    );
+    const body = { title: 'Amiri feats', slug: 'Not A Slug' };
 
-    expect(response.status).toBe(422);
+    expect(await webOf(app()).status('POST', '/homebrew/packs', { body })).toBe(422);
   });
 
-  test('every route needs a signed-in user', async () => {
-    const api = app();
-    const id = newId();
-
-    const responses = await Promise.all([
-      api.handle(request('GET', '/homebrew/packs', { as: anonymous })),
-      api.handle(request('GET', `/homebrew/packs/${id}`, { as: anonymous })),
-      api.handle(request('POST', '/homebrew/packs', { as: anonymous, body: feats })),
-      api.handle(request('PATCH', `/homebrew/packs/${id}/visibility`, { as: anonymous, body: shareWithAll })),
-      api.handle(request('GET', `/homebrew/packs/${id}/dependencies`, { as: anonymous })),
-      api.handle(request('POST', `/homebrew/packs/${id}/dependencies`, { as: anonymous, body: coreDependency })),
-      api.handle(request('DELETE', `/homebrew/packs/${id}/dependencies/${playerCore}`, { as: anonymous })),
-    ]);
-
-    expect(responses.map(({ status }) => status)).toStrictEqual([401, 401, 401, 401, 401, 401, 401]);
+  test.each([
+    ['GET', '/homebrew/packs', undefined],
+    ['GET', `/homebrew/packs/${unknownId}`, undefined],
+    ['POST', '/homebrew/packs', feats],
+    ['PATCH', `/homebrew/packs/${unknownId}/visibility`, shareWithAll],
+    ['GET', `/homebrew/packs/${unknownId}/dependencies`, undefined],
+    ['POST', `/homebrew/packs/${unknownId}/dependencies`, coreDependency],
+    ['DELETE', `/homebrew/packs/${unknownId}/dependencies/${playerCore}`, undefined],
+  ])('%s %s needs a signed-in user: 401', async (method, path, body) => {
+    expect(await webOf(app()).status(method, path, { as: undefined, body })).toBe(401);
   });
 
   describe('PATCH /homebrew/packs/:id/visibility', () => {
     test('the owner changes it, and a stranger then reads the pack', async () => {
-      const api = app();
-      const pack = await makePack(api);
-      const changed = await api.handle(request('PATCH', visibilityPath(pack), { body: shareWithAll }));
+      const { web, path, id } = await packOfAmiri();
+      const changed = await web.json('PATCH', path, { body: shareWithAll });
       expect(changed.status).toBe(200);
-      // SAFETY: this route answers with `PackJson` JSON, the shape the route's response schema describes.
-      expect(((await changed.json()) as PackJson).visibility).toBe('public');
-      const read = await api.handle(request('GET', `/homebrew/packs/${pack.id}`, { as: ezren }));
-      expect(read.status).toBe(200);
+      expect(changed.body).toMatchObject({ visibility: 'public' });
+
+      expect(await web.status('GET', `/homebrew/packs/${id}`, { as: ezren })).toBe(200);
     });
 
     test('someone who can read the pack but does not own it is 403', async () => {
-      const api = app();
-      const pack = await makePack(api);
-      await api.handle(request('PATCH', visibilityPath(pack), { body: shareWithAll }));
+      const { web, path } = await packOfAmiri();
+      await web.status('PATCH', path, { body: shareWithAll });
 
-      const response = await api.handle(
-        request('PATCH', visibilityPath(pack), {
-          as: ezren,
-          body: { visibility: 'private' },
-        }),
-      );
-
-      expect(response.status).toBe(403);
+      expect(await web.status('PATCH', path, { as: ezren, body: { visibility: 'private' } })).toBe(403);
     });
 
     test('a member of a campaign that enables the pack can read it but not change it: 403', async () => {
-      const enablement = new InMemoryPackEnablementDirectory();
-      const api = app(enablement);
-      const pack = await makePack(api);
-      await api.handle(request('PATCH', visibilityPath(pack), { body: { visibility: 'campaign' } }));
-      enablement.enable(ContentPackId.parse(pack.id), 'Kingmaker', [ezren]);
+      const { web, path, enablement, id } = await packOfAmiri();
+      await web.status('PATCH', path, { body: { visibility: 'campaign' } });
+      enablement.enable(ContentPackId.parse(id), 'Kingmaker', [ezren]);
 
-      const response = await api.handle(
-        request('PATCH', visibilityPath(pack), { as: ezren, body: { visibility: 'public' } }),
-      );
-
-      expect(response.status).toBe(403);
+      expect(await web.status('PATCH', path, { as: ezren, body: { visibility: 'public' } })).toBe(403);
     });
 
-    test('someone who cannot read the pack, and a missing pack, are both 404', async () => {
-      const api = app();
-      const pack = await makePack(api);
+    test('someone who cannot read the pack is 404', async () => {
+      const { web, path } = await packOfAmiri();
 
-      const hidden = await api.handle(
-        request('PATCH', visibilityPath(pack), {
-          as: ezren,
-          body: shareWithAll,
-        }),
-      );
+      expect(await web.status('PATCH', path, { as: ezren, body: shareWithAll })).toBe(404);
+    });
 
-      const unknown = ContentPackId.parse(newId());
+    test('a missing pack is 404', async () => {
+      const { web } = await packOfAmiri();
 
-      const missing = await api.handle(
-        request('PATCH', `/homebrew/packs/${unknown}/visibility`, { body: shareWithAll }),
-      );
-
-      expect([hidden.status, missing.status]).toStrictEqual([404, 404]);
+      expect(await web.status('PATCH', `/homebrew/packs/${unknownId}/visibility`, { body: shareWithAll })).toBe(404);
     });
 
     test('private while a campaign enables the pack is 409, naming the campaign', async () => {
-      const enablement = new InMemoryPackEnablementDirectory();
-      const api = app(enablement);
-      const pack = await makePack(api);
-      await api.handle(
-        request('PATCH', visibilityPath(pack), {
-          body: { visibility: 'campaign' },
-        }),
-      );
-      enablement.enable(ContentPackId.parse(pack.id), 'Kingmaker', [ezren]);
+      const { web, path, enablement, id } = await packOfAmiri();
+      await web.status('PATCH', path, { body: { visibility: 'campaign' } });
+      enablement.enable(ContentPackId.parse(id), 'Kingmaker', [ezren]);
 
-      const response = await api.handle(
-        request('PATCH', visibilityPath(pack), {
-          body: { visibility: 'private' },
-        }),
-      );
+      const response = await web.json('PATCH', path, { body: { visibility: 'private' } });
 
       expect(response.status).toBe(409);
-      // SAFETY: the API's error handler answers failures with an RFC 9457 `Problem` body, and the status asserted above is such a failure.
-      expect(((await response.json()) as Problem).message).toStrictEqual({
+      expect(ProblemBody.parse(response.body).message).toStrictEqual({
         key: 'homebrew.pack.campaignsEnableIt',
         params: { campaigns: 'Kingmaker' },
       });
     });
 
     test('an unknown visibility is 422', async () => {
-      const api = app();
-      const pack = await makePack(api);
+      const { web, path } = await packOfAmiri();
 
-      const response = await api.handle(
-        request('PATCH', visibilityPath(pack), {
-          body: { visibility: 'everyone' },
-        }),
-      );
-
-      expect(response.status).toBe(422);
+      expect(await web.status('PATCH', path, { body: { visibility: 'everyone' } })).toBe(422);
     });
   });
 });
 
-async function statusOf(api: AnyElysia, sent: Request): Promise<number> {
-  const response = await api.handle(sent);
-
-  return response.status;
-}
-
-async function idsFrom(api: AnyElysia, path: string): Promise<ReadonlyArray<string>> {
-  const response = await api.handle(request('GET', path));
-  // SAFETY: this route answers with an array of `PackJson` JSON, the shape the route's response schema describes.
-  const packs = (await response.json()) as Array<PackJson>;
-
-  return packs.map(({ id }) => id);
-}
-
 describe('archived homebrew pack routes (ADR-0062)', () => {
   test('archive hides the pack, restore brings it back', async () => {
     const api = app();
+    const web = webOf(api);
     const pack = await makePack(api);
-    expect(await statusOf(api, request('POST', `/homebrew/packs/${pack.id}/archive`))).toBe(200);
-    expect(await statusOf(api, request('GET', `/homebrew/packs/${pack.id}`))).toBe(404);
-    expect(await idsFrom(api, '/homebrew/packs')).toStrictEqual([]);
-    expect(await idsFrom(api, '/homebrew/packs/archived')).toStrictEqual([pack.id]);
-    const patched = request('PATCH', visibilityPath(pack), { body: shareWithAll });
-    expect(await statusOf(api, patched)).toBe(404);
+    const path = `/homebrew/packs/${pack.id}`;
+    expect(await web.status('POST', `${path}/archive`)).toBe(200);
+    expect(await web.status('GET', path)).toBe(404);
+    expect(await idsFrom(web, '/homebrew/packs')).toStrictEqual([]);
+    expect(await idsFrom(web, '/homebrew/packs/archived')).toStrictEqual([pack.id]);
+    expect(await web.status('PATCH', visibilityPath(pack), { body: shareWithAll })).toBe(404);
 
-    expect(await statusOf(api, request('POST', `/homebrew/packs/${pack.id}/restore`))).toBe(200);
-    expect(await statusOf(api, request('GET', `/homebrew/packs/${pack.id}`))).toBe(200);
-    expect(await idsFrom(api, '/homebrew/packs/archived')).toStrictEqual([]);
+    expect(await web.status('POST', `${path}/restore`)).toBe(200);
+    expect(await web.status('GET', path)).toBe(200);
+    expect(await idsFrom(web, '/homebrew/packs/archived')).toStrictEqual([]);
   });
 
   test('another user’s pack is 404, one they may read is 403, and signed out is 401', async () => {
     const api = app();
+    const web = webOf(api);
     const pack = await makePack(api);
-    expect(await statusOf(api, request('POST', `/homebrew/packs/${pack.id}/archive`, { as: ezren }))).toBe(404);
-    await api.handle(request('PATCH', visibilityPath(pack), { body: shareWithAll }));
-    expect(await statusOf(api, request('POST', `/homebrew/packs/${pack.id}/archive`, { as: ezren }))).toBe(403);
-    expect(await statusOf(api, request('POST', `/homebrew/packs/${pack.id}/archive`, { as: anonymous }))).toBe(401);
-    expect(await statusOf(api, request('GET', '/homebrew/packs/archived', { as: anonymous }))).toBe(401);
+    const archive = `/homebrew/packs/${pack.id}/archive`;
+    expect(await web.status('POST', archive, { as: ezren })).toBe(404);
+    await web.status('PATCH', visibilityPath(pack), { body: shareWithAll });
+    expect(await web.status('POST', archive, { as: ezren })).toBe(403);
+    expect(await web.status('POST', archive, { as: undefined })).toBe(401);
+    expect(await web.status('GET', '/homebrew/packs/archived', { as: undefined })).toBe(401);
   });
 });

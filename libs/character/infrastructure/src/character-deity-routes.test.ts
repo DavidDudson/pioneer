@@ -5,12 +5,12 @@ import { CharacterSheet, PatchedCharacterSheet } from '@pioneer/character/domain
 import { humanAncestryId, playerCoreClasses, playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testing';
 import { ContentKind, NamespaceKind, SlotKey } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
-import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
+import * as z from 'zod';
 
 import { characterRoutes } from './character-routes';
 
@@ -22,70 +22,57 @@ const deities = new ContentPackBuilder()
   .withId('deities')
   .withDeity('sarenrae', { sanctification: { modal: 'can', what: ['holy'] }, font: ['heal'], description: EDICTS });
 
-function request(method: string, path: string, body?: JsonObject): Request {
-  const init: RequestInit = {
-    method,
-    headers: { 'content-type': 'application/json', ...actingAs(amiri) },
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-/** The part of a created character these tests need. */
-interface Created {
-  readonly id: string;
-}
-
-function api(): AnyElysia {
+function api(): RouteClient {
   const namespaces = new ContentPackBuilder().withId('core-rules').withNamespace('item', NamespaceKind.Known).build();
   const content = fixedContent(namespaces, playerCoreClasses(), deities.build());
   const service = new CharacterService(new InMemoryCharacterRepository(), content, fixedClock('2026-10-12T10:00:00Z'));
 
-  return new Elysia().use(problemHandler).use(characterRoutes(service, new FakeAuthenticator()));
+  const routes = characterRoutes(service, new FakeAuthenticator());
+
+  return routeClient(new Elysia().use(problemHandler).use(routes));
+}
+
+const CreatedBody = z.object({ id: z.string() });
+const AS_AMIRI = { as: amiri };
+
+/** Kyra, newly created by Amiri: her path. */
+async function createKyra(web: RouteClient): Promise<string> {
+  const created = await web.json('POST', '/characters', {
+    ...AS_AMIRI,
+    body: { name: 'Kyra', ancestry: humanAncestryId },
+  });
+
+  return `/characters/${CreatedBody.parse(created.body).id}`;
+}
+
+async function sheetAt(web: RouteClient, path: string): Promise<CharacterSheet> {
+  const { body } = await web.json('GET', path, AS_AMIRI);
+
+  return CharacterSheet.parse(body);
 }
 
 describe('character routes: the deity', () => {
   test('a pick no loaded pack has puts no deity on the sheet, and reads invalid', async () => {
-    const routes = api();
-
-    const createdResponse = await routes.handle(
-      request('POST', '/characters', { name: 'Kyra', ancestry: humanAncestryId }),
-    );
-
-    // SAFETY: Response.json() is typed any.
-    // This route's body has the shape its contract gives, and the test reads only the fields named here.
-    const { id } = (await createdResponse.json()) as Created;
+    const web = api();
+    const path = await createKyra(web);
     const gone = new ContentPackBuilder().withId('gone').withDeity('vanished').idOf(ContentKind.Deity, 'vanished');
     const patch = { expectedVersion: 1, patch: { field: 'selectSlot', slot: 'deity', selection: gone } };
 
-    const refused = await routes.handle(request('PATCH', `/characters/${id}`, patch));
-    const response = await routes.handle(request('GET', `/characters/${id}`));
-    const sheet = CharacterSheet.parse(await response.json());
+    expect(await web.status('PATCH', path, { ...AS_AMIRI, body: patch })).toBe(422);
+    const sheet = await sheetAt(web, path);
 
-    expect(refused.status).toBe(422);
     expect(sheet.deity).toBeUndefined();
   });
 
   test('a picked deity is on the sheet with its description, and opens a cleric its divine font', async () => {
-    const routes = api();
-
-    const createdResponse = await routes.handle(
-      request('POST', '/characters', { name: 'Kyra', ancestry: humanAncestryId }),
-    );
-
-    // SAFETY: Response.json() is typed any.
-    // This route's body has the shape its contract gives, and the test reads only the fields named here.
-    const { id } = (await createdResponse.json()) as Created;
+    const web = api();
+    const path = await createKyra(web);
 
     const select = async (version: number, slot: string, selection: string): Promise<PatchedCharacterSheet> => {
       const patch = { expectedVersion: version, patch: { field: 'selectSlot', slot, selection } };
-      const response = await routes.handle(request('PATCH', `/characters/${id}`, patch));
+      const { body } = await web.json('PATCH', path, { ...AS_AMIRI, body: patch });
 
-      return PatchedCharacterSheet.parse(await response.json());
+      return PatchedCharacterSheet.parse(body);
     };
 
     const sarenrae = deities.idOf(ContentKind.Deity, 'sarenrae');
@@ -97,8 +84,7 @@ describe('character routes: the deity', () => {
     expect(asCleric.slots.find((slot) => slot.key === 'deity')?.status).toBe('open');
 
     await select(2, 'deity', sarenrae);
-    const response = await routes.handle(request('GET', `/characters/${id}`));
-    const sheet = CharacterSheet.parse(await response.json());
+    const sheet = await sheetAt(web, path);
     expect(sheet.deity).toMatchObject({ name: 'Sarenrae', description: EDICTS, data: { font: ['heal'] } });
 
     const withFont = await select(3, divineFont, 'heal');

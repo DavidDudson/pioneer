@@ -11,9 +11,9 @@ import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
+import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
-import type { AnyElysia } from 'elysia';
 
 import { sheetModeRoutes } from './sheet-mode-routes';
 
@@ -23,7 +23,7 @@ const ezren = UserId.parse(newId());
 /** The routes over a character Amiri owns. */
 interface SetUp {
   /** The sheet-mode routes alone. */
-  readonly api: AnyElysia;
+  readonly web: RouteClient;
   /** Kyra's sheet-mode path. */
   readonly path: string;
 }
@@ -41,58 +41,44 @@ async function setUp(): Promise<SetUp> {
   const service = new SheetModeService(repository, new InMemorySheetModeRepository(), clock);
   const api = new Elysia().use(problemHandler).use(sheetModeRoutes(service, new FakeAuthenticator()));
 
-  return { api, path: `/characters/${kyra.id}/sheet-mode` };
+  return { web: routeClient(api), path: `/characters/${kyra.id}/sheet-mode` };
 }
 
-interface Sent {
-  /** The acting user; undefined sends none. */
-  readonly as: UserId | undefined;
+/** A request to the routes: the method, who sends it (nobody when absent) and its body. */
+interface Ask {
+  readonly method: string;
+  readonly as?: UserId;
   readonly body?: unknown;
 }
 
-function request(method: string, path: string, { as, body }: Sent): Request {
-  const headers = new Headers(as === undefined ? undefined : actingAs(as));
-  headers.set('content-type', 'application/json');
-
-  const init: RequestInit = {
-    method,
-    headers,
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
+const REFUSED: ReadonlyArray<[string, Ask, number]> = [
+  ['signed out', { method: 'GET' }, 401],
+  ["someone else's character, read", { method: 'GET', as: ezren }, 404],
+  ["someone else's character, set", { method: 'PATCH', as: ezren, body: { mode: SheetMode.Plan } }, 404],
+];
 
 describe('sheet mode routes', () => {
   test('nothing remembered, then the tab switched to', async () => {
-    const { api, path } = await setUp();
-    const before = await api.handle(request('GET', path, { as: amiri }));
-    expect(await before.json()).toStrictEqual({});
+    const { web, path } = await setUp();
+    const before = await web.json('GET', path, { as: amiri });
+    expect(before.body).toStrictEqual({});
 
-    const set = await api.handle(request('PATCH', path, { as: amiri, body: { mode: SheetMode.Encounter } }));
-    expect(set.status).toBe(200);
-    expect(await set.json()).toStrictEqual({ mode: SheetMode.Encounter });
+    const set = await web.json('PATCH', path, { as: amiri, body: { mode: SheetMode.Encounter } });
+    expect(set).toStrictEqual({ status: 200, body: { mode: SheetMode.Encounter } });
 
-    const after = await api.handle(request('GET', path, { as: amiri }));
-    expect(await after.json()).toStrictEqual({ mode: SheetMode.Encounter });
+    const after = await web.json('GET', path, { as: amiri });
+    expect(after.body).toStrictEqual({ mode: SheetMode.Encounter });
   });
 
   test('an unknown tab is refused', async () => {
-    const { api, path } = await setUp();
-    const response = await api.handle(request('PATCH', path, { as: amiri, body: { mode: 'combat' } }));
-    expect(response.status).toBe(422);
+    const { web, path } = await setUp();
+
+    expect(await web.status('PATCH', path, { as: amiri, body: { mode: 'combat' } })).toBe(422);
   });
 
-  test("signed out is 401; someone else's character is 404", async () => {
-    const { api, path } = await setUp();
-    const signedOut = await api.handle(request('GET', path, { as: undefined }));
-    expect(signedOut.status).toBe(401);
-    const read = await api.handle(request('GET', path, { as: ezren }));
-    expect(read.status).toBe(404);
-    const set = await api.handle(request('PATCH', path, { as: ezren, body: { mode: SheetMode.Plan } }));
-    expect(set.status).toBe(404);
+  test.each(REFUSED)('%s is a %i', async (_who, { method, as, body }, status) => {
+    const { web, path } = await setUp();
+
+    expect(await web.status(method, path, { as, body })).toBe(status);
   });
 });
