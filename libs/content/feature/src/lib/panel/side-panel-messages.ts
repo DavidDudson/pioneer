@@ -1,7 +1,7 @@
 import type { Type } from '@angular/core';
 import type { TranslocoService } from '@jsverse/transloco';
-import { contentBrowserMessages } from '@pioneer/content/ui';
-import { rulesMessages } from '@pioneer/rules/messages';
+import { contentBrowserMessageLoaders } from '@pioneer/content/ui';
+import { rulesMessageLoaders } from '@pioneer/rules/messages';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadMessageScopes } from '@pioneer/shared/web';
 import type { MessageScope } from '@pioneer/shared/web';
@@ -13,9 +13,16 @@ import { ContentSidePanel } from './content-side-panel.component';
  * (`contentBrowser`) and the rules text the entries show (`rules`).
  */
 const SIDE_PANEL_SCOPES: ReadonlyArray<MessageScope> = [
-  { scope: 'content', messages: { [Locale.English]: async () => import('../../i18n/en.json') } },
-  { scope: 'contentBrowser', messages: { [Locale.English]: async () => contentBrowserMessages.contentBrowser } },
-  { scope: 'rules', messages: { [Locale.English]: async () => rulesMessages.rules } },
+  {
+    scope: 'content',
+    messages: {
+      [Locale.English]: async () => import('../../i18n/en.json'),
+      [Locale.German]: async () => import('../../i18n/de.json'),
+      [Locale.French]: async () => import('../../i18n/fr.json'),
+    },
+  },
+  { scope: 'contentBrowser', messages: contentBrowserMessageLoaders },
+  { scope: 'rules', messages: rulesMessageLoaders },
 ];
 
 /**

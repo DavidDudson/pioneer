@@ -113,3 +113,5 @@ export {
 } from './filter-condition';
 
 export { FACET_PAGE_SIZE, FacetCount, FacetPage, facetQuery, otherConditions } from './facet-counts';
+
+export { kernelMessageLoaders } from './message-loaders';

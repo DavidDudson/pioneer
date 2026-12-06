@@ -2,7 +2,7 @@ import type { EnvironmentProviders, Provider } from '@angular/core';
 import type { Routes } from '@angular/router';
 import { provideCharacterMessages } from '@pioneer/character/feature';
 import { CRUMB } from '@pioneer/frontier';
-import { rulesMessages } from '@pioneer/rules/messages';
+import { rulesMessageLoaders } from '@pioneer/rules/messages';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, PREFETCH_WHEN_IDLE, provideMessageScope } from '@pioneer/shared/web';
 
@@ -24,8 +24,12 @@ function campaignProviders(): Array<Provider | EnvironmentProviders> {
     CampaignRuleLimitStore,
     CampaignTransferStore,
     provideCharacterMessages(),
-    provideMessageScope('campaign', { [Locale.English]: async () => import('../i18n/en.json') }),
-    provideMessageScope('rules', { [Locale.English]: async () => rulesMessages.rules }),
+    provideMessageScope('campaign', {
+      [Locale.English]: async () => import('../i18n/en.json'),
+      [Locale.German]: async () => import('../i18n/de.json'),
+      [Locale.French]: async () => import('../i18n/fr.json'),
+    }),
+    provideMessageScope('rules', rulesMessageLoaders),
   ];
 }
 

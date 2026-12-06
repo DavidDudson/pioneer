@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CharacterPatchField, CharacterProseInput, formTraits, itemContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
-import { InlineEditor, InlineField, Stack, Text, TextArea } from '@pioneer/frontier';
+import { InlineEditor, InlineField, LocaleFormat, Stack, Text, TextArea } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
 
 import { sheetField } from '../sheet-field';
@@ -29,6 +29,7 @@ type ProseField = typeof CharacterPatchField.SetAppearance | typeof CharacterPat
 export class SheetRoleplaySection {
   readonly #sheet = inject(SheetState);
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   protected readonly rows = EDITOR_ROWS;
   /** The name of the form the character is in: the appearance below is their own, not the form's. */
   protected readonly form = computed((): string | undefined => this.#sheet.activeForm()?.name);
@@ -40,7 +41,7 @@ export class SheetRoleplaySection {
 
     return registry === undefined || character === undefined
       ? ''
-      : formTraits(character.document, itemContent(registry), sheetSlotContent(registry)).join(', ');
+      : this.#format.list(formTraits(character.document, itemContent(registry), sheetSlotContent(registry)));
   });
 
   protected readonly appearance = this.#prose(

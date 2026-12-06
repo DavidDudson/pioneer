@@ -1,8 +1,7 @@
 import type { Routes } from '@angular/router';
 import { characterSheetRoute, provideSheetScopes } from '@pioneer/character/feature';
-import { characterListMessages } from '@pioneer/character/ui';
+import { characterListMessageLoaders } from '@pioneer/character/ui';
 import { CRUMB } from '@pioneer/frontier';
-import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
 
 /**
@@ -16,7 +15,7 @@ export const characterRoutes: Routes = [
     providers: [
       ...provideSheetScopes(),
       // The list's own text: its search, count and empty states.
-      provideMessageScope('characterList', { [Locale.English]: async () => characterListMessages.characterList }),
+      provideMessageScope('characterList', characterListMessageLoaders),
     ],
     children: [
       {

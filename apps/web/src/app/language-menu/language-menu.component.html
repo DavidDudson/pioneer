@@ -1,0 +1,14 @@
+<fr-dropdown align="end" [label]="'shell.appearance.language' | transloco" [caption]="current()">
+  <fr-stack gap="2xs">
+    @for (option of options; track option.locale) {
+      <fr-button
+        variant="menu"
+        size="sm"
+        [attr.lang]="option.locale"
+        [toggled]="isCurrent(option.locale)"
+        (pressed)="choose(option.locale)"
+        >{{ option.name }}</fr-button
+      >
+    }
+  </fr-stack>
+</fr-dropdown>

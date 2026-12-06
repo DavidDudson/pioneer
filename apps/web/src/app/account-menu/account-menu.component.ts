@@ -8,6 +8,7 @@ import { BUG_REPORT_PATH } from '@pioneer/shared/kernel';
 import { Bug, LogIn, User } from 'lucide';
 
 import { DarkModeToggle } from '../dark-mode-toggle/dark-mode-toggle.component';
+import { LanguageMenu } from '../language-menu/language-menu.component';
 import { ThemeMenu } from '../theme-menu/theme-menu.component';
 import { AccountLinks } from './account-links.component';
 
@@ -27,6 +28,7 @@ import { AccountLinks } from './account-links.component';
     Divider,
     Dropdown,
     Icon,
+    LanguageMenu,
     Link,
     NgComponentOutlet,
     Stack,

@@ -1,11 +1,11 @@
 import type { Routes } from '@angular/router';
-import { rollMessages } from '@pioneer/play/ui';
-import { diceMessages } from '@pioneer/rules/dice';
-import { engineMessages } from '@pioneer/rules/engine';
-import { formulaMessages } from '@pioneer/rules/formula';
-import { grantsMessages } from '@pioneer/rules/grants';
-import { rulesMessages } from '@pioneer/rules/messages';
-import { predicateMessages } from '@pioneer/rules/predicate';
+import { rollMessageLoaders } from '@pioneer/play/ui';
+import { diceMessageLoaders } from '@pioneer/rules/dice';
+import { engineMessageLoaders } from '@pioneer/rules/engine';
+import { formulaMessageLoaders } from '@pioneer/rules/formula';
+import { grantsMessageLoaders } from '@pioneer/rules/grants';
+import { rulesMessageLoaders } from '@pioneer/rules/messages';
+import { predicateMessageLoaders } from '@pioneer/rules/predicate';
 import { Locale } from '@pioneer/shared/kernel';
 import { loadWithMessages, provideMessageScope } from '@pioneer/shared/web';
 
@@ -18,14 +18,18 @@ export const playRoutes: Routes = [
   {
     path: '',
     providers: [
-      provideMessageScope('play', { [Locale.English]: async () => import('../i18n/en.json') }),
-      provideMessageScope('roll', { [Locale.English]: async () => rollMessages.roll }),
-      provideMessageScope('dice', { [Locale.English]: async () => diceMessages.dice }),
-      provideMessageScope('rules', { [Locale.English]: async () => rulesMessages.rules }),
-      provideMessageScope('formula', { [Locale.English]: async () => formulaMessages.formula }),
-      provideMessageScope('predicate', { [Locale.English]: async () => predicateMessages.predicate }),
-      provideMessageScope('engine', { [Locale.English]: async () => engineMessages.engine }),
-      provideMessageScope('grants', { [Locale.English]: async () => grantsMessages.grants }),
+      provideMessageScope('play', {
+        [Locale.English]: async () => import('../i18n/en.json'),
+        [Locale.German]: async () => import('../i18n/de.json'),
+        [Locale.French]: async () => import('../i18n/fr.json'),
+      }),
+      provideMessageScope('roll', rollMessageLoaders),
+      provideMessageScope('dice', diceMessageLoaders),
+      provideMessageScope('rules', rulesMessageLoaders),
+      provideMessageScope('formula', formulaMessageLoaders),
+      provideMessageScope('predicate', predicateMessageLoaders),
+      provideMessageScope('engine', engineMessageLoaders),
+      provideMessageScope('grants', grantsMessageLoaders),
     ],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dice' },

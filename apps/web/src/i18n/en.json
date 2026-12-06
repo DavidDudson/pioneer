@@ -30,7 +30,8 @@
         "system": "System",
         "dark": "Dark",
         "light": "Light"
-      }
+      },
+      "language": "Language"
     },
     "account": {
       "menu": "Account menu",
