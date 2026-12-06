@@ -6831,7 +6831,7 @@
         "content": [
           {
             "type": "text",
-            "text": "You become petrified until the end of the current turn. You don't take any damage from the triggering effect or any other ill effects that couldn't affect stone."
+            "text": "You become petrified until the end of the current turn. You don't take any damage from the triggering effect or any other ill effects that couldn't affect stone. Immunity to the triggering effect is not modelled (Immunity works by damage type, not by one effect), so the effect only applies the Petrified condition."
           }
         ]
       }
