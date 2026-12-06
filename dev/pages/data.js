@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796540947679,
+  "lastUpdate": 1796541056346,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8698,6 +8698,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3c98a8eba8b50e7cddfce291089ec31ce6904673",
+          "message": "feat(content): Pioneer Extra Rules book for No Dedication Lock (#2810)\n\n* feat(content): Pioneer Extra Rules book for No Dedication Lock\n\nNo Dedication Lock is not printed in any Paizo book, so it cited\nplayer-core with no page. Register a Pioneer-published book for the\nrules Pioneer adds itself and cite it from the variant rule.\n\nCloses #1260\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(content): allow the Pioneer book without an AoN page\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(content): note Stonewall immunity is not modelled (#2811)\n\nImmunity works by damage type, not by one triggering effect, so\neffect:effect-stonewall only applies Petrified. Record that in the\neffect text like the other polymorph effects do.\n\nCloses #1510\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:05:55+10:00",
+          "tree_id": "b07732665d237e7c9a68f906bf52ae68ad810046",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3c98a8eba8b50e7cddfce291089ec31ce6904673"
+        },
+        "date": 1796541053094,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4665,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1267,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6809,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
