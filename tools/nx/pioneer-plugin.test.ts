@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { inferTargets } from './pioneer-plugin.ts';
 import type { ProjectFacts } from './project-facts.ts';
+import { inferContentTools } from './targets/content-tools.ts';
 
 /** A project holding exactly these files (paths relative to its folder), the way `readProjectFacts` answers for a real one. */
 function projectOf(root: string, isAngular: boolean, files: ReadonlyArray<string>): ProjectFacts {
@@ -120,5 +121,27 @@ describe('test-storybook', () => {
 
   test('a project with no Storybook Vitest config has no such target', () => {
     expect('test-storybook' in inferTargets(projectOf('libs/play/ui', true, []))).toBe(false);
+  });
+});
+
+describe('content tools', () => {
+  test('only the read-only forms are cached, with the tool sources, libraries and content as inputs', () => {
+    const targets = inferContentTools();
+
+    expect(Object.keys(targets)).toStrictEqual(['content-import-dry-run', 'content-coverage']);
+
+    for (const target of Object.values(targets)) {
+      expect(target.cache).toBe(true);
+      expect('outputs' in target).toBe(false);
+      expect(target.inputs).toContain('{workspaceRoot}/content/**/*');
+      expect(target.inputs).toContain('{workspaceRoot}/tools/content-import/**/*');
+    }
+  });
+
+  test('the dry run is forced with --dry-run and nothing fetches live pages', () => {
+    const { 'content-import-dry-run': dryRun } = inferContentTools();
+
+    expect(dryRun.command).toBe('bun tools/content-import/main.ts --dry-run');
+    expect(Object.values(inferContentTools()).some((target) => target.command.includes('aon-'))).toBe(false);
   });
 });

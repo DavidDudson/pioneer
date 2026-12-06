@@ -17,7 +17,8 @@ else in the entry changes, so descriptions, hand-fixed rules, `dismiss` flags an
 1. Clean tree on the branch (`overbridge status`). Run everything in the devshell (`overbridge shell pioneer -- <cmd>`).
 2. Name the keys the translator change covers: the element it translates, and the elements that read what it
    translates (a `ChoiceSet` and the `Resistance`, `FlatModifier` rules that read its pick).
-3. Dry run: `just content-import --pack <pack> --book <book> --dry-run`. Read the counts.
+3. Dry run: `just content-import-dry-run --pack <pack> --book <book>` (an Nx target, so a repeat run is a
+   cache hit). Read the counts.
 4. Apply, pack by pack: `just content-import --pack <pack> --book <book> --apply-rules <Keys>`. It rewrites only the
    entry files that gained rules and `content/import/<pack>.json`.
 5. Review `git diff --stat` and spot-check entries: only appended rules and cleared backlog gaps should differ.

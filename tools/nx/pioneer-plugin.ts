@@ -12,6 +12,7 @@ import { readProjectFacts } from './project-facts.ts';
 import type { ProjectFacts } from './project-facts.ts';
 import { inferAngularTest } from './targets/angular-test.ts';
 import { inferBunTest } from './targets/bun-test.ts';
+import { CONTENT_PROJECT_ROOT, inferContentTools } from './targets/content-tools.ts';
 import { inferLintTemplates } from './targets/lint-templates.ts';
 import { inferTestStorybook } from './targets/test-storybook.ts';
 import { inferTypecheck } from './targets/typecheck.ts';
@@ -40,11 +41,16 @@ export function inferTargets(facts: ProjectFacts): Record<string, TargetConfigur
 }
 
 export const createNodes: CreateNodes = [
-  '{apps,libs}/**/project.json',
+  '{apps,libs,content}/**/project.json',
   async (configFiles, options, context) =>
     createNodesFromFiles(
       (configFile) => {
         const root = path.dirname(configFile);
+
+        if (root === CONTENT_PROJECT_ROOT) {
+          return { projects: { [root]: { targets: inferContentTools() } } };
+        }
+
         const facts = readProjectFacts(root, context.workspaceRoot);
 
         return { projects: { [root]: { targets: inferTargets(facts) } } };

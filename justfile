@@ -69,6 +69,10 @@ content-import *args:
 aon-sources *args:
     bun tools/aon-sources/main.ts {{args}}
 
+# `content-import --dry-run` through Nx, so a repeat run is a cache hit: --pack player-core --book player-core
+content-import-dry-run *args:
+    nx run content-packs:content-import-dry-run {{args}}
+
 # Stamp each book with the pf2e release it was imported from, from the pins (ADR-0031)
 book-foundry-version:
     bun tools/book-foundry-version/main.ts
