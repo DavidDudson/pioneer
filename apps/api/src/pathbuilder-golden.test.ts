@@ -73,7 +73,7 @@ const summary = (differences: ReadonlyArray<Discrepancy>): Array<string> =>
  */
 describe('Pathbuilder exports over the official packs', () => {
   test(
-    'Briar Rose differs in Hit Points, focus points and the skill ranks her build does not reach',
+    'Briar Rose differs in focus points and the skill ranks her build does not reach',
     async () => {
       const { report } = await imported(briarRoseExport);
       expect(report.discrepancies.compared).toBe(COMPARED_BRIAR);
@@ -82,7 +82,6 @@ describe('Pathbuilder exports over the official packs', () => {
        * Dream Magic DC: accepted, not a bug. Pioneer has one spellcasting rank for every tradition (ADR-0040, as Foundry's pf2e keeps it), so the DC reads that one rank (30); Pathbuilder computes it differently (28).
        */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'hp:max: Pathbuilder 151, Pioneer 140',
         'focus-points: Pathbuilder 3, Pioneer 1',
         'skill:acrobatics: Pathbuilder 16, Pioneer 18',
         'skill:arcana: Pathbuilder 18, Pioneer 20',
