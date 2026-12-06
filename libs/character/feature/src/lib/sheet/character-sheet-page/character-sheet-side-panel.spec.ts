@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ApplicationRef, Component } from '@angular/core';
 import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -28,6 +28,34 @@ const WITH_PANEL = [
   { provide: SHEET_SIDE_PANEL, useValue: async (): Promise<Type<unknown>> => StubSidePanel },
 ];
 
+/** A panel loader that keeps how many times the host asked for the panel. */
+class CountingLoader {
+  public calls = 0;
+  private readonly result: () => Promise<Type<unknown>>;
+
+  public constructor(result: () => Promise<Type<unknown>>) {
+    this.result = result;
+  }
+
+  /** Bound, so it can be provided as the loader function itself. */
+  public readonly load = async (): Promise<Type<unknown>> => {
+    this.calls += 1;
+
+    return this.result();
+  };
+}
+
+/** A loader that always fails, as when the app is offline. */
+const offlineLoader = (): CountingLoader =>
+  new CountingLoader(async () => {
+    throw new Error('offline');
+  });
+
+/** Lets the microtasks in which the host handles a loader's result run. */
+async function settle(): Promise<void> {
+  await TestBed.inject(ApplicationRef).whenStable();
+}
+
 /** The `<dialog>` methods and `ResizeObserver` the drawer docks with are missing from jsdom. */
 function fakeBrowser(): void {
   for (const [name, open] of [
@@ -46,6 +74,7 @@ function fakeBrowser(): void {
   vi.stubGlobal(
     'ResizeObserver',
     class {
+      // A browser API with no state to read: only that the drawer observes is behaviour.
       public readonly observe = vi.fn<() => void>();
       public readonly disconnect = vi.fn<() => void>();
       public readonly unobserve = vi.fn<() => void>();
@@ -111,68 +140,59 @@ describe('CharacterSheetPage side panel', () => {
   });
 
   it('keeps the shell search and shows no panel when the panel fails to load', async () => {
-    const loader = vi.fn<() => Promise<Type<unknown>>>().mockRejectedValue(new Error('offline'));
+    const loader = offlineLoader();
 
     const { root } = await openSheet(undefined, {
-      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader }],
+      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader.load }],
     });
 
     await vi.waitFor(() => {
-      expect(loader).toHaveBeenCalledTimes(1);
+      expect(loader.calls).toBe(1);
     });
-    // Past the microtasks in which the host handles the rejection.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    await settle();
     expect(TestBed.inject(ShellSearch).hidden()).toBe(false);
     expect(root.querySelector('pio-stub-side-panel')).toBeNull();
   });
 
   it('opens no empty drawer when the panel fails to load', async () => {
     fakeBrowser();
-    const loader = vi.fn<() => Promise<Type<unknown>>>().mockRejectedValue(new Error('offline'));
+    const loader = offlineLoader();
 
     const { root } = await openSheet(undefined, {
-      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader }],
+      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader.load }],
     });
 
     await TestBed.inject(Router).navigateByUrl(`${TestBed.inject(Router).url}?drawer=open`);
     await vi.waitFor(() => {
-      expect(loader).toHaveBeenCalledTimes(1);
+      expect(loader.calls).toBe(1);
     });
-    // Past the microtasks in which the host handles the rejection.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    await settle();
 
     expect(root.querySelector('aside[aria-labelledby]')).toBeNull();
   });
 
   it('does not hide the shell search for a panel that arrives after the sheet is left', async () => {
     const { promise: late, resolve: arrive } = Promise.withResolvers<Type<unknown>>();
-    const loader = vi.fn<() => Promise<Type<unknown>>>(async () => late);
+    const loader = new CountingLoader(async () => late);
 
     const { harness } = await openSheet(undefined, {
-      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader }],
+      providers: [IDLE_NOW, { provide: SHEET_SIDE_PANEL, useValue: loader.load }],
     });
 
     await vi.waitFor(() => {
-      expect(loader).toHaveBeenCalledTimes(1);
+      expect(loader.calls).toBe(1);
     });
 
     harness.fixture.destroy();
     arrive(StubSidePanel);
-    // Past the microtasks in which the host picks the panel up.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    await settle();
 
     expect(TestBed.inject(ShellSearch).hidden()).toBe(false);
   });
 
   it('waits for the browser to be idle before loading the panel', async () => {
     const idleTasks: Array<() => void> = [];
-    const loader = vi.fn<() => Promise<Type<unknown>>>(async () => StubSidePanel);
+    const loader = new CountingLoader(async () => StubSidePanel);
     await openSheet(undefined, {
       providers: [
         {
@@ -181,10 +201,10 @@ describe('CharacterSheetPage side panel', () => {
             idleTasks.push(task);
           },
         },
-        { provide: SHEET_SIDE_PANEL, useValue: loader },
+        { provide: SHEET_SIDE_PANEL, useValue: loader.load },
       ],
     });
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.calls).toBe(0);
 
     for (const task of idleTasks) {
       task();
@@ -193,7 +213,7 @@ describe('CharacterSheetPage side panel', () => {
     await vi.waitFor(() => {
       expect(TestBed.inject(ShellSearch).hidden()).toBe(true);
     });
-    expect(loader).toHaveBeenCalledTimes(1);
+    expect(loader.calls).toBe(1);
   });
 
   it('shows the shell search again once the sheet is left', async () => {

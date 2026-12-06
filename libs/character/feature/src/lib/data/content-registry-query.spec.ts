@@ -2,68 +2,79 @@ import { TestBed } from '@angular/core/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { ContentPriority, injectContentRegistry } from './content-registry-query';
 import { SheetContentGate } from './sheet-content-gate';
 
-const registry = vi.fn<ContentLoader['registry']>();
-const warm = vi.fn<ContentLoader['warm']>();
+/** A loader that keeps how many times the registry was loaded and warmed. */
+class FakeContentLoader {
+  public registryLoads = 0;
+  public warms = 0;
+
+  public async registry(): Promise<ContentRegistry> {
+    this.registryLoads += 1;
+
+    return new ContentRegistry();
+  }
+
+  public async warm(): Promise<void> {
+    this.warms += 1;
+  }
+}
+
+/** The sheet's gate and the loader a test watches. */
+interface Loaded {
+  gate: SheetContentGate;
+  loader: FakeContentLoader;
+}
 
 /** Runs `injectContentRegistry` in an injection context, with the sheet's gate when `gated`. */
-function load(gated: boolean, priority: ContentPriority, enabled: () => boolean = () => true): SheetContentGate {
+function load(gated: boolean, priority: ContentPriority, enabled: () => boolean = () => true): Loaded {
   const gate = new SheetContentGate();
+  const loader = new FakeContentLoader();
 
   TestBed.configureTestingModule({
     providers: [
       provideTanStackQuery(new QueryClient()),
-      { provide: ContentLoader, useValue: { registry, warm } },
+      { provide: ContentLoader, useValue: loader },
       ...(gated ? [{ provide: SheetContentGate, useValue: gate }] : []),
     ],
   });
   TestBed.runInInjectionContext(() => injectContentRegistry([ContentKind.Spell], enabled, priority));
   TestBed.tick();
 
-  return gate;
+  return { gate, loader };
 }
 
 describe(injectContentRegistry, () => {
-  beforeEach(() => {
-    registry.mockReset().mockResolvedValue(new ContentRegistry());
-    warm.mockReset().mockResolvedValue();
-  });
-
   it('holds a section back until the sheet releases its gate', async () => {
-    const gate = load(true, ContentPriority.Section);
+    const { gate, loader } = load(true, ContentPriority.Section);
 
-    expect(registry).not.toHaveBeenCalled();
-    expect(warm).not.toHaveBeenCalled();
+    expect(loader).toMatchObject({ registryLoads: 0, warms: 0 });
 
     gate.release();
     TestBed.tick();
 
     await vi.waitFor(() => {
-      expect(registry).toHaveBeenCalledTimes(1);
+      expect(loader).toMatchObject({ registryLoads: 1, warms: 1 });
     });
-    expect(warm).toHaveBeenCalledTimes(1);
   });
 
   it('loads the registry the engine reads at once', async () => {
-    load(true, ContentPriority.Engine);
+    const { loader } = load(true, ContentPriority.Engine);
 
     await vi.waitFor(() => {
-      expect(registry).toHaveBeenCalledTimes(1);
+      expect(loader).toMatchObject({ registryLoads: 1, warms: 1 });
     });
-    expect(warm).toHaveBeenCalledTimes(1);
   });
 
   it('loads nothing while the registry is not enabled, whatever the gate and priority', () => {
-    const gate = load(true, ContentPriority.Engine, () => false);
+    const { gate, loader } = load(true, ContentPriority.Engine, () => false);
     gate.release();
     TestBed.tick();
 
-    expect(registry).not.toHaveBeenCalled();
-    expect(warm).not.toHaveBeenCalled();
+    expect(loader).toMatchObject({ registryLoads: 0, warms: 0 });
   });
 
   it('stays released once released', () => {
@@ -77,10 +88,10 @@ describe(injectContentRegistry, () => {
   });
 
   it('loads a section at once off the sheet, where there is no gate', async () => {
-    load(false, ContentPriority.Section);
+    const { loader } = load(false, ContentPriority.Section);
 
     await vi.waitFor(() => {
-      expect(registry).toHaveBeenCalledTimes(1);
+      expect(loader.registryLoads).toBe(1);
     });
   });
 });
