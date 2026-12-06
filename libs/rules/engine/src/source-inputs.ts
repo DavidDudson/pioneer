@@ -73,6 +73,8 @@ export interface WeaponInputs {
    * proficiency and `attack:favored-weapon` (ADR-0048).
    */
   readonly favored?: boolean | undefined;
+  /** The selectors of the `MartialProficiency` elements that cover it (`attack:<slug>`), whose ranks its Strike also reads. */
+  readonly proficiencies?: ReadonlyArray<Selector> | undefined;
   /** Why the character has it: its entry and how it got there (an inventory hop). Its potency line's origin. */
   readonly origin: Origin;
 }
@@ -134,6 +136,7 @@ const WeaponInputsJson = z.strictObject({
   splash: DamageAmount.optional(),
   quantity: ItemCount.optional(),
   favored: z.boolean().optional(),
+  proficiencies: z.array(Selector).readonly().optional(),
   picked: z.array(RuleSlug).readonly().optional(),
   origin: Origin,
 });
@@ -210,13 +213,19 @@ function better(left: FormulaValue | undefined, right: FormulaValue | undefined)
 }
 
 /**
- * A weapon's proficiency bonus: its category's (`attack:martial`), or for a favoured weapon the better of that and
- * `attack:favored-weapon`, as Foundry raises a favoured weapon's own proficiency to the favoured weapon rank.
+ * A weapon's proficiency bonus: its category's (`attack:martial`), or the better of that and `attack:favored-weapon` for a
+ * favoured weapon, as Foundry raises its proficiency to the favoured weapon rank, and the rank of each `MartialProficiency`
+ * that covers it.
  */
 function weaponProficiencyBonus(weapon: WeaponInputs, bonus: BonusOf): FormulaValue | undefined {
-  const category = bonus(Selector.parse(`attack:${weapon.category}`));
+  const selectors = [...(weapon.favored === true ? [FAVORED_WEAPON] : []), ...(weapon.proficiencies ?? [])];
+  let best = bonus(Selector.parse(`attack:${weapon.category}`));
 
-  return weapon.favored === true ? better(category, bonus(FAVORED_WEAPON)) : category;
+  for (const selector of selectors) {
+    best = better(best, bonus(selector));
+  }
+
+  return best;
 }
 
 function weaponValue(

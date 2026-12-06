@@ -153,12 +153,18 @@ const RANKS: ReadonlyArray<Proficiency> = Object.values(Proficiency);
 
 /**
  * The roll option of the character's proficiency with the weapon (`proficiency:rank:2`, which a predicate reads as
- * `item:proficiency:rank`, untrained 0 to legendary 4): its category's rank, or for a favoured weapon the better of
- * that and the favoured weapon rank.
+ * `item:proficiency:rank`, untrained 0 to legendary 4): its category's rank, or the best of that, the favoured weapon rank
+ * for a favoured weapon and the rank of each `MartialProficiency` that covers it.
  */
 function proficiencyOption(weapon: WeaponInputs, scope: StrikeScope): RollOptionTail {
   const { ranks } = scope.character;
-  const selectors = [Selector.parse(`attack:${weapon.category}`), ...(weapon.favored === true ? [FAVORED_WEAPON] : [])];
+
+  const selectors = [
+    Selector.parse(`attack:${weapon.category}`),
+    ...(weapon.favored === true ? [FAVORED_WEAPON] : []),
+    ...(weapon.proficiencies ?? []),
+  ];
+
   const reached = selectors.map((selector) => RANKS.indexOf(ranks.get(selector) ?? Proficiency.Untrained));
 
   return RollOptionTail.parse(`proficiency:rank:${Math.max(...reached)}`);

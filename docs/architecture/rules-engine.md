@@ -485,7 +485,9 @@ The Structure, Numbers and Proficiency groups are in the SDK. `Proficiency` rais
 selector, weapon and armour categories included (`attack:martial`), standing in for Foundry's rank
 `ActiveEffectLike` upgrades. `ProficiencyBonus` is Pioneer's own: it replaces the proficiency bonus table,
 as a variant rule does (ADR-0026). `MartialProficiency` keeps Foundry's schema and defaults: a new proficiency for the
-weapons or armour a predicate defines, whose rank can follow a category's (`sameAs`) up to `maxRank`. The importer reads
+weapons or armour a predicate defines, whose rank can follow a category's (`sameAs`) up to `maxRank`. An attack one
+takes its rank on `attack:<slug>` (`ranksInPlay`, after the raises), and a weapon its definition covers reads the best of
+that and its category's (`WeaponInputs.proficiencies`); an armour one rates nothing yet. The importer reads
 a missing `slug` from the label, as Foundry does. A `definition` that reads a pick (`item:base:{item|flags...}`) or an
 actor flag stays in the backlog until the engine can answer it. From the
 Defences group, `Immunity`, `Weakness` and `Resistance` are in the SDK too (see "Defences" below), and from the

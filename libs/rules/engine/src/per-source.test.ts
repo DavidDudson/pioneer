@@ -102,7 +102,21 @@ function scimitarStrike(favored: boolean, favoredRank: string, martialRank = 'tr
   return totals(results)['strike:scimitar'];
 }
 
+/** A scimitar's Strike when a MartialProficiency of rank `covered` covers it, with martial weapons trained. */
+function coveredStrike(covered: string): number | undefined {
+  const scimitar = wielded({ slug: 'scimitar', category: 'martial', traits: [], proficiencies: ['attack:scimitars'] });
+  const ranks = { 'attack:martial': 'trained', 'attack:scimitars': covered };
+
+  return totals(derive([STRIKE], character({ weapons: [scimitar], ranks })))['strike:scimitar'];
+}
+
 describe('statistics derived per weapon', () => {
+  test('a weapon a MartialProficiency covers reads the better of its category rank and that proficiency rank', () => {
+    expect(coveredStrike('expert')).toBeGreaterThan(scimitarStrike(false, 'untrained') ?? 0);
+    expect(coveredStrike('expert')).toBe(scimitarStrike(false, 'untrained', 'expert'));
+    expect(coveredStrike('trained')).toBe(scimitarStrike(false, 'untrained'));
+  });
+
   test('each weapon gets its own Strike, under strike:<slug>', () => {
     const results = derive([STRIKE], character({ weapons: [LONGSWORD, DAGGER, SHORTBOW] }));
     // Longsword: Strength 1 + trained 5, and its +1 potency line. Dagger (finesse): Dexterity 4 + expert 7.
