@@ -14,7 +14,7 @@ export const STRICT_FLAGS = [
   'typeCheckHostBindings',
 ] as const;
 
-/** The category every extended diagnostic must be reported as. */
+/** The default category for extended diagnostics. Per-diagnostic `checks` overrides are not validated. */
 export const REQUIRED_DIAGNOSTIC_CATEGORY = 'error';
 
 /** The only tsconfig fields the check reads. */
@@ -33,7 +33,8 @@ export interface AngularProject {
   readonly hasComponents: boolean;
 }
 
-const DECORATOR = /@(?:Component|Directive)\s*\(/u;
+/** A decorator starts its own line (the formatter puts it there), so a comment or string that mentions one does not match. */
+const DECORATOR = /^[ \t]*@(?:Component|Directive)\s*\(/mu;
 
 /** Whether source text declares a `@Component` or `@Directive`. */
 export function declaresComponent(source: string): boolean {
