@@ -106,4 +106,14 @@ describe('PlayService conditions', () => {
     const removed = await play.patch(amiri, kyra.id, { expectedRevision: hurt.revision, command: remove });
     expect(removed.play.conditions).toEqual([]);
   });
+
+  test('easing a condition that lowers the maximum does not give the Hit Points back', async () => {
+    const condition = drained(2);
+    const added = await play.patch(amiri, kyra.id, { expectedRevision: FIRST_VERSION, command: add(condition) });
+    const hit: PlayCommand = { field: PlayCommandField.Damage, damage: untypedDamage(HitPoints.parse(3)) };
+    const hurt = await play.patch(amiri, kyra.id, { expectedRevision: added.revision, command: hit });
+    const remove: PlayCommand = { field: PlayCommandField.RemoveCondition, id: condition.id };
+    const removed = await play.patch(amiri, kyra.id, { expectedRevision: hurt.revision, command: remove });
+    expect(removed.play.hp.damage).toBe(HitPoints.parse(hurt.play.hp.damage + 2));
+  });
 });

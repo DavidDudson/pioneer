@@ -1,4 +1,3 @@
-import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
@@ -19,7 +18,7 @@ import { characterRootSlots, variantGrantRoots } from './character-slots';
 import { documentSkills } from './custom-lore';
 import { familiarAbilityContent } from './familiar-ability-content';
 import type { FamiliarAbilityContent } from './familiar-ability-content';
-import { featContent } from './feat-content';
+import { companionTiersOfPicks, featContent } from './feat-content';
 import type { FeatContent } from './feat-content';
 import { itemContent } from './inventory-content';
 import type { ItemContent } from './inventory-content';
@@ -140,7 +139,7 @@ export function resolveSlotsAt(
     level,
     attributes: modifiersAt?.(level),
     companions,
-    companionTiers: companionTiersFromFeats(picks.values()),
+    companionTiers: companionTiersOfPicks(picks),
     situation: [],
     picks,
     owned,

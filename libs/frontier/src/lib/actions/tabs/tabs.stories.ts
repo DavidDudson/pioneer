@@ -6,6 +6,7 @@ import { onTestFinished } from 'vitest';
 import { Box } from '../../layout/box/box.component';
 import { pressKeys } from '../../testing/story-keyboard';
 import { TabList } from '../tab-list/tab-list.component';
+import { TabBody } from '../tab-panel/tab-body.directive';
 import { TabPanel } from '../tab-panel/tab-panel.component';
 import { Tab } from '../tab/tab.component';
 import { Tabs } from './tabs.component';
@@ -39,7 +40,7 @@ function route(section: string): string {
 const meta: Meta<Tabs> = {
   title: 'Actions/Tabs',
   component: Tabs,
-  decorators: [moduleMetadata({ imports: [Box, Tab, TabList, TabPanel] })],
+  decorators: [moduleMetadata({ imports: [Box, Tab, TabBody, TabList, TabPanel] })],
   parameters: { layout: 'padded' },
   render: () => ({
     template: `<fr-tabs>
@@ -210,6 +211,20 @@ export const Panels: TabsStory = {
       <fr-tab-panel value="strikes">Strikes panel</fr-tab-panel>
       <fr-tab-panel value="spells">Spells panel</fr-tab-panel>
       <fr-tab-panel value="items">Items panel</fr-tab-panel>
+    </fr-tabs>`,
+  }),
+};
+
+/** A panel with an `frTabBody` template builds its content the first time its tab is chosen: Items is built only once opened. */
+export const PanelsLazy: TabsStory = {
+  render: () => ({
+    template: `<fr-tabs value="strikes">
+      <fr-tab-list label="Kinds of action">
+        <fr-tab value="strikes">Strikes</fr-tab>
+        <fr-tab value="items">Items</fr-tab>
+      </fr-tab-list>
+      <fr-tab-panel value="strikes"><ng-template frTabBody>Strikes panel, built at once</ng-template></fr-tab-panel>
+      <fr-tab-panel value="items"><ng-template frTabBody>Items panel, built when first opened</ng-template></fr-tab-panel>
     </fr-tabs>`,
   }),
 };

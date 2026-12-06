@@ -35,6 +35,7 @@ const chelaxInfernalInheritance = PackId.parse('cheliax-infernal-inheritance');
 const rivalAcademies = PackId.parse('rival-academies');
 const shiningKingdoms = PackId.parse('shining-kingdoms');
 const draconicCodex = PackId.parse('draconic-codex');
+const evergreen = PackId.parse('evergreen');
 const hellbreakers = PackId.parse('hellbreakers');
 const gatewalkers = PackId.parse('gatewalkers');
 const mythSpeakers = PackId.parse('myth-speakers');
@@ -78,6 +79,19 @@ const humanId = AncestryId.parse(contentId(playerCore, EntrySlug.parse('ancestry
 const zombieId = CreatureId.parse(contentId(monsterCore, EntrySlug.parse('creature:zombie-shambler')));
 
 describe('content catalog', () => {
+  test("Evergreen's Harvestman's Blessing is a permanent effect that adds 1 Hit Point per level", async () => {
+    const registry = new ContentRegistry();
+    await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
+
+    const entry = registry.packs
+      .find((pack) => pack.id === evergreen)
+      ?.otherEntries.find((each) => each.id === contentId(evergreen, EntrySlug.parse('effect:harvestmans-blessing')));
+
+    expect(String(entry?.name)).toBe("Harvestman's Blessing");
+    expect(entry?.rules).toHaveLength(1);
+    expect(entry?.rules[0]).toMatchObject({ key: 'FlatModifier', selectors: ['hp'], type: 'untyped', value: '@level' });
+  });
+
   test('every pack loads and validates', async () => {
     const registry = new ContentRegistry();
     await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
@@ -101,6 +115,7 @@ describe('content catalog', () => {
       darkArchiveRemastered,
       divineMysteries,
       draconicCodex,
+      evergreen,
       foolishHousekeeping,
       gamemasteryGuide,
       gatewalkers,
