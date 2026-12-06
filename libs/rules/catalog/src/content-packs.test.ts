@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, ContentRegistry, spellEffectId } from '@pioneer/rules/sdk';
+import { ContentKind, ContentRegistry, spellEffectId } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './official-packs';
+import { packEntries } from './testing/pack-entries';
 
 /**
  * Every id the TypeScript packs had when they moved to `content/packs` (#323), as kind-prefixed slugs (ADR-0034)
@@ -71,12 +72,12 @@ async function registryIds(): Promise<Record<string, string>> {
 /** The ancestries and the language and sense entries they name, read from their JSON files. */
 async function ancestryAndReferenceEntries(): Promise<ReadonlyArray<ContentEntry>> {
   const files = await Promise.all([
-    import('@pioneer/content/packs/player-core/ancestry.json'),
-    import('@pioneer/content/packs/core-rules/language.json'),
-    import('@pioneer/content/packs/core-rules/sense.json'),
+    packEntries('player-core', 'ancestry'),
+    packEntries('core-rules', 'language'),
+    packEntries('core-rules', 'sense'),
   ]);
 
-  return files.flatMap((file) => ContentEntryFile.parse(file.default));
+  return files.flat();
 }
 
 function idsOf(entries: ReadonlyArray<ContentEntry>, kind: ContentKind): ReadonlyArray<ContentId> {
@@ -104,12 +105,9 @@ function ancestryReferences(entries: ReadonlyArray<ContentEntry>): AncestryRefer
 
 /** The spells and effects of the player-core pack, read from their JSON files. */
 async function spellAndEffectEntries(): Promise<ReadonlyArray<ContentEntry>> {
-  const files = await Promise.all([
-    import('@pioneer/content/packs/player-core/spell.json'),
-    import('@pioneer/content/packs/player-core/effect.json'),
-  ]);
+  const files = await Promise.all([packEntries('player-core', 'spell'), packEntries('player-core', 'effect')]);
 
-  return files.flatMap((file) => ContentEntryFile.parse(file.default));
+  return files.flat();
 }
 
 /** The effect ids the pack's spells list. */

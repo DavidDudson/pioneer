@@ -3,9 +3,10 @@ import { describe, expect, test } from 'bun:test';
 import { deriveStatistics, factsUnderForm } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { flatModifier, inPlay } from '@pioneer/rules/engine/testing';
-import { ContentEntryFile, ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
 
 import { core, fighter, noFacts, totals } from './testing/core-rules';
+import { packEntries } from './testing/pack-entries';
 
 const VALUES = [1, 2, 3, 4] as const;
 
@@ -24,8 +25,8 @@ const ALL_CHECKS_AND_DCS = [
   'skill:survival',
 ];
 
-const file = await import('@pioneer/content/packs/player-core/condition.json');
-const conditions = ContentEntryFile.parse(file.default).filter((each) => each.kind === ContentKind.Condition);
+const file = await packEntries('player-core', 'condition');
+const conditions = file.filter((each) => each.kind === ContentKind.Condition);
 
 /** The rule elements of the Player Core condition `slug`, in play at `value`. */
 function conditionRules(slug: string, value: number): ReadonlyArray<RuleInPlay> {

@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, contentKey, ContentKind, RuleElementKey, Trait } from '@pioneer/rules/sdk';
+import { contentKey, ContentKind, RuleElementKey, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, RuleElement } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './official-packs';
+import { packEntries } from './testing/pack-entries';
 
 const POLYMORPH = Trait.parse('polymorph');
 
@@ -53,11 +54,9 @@ describe('polymorph effects', () => {
 
 /** The rule elements of a player-core effect, by slug. */
 async function effectRules(slug: string): Promise<ReadonlyArray<RuleElement>> {
-  const file = await import('@pioneer/content/packs/player-core/effect.json');
+  const file = await packEntries('player-core', 'effect');
 
-  const effect = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Effect && entry.slug === slug,
-  );
+  const effect = file.find((entry) => entry.kind === ContentKind.Effect && entry.slug === slug);
 
   return effect?.rules ?? [];
 }
@@ -78,11 +77,9 @@ async function immunitiesOf(slug: string): Promise<ReadonlyArray<string>> {
 
 /** The movement cost a player-core environment puts on the Speed: what each square costs more, and when it applies. */
 async function movementCostOf(slug: string): Promise<ReadonlyArray<unknown>> {
-  const file = await import('@pioneer/content/packs/player-core/environment.json');
+  const file = await packEntries('player-core', 'environment');
 
-  const environment = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Environment && entry.slug === slug,
-  );
+  const environment = file.find((entry) => entry.kind === ContentKind.Environment && entry.slug === slug);
 
   return (environment?.rules ?? []).flatMap((rule) =>
     rule.key === RuleElementKey.MovementCost ? [{ extra: rule.extra, predicate: rule.predicate }] : [],
@@ -91,9 +88,9 @@ async function movementCostOf(slug: string): Promise<ReadonlyArray<unknown>> {
 
 /** A player-core action entry, by slug; undefined when the pack has none. */
 async function playerCoreAction(slug: string): Promise<ContentEntry | undefined> {
-  const file = await import('@pioneer/content/packs/player-core/action.json');
+  const file = await packEntries('player-core', 'action');
 
-  return ContentEntryFile.parse(file.default).find((entry) => entry.kind === ContentKind.Action && entry.slug === slug);
+  return file.find((entry) => entry.kind === ContentKind.Action && entry.slug === slug);
 }
 
 describe('polymorph effect gaps in Player Core', () => {
@@ -162,11 +159,9 @@ describe('polymorph effect gaps in Player Core', () => {
 
 /** The traits of a player-core effect, by slug; empty when the pack has no such effect. */
 async function traitsOf(slug: string): Promise<ReadonlyArray<string>> {
-  const file = await import('@pioneer/content/packs/player-core/effect.json');
+  const file = await packEntries('player-core', 'effect');
 
-  const effect = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Effect && entry.slug === slug,
-  );
+  const effect = file.find((entry) => entry.kind === ContentKind.Effect && entry.slug === slug);
 
   return effect?.traits ?? [];
 }

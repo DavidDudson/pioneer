@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, Selector } from '@pioneer/rules/sdk';
+import { ContentKind, Selector } from '@pioneer/rules/sdk';
+
+import { packEntries } from './testing/pack-entries';
 
 /** The selectors the Proficiency rules of a Mwangi Expanse feat train, by its slug. */
 async function trained(slug: string): Promise<ReadonlyArray<string>> {
-  const file = await import('@pioneer/content/packs/mwangi-expanse/feat.json');
+  const file = await packEntries('mwangi-expanse', 'feat');
 
-  const feat = ContentEntryFile.parse(file.default).find(
-    (entry) => entry.kind === ContentKind.Feat && entry.slug === slug,
-  );
+  const feat = file.find((entry) => entry.kind === ContentKind.Feat && entry.slug === slug);
 
   return (feat?.rules ?? []).flatMap((rule) => {
     const selector = rule.key === 'Proficiency' ? Selector.safeParse(rule.selector) : undefined;

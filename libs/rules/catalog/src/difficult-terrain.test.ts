@@ -3,9 +3,10 @@ import { describe, expect, test } from 'bun:test';
 import { deriveStatistics, factsUnderForm } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
-import { ContentEntryFile, ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
+import { ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
 
 import { core, fighter, noFacts, totals } from './testing/core-rules';
+import { packEntries } from './testing/pack-entries';
 
 const LAND = Selector.parse('speed:land');
 const SQUARE = 5;
@@ -22,10 +23,10 @@ async function rulesOf(
 ): Promise<ReadonlyArray<RuleInPlay>> {
   const file =
     kind === ContentKind.Environment
-      ? await import('@pioneer/content/packs/player-core/environment.json')
-      : await import('@pioneer/content/packs/player-core/effect.json');
+      ? await packEntries('player-core', 'environment')
+      : await packEntries('player-core', 'effect');
 
-  const entry = ContentEntryFile.parse(file.default).find((each) => each.kind === kind && each.slug === slug);
+  const entry = file.find((each) => each.kind === kind && each.slug === slug);
   const elements = (entry?.rules ?? []).filter((rule) => keys.includes(rule.key));
 
   return elements.map((element) => inPlay(element, slug.replace(/^[a-z]+:/u, '')));
