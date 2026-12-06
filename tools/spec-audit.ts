@@ -26,8 +26,10 @@ export interface SpecMetrics {
   readonly zeroAssertionTests: number;
 }
 
-// oxlint-disable-next-line security/detect-unsafe-regex -- every repeat is bounded by a character class that excludes its delimiter, and it only reads the repo's own spec files
-const TEST_START = /\b(?:(?:it|test)(?:\.[a-z]+)?|(?:it|test)\.each\([^\(\)]*\))\(\s*['"`]/gv;
+// oxlint-disable-next-line security/detect-unsafe-regex -- one optional group over a lowercase class, and it only reads the repo's own spec files
+const TEST_CALL = /\b(?:it|test)(?:\.[a-z]+)?\(\s*['"`]|\b(?:it|test)\.each\(/gv;
+const EACH_THEN_CALL = /^\(\s*['"`]/v;
+const QUOTES = new Set(["'", '"', '`']);
 const DOUBLES = /\bvi\.(?:fn|spyOn|mock)\b|jasmine\.createSpy|\bmock\(|\bspyOn\(/gv;
 const CALL_ASSERTS = /toHaveBeen(?:Called|CalledTimes|CalledWith|LastCalledWith|NthCalledWith)\b|toHaveBeenCalled\w*/gv;
 const SNAPSHOTS = /toMatch(?:Inline)?Snapshot/gv;
@@ -42,36 +44,60 @@ function count(text: string, pattern: RegExp): number {
   return [...text.matchAll(pattern)].length;
 }
 
-function braceDelta(char: string | undefined): number {
-  if (char === '{') {
-    return 1;
+/** Where the string that opens at `open` ends, honouring backslash escapes. */
+function stringEnd(text: string, open: number): number {
+  let index = open + 1;
+
+  while (index < text.length && text[index] !== text[open]) {
+    index += text[index] === '\\' ? 2 : 1;
   }
 
-  return char === '}' ? -1 : 0;
+  return index;
 }
 
-/** The body of the test callback that starts at `from`: from its first `{` to the matching `}`. */
-function testBody(text: string, from: number): string {
-  const arrow = text.indexOf('=>', from);
-  const open = text.indexOf('{', arrow === -1 ? from : arrow);
-
-  if (open === -1) {
-    return '';
-  }
-
+/** The index of the `)` that closes the `(` at `open`, skipping strings; the end of the text when it never closes. */
+function closingParen(text: string, open: number): number {
   let depth = 0;
+  let index = open;
 
-  for (let index = open; index < text.length; index += 1) {
-    const char = text[index];
+  while (index < text.length) {
+    const char = text[index] ?? '';
 
-    depth += braceDelta(char);
-
-    if (depth === 0) {
-      return text.slice(open, index + 1);
+    if (QUOTES.has(char)) {
+      index = stringEnd(text, index);
+    } else if (char === '(') {
+      depth += 1;
+    } else if (char === ')') {
+      depth -= 1;
     }
+
+    if (depth === 0 && char === ')') {
+      return index;
+    }
+
+    index += 1;
   }
 
-  return text.slice(open);
+  return text.length;
+}
+
+/**
+ * The argument list of every test call, from its `(` to the matching `)`: a plain `it('a', () => …)`, or the call a
+ * `test.each(table)` returns, however the table is written. A block or an expression body both fall inside it.
+ */
+function testCalls(text: string): Array<string> {
+  return [...text.matchAll(TEST_CALL)].flatMap((match) => {
+    const open = text.indexOf('(', match.index);
+
+    if (!match[0].endsWith('.each(')) {
+      return [text.slice(open, closingParen(text, open) + 1)];
+    }
+
+    const tableEnd = closingParen(text, open);
+    const rest = text.slice(tableEnd + 1);
+
+    return EACH_THEN_CALL.test(rest) ? [text.slice(tableEnd + 1, closingParen(text, tableEnd + 1) + 1)] : [];
+  });
 }
 
 function repeatedSetupLines(lines: ReadonlyArray<string>): number {
@@ -91,17 +117,14 @@ function repeatedSetupLines(lines: ReadonlyArray<string>): number {
 /** Measures one spec. `sourceLines` is the unit's line count, when there is a unit next to the spec. */
 export function measureSpec(file: string, text: string, sourceLines?: number): SpecMetrics {
   const lines = text.split('\n');
-  const starts = [...text.matchAll(TEST_START)];
-
-  const zeroAssertionTests = starts.filter(
-    (start) => !ASSERTION.test(testBody(text, start.index + start[0].length)),
-  ).length;
+  const calls = testCalls(text);
+  const zeroAssertionTests = calls.filter((call) => !ASSERTION.test(call)).length;
 
   const ratio = sourceLines === undefined ? undefined : Math.round((lines.length / sourceLines) * DECIMAL) / DECIMAL;
 
   return {
     file,
-    tests: starts.length,
+    tests: calls.length,
     lines: lines.length,
     sourceLines,
     ratio,

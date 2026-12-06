@@ -9,7 +9,7 @@ export function inferBunTest(
   report: string | false = timingsReport(root),
 ): TargetConfiguration | undefined {
   const hasTests = hasFile((file) => file.endsWith('.test.ts'));
-  const reporter = report === false ? '' : ` --reporter=junit --reporter-outfile=${report}`;
+  const reporter = report === false ? '' : ` --reporter=junit --reporter-outfile="${report}"`;
 
   return hasTests
     ? { cache: true, inputs: ['default', '^production'], command: `bun test ${root}${reporter}` }

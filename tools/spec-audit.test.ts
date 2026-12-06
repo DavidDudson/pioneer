@@ -47,6 +47,16 @@ describe('measureSpec', () => {
     expect(measureSpec('a.spec.ts', [line, line].join('\n')).repeatedLines).toBe(0);
   });
 
+  test('reads an expression body, a parenthesised table and a title with parentheses', () => {
+    const spec = [
+      "it('a', () => expect(1).toBe(1));",
+      "it('b (nested)', () => run());",
+      "it.each(Object.values(ROWS))('c %s', (row) => expect(row).toBe(1));",
+    ].join('\n');
+
+    expect(measureSpec('a.spec.ts', spec)).toMatchObject({ tests: 3, zeroAssertionTests: 1 });
+  });
+
   test('reads a table-driven test body, not its destructured parameter', () => {
     const spec = "test.each(ROWS)('a %s', async (_label, { status }) => { expect(await run(status)).toBe(1); });";
 

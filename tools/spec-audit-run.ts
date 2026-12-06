@@ -51,7 +51,8 @@ function timingsIn(directory: string | undefined): Array<SpecTiming> {
     return [];
   }
 
-  return readdirSync(directory)
+  // `gh run download` puts each artifact in a directory of its own, so reports sit at any depth.
+  return readdirSync(directory, { recursive: true, encoding: 'utf8' })
     .filter((name) => name.endsWith('.xml'))
     .flatMap((name) => parseJunit(readFileSync(path.join(directory, name), 'utf8')));
 }

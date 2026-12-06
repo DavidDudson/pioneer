@@ -28,7 +28,7 @@ describe('test targets with a report', () => {
   test('bun test writes a JUnit file beside the console report', () => {
     const target = inferBunTest(projectOf('libs/a/domain', false, ['a.test.ts']), 'out/a.xml');
 
-    expect(target?.command).toBe('bun test libs/a/domain --reporter=junit --reporter-outfile=out/a.xml');
+    expect(target?.command).toBe('bun test libs/a/domain --reporter=junit --reporter-outfile="out/a.xml"');
   });
 
   test('the Angular builder adds a JUnit reporter and keeps the default one', () => {

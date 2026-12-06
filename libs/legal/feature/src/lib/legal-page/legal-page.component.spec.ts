@@ -182,7 +182,9 @@ describe('LegalPage', () => {
     expect(packs).toHaveLength(LEGAL_IMPORTS.length);
     expect(packs[0]).toMatch(/^Player Core\s*Foundry release pf2e-8\.6\.0$/u);
     expect(packs.map((pack) => pack.replace(/\s*Foundry release .+$/u, ''))).toStrictEqual(
-      expect.arrayContaining(['Player Core', 'Bestiary']),
+      LEGAL_IMPORTS.map(
+        (imported) => LISTED_BOOKS[LEGAL_BOOKS.findIndex((book) => book.titleKey === imported.titleKey)]?.[0],
+      ),
     );
     expect(packs.map((pack) => /Foundry release (?<release>.+)$/u.exec(pack)?.groups?.['release'])).toStrictEqual(
       LEGAL_IMPORTS.map((imported) => imported.release),
