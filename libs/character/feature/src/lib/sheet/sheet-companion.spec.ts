@@ -154,6 +154,7 @@ describe(companionCardView, () => {
         temp: HitPoints.parse(3),
         conditions: [],
         commanded: false,
+        supported: false,
       },
     });
 
@@ -162,6 +163,24 @@ describe(companionCardView, () => {
       max: statistics.hitPoints.total,
       temp: 3,
     });
+  });
+
+  it('shows the companion as supporting once its master used Support', () => {
+    const companion = bear();
+
+    const card = view(companion, {
+      [companion.id]: {
+        status: CompanionStatus.Active,
+        damage: HitPoints.parse(0),
+        temp: HitPoints.parse(0),
+        conditions: [],
+        commanded: false,
+        supported: true,
+      },
+    });
+
+    expect(card.supporting).toBe(true);
+    expect(view(companion, {}).supporting).toBe(false);
   });
 
   it('says a dead companion is dead', () => {
@@ -174,6 +193,7 @@ describe(companionCardView, () => {
         temp: HitPoints.parse(0),
         conditions: [],
         commanded: false,
+        supported: false,
       },
     });
 
