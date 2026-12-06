@@ -197,7 +197,7 @@ function prepareRule(
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
   const granted = withGrants(withPioneerFormula(options), references, entry);
-  const struck = withStrikeScope(withStrikeDamage(withoutStrikeExtras(granted)));
+  const struck = withStrikeScope(withStrikeDamage(withoutStrikeExtras(granted, context.values.item)));
   const modifier = withModifierFields(struck);
   const queried = withLanguageSlots(withTagQuery(withGrantValue(modifier)));
   const font = withActiveEffect(withFavoredWeaponRank(withFontChoice(queried)));

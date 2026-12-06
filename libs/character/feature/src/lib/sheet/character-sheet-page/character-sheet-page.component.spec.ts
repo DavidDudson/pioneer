@@ -38,6 +38,7 @@ describe('CharacterSheetPage', () => {
       ['Strikes', true],
       ['Actions', true],
       ['Familiar', true],
+      ['Companion', true],
       ['Spellcasting', true],
     ]);
     await openTab(root, 'Exploration', 'Appearance and personality');

@@ -1,0 +1,86 @@
+import { describe, expect, test } from 'bun:test';
+
+import type { PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
+import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
+import { Attribute, ContentKind, ContentRegistry, VariantRuleId } from '@pioneer/rules/sdk';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
+
+import { InMemoryCharacterRepository } from './in-memory-character-repository';
+import { InMemoryCharacterVariantRepository } from './in-memory-character-variant-repository';
+import { automaticBonusProgressionVariant } from './pathbuilder-automatic-bonus-progression';
+import { readExport } from './pathbuilder-import';
+import { PathbuilderImportService } from './pathbuilder-import-service';
+
+const registry = new ContentRegistry();
+
+registry.register(
+  new ContentPackBuilder().withId('core-rules').withVariantRuleElements('automatic-bonus-progression', [], []).build(),
+);
+
+const mordred = readExport(mordredExport);
+
+function withMods(mods: Readonly<Record<string, Readonly<Record<string, number>>>>): string | undefined {
+  const value = { ...mordred, reported: { ...mordred.reported, mods } };
+
+  return automaticBonusProgressionVariant(value, registry)?.definition.slug.toString();
+}
+
+describe('the Automatic Bonus Progression variant an import asks for', () => {
+  test('is wanted when the export lists Potency Bonus mods', () => {
+    expect(withMods({ Perception: { 'Potency Bonus': 1 } })).toBe('variant-rule:automatic-bonus-progression');
+  });
+
+  test('matches the type whatever its case', () => {
+    expect(withMods({ Perception: { ' potency BONUS': 1 } })).toBe('variant-rule:automatic-bonus-progression');
+  });
+
+  test('is not wanted when no mod is a Potency Bonus', () => {
+    expect(withMods({ Athletics: { 'Untyped Bonus': 1 } })).toBeUndefined();
+  });
+
+  test('is not wanted without mods', () => {
+    expect(withMods({})).toBeUndefined();
+  });
+
+  test('is not wanted when no pack defines the variant', () => {
+    expect(automaticBonusProgressionVariant(mordred, new ContentRegistry())).toBeUndefined();
+  });
+});
+
+describe('PathbuilderImportService.importPathbuilder: Automatic Bonus Progression', () => {
+  const all = Object.values(Attribute);
+
+  const pack = new ContentPackBuilder()
+    .withId('core-rules')
+    .withAncestry('human', { boosts: [all] })
+    .withBackground('cursed', [['cha', 'str'], all])
+    .withClass('champion', ['str', 'dex'])
+    .withVariantRuleElements('automatic-bonus-progression', [], []);
+
+  async function enabledFor(raw: PathbuilderFileJson): Promise<Array<string>> {
+    const variants = new InMemoryCharacterVariantRepository();
+    const characters = new InMemoryCharacterRepository();
+
+    const importer = new PathbuilderImportService(
+      { characters, content: fixedContent(pack.build()), variants },
+      fixedClock('2026-10-07T10:00:00Z'),
+    );
+
+    const { character } = await importer.importPathbuilder(UserId.parse(newId()), raw);
+
+    const enabled = await variants.listForCharacter(character.id);
+
+    return enabled.map((rule) => rule.variantId);
+  }
+
+  test('enables the variant for an export with Potency Bonus mods', async () => {
+    const variant = VariantRuleId.parse(pack.idOf(ContentKind.VariantRule, 'automatic-bonus-progression'));
+    expect(await enabledFor(mordredExport)).toStrictEqual([variant]);
+  });
+
+  test('enables nothing for an export without them', async () => {
+    const stripped = { ...mordredExport, build: { ...mordredExport.build, mods: {} } };
+    expect(await enabledFor(stripped)).toStrictEqual([]);
+  });
+});

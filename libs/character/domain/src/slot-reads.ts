@@ -18,7 +18,7 @@ import { characterRootSlots, variantGrantRoots } from './character-slots';
 import { documentSkills } from './custom-lore';
 import { familiarAbilityContent } from './familiar-ability-content';
 import type { FamiliarAbilityContent } from './familiar-ability-content';
-import { featContent } from './feat-content';
+import { companionTiersOfPicks, featContent } from './feat-content';
 import type { FeatContent } from './feat-content';
 import { itemContent } from './inventory-content';
 import type { ItemContent } from './inventory-content';
@@ -139,6 +139,7 @@ export function resolveSlotsAt(
     level,
     attributes: modifiersAt?.(level),
     companions,
+    companionTiers: companionTiersOfPicks(picks),
     situation: [],
     picks,
     owned,

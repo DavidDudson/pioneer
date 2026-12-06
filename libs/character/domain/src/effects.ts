@@ -288,6 +288,11 @@ export function badgeOptions(effects: ReadonlyArray<ActiveEffect>, lookup: Conte
   });
 }
 
+/** The permanent boons as roots of the effective set, each behind an effect hop, so their rules show in breakdowns for good. */
+export function boonRoots(boons: ReadonlyArray<ContentId>): ReadonlyArray<GrantRoot> {
+  return boons.map((effect): GrantRoot => ({ entry: effect, hop: { kind: OriginHopKind.Effect, effect } }));
+}
+
 /**
  * The effects as roots of the effective set, each behind an effect hop, so their modifiers show in breakdowns until
  * they end. The hop carries no badge yet, so a badge changes what the sheet shows but not what the effect grants.

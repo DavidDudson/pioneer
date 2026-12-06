@@ -12,6 +12,34 @@ function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
+describe('AdjustModifier from Foundry', () => {
+  test('a relabel, which only renames the modifier line, is dropped', () => {
+    const { rules, untranslated } = translated({
+      key: RuleElementKey.AdjustModifier,
+      mode: 'add',
+      relabel: 'Double Shot',
+      selector: 'ranged-attack-roll',
+      slug: 'double-shot',
+      value: 4,
+    });
+
+    expect(untranslated).toEqual([]);
+    expect(rules[0]).toMatchObject({ selectors: ['ranged-attack-roll'], slug: 'double-shot' });
+    expect(rules[0]).not.toHaveProperty('relabel');
+  });
+});
+
+describe('AdjustModifier that cannot apply yet from Foundry', () => {
+  test.each([
+    ['a per-line bonus condition', { predicate: ['bonus:slug:mage-armor'], selector: 'ac', value: 1 }],
+    ['an armour bonus line by slug', { selector: 'ac', slug: 'explorers-clothing', value: 4 }],
+  ])('%s stays', (_case, extra) => {
+    const { untranslated } = translated({ key: RuleElementKey.AdjustModifier, mode: 'add', ...extra });
+
+    expect(untranslated).toHaveLength(1);
+  });
+});
+
 describe('FlatModifier from Foundry', () => {
   test('a selector becomes selectors, a skill or save by its statistic and a domain as it is', () => {
     const { rules, untranslated } = translated({
@@ -147,7 +175,6 @@ describe('AdjustModifier from Foundry', () => {
   });
 
   test.each([
-    ['relabel', { relabel: 'Effect' }],
     ['a type', { type: 'status' }],
     ['maxApplications', { maxApplications: 1 }],
   ])('%s has no Pioneer meaning yet, so the element is kept for the backlog', (_case, extra) => {

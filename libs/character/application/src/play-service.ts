@@ -74,7 +74,7 @@ import {
 import { countedOf, resourceMaximaOf, slotsOf, staffOf } from './play-content-limits';
 import { NO_MAX_HIT_POINTS, NO_REST, NO_VALUED, turnLimits } from './play-defaults';
 import type { RestContent } from './play-defaults';
-import { derivedMaxHitPoints, withHitPointLoss } from './play-hit-points';
+import { derivedMaxHitPoints, withHealingFloor, withHitPointLoss } from './play-hit-points';
 import { changesInventory, inventoryAfter } from './play-inventory';
 import { shieldsOf } from './play-shield';
 import { checkShift } from './play-shift';
@@ -228,7 +228,10 @@ export class PlayService {
       newId: newUuid,
     });
 
-    return applyTurnCommand(play, command, { inputs: turn, random: cryptoRandom });
+    const outcome = applyTurnCommand(play, command, { inputs: turn, random: cryptoRandom });
+    const floored = await withHealingFloor(this.#content, { character, before: play, after: outcome.play });
+
+    return { ...outcome, play: floored };
   }
 
   /**

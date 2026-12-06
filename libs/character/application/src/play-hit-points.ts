@@ -1,5 +1,6 @@
 import {
   afterHitPointLoss,
+  afterMaximumRise,
   characterStatisticInputs,
   characterStatistics,
   hitPointLossOf,
@@ -7,6 +8,7 @@ import {
   isShiftCommand,
   isSpendCommand,
   maxHitPoints,
+  mayRaiseMaxHitPoints,
   needsMaxHitPoints,
   slotContent,
 } from '@pioneer/character/domain';
@@ -51,6 +53,16 @@ async function hitPointLossIn(
   return hitPointLossOf({ registry, slots, inputs, variants }, { ...character.document, play });
 }
 
+/** `after` with the Hit Points kept that an eased condition's rise in the maximum would give back (Drained). */
+async function keepingHitPoints(
+  source: CharacterContentSource,
+  { character, before, after, max }: { character: Character; before: PlayState; after: PlayState; max: HitPoints },
+): Promise<PlayState> {
+  const was = await maxHitPointsOf(source, { character, play: before });
+
+  return was === undefined ? after : afterMaximumRise(after, { before: was, after: max });
+}
+
 /** An edit `command` made to `before`, giving `after`. */
 export interface HitPointEdit {
   readonly character: Character;
@@ -73,20 +85,43 @@ export async function withHitPointLoss(
   { character, command, before, after }: HitPointEdit,
 ): Promise<PlayState> {
   const healed = after.hp.damage < before.hp.damage;
+  const eases = mayRaiseMaxHitPoints(command);
 
   const max =
-    mayLoseHitPoints(command) || healed ? await maxHitPointsOf(source, { character, play: after }) : undefined;
+    mayLoseHitPoints(command) || healed || eases ? await maxHitPointsOf(source, { character, play: after }) : undefined;
 
   if (max === undefined) {
     return after;
   }
+
+  const kept = eases ? await keepingHitPoints(source, { character, before, after, max }) : after;
 
   const [was, now] = await Promise.all([
     hitPointLossIn(source, { character, play: before }),
     hitPointLossIn(source, { character, play: after }),
   ]);
 
-  return afterHitPointLoss(after, { before: was, after: now }, max);
+  return afterHitPointLoss(kept, { before: was, after: now }, max);
+}
+
+/** `after` with its damage kept at what healing cannot restore, for an edit with no command (the turn cycle) that healed. */
+export async function withHealingFloor(
+  source: CharacterContentSource,
+  { character, before, after }: Omit<HitPointEdit, 'command'>,
+): Promise<PlayState> {
+  if (after.hp.damage >= before.hp.damage) {
+    return after;
+  }
+
+  const max = await maxHitPointsOf(source, { character, play: after });
+
+  if (max === undefined) {
+    return after;
+  }
+
+  const now = await hitPointLossIn(source, { character, play: after });
+
+  return afterHitPointLoss(after, { before: now, after: now }, max);
 }
 
 /** The maximum Hit Points the engine derives from the build and the server's content; a character with none is refused. */
