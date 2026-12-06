@@ -19551,6 +19551,72 @@
     }
   },
   {
+    "id": "966f5738-cf39-5fac-a27c-d43198234db9",
+    "pack": "advanced-players-guide",
+    "kind": "feat",
+    "slug": "feat:dual-weapon-reload",
+    "name": "Dual-Weapon Reload",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["gunslinger"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=1952"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You're wielding two one-handed weapons, each in a different hand, one of which is a ranged weapon."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You carry your ammunition in a way that allows you to reload while holding two weapons. You Interact to reload a one-handed ranged weapon you're holding. Unlike most Interact actions, you don't need a free hand to reload your ranged weapon in this way."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.sjChYEuEWPqndCSK"
+    },
+    "data": {
+      "category": "class",
+      "action": {
+        "cost": "one",
+        "requirementsText": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "You're wielding two one-handed weapons, each in a different hand, one of which is a ranged weapon."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "a3b2bd3a-5bc3-55a9-b51f-c434bc3cbfcd",
     "pack": "advanced-players-guide",
     "kind": "feat",

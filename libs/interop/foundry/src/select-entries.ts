@@ -1,5 +1,5 @@
 import { ContentLicense, CreatureRole } from '@pioneer/rules/sdk';
-import type { Book, BookId } from '@pioneer/rules/sdk';
+import type { AonUrl, Book, BookId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { FOUNDRY_BOOK_TITLES } from './foundry-book-titles';
@@ -168,11 +168,86 @@ export interface ReplacedScope {
 }
 
 /**
+ * The document types an entry AoN lists under another book can be filed as: the ones the audit found (feats, deities,
+ * heritages, spells, weapons, backgrounds and equipment). A monster ability or an effect shares its name with others,
+ * so a name alone does not say it is the replaced entry.
+ */
+const MISFILED_TYPES: ReadonlySet<string> = new Set([
+  'armor',
+  'background',
+  'consumable',
+  'deity',
+  'equipment',
+  'feat',
+  'heritage',
+  'shield',
+  'spell',
+  'treasure',
+  'weapon',
+]);
+
+/** The books under which the release files a pre-remaster document of a `MISFILED_TYPES` type, by Foundry slug. */
+function legacyFilings(release: FoundryRelease): ReadonlyMap<string, ReadonlySet<BookId>> {
+  const filed = new Map<string, Set<BookId>>();
+
+  for (const { document } of release.documents) {
+    const { publication } = document.system;
+    const book = publication === undefined ? undefined : FOUNDRY_BOOK_TITLES.get(publication.title);
+
+    if (book !== undefined && publication?.remaster !== true && MISFILED_TYPES.has(document.type)) {
+      const slug = foundrySlug(document);
+      filed.set(slug, (filed.get(slug) ?? new Set()).add(book));
+    }
+  }
+
+  return filed;
+}
+
+/** `slug` listed under every legacy book in `holders` that does not list it yet. */
+function listUnder(
+  moved: Map<BookId, Map<string, AonUrl | undefined>>,
+  holders: Iterable<BookId>,
+  entry: readonly [string, AonUrl | undefined],
+): void {
+  for (const holder of holders) {
+    const held = moved.get(holder) ?? new Map<string, AonUrl | undefined>();
+    moved.set(holder, held.has(entry[0]) ? held : held.set(...entry));
+  }
+}
+
+/**
+ * `replaced`, with each entry the release does not hold under the book AoN lists it in also listed under the legacy
+ * books that do hold a document of its slug (Foundry files some Impossible Lands deities elsewhere than the Core
+ * Rulebook AoN names). The document's own book wins, so it is cited to that book; an entry its listed book holds stays
+ * there.
+ */
+export function placeMisfiled(
+  release: FoundryRelease,
+  replaced: ReplacedLegacy,
+  books: ReadonlyArray<Book>,
+): ReplacedLegacy {
+  const filed = legacyFilings(release);
+  const { listed, whole } = legacyBooks(books);
+  const moved = new Map([...replaced].map(([book, slugs]) => [book, new Map(slugs)]));
+
+  for (const [book, slugs] of replaced) {
+    for (const entry of slugs) {
+      const holders = [...(filed.get(entry[0]) ?? [])].filter((holder) => listed.has(holder) || whole.has(holder));
+
+      listUnder(moved, holders.includes(book) ? [] : holders, entry);
+    }
+  }
+
+  return moved;
+}
+
+/**
  * As `selectEntries`, and also keeps the pre-remaster documents that `replaced` names, from the target books the
- * registry flags legacy (ADR-0077). A release that predates the remaster is read this way.
+ * registry flags legacy (ADR-0077), under whichever book Foundry files them. A release that predates the remaster is
+ * read this way.
  */
 export function selectReplacedLegacy(release: FoundryRelease, { targets, books, replaced }: ReplacedScope): Selection {
-  return selectIn(release, { targets, legacy: legacyBooks(books), replaced });
+  return selectIn(release, { targets, legacy: legacyBooks(books), replaced: placeMisfiled(release, replaced, books) });
 }
 
 function selectIn(release: FoundryRelease, scope: Scope): Selection {

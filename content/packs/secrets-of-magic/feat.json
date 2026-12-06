@@ -12599,6 +12599,61 @@
     }
   },
   {
+    "id": "ed977d36-ea04-5c55-b7d5-c5f39e4f1452",
+    "pack": "secrets-of-magic",
+    "kind": "feat",
+    "slug": "feat:tattoo-artist",
+    "name": "Tattoo Artist",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["general", "skill"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic",
+        "aon": "https://2e.aonprd.com/Feats.aspx?ID=8948"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can craft tattoos, including magical tattoos. When you select this feat, you gain the formulas for four common magical tattoos of 2nd level or lower."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +1 circumstance bonus to Crafting checks to Craft tattoos. If you're a master in Crafting, this bonus increases to +2 and you gain the formulas for four common magical tattoos of 7th level or lower."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.z0HX5L7bOOrKi0dD"
+    },
+    "data": {
+      "category": "skill",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "trained in Crafting"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "0a2d04ad-b1ff-5ca8-9f06-f618712dd54d",
     "pack": "secrets-of-magic",
     "kind": "feat",

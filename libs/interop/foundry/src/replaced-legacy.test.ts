@@ -42,8 +42,12 @@ const replaced: ReplacedLegacy = new Map([
   [secrets, new Map([['dubious-knowledge', url(1)]])],
 ]);
 
-function select(documents: Record<string, object>, targets: Array<BookId>): Selection {
-  return selectReplacedLegacy(release(documents), { targets: new Set(targets), books: LEGACY, replaced });
+function select(
+  documents: Record<string, object>,
+  targets: Array<BookId>,
+  listed: ReplacedLegacy = replaced,
+): Selection {
+  return selectReplacedLegacy(release(documents), { targets: new Set(targets), books: LEGACY, replaced: listed });
 }
 
 describe('replacedLegacy', () => {
@@ -103,6 +107,18 @@ describe('selectReplacedLegacy', () => {
     const { selected } = select({ 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', title) }, [secrets]);
 
     expect(selected).toEqual([]);
+  });
+
+  test('keeps a document filed under another book than the one AoN lists the replaced entry under', () => {
+    const elsewhere: ReplacedLegacy = new Map([[secrets, new Map([['dubious-knowledge', url(1)]])]]);
+
+    const { selected } = select(
+      { 'packs/pf2e/feats/a.json': feat('Dubious Knowledge', GUIDE_TITLE) },
+      [guide],
+      elsewhere,
+    );
+
+    expect(selected.map(({ book }) => book)).toEqual([guide]);
   });
 
   test('takes a remaster document by the remaster rules, not as a replaced one', () => {
