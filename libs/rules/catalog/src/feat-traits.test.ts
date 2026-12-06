@@ -7,7 +7,6 @@ const PACKS = `${import.meta.dir}/../../../../content/packs`;
 
 /** Feat traits with no trait entry, each with why. */
 const UNRESOLVED: ReadonlyMap<string, string> = new Map([
-  ['open', 'legacy trait outside the vocabulary, tracked by the legacy-traits content story'],
   ['stamina', "in Foundry's feat trait list, used only by legacy Gamemastery Guide feats, and not yet imported"],
   ['universal-ancestry', 'in no trait list of the pinned Foundry release, so no entry can be imported'],
 ]);
