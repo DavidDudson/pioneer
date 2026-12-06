@@ -1,5 +1,6 @@
+import { CHOICES_MAX } from '@pioneer/rules/elements';
 import { kindOption } from '@pioneer/rules/grants';
-import { CHOICES_MAX, EntrySlug, Slug, slugName } from '@pioneer/rules/sdk';
+import { EntrySlug, Slug, slugName } from '@pioneer/rules/sdk';
 import type { ContentKind } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

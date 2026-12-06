@@ -1,5 +1,6 @@
+import type { AdjustedCheck } from '@pioneer/rules/elements';
 import { EffectStatusKind } from '@pioneer/rules/engine';
-import type { AdjustedCheck, ConditionEnding } from '@pioneer/rules/sdk';
+import type { ConditionEnding } from '@pioneer/rules/sdk';
 
 /** Message keys the entry preview renders with, spelled out so the key check sees them. */
 export const EntryPreviewMessage = {

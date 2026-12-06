@@ -1,6 +1,8 @@
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import type { GrantEntry } from '@pioneer/rules/grants';
-import { ContentEntryFile, ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import { ContentKind, slugName } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 const file = await import('@pioneer/content/packs/player-core/condition.json');
 

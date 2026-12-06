@@ -1,5 +1,5 @@
+import type { RuleElement } from '@pioneer/rules/elements';
 import { RichText, Trait } from '@pioneer/rules/sdk';
-import type { RuleElement } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { RuleElementKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { NO_ENCUMBRANCE } from './encumbered-roots';

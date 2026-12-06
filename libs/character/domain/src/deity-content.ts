@@ -1,13 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type {
-  BaseWeapon,
-  ContentId,
-  ContentRegistry,
-  ContentText,
-  DeityData,
-  RichText,
-  SourceRef,
-} from '@pioneer/rules/sdk';
+import type { BaseWeapon, ContentId, ContentText, DeityData, RichText, SourceRef } from '@pioneer/rules/sdk';
 
 /** A deity as the sheet shows it: its name, its description (edicts and anathema among it) and its data. */
 export interface DeityRead {

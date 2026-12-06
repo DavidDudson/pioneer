@@ -6,7 +6,7 @@
 import path from 'node:path';
 
 import type { PackOutput } from '@pioneer/interop/foundry';
-import { ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
 import * as z from 'zod';
 
 import { slugsOf } from './append-creatures.ts';

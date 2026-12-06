@@ -1,6 +1,7 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { Activation, ContentEntry, ContentId, ContentRegistry, Frequency } from '@pioneer/rules/sdk';
+import type { Activation, ContentId, Frequency } from '@pioneer/rules/sdk';
 
 import { activationMaxima, slotMaxima, useMaxima, wandMaxima } from './counted-resources';
 import type { CountedMaxima } from './counted-resources';

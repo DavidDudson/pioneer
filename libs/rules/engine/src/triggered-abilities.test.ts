@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { RuleElement } from '@pioneer/rules/elements';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import {
   ActionCost,
@@ -7,7 +8,6 @@ import {
   Frequency,
   Predicate,
   RollOption,
-  RuleElement,
   TriggerEvent,
   TriggerEventType,
 } from '@pioneer/rules/sdk';

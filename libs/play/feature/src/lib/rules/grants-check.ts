@@ -1,3 +1,4 @@
+import { RuleElement } from '@pioneer/rules/elements';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type {
   ChoiceSlot,
@@ -21,7 +22,6 @@ import {
   OriginHopKind,
   PackId,
   RollOption,
-  RuleElement,
   RuleElementKey,
   Slug,
   SourceRef,

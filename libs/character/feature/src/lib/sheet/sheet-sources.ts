@@ -1,5 +1,5 @@
 import type { Character, StatisticSources } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 
 import { variantsInForce } from '../data/registry-variants';
 import { statisticInputsOf } from './sheet-inputs';

@@ -9,7 +9,7 @@ import {
   PathbuilderImportService,
 } from '@pioneer/character/application';
 import { briarRoseExport } from '@pioneer/interop/pathbuilder/testing';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';

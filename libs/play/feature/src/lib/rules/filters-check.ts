@@ -1,4 +1,5 @@
-import { ContentEntry, facetCounts, facetsFor, filterEntries } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { facetCounts, facetsFor, filterEntries } from '@pioneer/rules/sdk';
 import type { ContentText, FacetCounts, FacetDefinition, SourceRef } from '@pioneer/rules/sdk';
 import { facetLink } from '@pioneer/rules/ui';
 import type { ValueOf } from '@pioneer/shared/kernel';

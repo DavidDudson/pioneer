@@ -1,16 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  ContentId,
-  contentId,
-  ContentKind,
-  ContentRegistry,
-  EntrySlug,
-  PackId,
-  STAFF_CANTRIP,
-  StaffRank,
-} from '@pioneer/rules/sdk';
-import type { ContentEntry, StaffSpells } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentId, contentId, ContentKind, EntrySlug, PackId, STAFF_CANTRIP, StaffRank } from '@pioneer/rules/sdk';
+import type { StaffSpells } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';
 import { isStaffEntry } from './staff-matcher';

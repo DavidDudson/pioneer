@@ -1,5 +1,5 @@
+import type { ChoiceSetElement, RuleElement } from '@pioneer/rules/elements';
 import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ChoiceSetElement, RuleElement } from '@pioneer/rules/sdk';
 
 import { kebab } from './foundry-flags';
 import type { Fields } from './translate-choice-reads';

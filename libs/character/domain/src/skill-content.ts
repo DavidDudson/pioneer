@@ -1,13 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
-import type {
-  ChoiceValue,
-  ContentRegistry,
-  ContentText,
-  LoreChoice,
-  Selector,
-  SkillCount,
-  StatisticId,
-} from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentText, LoreChoice, Selector, SkillCount, StatisticId } from '@pioneer/rules/sdk';
 
 import { CHARACTER_LEVEL_MAX } from './character-fields';
 

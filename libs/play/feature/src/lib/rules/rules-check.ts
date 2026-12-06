@@ -1,7 +1,7 @@
+import { ContentEntry, RuleElement } from '@pioneer/rules/elements';
 import { TextPosition } from '@pioneer/rules/formula';
 import {
   Attribute,
-  ContentEntry,
   contentId,
   ContentKind,
   Domain,
@@ -11,7 +11,6 @@ import {
   Predicate,
   RichText,
   RollOption,
-  RuleElement,
   Selector,
   SourceRef,
   StatisticDefinition,

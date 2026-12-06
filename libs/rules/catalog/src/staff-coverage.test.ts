@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, contentId, ContentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { contentId, ContentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import { staffCoverage } from './staff-coverage';
 

@@ -1,8 +1,9 @@
 import { isSpellEffectOffered, SlotCountKey } from '@pioneer/character/domain';
 import type { EffectInstanceId } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentKind, spellEffectId, Trait } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, RollOption, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, RollOption, SpellRank } from '@pioneer/rules/sdk';
 import type { ActionUse } from '@pioneer/rules/ui';
 
 import { actionEntries, slotRank, spellEntries } from './sheet-active-list';

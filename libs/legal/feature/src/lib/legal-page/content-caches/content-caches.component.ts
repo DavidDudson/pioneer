@@ -3,8 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import type { AsyncQuery } from '@pioneer/frontier';
 import { ContentCachesView } from '@pioneer/legal/ui';
 import type { CachePack } from '@pioneer/legal/ui';
-import { ContentContract } from '@pioneer/rules/sdk';
-import type { BundleFile, PackId } from '@pioneer/rules/sdk';
+import { ContentContract } from '@pioneer/rules/elements';
+import type { BundleFile } from '@pioneer/rules/elements';
+import type { PackId } from '@pioneer/rules/sdk';
 import { API_BASE_URL } from '@pioneer/shared/web';
 
 import { LEGAL_IMPORTS } from '../legal-imports';

@@ -1,3 +1,4 @@
+import { contentPackFromContents } from '@pioneer/rules/elements';
 import {
   deriveDefences,
   deriveStatistics,
@@ -10,17 +11,7 @@ import {
 import type { Defences, SenseInPlay, StatisticInputs, Strike } from '@pioneer/rules/engine';
 import { wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  contentId,
-  contentPackFromContents,
-  EntrySlug,
-  Level,
-  PackId,
-  RollOption,
-  RuleElementKey,
-  Selector,
-  Size,
-} from '@pioneer/rules/sdk';
+import { contentId, EntrySlug, Level, PackId, RollOption, RuleElementKey, Selector, Size } from '@pioneer/rules/sdk';
 
 import { howlOfTheWildPack, playerCorePack } from '../json-packs';
 import { core } from './core-rules';

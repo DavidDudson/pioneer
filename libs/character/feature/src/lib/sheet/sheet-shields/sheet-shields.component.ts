@@ -19,8 +19,9 @@ import {
   Stack,
   Text,
 } from '@pioneer/frontier';
+import type { ShardDamage } from '@pioneer/rules/elements';
 import { HitPoints } from '@pioneer/rules/sdk';
-import type { ContentKind, ShardDamage } from '@pioneer/rules/sdk';
+import type { ContentKind } from '@pioneer/rules/sdk';
 
 import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';

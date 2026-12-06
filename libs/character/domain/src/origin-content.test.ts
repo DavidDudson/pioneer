@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, ContentKind, ContentRegistry, Selector } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind, Selector } from '@pioneer/rules/sdk';
 
 import { originContent } from './origin-content';
 

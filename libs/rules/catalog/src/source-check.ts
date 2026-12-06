@@ -1,5 +1,6 @@
+import type { ContentPack } from '@pioneer/rules/elements';
 import { contentKey, RulesMessage, SourceKind } from '@pioneer/rules/sdk';
-import type { ContentKey, ContentPack, EntrySlug, PackId, SourceRef } from '@pioneer/rules/sdk';
+import type { ContentKey, EntrySlug, PackId, SourceRef } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 

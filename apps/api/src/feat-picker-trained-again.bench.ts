@@ -8,11 +8,11 @@ import {
   slotPrerequisiteStatus,
 } from '@pioneer/character/domain';
 import { contentCatalog } from '@pioneer/rules/catalog';
+import { ContentRegistry } from '@pioneer/rules/elements';
 import {
   ChoiceValue,
   ContentId,
   ContentKind,
-  ContentRegistry,
   facetsFor,
   filterEntries,
   prerequisitesMetFacet,

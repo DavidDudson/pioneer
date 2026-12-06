@@ -1,15 +1,8 @@
 import { preparedReads, preparedSlots, signatureSlots } from '@pioneer/character/domain';
 import type { CharacterDocument, SlotContent } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
-import {
-  ContentId,
-  contentId,
-  ContentKind,
-  contentPackFromContents,
-  ContentRegistry,
-  EntrySlug,
-  PackId,
-} from '@pioneer/rules/sdk';
+import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/elements';
+import { ContentId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';

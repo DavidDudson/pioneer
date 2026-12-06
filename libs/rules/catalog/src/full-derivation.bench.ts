@@ -1,11 +1,12 @@
 import { expect } from 'bun:test';
 
+import { ContentPack } from '@pioneer/rules/elements';
 import { deriveStatistics, LineStatusKind } from '@pioneer/rules/engine';
 import type { RuleInPlay, StatisticContent, StatisticResult } from '@pioneer/rules/engine';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { GrantInputs, GrantResolution } from '@pioneer/rules/grants';
 import { FIGHTER_CONTENT, inputsOf, LEVEL_20_PICKS, picked, picksOf } from '@pioneer/rules/grants/testing';
-import { Attribute, ContentLicense, ContentPack, Selector, StatisticKind } from '@pioneer/rules/sdk';
+import { Attribute, ContentLicense, Selector, StatisticKind } from '@pioneer/rules/sdk';
 import { benchmark } from '@pioneer/shared/bench';
 
 import { contentOf, core, coreRules, withoutLevel } from './testing/core-rules';

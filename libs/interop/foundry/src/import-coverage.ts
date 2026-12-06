@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentKey, ContentKind, slugKind, SourceKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, CreatureRole } from '@pioneer/rules/sdk';
+import type { CreatureRole } from '@pioneer/rules/sdk';
 
 import { BacklogGapType, BacklogItemType } from './import-backlog';
 import type { BacklogEntryItem, BacklogGap, BacklogItem } from './import-backlog';

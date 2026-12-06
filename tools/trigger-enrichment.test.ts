@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { triggerMatches } from '@pioneer/rules/catalog';
-import { ContentEntryFile, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import type { JsonObject, JsonValue } from './entry-json.ts';
 import { enrichTriggerFile } from './trigger-enrichment.ts';

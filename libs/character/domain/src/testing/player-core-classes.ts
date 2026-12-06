@@ -1,4 +1,5 @@
-import { ContentId, contentId, ContentKind, ContentLicense, ContentPack, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentPack } from '@pioneer/rules/elements';
+import { ContentId, contentId, ContentKind, ContentLicense, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import entries from './player-core-classes.json';
 

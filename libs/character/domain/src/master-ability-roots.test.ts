@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import type { GrantResolution } from '@pioneer/rules/grants';
-import { CompanionKind, ContentRegistry, Level, OriginHopKind, RollOption } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CompanionKind, Level, OriginHopKind, RollOption } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { familiarAbilityContent } from './familiar-ability-content';

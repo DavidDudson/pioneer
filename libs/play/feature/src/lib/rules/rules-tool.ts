@@ -1,6 +1,7 @@
 import { bookRegistry, sourceIssues } from '@pioneer/rules/catalog';
+import { ContentEntry } from '@pioneer/rules/elements';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { ContentEntry, RichText } from '@pioneer/rules/sdk';
+import { RichText } from '@pioneer/rules/sdk';
 import type { SourceRef } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

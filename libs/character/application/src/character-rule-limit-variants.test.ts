@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { CharacterName, CORE_RULE_LIMITS, RuleLimitSettingValue, RuleLimitSource } from '@pioneer/character/domain';
 import type { Character, CharacterRuleLimitSettings, RuleLimitField } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { contentId, EntrySlug, PackId, VariantLimitValue, VariantRuleId } from '@pioneer/rules/sdk';
 import type { ContentPackId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterRuleLimitService } from './character-rule-limit-service';

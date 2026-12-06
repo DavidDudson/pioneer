@@ -1,6 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
 import { mergeBelow, nameMatches } from './global-search-results';

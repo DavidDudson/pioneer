@@ -13,7 +13,8 @@ import {
 } from '@pioneer/character/domain';
 import type { CharacterLevel, Generated, RunedContent, SlotContent } from '@pioneer/character/domain';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { AncestryId, ChoiceValue, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { AncestryId, ChoiceValue, ContentKind } from '@pioneer/rules/sdk';
 import { derivedId, fixedClock, FixtureNamespace, UserId } from '@pioneer/shared/kernel';
 
 /** Time to generate a character at every level. */

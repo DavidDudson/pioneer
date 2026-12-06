@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { SlotCount } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
 import {
   ActivationName,
@@ -9,7 +10,6 @@ import {
   HitPoints,
   MagicTradition,
   RuleSlug,
-  SlotCount,
   Slug,
   SpellPreparation,
   SpellRank,

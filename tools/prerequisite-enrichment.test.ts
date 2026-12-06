@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { prerequisiteMatches } from '@pioneer/rules/catalog';
-import { ContentEntryFile, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import type { EntryJson, JsonObject, JsonValue } from './entry-json.ts';
 import { enrichPrerequisiteFile } from './prerequisite-enrichment.ts';

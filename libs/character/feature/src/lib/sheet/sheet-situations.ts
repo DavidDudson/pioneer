@@ -1,8 +1,9 @@
 import { rollSetups } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { RuleId, StatisticValue } from '@pioneer/rules/engine';
 import { StatisticKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Selector } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 import type { NamedStatistic, StatisticSituations } from '@pioneer/rules/ui';
 
 import { sheetSources } from './sheet-sources';

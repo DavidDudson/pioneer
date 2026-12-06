@@ -17,8 +17,8 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, PlayCommand } from '@pioneer/character/domain';
 import { hitPointsContent, HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { DegreeOfSuccess, HitPoints, Slug, SpellRank } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import {
   FIRST_VERSION,
   fixedClock,

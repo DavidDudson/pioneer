@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { RandomSeed, seededRandom } from '@pioneer/rules/dice/testing';
+import { FastHealingType } from '@pioneer/rules/elements';
 import type { RecoveryInPlay } from '@pioneer/rules/engine';
 import {
   BadgeReevaluation,
@@ -8,7 +9,6 @@ import {
   DamageFormula,
   EffectBadgeType,
   EffectExpiry,
-  FastHealingType,
   HitPoints,
 } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';

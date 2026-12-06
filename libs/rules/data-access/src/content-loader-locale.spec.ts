@@ -1,16 +1,8 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  ContentEntry,
-  contentId,
-  ContentKind,
-  ContentText,
-  EntrySlug,
-  packContentsFromFiles,
-  PackId,
-  RichText,
-} from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { ContentEntry, packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { contentId, ContentKind, ContentText, EntrySlug, PackId, RichText } from '@pioneer/rules/sdk';
 import { ContentLocale } from '@pioneer/shared/kernel';
 import { CONTENT_LOCALE, IDLE_SCHEDULER } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';

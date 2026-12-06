@@ -1,7 +1,7 @@
+import type { RuleElement } from '@pioneer/rules/elements';
 import { ruleIdOf } from '@pioneer/rules/engine';
 import type { RuleId, RuleInPlay } from '@pioneer/rules/engine';
 import { contentId, EntrySlug, Origin, PackId, RuleIndex } from '@pioneer/rules/sdk';
-import type { RuleElement } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 /** Where a typed rule element came from: the rule elements box, or the overrides box. */

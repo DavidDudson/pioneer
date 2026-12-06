@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ConditionEffect, ConditionTrigger, ContentEntryFile, ContentKind, slugName } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { ConditionEffect, ConditionTrigger, ContentKind, slugName } from '@pioneer/rules/sdk';
 import type { ConditionEnding, ContentId } from '@pioneer/rules/sdk';
 
 import { conditions } from './testing/condition-entries';

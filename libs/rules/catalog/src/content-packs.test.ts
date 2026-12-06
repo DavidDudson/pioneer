@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, ContentRegistry, spellEffectId } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import { ContentEntryFile, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentKind, spellEffectId } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';
 

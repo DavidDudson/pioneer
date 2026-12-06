@@ -1,6 +1,7 @@
 import { characterFocus, characterGrants, characterInnate, characterSpellcasting } from '@pioneer/character/domain';
 import type { Character, SlotContent, SpellOption } from '@pioneer/character/domain';
-import type { ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { SpellRank } from '@pioneer/rules/sdk';
 import { SpellListMessage } from '@pioneer/rules/ui';
 import type { FocusLine, FocusSpellLine, InnateLine, SpellDetailLine, Translate } from '@pioneer/rules/ui';
 

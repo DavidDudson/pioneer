@@ -2,8 +2,9 @@ import { computed, signal, untracked } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character, CharacterSlot, PickedPreparation } from '@pioneer/character/domain';
 import type { InlineEdit } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ChoiceValue, ContentId, ContentKind, facetsFor, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentRegistry, MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
+import type { MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
 import type { SpellDetailLine, SpellPickerRow, Translate, UsableLine } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

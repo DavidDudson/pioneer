@@ -1,6 +1,7 @@
 import { initiativeRoll, PERCEPTION, suggestedInitiative } from '@pioneer/character/domain';
 import type { Character, ExplorationActivity } from '@pioneer/character/domain';
-import type { ContentRegistry, Selector } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { Selector } from '@pioneer/rules/sdk';
 import type { NamedStatistic } from '@pioneer/rules/ui';
 
 import { sheetRollSetup } from './sheet-roll-setup';

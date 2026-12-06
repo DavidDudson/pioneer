@@ -13,8 +13,9 @@ import {
   SpendKind,
 } from '@pioneer/character/domain';
 import type { Character, PlayCommand, PlayState } from '@pioneer/character/domain';
+import type { ContentRegistry, ShardDamage } from '@pioneer/rules/elements';
 import { effectiveLicense, EntrySlug, HitPoints, isLegacyLicense } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, ShardDamage } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { sheetSlotContent } from './sheet-slot-content';

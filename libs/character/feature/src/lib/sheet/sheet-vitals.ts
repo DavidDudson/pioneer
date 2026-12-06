@@ -1,7 +1,8 @@
 import { PERCEPTION } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { Proficiency, Selector, StatisticKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { VitalBasisKind } from '@pioneer/rules/ui';
 import type { NamedStatistic, Vital, VitalBasis } from '@pioneer/rules/ui';
 

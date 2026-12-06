@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import type { EnvironmentProviders, Provider } from '@angular/core';
 import { prebuildContentTesting, provideContentTesting, TestContentDelivery } from '@pioneer/rules/data-access/testing';
-import type { PackContentsLoader } from '@pioneer/rules/sdk';
+import type { PackContentsLoader } from '@pioneer/rules/elements';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 
 import { TEST_PACKS } from './test-packs';

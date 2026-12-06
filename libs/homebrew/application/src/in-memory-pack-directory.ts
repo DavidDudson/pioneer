@@ -1,4 +1,4 @@
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 import type { ContentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 
 import type { InMemoryHomebrewPackRepository } from './in-memory-homebrew-pack-repository';

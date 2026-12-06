@@ -1,16 +1,9 @@
 import { applicationConfig } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
+import { RollKept, SubstitutedRoll } from '@pioneer/rules/elements';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type { RollEffects, RollEffectStatus, StatisticValue } from '@pioneer/rules/engine';
-import {
-  DegreeChange,
-  ModifierType,
-  Predicate,
-  RollKept,
-  RuleSlug,
-  StatisticKind,
-  SubstitutedRoll,
-} from '@pioneer/rules/sdk';
+import { DegreeChange, ModifierType, Predicate, RuleSlug, StatisticKind } from '@pioneer/rules/sdk';
 
 import {
   ENTRY_NAMES,

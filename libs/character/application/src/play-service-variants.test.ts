@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { CharacterName, PlayCommandField, untypedDamage } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { hitPointsContent, HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
-import { ContentLicense, ContentPack, ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
-import type { VariantRuleEntry } from '@pioneer/rules/sdk';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { VariantRuleEntry } from '@pioneer/rules/elements';
+import { ContentLicense, HitPoints } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import type { CharacterContentSource } from './character-content';

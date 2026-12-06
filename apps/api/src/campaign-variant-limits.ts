@@ -2,8 +2,9 @@ import { CampaignVariantLimits } from '@pioneer/campaign/application';
 import { RuleLimitValue } from '@pioneer/campaign/domain';
 import type { CampaignId, RuleLimitOverrides } from '@pioneer/campaign/domain';
 import { campaignPacks, DrizzleCampaignVariantRepository } from '@pioneer/campaign/infrastructure';
-import { variantLimitsInForce, VariantRuleId } from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
+import { variantLimitsInForce } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { VariantRuleId } from '@pioneer/rules/sdk';
 import { eq } from 'drizzle-orm';
 
 import type { Database } from './database';

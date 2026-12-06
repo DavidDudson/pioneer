@@ -1,19 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { ContentEntry, ContentFacetQuery, ContentListQuery, packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
 import {
   AncestryId,
-  ContentEntry,
-  ContentFacetQuery,
   contentId,
   ContentKind,
-  ContentListQuery,
   ContentSearchQuery,
   ContentText,
   EntrySlug,
-  packContentsFromFiles,
   PackId,
   SearchText,
 } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';

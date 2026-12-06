@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ConditionValue, ContentEntry } from '@pioneer/rules/sdk';
+import type { ConditionValue } from '@pioneer/rules/sdk';
 
 import { conditionEndings } from './condition-endings';
 import type { EndingSourceOf } from './condition-endings';

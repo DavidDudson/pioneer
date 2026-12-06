@@ -1,3 +1,4 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import {
   AreaValue,
   castActions,
@@ -13,7 +14,6 @@ import {
 import type {
   CastActions,
   ChoiceValue,
-  ContentRegistry,
   ContentText,
   DefenseValue,
   DurationValue,

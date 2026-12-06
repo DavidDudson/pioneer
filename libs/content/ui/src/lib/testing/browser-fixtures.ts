@@ -1,8 +1,8 @@
 import { signal } from '@angular/core';
 import { FilterKind, FilterOperator } from '@pioneer/frontier';
 import type { AsyncQuery, FilterField } from '@pioneer/frontier';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { ContentKind, ContentLicense, ContentText, RichText, slugName, SourceRef, Trait } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { EntryPreview } from '@pioneer/rules/ui';
 
 import type { BrowseReplacement, BrowseRow } from '../browse-row';

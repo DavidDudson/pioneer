@@ -24,9 +24,9 @@ import {
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionStatus } from '@pioneer/rules/engine';
 import { FrequencyPeriod, FundamentalRune, RuneType, Slug } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { ActionResourceKind } from '@pioneer/rules/ui';
 import type { ActionLine } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';

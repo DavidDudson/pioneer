@@ -1,7 +1,8 @@
 import { characterLiftedRestrictions, environmentContent, restrictionsInPlay } from '@pioneer/character/domain';
 import type { ActiveEnvironments, Character, RestrictionInPlay } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { sheetEntryNames } from './sheet-entry-names';
 import { sheetSources } from './sheet-sources';

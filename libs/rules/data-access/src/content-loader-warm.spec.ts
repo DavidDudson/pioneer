@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { AncestryId, contentId, ContentKind, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { AncestryId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { ContentLoader } from './content-loader';

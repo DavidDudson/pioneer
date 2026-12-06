@@ -2,8 +2,9 @@ import { computed } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { availableToYou, slotPrerequisiteStatus } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, facetsFor, prerequisitesMetFacet } from '@pioneer/rules/sdk';
-import type { ContentRegistry, FacetDefinition, FilterState, SlotKey } from '@pioneer/rules/sdk';
+import type { FacetDefinition, FilterState, SlotKey } from '@pioneer/rules/sdk';
 
 import type { SheetFeatOption } from './sheet-feats';
 import { sheetSlotContent } from './sheet-slot-content';

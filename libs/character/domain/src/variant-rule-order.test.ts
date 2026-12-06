@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import type { VariantRuleEntry } from '@pioneer/rules/sdk';
-import { ContentLicense, ContentPack, ContentRegistry, OriginHopKind } from '@pioneer/rules/sdk';
+import type { VariantRuleEntry } from '@pioneer/rules/elements';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import { ContentLicense, OriginHopKind } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { equippedRulesWithVariants } from './character-statistics';

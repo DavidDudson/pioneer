@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, KIND_DATA } from '@pioneer/rules/sdk';
+import { KIND_DATA } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 import { KindDataGapReason } from './kind-data-gaps';
 import { dataIn } from './testing/build-helpers';

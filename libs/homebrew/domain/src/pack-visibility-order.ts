@@ -1,4 +1,4 @@
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 
 /** From the fewest people who can read a pack to the most. */
 const NARROWEST_FIRST: ReadonlyArray<PackVisibility> = [

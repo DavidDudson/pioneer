@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, Proficiency, StatisticId } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { Proficiency, StatisticId } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { array, assert, constantFrom, integer, option, property } from 'fast-check';
 

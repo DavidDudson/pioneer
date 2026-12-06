@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticInputs } from '@pioneer/rules/engine';
-import { ContentLicense, ContentPack, ContentRegistry, RollOption, Selector } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentLicense, RollOption, Selector } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { rollSetup } from './character-statistics';
 import type { StatisticSources } from './character-statistics';

@@ -1,15 +1,9 @@
+import { SLOT_COUNT_MAX, SlotCount, SlotRank } from '@pioneer/rules/elements';
+import type { GrantedSpell, SpellSlotsElement } from '@pioneer/rules/elements';
 import { Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  RuleElementKey,
-  SLOT_COUNT_MAX,
-  SlotCount,
-  SlotRank,
-  SPELL_RANK_MAX,
-  SpellPreparation,
-  SpellRank,
-} from '@pioneer/rules/sdk';
-import type { ContentId, GrantedSpell, Origin, RuleSlug, Slug, SpellSlotsElement } from '@pioneer/rules/sdk';
+import { RuleElementKey, SPELL_RANK_MAX, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, Origin, RuleSlug, Slug } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
 import { truthOf } from './rule-value';

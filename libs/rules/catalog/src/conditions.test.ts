@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentEntryFile } from '@pioneer/rules/elements';
 import { deriveStatistics, factsUnderForm } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { flatModifier, inPlay } from '@pioneer/rules/engine/testing';
-import { ContentEntryFile, ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
 
 import { core, fighter, noFacts, totals } from './testing/core-rules';
 

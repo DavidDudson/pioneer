@@ -1,7 +1,8 @@
+import { MartialKind } from '@pioneer/rules/elements';
 import type { GrantEntry } from '@pioneer/rules/grants';
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, MartialKind, RollOption, RuleElementKey, Selector } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RollOption, RuleElementKey, Selector } from '@pioneer/rules/sdk';
 import type { ChoiceValue, Predicate, Trait } from '@pioneer/rules/sdk';
 
 import { FAVOURED, TRAINS_WEAPON, UNTHEMED } from './generation-theme';

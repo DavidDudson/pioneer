@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentKind, SourceKind } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { ContentKind, SourceKind } from '@pioneer/rules/sdk';
 
 import { importCoverage } from './import-coverage';
 import { packOutput } from './pack-output';

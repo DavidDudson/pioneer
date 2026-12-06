@@ -11,9 +11,11 @@ import {
 } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { ContentKind, contentPackId, ContentRegistry, PackId } from '@pioneer/rules/sdk';
-import type { ContentId, ContentPackId, ContentSource, VariantRuleId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
+import { ContentKind, contentPackId, PackId } from '@pioneer/rules/sdk';
+import type { ContentId, ContentPackId, VariantRuleId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test';
 
 import { CharacterId, PartyCharacterLevel, PartyCharacterName, PartyCharacterOrigin } from '@pioneer/campaign/domain';
 import { CharacterVitals } from '@pioneer/character/application';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';

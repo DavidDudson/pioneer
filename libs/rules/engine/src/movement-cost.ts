@@ -1,6 +1,7 @@
+import { FormMovement } from '@pioneer/rules/elements';
 import type { FormulaValue } from '@pioneer/rules/formula';
 import { Truth } from '@pioneer/rules/predicate';
-import { FormMovement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/sdk';
 import type { Feet } from '@pioneer/rules/sdk';
 
 import { movementOf } from './battle-form';

@@ -20,7 +20,8 @@ import {
   Stack,
 } from '@pioneer/frontier';
 import { TableViewKey } from '@pioneer/frontier/data';
-import type { ContentEntry, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentKind } from '@pioneer/rules/sdk';
 import { ENTRY_PREVIEWS, RICH_TEXT_LINKS } from '@pioneer/rules/ui';
 import type { EntryPreview, EntryPreviews, RichTextLinks } from '@pioneer/rules/ui';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';

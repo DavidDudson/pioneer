@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { KIND_DATA, RuleElement } from '@pioneer/rules/sdk';
+import { KIND_DATA, RuleElement } from '@pioneer/rules/elements';
 import { anything, assert, constantFrom, dictionary, property, string } from 'fast-check';
 
 import { translate } from './testing/import-fixtures';

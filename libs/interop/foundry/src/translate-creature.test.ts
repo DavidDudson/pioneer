@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentKind, CreatureRole, KIND_DATA } from '@pioneer/rules/sdk';
+import { ContentEntry, KIND_DATA } from '@pioneer/rules/elements';
+import { ContentKind, CreatureRole } from '@pioneer/rules/sdk';
 
 import { kindDataReport } from './dry-run-report';
 import { AAPOPH_GRANITESCALE } from './testing/aapoph-granitescale-fixture';

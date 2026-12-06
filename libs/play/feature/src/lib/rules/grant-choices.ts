@@ -1,8 +1,9 @@
+import type { ChoiceSetElement, RuleElement } from '@pioneer/rules/elements';
 import { slotKeyOf } from '@pioneer/rules/grants';
 import type { AnsweredSlot, ChoicePicks, ChoiceSlot, OfferedOption } from '@pioneer/rules/grants';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
 import { ContentId, RuleElementKey, RuleIndex, Slug } from '@pioneer/rules/sdk';
-import type { ChoiceSetElement, ChoiceValue, RuleElement, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 
 /** A pick as typed: the entry's slug and the `ChoiceSet`'s rule index, then the picked value: `fighter:4 = double-slice`. */
 const PICK_LINE = /^(?<entry>[^:\s]+):(?<rule>\d+)\s*=\s*(?<value>\S+)$/u;

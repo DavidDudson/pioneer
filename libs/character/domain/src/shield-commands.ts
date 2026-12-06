@@ -1,6 +1,6 @@
 import { DamageApplication, DamageTotal } from '@pioneer/rules/dice';
+import type { HardnessBonus } from '@pioneer/rules/elements';
 import { Hardness, HitPoints } from '@pioneer/rules/sdk';
-import type { HardnessBonus } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

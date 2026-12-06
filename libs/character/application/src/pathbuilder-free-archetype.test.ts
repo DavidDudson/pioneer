@@ -5,6 +5,7 @@ import type { JsonObject } from '@pioneer/character/domain/testing';
 import { ImportKind, RuleBreakingCount, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import {
   Attribute,
   ChoiceValue,
@@ -14,7 +15,6 @@ import {
   VariantRuleId,
   VariantStructure,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { InMemoryCharacterRepository } from './in-memory-character-repository';

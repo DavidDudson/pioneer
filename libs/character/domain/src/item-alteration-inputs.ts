@@ -1,10 +1,10 @@
+import { NumericItemProperty } from '@pioneer/rules/elements';
 import { adjustStrike, alterItem } from '@pioneer/rules/engine';
 import type { AlteredItem, ItemNumbers, ModifierInputs } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
 import {
   ContentKind,
   Feet,
-  NumericItemProperty,
   RollOptionTail,
   RUNE_GRADE_MAX,
   RuneGrade,

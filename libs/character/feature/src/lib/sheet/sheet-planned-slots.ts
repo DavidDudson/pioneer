@@ -1,5 +1,5 @@
 import type { Character } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ATTRIBUTE_MESSAGES } from '@pioneer/rules/ui';
 
 import { sheetPlannedBoosts } from './sheet-attributes';

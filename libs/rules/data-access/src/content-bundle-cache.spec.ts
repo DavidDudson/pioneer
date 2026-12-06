@@ -1,7 +1,8 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { bundlePath, contentId, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { BundleFile, ContentManifest, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { bundlePath, packContentsFromFiles } from '@pioneer/rules/elements';
+import type { BundleFile, ContentManifest, PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { ContentLocale, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import { CONTENT_LOCALE } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';

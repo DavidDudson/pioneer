@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { ActionOriginKind, ActionStatus } from '@pioneer/rules/engine';
 import type { AvailableAction } from '@pioneer/rules/engine';
-import { ContentId, ContentKind, ContentRegistry, NamespaceKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { ContentId, ContentKind, NamespaceKind } from '@pioneer/rules/sdk';
+import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { characterActions } from './available-actions';
 import type { CharacterDocument } from './character-document';

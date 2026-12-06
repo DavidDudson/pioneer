@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId } from '@pioneer/rules/sdk';
 import type { KitData } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { newId } from '@pioneer/shared/kernel';
 
 import { EMPTY_INVENTORY, INVENTORY_ITEMS_MAX, InventoryItemId, ItemQuantity } from './inventory';

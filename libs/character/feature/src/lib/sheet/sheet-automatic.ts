@@ -1,6 +1,7 @@
 import { AutomaticKind, automaticTimeline } from '@pioneer/character/domain';
 import type { AutomaticChange, Character, SlotContent } from '@pioneer/character/domain';
-import { Proficiency, SlotRank } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/elements';
+import { Proficiency } from '@pioneer/rules/sdk';
 import type { Level } from '@pioneer/rules/sdk';
 import type { AutomaticLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';

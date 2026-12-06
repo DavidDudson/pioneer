@@ -26,8 +26,8 @@ import {
   RuneFixture,
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { FundamentalRune } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { FIRST_VERSION, fixedClock } from '@pioneer/shared/kernel';
 import { auditLog } from '@pioneer/shared/server';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';

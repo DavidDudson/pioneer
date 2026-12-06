@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay, SpellSlots } from '@pioneer/rules/engine';
-import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentKind } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants, classContent, subclassSlot } from './class-build';

@@ -1,4 +1,4 @@
-import type { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import type { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 
 import { GILLED, UNDERWATER } from './condition-fixture-ids';
 

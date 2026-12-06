@@ -1,3 +1,4 @@
+import { NumericItemProperty } from '@pioneer/rules/elements';
 import { martialSelectorsOf, NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { AlteredItem, ArmorInputs, ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
 import {
@@ -6,7 +7,6 @@ import {
   ContentKind,
   ItemCount,
   Modifier,
-  NumericItemProperty,
   RollOptionTail,
   Trait,
 } from '@pioneer/rules/sdk';

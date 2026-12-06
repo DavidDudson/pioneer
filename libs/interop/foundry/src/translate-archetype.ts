@@ -1,5 +1,6 @@
+import type { KIND_DATA } from '@pioneer/rules/elements';
 import { ContentId, contentId, ContentKind, ContentText, EntrySlug, ExternalId, Trait } from '@pioneer/rules/sdk';
-import type { KIND_DATA, PackId } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 

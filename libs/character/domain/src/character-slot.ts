@@ -1,3 +1,4 @@
+import { SlotRank } from '@pioneer/rules/elements';
 import {
   ChoiceValue,
   ContentId,
@@ -6,7 +7,6 @@ import {
   Level,
   RuleSlug,
   SlotKey,
-  SlotRank,
   Slug,
   SpellRank,
   Take,

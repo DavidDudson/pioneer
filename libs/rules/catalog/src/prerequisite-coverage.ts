@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentKey, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentKey } from '@pioneer/rules/sdk';
+import type { ContentKey } from '@pioneer/rules/sdk';
 
 /** How many feats' prerequisites a builder can check. */
 export interface PrerequisiteCoverage {

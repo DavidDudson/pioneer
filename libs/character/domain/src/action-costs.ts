@@ -1,5 +1,6 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ACTION_COUNT, CastActions, ContentKind } from '@pioneer/rules/sdk';
-import type { ActionCost, ActionData, ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ActionCost, ActionData, ContentId } from '@pioneer/rules/sdk';
 
 import type { SpellOption } from './spell-content';
 import { SpendCount } from './spend-log';

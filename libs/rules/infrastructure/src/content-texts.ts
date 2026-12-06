@@ -1,5 +1,6 @@
+import type { EntryTexts, LocaleTexts } from '@pioneer/rules/elements';
 import { ContentText, EntryTextField } from '@pioneer/rules/sdk';
-import type { ContentId, EntryTexts, LocaleTexts, RichText } from '@pioneer/rules/sdk';
+import type { ContentId, RichText } from '@pioneer/rules/sdk';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 import { and, count, eq, max, sql } from 'drizzle-orm';

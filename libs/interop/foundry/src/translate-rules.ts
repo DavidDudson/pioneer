@@ -1,4 +1,6 @@
-import { RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+/* oxlint-disable eslint/max-lines -- where every Foundry rule element is shaped, one translator module for each kind */
+import { RuleElement } from '@pioneer/rules/elements';
+import { RuleElementKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type * as z from 'zod';
 
@@ -38,8 +40,8 @@ import {
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
 import { withMartialProficiency } from './translate-martial-proficiency';
-import { withDiceFormula, withModifierFields } from './translate-modifiers';
 // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
+import { withDiceFormula, withModifierFields } from './translate-modifiers';
 import { withNoteText } from './translate-notes';
 import {
   ambiguousOwned,

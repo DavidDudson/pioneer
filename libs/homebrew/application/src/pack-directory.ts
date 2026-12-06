@@ -1,5 +1,6 @@
 import type { HomebrewPack, PackSummary } from '@pioneer/homebrew/domain';
-import type { ContentPackId, PackVisibility } from '@pioneer/rules/sdk';
+import type { PackVisibility } from '@pioneer/rules/elements';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import type { UserId } from '@pioneer/shared/kernel';
 
 /** What the access policy needs of any pack, official or homebrew. */

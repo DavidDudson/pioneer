@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentKey, SourceKind } from '@pioneer/rules/sdk';
-import type { BookId, ContentEntry, SourceRef } from '@pioneer/rules/sdk';
+import type { BookId, SourceRef } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
 /**

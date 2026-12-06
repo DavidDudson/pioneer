@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentId, contentId, ContentKey, ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { ContentId, contentId, ContentKey, ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { JsonObject, JsonValue } from '@pioneer/rules/sdk/testing';
 
 import { triggerCoverage } from './trigger-coverage';

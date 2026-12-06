@@ -13,7 +13,8 @@ import {
   runeFixtureContent,
   runeFixtureId,
 } from '@pioneer/character/domain/testing';
-import { ContentId, ContentText, FundamentalRune, RuleElement, RuneType } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { ContentId, ContentText, FundamentalRune, RuneType } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {

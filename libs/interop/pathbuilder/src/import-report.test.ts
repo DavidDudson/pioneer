@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, ContentText, ExternalId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentText, ExternalId } from '@pioneer/rules/sdk';
 import { Uuid } from '@pioneer/shared/kernel';
 
 import { entryLookup, registryLookup } from './content-lookup';

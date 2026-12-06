@@ -1,12 +1,7 @@
-import { CONTENT_FILTER_PROPERTIES, ContentSort, EntryTextField, SearchTotal } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentFacetQuery,
-  ContentListPage,
-  ContentListQuery,
-  ContentPackId,
-  ContentText,
-} from '@pioneer/rules/sdk';
+import { CONTENT_FILTER_PROPERTIES, ContentSort } from '@pioneer/rules/elements';
+import type { ContentEntry, ContentFacetQuery, ContentListPage, ContentListQuery } from '@pioneer/rules/elements';
+import { EntryTextField, SearchTotal } from '@pioneer/rules/sdk';
+import type { ContentPackId, ContentText } from '@pioneer/rules/sdk';
 import { SortDirection, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 import { applyFacetFilters, facetValueCounts } from '@pioneer/shared/server';

@@ -1,14 +1,8 @@
+import type { ChoiceOption, ChoiceQuery, ChoiceSetElement, OwnedQuery } from '@pioneer/rules/elements';
 import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
 import { contentIdOf, RollOptionNamespace } from '@pioneer/rules/sdk';
-import type {
-  ChoiceOption,
-  ChoiceQuery,
-  ChoiceSetElement,
-  ChoiceValue,
-  ContentText,
-  OwnedQuery,
-} from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentText } from '@pioneer/rules/sdk';
 
 import { candidateOptions } from './candidate-options';
 import type { ChoiceContext } from './choices';

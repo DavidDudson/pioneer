@@ -1,7 +1,7 @@
 import type { Character, TurnState } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionOriginKind, ActionStatus } from '@pioneer/rules/engine';
 import { ActionCost, ActionMode } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { ActionCategory } from '@pioneer/rules/ui';
 import type { ActionLine } from '@pioneer/rules/ui';
 

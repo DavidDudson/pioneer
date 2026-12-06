@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { contentHash } from './content-hash';

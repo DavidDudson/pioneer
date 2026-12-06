@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentPackFromContents } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/elements';
 
 import { darkArchiveRemasteredPack, divineMysteriesPack } from './json-packs';
 import type { PackLoader } from './pack-loader';

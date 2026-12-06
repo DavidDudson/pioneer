@@ -3,10 +3,12 @@ import type { Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { itemContent, maxHitPoints, resourceMaxima, withPlay } from '@pioneer/character/domain';
 import type { Character, ResourceMaxima } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import { FocusPoints } from '@pioneer/rules/elements';
 import { gearSize } from '@pioneer/rules/engine';
 import type { RuleId, StatisticValue, VitalsInPlay } from '@pioneer/rules/engine';
-import type { Attribute, ContentRegistry, HitPoints, Selector, Size } from '@pioneer/rules/sdk';
-import { FocusPoints, SpellPreparation } from '@pioneer/rules/sdk';
+import type { Attribute, HitPoints, Selector, Size } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/sdk';
 import type { EntryPreviews, Investment, NamedStatistic, OriginNames, Vital } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../data/character-store';
@@ -26,9 +28,9 @@ import type { IdentityParams } from './sheet-identity';
 import { samePlayed } from './sheet-played';
 import type { PlayedInputs } from './sheet-played';
 import { SPELL_CONTENT_KINDS } from './sheet-prepared-spells';
+// oxlint-disable-next-line import/max-dependencies -- the state every region of the sheet reads: the character, its forms and what the engine derives
 import { claimSituation, NO_CLAIMS } from './sheet-situations';
 import type { SituationClaims } from './sheet-situations';
-// oxlint-disable-next-line import/max-dependencies -- the state every region of the sheet reads: the character, its forms and what the engine derives
 import { namedStatistics, sheetAttributeChecks, sheetDerivation, sheetVitalsInPlay } from './sheet-statistics';
 import { sheetArmorClass, sheetVitals } from './sheet-vitals';
 

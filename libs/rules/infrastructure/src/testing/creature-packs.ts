@@ -1,5 +1,6 @@
-import { contentId, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 /** A pack holding one creature, level -1 as the weakest ones are, named `name`. */
 export function creaturePack(pack: string, name: string): PackContents {

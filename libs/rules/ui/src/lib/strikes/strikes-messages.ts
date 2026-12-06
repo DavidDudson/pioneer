@@ -1,4 +1,5 @@
-import { CriticalDurationType, CriticalTrigger, DamageDiceCategory, DegreeOfSuccess } from '@pioneer/rules/sdk';
+import { CriticalDurationType, CriticalTrigger, DamageDiceCategory } from '@pioneer/rules/elements';
+import { DegreeOfSuccess } from '@pioneer/rules/sdk';
 
 /** Message keys the Strikes list renders with, spelled out so the key check sees them. */
 export const StrikesMessage = {

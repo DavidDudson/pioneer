@@ -1,4 +1,5 @@
-import { contentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
+import { contentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import { derivedId, fixedClock, FixtureNamespace, UserId } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';
 

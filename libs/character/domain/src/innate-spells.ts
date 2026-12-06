@@ -1,5 +1,6 @@
+import { SlotRank } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/sdk';
 import type { SpellRank } from '@pioneer/rules/sdk';
 
 import type { CharacterLevel } from './character-fields';

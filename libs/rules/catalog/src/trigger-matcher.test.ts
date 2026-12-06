@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentEntry } from '@pioneer/rules/elements';
 import {
-  ContentEntry,
   ContentId,
   contentId,
   ContentKey,

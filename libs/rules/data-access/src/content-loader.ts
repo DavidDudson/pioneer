@@ -1,13 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import {
   bundlePath,
-  ContentKind,
   contentPackFromKindEntries,
   ContentRegistry,
   descriptionFromBundle,
   descriptionShard,
   entriesFromBundles,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
 import type {
   BundleBody,
   BundleFile,
@@ -17,15 +16,13 @@ import type {
   ContentListQuery,
   ContentManifest,
   ContentPack,
-  ContentPackId,
-  ContentSearchQuery,
-  ContentSearchResult,
   FetchedKind,
   KindBundles,
   LocalisedDescription,
   PackBundles,
-  PackId,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
+import type { ContentPackId, ContentSearchQuery, ContentSearchResult, PackId } from '@pioneer/rules/sdk';
 import type { FacetPage } from '@pioneer/shared/kernel';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
 

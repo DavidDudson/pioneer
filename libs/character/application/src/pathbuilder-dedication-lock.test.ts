@@ -4,8 +4,9 @@ import { DEDICATION_FIXTURES } from '@pioneer/character/domain/testing';
 import { PathbuilderName, registryLookup } from '@pioneer/interop/pathbuilder';
 import type { ImportedFeat } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { ContentRegistry, Level } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { Level } from '@pioneer/rules/sdk';
 
 import { noDedicationLockVariant, readExport } from './pathbuilder-import';
 

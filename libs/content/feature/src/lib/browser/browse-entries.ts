@@ -1,4 +1,4 @@
-import type { ContentEntry, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 
 import { registryEntries } from '../entry/entry-lookup';
 import type { BrowseKind } from './browse-kinds';

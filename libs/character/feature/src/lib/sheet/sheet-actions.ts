@@ -17,10 +17,11 @@ import type {
   SpendCost,
   TurnState,
 } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ActionOriginKind, ActionStatus, alterAction } from '@pioneer/rules/engine';
 import type { AvailableAction } from '@pioneer/rules/engine';
 import { ACTION_COUNT, ActionCost, ContentKind, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import type { ActionLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';

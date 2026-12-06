@@ -1,5 +1,6 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, KitData } from '@pioneer/rules/sdk';
+import type { ContentId, KitData } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

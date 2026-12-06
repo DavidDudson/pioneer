@@ -1,10 +1,9 @@
+import type { ContentEntry, ContentPackFile, PackVisibility } from '@pioneer/rules/elements';
 import type {
-  ContentEntry,
   ContentId,
   ContentKind,
   ContentLevel,
   ContentLicense,
-  ContentPackFile,
   ContentPackId,
   ContentText,
   EntryFacets,
@@ -12,7 +11,6 @@ import type {
   EntryTextField,
   Level,
   PackId,
-  PackVisibility,
   Rarity,
   RichText,
   Trait,

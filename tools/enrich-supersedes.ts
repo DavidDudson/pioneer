@@ -6,7 +6,8 @@
  */
 import path from 'node:path';
 
-import { AonSupersedesFile, ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { AonSupersedesFile } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 
 import { enrichSupersedesText, supersedesLinks } from './supersedes-enrichment.ts';

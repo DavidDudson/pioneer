@@ -5,7 +5,8 @@ import type {
   HomebrewPack,
   UpdateHomebrewEntryBody,
 } from '@pioneer/homebrew/domain';
-import { ContentEntry, contentId, entrySlug, SourceKind } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { contentId, entrySlug, SourceKind } from '@pioneer/rules/sdk';
 import type { ContentKind, ContentPackId, ContentText, EntrySlug, JsonValue, PackId } from '@pioneer/rules/sdk';
 import { ConflictError, fieldIssues, message, NotFoundError, ValidationError } from '@pioneer/shared/kernel';
 import type { Clock, UserId, Uuid } from '@pioneer/shared/kernel';

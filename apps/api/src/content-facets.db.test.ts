@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { officialPacks } from '@pioneer/rules/catalog';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { backfillEntryFacets, contentEntries } from '@pioneer/rules/infrastructure';
 import {
   ContentKind,
@@ -11,14 +12,7 @@ import {
   RangeBound,
   SelectionKind,
 } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  FacetDefinition,
-  FacetSelection,
-  FacetValue,
-  FilterState,
-  RegisteredKind,
-} from '@pioneer/rules/sdk';
+import type { FacetDefinition, FacetSelection, FacetValue, FilterState, RegisteredKind } from '@pioneer/rules/sdk';
 import { FilterKind, FilterOperator, fixedClock } from '@pioneer/shared/kernel';
 import type { FilterCondition } from '@pioneer/shared/kernel';
 import { applyFacetFilters, facetValueCounts } from '@pioneer/shared/server';

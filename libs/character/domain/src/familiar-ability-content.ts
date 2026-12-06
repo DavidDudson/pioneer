@@ -1,7 +1,7 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
 import type {
   ContentId,
-  ContentRegistry,
   ContentText,
   EntrySlug,
   FamiliarAbilityPrerequisite,

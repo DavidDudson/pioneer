@@ -1,18 +1,11 @@
+import { ContentEntry, ContentEntryFile } from '@pioneer/rules/elements';
 /**
  * The removal pass over committed packs (ADR-0031): each condition names, in the `others` endings of its `recovery`,
  * the spells, feats, actions and consumables that ease it; this inverts that list onto the easing entries as
  * `removesConditions`, with what each does to the condition (end it, lower it, counteract it). Entries the pass does
  * not change keep their JSON as is.
  */
-import {
-  ConditionRemoval,
-  ConditionRemovalEffect,
-  ContentEntry,
-  ContentEntryFile,
-  contentKey,
-  ContentKind,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import { ConditionRemoval, ConditionRemovalEffect, contentKey, ContentKind, SpellRank } from '@pioneer/rules/sdk';
 import type { ContentId, ContentKey, EntrySlug } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

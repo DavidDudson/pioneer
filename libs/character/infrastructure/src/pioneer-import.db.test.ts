@@ -4,7 +4,7 @@ import { CharacterService, InMemoryEmbeddedHomebrew, PioneerFileService } from '
 import { CharacterCommand, CharacterName } from '@pioneer/character/domain';
 import { fixtureOwnerId, humanAncestryId } from '@pioneer/character/domain/testing';
 import { PioneerFileJson } from '@pioneer/interop/pioneer';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { auditLog } from '@pioneer/shared/server';

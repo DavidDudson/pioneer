@@ -1,4 +1,4 @@
-import type { FocusPoints } from '@pioneer/rules/sdk';
+import type { FocusPoints } from '@pioneer/rules/elements';
 import { Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { clamp } from '@pioneer/shared/utils';

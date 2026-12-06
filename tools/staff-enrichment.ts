@@ -1,9 +1,10 @@
+import { ContentEntry, ContentEntryFile } from '@pioneer/rules/elements';
 /**
  * The staff pass over committed packs (play-and-campaigns.md, "Staves and charged items"; ADR-0031): each staff whose
  * printed spell list the matcher can read gets its typed `staff` spells. Entries the pass doesn't change keep their
  * JSON as is.
  */
-import { ContentEntry, ContentEntryFile, contentKey, ContentKind } from '@pioneer/rules/sdk';
+import { contentKey, ContentKind } from '@pioneer/rules/sdk';
 import type { ContentKey, StaffSpells } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

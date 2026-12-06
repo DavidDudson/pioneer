@@ -1,7 +1,8 @@
 import { currentHitPoints, DEATH_VALUE_MAX, Dying } from '@pioneer/character/domain';
 import type { Character, PlayState } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { slugName } from '@pioneer/rules/sdk';
-import type { ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
+import type { HitPoints } from '@pioneer/rules/sdk';
 
 import { contentOfCharacter } from './character-content';
 import type { CharacterContentSource } from './character-content';

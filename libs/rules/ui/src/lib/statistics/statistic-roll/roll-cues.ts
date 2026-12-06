@@ -1,7 +1,7 @@
 import { CueFill, CueTone } from '@pioneer/frontier';
+import { RollKept } from '@pioneer/rules/elements';
 import { LineStatusKind, RollEffectStatusKind } from '@pioneer/rules/engine';
 import type { RollEffectStatus, StatisticValue } from '@pioneer/rules/engine';
-import { RollKept } from '@pioneer/rules/sdk';
 
 /** What a roll button shows beyond its modifier. */
 export interface RollCues {

@@ -1,18 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry, FocusPoints } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import {
   ConditionEffect,
   ConditionTrigger,
   ConditionValue,
   ContentId,
   ContentKind,
-  ContentRegistry,
-  FocusPoints,
   HitPoints,
   Slug,
   SpellRank,
 } from '@pioneer/rules/sdk';
-import { automaticEnding, ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { automaticEnding } from '@pioneer/rules/sdk/testing';
 import { assert, boolean, constantFrom, integer, property, record } from 'fast-check';
 
 import { ConditionDurationKind, ConditionInstanceId } from './conditions';

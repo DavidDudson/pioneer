@@ -1,7 +1,8 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, RootSlotDefinition } from '@pioneer/rules/grants';
 import { ContentKind, Level, SlotKey } from '@pioneer/rules/sdk';
-import type { Attribute, ContentEntry, ContentRegistry } from '@pioneer/rules/sdk';
+import type { Attribute } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MIN } from './character-fields';

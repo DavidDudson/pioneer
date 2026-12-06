@@ -1,6 +1,6 @@
+import type { ContentPack } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { Attribute, ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
 import type { LanguageContent } from '../language-content';
 

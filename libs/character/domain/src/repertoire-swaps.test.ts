@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { fixedClock } from '@pioneer/shared/kernel';

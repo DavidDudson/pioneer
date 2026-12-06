@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, InlineEditor, InlineField, Stack } from '@pioneer/frontier';
 import type { InlineEdit } from '@pioneer/frontier';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { DEITY_PICKER_COLUMNS, DEITY_PROPERTIES, DeityView, TablePicker } from '@pioneer/rules/ui';
 import type { DeityLine, DeityPickerRow } from '@pioneer/rules/ui';
 

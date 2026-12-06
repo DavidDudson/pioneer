@@ -1,7 +1,8 @@
 import { characterStatisticInputs, characterStatistics } from '@pioneer/character/domain';
 import type { CharacterDocument, SlotContent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { StatisticResult } from '@pioneer/rules/engine';
-import type { ContentRegistry, Selector } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 
 /**
  * Slots no build can fill yet, by class: Monk's Third Path to Perfection offers

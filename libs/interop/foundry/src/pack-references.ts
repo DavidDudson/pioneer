@@ -1,4 +1,5 @@
-import { ContentEntry, ContentId, InlineKind } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { ContentId, InlineKind } from '@pioneer/rules/sdk';
 import type { ContentText } from '@pioneer/rules/sdk';
 import type * as z from 'zod';
 

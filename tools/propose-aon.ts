@@ -8,8 +8,10 @@ import path from 'node:path';
 
 import { proposeAonMappings } from '@pioneer/rules/catalog';
 import type { AonListing } from '@pioneer/rules/catalog';
-import { AonListingFile, AonPagesFile, BookId, ContentEntryFile, EnrichmentMappingFile } from '@pioneer/rules/sdk';
-import type { AonUrl, ContentEntry, EntrySlug } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { AonListingFile, AonPagesFile, BookId, EnrichmentMappingFile } from '@pioneer/rules/sdk';
+import type { AonUrl, EntrySlug } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 import * as z from 'zod';
 

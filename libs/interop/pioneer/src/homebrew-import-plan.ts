@@ -1,5 +1,6 @@
-import { canonicalJson, ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { canonicalJson } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

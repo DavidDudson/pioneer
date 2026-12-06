@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentKind } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { ARBITER } from './testing/arbiter-fixture';

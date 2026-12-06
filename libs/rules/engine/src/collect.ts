@@ -1,8 +1,9 @@
+import type { ModifierTarget } from '@pioneer/rules/elements';
 import { FormulaValue } from '@pioneer/rules/formula';
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { Domain, StatisticKind } from '@pioneer/rules/sdk';
-import type { ModifierTarget, StatisticDefinition } from '@pioneer/rules/sdk';
+import type { StatisticDefinition } from '@pioneer/rules/sdk';
 
 import { InactiveReason, LineStatusKind, SuppressionReason } from './breakdown';
 import type { BreakdownLine, LineStatus } from './breakdown';

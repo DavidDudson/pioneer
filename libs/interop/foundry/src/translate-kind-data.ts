@@ -1,21 +1,7 @@
-import {
-  ActionData,
-  ConditionData,
-  ContentKind,
-  CreatureData,
-  EffectData,
-  KIND_DATA,
-  RitualData,
-  SpellData,
-} from '@pioneer/rules/sdk';
-import type {
-  DamageTypeData,
-  LanguageData,
-  RuleElement,
-  SenseData,
-  StatisticData,
-  TraitData,
-} from '@pioneer/rules/sdk';
+import { CreatureData, KIND_DATA } from '@pioneer/rules/elements';
+import type { RuleElement } from '@pioneer/rules/elements';
+import { ActionData, ConditionData, ContentKind, EffectData, RitualData, SpellData } from '@pioneer/rules/sdk';
+import type { DamageTypeData, LanguageData, SenseData, StatisticData, TraitData } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 

@@ -1,3 +1,4 @@
+import type { ContentRegistry, RuleElement } from '@pioneer/rules/elements';
 import { ranksInPlay } from '@pioneer/rules/engine';
 import type { ClassInputs } from '@pioneer/rules/engine';
 import type { ChoiceSlot, ContentLookup, GrantedItem, GrantResolution } from '@pioneer/rules/grants';
@@ -11,17 +12,7 @@ import {
   Selector,
   SlotKey,
 } from '@pioneer/rules/sdk';
-import type {
-  ContentId,
-  ContentRegistry,
-  ContentText,
-  HitPoints,
-  Predicate,
-  Proficiency,
-  RuleElement,
-  RuleIndex,
-  Slug,
-} from '@pioneer/rules/sdk';
+import type { ContentId, ContentText, HitPoints, Predicate, Proficiency, RuleIndex, Slug } from '@pioneer/rules/sdk';
 
 import { boostSets, BoostSource } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';

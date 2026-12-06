@@ -1,8 +1,9 @@
 import { inject } from '@angular/core';
 import type { LinkTarget } from '@pioneer/frontier';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentEntry, ContentRegistry, LocalisedDescription } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, LocalisedDescription } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { conditionCard, entryTarget } from '@pioneer/rules/ui';
 import type { EntryPreview, EntryPreviews } from '@pioneer/rules/ui';
 

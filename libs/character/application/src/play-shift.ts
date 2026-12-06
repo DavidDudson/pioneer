@@ -1,6 +1,6 @@
 import { isShiftCommand, itemContent, runeContent, ShiftProblem, shiftProblem } from '@pioneer/character/domain';
 import type { Character, PlayEdit } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 /** The message each refused shape edit answers with. */

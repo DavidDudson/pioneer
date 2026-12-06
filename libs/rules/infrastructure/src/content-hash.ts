@@ -1,5 +1,5 @@
-import { canonicalJson } from '@pioneer/rules/sdk';
-import type { PackContents } from '@pioneer/rules/sdk';
+import { canonicalJson } from '@pioneer/rules/elements';
+import type { PackContents } from '@pioneer/rules/elements';
 
 /**
  * How the seed turns a pack into rows. Bump it when that changes (a new column, a new mapping) so every stored hash

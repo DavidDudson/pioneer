@@ -1,11 +1,11 @@
 import { DamageApplication, DieFace, RollResult, RollTotal } from '@pioneer/rules/dice';
+import { FastHealingType } from '@pioneer/rules/elements';
 import {
   ConditionValue,
   ContentId,
   Dc,
   DegreeOfSuccess,
   DegreeOfSuccessSchema,
-  FastHealingType,
   HitPoints,
   TriggerEventType,
 } from '@pioneer/rules/sdk';

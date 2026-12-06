@@ -1,7 +1,8 @@
 import { rollSetup } from '@pioneer/character/domain';
 import type { Character, RollRequest, RollSetup } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { RollContext } from '@pioneer/rules/engine';
-import type { CheckNode, ContentRegistry } from '@pioneer/rules/sdk';
+import type { CheckNode } from '@pioneer/rules/sdk';
 
 import { sheetSources } from './sheet-sources';
 

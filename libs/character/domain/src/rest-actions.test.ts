@@ -1,14 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  ConditionEffect,
-  ConditionValue,
-  ContentId,
-  FocusPoints,
-  HitPoints,
-  Slug,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import { FocusPoints } from '@pioneer/rules/elements';
+import { ConditionEffect, ConditionValue, ContentId, HitPoints, Slug, SpellRank } from '@pioneer/rules/sdk';
 
 import { ConditionDurationKind, ConditionInstanceId } from './conditions';
 import type { ActiveCondition } from './conditions';

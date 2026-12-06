@@ -1,4 +1,5 @@
-import { BundleFile, bundlePath, PackId } from '@pioneer/rules/sdk';
+import { BundleFile, bundlePath } from '@pioneer/rules/elements';
+import { PackId } from '@pioneer/rules/sdk';
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 

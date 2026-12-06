@@ -16,7 +16,7 @@ import {
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
 import { DrizzleCharacterRepository } from '@pioneer/character/infrastructure';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock, newId, nextVersion, UserId, VersionConflictError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

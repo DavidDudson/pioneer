@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { GrantResolution } from '@pioneer/rules/grants';
-import { ChoiceValue, ContentRegistry, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';

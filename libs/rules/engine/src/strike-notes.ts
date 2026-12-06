@@ -1,3 +1,4 @@
+import type { CriticalSpecializationElement, NoteElement } from '@pioneer/rules/elements';
 import {
   alternateSpecializationOf,
   criticalSpecializationOf,
@@ -5,7 +6,7 @@ import {
   grievousSpecializationOf,
   RuleElementKey,
 } from '@pioneer/rules/sdk';
-import type { ContentText, CriticalSpecializationElement, NoteElement, Origin, RichText } from '@pioneer/rules/sdk';
+import type { ContentText, Origin, RichText } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';
 import { ETCHED_ATTACK, ETCHED_DAMAGE, ownsStrike, reaches } from './strike-targets';

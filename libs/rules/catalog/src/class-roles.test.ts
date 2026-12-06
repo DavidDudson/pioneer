@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ClassRole, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ClassRole, ContentKind } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './index';
 

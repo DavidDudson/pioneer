@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { RuleElement } from '@pioneer/rules/elements';
 import { ContentId } from '@pioneer/rules/sdk';
-import type { RuleElement } from '@pioneer/rules/sdk';
 
 import { mergeRulesIntoText } from './apply-rules-text.ts';
 import type { RulesMerge } from './apply-rules.ts';

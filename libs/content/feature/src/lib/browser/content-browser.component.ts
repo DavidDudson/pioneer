@@ -24,8 +24,9 @@ import { LocaleFormat } from '@pioneer/frontier';
 import type { AsyncQuery, FilterSearch, SelectOption } from '@pioneer/frontier';
 import { TableDensity } from '@pioneer/frontier/data';
 import type { TableColumn, TableViewSort } from '@pioneer/frontier/data';
+import type { ContentEntry, CreatureData } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentLicense, CreatureData, PackId } from '@pioneer/rules/sdk';
+import type { ContentLicense, PackId } from '@pioneer/rules/sdk';
 import { ENTRY_PREVIEWS, entryTarget, RARITY_TONES, RICH_TEXT_LINKS, SIZE_MESSAGES } from '@pioneer/rules/ui';
 import type { Chip, EntryPreview, EntryPreviews, RichTextLinks } from '@pioneer/rules/ui';
 
@@ -53,6 +54,7 @@ import { searchFromQuery } from './browse-search';
 import { injectBrowseFacets, injectBrowseList } from './browse-server';
 import type { BrowseCriteria, FieldAsk } from './browse-server';
 import { kindsToLoad, listedKinds, refOf, withKnownFilters } from './browse-state';
+// oxlint-disable-next-line import/max-dependencies -- imports rules-elements and rules-sdk, the one library this file used to import split in two
 import { sortsOnServer, wireFilters, wireSort } from './browse-wire';
 
 /** A column the database cannot order the list by is not sortable: the list is paged, so a sort would cover one page. */

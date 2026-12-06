@@ -14,7 +14,8 @@ import {
   purchaseCost,
 } from '@pioneer/character/domain';
 import type { Character, CharacterPatch, CoinPatch, EditInputs, KitPatch } from '@pioneer/character/domain';
-import type { ContentSource, CopperValue } from '@pioneer/rules/sdk';
+import type { ContentSource } from '@pioneer/rules/elements';
+import type { CopperValue } from '@pioneer/rules/sdk';
 import { message, newId, ValidationError } from '@pioneer/shared/kernel';
 
 /** A fresh id for an item an edit adds. */

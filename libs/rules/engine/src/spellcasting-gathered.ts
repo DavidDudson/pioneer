@@ -1,14 +1,12 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
 import type {
-  ContentId,
   FocusSpellsElement,
   GrantedSpell,
   InnateSpellsElement,
   PoolSpellsElement,
   RuleElement,
-  RuleSlug,
-  Slug,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { RuleElementKey } from '@pioneer/rules/sdk';
+import type { ContentId, RuleSlug, Slug } from '@pioneer/rules/sdk';
 
 import { addDeityRepertoire, addGrantedSpells, addRepertoireCount, freshSpells } from './spellcasting-granted-spells';
 import type { DeityRepertoire } from './spellcasting-granted-spells';

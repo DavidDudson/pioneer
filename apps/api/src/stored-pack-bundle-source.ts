@@ -1,6 +1,7 @@
 import { PackBundleSource } from '@pioneer/homebrew/application';
+import type { ContentBundles } from '@pioneer/rules/elements';
 import type { StoredPackBundles } from '@pioneer/rules/infrastructure';
-import type { ContentBundles, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 
 /**

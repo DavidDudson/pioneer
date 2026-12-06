@@ -1,7 +1,7 @@
 import { characterDefences } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { Defences } from '@pioneer/rules/engine';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 import { sheetSources } from './sheet-sources';
 

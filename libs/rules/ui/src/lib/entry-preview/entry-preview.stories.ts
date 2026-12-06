@@ -1,7 +1,8 @@
 import { applicationConfig } from '@analogjs/storybook-angular';
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
+import { RuleNumber } from '@pioneer/rules/elements';
 import { EffectStatusKind, spellAtRank } from '@pioneer/rules/engine';
-import { RuleNumber, SpellRank } from '@pioneer/rules/sdk';
+import { SpellRank } from '@pioneer/rules/sdk';
 
 import { FIREBALL as FIREBALL_DATA } from '../testing/spell-fixtures';
 import { HELD_TRAIT_PREVIEWS } from '../trait-chip/trait-chip.fixtures';

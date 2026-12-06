@@ -1,3 +1,4 @@
+import { DamageProperty, ModifierTarget, NumericAlterationMode, RollKept, RuleNumber } from '@pioneer/rules/elements';
 import { EffectChange, EffectStatusKind, SpecializationKind } from '@pioneer/rules/engine';
 import type {
   CriticalSpecializationEffect,
@@ -11,18 +12,13 @@ import type {
 import {
   ContentId,
   ContentText,
-  DamageProperty,
   DamageType,
   DegreeChange,
   DegreeOfSuccess,
   DiceCount,
   DieSize,
-  ModifierTarget,
   ModifierType,
-  NumericAlterationMode,
   RichText,
-  RollKept,
-  RuleNumber,
 } from '@pioneer/rules/sdk';
 
 import { line } from '../testing/breakdown-fixtures';

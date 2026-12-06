@@ -3,7 +3,7 @@ import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, playerCoreClassId } from '@pioneer/character/domain/testing';
 import type { PlayerCoreClass } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { DeityPickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 

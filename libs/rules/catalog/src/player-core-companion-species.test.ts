@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, contentPackFromContents } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 import { playerCorePack } from './json-packs';
 

@@ -1,4 +1,4 @@
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import type * as z from 'zod';

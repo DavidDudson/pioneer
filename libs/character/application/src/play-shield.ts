@@ -13,8 +13,8 @@ import {
   slotContent,
 } from '@pioneer/character/domain';
 import type { Character, Inventory, PlayEdit, PlayState, ShieldContent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { HitPoints } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 const NONE = HitPoints.parse(0);

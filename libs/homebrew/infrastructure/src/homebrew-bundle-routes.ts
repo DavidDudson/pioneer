@@ -1,5 +1,5 @@
 import type { HomebrewBundleService } from '@pioneer/homebrew/application';
-import { bundleEtag, HomebrewContentContract } from '@pioneer/rules/sdk';
+import { bundleEtag, HomebrewContentContract } from '@pioneer/rules/elements';
 import { ContractRouter } from '@pioneer/shared/server';
 import type { RequestAuthenticator } from '@pioneer/shared/server';
 

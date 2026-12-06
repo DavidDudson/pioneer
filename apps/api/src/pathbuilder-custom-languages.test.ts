@@ -9,7 +9,7 @@ import { LanguageName } from '@pioneer/character/domain';
 import { ImportKind, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport } from '@pioneer/interop/pathbuilder/testing';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 /** Time to load every official pack. */

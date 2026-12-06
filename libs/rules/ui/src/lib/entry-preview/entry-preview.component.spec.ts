@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { FastHealingType, SizeSteps } from '@pioneer/rules/elements';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
-import { DamageType, FastHealingType, HitPoints, Size, SizeSteps, Trait } from '@pioneer/rules/sdk';
+import { DamageType, HitPoints, Size, Trait } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { provideRichTextTesting } from '../testing/provide-rich-text-testing';

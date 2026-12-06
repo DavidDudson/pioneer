@@ -1,14 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  ConditionRemoval,
-  ContentEntryFile,
-  ContentId,
-  contentId,
-  contentKey,
-  EntrySlug,
-  PackId,
-} from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { ConditionRemoval, ContentId, contentId, contentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { ContentKey } from '@pioneer/rules/sdk';
 
 import type { JsonObject, JsonValue } from './entry-json.ts';

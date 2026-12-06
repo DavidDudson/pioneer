@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry, NumericItemProperty } from '@pioneer/rules/elements';
 import { alterItem, deriveStatistics, StatisticInputsJson, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { AlterableItem, ItemNumbers, RuleInPlay, StatisticInputs, StatisticResult } from '@pioneer/rules/engine';
 import { inPlay, wielded } from '@pioneer/rules/engine/testing';
@@ -9,10 +10,8 @@ import type { Origin } from '@pioneer/rules/sdk';
 import {
   ContentId,
   contentId,
-  ContentRegistry,
   EntrySlug,
   ModifierType,
-  NumericItemProperty,
   OriginHopKind,
   RollOption,
   RollOptionTail,

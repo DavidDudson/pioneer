@@ -23,7 +23,7 @@ import {
   triggerCoverage,
 } from '@pioneer/rules/catalog';
 import type { BookCoverage, PrerequisiteCoverage, StaffCoverage, TriggerCoverage } from '@pioneer/rules/catalog';
-import { ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
 import type { ContentId, ContentText } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 

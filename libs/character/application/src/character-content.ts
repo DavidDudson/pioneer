@@ -1,7 +1,8 @@
 import { CORE_RULE_LIMITS } from '@pioneer/character/domain';
 import type { Character, RuleLimits } from '@pioneer/character/domain';
+import type { ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/elements';
 import { contentPackId } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 
 import type { EffectivePacks } from './effective-packs';
 import type { EffectiveRuleLimits } from './effective-rule-limits';

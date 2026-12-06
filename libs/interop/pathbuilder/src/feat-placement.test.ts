@@ -11,8 +11,10 @@ import {
   skillFixtures,
 } from '@pioneer/character/domain/testing';
 import type { FeatSlotFixture } from '@pioneer/character/domain/testing';
-import { ContentId, ContentKind, ContentRegistry, ContentText, Level, Slug } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind, ContentText, Level, Slug } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
 import { placeFeats } from './feat-placement';

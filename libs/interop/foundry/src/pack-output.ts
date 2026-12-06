@@ -1,4 +1,5 @@
-import { ContentEntry, contentKey } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { contentKey } from '@pioneer/rules/sdk';
 import type { ContentId, ContentKind, ExternalId, PackId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 

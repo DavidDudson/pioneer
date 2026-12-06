@@ -1,3 +1,4 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
 import { ContentKind, DEDICATION_LOCK_DEFAULT } from '@pioneer/rules/sdk';
 import type {
@@ -5,7 +6,6 @@ import type {
   CompanionTier,
   ContentId,
   ContentLevel,
-  ContentRegistry,
   DedicationLock,
   Predicate,
   PrerequisiteClause,

@@ -1,4 +1,5 @@
-import { ContentKind, RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { resolveUuid } from './entry-references';

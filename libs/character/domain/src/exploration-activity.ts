@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionMode, Selector } from '@pioneer/rules/sdk';
-import type { ActionData, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ActionData, ContentId } from '@pioneer/rules/sdk';
 
 import { abilityActions } from './available-actions';
 import type { ExplorationActivity } from './exploration-commands';

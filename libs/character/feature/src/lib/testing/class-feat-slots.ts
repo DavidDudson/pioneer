@@ -1,8 +1,9 @@
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import type { PlayerCoreClass } from '@pioneer/character/domain/testing';
 import { officialPacks } from '@pioneer/rules/catalog';
+import type { RuleElement } from '@pioneer/rules/elements';
 import { RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 function isChoiceSet(rule: RuleElement, flag: string): boolean {
   return rule.key === RuleElementKey.ChoiceSet && rule.flag === flag;

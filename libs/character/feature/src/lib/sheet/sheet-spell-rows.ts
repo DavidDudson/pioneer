@@ -1,5 +1,6 @@
 import type { SpellOption } from '@pioneer/character/domain';
-import type { ContentId, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentId, SpellRank } from '@pioneer/rules/sdk';
 import type { SpellPickerRow } from '@pioneer/rules/ui';
 
 import { traitChips } from './sheet-build';

@@ -1,3 +1,4 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import {
   BlockKind,
   contentKey,
@@ -11,7 +12,6 @@ import {
 } from '@pioneer/rules/sdk';
 import type {
   BlockNode,
-  ContentEntry,
   ContentId,
   ContentKey,
   InlineNode,

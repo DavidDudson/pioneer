@@ -1,7 +1,8 @@
 import { INVENTORY_KINDS } from '@pioneer/character/domain';
 import type { ItemContent, ItemEntry } from '@pioneer/character/domain';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { facetCounts, facetsFor, filterEntries } from '@pioneer/rules/sdk';
-import type { ContentEntry, FacetCounts, FacetDefinition, FilterState } from '@pioneer/rules/sdk';
+import type { FacetCounts, FacetDefinition, FilterState } from '@pioneer/rules/sdk';
 import type { ShopOffer } from '@pioneer/rules/ui';
 
 /** The facets the shop filters by: the common ones and the equipment kinds'. */

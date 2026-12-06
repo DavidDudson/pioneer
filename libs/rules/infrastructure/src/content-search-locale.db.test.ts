@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
+import type { PackContents } from '@pioneer/rules/elements';
 import { ContentId, ContentSearchQuery, ContentText, EntryTextField, RichText } from '@pioneer/rules/sdk';
-import type { PackContents } from '@pioneer/rules/sdk';
 import { ContentLocale, fixedClock, newId, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';

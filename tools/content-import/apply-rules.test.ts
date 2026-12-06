@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { BacklogGapType, BacklogItemType } from '@pioneer/interop/foundry';
 import type { BacklogItem } from '@pioneer/interop/foundry';
+import type { ContentEntry, RuleElement } from '@pioneer/rules/elements';
 import { ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry, RuleElement } from '@pioneer/rules/sdk';
 
 import { clearAppliedGaps, gappedEntries, mergeRules, withMergedRules } from './apply-rules.ts';
 

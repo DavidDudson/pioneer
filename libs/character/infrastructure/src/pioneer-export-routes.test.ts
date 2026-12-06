@@ -9,8 +9,8 @@ import {
 import { CharacterName } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
 import { PioneerCharacterFile, PioneerFileJson, readPioneerCharacter } from '@pioneer/interop/pioneer';
-import type { ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';

@@ -1,4 +1,4 @@
-import { RaisedRank } from '@pioneer/rules/sdk';
+import { RaisedRank } from '@pioneer/rules/elements';
 import { Pg } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 

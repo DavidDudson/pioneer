@@ -6,8 +6,9 @@ import {
   sustainedRounds,
 } from '@pioneer/character/domain';
 import type { ActiveEffect, ActiveSpell, EffectInstanceId, SlotCountKey, SpellSpend } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, SpellRank } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, RichText } from '@pioneer/rules/sdk';
+import type { ContentId, RichText } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { EFFECT_CONTENT_KINDS, effectViews } from './sheet-effects';

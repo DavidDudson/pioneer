@@ -1,6 +1,7 @@
 import { HomebrewCommand, HomebrewPack, isWiderThan } from '@pioneer/homebrew/domain';
 import type { CreateHomebrewPackBody } from '@pioneer/homebrew/domain';
-import { contentPackId, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
+import { contentPackId } from '@pioneer/rules/sdk';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ConflictError, ForbiddenError, message, NotFoundError } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';

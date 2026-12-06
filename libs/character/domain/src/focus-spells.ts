@@ -1,5 +1,6 @@
+import { FOCUS_POOL_MAX, FocusPoints } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { FOCUS_POOL_MAX, FocusPoints, SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/sdk';
 import type { ContentId, SpellRank } from '@pioneer/rules/sdk';
 
 import type { CharacterLevel } from './character-fields';

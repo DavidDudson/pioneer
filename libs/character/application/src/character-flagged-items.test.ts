@@ -12,7 +12,7 @@ import {
 } from '@pioneer/character/domain';
 import type { Inventory, InventoryItem } from '@pioneer/character/domain';
 import { CharacterBuilder, ITEM_FIXTURES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 
 import { CharacterFlaggedItems } from './character-flagged-items';
 

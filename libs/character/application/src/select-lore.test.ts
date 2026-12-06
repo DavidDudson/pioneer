@@ -8,8 +8,8 @@ import {
   playerCoreClassId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

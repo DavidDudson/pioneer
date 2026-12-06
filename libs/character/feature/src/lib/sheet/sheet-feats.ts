@@ -6,8 +6,9 @@ import type {
   FeatSlot,
   PrerequisiteClauseStatus,
 } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, FeatCategory, Rarity, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, SlotKey, SourceRef } from '@pioneer/rules/sdk';
+import type { ContentId, SlotKey, SourceRef } from '@pioneer/rules/sdk';
 import { ActionKind, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
 import type { Chip, FeatPickerRow, PrerequisiteLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';

@@ -1,10 +1,10 @@
+import { FAVORED_WEAPON } from '@pioneer/rules/elements';
 import { FormulaValue } from '@pioneer/rules/formula';
 import {
   Attribute,
   AttributeSchema,
   ContentText,
   DamageAmount,
-  FAVORED_WEAPON,
   Feet,
   ItemCount,
   MagicTraditionSchema,

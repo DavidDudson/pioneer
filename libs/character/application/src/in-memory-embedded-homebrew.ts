@@ -1,5 +1,6 @@
 import type { EmbeddedPack, ExistingPack, ExistingPacks, HomebrewPackPlan } from '@pioneer/interop/pioneer';
-import type { ContentEntry, ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import type { ContentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { UserId } from '@pioneer/shared/kernel';
 
 import { EmbeddedHomebrew } from './embedded-homebrew';

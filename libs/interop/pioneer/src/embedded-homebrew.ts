@@ -1,4 +1,5 @@
-import { ContentEntry, ContentLicense, ContentPackManifest, EntrySlug } from '@pioneer/rules/sdk';
+import { ContentEntry, ContentPackManifest } from '@pioneer/rules/elements';
+import { ContentLicense, EntrySlug } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

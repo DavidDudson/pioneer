@@ -5,10 +5,11 @@ import { equippedRules, itemContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { LinkTarget } from '@pioneer/frontier';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { alterAction, EffectMode, spellAtRank } from '@pioneer/rules/engine';
 import type { AlteredAction } from '@pioneer/rules/engine';
 import { ContentKind, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, RichText, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, RichText, SpellRank } from '@pioneer/rules/sdk';
 import { entryTarget, panelQuery, slugPanelQuery } from '@pioneer/rules/ui';
 import type { EntryPreview, EntryPreviews, PanelLink, PreviewEffect, PreviewRanks } from '@pioneer/rules/ui';
 

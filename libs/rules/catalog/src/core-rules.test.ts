@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
 import { deriveStatistics, RuleInPlay, StatisticInputsJson } from '@pioneer/rules/engine';
 import { wielded } from '@pioneer/rules/engine/testing';
 import {
   Attribute,
   contentId,
   ContentLicense,
-  ContentPack,
-  ContentRegistry,
   EntrySlug,
   HitPoints,
   Proficiency,

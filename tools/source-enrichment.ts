@@ -1,11 +1,13 @@
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
 /**
  * The source pass over committed packs (content-model.md, "Books and source references"; ADR-0070, ADR-0071): each
  * entry with an applicable enrichment mapping gets the mapping's page and AoN URL on its book source for that book. A
  * value already on the source is never replaced. Only that source changes: the entry's other fields keep their JSON
  * as is, with no re-encoding, so the diff holds nothing else.
  */
-import { ContentEntryFile, SourceKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, EnrichmentMapping, EntrySlug, SourceRef } from '@pioneer/rules/sdk';
+import { SourceKind } from '@pioneer/rules/sdk';
+import type { EnrichmentMapping, EntrySlug, SourceRef } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 /** What filling one entry set: the index of its book source, the values to add, and how many pages and URLs that is. */

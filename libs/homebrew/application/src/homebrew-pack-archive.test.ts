@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { HomebrewCommand } from '@pioneer/homebrew/domain';
-import { contentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
+import { contentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ConflictError, fixedClock, ForbiddenError, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

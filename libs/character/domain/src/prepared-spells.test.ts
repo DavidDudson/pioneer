@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, ContentText, SlotKey, SpellRank } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentText, SlotKey, SpellRank } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';

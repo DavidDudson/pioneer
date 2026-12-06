@@ -7,7 +7,7 @@ import {
   itemContent,
 } from '@pioneer/character/domain';
 import type { Character, ConsumableCommand, Inventory, PlayEdit } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 /** The message each refused use answers with. */

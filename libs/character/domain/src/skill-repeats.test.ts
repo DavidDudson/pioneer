@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentId, ContentKind, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ChoiceValue, ContentId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { repeatedTrainings } from './skill-repeats';
 import { slotContent } from './slot-offer';

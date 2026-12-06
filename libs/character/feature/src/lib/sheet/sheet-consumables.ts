@@ -1,10 +1,11 @@
 import { CarryState, ConsumableCommandField, EffectInstanceId, itemContent, SpendId } from '@pioneer/character/domain';
 import type { Character, ConsumableCommand, InventoryItemId, TurnState } from '@pioneer/character/domain';
 import type { DiceExpression, RollResult } from '@pioneer/rules/dice';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { resolveDamageFormula } from '@pioneer/rules/engine';
 import type { StatisticInputs } from '@pioneer/rules/engine';
 import { ActionCost, ConsumableCategory, ContentKind, DamageKind, HitPoints } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, DamageFormula } from '@pioneer/rules/sdk';
+import type { ContentId, DamageFormula } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { affordability, spendCostOf } from './sheet-actions';

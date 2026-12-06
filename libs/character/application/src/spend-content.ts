@@ -8,9 +8,10 @@ import {
   sustainedRounds,
 } from '@pioneer/character/domain';
 import type { ActiveEffect, ActiveSpell, FormShift, SpendRequest } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentKind, spellEffectId, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, SpellEffectEntry } from '@pioneer/rules/sdk';
+import type { ContentId, SpellEffectEntry } from '@pioneer/rules/sdk';
 
 const ATTACK = Trait.parse('attack');
 

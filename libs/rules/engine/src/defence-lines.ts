@@ -1,3 +1,4 @@
+import type { RuleNumber } from '@pioneer/rules/elements';
 import type { TextPosition } from '@pioneer/rules/formula';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
 import { DamageAmount } from '@pioneer/rules/sdk';
@@ -9,7 +10,6 @@ import type {
   Immunity,
   Origin,
   Predicate,
-  RuleNumber,
 } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';

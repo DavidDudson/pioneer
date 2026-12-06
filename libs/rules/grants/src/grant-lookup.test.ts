@@ -1,19 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry, putUnsupportedPacks, RuleElement } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import {
   ContentId,
   contentId,
   ContentKind,
   ContentLicense,
   contentPackId,
-  ContentRegistry,
   EntrySlug,
   PackId,
-  putUnsupportedPacks,
   RollOption,
-  RuleElement,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
 import type { EntryFacts } from './grant-entry';
 import { grantLookup } from './grant-lookup';

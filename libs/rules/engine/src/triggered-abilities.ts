@@ -1,7 +1,8 @@
+import type { RuleElement } from '@pioneer/rules/elements';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { Modifier, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ActionCost, ContentId, Frequency, RuleElement, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
+import type { ActionCost, ContentId, Frequency, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
 
 /**
  * An action or effect that fires on an event, as the engine reads it:

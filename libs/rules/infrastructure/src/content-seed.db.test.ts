@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { ContentEntry, contentPackId, PackId, PackVisibility } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { ContentEntry, PackVisibility } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { contentPackId, PackId } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, fixedClock, newId, nextVersion } from '@pioneer/shared/kernel';
 import type { Clock } from '@pioneer/shared/kernel';
 import { auditLog } from '@pioneer/shared/server';

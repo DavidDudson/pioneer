@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { injectTranslate, Link, List, ListItem, LocaleFormat, Stack, Text } from '@pioneer/frontier';
+import { FastHealingType } from '@pioneer/rules/elements';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type {
   ActorTraitsEffect,
@@ -16,7 +17,7 @@ import type {
   StrikeEffect,
   TempHitPointsEffect,
 } from '@pioneer/rules/engine';
-import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema, FastHealingType } from '@pioneer/rules/sdk';
+import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject } from '@pioneer/rules/sdk';
 
 import { modifierValue } from '../breakdown/line-words';

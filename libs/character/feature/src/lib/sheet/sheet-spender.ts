@@ -24,8 +24,9 @@ import type {
   SpendRequest,
   TurnState,
 } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionCost, ContentId } from '@pioneer/rules/sdk';
-import type { ContentKind, ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
+import type { ContentKind, HitPoints } from '@pioneer/rules/sdk';
 import { ActionUser } from '@pioneer/rules/ui';
 import type { ActionUse, UsePayment } from '@pioneer/rules/ui';
 import { newId } from '@pioneer/shared/kernel';

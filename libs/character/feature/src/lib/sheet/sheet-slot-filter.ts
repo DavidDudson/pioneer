@@ -1,14 +1,8 @@
 import { computed } from '@angular/core';
 import type { Signal } from '@angular/core';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, facetCounts, filterEntries } from '@pioneer/rules/sdk';
-import type {
-  ContentRegistry,
-  FacetCounts,
-  FacetDefinition,
-  FilterState,
-  QueryParams,
-  SlotKey,
-} from '@pioneer/rules/sdk';
+import type { FacetCounts, FacetDefinition, FilterState, QueryParams, SlotKey } from '@pioneer/rules/sdk';
 
 import { sheetEntry } from './sheet-entry-previews';
 import {

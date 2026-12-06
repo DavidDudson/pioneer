@@ -9,8 +9,8 @@ import {
   playerCoreClassId,
 } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind, RollOption, SpellRank } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {

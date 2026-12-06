@@ -8,7 +8,8 @@ import {
   languageFixtures,
 } from '@pioneer/character/domain/testing';
 import type { LanguageFixture } from '@pioneer/character/domain/testing';
-import { ContentRegistry, ContentText } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentText } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';

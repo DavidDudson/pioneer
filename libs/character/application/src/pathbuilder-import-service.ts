@@ -26,7 +26,8 @@ import type {
   PathbuilderImport,
   PathbuilderImportResponse,
 } from '@pioneer/interop/pathbuilder';
-import type { AncestryId, ContentId, ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/elements';
+import type { AncestryId, ContentId } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 

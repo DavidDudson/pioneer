@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import type { ContentEntry, ContentPack } from '@pioneer/rules/sdk';
+import type { ContentEntry, ContentPack } from '@pioneer/rules/elements';
 
 /**
  * Packs `ContentLoader` has built, keyed by the bundle paths they were built from. A bundle's path carries its hash,

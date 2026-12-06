@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test';
 
+import { ContentManifest } from '@pioneer/rules/elements';
 import { contentEntries, contentEntryTexts } from '@pioneer/rules/infrastructure';
-import { ContentId, ContentManifest, contentPackId, ContentText, EntryTextField, PackId } from '@pioneer/rules/sdk';
+import { ContentId, contentPackId, ContentText, EntryTextField, PackId } from '@pioneer/rules/sdk';
 import { ContentLocale, fixedClock, newId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { createTestDatabase, FakeAuthenticator, testDatabaseUrl } from '@pioneer/shared/server/testing';

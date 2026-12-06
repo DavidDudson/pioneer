@@ -1,13 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { BlockKind, contentKey, ContentKind, InlineKind, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
-import type {
-  ActionData,
-  ContentEntry,
-  ContentId,
-  ContentKey,
-  ContentText,
-  InlineNode,
-  RichText,
-} from '@pioneer/rules/sdk';
+import type { ActionData, ContentId, ContentKey, ContentText, InlineNode, RichText } from '@pioneer/rules/sdk';
 
 /** Entry names by id, for a link in trigger text that shows its target's name rather than a label. */
 export type RefNames = ReadonlyMap<ContentId, ContentText>;

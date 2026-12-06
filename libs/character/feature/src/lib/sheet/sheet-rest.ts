@@ -9,7 +9,8 @@ import type {
   SlotCountKey,
   UseCountKey,
 } from '@pioneer/character/domain';
-import type { ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { HitPoints } from '@pioneer/rules/sdk';
 
 import { conditionName } from './sheet-conditions';
 import { countedViews, sheetCounted } from './sheet-counted';

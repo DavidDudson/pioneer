@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ActionCost, ContentId, Frequency, RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { ActionCost, ContentId, Frequency } from '@pioneer/rules/sdk';
 import { assert, boolean, constantFrom, property, record } from 'fast-check';
 
 import { appliesAutomatically } from './triggered-abilities';

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentEntryFile } from '@pioneer/rules/elements';
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
 import type { SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

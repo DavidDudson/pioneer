@@ -1,4 +1,5 @@
-import { ContentEntry, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 const PACK = 'player-core';

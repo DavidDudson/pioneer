@@ -7,8 +7,9 @@ import type {
   UnenabledPack,
   VariantRuleOption,
 } from '@pioneer/character/domain';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/elements';
 import { contentPackId } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentRegistry, ContentSource, VariantRuleId } from '@pioneer/rules/sdk';
+import type { ContentPackId, VariantRuleId } from '@pioneer/rules/sdk';
 import { NotFoundError } from '@pioneer/shared/kernel';
 import type { UserId } from '@pioneer/shared/kernel';
 

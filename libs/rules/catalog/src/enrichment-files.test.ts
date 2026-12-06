@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, EnrichmentMappingFile, PackId } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { EnrichmentMappingFile, PackId } from '@pioneer/rules/sdk';
 import type { EntrySlug } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 

@@ -32,7 +32,8 @@ import type {
   RuleLimits,
   SlotContent,
 } from '@pioneer/character/domain';
-import type { AncestryId, ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/elements';
+import type { AncestryId } from '@pioneer/rules/sdk';
 import { message, newId, NotFoundError, ValidationError, VersionConflictError } from '@pioneer/shared/kernel';
 import type { Clock, FacetPage, UserId, Version } from '@pioneer/shared/kernel';
 
@@ -54,6 +55,7 @@ import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
 import { assertSlotEditAllowed, isSlotEdit, needsSlotContent } from './slot-edit-guard';
+// oxlint-disable-next-line import/max-dependencies -- imports rules-elements and rules-sdk, the one library this file used to import split in two
 import { assertSpellNeedsAccess } from './spell-access-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */

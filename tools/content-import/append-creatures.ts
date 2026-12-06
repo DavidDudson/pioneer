@@ -5,8 +5,9 @@
  */
 import { BacklogItemType } from '@pioneer/interop/foundry';
 import type { BacklogItem } from '@pioneer/interop/foundry';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, PackId } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 
 /** The prefix a creature's backlog slug has: `<kind>:<slug>`. */
 const CREATURE_SLUG_PREFIX = `${ContentKind.Creature}:`;

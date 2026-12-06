@@ -3,7 +3,7 @@ import { keptRoll, presentRoll, RANDOM_SOURCE, RollPresenter, rollView } from '@
 import type { RollView } from '@pioneer/play/ui';
 import { NO_FORTUNE, rollWithFortune } from '@pioneer/rules/dice';
 import type { FortunedRoll } from '@pioneer/rules/dice';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 
 import { CharacterStore } from '../data/character-store';
 import { injectContentRegistry } from '../data/content-registry-query';

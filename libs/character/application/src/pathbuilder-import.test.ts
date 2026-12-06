@@ -21,9 +21,9 @@ import {
 } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, UnmatchedName } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { Attribute, ChoiceValue, ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, SortDirection, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

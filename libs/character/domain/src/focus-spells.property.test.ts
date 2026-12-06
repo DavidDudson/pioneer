@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry, FOCUS_POOL_MAX } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { spellcastingInPlay } from '@pioneer/rules/engine';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentKind, ContentRegistry, FOCUS_POOL_MAX } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentKind } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { array, assert, property, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 

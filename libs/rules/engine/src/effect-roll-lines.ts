@@ -1,7 +1,4 @@
-import { FormulaMessage } from '@pioneer/rules/formula';
-import type { ResolveReference, TextPosition } from '@pioneer/rules/formula';
-import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { DamageProperty, DiceCount, RuleElementKey } from '@pioneer/rules/sdk';
+import { DamageProperty } from '@pioneer/rules/elements';
 import type {
   AdjustDegreeOfSuccessElement,
   CriticalSpecializationElement,
@@ -9,7 +6,11 @@ import type {
   DamageDiceElement,
   NoteElement,
   RollTwiceElement,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { FormulaMessage } from '@pioneer/rules/formula';
+import type { ResolveReference, TextPosition } from '@pioneer/rules/formula';
+import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
+import { DiceCount, RuleElementKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

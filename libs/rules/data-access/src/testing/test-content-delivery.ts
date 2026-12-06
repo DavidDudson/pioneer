@@ -1,13 +1,5 @@
 import type { Provider } from '@angular/core';
-import {
-  BundleHash,
-  bundleLocale,
-  bundlePath,
-  contentBundles,
-  contentPackId,
-  isLegacyLicense,
-  SearchTotal,
-} from '@pioneer/rules/sdk';
+import { BundleHash, bundleLocale, bundlePath, contentBundles } from '@pioneer/rules/elements';
 import type {
   BundleBody,
   BundleFile,
@@ -18,13 +10,11 @@ import type {
   ContentListPage,
   ContentListQuery,
   ContentManifest,
-  ContentPackId,
-  ContentSearchQuery,
-  ContentSearchResult,
   LocaleTexts,
   PackContentsLoader,
-  PackId,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { contentPackId, isLegacyLicense, SearchTotal } from '@pioneer/rules/sdk';
+import type { ContentPackId, ContentSearchQuery, ContentSearchResult, PackId } from '@pioneer/rules/sdk';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 

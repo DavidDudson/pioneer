@@ -1,9 +1,10 @@
 import { InjectionToken } from '@angular/core';
 import { contentCatalog } from '@pioneer/rules/catalog';
+import { ContentRegistry } from '@pioneer/rules/elements';
 import { statisticContent, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { contentId, ContentRegistry, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
+import { contentId, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
 import type { ProficiencyBonusTable } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

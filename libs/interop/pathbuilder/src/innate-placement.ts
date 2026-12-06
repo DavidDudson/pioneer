@@ -1,7 +1,8 @@
 import { characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
+import { SlotRank } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 
 import { openPicks, picking } from './choice-search';

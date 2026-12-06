@@ -1,18 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { EffectStatusKind, SpecializationKind } from '@pioneer/rules/engine';
-import type { EffectStatus } from '@pioneer/rules/engine';
 import {
   AdjustedCheck,
   DamageDiceCategory,
   DamageProperty,
-  DamageType,
-  DiceCount,
   NumericAlterationMode,
   RollKept,
-  RulesMessage,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { EffectStatusKind, SpecializationKind } from '@pioneer/rules/engine';
+import type { EffectStatus } from '@pioneer/rules/engine';
+import { DamageType, DiceCount, RulesMessage } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 

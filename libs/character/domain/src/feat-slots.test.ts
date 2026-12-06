@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { ChoiceValue, ContentRegistry, Level, Predicate, RollOption } from '@pioneer/rules/sdk';
+import { ChoiceValue, Level, Predicate, RollOption } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 

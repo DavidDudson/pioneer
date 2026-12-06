@@ -1,5 +1,5 @@
 import { FilterOperator } from '@pioneer/frontier';
-import { ContentSort } from '@pioneer/rules/sdk';
+import { ContentSort } from '@pioneer/rules/elements';
 import { SortDirection } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 

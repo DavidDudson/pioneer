@@ -1,7 +1,8 @@
 import { SlotStatus, SlotSubjectKind } from '@pioneer/character/domain';
 import type { CharacterSlot, SlotSubject } from '@pioneer/character/domain';
+import { SlotRank } from '@pioneer/rules/elements';
 import type { ContentLookup } from '@pioneer/rules/grants';
-import { AttributeSchema, ContentId, ContentKind, SlotRank } from '@pioneer/rules/sdk';
+import { AttributeSchema, ContentId, ContentKind } from '@pioneer/rules/sdk';
 import type { ChoiceValue, ContentText } from '@pioneer/rules/sdk';
 import { ChoiceState } from '@pioneer/rules/ui';
 import type { ChoiceLine, ChoiceReplacement, ChoiceSelection } from '@pioneer/rules/ui';

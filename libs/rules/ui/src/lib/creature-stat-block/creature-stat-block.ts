@@ -1,4 +1,5 @@
-import type { ActionCost, ContentText, CreatureData, Level, RefNode, RichText, Trait } from '@pioneer/rules/sdk';
+import type { CreatureData } from '@pioneer/rules/elements';
+import type { ActionCost, ContentText, Level, RefNode, RichText, Trait } from '@pioneer/rules/sdk';
 
 /** How much of the stat block shows: the preview keeps to what a glance needs, the full block is the printed one. */
 export const StatBlockLayout = { Preview: 'preview', Full: 'full' } as const;

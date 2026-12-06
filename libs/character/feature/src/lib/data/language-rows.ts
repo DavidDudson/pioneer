@@ -1,6 +1,7 @@
 import { languageContent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind, Rarity } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SourceRef } from '@pioneer/rules/sdk';
+import type { SourceRef } from '@pioneer/rules/sdk';
 import type { LanguagePickerRow } from '@pioneer/rules/ui';
 
 /** A language the next open slot offers, as the server read it. */

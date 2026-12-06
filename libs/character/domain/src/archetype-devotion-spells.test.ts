@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentKind } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants } from './class-build';
 import { characterFocus } from './focus-spells';

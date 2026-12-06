@@ -1,3 +1,4 @@
+import type { VariantRuleEntry } from '@pioneer/rules/elements';
 import type { GrantRoot, RootSlotDefinition } from '@pioneer/rules/grants';
 import {
   ContentId,
@@ -8,7 +9,6 @@ import {
   SlotKey,
   VariantStructure,
 } from '@pioneer/rules/sdk';
-import type { VariantRuleEntry } from '@pioneer/rules/sdk';
 
 /** The slot the character's ancestry is picked in (character-model.md, "Choice slots"). */
 export const ANCESTRY_SLOT = SlotKey.parse('ancestry');

@@ -1,5 +1,6 @@
 import type { SlotContent } from '@pioneer/character/domain';
-import { ContentId, SlotRank } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/elements';
+import { ContentId } from '@pioneer/rules/sdk';
 import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

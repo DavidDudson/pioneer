@@ -23,8 +23,9 @@ import type {
   StaffSlots,
   StaffSource,
 } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionCost, STAFF_CANTRIP } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { SpellRank } from '@pioneer/rules/sdk';
 import { StaffSpellBlock } from '@pioneer/rules/ui';
 import type { StaffCastOptionLine, StaffLine, StaffSpellLine } from '@pioneer/rules/ui';
 

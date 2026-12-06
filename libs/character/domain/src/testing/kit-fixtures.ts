@@ -1,14 +1,7 @@
-import {
-  ContentId,
-  contentId,
-  ContentKind,
-  ContentRegistry,
-  EntrySlug,
-  packContentsFromFiles,
-  PackId,
-} from '@pioneer/rules/sdk';
-import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry, packContentsFromFiles } from '@pioneer/rules/elements';
+import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import { kitContent } from '../kit-content';
 import type { KitContent } from '../kit-content';

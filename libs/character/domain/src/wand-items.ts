@@ -1,5 +1,6 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ConsumableCategory, ContentKind, Uses } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, SpellRank } from '@pioneer/rules/sdk';
 
 import type { InventoryItem } from './inventory';
 import type { ItemContent } from './inventory-content';

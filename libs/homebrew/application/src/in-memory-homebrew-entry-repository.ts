@@ -1,4 +1,5 @@
-import type { ContentEntry, ContentId, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import type { ContentId, ContentPackId } from '@pioneer/rules/sdk';
 
 import { HomebrewEntryRepository } from './homebrew-entry-repository';
 import type { EntryRef, EntryWrite, StoredHomebrewEntry } from './homebrew-entry-repository';

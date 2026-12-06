@@ -11,9 +11,10 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, SkillOption, SkillTrainingSource, TrainedSkill } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { CHECK_PENALTY, LineStatusKind } from '@pioneer/rules/engine';
 import { EntrySlug, Proficiency } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Level, SlotKey } from '@pioneer/rules/sdk';
+import type { Level, SlotKey } from '@pioneer/rules/sdk';
 import type { NamedStatistic, SkillPickerRow } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

@@ -1,10 +1,11 @@
 import type { PrerequisiteMatch } from '@pioneer/rules/catalog';
+import { ContentEntry, ContentEntryFile } from '@pioneer/rules/elements';
 /**
  * The prerequisite pass over committed packs (content-model.md, "Prerequisites"; ADR-0031): each feat whose
  * prerequisites the matcher reads gets its `prerequisitePredicate`, and one with several clauses its
  * `prerequisiteClauses`. Entries the pass doesn't change keep their JSON as is.
  */
-import { ContentEntry, ContentEntryFile, contentKey, ContentKind } from '@pioneer/rules/sdk';
+import { contentKey, ContentKind } from '@pioneer/rules/sdk';
 import type { ContentKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

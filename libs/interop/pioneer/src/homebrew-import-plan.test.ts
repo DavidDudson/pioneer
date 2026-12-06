@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { ContentLicense, ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { EmbeddedPack } from './embedded-homebrew';
 import { HomebrewEntryOutcome, HomebrewPackStatus, planHomebrewImport } from './homebrew-import-plan';

@@ -18,10 +18,11 @@ import type {
   ResourcesSpent,
   TurnState,
 } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionOriginKind, ActionStatus } from '@pioneer/rules/engine';
 import type { StatisticInputs } from '@pioneer/rules/engine';
 import { ActionMode, FrequencyPeriod, STAFF_CANTRIP } from '@pioneer/rules/sdk';
-import type { ActionCost, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ActionCost, ContentId } from '@pioneer/rules/sdk';
 import { ActionResourceKind, STAFF_SPELL_BLOCK_MESSAGES, StaffSpellsMessage } from '@pioneer/rules/ui';
 import type {
   ActionLine,

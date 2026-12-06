@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentPackFromContents } from '@pioneer/rules/elements';
 import { DefenceStatusKind, RuleInPlay } from '@pioneer/rules/engine';
 import {
   ContentId,
-  contentPackFromContents,
   isRollOptionStatement,
   MagicTradition,
   OriginHopKind,

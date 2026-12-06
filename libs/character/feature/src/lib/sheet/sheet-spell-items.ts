@@ -1,7 +1,8 @@
 import { CarryState, itemContent, spellContent, spellCost } from '@pioneer/character/domain';
 import type { Character, TurnState } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionCost, ConsumableCategory, ContentKind, STAFF_CANTRIP } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, SpellRank } from '@pioneer/rules/sdk';
 import { SpellListMessage } from '@pioneer/rules/ui';
 import type { SpellDetailLine, SpellRowLine, StaffLine, StaffSpellLine, Translate, WandLine } from '@pioneer/rules/ui';
 

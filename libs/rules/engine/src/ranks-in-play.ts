@@ -1,6 +1,7 @@
+import { RaisedRank } from '@pioneer/rules/elements';
+import type { MartialProficiencyElement, RuleElement } from '@pioneer/rules/elements';
 import { Truth } from '@pioneer/rules/predicate';
-import { Proficiency, RaisedRank, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import type { MartialProficiencyElement, RuleElement } from '@pioneer/rules/sdk';
+import { Proficiency, RuleElementKey, Selector } from '@pioneer/rules/sdk';
 
 import { attackProficienciesInPlay, martialSelector } from './martial-proficiencies';
 import type { ModifierInputs } from './rule-in-play';

@@ -9,8 +9,10 @@ import {
   skillFixtureId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
-import { ContentId, ContentKind, ContentRegistry, Proficiency } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind, Proficiency } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { PathbuilderName } from './import-kind';
 import { placeSkills } from './skill-placement';

@@ -1,6 +1,7 @@
 import type { BrowseReplacement } from '@pioneer/content/ui';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { effectiveLicense, isLegacyLicense } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentLicense, ContentRegistry, PackId } from '@pioneer/rules/sdk';
+import type { ContentId, ContentLicense, PackId } from '@pioneer/rules/sdk';
 import { entryTarget } from '@pioneer/rules/ui';
 
 /** The licence each pack of the registry is published under. */

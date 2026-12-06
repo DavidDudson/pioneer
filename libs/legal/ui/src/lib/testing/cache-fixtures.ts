@@ -1,6 +1,7 @@
 import { signal } from '@angular/core';
 import type { AsyncQuery } from '@pioneer/frontier';
-import { BookLabel, BundleFile, PackId } from '@pioneer/rules/sdk';
+import { BundleFile } from '@pioneer/rules/elements';
+import { BookLabel, PackId } from '@pioneer/rules/sdk';
 
 import type { CachePack } from '../cache-pack';
 

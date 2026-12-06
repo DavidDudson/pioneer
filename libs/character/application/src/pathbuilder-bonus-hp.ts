@@ -8,8 +8,8 @@ import {
 import type { CustomEffect } from '@pioneer/character/domain';
 import { MAX_HIT_POINTS } from '@pioneer/interop/pathbuilder';
 import type { PathbuilderImport } from '@pioneer/interop/pathbuilder';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { Modifier, ModifierType, OverrideNote } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 import type { Temporal, UserId } from '@pioneer/shared/kernel';
 

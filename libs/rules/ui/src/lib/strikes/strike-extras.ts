@@ -1,5 +1,4 @@
 import type { TranslocoService } from '@jsverse/transloco';
-import type { CriticalEffect, CriticalRange, ExtraDice } from '@pioneer/rules/engine';
 import {
   CriticalCondition,
   CriticalDamageAmountType,
@@ -8,8 +7,9 @@ import {
   CriticalEffectKind,
   CriticalSaveStatistic as SaveStatistic,
   CriticalTrigger,
-} from '@pioneer/rules/sdk';
-import type { CriticalDuration, CriticalSaveStatistic } from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import type { CriticalDuration, CriticalSaveStatistic } from '@pioneer/rules/elements';
+import type { CriticalEffect, CriticalRange, ExtraDice } from '@pioneer/rules/engine';
 
 import { DAMAGE_TYPE_MESSAGES, DURATION_MESSAGES } from '../rich-text/rich-text-messages';
 import {

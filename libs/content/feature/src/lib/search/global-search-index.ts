@@ -1,7 +1,8 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { CONTENT_SCOPE, ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, Trait } from '@pioneer/rules/sdk';
+import type { ContentId, Trait } from '@pioneer/rules/sdk';
 import { CONTENT_LOCALE, IDLE_SCHEDULER } from '@pioneer/shared/web';
 
 import { entriesOf } from '../browser/browse-entries';

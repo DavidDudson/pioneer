@@ -23,10 +23,10 @@ import {
   itemFixtureId,
 } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { LineStatusKind } from '@pioneer/rules/engine';
 import type { StatisticValue } from '@pioneer/rules/engine';
 import { ConditionValue, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { NamedStatistic } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 

@@ -1,29 +1,16 @@
-import { FormulaValue, ReferencePath } from '@pioneer/rules/formula';
-import type { ResolveReference } from '@pioneer/rules/formula';
-import { Truth } from '@pioneer/rules/predicate';
 import {
   DescriptionAlterationMode,
   ItemProperty,
   NumericAlterationMode,
   NumericItemProperty,
-  RollOptionNamespace,
-  RollOptionTail,
-  RuleElementKey,
   TraitAlterationMode,
-} from '@pioneer/rules/sdk';
-import type {
-  DamageType,
-  InventoryItemId,
-  ItemAlterationElement,
-  ItemTag,
-  Level,
-  Origin,
-  RichText,
-  RuleNumber,
-  RuleValue,
-  Slug,
-  Trait,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import type { ItemAlterationElement, ItemTag, RuleNumber, RuleValue } from '@pioneer/rules/elements';
+import { FormulaValue, ReferencePath } from '@pioneer/rules/formula';
+import type { ResolveReference } from '@pioneer/rules/formula';
+import { Truth } from '@pioneer/rules/predicate';
+import { RollOptionNamespace, RollOptionTail, RuleElementKey } from '@pioneer/rules/sdk';
+import type { DamageType, InventoryItemId, Level, Origin, RichText, Slug, Trait } from '@pioneer/rules/sdk';
 
 import { inventoryItemOf } from './rule-in-play';
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';

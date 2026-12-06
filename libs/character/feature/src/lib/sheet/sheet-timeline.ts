@@ -1,6 +1,6 @@
 import { choiceSourceOf, levelTimeline, SlotStatus } from '@pioneer/character/domain';
 import type { Character, CharacterSlot, SlotContent } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ChoiceState } from '@pioneer/rules/ui';
 import type { ChoiceLine, LevelTimelineRow } from '@pioneer/rules/ui';
 

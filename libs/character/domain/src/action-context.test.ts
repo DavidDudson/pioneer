@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, ContentRegistry, RollOption } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { ContentId, ContentKind, RollOption } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES, installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { actionContext } from './action-context';
 import type { ActionContext } from './action-context';

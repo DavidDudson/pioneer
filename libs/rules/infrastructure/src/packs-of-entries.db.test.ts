@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { ContentId, contentId, contentPackId, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { ContentId, contentId, contentPackId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';

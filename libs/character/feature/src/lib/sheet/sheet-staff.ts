@@ -6,8 +6,9 @@ import {
   staffSlotKey,
 } from '@pioneer/character/domain';
 import type { Character, InventoryItemId, SlotCountKey, StaffLimits, StaffSlot } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { SpellRank } from '@pioneer/rules/sdk';
 
 import { sheetSlotContent } from './sheet-slot-content';
 

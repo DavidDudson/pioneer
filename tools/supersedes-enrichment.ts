@@ -1,11 +1,13 @@
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
 /**
  * The supersedes pass over committed packs (content-model.md, "Replaced entries"): where AoN marks a legacy entry as
  * replaced by a remaster one (`content/aon/supersedes/<book>.json`) and both are in the packs, found by the AoN URL on
  * their book sources, the remaster entry gets the legacy entry's id in `supersedes`. An id already there is kept and
  * never repeated. Only `supersedes` changes: the file is edited as text, so the entries keep their formatting and the diff holds nothing else.
  */
-import { ContentEntryFile, SourceKind } from '@pioneer/rules/sdk';
-import type { AonSupersedesFile, ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import { SourceKind } from '@pioneer/rules/sdk';
+import type { AonSupersedesFile, ContentId } from '@pioneer/rules/sdk';
 
 /** The legacy entries each remaster entry replaces, and how many AoN pairs had no entry on one side or both. */
 export interface SupersedesLinks {

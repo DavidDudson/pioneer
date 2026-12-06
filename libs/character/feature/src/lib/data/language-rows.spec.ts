@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { languageContent } from '@pioneer/character/domain';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { Rarity } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {

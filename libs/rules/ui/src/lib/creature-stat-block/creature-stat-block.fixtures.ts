@@ -1,4 +1,5 @@
-import { contentId, ContentText, CreatureData, EntrySlug, Level, PackId, RichText, Trait } from '@pioneer/rules/sdk';
+import { CreatureData } from '@pioneer/rules/elements';
+import { contentId, ContentText, EntrySlug, Level, PackId, RichText, Trait } from '@pioneer/rules/sdk';
 
 import type { StatBlockCreature } from './creature-stat-block';
 

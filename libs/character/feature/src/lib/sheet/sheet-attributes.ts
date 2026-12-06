@@ -1,7 +1,8 @@
 import { attributeModifiers, boostSlots, BoostSource } from '@pioneer/character/domain';
 import type { BoostSlot, Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ATTRIBUTE_MODIFIER_MAX } from '@pioneer/rules/sdk';
-import type { Attribute, AttributeModifiers, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { Attribute, AttributeModifiers, SlotKey } from '@pioneer/rules/sdk';
 import { ATTRIBUTE_MESSAGES } from '@pioneer/rules/ui';
 import type { AttributePickerRow, OpenBoostLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';

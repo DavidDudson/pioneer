@@ -1,5 +1,7 @@
 import { SlotStatus, SlotSubjectKind } from '@pioneer/character/domain';
 import type { CharacterSlot } from '@pioneer/character/domain';
+import { ContentRegistry, putUnsupportedPacks } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { grantLookup } from '@pioneer/rules/grants';
 import {
   ChoiceValue,
@@ -8,15 +10,12 @@ import {
   ContentKind,
   ContentLicense,
   contentPackId,
-  ContentRegistry,
   ContentText,
   EntrySlug,
   PackId,
-  putUnsupportedPacks,
   SlotKey,
   Take,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { ChoiceLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

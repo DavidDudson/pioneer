@@ -13,7 +13,7 @@ import {
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
 import type { JsonObject } from '@pioneer/character/domain/testing';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { FIRST_VERSION, fixedClock, ForbiddenError, newId, UserId } from '@pioneer/shared/kernel';
 import type { ValidationError, Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

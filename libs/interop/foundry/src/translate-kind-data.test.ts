@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentKind, KIND_DATA } from '@pioneer/rules/sdk';
+import { ContentEntry, KIND_DATA } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 import { kindDataReport } from './dry-run-report';
 import { idOf, translate } from './testing/import-fixtures';

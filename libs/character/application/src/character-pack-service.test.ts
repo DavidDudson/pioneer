@@ -9,8 +9,8 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, CharacterPacks } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { ContentPackId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { ConflictError, fixedClock, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

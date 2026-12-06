@@ -1,5 +1,6 @@
+import type { NaturalRoll } from '@pioneer/rules/elements';
 import { RuleElementKey } from '@pioneer/rules/sdk';
-import type { NaturalRoll, Origin } from '@pioneer/rules/sdk';
+import type { Origin } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';
 import { ownsStrike, reaches } from './strike-targets';

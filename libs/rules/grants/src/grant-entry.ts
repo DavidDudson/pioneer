@@ -1,3 +1,4 @@
+import type { RuleElement } from '@pioneer/rules/elements';
 import type {
   AdditionalFeat,
   ContentId,
@@ -10,7 +11,6 @@ import type {
   Rarity,
   RichText,
   RollOption,
-  RuleElement,
   Slug,
   SourceRef,
   Trait,

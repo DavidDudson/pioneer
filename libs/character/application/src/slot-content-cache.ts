@@ -1,6 +1,6 @@
 import { slotContent } from '@pioneer/character/domain';
 import type { SlotContent } from '@pioneer/character/domain';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 
 /**
  * The slot content of a registry, per set of variant rules in force. Building it indexes the whole registry (about

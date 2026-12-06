@@ -1,5 +1,6 @@
-import { contentBundles } from '@pioneer/rules/sdk';
-import type { ContentBundles, ContentPackId } from '@pioneer/rules/sdk';
+import { contentBundles } from '@pioneer/rules/elements';
+import type { ContentBundles } from '@pioneer/rules/elements';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 

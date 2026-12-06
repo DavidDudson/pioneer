@@ -1,6 +1,6 @@
 import type { FilterCondition } from '@pioneer/frontier';
 import type { TableViewSort } from '@pioneer/frontier/data';
-import { ContentSort } from '@pioneer/rules/sdk';
+import { ContentSort } from '@pioneer/rules/elements';
 import { SortDirection } from '@pioneer/shared/kernel';
 import type { FilterCondition as WireCondition } from '@pioneer/shared/kernel';
 

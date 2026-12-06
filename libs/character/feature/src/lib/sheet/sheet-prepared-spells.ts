@@ -19,8 +19,10 @@ import type {
   SpellOption,
 } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
-import { ContentKind, SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentRegistry, FilterState, MagicTradition, SlotKey, Slug, SpellRank } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/elements';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentKind, SpellPreparation } from '@pioneer/rules/sdk';
+import type { FilterState, MagicTradition, SlotKey, Slug, SpellRank } from '@pioneer/rules/sdk';
 import { SpellListMessage } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';

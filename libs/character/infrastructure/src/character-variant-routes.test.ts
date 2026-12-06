@@ -11,17 +11,11 @@ import {
 import { AttachedCampaignName, CharacterName } from '@pioneer/character/domain';
 import type { CharacterId } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import {
-  contentId,
-  ContentLicense,
-  ContentPack,
-  ContentRegistry,
-  EntrySlug,
-  PackId,
-  VariantRuleId,
-} from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
+import { contentId, ContentLicense, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';

@@ -1,15 +1,9 @@
 import { inject } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { CONTENT_SCOPE, ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentFacetQuery, ContentListPage, ContentListQuery } from '@pioneer/rules/elements';
 import { SearchLimit, SearchOffset } from '@pioneer/rules/sdk';
-import type {
-  ContentFacetQuery,
-  ContentKind,
-  ContentListPage,
-  ContentListQuery,
-  FacetDefinition,
-  SearchText,
-} from '@pioneer/rules/sdk';
+import type { ContentKind, FacetDefinition, SearchText } from '@pioneer/rules/sdk';
 import type { FilterCondition as WireCondition } from '@pioneer/shared/kernel';
 import { CONTENT_LOCALE } from '@pioneer/shared/web';
 import { injectInfiniteQuery, injectQuery, keepPreviousData } from '@tanstack/angular-query-experimental';

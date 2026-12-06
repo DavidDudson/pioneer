@@ -1,7 +1,8 @@
 import { DependencyUsageDirectory } from '@pioneer/homebrew/application';
 import { UsingEntryName } from '@pioneer/homebrew/domain';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentEntries } from '@pioneer/rules/infrastructure';
-import type { ContentEntry, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 

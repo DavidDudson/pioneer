@@ -1,10 +1,9 @@
+import { FAVORED_WEAPON, ModifierTarget } from '@pioneer/rules/elements';
 import {
   DamageException,
   DamageType,
   DiceCount,
-  FAVORED_WEAPON,
   Modifier,
-  ModifierTarget,
   Proficiency,
   RollOptionTail,
   Selector,

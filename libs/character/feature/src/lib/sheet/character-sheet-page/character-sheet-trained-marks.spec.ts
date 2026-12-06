@@ -1,7 +1,8 @@
 import { playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testing';
-import { ContentKind, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentKind, PackId } from '@pioneer/rules/sdk';
 import { TablePicker } from '@pioneer/rules/ui';
 import type { ClassPickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';

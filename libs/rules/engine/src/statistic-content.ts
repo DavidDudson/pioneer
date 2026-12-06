@@ -1,5 +1,5 @@
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 import { ContentId, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import type { StatisticContent } from './derive-statistics';
 import type { RuleInPlay } from './rule-in-play';

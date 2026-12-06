@@ -1,4 +1,5 @@
-import type { ContentId, FocusPoints, MagicTradition, SpellRank } from '@pioneer/rules/sdk';
+import type { FocusPoints } from '@pioneer/rules/elements';
+import type { ContentId, MagicTradition, SpellRank } from '@pioneer/rules/sdk';
 
 import type { UsableLine } from '../actions/action-user';
 import type { SpellDetailLine } from '../spell-list/spell-detail-line';

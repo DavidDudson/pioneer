@@ -14,7 +14,7 @@ import type {
   PioneerImportPreview,
   ReferenceNamer,
 } from '@pioneer/interop/pioneer';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { FIRST_VERSION, message, NotFoundError, ValidationError } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 

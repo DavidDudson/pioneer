@@ -1,14 +1,13 @@
+import type { ChoiceSetElement, RuleElement } from '@pioneer/rules/elements';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentId, contentIdOf, OriginHopKind, RuleElementKey, RuleIndex } from '@pioneer/rules/sdk';
 import type {
-  ChoiceSetElement,
   ChoiceValue,
   ContentText,
   Origin,
   OriginHop,
   RollOption,
-  RuleElement,
   RuleSlug,
   SlotKey,
   Take,

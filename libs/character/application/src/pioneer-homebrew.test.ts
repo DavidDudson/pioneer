@@ -11,9 +11,9 @@ import {
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { EmbeddedPack, HomebrewEntryOutcome, HomebrewPackStatus, PioneerFileJson } from '@pioneer/interop/pioneer';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { ContentLicense, ContentText, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

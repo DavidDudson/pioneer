@@ -1,6 +1,7 @@
+import { StrikeProperty } from '@pioneer/rules/elements';
+import type { AdjustStrikeElement, StrikeElement } from '@pioneer/rules/elements';
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { Slug, StrikeProperty } from '@pioneer/rules/sdk';
-import type { AdjustStrikeElement, StrikeElement } from '@pioneer/rules/sdk';
+import { Slug } from '@pioneer/rules/sdk';
 
 import { EffectChange, EffectStatusKind, StrikeReach } from './effect-line';
 import type { AdjustStrikeEffect, EffectStatus, StrikeEffect } from './effect-line';

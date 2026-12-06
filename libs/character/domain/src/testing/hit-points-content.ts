@@ -1,6 +1,7 @@
+import type { ContentPack } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { HitPoints, StatisticKind } from '@pioneer/rules/sdk';
-import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 /** The Hit Points a human gives in `hitPointsContent`, which is also the character's maximum there. */
 export const HUMAN_HIT_POINTS: HitPoints = HitPoints.parse(8);

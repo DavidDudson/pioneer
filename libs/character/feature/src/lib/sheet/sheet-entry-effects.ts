@@ -1,5 +1,6 @@
 import { characterEffects } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type {
   ActorTraitsEffect,
@@ -9,7 +10,7 @@ import type {
   StrikeEffect,
 } from '@pioneer/rules/engine';
 import { ContentId, ContentKind, ContentLevel, Selector, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { SpellRank } from '@pioneer/rules/sdk';
 import type { PreviewEffect } from '@pioneer/rules/ui';
 
 import { traitNames } from './sheet-build';

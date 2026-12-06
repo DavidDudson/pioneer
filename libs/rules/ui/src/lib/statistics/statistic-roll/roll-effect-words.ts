@@ -1,5 +1,6 @@
 import type { TranslocoService } from '@jsverse/transloco';
 import type { LocaleFormat } from '@pioneer/frontier';
+import { RollKept } from '@pioneer/rules/elements';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type {
   DegreeAdjustment,
@@ -10,7 +11,7 @@ import type {
   SubstituteRollLine,
 } from '@pioneer/rules/engine';
 import { formatSummary } from '@pioneer/rules/predicate';
-import { DegreeChange, RollKept } from '@pioneer/rules/sdk';
+import { DegreeChange } from '@pioneer/rules/sdk';
 
 import { labelName, summaryFormat } from '../../breakdown/line-words';
 import type { LabelNames } from '../../breakdown/line-words';

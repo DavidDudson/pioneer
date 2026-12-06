@@ -1,5 +1,5 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
 
 import { loadRunes } from './rune-fixtures';
 

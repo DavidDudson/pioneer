@@ -1,7 +1,7 @@
 import { attributeModifiers, Encumbrance, inventoryBulk, itemContent } from '@pioneer/character/domain';
 import type { Character, SlotContent } from '@pioneer/character/domain';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 import { Attribute } from '@pioneer/rules/sdk';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 /** The slug of the variant rule that turns encumbrance off. */
 const NO_ENCUMBRANCE_SLUG = 'variant-rule:no-encumbrance';

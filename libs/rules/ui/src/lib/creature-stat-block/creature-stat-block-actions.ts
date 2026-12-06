@@ -1,11 +1,6 @@
+import type { CreatureAbility } from '@pioneer/rules/elements';
 import { InlineKind } from '@pioneer/rules/sdk';
-import type {
-  CreatureAbility,
-  CreatureDamage,
-  CreatureSpellcasting,
-  CreatureStrike,
-  Frequency,
-} from '@pioneer/rules/sdk';
+import type { CreatureDamage, CreatureSpellcasting, CreatureStrike, Frequency } from '@pioneer/rules/sdk';
 
 import { SIGNED } from '../breakdown/number-style';
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';

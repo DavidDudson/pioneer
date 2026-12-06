@@ -1,6 +1,6 @@
+import { ChangeMode, RuleElement } from '@pioneer/rules/elements';
 import { RuleInPlay } from '@pioneer/rules/engine';
 import {
-  ChangeMode,
   ContentId,
   contentId,
   ContentText,
@@ -8,7 +8,6 @@ import {
   ModifierType,
   OriginHopKind,
   PackId,
-  RuleElement,
   RuleElementKey,
 } from '@pioneer/rules/sdk';
 import type { Temporal, UserId, ValueOf } from '@pioneer/shared/kernel';

@@ -1,5 +1,6 @@
-import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/sdk';
-import type { ContentId, ContentPackId, ContentSource, PackContents } from '@pioneer/rules/sdk';
+import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource, PackContents } from '@pioneer/rules/elements';
+import type { ContentId, ContentPackId } from '@pioneer/rules/sdk';
 
 import type { ContentRepository } from './content-repository';
 import { HashKeyedCache } from './hash-keyed-cache';

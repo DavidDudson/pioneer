@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { contentPackId, effectiveLicense, isLegacyLicense } from '@pioneer/rules/sdk';
-import type { ContentId, ContentPackId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId, ContentPackId } from '@pioneer/rules/sdk';
 
 import type { Replacement } from './grant-entry';
 

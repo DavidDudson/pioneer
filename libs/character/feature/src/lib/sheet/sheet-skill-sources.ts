@@ -1,7 +1,8 @@
 import { skillReads, SkillSlotKind, skillSlots, SkillTrainingSourceKind } from '@pioneer/character/domain';
 import type { Character, SkillSlot, SkillTrainingSource } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { Proficiency } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 import type { RankSource } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';

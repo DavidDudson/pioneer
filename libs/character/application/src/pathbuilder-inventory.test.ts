@@ -17,8 +17,8 @@ import type {
   PathbuilderInput,
 } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { ContentKind, ContentText } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { newId, Uuid } from '@pioneer/shared/kernel';
 
 import { importedInventory } from './pathbuilder-inventory';

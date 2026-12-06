@@ -1,5 +1,6 @@
 import type { Character } from '@pioneer/character/domain';
-import type { ConditionEnding, ContentId, ContentRegistry, Selector } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { ConditionEnding, ContentId, Selector } from '@pioneer/rules/sdk';
 import { checkAgainst, conditionEndings } from '@pioneer/rules/ui';
 import type { HeldCondition, PreviewEnding, PreviewEndingSource, PreviewEndingStatistic } from '@pioneer/rules/ui';
 

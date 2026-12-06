@@ -1,6 +1,6 @@
 import { slotCountKey, spellCost } from '@pioneer/character/domain';
 import type { PreparedSlot, SlotCountKey, SpellOption, TurnState } from '@pioneer/character/domain';
-import { SlotRank } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/elements';
 import type { UsableLine } from '@pioneer/rules/ui';
 
 import { affordability } from './sheet-actions';

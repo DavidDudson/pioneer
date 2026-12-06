@@ -1,5 +1,7 @@
-import { isChoiceSelector, RuleElementKey, RuleIndex, Selector } from '@pioneer/rules/sdk';
-import type { ChoiceSelector, Origin, RuleElement, Take } from '@pioneer/rules/sdk';
+import { isChoiceSelector } from '@pioneer/rules/elements';
+import type { ChoiceSelector, RuleElement } from '@pioneer/rules/elements';
+import { RuleElementKey, RuleIndex, Selector } from '@pioneer/rules/sdk';
+import type { Origin, Take } from '@pioneer/rules/sdk';
 
 import type { GrantEntry } from './grant-entry';
 import type { GrantResolution } from './resolve-grants';

@@ -7,7 +7,7 @@
 import path from 'node:path';
 
 import { prerequisiteMatches } from '@pioneer/rules/catalog';
-import { ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
 import { Glob } from 'bun';
 import * as z from 'zod';
 

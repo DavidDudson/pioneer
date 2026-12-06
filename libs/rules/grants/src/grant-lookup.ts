@@ -1,3 +1,10 @@
+import type {
+  ContentEntry,
+  ContentPack,
+  ContentRegistry,
+  PackAncestry,
+  VariantRuleDefinition,
+} from '@pioneer/rules/elements';
 import {
   ContentId,
   contentId,
@@ -8,15 +15,7 @@ import {
   RollOption,
   slugName,
 } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentLicense,
-  ContentPack,
-  ContentRegistry,
-  PackAncestry,
-  Trait,
-  VariantRuleDefinition,
-} from '@pioneer/rules/sdk';
+import type { ContentLicense, Trait } from '@pioneer/rules/sdk';
 
 import type { ContentLookup, EntryFacts, GrantEntry } from './grant-entry';
 import { heldEntry, lazyEntry, lookupOf } from './held-entries';

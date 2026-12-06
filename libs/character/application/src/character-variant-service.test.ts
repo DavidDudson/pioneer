@@ -3,18 +3,10 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { AttachedCampaignName, CharacterName, PackAuthority } from '@pioneer/character/domain';
 import type { Character, CharacterVariantRules } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import {
-  contentId,
-  ContentLicense,
-  ContentPack,
-  ContentPackId,
-  ContentRegistry,
-  EntrySlug,
-  PackId,
-  VariantRuleId,
-} from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
+import { contentId, ContentLicense, ContentPackId, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
 import { ConflictError, fixedClock, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

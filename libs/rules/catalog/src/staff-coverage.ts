@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentKey, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentKey } from '@pioneer/rules/sdk';
+import type { ContentKey } from '@pioneer/rules/sdk';
 
 import { isStaffEntry } from './staff-matcher';
 

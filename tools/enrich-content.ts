@@ -10,7 +10,8 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { bookRegistry, checkEnrichment } from '@pioneer/rules/catalog';
-import { ContentEntryFile, EnrichmentMappingFile, PackId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { EnrichmentMappingFile, PackId } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 import * as z from 'zod';
 

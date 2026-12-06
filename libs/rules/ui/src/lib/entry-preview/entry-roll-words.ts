@@ -1,5 +1,6 @@
 import type { TranslocoService } from '@jsverse/transloco';
 import type { LocaleFormat } from '@pioneer/frontier';
+import { DamageDiceCategory, DamageProperty } from '@pioneer/rules/elements';
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type {
   CriticalSpecializationEffect,
@@ -10,7 +11,6 @@ import type {
   NoteEffect,
   RollTwiceEffect,
 } from '@pioneer/rules/engine';
-import { DamageDiceCategory, DamageProperty } from '@pioneer/rules/sdk';
 import type { DamageType } from '@pioneer/rules/sdk';
 
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';

@@ -1,7 +1,7 @@
 import { usesGradualBoosts } from '@pioneer/interop/pathbuilder';
 import type { PathbuilderImport } from '@pioneer/interop/pathbuilder';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 import { VariantStructure } from '@pioneer/rules/sdk';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 /**
  * The Gradual Attribute Boosts variant rule an export with a free boost at a level between the fifth levels needs,

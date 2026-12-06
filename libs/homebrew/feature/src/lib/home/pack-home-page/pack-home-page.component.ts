@@ -24,7 +24,7 @@ import {
 import type { SelectOption } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import type { HomebrewPack } from '@pioneer/homebrew/domain';
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 import { injectOptionRows } from '@pioneer/rules/ui';
 import { HttpStatus } from '@pioneer/shared/kernel';
 import { ApiError } from '@pioneer/shared/web';

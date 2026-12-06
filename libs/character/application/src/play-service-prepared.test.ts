@@ -9,8 +9,8 @@ import {
   spellFixtureId,
   spellFixtures,
 } from '@pioneer/character/domain/testing';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
 import { FIRST_VERSION, fixedClock, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

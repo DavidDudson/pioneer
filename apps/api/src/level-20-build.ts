@@ -11,8 +11,9 @@ import {
   SlotStatus,
 } from '@pioneer/character/domain';
 import type { CharacterDocument, SlotContent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/sdk';
 import { derivedId, FixtureNamespace, UserId } from '@pioneer/shared/kernel';
 
 import { BUILD_LEVEL, openFills } from './level-20-fills';

@@ -9,7 +9,8 @@ import {
   SlotStatus,
 } from '@pioneer/character/domain';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { ContentRegistry, Level } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { Level } from '@pioneer/rules/sdk';
 
 import { level20Builds } from './level-20-build';
 import { deriveSheet, failedSelectors, unfillableSlots } from './level-20-derive';

@@ -18,8 +18,9 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, CharacterSlot } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ChoiceValue, ContentKind, slugName, Trait } from '@pioneer/rules/sdk';
-import type { Attribute, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { Attribute, SlotKey } from '@pioneer/rules/sdk';
 import { BuildPart, humaniseTrait } from '@pioneer/rules/ui';
 import type { BuildLine, BuildValue, Chip } from '@pioneer/rules/ui';
 import * as z from 'zod';

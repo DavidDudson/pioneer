@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { BlockKind, InlineKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentKind, InlineNode, RichText } from '@pioneer/rules/sdk';
+import type { ContentId, ContentKind, InlineNode, RichText } from '@pioneer/rules/sdk';
 
 import { ActionKind } from '../picker-cells/picker-cell-messages';
 

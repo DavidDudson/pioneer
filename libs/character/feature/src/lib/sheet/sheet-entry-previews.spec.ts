@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, contentId, ContentKind, EntrySlug, PackId, SpellRank, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentRegistry, SpellData } from '@pioneer/rules/sdk';
+import type { SpellData } from '@pioneer/rules/sdk';
 import type { EntryPreviews, PreviewRanks } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';

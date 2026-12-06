@@ -13,9 +13,10 @@ import {
   SpendProblem,
 } from '@pioneer/character/domain';
 import type { ActiveEffect, ActiveSpell, SpendRequest } from '@pioneer/character/domain';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, ContentRegistry, RollOption, SpellRank } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentId, ContentKind, RollOption, SpellRank } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { contentRefusal } from './spend-content';

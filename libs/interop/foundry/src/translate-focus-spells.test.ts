@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { DeityDomain, RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { DeityDomain, RuleElementKey } from '@pioneer/rules/sdk';
 
 import { DOMAIN_SPELLS } from './domain-spells';
 import { rulesIn } from './testing/build-helpers';

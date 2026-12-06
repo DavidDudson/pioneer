@@ -1,4 +1,4 @@
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 import type { UserId } from '@pioneer/shared/kernel';
 
 import type { ReadablePack } from './pack-directory';

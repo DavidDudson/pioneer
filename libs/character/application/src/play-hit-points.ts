@@ -13,7 +13,8 @@ import {
   slotContent,
 } from '@pioneer/character/domain';
 import type { Character, HitPointLoss, PlayCommand, PlayState } from '@pioneer/character/domain';
-import type { ContentRegistry, HitPoints } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { HitPoints } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 import { contentOfCharacter, variantRulesOfCharacter } from './character-content';

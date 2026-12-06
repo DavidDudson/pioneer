@@ -18,7 +18,7 @@ import type {
   InventoryTarget,
   RuleLimits,
 } from '@pioneer/character/domain';
-import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/elements';
 import { ValidationError } from '@pioneer/shared/kernel';
 
 /** Throws a refused inventory edit as a 422 on the patch field it blames. */

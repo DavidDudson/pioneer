@@ -5,9 +5,11 @@ import { PrerequisiteStatus } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import { FacetId, packContentsFromFiles, PackId, RangeBound, SelectionKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry, PackContents, PackContentsLoader, QueryParams } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { ContentRegistry, PackContents, PackContentsLoader } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { FacetId, PackId, RangeBound, SelectionKind } from '@pioneer/rules/sdk';
+import type { QueryParams } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { classFeatSlotKey } from '../testing/class-feat-slots';

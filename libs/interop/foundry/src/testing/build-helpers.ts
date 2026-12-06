@@ -1,5 +1,6 @@
+import type { ChoiceSelector } from '@pioneer/rules/elements';
 import { RuleElementKey, slugName } from '@pioneer/rules/sdk';
-import type { ChoiceSelector, ContentKind, Selector } from '@pioneer/rules/sdk';
+import type { ContentKind, Selector } from '@pioneer/rules/sdk';
 
 import type { ImportedEntry, ImportTranslation } from '../translate-import';
 import { entryOf } from './kind-fixtures';

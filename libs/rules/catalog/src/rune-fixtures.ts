@@ -1,5 +1,6 @@
-import { ContentEntryFile, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 const PACKS_DIR = `${import.meta.dir}/../../../../content/packs`;
 

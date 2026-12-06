@@ -1,8 +1,9 @@
+import { ContentEntry, ContentEntryFile } from '@pioneer/rules/elements';
 /**
  * The trigger pass over committed packs (play-and-campaigns.md, "Triggered abilities"; ADR-0031): each action whose
  * trigger wording the matcher knows gets its `triggerEvent`. Entries the pass doesn't change keep their JSON as is.
  */
-import { ContentEntry, ContentEntryFile, contentKey, ContentKind } from '@pioneer/rules/sdk';
+import { contentKey, ContentKind } from '@pioneer/rules/sdk';
 import type { ContentKey, TriggerEvent } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

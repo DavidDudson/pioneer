@@ -1,14 +1,7 @@
-import {
-  ConditionDc,
-  ConditionValue,
-  ContentId,
-  ContentKind,
-  ContentRegistry,
-  RichText,
-  Selector,
-} from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ConditionDc, ConditionValue, ContentId, ContentKind, RichText, Selector } from '@pioneer/rules/sdk';
 import type { ConditionEnding } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { PreviewEndingStatistic } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 

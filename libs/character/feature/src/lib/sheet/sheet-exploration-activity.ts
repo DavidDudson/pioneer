@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ActionMode, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 /** What the exploration activity picker reads: the actions. */
 export const EXPLORATION_CONTENT_KINDS: ReadonlyArray<ContentKind> = [ContentKind.Action];

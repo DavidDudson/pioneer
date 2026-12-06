@@ -1,16 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  ContentLicense,
-  ContentPack,
-  ContentRegistry,
-  Origin,
-  RollOption,
-  RuleIndex,
-  Selector,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentLicense, Origin, RollOption, RuleIndex, Selector } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { BaseTermKind } from './base-term';

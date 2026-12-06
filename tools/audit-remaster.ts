@@ -7,7 +7,8 @@ import path from 'node:path';
 
 import { classifyRemasterCandidate } from '@pioneer/rules/catalog';
 import type { RemasterClass } from '@pioneer/rules/catalog';
-import { AonListingFile, AonPagesFile, ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { AonListingFile, AonPagesFile } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 import { Glob } from 'bun';
 import * as z from 'zod';

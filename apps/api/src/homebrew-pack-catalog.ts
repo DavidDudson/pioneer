@@ -7,7 +7,8 @@ import type {
   PackDependencyRepository,
   PackDirectory,
 } from '@pioneer/homebrew/application';
-import { loadOrder, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
+import { loadOrder } from '@pioneer/rules/sdk';
 import type { UserId } from '@pioneer/shared/kernel';
 
 function catalogued(pack: ListedPack): CatalogPack {

@@ -1,9 +1,10 @@
+import { ContentRegistry } from '@pioneer/rules/elements';
 import { StatisticInputsJson } from '@pioneer/rules/engine';
 import type { RuleInPlay, StatisticInputs } from '@pioneer/rules/engine';
 import { flatModifier, inPlay, wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { ContentRegistry, RollOption } from '@pioneer/rules/sdk';
+import { RollOption } from '@pioneer/rules/sdk';
 
 import { coreRules } from './core-rules';
 

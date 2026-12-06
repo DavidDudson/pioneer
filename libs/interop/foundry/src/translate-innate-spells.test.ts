@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { RuleElementKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { idOf } from './testing/import-fixtures';

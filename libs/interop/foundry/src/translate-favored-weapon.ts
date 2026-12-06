@@ -1,4 +1,5 @@
-import { FAVORED_WEAPON, Proficiency, RuleElementKey } from '@pioneer/rules/sdk';
+import { FAVORED_WEAPON } from '@pioneer/rules/elements';
+import { Proficiency, RuleElementKey } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

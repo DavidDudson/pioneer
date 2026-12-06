@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentPackFromContents } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { plain } from '@pioneer/rules/sdk/testing';
 
 import { rageOfElementsPack } from './json-packs';

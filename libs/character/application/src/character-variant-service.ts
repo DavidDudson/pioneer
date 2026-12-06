@@ -6,7 +6,8 @@ import type {
   EnableVariantRuleBody,
   VariantRuleOption,
 } from '@pioneer/character/domain';
-import type { ContentRegistry, ContentSource, VariantRuleEntry, VariantRuleId } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource, VariantRuleEntry } from '@pioneer/rules/elements';
+import type { VariantRuleId } from '@pioneer/rules/sdk';
 import { ConflictError, message, newId, NotFoundError } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 

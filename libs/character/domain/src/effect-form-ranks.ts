@@ -1,5 +1,6 @@
+import type { RuleElement } from '@pioneer/rules/elements';
 import { isPredicateComparison, RollOption, RuleElementKey, SpellRank } from '@pioneer/rules/sdk';
-import type { PredicateStatement, RuleElement } from '@pioneer/rules/sdk';
+import type { PredicateStatement } from '@pioneer/rules/sdk';
 
 /**
  * The fact Foundry's effects test the rank of the spell that made them against (`{ "gte": [<this>, 5] }`). The sheet

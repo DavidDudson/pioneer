@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentPackFromContents } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/elements';
 
 import { impossibleMagicPack } from './orc-packs';
 import { chosen, effectRulesOf, viewOf } from './testing/battle-forms';

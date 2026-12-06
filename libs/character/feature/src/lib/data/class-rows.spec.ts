@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { AttributeModifier, AttributeModifiers, SlotKey } from '@pioneer/rules/sdk';
-import type { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentKind } from '@pioneer/rules/sdk';
 import type { MessageParams } from '@pioneer/shared/kernel';
 import { beforeAll, describe, expect, it } from 'vitest';
 

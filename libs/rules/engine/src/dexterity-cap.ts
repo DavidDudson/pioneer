@@ -1,6 +1,7 @@
+import type { DexterityCapElement } from '@pioneer/rules/elements';
 import { Truth } from '@pioneer/rules/predicate';
 import { AttributeModifier, RuleElementKey } from '@pioneer/rules/sdk';
-import type { DexterityCapElement, ProficiencyBonusTable } from '@pioneer/rules/sdk';
+import type { ProficiencyBonusTable } from '@pioneer/rules/sdk';
 
 import { proficiencyBonuses } from './proficiency-bonuses';
 import { itemScopeOf } from './rule-in-play';

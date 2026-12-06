@@ -1,6 +1,7 @@
 import { SPELL_ACCESS_MAX, SpellAccessProblem, spellAccessProblem, spellContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 /** Why access to a spell is refused, by the problem. */

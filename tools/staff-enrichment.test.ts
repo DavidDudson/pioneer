@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { staffMatches } from '@pioneer/rules/catalog';
-import { ContentEntryFile, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import type { EntryJson, JsonObject } from './entry-json.ts';
 import { enrichStaffFile } from './staff-enrichment.ts';

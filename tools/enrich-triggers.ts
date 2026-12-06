@@ -6,7 +6,7 @@
 import path from 'node:path';
 
 import { triggerMatches } from '@pioneer/rules/catalog';
-import { ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
 import type { ContentId, ContentText } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 import * as z from 'zod';

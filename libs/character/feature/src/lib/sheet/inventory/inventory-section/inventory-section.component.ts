@@ -5,8 +5,9 @@ import { attributeModifiers, itemContent, runeContent } from '@pioneer/character
 import type { InvestedCount, ItemContent, RunedContent } from '@pioneer/character/domain';
 import { Alert, AsyncData, AsyncPending, AsyncRegion, Heading, Stack } from '@pioneer/frontier';
 import type { AsyncQuery } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { Attribute } from '@pioneer/rules/sdk';
-import type { AttributeModifier, ContentRegistry, Size } from '@pioneer/rules/sdk';
+import type { AttributeModifier, Size } from '@pioneer/rules/sdk';
 import { BulkView, ENTRY_PREVIEWS, InventoryView, InvestmentsView } from '@pioneer/rules/ui';
 import type { CarriedBulk, EntryPreviews, InventoryGroup, Investment } from '@pioneer/rules/ui';
 
@@ -23,6 +24,7 @@ import { ItemOffer } from '../item-offer/item-offer.component';
 import { ItemRuneEdits } from '../item-rune-edits/item-rune-edits.component';
 import { PartyInventory } from '../party-inventory/party-inventory.component';
 import { sheetBulk } from '../sheet-bulk';
+// oxlint-disable-next-line import/max-dependencies -- imports rules-elements and rules-sdk, the one library this file used to import split in two
 import { INVENTORY_CONTENT_KINDS, sheetInventory } from '../sheet-inventory';
 
 /**

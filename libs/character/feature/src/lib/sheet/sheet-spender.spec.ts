@@ -1,6 +1,7 @@
 import { EffectInstanceId } from '@pioneer/character/domain';
-import { ActionCost, ContentId, ContentKind, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ActionCost, ContentId, ContentKind, SpellRank } from '@pioneer/rules/sdk';
 import type { ActionUse } from '@pioneer/rules/ui';
 import { newId } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

@@ -1,6 +1,7 @@
+import { SlotCount, SlotRank } from '@pioneer/rules/elements';
 import type { SpellcastingInPlay, SpellSlots } from '@pioneer/rules/engine';
 import type { GrantResolution } from '@pioneer/rules/grants';
-import { Level, Proficiency, SlotCount, SlotKey, SlotRank } from '@pioneer/rules/sdk';
+import { Level, Proficiency, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId, ContentText, Selector, SpellRank } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

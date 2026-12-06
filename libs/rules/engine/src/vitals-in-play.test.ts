@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { FastHealingType } from '@pioneer/rules/elements';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { DamageType, FastHealingType, HitPoints, RollOption, Size } from '@pioneer/rules/sdk';
+import { DamageType, HitPoints, RollOption, Size } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 

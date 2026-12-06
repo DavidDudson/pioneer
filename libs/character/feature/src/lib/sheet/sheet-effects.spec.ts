@@ -1,7 +1,8 @@
 import { EffectInstanceId, EffectUses, SELF } from '@pioneer/character/domain';
 import type { ActiveEffect } from '@pioneer/character/domain';
-import { ContentId, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { effectViews } from './sheet-effects';

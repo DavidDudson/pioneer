@@ -1,14 +1,9 @@
 import { ReviewedName, ReviewedRuneId } from '@pioneer/campaign/domain';
 import type { ContentChoice, KeyItemContentSearch } from '@pioneer/campaign/feature';
 import { INVENTORY_KINDS, itemContent, runeContent } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, SearchLimit, SearchOffset, SearchText } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentId,
-  ContentRegistry,
-  ContentSearchQuery,
-  ContentSearchResult,
-} from '@pioneer/rules/sdk';
+import type { ContentId, ContentSearchQuery, ContentSearchResult } from '@pioneer/rules/sdk';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 
 /** How many matches a key item's picker lists. */

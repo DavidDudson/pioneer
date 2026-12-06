@@ -1,17 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  contentId,
-  ContentLicense,
-  ContentPack,
-  contentPackFromFiles,
-  EntrySlug,
-  PackId,
-  RulesMessage,
-  SourceKind,
-  SourceRef,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPack, contentPackFromFiles } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { contentId, ContentLicense, EntrySlug, PackId, RulesMessage, SourceKind, SourceRef } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';

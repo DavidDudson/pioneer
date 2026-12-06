@@ -8,8 +8,9 @@ import type {
   PackDependencies,
   UpdateHomebrewEntryBody,
 } from '@pioneer/homebrew/domain';
+import type { PackVisibility } from '@pioneer/rules/elements';
 import { ContentPackId } from '@pioneer/rules/sdk';
-import type { ContentId, PackVisibility } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { ApiClient } from '@pioneer/shared/web';
 import { injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
 

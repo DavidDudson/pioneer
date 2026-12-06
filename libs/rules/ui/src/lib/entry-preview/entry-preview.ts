@@ -2,13 +2,13 @@ import type { Provider } from '@angular/core';
 import type { Params } from '@angular/router';
 import { DRAWER_OPEN, DRAWER_PARAM } from '@pioneer/frontier';
 import type { LinkTarget } from '@pioneer/frontier';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import type { EffectLine, SpellAtRank } from '@pioneer/rules/engine';
 import { slugName } from '@pioneer/rules/sdk';
 import type {
   ConditionEnding,
   ConditionValue,
   ConditionValues,
-  ContentEntry,
   ContentId,
   ContentLevel,
   ContentText,

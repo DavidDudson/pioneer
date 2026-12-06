@@ -1,10 +1,5 @@
 import { inject, InjectionToken } from '@angular/core';
-import {
-  ContentContract,
-  ContentListContract,
-  ContentSearchContract,
-  HomebrewContentContract,
-} from '@pioneer/rules/sdk';
+import { ContentContract, ContentListContract, HomebrewContentContract } from '@pioneer/rules/elements';
 import type {
   BundleBody,
   BundleFile,
@@ -12,11 +7,9 @@ import type {
   ContentListPage,
   ContentListQuery,
   ContentManifest,
-  ContentPackId,
-  ContentSearchQuery,
-  ContentSearchResult,
-  PackId,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { ContentSearchContract } from '@pioneer/rules/sdk';
+import type { ContentPackId, ContentSearchQuery, ContentSearchResult, PackId } from '@pioneer/rules/sdk';
 import type { ContentLocale, FacetPage } from '@pioneer/shared/kernel';
 import { ApiClient } from '@pioneer/shared/web';
 

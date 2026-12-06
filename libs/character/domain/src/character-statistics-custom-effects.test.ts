@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticResult, StatisticValue } from '@pioneer/rules/engine';
-import { ContentRegistry, Selector } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { Selector } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { fixedClock, UserId } from '@pioneer/shared/kernel';
 
 import type { Character } from './character';

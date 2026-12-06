@@ -10,7 +10,7 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, ItemRunes, KeyItemLine } from '@pioneer/character/domain';
 import { humanAncestryId, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterKeyItems } from './character-key-items';

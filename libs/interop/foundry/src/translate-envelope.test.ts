@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { RuleElement } from '@pioneer/rules/elements';
 import {
   BookId,
   ContentId,
@@ -9,7 +10,6 @@ import {
   EntrySlug,
   ExternalId,
   PackId,
-  RuleElement,
   Trait,
 } from '@pioneer/rules/sdk';
 

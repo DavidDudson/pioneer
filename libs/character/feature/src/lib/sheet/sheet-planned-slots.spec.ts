@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, playerCoreClassId } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';

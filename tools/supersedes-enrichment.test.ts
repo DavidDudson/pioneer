@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { AonSupersedesFile, ContentEntryFile, ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { AonSupersedesFile, ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import type { EntryJson, JsonObject } from './entry-json.ts';
 import { enrichSupersedesText, supersedesLinks } from './supersedes-enrichment.ts';

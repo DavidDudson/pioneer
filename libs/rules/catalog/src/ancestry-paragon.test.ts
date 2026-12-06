@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, RuleElementKey, VariantStructure } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { RuleElementKey, VariantStructure } from '@pioneer/rules/sdk';
 
 import { coreRules } from './testing/core-rules';
 

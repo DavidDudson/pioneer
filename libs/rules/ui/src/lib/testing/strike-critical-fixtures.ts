@@ -1,5 +1,6 @@
+import { NaturalRoll } from '@pioneer/rules/elements';
 import type { CriticalRange, CriticalWeakness, Strike } from '@pioneer/rules/engine';
-import { ConditionValue, DamageAmount, Dc, DurationCount, Modifier, NaturalRoll } from '@pioneer/rules/sdk';
+import { ConditionValue, DamageAmount, Dc, DurationCount, Modifier } from '@pioneer/rules/sdk';
 import type { Origin } from '@pioneer/rules/sdk';
 
 const FLAME_WEAKNESS = DamageAmount.parse(5);

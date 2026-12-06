@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, ContentPack, ContentRegistry, SlotKey, SpellRank } from '@pioneer/rules/sdk';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentKind, SlotKey, SpellRank } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { SlotStatus } from './character-slot';

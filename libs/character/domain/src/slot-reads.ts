@@ -1,15 +1,9 @@
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
 import { LEGACY_CONTENT_VARIANT, Level, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
-import type {
-  AttributeModifiers,
-  ChoiceValue,
-  CompanionKind,
-  ContentRegistry,
-  RollOption,
-  VariantRuleEntry,
-} from '@pioneer/rules/sdk';
+import type { AttributeModifiers, ChoiceValue, CompanionKind, RollOption } from '@pioneer/rules/sdk';
 
 import { attributeModifiers, boostContent, boostSets } from './attribute-boosts';
 import type { BoostContent } from './attribute-boosts';
@@ -34,6 +28,7 @@ import { skillContent } from './skill-content';
 import type { SkillContent } from './skill-content';
 import type { GrantsAt } from './skill-grants';
 import type { SkillReads } from './skill-training';
+// oxlint-disable-next-line import/max-dependencies -- imports rules-elements and rules-sdk, the one library this file used to import split in two
 import { spellContent } from './spell-content';
 import type { SpellContent } from './spell-content';
 

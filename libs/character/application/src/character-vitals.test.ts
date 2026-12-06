@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { Character, CharacterName, ConditionInstanceId, Dying, FRESH_PLAY, Wounded } from '@pioneer/character/domain';
 import type { ActiveCondition, PlayState } from '@pioneer/character/domain';
 import { HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { ConditionValue, ContentId, ContentKind, HitPoints, StatisticKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterService } from './character-service';

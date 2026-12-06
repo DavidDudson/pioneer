@@ -17,9 +17,9 @@ import {
   KitFixture,
   kitFixtureId,
 } from '@pioneer/character/domain/testing';
+import type { ContentPack } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

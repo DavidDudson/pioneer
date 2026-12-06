@@ -1,6 +1,6 @@
 import { characterSenses } from '@pioneer/character/domain';
 import type { Character, CharacterSenses } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 
 import { sheetSources } from './sheet-sources';
 

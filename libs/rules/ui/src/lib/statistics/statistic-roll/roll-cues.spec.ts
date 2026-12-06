@@ -1,4 +1,5 @@
 import { CueFill, CueTone } from '@pioneer/frontier';
+import { RollKept } from '@pioneer/rules/elements';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
@@ -8,7 +9,7 @@ import type {
   RollTwiceLine,
   StatisticValue,
 } from '@pioneer/rules/engine';
-import { DegreeChange, ModifierType, Predicate, RollKept } from '@pioneer/rules/sdk';
+import { DegreeChange, ModifierType, Predicate } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {

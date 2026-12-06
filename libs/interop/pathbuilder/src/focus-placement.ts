@@ -1,7 +1,8 @@
 import { characterFocus, characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { CharacterDocument, CharacterFocus, SlotContent } from '@pioneer/character/domain';
+import { SlotRank } from '@pioneer/rules/elements';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ContentId, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 
 import { openPicks, picking } from './choice-search';

@@ -1,3 +1,4 @@
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
@@ -12,7 +13,7 @@ import type {
 } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
 import { AncestryId } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';

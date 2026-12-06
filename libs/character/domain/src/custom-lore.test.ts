@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentRegistry, ContentText, Proficiency, Selector, SlotKey, Slug } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ChoiceValue, ContentText, Proficiency, Selector, SlotKey, Slug } from '@pioneer/rules/sdk';
 import type { LoreChoice } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { Temporal } from '@pioneer/shared/kernel';

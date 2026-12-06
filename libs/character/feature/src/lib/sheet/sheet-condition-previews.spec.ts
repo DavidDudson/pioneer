@@ -3,9 +3,10 @@ import { ConditionInstanceId, UNLIMITED, withPlay } from '@pioneer/character/dom
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder, clumsyFixtureId, ITEM_FIXTURE_FILES } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { EffectChange } from '@pioneer/rules/engine';
-import { ConditionValue, ContentId, ContentKind, ContentRegistry, RichText } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ConditionValue, ContentId, ContentKind, RichText } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {

@@ -1,10 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { VariantRuleEntry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { EffectChange, EffectMode, EffectStatusKind, StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticInputs, SummarisedEntry } from '@pioneer/rules/engine';
-import { ContentId, ContentLicense, ContentPack, ContentRegistry } from '@pioneer/rules/sdk';
-import type { VariantRuleEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentId, ContentLicense } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { characterEffects } from './character-effects';
 import type { StatisticSources } from './character-statistics';

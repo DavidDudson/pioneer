@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { EntryPreviews } from '@pioneer/rules/ui';
 
 import { sheetEntryPreviews } from './sheet-entry-previews';

@@ -1,3 +1,4 @@
+import { RuleElement } from '@pioneer/rules/elements';
 import {
   ChoiceValue,
   ConditionValue,
@@ -9,7 +10,6 @@ import {
   Level,
   PackId,
   RollOption,
-  RuleElement,
   RuleIndex,
   SlotKey,
   Slug,

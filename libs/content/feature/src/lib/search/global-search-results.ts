@@ -1,4 +1,5 @@
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 /** Most instant name matches the box lists. */
 const NAME_MATCHES_MAX = 20;

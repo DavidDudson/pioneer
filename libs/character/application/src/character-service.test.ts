@@ -12,9 +12,9 @@ import {
 } from '@pioneer/character/domain';
 import type { CharacterPatch, PatchCharacterBody } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { AncestryId, BlockKind, ChoiceValue, InlineKind, RichTextString, SlotKey } from '@pioneer/rules/sdk';
 import type { RichText } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import {
   FIRST_VERSION,
   fixedClock,

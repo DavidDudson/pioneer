@@ -7,7 +7,8 @@
  */
 import { BacklogGapType, BacklogItemType } from '@pioneer/interop/foundry';
 import type { BacklogGap, BacklogItem } from '@pioneer/interop/foundry';
-import type { ContentEntry, ContentId, RuleElement } from '@pioneer/rules/sdk';
+import type { ContentEntry, RuleElement } from '@pioneer/rules/elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 /** The rules each entry gains. */
 export type RulesMerge = ReadonlyMap<ContentId, ReadonlyArray<RuleElement>>;

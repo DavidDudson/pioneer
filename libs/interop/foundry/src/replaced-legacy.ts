@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { SourceKind } from '@pioneer/rules/sdk';
-import type { AonUrl, BookId, ContentEntry, SourceRef } from '@pioneer/rules/sdk';
+import type { AonUrl, BookId, SourceRef } from '@pioneer/rules/sdk';
 
 import type { FoundryPublication } from './foundry-document';
 import { slugify } from './foundry-slug';

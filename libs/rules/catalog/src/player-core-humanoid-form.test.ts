@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentPackFromContents } from '@pioneer/rules/elements';
 import { resolveGrants, toggleKeyOf } from '@pioneer/rules/grants';
 import type { GrantEntry, GrantResolution, ToggleStates } from '@pioneer/rules/grants';
 import { lookupOf } from '@pioneer/rules/grants/testing';
 import type { ToggleKey } from '@pioneer/rules/sdk';
 import {
-  contentPackFromContents,
   Level,
   OriginHopKind,
   RollOption,

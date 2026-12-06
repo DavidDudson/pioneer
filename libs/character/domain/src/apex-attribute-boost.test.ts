@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { AncestryId, Attribute, AttributeModifier, ContentRegistry, VariantStructure } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { AncestryId, Attribute, AttributeModifier, VariantStructure } from '@pioneer/rules/sdk';
 
 import { attributeModifiers, boostSets, boostSlots, BoostSource } from './attribute-boosts';
 import type { BoostContent } from './attribute-boosts';

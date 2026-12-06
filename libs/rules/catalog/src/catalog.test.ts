@@ -1,17 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  AncestryId,
-  contentId,
-  ContentRegistry,
-  CreatureId,
-  EntrySlug,
-  HitPoints,
-  Level,
-  packContentsFromFiles,
-  PackId,
-  Selector,
-} from '@pioneer/rules/sdk';
+import { ContentRegistry, packContentsFromFiles } from '@pioneer/rules/elements';
+import { AncestryId, contentId, CreatureId, EntrySlug, HitPoints, Level, PackId, Selector } from '@pioneer/rules/sdk';
 
 import { checkedLoader, contentCatalog } from './index';
 import { SourceCheckError } from './source-check';

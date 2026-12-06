@@ -1,8 +1,9 @@
 import { addItem, InventoryItemId, ItemQuantity } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
-import { ContentId, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 import { EaseEffect } from '@pioneer/rules/ui';
 import { Temporal } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

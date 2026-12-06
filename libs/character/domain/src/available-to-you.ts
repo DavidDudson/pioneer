@@ -1,3 +1,5 @@
+import { SlotRank } from '@pioneer/rules/elements';
+import type { ChoiceQuery } from '@pioneer/rules/elements';
 import type { ContentLookup, GrantResolution } from '@pioneer/rules/grants';
 import {
   CommonFacet,
@@ -11,11 +13,9 @@ import {
   Rarity,
   RuleElementKey,
   SelectionKind,
-  SlotRank,
   SpellFacet,
 } from '@pioneer/rules/sdk';
 import type {
-  ChoiceQuery,
   FacetId,
   FacetSelection,
   FilterState,

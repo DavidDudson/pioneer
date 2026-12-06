@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { FocusPoints, HitPoints } from '@pioneer/rules/sdk';
+import { FocusPoints } from '@pioneer/rules/elements';
+import { HitPoints } from '@pioneer/rules/sdk';
 
 import { Dying, Wounded } from './death-track';
 import { applyPlayCommand, FRESH_PLAY, PlayCommandField } from './play-state';

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, Level, SlotRank } from '@pioneer/rules/sdk';
+import { ContentRegistry, SlotRank } from '@pioneer/rules/elements';
+import { Level } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { assert, integer, property } from 'fast-check';
 

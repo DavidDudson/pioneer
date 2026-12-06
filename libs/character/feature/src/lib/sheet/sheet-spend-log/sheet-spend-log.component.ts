@@ -12,7 +12,8 @@ import {
   Stack,
   Text,
 } from '@pioneer/frontier';
-import type { ContentEntry, ContentId, ContentKind } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import type { ContentId, ContentKind } from '@pioneer/rules/sdk';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';

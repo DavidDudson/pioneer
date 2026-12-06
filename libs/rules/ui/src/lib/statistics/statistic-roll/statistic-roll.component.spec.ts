@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
+import { RollKept, SubstitutedRoll } from '@pioneer/rules/elements';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
@@ -9,15 +10,7 @@ import type {
   StatisticValue,
   SubstituteRollLine,
 } from '@pioneer/rules/engine';
-import {
-  DegreeChange,
-  ModifierType,
-  Predicate,
-  RollKept,
-  RuleSlug,
-  StatisticKind,
-  SubstitutedRoll,
-} from '@pioneer/rules/sdk';
+import { DegreeChange, ModifierType, Predicate, RuleSlug, StatisticKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {

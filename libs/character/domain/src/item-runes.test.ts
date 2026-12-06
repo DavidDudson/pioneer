@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, ContentKind, FundamentalRune, RuleElement, RuneGrade } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
+import { ContentId, ContentKind, FundamentalRune, RuneGrade } from '@pioneer/rules/sdk';
 
 import type { Inventory, InventoryItemId } from './inventory';
 import type { ItemEntry } from './inventory-content';

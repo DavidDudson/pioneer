@@ -1,5 +1,6 @@
 import type { HomebrewCommand } from '@pioneer/homebrew/domain';
-import type { ContentEntry, ContentId, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import type { ContentId, ContentPackId } from '@pioneer/rules/sdk';
 import type { Temporal, UserId } from '@pioneer/shared/kernel';
 
 /** An entry as stored: the whole `ContentEntry`, when it was last written, and when it was archived, if it was. */

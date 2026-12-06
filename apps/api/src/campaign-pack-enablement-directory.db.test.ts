@@ -9,7 +9,7 @@ import {
   DrizzlePackDependencyRepository,
   DrizzlePackDirectory,
 } from '@pioneer/homebrew/infrastructure';
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 import { ConflictError, fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';

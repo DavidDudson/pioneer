@@ -3,9 +3,11 @@ import { describe, expect, test } from 'bun:test';
 import { CharacterName, PackPublisher, PackTitle } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { contentPackId, ContentRegistry, PackId } from '@pioneer/rules/sdk';
-import type { ContentId, ContentPackId, ContentSource, VariantRuleId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
+import { contentPackId, PackId } from '@pioneer/rules/sdk';
+import type { ContentId, ContentPackId, VariantRuleId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterContent } from './character-content';

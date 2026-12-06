@@ -1,9 +1,9 @@
 import { equippedRulesWithVariants, slotContent } from '@pioneer/character/domain';
 import type { Character, CharacterDocument, ItemContent, SlotContent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { ModifierInputs } from '@pioneer/rules/engine';
 import { contentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 import { variantsInForce } from '../data/registry-variants';
 

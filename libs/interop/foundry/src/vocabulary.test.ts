@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, ContentKind, KIND_DATA, Rarity, slugName, SourceKind } from '@pioneer/rules/sdk';
+import { ContentEntry, KIND_DATA } from '@pioneer/rules/elements';
+import { ContentKind, Rarity, slugName, SourceKind } from '@pioneer/rules/sdk';
 
 import { ACOLYTE } from './testing/build-fixtures';
 import { coreRules, coreRulesEntry, coreRulesId, known, playerCore, translate } from './testing/import-fixtures';

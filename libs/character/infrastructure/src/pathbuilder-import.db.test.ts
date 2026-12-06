@@ -4,8 +4,8 @@ import { CharacterService, PathbuilderImportService } from '@pioneer/character/a
 import { CharacterCommand, HERITAGE_SLOT } from '@pioneer/character/domain';
 import { fixtureOwnerId } from '@pioneer/character/domain/testing';
 import { briarRoseExport } from '@pioneer/interop/pathbuilder/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/elements/testing';
 import { Attribute, ContentKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { auditLog } from '@pioneer/shared/server';

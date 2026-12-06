@@ -1,5 +1,6 @@
+import { SLOT_COUNT_MAX, SlotCount } from '@pioneer/rules/elements';
 import type { RankSlots, SpellSlots } from '@pioneer/rules/engine';
-import { SLOT_COUNT_MAX, SlotCount, SPELL_RANK_MAX } from '@pioneer/rules/sdk';
+import { SPELL_RANK_MAX } from '@pioneer/rules/sdk';
 import type { SpellRank } from '@pioneer/rules/sdk';
 
 /**

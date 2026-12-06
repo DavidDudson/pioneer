@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { BattleFormElement } from '@pioneer/rules/elements';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { BattleFormElement, Level, RollOption } from '@pioneer/rules/sdk';
+import { Level, RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 import { assert, integer, property } from 'fast-check';
 

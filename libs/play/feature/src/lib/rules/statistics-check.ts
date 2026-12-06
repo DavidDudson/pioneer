@@ -1,8 +1,9 @@
+import { RuleElement } from '@pioneer/rules/elements';
 import { deriveStatistics, StatisticInputsJson } from '@pioneer/rules/engine';
 import type { RuleId, RuleInPlay, StatisticInputs, StatisticResult, StatisticValue } from '@pioneer/rules/engine';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { RuleElement, StatisticDefinition } from '@pioneer/rules/sdk';
+import { StatisticDefinition } from '@pioneer/rules/sdk';
 import type { ContentId, ProficiencyBonusTable, Selector, StatisticKind } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';

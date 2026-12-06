@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { ContentContract } from '@pioneer/rules/sdk';
-import type { ContentManifest } from '@pioneer/rules/sdk';
+import { ContentContract } from '@pioneer/rules/elements';
+import type { ContentManifest } from '@pioneer/rules/elements';
 import { ApiClient } from '@pioneer/shared/web';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 

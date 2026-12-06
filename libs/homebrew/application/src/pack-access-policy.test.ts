@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
-import { PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
 import { newId, UserId } from '@pioneer/shared/kernel';
 
 import { InMemoryPackEnablementDirectory } from './in-memory-pack-enablement-directory';

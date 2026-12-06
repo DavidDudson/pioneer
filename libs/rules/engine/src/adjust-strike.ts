@@ -1,12 +1,7 @@
+import { NumericItemProperty, StrikeProperty, TraitAlterationMode } from '@pioneer/rules/elements';
+import type { AdjustStrikeElement } from '@pioneer/rules/elements';
 import { Truth } from '@pioneer/rules/predicate';
-import {
-  NumericItemProperty,
-  RollOptionNamespace,
-  RuleElementKey,
-  StrikeProperty,
-  TraitAlterationMode,
-} from '@pioneer/rules/sdk';
-import type { AdjustStrikeElement } from '@pioneer/rules/sdk';
+import { RollOptionNamespace, RuleElementKey } from '@pioneer/rules/sdk';
 
 import { numberAltered, withValue } from './item-alterations';
 import type { AlterableItem, AlteredItem } from './item-alterations';

@@ -17,7 +17,7 @@ import {
 } from '@pioneer/character/domain';
 import type { Inventory, InventoryItem } from '@pioneer/character/domain';
 import { CharacterBuilder, ITEM_FIXTURES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 import { ConflictError, fixedClock, newId, NotFoundError, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

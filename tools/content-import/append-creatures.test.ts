@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { BacklogGapType, BacklogItemType } from '@pioneer/interop/foundry';
 import type { BacklogItem } from '@pioneer/interop/foundry';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
 
 import { creaturesOf, mergeCreatures, withCreatureBacklog } from './append-creatures.ts';
 

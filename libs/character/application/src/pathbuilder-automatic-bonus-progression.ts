@@ -1,5 +1,5 @@
 import type { PathbuilderImport } from '@pioneer/interop/pathbuilder';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
 
 /** The slug of the variant rule that grants the bonuses in place of items. */
 const AUTOMATIC_BONUS_PROGRESSION_SLUG = 'variant-rule:automatic-bonus-progression';

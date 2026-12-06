@@ -1,6 +1,6 @@
 import { DAMAGE_TYPE_KEYS } from '@pioneer/play/ui';
+import { FastHealingType } from '@pioneer/rules/elements';
 import type { SizeInPlay, VitalsInPlay } from '@pioneer/rules/engine';
-import { FastHealingType } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { SIZE_MESSAGES } from '@pioneer/rules/ui';
 

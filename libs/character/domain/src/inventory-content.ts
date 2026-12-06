@@ -1,5 +1,6 @@
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, ItemState, Trait, UsageHands, UsageType } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, Usage } from '@pioneer/rules/sdk';
+import type { ContentId, Usage } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

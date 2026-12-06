@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind, facetsFor, isEquipmentKind, itemCosts } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, FacetDefinition, RegisteredKind } from '@pioneer/rules/sdk';
+import type { ContentId, FacetDefinition, RegisteredKind } from '@pioneer/rules/sdk';
 import { entryTarget, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
 import type { Chip, FeatFacts, ItemFacts } from '@pioneer/rules/ui';
 

@@ -1,13 +1,6 @@
+import type { ModifierTarget } from '@pioneer/rules/elements';
 import { Domain } from '@pioneer/rules/sdk';
-import type {
-  DamageType,
-  DiceCount,
-  DieSize,
-  ModifierTarget,
-  Origin,
-  RollOptionTail,
-  WeaponGroup,
-} from '@pioneer/rules/sdk';
+import type { DamageType, DiceCount, DieSize, Origin, RollOptionTail, WeaponGroup } from '@pioneer/rules/sdk';
 
 import { inventoryItemOf } from './rule-in-play';
 import type { RuleInPlay } from './rule-in-play';

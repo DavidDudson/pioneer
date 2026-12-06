@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import { StatisticInputsJson } from '@pioneer/rules/engine';
-import { ContentId, ContentKind, ContentRegistry, Selector, StatisticKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentId, ContentKind, Selector, StatisticKind } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { characterStatistics } from './character-statistics';

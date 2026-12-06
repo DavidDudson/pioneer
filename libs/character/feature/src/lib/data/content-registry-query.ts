@@ -1,8 +1,10 @@
 import { effect, inject } from '@angular/core';
 import type { CharacterPacks, CharacterVariantRules } from '@pioneer/character/domain';
 import { ContentLoader } from '@pioneer/rules/data-access';
-import { ContentKind, putUnsupportedPacks } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentRegistry, VariantRuleId } from '@pioneer/rules/sdk';
+import { putUnsupportedPacks } from '@pioneer/rules/elements';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentKind } from '@pioneer/rules/sdk';
+import type { ContentPackId, VariantRuleId } from '@pioneer/rules/sdk';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';
 

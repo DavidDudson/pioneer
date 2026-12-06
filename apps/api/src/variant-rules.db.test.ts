@@ -10,17 +10,17 @@ import { CharacterCommand, PackAuthority } from '@pioneer/character/domain';
 import type { Character, CharacterId, CharacterVariantRule } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { DrizzleCharacterRepository, DrizzleCharacterVariantRepository } from '@pioneer/character/infrastructure';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentSource } from '@pioneer/rules/elements';
 import {
   contentId,
   ContentLicense,
-  ContentPack,
-  ContentRegistry,
   EntrySlug,
   LEGACY_CONTENT_VARIANT,
   PackId,
   VariantRuleId,
 } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentSource } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { fixedClock, ForbiddenError, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';

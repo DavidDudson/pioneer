@@ -1,6 +1,7 @@
-import { ContentEntry, contentId, ContentKind, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { ContentPack, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentEntry, packContentsFromFiles } from '@pioneer/rules/elements';
+import type { ContentPack, PackContentsLoader } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 const SLUG = EntrySlug.parse('statistic:acrobatics');
 

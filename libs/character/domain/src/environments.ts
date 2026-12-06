@@ -1,7 +1,8 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { LiftedRestriction } from '@pioneer/rules/engine';
 import type { GrantRoot } from '@pioneer/rules/grants';
 import { ContentId, ContentKind, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry, ContentText, EnvironmentData, Origin, Slug, Trait } from '@pioneer/rules/sdk';
+import type { ContentText, EnvironmentData, Origin, Slug, Trait } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

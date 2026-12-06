@@ -1,11 +1,12 @@
+import { isChoiceRef } from '@pioneer/rules/elements';
+import type { GrantItemElement } from '@pioneer/rules/elements';
 import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { isChoiceRef, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import { OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
 import type {
   ChoiceValue,
   ConditionValue,
   ContentId,
-  GrantItemElement,
   Origin,
   OriginHop,
   Predicate,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/elements';
 
 import { withActiveEffect } from './translate-active-effects';
 import type { Fields } from './translate-choice-reads';

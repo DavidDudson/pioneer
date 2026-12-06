@@ -10,7 +10,8 @@ import {
   spellFixtures,
 } from '@pioneer/character/domain/testing';
 import type { PlayerCoreClass, SpellFixture } from '@pioneer/character/domain/testing';
-import { ContentRegistry, ContentText, SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
+import { ContentRegistry, SlotRank } from '@pioneer/rules/elements';
+import { ContentText, SpellPreparation } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';

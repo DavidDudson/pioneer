@@ -11,7 +11,7 @@ import {
   SlotSubjectKind,
 } from '@pioneer/character/domain';
 import type { CharacterSlot, Generated, PreparedSlot, SlotContent, SpellOption } from '@pioneer/character/domain';
-import { SlotRank } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/elements';
 import { assert, constantFrom, integer, property } from 'fast-check';
 
 import {

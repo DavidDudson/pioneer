@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CONTENT_SCOPE, ContentLoader } from '@pioneer/rules/data-access';
-import type { ContentEntry, LocalisedDescription } from '@pioneer/rules/sdk';
+import type { ContentEntry, LocalisedDescription } from '@pioneer/rules/elements';
 import { CONTENT_LOCALE } from '@pioneer/shared/web';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';

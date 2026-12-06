@@ -1,8 +1,9 @@
 import { HomebrewPackRepository } from '@pioneer/homebrew/application';
 import type { GuardedChange } from '@pioneer/homebrew/application';
 import { EntryCount, HomebrewPack } from '@pioneer/homebrew/domain';
+import type { ContentPackFile } from '@pioneer/rules/elements';
 import { contentEntries, contentHash, contentPacks } from '@pioneer/rules/infrastructure';
-import type { ContentPackFile, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { Temporal } from '@pioneer/shared/kernel';
 import type { UserId } from '@pioneer/shared/kernel';
 import { archiveRows, restoreRows, stampAudit } from '@pioneer/shared/server';

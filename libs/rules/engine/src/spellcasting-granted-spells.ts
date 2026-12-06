@@ -1,12 +1,11 @@
-import { SLOT_COUNT_MAX, SlotCount } from '@pioneer/rules/sdk';
+import { SLOT_COUNT_MAX, SlotCount } from '@pioneer/rules/elements';
 import type {
   GrantedSpell,
   RepertoireCountElement,
   RepertoireDeitySpellsElement,
   RepertoireSpellsElement,
-  RuleSlug,
-  Slug,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import type { RuleSlug, Slug } from '@pioneer/rules/sdk';
 
 import type { RankSlots } from './spellcasting-in-play';
 

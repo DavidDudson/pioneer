@@ -1,15 +1,9 @@
+import { ChangeMode } from '@pioneer/rules/elements';
+import type { ChangeElement, RulePriority, RuleValue } from '@pioneer/rules/elements';
 import type { FormulaValue } from '@pioneer/rules/formula';
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { ChangeMode, OriginHopKind, RuleElementKey } from '@pioneer/rules/sdk';
-import type {
-  ChangeElement,
-  ContentText,
-  Origin,
-  Predicate,
-  RulePriority,
-  RuleValue,
-  Selector,
-} from '@pioneer/rules/sdk';
+import { OriginHopKind, RuleElementKey } from '@pioneer/rules/sdk';
+import type { ContentText, Origin, Predicate, Selector } from '@pioneer/rules/sdk';
 
 import { InactiveReason, OverridePhase, OverrideStatusKind } from './breakdown';
 import type { ModifierLabel, OverrideLine, OverrideStatus } from './breakdown';

@@ -1,8 +1,9 @@
 import { repeatedTrainings } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ChoiceValue } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import type { MessageParams } from '@pioneer/shared/kernel';
 
 import { sheetSlotContent } from './sheet-slot-content';

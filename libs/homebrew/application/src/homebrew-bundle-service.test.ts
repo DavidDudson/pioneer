@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 
 import type { HomebrewPack } from '@pioneer/homebrew/domain';
 import { HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
-import { BundleFile, ContentPackId, contentPackId, PackId, PackVisibility } from '@pioneer/rules/sdk';
-import type { BundleBody, HomebrewManifestRequest } from '@pioneer/rules/sdk';
+import { BundleFile, PackVisibility } from '@pioneer/rules/elements';
+import type { BundleBody, HomebrewManifestRequest } from '@pioneer/rules/elements';
+import { ContentPackId, contentPackId, PackId } from '@pioneer/rules/sdk';
 import { newId, NotFoundError, SOURCE_CONTENT_LOCALE, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

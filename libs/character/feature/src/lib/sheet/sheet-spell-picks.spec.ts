@@ -8,7 +8,8 @@ import {
   playerCoreClassId,
   spellFixtures,
 } from '@pioneer/character/domain/testing';
-import { ContentRegistry, SlotKey, SpellFacet } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { SlotKey, SpellFacet } from '@pioneer/rules/sdk';
 import type { QueryParams } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 

@@ -13,7 +13,8 @@ import {
   users,
 } from '@pioneer/identity/infrastructure';
 import { contentCatalog } from '@pioneer/rules/catalog';
-import { CompanionKind, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { CompanionKind } from '@pioneer/rules/sdk';
 import { fixedClock, Temporal } from '@pioneer/shared/kernel';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';
 import type { TestDatabase } from '@pioneer/shared/server/testing';

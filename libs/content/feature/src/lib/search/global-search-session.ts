@@ -3,8 +3,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 import { BadgeTone, LocaleFormat } from '@pioneer/frontier';
 import type { ComboboxOption, ComboboxTag } from '@pioneer/frontier/data';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { RARITY_TONES } from '@pioneer/rules/ui';
 
 import { BROWSE_KINDS } from '../browser/browse-kinds';

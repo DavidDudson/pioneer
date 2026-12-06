@@ -1,14 +1,7 @@
+import { SpecialStatisticType } from '@pioneer/rules/elements';
+import type { SpecialStatisticElement } from '@pioneer/rules/elements';
 import { Truth } from '@pioneer/rules/predicate';
-import {
-  ContentText,
-  Domain,
-  RuleElementKey,
-  Selector,
-  SpecialStatisticType,
-  StatisticDefinition,
-  StatisticKind,
-} from '@pioneer/rules/sdk';
-import type { SpecialStatisticElement } from '@pioneer/rules/sdk';
+import { ContentText, Domain, RuleElementKey, Selector, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
 import { truthOf } from './rule-value';

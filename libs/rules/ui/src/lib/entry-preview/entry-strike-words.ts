@@ -1,7 +1,8 @@
 import type { TranslocoService } from '@jsverse/transloco';
 import type { LocaleFormat } from '@pioneer/frontier';
+import { NumericAlterationMode, RuleNumber, StrikeProperty, TraitAlterationMode } from '@pioneer/rules/elements';
 import type { AdjustStrikeEffect, EffectStatus, StrikeEffect } from '@pioneer/rules/engine';
-import { Feet, NumericAlterationMode, RuleNumber, StrikeProperty, TraitAlterationMode } from '@pioneer/rules/sdk';
+import { Feet } from '@pioneer/rules/sdk';
 
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';
 import { EntryPreviewMessage } from './entry-preview-messages';

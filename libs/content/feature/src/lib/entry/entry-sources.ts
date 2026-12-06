@@ -1,7 +1,8 @@
 import type { BrowseSource, StoreLink } from '@pioneer/content/ui';
 import { bookRegistry } from '@pioneer/rules/books';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { BOOK_TITLES, ContentLicense, effectiveLicense, SourceKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, PackId } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 
 /**
  * The sources of an entry for the badge: each with its book from the registry and the entry's licence, its own or its

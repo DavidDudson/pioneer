@@ -1,6 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import type { StatisticInputs } from '@pioneer/rules/engine';
 import { Attribute, ConditionTrigger, ContentKind, HitPoints } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 import type { RecoveryConditions } from './rest-types';
 

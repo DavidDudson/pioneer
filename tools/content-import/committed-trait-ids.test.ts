@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
 
-import { ContentEntryFile, ContentKind, slugName, Trait, traitId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { ContentKind, slugName, Trait, traitId } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 
 const ROOT = path.resolve(import.meta.dir, '..', '..');

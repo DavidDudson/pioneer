@@ -1,10 +1,11 @@
 import type { SpellOption } from '@pioneer/character/domain';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import {
   AreaValue,
   CastActions,
   ContentId,
   ContentKind,
-  ContentRegistry,
   ContentText,
   DefenseValue,
   DurationValue,
@@ -15,7 +16,7 @@ import {
   TargetValue,
   Trait,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
 import { spellRows } from './sheet-spell-rows';

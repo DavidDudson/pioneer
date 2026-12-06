@@ -1,4 +1,5 @@
-import type { ContentRegistry, VariantRuleEntry, VariantRuleId } from '@pioneer/rules/sdk';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/elements';
+import type { VariantRuleId } from '@pioneer/rules/sdk';
 
 /**
  * The variant rules in force for the character a registry was built for. The browser builds a registry per character

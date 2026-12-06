@@ -2,7 +2,7 @@ import { VariantRuleCatalog } from '@pioneer/campaign/application';
 import { EnabledVariantRuleId, PackTitle, VariantRuleName } from '@pioneer/campaign/domain';
 import type { CampaignId, VariantRuleOption } from '@pioneer/campaign/domain';
 import { campaignPacks } from '@pioneer/campaign/infrastructure';
-import type { ContentSource } from '@pioneer/rules/sdk';
+import type { ContentSource } from '@pioneer/rules/elements';
 import { eq } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 

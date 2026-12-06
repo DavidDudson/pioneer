@@ -1,5 +1,6 @@
-import { unsupportedPacksOf } from '@pioneer/rules/sdk';
-import type { ContentPackId, ContentRegistry } from '@pioneer/rules/sdk';
+import { unsupportedPacksOf } from '@pioneer/rules/elements';
+import type { ContentRegistry } from '@pioneer/rules/elements';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 
 import type { ContentLookup } from './grant-entry';
 

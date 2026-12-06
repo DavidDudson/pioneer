@@ -198,17 +198,6 @@ export {
   EnvironmentRestriction,
 } from './environment';
 
-export {
-  ContentPack,
-  type ContentPackLoader,
-  ContentPackManifest,
-  ContentPackSchema,
-  PackAncestry,
-  PackCreature,
-  PackStatistic,
-  PackVisibility,
-} from './content-pack';
-
 export { contentId, ContentId, contentIdOf, ContentKey, contentKey, ContentPackId, contentPackId } from './content-id';
 
 export {
@@ -227,15 +216,6 @@ export {
 } from './content-id';
 
 export { ContentText, EntryTextField } from './content-text';
-
-export {
-  CONTENT_FILTER_PROPERTIES,
-  ContentFacetQuery,
-  ContentListContract,
-  ContentListPage,
-  ContentListQuery,
-  ContentSort,
-} from './content-list';
 
 export {
   ContentSearchContract,
@@ -275,56 +255,6 @@ export { SenseAcuity, SenseData } from './sense';
 export { VariantRuleData, VariantRuleId, VariantStructure } from './variant-rule';
 
 export { mergeVariantLimits, VariantLimitValue, VariantRuleLimits } from './variant-rule-limits';
-
-export { ContentEntry } from './typed-content-entry';
-
-export { CreatureAbility, CreatureData, CreatureDefinition, KIND_DATA, VariantRuleDefinition } from './typed-content';
-
-export {
-  BundleBody,
-  ByteCount,
-  BundleEtag,
-  BundleFile,
-  BundleHash,
-  BundlePath,
-  bundleEtag,
-  bundleLocale,
-  bundlePath,
-  ContentContract,
-  ContentManifest,
-  HomebrewContentContract,
-  HomebrewManifestRequest,
-  ManifestQuery,
-} from './content-bundle';
-
-export {
-  CanonicalJson,
-  canonicalJson,
-  contentPackFromBundles,
-  contentPackFromKindEntries,
-  descriptionFromBundle,
-  descriptionShard,
-  entriesFromBundles,
-} from './content-bundle';
-
-export type {
-  DescriptionBundle,
-  DescriptionShard,
-  FetchedKind,
-  KindBundles,
-  LocalisedDescription,
-  PackBundles,
-} from './content-bundle';
-
-export {
-  ContentEntryFile,
-  ContentPackFile,
-  contentPackFromContents,
-  contentPackFromFiles,
-  packContentsFromFiles,
-} from './content-pack-file';
-
-export type { PackContents, PackContentsLoader } from './content-pack-file';
 
 export {
   DisplayCategory,
@@ -416,16 +346,6 @@ export {
 } from './facet-filter';
 
 export type { QueryParams } from './query-params';
-
-export {
-  type AncestryEntry,
-  ContentRegistry,
-  type ContentSource,
-  type CreatureEntry,
-  type StatisticEntry,
-  type VariantRuleEntry,
-  variantLimitsInForce,
-} from './content-registry';
 
 export { StatisticData, StatisticDefinition, StatisticId, StatisticKind, StatisticKindSchema } from './statistic';
 
@@ -564,168 +484,11 @@ export {
 
 export { ModifierType, ModifierTypeSchema } from './modifier-type';
 
-export { RuleElement, RuleElements } from './rule-element';
-
-export {
-  ModifierTarget,
-  ModifierTargets,
-  RuleDisplay,
-  RuleElementKey,
-  RuleNumber,
-  RulePriority,
-  RuleSlug,
-  RuleValue,
-} from './rule-element-base';
-
-export {
-  AdjustMode,
-  AdjustModifierElement,
-  ChangeElement,
-  ChangeMode,
-  DexterityCapElement,
-  FlatModifierElement,
-  ModifierValue,
-  MultipleAttackPenaltyElement,
-} from './rule-element-numbers';
-
-export {
-  CHOICES_MAX,
-  ChoiceOption,
-  ChoiceQuery,
-  OwnedQuery,
-  OwnTrait,
-  ChoiceRef,
-  isChoiceRef,
-  ChoiceSetElement,
-  ChoiceValue,
-  GrantItemElement,
-  RollOptionElement,
-  RollOptionSuboption,
-} from './rule-element-structure';
-
-export {
-  ItemAlterationElement,
-  DescriptionAlterationMode,
-  ItemProperty,
-  ItemTag,
-  NumericAlterationMode,
-  NumericItemProperty,
-  TraitAlterationMode,
-} from './rule-element-item-alteration';
-
-export { raisesPotency } from './rule-element-potency';
-
-export { DefenceValue, ImmunityElement, ResistanceElement, WeaknessElement } from './rule-element-defences';
-
-export { SenseElement } from './rule-element-sense';
-
-export { LiftRestrictionElement } from './rule-element-lift-restriction';
-
-export { GrantedShield, GrantShieldElement, HardnessBonus, ShardDamage } from './rule-element-grant-shield';
-
-export { MovementCostElement } from './rule-element-movement-cost';
-
-export { LanguageAccess, LanguageCount, LanguageElement } from './rule-element-language';
-
-export { ActorTraitsElement } from './rule-element-actor-traits';
-
-export { AdjustStrikeElement, StrikeElement, StrikeProperty } from './rule-element-strike';
-
-export { NoteElement } from './rule-element-note';
-
-export { CriticalHitCheckElement } from './rule-element-critical-hit-check';
-
-export { PersistentFlatCheckElement } from './rule-element-persistent-flat-check';
-
-export {
-  CreatureCount,
-  CriticalCondition,
-  CriticalDamageAmountType,
-  CriticalDamageTargetType,
-  CriticalDurationType,
-  CriticalEffectElement,
-  CriticalEffectKind,
-  CriticalTrigger,
-  CriticalSaveStatistic,
-} from './rule-element-critical-effect';
-
-export type { CriticalDuration, CriticalSave } from './rule-element-critical-effect';
-
-export { CriticalRangeElement, NaturalRoll } from './rule-element-critical-range';
-
-export { CriticalWeaknessElement } from './rule-element-critical-weakness';
-
-export { HitEffectElement, HitEffectKind } from './rule-element-hit-effect';
-
-export { CriticalSpecializationElement } from './rule-element-critical-specialization';
-
 export {
   alternateSpecializationOf,
   criticalSpecializationOf,
   grievousSpecializationOf,
 } from './critical-specialization';
-
-export { SpecialStatisticBase, SpecialStatisticElement, SpecialStatisticType } from './rule-element-special-statistic';
-
-export {
-  FastHealingElement,
-  FastHealingType,
-  HealingBonusElement,
-  LoseHitPointsElement,
-  TempHPElement,
-  TurnStartSaveElement,
-  TurnStartSaveTarget,
-} from './rule-element-healing';
-
-export { BattleFormBracket, BattleFormElement, BattleFormVariant, FormMovement } from './rule-element-battle-form';
-
-export { CreatureSizeElement, SizeSteps } from './rule-element-creature-size';
-
-export { AuraAffects, AuraElement, AuraEvent } from './rule-element-aura';
-
-export {
-  AdjustDegreeOfSuccessElement,
-  AdjustedCheck,
-  RollKept,
-  RollTwiceElement,
-  SubstitutedRoll,
-  SubstituteRollElement,
-} from './rule-element-rolls';
-
-export { DamageAlterationElement, DamageDiceCategory, DamageDiceElement, DamageProperty } from './rule-element-damage';
-
-export {
-  DeitySpellsElement,
-  FOCUS_POOL_MAX,
-  FocusPoints,
-  FocusSpellsElement,
-  GrantedSpell,
-  PoolSpellsElement,
-  RepertoireCountElement,
-  RepertoireDeitySpellsElement,
-  InnateSpellsElement,
-  RepertoireSpellsElement,
-  SignatureSpellsElement,
-  SLOT_COUNT_MAX,
-  SlotCount,
-  SlotRank,
-  SpellcastingEntryElement,
-  SpellPreparation,
-  SpellSlotsElement,
-} from './rule-element-spellcasting';
-
-export {
-  ArmorCategory,
-  FAVORED_WEAPON,
-  MartialCategory,
-  MartialKind,
-  MartialProficiencyElement,
-  ProficiencyElement,
-  ChoiceSelector,
-  isChoiceSelector,
-  RaisedRank,
-  WeaponCategory,
-} from './rule-element-proficiency';
 
 export {
   ActionCost,
@@ -768,12 +531,46 @@ export {
   type TextNode,
 } from './rich-text';
 
-export { contentBundles } from './content-bundle-write';
-
-export type { ContentBundles, EntryTexts, LocaleTexts } from './content-bundle-write';
-
-export { putUnsupportedPacks, unsupportedPacksOf } from './unsupported-packs';
-
 export { LEGACY_CONTENT_VARIANT } from './legacy-content';
 
 export type { JsonValue } from './json-bounds';
+
+export { ACTION_FACETS, FEAT_FACETS } from './action-facets';
+
+export { filterStateOf } from './facet-state-testing';
+
+export { jsonEntries } from './json-bounds';
+
+export { ContentEntryModel, checkEntry, checkKnownKind, ENTRY_ARMS } from './content-entry';
+
+export { KIND_DATA_MODEL } from './kind-data';
+
+export { NPC_ONLY, npcDetailsOnNpc, CreatureDefinitionModel } from './creature';
+
+export { envelope } from './entry-envelope';
+
+export { VariantRuleDefinitionModel } from './variant-rule';
+
+export { EQUIPMENT_FACETS } from './equipment-facets';
+
+export { formulaIssues } from './formula-source';
+
+export { DamageExceptions } from './damage';
+
+export { SenseAcuitySchema } from './sense';
+
+export { RULES_MAX, RuleReferences, unconditionalGrants } from './rule-reference';
+
+export { creatureAbilityFields, LIST_MAX, REACTION_TRIGGER, reactionHasTrigger } from './creature-stat-block';
+
+export { RuleElementKey } from './rule-key';
+
+export { RuleSlug } from './rule-slug';
+
+export { ChoiceValue } from './content-id';
+
+export { LanguageCount } from './language-count';
+
+export { SpellPreparation } from './spell-preparation';
+
+export { ArmorCategory, WeaponCategory } from './martial-category';

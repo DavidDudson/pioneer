@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentLicense, ContentPack, ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import { ChoiceValue, ContentLicense } from '@pioneer/rules/sdk';
 import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { array, assert, constantFrom, option, property } from 'fast-check';

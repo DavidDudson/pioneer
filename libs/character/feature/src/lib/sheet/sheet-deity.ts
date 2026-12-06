@@ -1,7 +1,8 @@
 import { characterGrants, DEITY_SLOT, deityContent, needsDeity, rootSlotOptions } from '@pioneer/character/domain';
 import type { Character, SheetDeity } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { RichText, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, DeityData } from '@pioneer/rules/sdk';
+import type { DeityData } from '@pioneer/rules/sdk';
 import type { DeityLine, DeityPickerRow } from '@pioneer/rules/ui';
 
 import { NOT_CHOSEN } from './sheet-build';

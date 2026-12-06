@@ -6,8 +6,9 @@ import type {
   EffectInstanceId,
   EffectTerms,
 } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, EffectBadgeType, RollOption, RuleElementKey, SpellRank } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry, DamageFormula } from '@pioneer/rules/sdk';
+import type { ContentId, DamageFormula } from '@pioneer/rules/sdk';
 
 /** The registry kind the effects picker and the sheet's effect list read. */
 export const EFFECT_CONTENT_KINDS: ReadonlyArray<ContentKind> = [ContentKind.Effect];

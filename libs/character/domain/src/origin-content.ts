@@ -1,13 +1,6 @@
+import type { ContentRegistry, RuleElement } from '@pioneer/rules/elements';
 import { ContentId, ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import type {
-  AncestryDefinition,
-  AttributeBoost,
-  ContentRegistry,
-  ContentText,
-  RichText,
-  RuleElement,
-  SourceRef,
-} from '@pioneer/rules/sdk';
+import type { AncestryDefinition, AttributeBoost, ContentText, RichText, SourceRef } from '@pioneer/rules/sdk';
 
 /** An ancestry as a picker row reads it: what it is, how it is printed, and the facts of its definition. */
 export interface AncestryOption {

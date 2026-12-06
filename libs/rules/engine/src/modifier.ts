@@ -1,15 +1,14 @@
-import { RuleElementKey, RulePriority } from '@pioneer/rules/sdk';
+import { RulePriority } from '@pioneer/rules/elements';
 import type {
   AdjustMode,
   AdjustModifierElement,
-  ContentText,
   FlatModifierElement,
   ModifierTarget,
   ModifierValue,
-  Predicate,
-  RuleSlug,
   RuleValue,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { RuleElementKey } from '@pioneer/rules/sdk';
+import type { ContentText, Predicate, RuleSlug } from '@pioneer/rules/sdk';
 
 import type { Modifier, ModifierLabel } from './breakdown';
 import { itemScopeOf, ruleIdOf } from './rule-in-play';

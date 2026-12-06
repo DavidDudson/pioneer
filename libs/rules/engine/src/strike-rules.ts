@@ -1,16 +1,15 @@
-import { FormulaValue } from '@pioneer/rules/formula';
-import { Truth } from '@pioneer/rules/predicate';
-import { DamageProperty, DiceCount, RollOptionNamespace, RuleElementKey, RuleNumber } from '@pioneer/rules/sdk';
+import { DamageProperty, RuleNumber } from '@pioneer/rules/elements';
 import type {
   DamageAlterationElement,
   DamageDiceCategory,
   DamageDiceElement,
-  DamageType,
-  DieSize,
   ModifierValue,
-  Origin,
   RuleValue,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/elements';
+import { FormulaValue } from '@pioneer/rules/formula';
+import { Truth } from '@pioneer/rules/predicate';
+import { DiceCount, RollOptionNamespace, RuleElementKey } from '@pioneer/rules/sdk';
+import type { DamageType, DieSize, Origin } from '@pioneer/rules/sdk';
 
 import type { StatisticContent } from './derive-statistics';
 import { proficiencyBonuses } from './proficiency-bonuses';

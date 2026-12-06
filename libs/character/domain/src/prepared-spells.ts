@@ -1,16 +1,9 @@
+import { SlotRank } from '@pioneer/rules/elements';
+import type { GrantedSpell, SlotCount } from '@pioneer/rules/elements';
 import type { SlotPool, SpellcastingInPlay, SpellSlots } from '@pioneer/rules/engine';
 import type { ContentLookup, GrantResolution } from '@pioneer/rules/grants';
-import { SlotKey, SlotRank, SPELL_RANK_MAX, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
-import type {
-  ChoiceValue,
-  ContentId,
-  GrantedSpell,
-  MagicTradition,
-  Origin,
-  RuleSlug,
-  SlotCount,
-  Slug,
-} from '@pioneer/rules/sdk';
+import { SlotKey, SPELL_RANK_MAX, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentId, MagicTradition, Origin, RuleSlug, Slug } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import type { CharacterLevel } from './character-fields';

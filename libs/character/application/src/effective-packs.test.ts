@@ -2,9 +2,10 @@ import { describe, expect, test } from 'bun:test';
 
 import { CharacterName } from '@pioneer/character/domain';
 import { hitPointsContent, humanAncestryId } from '@pioneer/character/domain/testing';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/elements';
+import { fixedContent } from '@pioneer/rules/elements/testing';
 import { ContentPackId } from '@pioneer/rules/sdk';
-import type { ContentRegistry, ContentSource, VariantRuleId } from '@pioneer/rules/sdk';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
+import type { VariantRuleId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { CharacterContent } from './character-content';

@@ -1,5 +1,6 @@
-import { packContentsFromFiles } from '@pioneer/rules/sdk';
-import type { JsonValue, PackContents } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/elements';
+import type { PackContents } from '@pioneer/rules/elements';
+import type { JsonValue } from '@pioneer/rules/sdk';
 
 /** A JSON file as `import('….json')` yields it. The compiler never sees those imports (see the `*-packs.js` files). */
 interface JsonModule {

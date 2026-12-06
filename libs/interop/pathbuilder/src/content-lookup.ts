@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, effectiveLicense, isLegacyLicense } from '@pioneer/rules/sdk';
-import type { ContentRegistry, ContentText, ExternalId } from '@pioneer/rules/sdk';
+import type { ContentText, ExternalId } from '@pioneer/rules/sdk';
 import type { Uuid } from '@pioneer/shared/kernel';
 import { foldName } from '@pioneer/shared/utils';
 

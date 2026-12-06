@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ConditionValue, ContentKind, DurationCount, DurationUnitSchema, Slug, slugName } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { clamp } from '@pioneer/shared/utils';
 import * as z from 'zod';

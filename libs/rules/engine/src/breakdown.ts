@@ -1,16 +1,7 @@
+import type { ChangeMode, ModifierTarget, RuleNumber } from '@pioneer/rules/elements';
 import type { FormulaValue, TextPosition } from '@pioneer/rules/formula';
 import type { PredicateSummary } from '@pioneer/rules/predicate';
-import type {
-  ChangeMode,
-  ContentId,
-  ContentText,
-  ModifierTarget,
-  ModifierType,
-  Origin,
-  Predicate,
-  RuleNumber,
-  RuleSlug,
-} from '@pioneer/rules/sdk';
+import type { ContentId, ContentText, ModifierType, Origin, Predicate, RuleSlug } from '@pioneer/rules/sdk';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 
 import type { RuleId } from './rule-in-play';

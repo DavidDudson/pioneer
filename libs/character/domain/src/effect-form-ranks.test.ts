@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { RuleElement } from '@pioneer/rules/elements';
 import { idOf } from '@pioneer/rules/grants/testing';
-import { RollOption, RuleElement, SpellRank } from '@pioneer/rules/sdk';
+import { RollOption, SpellRank } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { EffectCommandField, EffectCommandSchema, EffectProblem, effectProblem } from './effect-commands';

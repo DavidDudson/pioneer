@@ -1,6 +1,6 @@
 import type { PathbuilderImport } from '@pioneer/interop/pathbuilder';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 /** The slug of Evergreen's Harvestman's Blessing, a permanent boon of 1 Hit Point per level. */
 const HARVESTMANS_BLESSING_SLUG = 'effect:harvestmans-blessing';

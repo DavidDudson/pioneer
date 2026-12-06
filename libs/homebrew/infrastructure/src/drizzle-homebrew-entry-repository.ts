@@ -1,7 +1,8 @@
 import { HomebrewEntryRepository } from '@pioneer/homebrew/application';
 import type { EntryRef, EntryWrite, StoredHomebrewEntry } from '@pioneer/homebrew/application';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { contentEntries, contentEntryRow, contentHash, contentPacks } from '@pioneer/rules/infrastructure';
-import type { ContentEntry, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { nextVersion, Temporal } from '@pioneer/shared/kernel';
 import { stampAudit } from '@pioneer/shared/server';
 import type { Executor } from '@pioneer/shared/server';

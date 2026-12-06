@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntry, contentId, ContentKind, EntrySlug, PackId, SourceKind } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/elements';
+import { contentId, ContentKind, EntrySlug, PackId, SourceKind } from '@pioneer/rules/sdk';
 
 import { carrySources } from './carried-sources';
 import { packOutput } from './pack-output';

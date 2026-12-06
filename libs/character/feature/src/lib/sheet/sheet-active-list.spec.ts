@@ -1,8 +1,9 @@
 import { ActiveSpellId, EffectRounds, SlotCountKey } from '@pioneer/character/domain';
 import type { ActiveSpell } from '@pioneer/character/domain';
-import { ContentId, ContentKind, ContentRegistry, RichTextString, SpellRank } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
+import { ContentId, ContentKind, RichTextString, SpellRank } from '@pioneer/rules/sdk';
 import type { RichText } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { newId } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 

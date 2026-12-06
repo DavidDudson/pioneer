@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentLicense, ContentPack, ContentRegistry, Selector, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
-import type { Proficiency, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/elements';
+import type { VariantRuleEntry } from '@pioneer/rules/elements';
+import { ContentLicense, Selector, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
+import type { Proficiency } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { boostSets, BoostSource } from './attribute-boosts';

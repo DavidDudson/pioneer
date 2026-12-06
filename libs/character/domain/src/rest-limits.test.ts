@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry } from '@pioneer/rules/elements';
+import { ContentPackBuilder } from '@pioneer/rules/elements/testing';
 import {
   Attribute,
   AttributeModifier,
@@ -8,11 +10,10 @@ import {
   ConditionTrigger,
   ContentId,
   ContentKind,
-  ContentRegistry,
   HitPoints,
   Level,
 } from '@pioneer/rules/sdk';
-import { automaticEnding, ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { automaticEnding } from '@pioneer/rules/sdk/testing';
 
 import { restHealing, restRecovery } from './rest-limits';
 

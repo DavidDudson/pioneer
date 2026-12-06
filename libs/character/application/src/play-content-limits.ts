@@ -13,7 +13,7 @@ import {
   staffLimits,
 } from '@pioneer/character/domain';
 import type { Character, CountedMaxima, ResourceMaxima, SlotContent, StaffLimits } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 
 import { contentOfCharacter, variantRulesOfCharacter } from './character-content';
 import type { CharacterContentSource } from './character-content';

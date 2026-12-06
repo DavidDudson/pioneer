@@ -7,8 +7,10 @@
 import path from 'node:path';
 
 import { proposeCreatureActions } from '@pioneer/rules/catalog';
-import { ContentEntryFile, ContentKind, EnrichmentMappingFile } from '@pioneer/rules/sdk';
-import type { ContentEntry, EntrySlug } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import type { ContentEntry } from '@pioneer/rules/elements';
+import { ContentKind, EnrichmentMappingFile } from '@pioneer/rules/sdk';
+import type { EntrySlug } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 import * as z from 'zod';
 

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, Selector } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/elements';
+import { ContentKind, Selector } from '@pioneer/rules/sdk';
 
 /** The selectors the Proficiency rules of a Mwangi Expanse feat train, by its slug. */
 async function trained(slug: string): Promise<ReadonlyArray<string>> {

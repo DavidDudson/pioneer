@@ -13,7 +13,7 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, InventoryItemId, PlayState, WandCommand, WandSource } from '@pioneer/character/domain';
 import { DieFace } from '@pioneer/rules/dice';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { WandBlock, WandCheckOutcome } from '@pioneer/rules/ui';
 import type { WandCheckLine, WandLine } from '@pioneer/rules/ui';
 

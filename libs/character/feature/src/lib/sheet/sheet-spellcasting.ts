@@ -1,9 +1,10 @@
 import { characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { statisticContent } from '@pioneer/rules/engine';
 import type { StatisticResult } from '@pioneer/rules/engine';
 import { Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Origin } from '@pioneer/rules/sdk';
+import type { Origin } from '@pioneer/rules/sdk';
 import type { NamedStatistic, SlotPoolLine, SpellcastingEntryLine } from '@pioneer/rules/ui';
 
 import { sheetSlotContent } from './sheet-slot-content';

@@ -1,7 +1,8 @@
 import { abilityUseKey, heldContentIds } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/elements';
 import { ContentKind, Trait } from '@pioneer/rules/sdk';
-import type { ConditionRemoval, ContentEntry, ContentId, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { ConditionRemoval, ContentId, SpellRank } from '@pioneer/rules/sdk';
 import type { PreviewEaseOption } from '@pioneer/rules/ui';
 
 import { countedViews } from './sheet-counted';

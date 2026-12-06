@@ -1,4 +1,5 @@
-import { ContentPackId, ContentText, PackId, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/elements';
+import { ContentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 /**

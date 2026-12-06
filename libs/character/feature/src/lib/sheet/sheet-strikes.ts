@@ -1,5 +1,6 @@
 import { characterStrikeRules, equippedRules, heldShields, itemContent, withPlay } from '@pioneer/character/domain';
 import type { Character, TurnState } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/elements';
 import { deriveStrikes, ruleIdOf } from '@pioneer/rules/engine';
 import type {
   ModifierInputs,
@@ -10,7 +11,7 @@ import type {
   WeaponInputs,
 } from '@pioneer/rules/engine';
 import { ActionCost, OriginHopKind, Selector } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { StatisticsMessage } from '@pioneer/rules/ui';
 import type { NamedStrike, StrikeOffer, StrikeSituations, StrikesShield } from '@pioneer/rules/ui';
 

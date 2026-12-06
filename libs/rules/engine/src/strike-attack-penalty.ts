@@ -1,5 +1,6 @@
+import type { ModifierValue, RuleNumber } from '@pioneer/rules/elements';
 import { Modifier, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ModifierValue, Origin, RuleNumber } from '@pioneer/rules/sdk';
+import type { Origin } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';
 import { ownsStrike, reaches } from './strike-targets';

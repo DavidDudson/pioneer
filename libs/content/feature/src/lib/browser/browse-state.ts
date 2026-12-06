@@ -1,6 +1,6 @@
 import type { ContentBrowserState, ContentEntryRef } from '@pioneer/content/ui';
+import type { ContentEntry } from '@pioneer/rules/elements';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
 
 import { entryKinds } from '../entry/entry-lookup';
 import { BROWSE_KINDS, DEFAULT_KINDS, facetsOf } from './browse-kinds';
