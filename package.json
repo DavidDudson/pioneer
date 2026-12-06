@@ -34,6 +34,7 @@
     "codemod:status-roles": "bun tools/codemod-status-roles.ts",
     "tokens": "tz build --config libs/frontier/scripts/terrazzo.config.ts && bun tools/generate-signal-colours.ts",
     "check:tokens": "bun run tokens && git diff --exit-code -- libs/frontier/src/styles",
+    "audit:specs": "bun tools/spec-audit-run.ts",
     "check:sharding": "bun tools/check-test-sharding.ts",
     "check:angular": "bun tools/check-angular-strictness.ts",
     "content:coverage": "bun tools/content-coverage.ts",

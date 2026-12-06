@@ -893,6 +893,11 @@ export default defineConfig({
       },
     },
     {
+      // Nx loads the plugin's target inferrers on Node, where Bun.env does not exist; CI sets SPEC_TIMINGS_DIR.
+      files: ['tools/nx/targets/spec-timings.ts'],
+      rules: { 'node/no-process-env': 'off' },
+    },
+    {
       // Angular dev-server proxy runs on Node: default export required, port from the dev shell.
       files: ['apps/web/proxy.conf.mjs'],
       rules: {

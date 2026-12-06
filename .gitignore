@@ -17,3 +17,4 @@ infra/.terraform/
 infra/backend.hcl
 infra/*.tfvars
 infra/*.tfplan
+spec-timings/

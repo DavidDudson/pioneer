@@ -247,14 +247,28 @@ jobs:
       - name: Test
         timeout-minutes: 12
         run: |
+          # bun test does not create the directory of its report.
+          mkdir -p "$SPEC_TIMINGS_DIR"
           # ARGS holds several nx flags, so it is split on spaces.
           # shellcheck disable=SC2086
           bun run ci:test $ARGS 2>&1 | tee "$RUNNER_TEMP/nx.log"
         env:
           NX_BASE: ${{ needs.plan.outputs.base }}
           ARGS: ${{ matrix.args }}
+          # Each project's test target also writes a JUnit report here (tools/nx/targets/spec-timings.ts).
+          SPEC_TIMINGS_DIR: spec-timings
           # The Angular compiler worker ran out of its default heap compiling several projects at once.
           NODE_OPTIONS: --max-old-space-size=6144
+      # Per-spec durations for `bun tools/spec-audit-run.ts` (docs/testing/spec-audit.md). A task restored from the Nx
+      # cache did not run, so it writes no report.
+      - name: Upload spec timings
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spec-timings-${{ matrix.id }}
+          path: spec-timings
+          if-no-files-found: warn
+          retention-days: 14
       # Hits, misses and cache size in the job summary, and one nx-cache line in the log. Never fails the job.
       - name: Nx cache report
         if: always()
