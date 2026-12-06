@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796557689406,
+  "lastUpdate": 1796558606935,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9778,6 +9778,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5f67eda5e315f9d6127e4e48602bf14b5a8d3270",
+          "message": "feat(sheet): breakdown behind the companion's numbers (#2796)\n\n* feat(sheet): breakdown behind the companion's numbers\n\nThe companion card showed totals with nothing behind them, while the\ncharacter's own statistics open onto their lines. Each of Ash's Hit Points,\nAC, saves and Perception now opens in place onto the lines the engine\nderived (species, level, attribute, proficiency, tier), and hovering a skill\nor attack roll shows the same lines. A roll names those sources in the roll\nhistory, so a +10 reads as what makes it up.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(sheet): add de and fr text for the companion breakdown\n\nThe breakdown added en keys for the companion card's maximum Hit Points\nand the breakdown line labels. The de and fr bundles must carry the same\nkeys, or the rules messages loader no longer typechecks.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:59:00+10:00",
+          "tree_id": "e3a7c863b67fcdf029265bb94181cc812eeadcb0",
+          "url": "https://github.com/DavidDudson/pioneer/commit/5f67eda5e315f9d6127e4e48602bf14b5a8d3270"
+        },
+        "date": 1796558603468,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4844,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7085,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
