@@ -104,6 +104,26 @@ export async function withHitPointLoss(
   return afterHitPointLoss(kept, { before: was, after: now }, max);
 }
 
+/** `after` with its damage kept at what healing cannot restore, for an edit with no command (the turn cycle) that healed. */
+export async function withHealingFloor(
+  source: CharacterContentSource,
+  { character, before, after }: Omit<HitPointEdit, 'command'>,
+): Promise<PlayState> {
+  if (after.hp.damage >= before.hp.damage) {
+    return after;
+  }
+
+  const max = await maxHitPointsOf(source, { character, play: after });
+
+  if (max === undefined) {
+    return after;
+  }
+
+  const now = await hitPointLossIn(source, { character, play: after });
+
+  return afterHitPointLoss(after, { before: now, after: now }, max);
+}
+
 /** The maximum Hit Points the engine derives from the build and the server's content; a character with none is refused. */
 export async function derivedMaxHitPoints(
   source: CharacterContentSource,
