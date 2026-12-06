@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796542130136,
+  "lastUpdate": 1796546624989,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9238,6 +9238,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 207,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2d0312bca32a900773e99daeb2b0000b96bc6755",
+          "message": "feat(importer): translate mergeable RollOption toggles (#2725)\n\n* feat(importer): translate mergeable RollOption toggles\n\nRollOption gains `mergeable` (Foundry's: the toggles of one option across a\ncharacter's items pool their suboptions into one switch). The translator keeps it\ninstead of leaving the element for the backlog; the engine reads it later (#817).\n\nRe-imported RollOption across 31 packs: backlog 364 to 145 (spellshape,\nmagical-commanders-banner, divine-spark, epithet, blood magic, change-shape).\nWhat is left reads `disabledIf`, `count`, `requiresEquipped` or an option\nbuilt from a pick or actor flag.\n\nRefs 1190\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(importer): say the engine does not pool mergeable toggles yet\n\nRefs 1190\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep alwaysActive toggles out and namespace suboption predicates\n\nA RollOption with alwaysActive stays in the backlog: a toggle cannot say\n\"always on, only the suboption changeable\" yet. A predicate that reads\n<option>:<suboption> of a toggle in the same entry is now under the option\nnamespace the toggle sets, so the rules that read a suboption activate.\n\nRe-imported RollOption: backlog 364 to 188. Predicates of the entries that\ngained a toggle are patched to match.\n\nRefs 1190\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T18:29:49+10:00",
+          "tree_id": "0f99613fd551224928647eb26c052fbd5b21cf86",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2d0312bca32a900773e99daeb2b0000b96bc6755"
+        },
+        "date": 1796546621868,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 480,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4672,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1270,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6817,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
