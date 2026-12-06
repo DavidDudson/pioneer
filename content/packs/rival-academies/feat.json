@@ -4125,7 +4125,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:sinbladed-spell"]
+        "predicate": ["option:spellshape:sinbladed-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "sinbladed-spell",
+            "label": "Sinbladed Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

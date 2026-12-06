@@ -9542,7 +9542,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:synergistic-spell"]
+        "predicate": ["option:spellshape:synergistic-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "synergistic-spell",
+            "label": "Synergistic Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

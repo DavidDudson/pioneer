@@ -1151,32 +1151,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:familiars-resolve",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BQ50m0Jb9qyoPchi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "familiars-resolve"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:fan-dancer-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.KXPPwGmoKsMa6Ytg",
       "gaps": [
@@ -1338,32 +1312,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:golden-dragons-bounty",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HvbVV8wjJmVmkYt7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "golden-dragons-bounty"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -2340,32 +2288,6 @@
             "selector": "strike-attack-roll",
             "text": "PF2E.SpecificRule.Magus.UnsheathingTheSwordLight.Note",
             "title": "{item|name}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:vexing-tempest",
-      "foundry": "Compendium.pf2e.feats-srd.Item.IsWrDVtDsWDKTPSi",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "vexing-tempest"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]

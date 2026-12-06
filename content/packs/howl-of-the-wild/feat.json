@@ -7125,7 +7125,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:gusting-spell"]
+        "predicate": ["option:spellshape:gusting-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gusting-spell",
+            "label": "Gusting Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
