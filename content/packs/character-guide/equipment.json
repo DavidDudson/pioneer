@@ -1539,7 +1539,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["f5eef0e7-87d1-5d24-af02-de8b7d8d3612"]
   },
   {
     "id": "05dddfa5-8fd1-5050-b30f-86d1f18928ec",

@@ -797,6 +797,78 @@
     }
   },
   {
+    "id": "da2f8303-5e56-588a-82bc-a5c0656208d4",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-bespell-weapon-negative",
+    "name": "Effect: Bespell Weapon (Negative)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "5a69cc04-21ab-56dc-a8c2-bbfa5dcae9ea"
+          },
+          {
+            "type": "text",
+            "text": " if you cast a necromancy spell."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Until the end of your turn, the weapon deals an additional 1d6 negative damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-bespell-weapon-negative",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["picked:effect-bespell-weapon-negative-damage"],
+        "diceNumber": 1,
+        "dieSize": "d6",
+        "damageType": "void"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.G1IRkppxJCYdfqXo"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "turn",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
     "id": "7c048fdd-2b1b-58f1-a3d8-850e9d095153",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -1247,6 +1319,59 @@
       "category": "feat",
       "duration": {
         "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "192fffda-ffa3-5200-af67-05f7cb5fbb10",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-celestial-wings",
+    "name": "Effect: Celestial Wings",
+    "level": 9,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "f2b0fe03-d033-5a76-885a-0947f00df340"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a fly Speed equal to your Speed while you've manifested your wings."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.HfXGhXc9D120gvl5"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute",
+        "expiry": "turn-start"
       }
     }
   },
@@ -4476,13 +4601,13 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.K1IgNCf3Hh2EJwQ9"
     },
+    "supersedes": ["9f632a3e-e418-5741-a3f2-e4359256079b"],
     "data": {
       "category": "feat",
       "duration": {
         "type": "unlimited"
       }
-    },
-    "supersedes": ["9f632a3e-e418-5741-a3f2-e4359256079b"]
+    }
   },
   {
     "id": "7267f99f-af44-5a75-a52d-238290df3c1b",
@@ -5494,6 +5619,69 @@
     }
   },
   {
+    "id": "f9668986-7cd7-5d28-ada6-0a54e04cbd1c",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-educate-allies-ally",
+    "name": "Effect: Educate Allies (Ally)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "50f98a0a-da83-5bd6-b5d2-615745deddff"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": [
+          {
+            "or": ["option:auditory", "option:illusion", "option:linguistic", "option:sonic", "option:visual"]
+          }
+        ],
+        "display": {
+          "label": "Educate Allies (vs. performative effects)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.WrWSieH9Acy6XuzV"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "9fbe1727-53a1-5bbf-aedf-21fc165ae8d7",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -6069,6 +6257,53 @@
     }
   },
   {
+    "id": "f3b3946e-793d-5b1c-860f-dd0f539ae3a7",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-genie-blood-magic-self",
+    "name": "Effect: Genie Blood Magic (Self)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your spellcasting warps reality and distracts your foes. You gain a +1 status bonus to Deception checks for 1 round."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.9AUcoY48H5LrVZiF"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "8f33a592-9bc6-5350-96dc-b0a6e036e7c8",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -6112,6 +6347,62 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "832bd15a-5bcc-5884-aa2e-7bab8f9c113b",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-glamorous-buckler",
+    "name": "Effect: Glamorous Buckler",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Glamorous Buckler"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:deception"],
+        "type": "item",
+        "value": 1,
+        "predicate": ["action:feint"],
+        "display": {
+          "label": "Glamorous Buckler (Feint)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-effects.Item.iEkH8BKLMUa2wxLX"
+    },
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -6484,6 +6775,46 @@
     }
   },
   {
+    "id": "993aa301-1197-5883-a751-5eb1ce782925",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-methodical-debilitations",
+    "name": "Effect: Methodical Debilitations",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The target is unable to flank or provide flanking."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.emSh1VxHVtTmt925"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-end"
+      }
+    }
+  },
+  {
     "id": "3bd46c91-4a72-5273-9543-4222fede2e08",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -6623,6 +6954,53 @@
       }
     ],
     "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.SVGW8CLKwixFlnTv"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "d9b9d817-94cc-534b-8726-7c675d8999d9",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-nymph-blood-magic-self",
+    "name": "Effect: Nymph Blood Magic (Self)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Nymph grace accentuates your movements and distracts your foes, granting you a +1 status bonus to Diplomacy checks for 1 round."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:diplomacy"],
+        "type": "status",
+        "value": 1
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feat-effects.Item.SVGW8CLKwixFlnTv"
     },
@@ -7271,6 +7649,80 @@
     }
   },
   {
+    "id": "e73a9592-9b78-5f52-9cf7-468bb8fdf45e",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-radiant-infusion",
+    "name": "Effect: Radiant Infusion",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "11da5f81-efb5-5de0-85d3-f2a33dcc4c5d"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If the next action you use is to cast "
+          },
+          {
+            "type": "ref",
+            "id": "949e0a89-f44b-598d-8adb-3d9d31db900e"
+          },
+          {
+            "type": "text",
+            "text": " to restore Hit Points to a single living creature, the target deals an additional 1d6 positive damage with its melee weapons and unarmed attacks until the end of its next turn. If the "
+          },
+          {
+            "type": "text",
+            "text": "heal",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " spell is at least 5th level, this damage increases to 2d6, or 3d6 if the spell is at least 8th level."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.cH8JD3ub4eEKuIAD"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "9bd492a7-77f0-53fa-bddf-944bed371102",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -7819,6 +8271,53 @@
     }
   },
   {
+    "id": "d38dd622-f17a-5bfa-a885-5117e8e231cf",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-shadow-blood-magic-perception",
+    "name": "Effect: Shadow Blood Magic (Perception)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Shadows grow deeper around you or one target, imposing a -1 status penalty to Perception for 1 round."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "status",
+        "value": -1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.Nv70aqcQgCBpDYp8"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "7a3d3183-27ce-57ac-80b1-6ba3e8345194",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -7862,6 +8361,130 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "a6cbaae5-2503-519f-a200-4271fa91beef",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-shared-avoidance",
+    "name": "Effect: Shared Avoidance",
+    "level": 10,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "b9b86aa9-6c31-5ab3-9dd3-8301be39d6f5"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Allies within 15 feet of you who are rolling the same saving throw against the same hazard also gain a +2 circumstance bonus to their saving throws."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["option:premonition-of-avoidance", "target:type:hazard"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.svVczVV174KfJRDf"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "dcaf446f-de67-5667-9f5b-2c3fb18f6546",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:effect-shared-clarity",
+    "name": "Effect: Shared Clarity",
+    "level": 18,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "9e81d9ec-b37e-5c8d-a132-8182cf79837e"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Allies within 15 feet of you who failed the same saving throw against the same mental effect can also spend their reactions to reroll the failed saving throw with a +2 circumstance bonus."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": ["option:premonition-of-clarity", "option:mental"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.CUtvkuGSxq1raBIB"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "unlimited"
       }
     }
   },
@@ -8732,6 +9355,401 @@
     }
   },
   {
+    "id": "3f513c77-6c2f-5b2d-b406-cdfe632d1ec3",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-cat-eyes",
+    "name": "Spell Effect: Animal Feature (Cat Eyes)",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain low-light vision."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.dCQCzapIk53xmDo5"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "89e759ae-e8cc-5585-8616-79922f4ed76a",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-claws",
+    "name": "Spell Effect: Animal Feature (Claws)",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a claw attack that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "slashing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage and has the agile, finesse, and unarmed traits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "claw",
+        "category": "unarmed",
+        "traits": ["agile", "finesse", "unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d6",
+          "damageType": "slashing"
+        },
+        "display": {
+          "label": "Claw"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.2wfrhRLmmgPSKbAZ"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "68fd5749-9e8a-557e-aac6-bece7a0c56f6",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-fish-tail",
+    "name": "Spell Effect: Animal Feature (Fish Tail)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a Swim Speed equal to your land Speed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.Xlwt1wpjEKWBLUjK"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "8e65b2d2-0f31-5ed2-87e0-b0eab4dfc077",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-jaws",
+    "name": "Spell Effect: Animal Feature (Jaws)",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a jaws attack that deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d8",
+                "damageType": "piercing"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage and has the unarmed trait."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "jaws",
+        "category": "unarmed",
+        "traits": ["unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d8",
+          "damageType": "piercing"
+        },
+        "display": {
+          "label": "Jaws"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.GhGoZdAZtzZTYCzj"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "70ce68e7-4eb3-5c97-80a5-d7587537d75b",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-owl-eyes",
+    "name": "Spell Effect: Animal Feature (Owl Eyes)",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain darkvision."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.mr6mlkUMeStdChxi"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "1a154dcc-24c2-5e30-8f2d-c56c65ed37d3",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-animal-feature-wings",
+    "name": "Spell Effect: Animal Feature (Wings)",
+    "level": 4,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Animal Feature"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a Fly Speed equal to your land Speed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.1VuHjj32wge2gPOr"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "525762b7-f23e-51d8-b5ab-b20919d752c2",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -8994,6 +10012,117 @@
         "count": 1,
         "unit": "hour",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "fba0c081-e9e2-5480-8323-caa1dd753f5d",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-blood-vendetta-failure",
+    "name": "Spell Effect: Blood Vendetta (Failure)",
+    "level": 2,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Blood Vendetta"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Until the bleeding stops, the target has weakness 1 to piercing and slashing damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Weakness",
+        "type": ["piercing", "slashing"],
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.buXx8Azr4BYWPtFg"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
+  },
+  {
+    "id": "6c2e4cd4-0f07-5a55-b798-de5471ad9af7",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-blood-ward",
+    "name": "Spell Effect: Blood Ward",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Blood Ward"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "option:blood-ward",
+        "toggleable": true,
+        "display": {
+          "label": "Defending vs. target of Blood Ward"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.aDOL3OAEWf3ka9oT"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start",
+        "sustained": true
       }
     }
   },
@@ -9445,6 +10574,64 @@
     }
   },
   {
+    "id": "7482d0be-22a0-59e6-a234-0d2415e6488d",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-gravity-weapon",
+    "name": "Spell Effect: Gravity Weapon",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Gravity Weapon"
+          },
+          {
+            "type": "text",
+            "text": " ."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "damage",
+        "option": "option:gravity-weapon",
+        "toggleable": true,
+        "display": {
+          "label": "First weapon strike this round"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.tNjimcyUwn8afeH6"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "e8decc34-491c-5c31-a1c6-3fb8c7d6bfaf",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -9533,6 +10720,69 @@
         "count": 12,
         "unit": "hour",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "0e0f00e1-551f-5f5b-80df-6da7b1a02fb4",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-hymn-of-healing",
+    "name": "Spell Effect: Hymn of Healing",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Hymn of Healing"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your divine singing mends wounds and provides a temporary respite from harm. The target gains fast healing 2. When you Cast the Spell and the first time each round you Sustain the Spell, the target gains 2 temporary Hit Points, which last for 1 round."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": "@item.level * 2"
+      },
+      {
+        "key": "TempHP",
+        "value": "@item.level * 2"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.C1GAlZ6Gmmw0QIJN"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 4,
+        "unit": "round",
+        "expiry": "turn-start",
+        "sustained": true
       }
     }
   },
@@ -9742,6 +10992,59 @@
     }
   },
   {
+    "id": "094666ad-f186-5c06-9452-33b17e33bdb8",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-life-boost",
+    "name": "Spell Effect: Life Boost",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Life Boost"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FastHealing",
+        "value": "@item.level * 2"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.NQZ88IoKeMBsfjp7"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 4,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "1381ff16-30a8-5a8a-b307-c677f8f57995",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -9945,6 +11248,57 @@
     }
   },
   {
+    "id": "4fa837a3-9fbb-53e9-9ab2-eb65829c97c9",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-magic-hide",
+    "name": "Spell Effect: Magic Hide",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Magic Hide"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.qhNUfwpkD8BRw4zj"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "5d2cae5a-ba7e-5081-bbba-6519f0ed889e",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -10065,6 +11419,56 @@
         "type": "time",
         "count": 1,
         "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "1670c540-18be-52ad-9a2b-ee5fd4bf2a2a",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-phase-familiar",
+    "name": "Spell Effect: Phase Familiar",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar gains resistance to all damage and is immune to precision damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": ["all"],
+        "value": "2 * @item.level + 3"
+      },
+      {
+        "key": "Immunity",
+        "type": ["precision"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.61Hl31nyzt63vvX9"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
         "expiry": "turn-start"
       }
     }
@@ -10299,6 +11703,76 @@
     }
   },
   {
+    "id": "9200dcc6-a5e2-5ac3-90d8-ddf73be39db2",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-song-of-strength",
+    "name": "Spell Effect: Song of Strength",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Song of Strength"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You bolster your allies' physical strength with a hearty exhortation. You and your allies gain a +1 status bonus to Athletics checks and to their DCs against Athletics skill actions such as Disarm, Shove, and Trip."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Note: bonus to DCs is not automatically added.",
+            "marks": ["emphasis"]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "status",
+        "value": 1
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.8adLKKzJy49USYJt"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "29947793-00d0-5e9d-9249-2f0212172781",
     "pack": "advanced-players-guide",
     "kind": "effect",
@@ -10376,6 +11850,51 @@
         "count": 10,
         "unit": "minute",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "2e3ccdda-79a1-5d3f-baf5-f367c400f660",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-stoke-the-heart",
+    "name": "Spell Effect: Stoke the Heart",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Stoke the Heart"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.TpVkVALUBrBQjULn"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start",
+        "sustained": true
       }
     }
   },
@@ -11057,6 +12576,74 @@
         "count": 1,
         "unit": "round",
         "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "030fe043-055a-5a42-8a54-c14d3ab337d7",
+    "pack": "advanced-players-guide",
+    "kind": "effect",
+    "slug": "effect:spell-effect-veil-of-dreams",
+    "name": "Spell Effect: Veil of Dreams",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "text",
+            "text": "Veil of Dreams"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The target takes a -1 status penalty to Perception, attack rolls, and Will saves. This penalty increases to -2 for Will saves against sleep effects."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["attack", "perception", "save:will"],
+        "type": "status",
+        "value": -1
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["save:will"],
+        "type": "status",
+        "value": -1,
+        "predicate": ["option:sleep"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spell-effects.Item.hkLhZsH3T6jc9S1y"
+    },
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start",
+        "sustained": true
       }
     }
   },

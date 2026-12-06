@@ -22550,7 +22550,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["5574e35d-845a-5969-a735-bcb8c3909ac7"]
   },
   {
     "id": "5776012f-e6ec-5a62-8308-6f6278750caf",

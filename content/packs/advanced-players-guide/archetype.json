@@ -2307,5 +2307,39 @@
     "data": {
       "dedication": "b871cc53-b74e-5570-bacd-b1174e99dd52"
     }
+  },
+  {
+    "id": "85013866-057b-5147-ac31-e322ce92182d",
+    "pack": "advanced-players-guide",
+    "kind": "archetype",
+    "slug": "archetype:witch",
+    "name": "Witch",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You have heard the whispers of a distant patron, who sent an emissary to teach you powerful magic."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.eNTStXeuABNPSLjw"
+    },
+    "data": {
+      "dedication": "781b9328-5f08-59d4-85fe-3adad23bf0e8",
+      "multiclass": "e1c65c62-8cc3-5761-8053-27f9f7de3022"
+    }
   }
 ]

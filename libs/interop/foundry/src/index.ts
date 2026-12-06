@@ -46,6 +46,7 @@ export {
   selectCreatures,
   type ReplacedScope,
   selectEntries,
+  placeMisfiled,
   selectReplacedLegacy,
   SkipReason,
   type SkippedEntry,

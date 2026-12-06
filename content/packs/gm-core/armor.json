@@ -125,7 +125,8 @@
       "checkPenalty": 1,
       "speedPenalty": 5,
       "strength": 3
-    }
+    },
+    "supersedes": ["19696685-3d82-5d71-ba09-e2779fd07c31"]
   },
   {
     "id": "1758e36e-80cb-5f1a-8a0f-0596c6412eba",
@@ -309,7 +310,8 @@
         "resilient": 1,
         "property": ["0aa5920c-6430-5a1a-a4a8-0ca008c4fa86"]
       }
-    }
+    },
+    "supersedes": ["6a5c6ec2-4ca3-50cc-87db-bf6719f1ecc0"]
   },
   {
     "id": "93a6a3e7-bf1a-5413-801c-686ceeafc46f",
@@ -455,7 +457,8 @@
       "acBonus": 2,
       "dexCap": 3,
       "strength": 1
-    }
+    },
+    "supersedes": ["3301de91-8f81-5dd9-b022-9f9c0972e967"]
   },
   {
     "id": "2a01c08d-6cfb-5305-83ba-d8ef54bc3601",
@@ -584,7 +587,8 @@
         "resilient": 2,
         "property": ["1100f76c-d253-50b6-82c0-c70593e97e10"]
       }
-    }
+    },
+    "supersedes": ["e8058970-c4f3-5daa-ae0f-1eed9ceac06b"]
   },
   {
     "id": "544f6158-2224-5a00-8784-2b0e59697bee",
@@ -1529,7 +1533,8 @@
         "potency": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["5c915648-a14e-523b-b4f5-094b66a59455"]
   },
   {
     "id": "3ff19f45-ad74-5d78-8ec8-c5bfd265fa72",

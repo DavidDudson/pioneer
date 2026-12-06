@@ -24,6 +24,7 @@ import {
   ImportFile,
   kindDataReport,
   packOutput,
+  placeMisfiled,
   readFoundryRelease,
   RELEASE_FILES,
   selectCreatures,
@@ -405,12 +406,15 @@ const files = await archiveFiles(await archive(pins.config));
 const documentFiles = pins.documents === pins.config ? files : await archiveFiles(await archive(pins.documents));
 const release = readFoundryRelease(documentFiles);
 const config = await loadFoundryConfig(files, path.join(CACHE, pins.config.tag));
-const replaced = replacedLegacy ? await loadReplacedLegacy() : undefined;
+const listed = replacedLegacy ? await loadReplacedLegacy() : undefined;
+
+// `selectReplacedLegacy` places the entries itself; the links need the same placement.
+const replaced = listed === undefined ? undefined : placeMisfiled(release, listed, bookRegistry.books);
 
 const selection =
-  replaced === undefined
+  listed === undefined
     ? selectEntries(release, books, bookRegistry.books)
-    : selectReplacedLegacy(release, { targets: books, books: bookRegistry.books, replaced });
+    : selectReplacedLegacy(release, { targets: books, books: bookRegistry.books, replaced: listed });
 
 console.log(`${pack} at ${pins.documents.tag}, books ${[...books].join(', ')}`);
 

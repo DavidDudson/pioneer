@@ -333,7 +333,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["7d580192-22df-5982-8a90-01a7d371d053"]
   },
   {
     "id": "a5b6ea23-bdd2-5975-9fb7-24b0005e3e27",
@@ -672,7 +673,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["6266e52c-2f42-549f-84ec-35eef43e62c5"]
   },
   {
     "id": "28c74c17-03fa-5cac-a19a-a99af6c37182",
@@ -1299,7 +1301,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["2f9f94a7-7715-5170-bdcc-65aa0d1978f7"]
   },
   {
     "id": "7638d93c-5f16-54fa-ac54-db3d44dabe9d",
@@ -1398,7 +1401,8 @@
         "striking": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["e84fb2f7-ccc5-561e-91a9-6c9a88572fed"]
   },
   {
     "id": "76ec43d8-89e3-545a-9132-3c9b43db0f5f",
@@ -1621,7 +1625,8 @@
         "striking": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["cb3e3479-ce6d-58d4-862e-7835211ba759"]
   },
   {
     "id": "a1f7cf02-4582-54f1-9e9f-9f5ab967e949",
@@ -2315,7 +2320,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["f63441e1-39d0-5f16-aac2-669d30d7072b"]
   },
   {
     "id": "1c7c4cb8-5771-52f5-90e1-c7a8fbdcb8c3",
@@ -2429,7 +2435,8 @@
         "potency": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["e91955a6-eba6-5c19-afcd-aa26cc949e1f"]
   },
   {
     "id": "7b30dc7a-a47b-5b13-a65e-e5e814e4d456",
@@ -3053,7 +3060,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["dd6c04cc-defe-5baf-bc89-ba64a04e6d4c"]
   },
   {
     "id": "b3588ccc-5d25-5c70-bd34-3a31ac929de2",
@@ -3208,7 +3216,8 @@
         "potency": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["ab083a21-72a7-5748-a4ac-8b8934e6cf7b"]
   },
   {
     "id": "eebeccdc-9f17-5237-bdc8-2ef08e5d905f",
@@ -3771,7 +3780,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["23509f3f-ed3d-5adc-988e-76ac575573f5"]
   },
   {
     "id": "30f44d19-1eec-5808-ae18-11a7bb4d8a59",
@@ -4982,7 +4992,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["996f7c04-89f0-55cd-a804-32e10615ef3a"]
   },
   {
     "id": "c4febfa7-6831-58ea-9be8-162865d37ad1",
@@ -5076,7 +5087,8 @@
         "potency": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["b55246a6-b33e-5b5c-a58e-9d0680599e03"]
   },
   {
     "id": "37ab1d34-9a23-5fed-959b-4202b927a90a",
@@ -5430,7 +5442,8 @@
         "striking": 2,
         "property": ["5747a85f-d782-56c0-80af-ba0961339c1b"]
       }
-    }
+    },
+    "supersedes": ["44cbeff4-6f91-5c75-8fba-8d672b586121"]
   },
   {
     "id": "59d7be99-04b6-5969-b577-5b98208fa775",
@@ -6108,7 +6121,8 @@
         "striking": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["06152861-816b-58f9-9ca9-822271d59e96"]
   },
   {
     "id": "e60c6cdb-c342-5ecf-b433-be5dce092cb7",
@@ -6718,7 +6732,8 @@
         "striking": 3,
         "property": ["161a6329-9809-57d5-9b34-c150d2bfe235", "bafaacb5-8430-53b6-b6d9-2dd04e7c6d00"]
       }
-    }
+    },
+    "supersedes": ["f4961139-5bc7-5d10-8720-9292cc726644"]
   },
   {
     "id": "b2a048ab-2e86-51e9-bdd0-4a714fe782d5",
@@ -8475,7 +8490,8 @@
           "spells": ["54bcf730-ab6d-5ba7-9747-86a6debbd00c", "1ca1f242-df46-5466-a3e1-3ae1e1069c1f"]
         }
       ]
-    }
+    },
+    "supersedes": ["9ab0a8cf-684a-58a2-9f74-e39d907b27a9"]
   },
   {
     "id": "c5e529c9-eea2-5ed8-8a0c-b7cd2449dd8c",
@@ -9144,7 +9160,8 @@
           "spells": ["088c1f48-de0f-5b8a-83b3-24ce61a928bc", "989ec875-261d-5d4f-a181-fedf889f9d4b"]
         }
       ]
-    }
+    },
+    "supersedes": ["afc49540-e4a1-5a5d-bf58-d280bb8408a9"]
   },
   {
     "id": "2e06b76e-54cf-5c20-a9a1-d200adc329f1",
@@ -9715,7 +9732,8 @@
           "spells": ["989ec875-261d-5d4f-a181-fedf889f9d4b", "12b87fec-1e48-544a-8e02-78d8f5b1e78b"]
         }
       ]
-    }
+    },
+    "supersedes": ["ea0bc36a-591b-52fa-bad7-141085692daa"]
   },
   {
     "id": "f91cda34-f30c-5704-83bb-fb99f4738914",
@@ -10679,7 +10697,8 @@
           "spells": ["949e0a89-f44b-598d-8adb-3d9d31db900e", "21dc4e33-5894-59e4-8d54-29e69dbc4ae3"]
         }
       ]
-    }
+    },
+    "supersedes": ["8710cfe7-cb63-55dd-85c6-c3f45f92249e"]
   },
   {
     "id": "3a67e314-ea1f-563c-a8d6-bd0b5419885f",
@@ -10896,7 +10915,8 @@
           "spells": ["f7e84331-b195-5f53-9e66-26d7a31225a7", "67633206-076f-520c-b8a2-8d30d756fa26"]
         }
       ]
-    }
+    },
+    "supersedes": ["b06154b7-8446-5752-bf0f-660aea1ef5a3"]
   },
   {
     "id": "15181f36-f205-5478-80ef-0dc4e1bf0b25",
@@ -11558,7 +11578,8 @@
           "spells": ["888ee328-702c-5823-8023-5f7b1c6f813c", "64000c62-eeaa-5b2e-a340-0a6842e50a1e"]
         }
       ]
-    }
+    },
+    "supersedes": ["0fb43fad-8fd9-505b-8719-12e723a07f09"]
   },
   {
     "id": "2ae01ae2-38c1-59c3-8bfa-a812adae37e2",
@@ -12236,7 +12257,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b925c89c-d8c1-5256-b397-266f505eeb80"]
   },
   {
     "id": "04b08916-bcda-5801-accc-f076e63890bb",
@@ -12886,7 +12908,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["cb54d482-5698-5486-a120-dedf700dc257"]
   },
   {
     "id": "1c713796-e5af-5523-9a30-c48fd33cb2ae",
@@ -13508,7 +13531,8 @@
           "spells": ["d67d6680-3ff4-55d5-87da-65012569387d", "b346ac8d-e3aa-5131-af4a-9cbae1f72ff8"]
         }
       ]
-    }
+    },
+    "supersedes": ["01b4019c-6c38-5cf2-8aa9-80ec37c7d6dc"]
   },
   {
     "id": "5e170d8d-0bf8-5765-adf5-6381f51bdc00",
@@ -14170,7 +14194,8 @@
           "spells": ["b9c6ff5d-7757-5750-8536-1486fd82c8a7", "ec6df711-1ab8-5f9d-8e01-6827c947eeff"]
         }
       ]
-    }
+    },
+    "supersedes": ["f36fdf6e-49e6-57ae-98a6-783b49281e49"]
   },
   {
     "id": "ecba3352-d940-5d2c-8be3-2ca2343b5bf7",
@@ -14610,7 +14635,8 @@
         "striking": 2,
         "property": ["53b6c26c-fa24-5543-8c23-d5864b8ff638"]
       }
-    }
+    },
+    "supersedes": ["b9de46cf-c063-5ae8-be5f-547c68e21a5c"]
   },
   {
     "id": "5906021e-4a8e-5adb-92c6-f4c6c9935f04",
@@ -14734,7 +14760,8 @@
         "striking": 1,
         "property": []
       }
-    }
+    },
+    "supersedes": ["c1ef11f8-b3f0-55a2-bcf0-64c12c0aafb8"]
   },
   {
     "id": "525ee798-01a4-5f5d-bf02-d51bab04b9c5",
@@ -15299,6 +15326,7 @@
           "spells": ["813db347-48b2-5dec-bbda-70e18cbe1719", "9dfded9c-826b-57e9-989b-6b4ea568d4b8"]
         }
       ]
-    }
+    },
+    "supersedes": ["02a90c82-0f9a-5047-a68a-8b0d2b622600"]
   }
 ]

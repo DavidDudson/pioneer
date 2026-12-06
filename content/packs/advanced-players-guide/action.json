@@ -1,5 +1,41 @@
 [
   {
+    "id": "682c1558-aa9f-554c-ba15-da540ac970c5",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:accompanist",
+    "name": "Accompanist",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar helps you perform. Whenever you attempt a Performance check, if your familiar is nearby and can act, it accompanies you with chirps, claps, or its own miniature instrument. This grants you a +1 circumstance bonus, or +2 if you're a master in Performance."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.92lgSEPFIDLvKOCF"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
     "id": "247d9bb0-f54c-5a10-b7ba-ef70f102f173",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -873,6 +909,171 @@
     }
   },
   {
+    "id": "035f6bb8-1763-520a-9266-e38a3f7c1492",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:focused-rejuvenation",
+    "name": "Focused Rejuvenation",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you Refocus, you generate magical energy that heals your familiar. Your familiar regains 1 Hit Point per level whenever you Refocus."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.O5TIjqXAuta8iVSz"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
+    }
+  },
+  {
+    "id": "83fc7f5b-db4c-5bfc-9e3a-5d38d9e8261d",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:grasping-tendrils",
+    "name": "Grasping Tendrils",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Prerequisites "
+          },
+          {
+            "type": "ref",
+            "id": "bae91d43-36e2-53a2-8d2c-9c9270eb1c60"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can extend vines or similar tendrils, increasing its reach to 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.LUBS9csNNgRTui4p"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "bf6ec800-2392-52d0-b60c-3ac1eac6ab60",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:independent",
+    "name": "Independent",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In an encounter, if you don't Command your familiar, it still gains 1 action each round. Typically, you still decide how it spends that action, but, the GM might determine that your familiar chooses its own tactics rather than performing your preferred action. This doesn't work with "
+          },
+          {
+            "type": "ref",
+            "id": "d140c7fb-1435-59a7-9ae6-a9fac1d5acb7"
+          },
+          {
+            "type": "text",
+            "text": " or similar abilities that require a command, if you're capable of riding your familiar, or similar situations."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.2fiQzoEKu6YUnrU9"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "44542126-cce6-50fa-9498-1719f585184e",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:innate-surge",
+    "name": "Innate Surge",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Once per day, you can draw upon your familiar's innate magic to replenish your own. You can cast one innate spell gained from an ancestry feat that you have already cast today. You must still Cast the Spell and meet the spell's other requirements."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.D0ltNUJnN7UjJpA1"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      }
+    }
+  },
+  {
     "id": "4ce367ac-388c-5445-8ea7-e50cf8762fa2",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -1113,6 +1314,170 @@
     }
   },
   {
+    "id": "886ce397-e5ff-5e9f-9db5-4a0aaca65efc",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:jinx",
+    "name": "Jinx",
+    "rarity": "common",
+    "traits": ["curse", "necromancy", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can curse another creature with clumsiness. This curse has a range of 30 feet, and you must be able to see your target. The target gets a "
+          },
+          {
+            "type": "check",
+            "statistic": "save:will",
+            "outcomes": {
+              "success": [
+                {
+                  "type": "text",
+                  "text": "The target is unaffected and is temporarily immune for 24 hours."
+                }
+              ],
+              "failure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 1"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ],
+              "criticalFailure": [
+                {
+                  "type": "text",
+                  "text": "The target is "
+                },
+                {
+                  "type": "ref",
+                  "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+                  "label": "Clumsy 2"
+                },
+                {
+                  "type": "text",
+                  "text": " for 1 minute."
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "text": " to resist this jinx, using your class DC or spell DC, whichever is higher."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target is unaffected and is temporarily immune for 24 hours."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target is "
+          },
+          {
+            "type": "ref",
+            "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target is "
+          },
+          {
+            "type": "ref",
+            "id": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
+            "label": "Clumsy 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.hFRHPBj6wjAayNtW"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "day"
+      }
+    }
+  },
+  {
     "id": "e8e0f211-0cc4-5134-bccb-50540d021b7d",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -1239,6 +1604,61 @@
     }
   },
   {
+    "id": "3f28cb30-0940-5ba6-846d-90f4ec29ee6a",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:masters-form",
+    "name": "Master's Form",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can change shape as a single action, transforming into a humanoid of your ancestry with the same age, gender, and build of its true form, though it always maintains a clearly unnatural remnant of its nature, such as a cat's eyes or a serpent's tongue. This form is always the same each time it uses this ability. This otherwise uses the effects of "
+          },
+          {
+            "type": "text",
+            "text": "humanoid form",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ", except the change is purely cosmetic. It only appears humanoid and gains no new capabilities. Your familiar must have the manual dexterity and speech abilities to select this."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.JRP2bdkdCdj2JDrq"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          },
+          {
+            "type": "ability",
+            "ability": "action:speech"
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "bb082a46-cdc5-5031-a984-d996e52e15bc",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -1313,6 +1733,93 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "22bd7dee-8543-5e4b-bd14-4bb02e1b3e67",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:partner-in-crime",
+    "name": "Partner in Crime",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar is your criminal associate. Despite being a minion, your familiar gains 1 reaction at the start of its turns, which it can use only to Aid you on a Deception or Thievery skill check (it still has to prepare to help you as normal for the Aid reaction). It automatically succeeds at its check to Aid you with those skills or automatically critically succeeds if you're a master of the skill in question."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.v7zE3tKQb9G6PaYU"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "97c2664e-acd8-5dc0-a582-ef803d1e7c50",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:plant-form",
+    "name": "Plant Form",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your plant familiar can change shape as a single action, transforming into a Tiny plant of a type roughly similar to the familiar's nature. This otherwise uses the effects of "
+          },
+          {
+            "type": "text",
+            "text": "tree shape",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ". You must have a familiar with the plant trait, such as a leshy, to select this ability."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.57b8u8s3fV0UCrgJ"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "familiar-kind",
+            "kind": "plant"
+          }
+        ]
+      }
     }
   },
   {
@@ -1455,6 +1962,64 @@
             "kind": "homunculus"
           }
         ]
+      }
+    }
+  },
+  {
+    "id": "f5d6f768-6b47-5d84-82a0-dfc514c2505c",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:purify-air",
+    "name": "Purify Air",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Prerequisites "
+          },
+          {
+            "type": "ref",
+            "id": "bae91d43-36e2-53a2-8d2c-9c9270eb1c60"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar recycles air, providing enough oxygen for a Medium creature in areas with stale air, such as a sealed chamber or extradimensional space. If the leshy is within the area of an inhaled poison effect or an effect that relies on smell, creatures within a "
+          },
+          {
+            "type": "template",
+            "shape": "emanation",
+            "size": 15
+          },
+          {
+            "type": "text",
+            "text": " from the leshy gain a +2 circumstance bonus to their saving throws against the effect."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.43xB5UnexISlfRa5"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
       }
     }
   },
@@ -1684,6 +2249,42 @@
     }
   },
   {
+    "id": "b2a19c04-2fc9-51d5-96f6-92f21857c04b",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:resistance",
+    "name": "Resistance",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose two of the following: acid, cold, electricity, fire, poison, or sonic. Your familiar gains resistance equal to half your level against the chosen damage types."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.FcQQLMAJMgOLjnSv"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
     "id": "cee794ad-6ea4-5804-9185-807d6d6d9434",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -1776,6 +2377,82 @@
     }
   },
   {
+    "id": "90f96e40-08be-55c1-a874-897813319eeb",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:share-senses",
+    "name": "Share Senses",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Once every 10 minutes, you can use a single action with the concentrate trait to project your senses into your familiar. When you do, you lose all sensory information from your own body, but can sense through your familiar's body for up to 1 minute. You can Dismiss this effect."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.gPceRQqO847lvSnb"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "master"
+      },
+      "frequency": {
+        "max": 1,
+        "per": "ten-minutes"
+      }
+    }
+  },
+  {
+    "id": "86fddd0d-5d18-5a6a-b6fa-f4696b19a445",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:skilled",
+    "name": "Skilled",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose a skill other than Acrobatics or Stealth. Your familiar's modifier for that skill is equal to your level plus your key spellcasting ability modifier, rather than just your level. You can select this ability repeatedly, choosing a different skill each time."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.jevzf9JbJJibpqaI"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
     "id": "53191795-5953-50f2-855d-2d1511356073",
     "pack": "advanced-players-guide",
     "kind": "action",
@@ -1836,6 +2513,48 @@
       "frequency": {
         "max": 1,
         "per": "day"
+      }
+    }
+  },
+  {
+    "id": "a7649780-7c07-5f76-9a7a-03766b2c1a48",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:spellcasting",
+    "name": "Spellcasting",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose a spell in your repertoire or that you prepared today at least 5 levels lower than your highest-level spell slot. Your familiar can Cast that Spell once per day using your magical tradition, spell attack modifier, and spell DC. If the spell has a drawback that affects the caster, both you and your familiar are affected. You must be able to cast 6th-level spells using spell slots to select this."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.asOhEdyF8CWFbR96"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 6
+          }
+        ]
       }
     }
   },
@@ -1918,6 +2637,127 @@
         "per": "day"
       },
       "selfEffect": "092e1ec3-b551-59c3-98c8-4bb7e9470224"
+    }
+  },
+  {
+    "id": "43c8312b-1b59-5530-85dd-15da05331dc2",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:toolbearer",
+    "name": "Toolbearer",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can carry a set of tools of up to light Bulk. So long as your familiar is adjacent to you, you can draw and replace the tools as part of the action that uses them as if you were wearing them. Your familiar must have the manual dexterity ability to select this."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.uUrsZ4WvhjKjFjnt"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "ability",
+            "ability": "action:manual-dexterity"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "3a087da4-d4bc-5450-a072-34bc6fdac6be",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:touch-telepathy",
+    "name": "Touch Telepathy",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can telepathically communicate with you via touch. If it also has the speech ability, it can telepathically communicate via touch with any creature if they share a language."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.XCqYnlVbLGqEGPeX"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "b21691f4-3114-525e-a08b-2ba49ee853e1",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:tough",
+    "name": "Tough",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar's max HP increase by 2 per level."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["hp"],
+        "type": "untyped",
+        "value": "2 * @level"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.Le8UWr5BU8rV3iBf"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
     }
   },
   {
@@ -2011,6 +2851,114 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "d140c7fb-1435-59a7-9ae6-a9fac1d5acb7",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:valet",
+    "name": "Valet",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can command your familiar to deliver you items more efficiently. Your familiar doesn't use its 2 actions immediately upon your command. Instead, up to twice before the end of your turn, you can have your familiar Interact to retrieve an item of light or negligible Bulk you are wearing and place it into one of your free hands. The familiar can't use this ability to retrieve stowed items. If the familiar has a different number of actions, it can retrieve one item for each action it has when commanded this way."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.9PsptrEoCC4QdM23"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar"
+      }
+    }
+  },
+  {
+    "id": "bc5003b7-7059-524b-bfe3-beda8ce277e6",
+    "pack": "advanced-players-guide",
+    "kind": "action",
+    "slug": "action:verdant-burst",
+    "name": "Verdant Burst",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Prerequisites "
+          },
+          {
+            "type": "ref",
+            "id": "bae91d43-36e2-53a2-8d2c-9c9270eb1c60"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When your familiar dies,it releases its primal energy to cast the 3-action version of "
+          },
+          {
+            "type": "ref",
+            "id": "949e0a89-f44b-598d-8adb-3d9d31db900e"
+          },
+          {
+            "type": "text",
+            "text": ", heightened to a level 1 lower than your highest-level spell slot. The "
+          },
+          {
+            "type": "text",
+            "text": "heal",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " spell gains a status bonus equal to twice the spell's level to the Hit Points it restores to plants. You must be able to cast 2nd-level spells using spell slots to select this familiar ability."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.familiar-abilities.Item.SKIS1xexaOvrecdV"
+    },
+    "data": {
+      "category": "familiar",
+      "familiarAbility": {
+        "type": "familiar",
+        "prerequisites": [
+          {
+            "type": "spell-slot-rank",
+            "rank": 2
+          }
+        ]
+      }
     }
   },
   {

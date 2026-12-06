@@ -3072,7 +3072,8 @@
         "type": "affixed",
         "to": "ground-in-10-foot-radius"
       }
-    }
+    },
+    "supersedes": ["dc3468fa-f456-5264-8261-89704dfd1283"]
   },
   {
     "id": "24411054-9658-55d2-aa7d-eccc8fa573be",
