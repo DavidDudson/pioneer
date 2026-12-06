@@ -1,5 +1,101 @@
 [
   {
+    "id": "5a153b0c-0d66-54c9-b398-7048f767cd6e",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:aasimar",
+    "name": "Aasimar",
+    "rarity": "uncommon",
+    "traits": ["aasimar"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=24"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You descend from celestials or were touched by the celestial realms, gaining an air of awe and grace, as well as features distinctive to your celestial forebears. You gain the aasimar trait, in addition to the traits from your ancestry. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can choose from aasimar feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["self:low-light-vision:from-ancestry"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.1oLMOmLpurfWTTff"
+    },
+    "data": {}
+  },
+  {
+    "id": "0ace1b06-59b6-5d75-8de1-5317350ae3df",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:badlands-orc",
+    "name": "Badlands Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=68"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can "
+          },
+          {
+            "type": "ref",
+            "id": "8feb0055-c96d-5837-9975-f74c8ae6861d"
+          },
+          {
+            "type": "text",
+            "text": " twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.8Gsa8KFsHizEwSHU"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
     "id": "20aa64ee-126c-5181-9e48-a4d9c7cbd36f",
     "pack": "advanced-players-guide",
     "kind": "heritage",
@@ -121,6 +217,63 @@
     }
   },
   {
+    "id": "50e11d13-19ed-5eaf-9890-df063b9bdec0",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:changeling",
+    "name": "Changeling",
+    "rarity": "uncommon",
+    "traits": ["changeling"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your mother was a hag. Your heterochromatic eyes are the most obvious signifier of this parentage, but you likely also have a slighter build, paler skin, and darker hair than most members of your other parent's ancestry. You gain the changeling trait. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can select from changeling feats and feats from your other parent's ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["changeling"]
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["self:low-light-vision:from-ancestry"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.EKY9v7SF1hVsUdbH"
+    },
+    "data": {}
+  },
+  {
     "id": "a67b7fca-d9f5-5045-85f5-8f575554f034",
     "pack": "advanced-players-guide",
     "kind": "heritage",
@@ -168,6 +321,69 @@
     },
     "data": {
       "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "aa302746-7acf-5d2b-8b46-6ae95fdf1085",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:deep-orc",
+    "name": "Deep Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=69"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "f45eddfb-8a29-53e5-be59-32404dd54968",
+            "label": "Terrain Expertise (Underground)"
+          },
+          {
+            "type": "text",
+            "text": " skill feat and the "
+          },
+          {
+            "type": "ref",
+            "id": "f9d4eb12-d26a-55b9-9c18-d65a1203f2ff"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "f45eddfb-8a29-53e5-be59-32404dd54968",
+        "choices": {
+          "terrain": "underground"
+        }
+      },
+      {
+        "key": "GrantItem",
+        "item": "f9d4eb12-d26a-55b9-9c18-d65a1203f2ff"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.wn4EbYk1QN3tyFhh"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
     }
   },
   {
@@ -376,6 +592,53 @@
     "data": {}
   },
   {
+    "id": "6f438b8b-fa7f-593c-9b65-336faa0631a1",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:hold-scarred-orc",
+    "name": "Hold-Scarred Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=70"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the "
+          },
+          {
+            "type": "ref",
+            "id": "511d3396-3e84-58bc-aff4-7e47e1fe6c25"
+          },
+          {
+            "type": "text",
+            "text": " feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "511d3396-3e84-58bc-aff4-7e47e1fe6c25"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.MTTU2t7x6TjvUDnE"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
+    }
+  },
+  {
     "id": "6f6d2b4e-9f42-5877-91d3-cc36efd5a412",
     "pack": "advanced-players-guide",
     "kind": "heritage",
@@ -450,6 +713,61 @@
     },
     "data": {
       "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "840ea575-1532-5470-b4bf-e45b19c41c74",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:jinxed-halfling",
+    "name": "Jinxed Halfling",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=87"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were born with a strange blessing: bereft of the typical halfling luck, you can instead manipulate the fortunes of others. You can never take the "
+          },
+          {
+            "type": "ref",
+            "id": "fbf4729d-2759-5ae9-94d7-90e010d82a56"
+          },
+          {
+            "type": "text",
+            "text": " feat, and you gain the "
+          },
+          {
+            "type": "ref",
+            "id": "886ce397-e5ff-5e9f-9db5-4a0aaca65efc"
+          },
+          {
+            "type": "text",
+            "text": " action."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "886ce397-e5ff-5e9f-9db5-4a0aaca65efc"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.G9Gwfi8ZIva52uGp"
+    },
+    "data": {
+      "ancestry": "ac5eef3f-3bd0-5ead-910b-4aec27c337f8"
     }
   },
   {
@@ -745,6 +1063,90 @@
     },
     "data": {
       "ancestry": "d9e02ac6-fa8f-5177-9a03-d1de22cf1ea4"
+    }
+  },
+  {
+    "id": "31532321-cc4b-54ed-9c92-8a9685c255e4",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:rainfall-orc",
+    "name": "Rainfall Orc",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Heritages.aspx?ID=71"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You've learned to move adeptly through jungle terrain and resist the various ailments common in humid environs."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain a +2 circumstance bonus to Athletics checks to "
+          },
+          {
+            "type": "ref",
+            "id": "61bf6e5e-8e6e-54cb-b6e2-1d09a622d49b"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "ref",
+            "id": "1e4cbbd0-fa36-5261-9a6f-5543718b4769"
+          },
+          {
+            "type": "text",
+            "text": " and a +1 circumstance bonus to saving throws against diseases."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selectors": ["skill:athletics"],
+        "type": "circumstance",
+        "value": 2,
+        "predicate": [
+          {
+            "or": ["action:climb", "action:swim"]
+          }
+        ],
+        "display": {
+          "label": "Rainfall Orc (Climb or Swim)"
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["saving-throw"],
+        "type": "circumstance",
+        "value": 1,
+        "predicate": ["option:disease"],
+        "display": {
+          "label": "Rainfall Orc (vs. disease)"
+        }
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.dwKCwwtWetvPmJks"
+    },
+    "data": {
+      "ancestry": "4802dadc-3f1f-5961-bf99-ec7f53dd1c22"
     }
   },
   {
@@ -1117,6 +1519,64 @@
     "data": {
       "ancestry": "95c47a3a-e3b7-5d7a-b3da-9eff402f9b2a"
     }
+  },
+  {
+    "id": "67b12076-7731-5296-a8df-44ae94122074",
+    "pack": "advanced-players-guide",
+    "kind": "heritage",
+    "slug": "heritage:tiefling",
+    "name": "Tiefling",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Ancestries.aspx?ID=26"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You descend from fiends or bear the mark of the fiendish realms, manifesting as some unusual feature that belies your heritage, such as horns or a tail. You gain the tiefling trait, in addition to the traits from your ancestry. You also gain "
+          },
+          {
+            "type": "ref",
+            "id": "d142ed07-b766-5708-b916-535a7227f684"
+          },
+          {
+            "type": "text",
+            "text": ", or you gain "
+          },
+          {
+            "type": "ref",
+            "id": "293605be-ace3-5649-8997-7084a48aa9b7"
+          },
+          {
+            "type": "text",
+            "text": " if your ancestry already has low-light vision. You can choose from tiefling feats and feats from your ancestry whenever you gain an ancestry feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ActorTraits",
+        "add": ["tiefling"]
+      },
+      {
+        "key": "Sense",
+        "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
+        "predicate": ["self:low-light-vision:from-ancestry"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.heritages.Item.wGMVflH4t1UXrNn5"
+    },
+    "data": {}
   },
   {
     "id": "68630776-2b77-5289-8fbc-04ef24268828",

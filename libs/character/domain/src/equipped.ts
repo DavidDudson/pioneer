@@ -10,7 +10,7 @@ import type { CharacterDocument } from './character-document';
 import { handsFreeOptions } from './character-state-options';
 import { conditionRoots } from './conditions';
 import { exclusiveEffects } from './effect-exclusivity';
-import { badgeOptions, effectRoots } from './effects';
+import { badgeOptions, boonRoots, effectRoots } from './effects';
 import type { ActiveEffect } from './effects';
 import { encumberedRoots } from './encumbered-roots';
 import { equippedRulesOf, fromInventory, rulesOf } from './entry-rules';
@@ -55,6 +55,7 @@ function equippedResolution(document: CharacterDocument, content: ItemContent, s
     }),
     ...encumberedRoots(document, content, slots),
     ...conditionRoots(document.play.conditions),
+    ...boonRoots(document.build.boons),
     ...effectRoots(exclusive.active),
     ...environmentRoots(document.play.environments),
   ];

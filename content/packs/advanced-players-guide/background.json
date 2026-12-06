@@ -47,6 +47,97 @@
     }
   },
   {
+    "id": "ccf6a292-634a-5ef6-8d79-7401a242d4ee",
+    "pack": "advanced-players-guide",
+    "kind": "background",
+    "slug": "background:bandit",
+    "name": "Bandit",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=165"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your past includes no small amount of rural banditry, robbing travelers on the road and scraping by. Whether your robbery was sanctioned by a local noble or you did so of your own accord, you eventually got caught up in the adventuring life. Now, adventure is your stock and trade, and years of camping and skirmishing have only helped."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose two ability boosts. One must be to "
+          },
+          {
+            "type": "text",
+            "text": "Dexterity",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "text",
+            "text": "Charisma",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": ", and one is a free ability boost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're trained in the Intimidation skill and a Lore skill related to the terrain you worked in (such as Desert Lore or Plains Lore). You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "e6d72e36-2721-53ef-a8ea-6d064fcf0867"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:itm",
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "e6d72e36-2721-53ef-a8ea-6d064fcf0867"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.6abqATPjYoF946LD"
+    },
+    "data": {
+      "boosts": [
+        ["cha", "dex"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
     "id": "cacdd5ba-ab09-51d1-87ac-cd22858ef1d7",
     "pack": "advanced-players-guide",
     "kind": "background",
@@ -310,6 +401,97 @@
     }
   },
   {
+    "id": "a2acb941-edb9-52f4-8c92-a54cadb1a6a5",
+    "pack": "advanced-players-guide",
+    "kind": "background",
+    "slug": "background:cook",
+    "name": "Cook",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=168"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You grew up in the kitchens of a tavern or other dining establishment and excelled there, becoming an exceptional cook. Baking, cooking, a little brewing on the side-you've spent lots of time out of sight. It's about time you went out into the world to catch some sights for yourself."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose two ability boosts. One must be to "
+          },
+          {
+            "type": "text",
+            "text": "Constitution",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "text",
+            "text": "Intelligence",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": ", and one is a free ability boost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're trained in the Survival skill and the Cooking Lore skill. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "3c1667fb-9bdc-5e92-acdf-419246199d3b"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:sure",
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "3c1667fb-9bdc-5e92-acdf-419246199d3b"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.3gN09dOT2hMwGcK2"
+    },
+    "data": {
+      "boosts": [
+        ["con", "int"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
     "id": "3527272e-2b23-518b-a64e-4bb3950feda8",
     "pack": "advanced-players-guide",
     "kind": "background",
@@ -396,6 +578,97 @@
     "data": {
       "boosts": [
         ["dex", "int"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
+    "id": "08040229-f641-5635-a050-b000bc79889f",
+    "pack": "advanced-players-guide",
+    "kind": "background",
+    "slug": "background:cultist",
+    "name": "Cultist",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=170"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You were (or still are) a member of a cult whose rites may involve sacred dances to ensure a strong harvest or dire rituals that call upon dark powers. You might have taken up adventuring to further your cult's aims, to initiate yourself into the world's grander mysteries, or to flee unsavory practices or strictures."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose two ability boosts. One must be to "
+          },
+          {
+            "type": "text",
+            "text": "Intelligence",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "text",
+            "text": "Charisma",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": ", and one is a free ability boost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're trained in the Occultism skill and the Lore skill related to your deity or cult. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "840a26de-5474-5054-bb8b-8ee1801b6e22"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Proficiency",
+        "selector": "skill:occ",
+        "rank": "trained"
+      },
+      {
+        "key": "GrantItem",
+        "item": "840a26de-5474-5054-bb8b-8ee1801b6e22"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.fuTLDmihr9Z9e5wa"
+    },
+    "data": {
+      "boosts": [
+        ["cha", "int"],
         ["cha", "con", "dex", "int", "str", "wis"]
       ]
     }
@@ -1819,6 +2092,92 @@
     "data": {
       "boosts": [
         ["cha", "str"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
+    "id": "b79e057a-88cf-509e-86df-4aa467e82a9e",
+    "pack": "advanced-players-guide",
+    "kind": "background",
+    "slug": "background:teacher",
+    "name": "Teacher",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Backgrounds.aspx?ID=180"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are incredibly knowledgeable, skilled, and perhaps even trained to teach children and adults about the world and its wonders. From books to classes, you're committed to imparting knowledge to all. Not everything can be taught or learned from a book, though, so you've become an adventurer to learn subjects more directly and bring that wisdom back to your students."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose two ability boosts. One must be to "
+          },
+          {
+            "type": "text",
+            "text": "Intelligence",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "text",
+            "text": "Wisdom",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": ", and one is a free ability boost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're trained in your choice of the Performance or Society skills, along with the Academia Lore skill. You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "41e50d42-0104-5743-9cd1-733d89c7eb8b"
+          },
+          {
+            "type": "text",
+            "text": " skill feat."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "41e50d42-0104-5743-9cd1-733d89c7eb8b"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.WrKVeUQ6KeRCm9uH"
+    },
+    "data": {
+      "boosts": [
+        ["int", "wis"],
         ["cha", "con", "dex", "int", "str", "wis"]
       ]
     }

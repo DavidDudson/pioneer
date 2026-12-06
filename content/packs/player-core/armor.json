@@ -417,7 +417,8 @@
       "checkPenalty": 2,
       "speedPenalty": 5,
       "strength": 3
-    }
+    },
+    "supersedes": ["0bb6efe8-8e87-5ad0-bccf-2dfc83ff458a"]
   },
   {
     "id": "042d7804-1d2e-58b8-a148-45ea3d9822a6",
@@ -466,7 +467,8 @@
       "checkPenalty": 2,
       "speedPenalty": 5,
       "strength": 3
-    }
+    },
+    "supersedes": ["d969f4e4-d47c-5a69-a113-79730ffda1d9"]
   },
   {
     "id": "876b57d5-e44e-58f1-b040-ab19eb6bd5b2",
@@ -514,7 +516,8 @@
       "dexCap": 3,
       "checkPenalty": 1,
       "strength": 1
-    }
+    },
+    "supersedes": ["041d2968-f963-551f-b99f-aef64dc4d985"]
   },
   {
     "id": "ca91efd7-5930-5a55-8d86-bc70391e3693",
@@ -560,7 +563,8 @@
       "baseItem": "explorers-clothing",
       "acBonus": 0,
       "dexCap": 5
-    }
+    },
+    "supersedes": ["77eb3be5-6147-5666-b287-28c4634108a9"]
   },
   {
     "id": "25f6cde4-3c35-515a-b41b-0a634380ca7f",
@@ -626,7 +630,8 @@
       "checkPenalty": 3,
       "speedPenalty": 10,
       "strength": 4
-    }
+    },
+    "supersedes": ["49a7dee7-1a6e-5f6f-8922-376ee06bb489"]
   },
   {
     "id": "6c6438b9-b581-59d9-8ffa-c23d7a23d501",
@@ -692,7 +697,8 @@
       "checkPenalty": 3,
       "speedPenalty": 10,
       "strength": 3
-    }
+    },
+    "supersedes": ["93d16330-ad51-51aa-8cdc-6e24ff7e0263"]
   },
   {
     "id": "98dd0151-1e7c-564e-bbd1-88771c93fa0a",
@@ -816,7 +822,8 @@
       "checkPenalty": 2,
       "speedPenalty": 5,
       "strength": 2
-    }
+    },
+    "supersedes": ["9d13dd79-d080-553b-8daf-3fb37873a3da"]
   },
   {
     "id": "3966e322-a2d1-57e9-a938-eb314e1948b8",
@@ -864,7 +871,8 @@
       "dexCap": 4,
       "checkPenalty": 1,
       "strength": 0
-    }
+    },
+    "supersedes": ["dca796ab-3893-5d58-b93c-fd1357891b6e"]
   },
   {
     "id": "96b12c5e-def3-51bc-bfc4-6f73a189eac9",
@@ -948,7 +956,8 @@
       "acBonus": 1,
       "dexCap": 3,
       "strength": 0
-    }
+    },
+    "supersedes": ["62e92e41-67b3-59bc-aaa6-014000d8ede9"]
   },
   {
     "id": "8e279ab8-dd61-5af1-b3f5-39090e448195",
@@ -997,7 +1006,8 @@
       "checkPenalty": 2,
       "speedPenalty": 5,
       "strength": 2
-    }
+    },
+    "supersedes": ["89a36d15-46af-5194-b5a8-e1ae487a40f4"]
   },
   {
     "id": "08ac81e2-dbc4-597c-805d-9466ef2fcb28",
@@ -1063,7 +1073,8 @@
       "checkPenalty": 3,
       "speedPenalty": 10,
       "strength": 3
-    }
+    },
+    "supersedes": ["68a75aa7-d060-55d3-b220-38b7983e5fd8"]
   },
   {
     "id": "6e8f688e-e8af-5f14-8d19-78961b746e8c",
@@ -1111,6 +1122,7 @@
       "dexCap": 3,
       "checkPenalty": 1,
       "strength": 1
-    }
+    },
+    "supersedes": ["9c0cddad-828e-5f8c-8723-92893a6086b6"]
   }
 ]

@@ -3296,6 +3296,104 @@
     }
   },
   {
+    "id": "cec78b71-989d-5242-851e-74160ee8909b",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:curse-patron",
+    "name": "Curse Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Foiling foes and undermining those who stand in your way are the tools of the curse patrons."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " occult"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Occultism"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Evil Eye"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "cfa16eeb-cd33-54aa-904d-2c72742cd3ac"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.NAXRmMjj0gcyD7ie"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
+  },
+  {
     "id": "6421caf6-3497-5925-84b7-01bea699111d",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -4055,6 +4153,180 @@
     "data": {}
   },
   {
+    "id": "2302f44b-b392-5bf1-9a77-bab27f437e21",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:familiar-witch",
+    "name": "Familiar (Witch)",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron has sent you a familiar, a mystical creature that teaches you and facilitates your spells. This familiar follows the normal familiar rules, though as it's a direct conduit between you and your patron, it's more powerful than other familiars. Your familiar gains an extra familiar ability, and gains another extra ability at 6th, 12th, and 18th levels."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar is the source and repository of the spells your patron has bestowed upon you, and you must commune with your familiar to prepare your spells each day using your witch spellcasting (see below). Your familiar starts off knowing 10 cantrips, five 1st-level spells, and one additional spell determined by your patron's theme. You choose these spells from the common spells of the tradition determined by your patron or from other spells of that tradition you gain access to."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each time you gain a level, your patron teaches your familiar two new spells of any level you can cast, chosen from common spells of your tradition or others you gain access to. Feats can also grant your familiar additional spells."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your familiar can learn new spells independently of your patron. It can learn any spell on your tradition's spell list by physically consuming a scroll of that spell in a process that takes 1 hour. You can use the "
+          },
+          {
+            "type": "ref",
+            "id": "13e4f0a3-f80a-5735-b1aa-42b37dffd7fa"
+          },
+          {
+            "type": "text",
+            "text": " exploration activity to prepare a special written version of a spell, which your familiar can consume as if it were a scroll. You and your familiar can use the Learn a Spell activity to teach your familiar a spell from another witch's familiar. Both familiars must be present for the entirety of the activity, the spell must be on your spellcasting tradition's spell list, and you must pay the usual cost for that activity, typically in the form of an offering to the other familiar's patron. You can't prepare spells from another witch's familiar."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If your familiar dies, your patron replaces it during your next daily preparations. The new familiar might be a duplicate or reincarnation of your former familiar or a new entity altogether, but it knows the same spells your former familiar knew regardless. Your familiar's death doesn't affect any spells you have already prepared."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.yksPhweBZYVCsE1A"
+    },
+    "data": {}
+  },
+  {
+    "id": "a68184f0-e088-5704-b45b-08dd1c9c3592",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:fate-patron",
+    "name": "Fate Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Through your patron, you gain glimpses of the future and insight into the ever-woven tapestry of time."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " occult"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Occultism"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Nudge Fate"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "566a10d1-097c-5ee1-b473-4e0ab1475228"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.qMZiTugiLCEmkg8h"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
+  },
+  {
     "id": "ca09b41c-9b7a-56f9-b06c-3b351c615cc0",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -4140,6 +4412,104 @@
     },
     "data": {
       "tags": ["swashbuckler-style"]
+    }
+  },
+  {
+    "id": "9c76f868-69e5-53b2-ba1b-6e7ce9024cdc",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:fervor-patron",
+    "name": "Fervor Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron represents a grand ideal or goal, granting you magic to further their mission and bring others to the cause."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " divine"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Religion"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Stoke the Heart"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "15904512-5f17-5bba-b1a0-1f892989912c"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.4IfYHrQMosJNM8hv"
+    },
+    "data": {
+      "tags": ["witch-patron"]
     }
   },
   {
@@ -4823,6 +5193,92 @@
     }
   },
   {
+    "id": "d8caf723-edae-5e18-9695-3bb64b0dd39e",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:hexes",
+    "name": "Hexes",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron and familiar teach you special spells called hexes. A hex is a short-term effect drawn directly from your patron's magic. As such, you can cast only one hex each turn; attempts to cast a second hex spell on that turn fail and the spellcasting actions are lost."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hexes are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to commune with your familiar."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Focus spells are automatically heightened to half your level rounded up. Focus spells don't require spell slots, and you can't cast them using spell slots. Certain feats can give you more focus spells and increase the size of your focus pool, though your focus pool can never hold more than 3 Focus Points."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You learn the "
+          },
+          {
+            "type": "text",
+            "text": "Phase Familiar"
+          },
+          {
+            "type": "text",
+            "text": " hex, which you can cast as a reaction to protect your familiar from harm. You learn most other hexes from witch lessons."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrips"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex cantrips are special hexes that don't cost Focus Points, so you can cast them as often as you like, though you can still cast only one hex each round. Hex cantrips are in addition to the cantrips you choose with your witch spellcasting and aren't counted toward your prepared cantrips. Your hex cantrips are determined by your patron theme."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.9uLh5z2uPo6LDFRY"
+    },
+    "data": {}
+  },
+  {
     "id": "8d508168-2509-5fb2-bb46-e8b6ab7fac80",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -5069,6 +5525,519 @@
     ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.DZWQspPi4IkfXV2E"
+    },
+    "data": {}
+  },
+  {
+    "id": "26d2c42e-dd5b-5ddd-9485-b609da95a4e4",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-death",
+    "name": "Lesson of Death",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=9"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Curse of Death"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "0fc0fff7-19d9-5610-a6c7-b586b4e07cad"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.wRHeY7tCN6HFFF3a"
+    },
+    "data": {}
+  },
+  {
+    "id": "f1b73bf5-c0d2-55cf-a234-f0e03f00d7b5",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-dreams",
+    "name": "Lesson of Dreams",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=1"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Veil of Dreams"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.evKUM58ymuuypRn9"
+    },
+    "data": {}
+  },
+  {
+    "id": "fe749073-b6d7-5809-bc61-d136d6bb0e29",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-elements",
+    "name": "Lesson of Elements",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Elemental Betrayal"
+          },
+          {
+            "type": "text",
+            "text": " hex. Your familiar learns your choice of "
+          },
+          {
+            "type": "ref",
+            "id": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "331c6b08-d0c7-5f40-a23e-692a10a5e4c9"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "34da213b-dfe6-5e19-b7f5-bfc627cadded"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "text",
+            "text": "Pummeling Rubble"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.FuOHRoEU8nHOXZnk"
+    },
+    "data": {}
+  },
+  {
+    "id": "8e5e2411-b269-5f43-9a7c-18db2e3d01d0",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-life",
+    "name": "Lesson of Life",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=3"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Life Boost"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "0169fd36-2fab-563c-b9d2-59d5a5fc0d2f"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.HbREpzudMXPscgCj"
+    },
+    "data": {}
+  },
+  {
+    "id": "3b4d0fd7-f58d-5bdd-8cc0-4299ce3cc16a",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-mischief",
+    "name": "Lesson of Mischief",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=6"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Deceiver's Cloak"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "text",
+            "text": "Mad Monkeys"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.XBgBh3xZhgGQP7lF"
+    },
+    "data": {}
+  },
+  {
+    "id": "568d9d96-ea27-5c25-9f00-81054e55881f",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-protection",
+    "name": "Lesson of Protection",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=4"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Blood Ward"
+          },
+          {
+            "type": "text",
+            "text": " hex; your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "7c5ef7d9-d7ac-5654-b88c-5504257ec3f7"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.KHKe3PmctOFUeh85"
+    },
+    "data": {}
+  },
+  {
+    "id": "1b086948-27cd-5267-b76c-3e29f11c84d2",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-renewal",
+    "name": "Lesson of Renewal",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=10"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Restorative Moment"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "9e74612a-5951-5a86-b13d-31d1a2609c4c"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.7Y2XDqr4gRisjiAG"
+    },
+    "data": {}
+  },
+  {
+    "id": "c96dac79-48e7-536a-b1a9-b402aa3dbd5b",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-shadow",
+    "name": "Lesson of Shadow",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=7"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Malicious Shadow"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "19aa4b7a-5dff-51d4-ad37-c412aab2548e"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.YSxymsAe2Dvq47f2"
+    },
+    "data": {}
+  },
+  {
+    "id": "c56de842-2b61-528f-bbfa-d1c95924ceec",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-snow",
+    "name": "Lesson of Snow",
+    "level": 6,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=8"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Personal Blizzard"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "ad0650c3-31d5-51c2-8226-045ac8442ae8"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.rECRfbkVwHuG06vO"
+    },
+    "data": {}
+  },
+  {
+    "id": "11582387-5d4d-5522-8372-55ea6ad57694",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:lesson-of-vengeance",
+    "name": "Lesson of Vengeance",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Lessons.aspx?ID=5"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Needle of Vengeance"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "9d047a36-41e0-52cd-b23c-ef49e7d4ebf6"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.DtmKrCvsmutVLAhH"
     },
     "data": {}
   },
@@ -5945,6 +6914,76 @@
     "data": {}
   },
   {
+    "id": "a1fb6489-8443-5d05-81c6-42c17f071651",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:mastermind",
+    "name": "Mastermind",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["rogue"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/Rackets.aspx?ID=5"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Where others might use sleight of hand or a silver tongue to achieve their objectives, you rely on your intellect to craft intricate schemes. You likely view your operations as a chess game, always planning 10 steps ahead where others might plan three. You might be a detective determined to solve crimes or a spymaster in the service of a powerful family or nation. If you operate outside the law, you might be an aspiring crime lord or information broker, excellent at directing others toward suitable jobs."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you successfully identify a creature using "
+          },
+          {
+            "type": "ref",
+            "id": "a42c5782-3254-5caf-a640-b2723f983d11"
+          },
+          {
+            "type": "text",
+            "text": ", that creature is "
+          },
+          {
+            "type": "ref",
+            "id": "071324e5-bb4c-5ed2-9e2f-28185b65ded7"
+          },
+          {
+            "type": "text",
+            "text": " against your attacks until the start of your next turn; if you critically succeed, it's off-guard against your attacks for 1 minute."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You're trained in Society and one of the following skills of your choice: Arcana, Nature, Occultism, or Religion. You can choose Intelligence as your key ability score."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.RyOkmu0W9svavuAB"
+    },
+    "data": {
+      "tags": ["rogue-racket"],
+      "keyAttributeOptions": ["int"]
+    }
+  },
+  {
     "id": "c513a70a-95a1-583b-a2f7-6e04dd6e8aa2",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -6300,6 +7339,104 @@
     "data": {}
   },
   {
+    "id": "3882195c-23e9-5621-8806-9aa9c6aaf2b1",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:night-patron",
+    "name": "Night Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron speaks from the shadows, granting you power over darkness and dreams."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " occult"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Occultism"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Shroud of Night"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.XFTWJO6txmLNRLae"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
+  },
+  {
     "id": "8992b6a2-7215-5858-8fc7-f295da99d47d",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -6642,6 +7779,199 @@
     "data": {}
   },
   {
+    "id": "1f9f21b2-454e-574b-90b3-ef6d9c07d696",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:patron",
+    "name": "Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You weren't born with the power to cast spells, nor have you spent years in devotion to tomes, deities, or mystical secrets. Your power comes through a potent being that has chosen you as their vessel to carry forth some agenda in the world. This entity is typically mysterious and distant, revealing little of their identity and motivations, and they grant you spells and other magical powers through a familiar, which serves as a conduit for their power."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A patron might be a deity or demigod, a coven of powerful hags, a fey lord, an archdevil, or a similarly powerful entity, or perhaps multiple such figures workingin tandem. As you gain more of your patron's power, you might learn more about who or what they are-certain combinations of themes and lessons suggest particular patrons or agendas-but patrons empower witches for their own secretive reasons, which they rarely reveal in full."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 1st level, choose your patron's theme, which determines your spellcasting tradition, a skill, a special cantrip you gain, and a spell added to your familiar."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.KPtF29AaeX2sJW0K"
+    },
+    "data": {}
+  },
+  {
+    "id": "b0de780c-d55d-5383-9e7e-d674456990ed",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:patron-theme",
+    "name": "Patron Theme",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Each patron has a theme, regardless of their nature or identity. This theme describes the forces over which the patron grants a witch influence. Some patrons are multifaceted, granting different themes and teaching different lessons to different witches. Your patron's theme determines the following."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Spell List",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " You use this magical tradition and spell list."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Patron Skill",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " You become trained in the listed skill."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hex Cantrip",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " You gain this special hex cantrip."
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Granted Spell",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Your familiar automatically learns the spell listed here, in addition to those you gain through witch spellcasting."
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.nocYmxbi4rqCC2qS"
+    },
+    "data": {}
+  },
+  {
+    "id": "69b3f044-53b1-5550-ad69-731d4282a366",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:patrons-gift",
+    "name": "Patron's Gift",
+    "level": 19,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron grants you the power to command incredible works of magic. You gain a single 10th-level spell slot and can prepare a spell in that slot using witch spellcasting."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Unlike with other spell slots, these spell slots can't be used for abilities that let you cast spells without expending spell slots or abilities that give you more spell slots. You don't gain more 10th-level spells as you level up, though you can take the Patron's Truth feat to gain a second slot."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.cDnFXfl3i5Z2l7JP"
+    },
+    "data": {}
+  },
+  {
     "id": "d3f74ba1-7766-5291-a72c-2019956e9470",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -6790,6 +8120,104 @@
     "data": {}
   },
   {
+    "id": "60efa052-cd4e-5c8b-abf1-5304592e56fa",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:rune-patron",
+    "name": "Rune Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron is one of sigils and symbols, tomes and texts, words and wisdom."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " arcane"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Arcana"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Discern Secrets"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "1e70918d-066f-5a32-938b-48362d1d669e"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.ejmSQOJR5lJv1pzh"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
+  },
+  {
     "id": "2a26b36d-43a7-5a88-9a36-6879b37d635b",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -6890,6 +8318,75 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.cFe6vFb3gSDyNeS9"
     },
     "data": {}
+  },
+  {
+    "id": "8762d4dc-a901-5fba-b1b1-ccef1f901e4b",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:staff-nexus",
+    "name": "Staff Nexus",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["wizard"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide",
+        "aon": "https://2e.aonprd.com/ArcaneThesis.aspx?ID=5"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your thesis maintains that early and intense adoption of staves from the first days of study can create a symbiotic bond between spellcaster and "
+          },
+          {
+            "type": "ref",
+            "id": "fd3dbdff-a113-5bc6-8cf1-3c0a31a2c80e"
+          },
+          {
+            "type": "text",
+            "text": ", allowing them to create remarkable magic together. You've formed such a connection with a makeshift staff you built, and you are ready to infuse any staff you encounter with greater power."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You begin play with a makeshift staff of your own invention. It contains one cantrip and one 1st-level spell, both from your spellbook, but it gains no charges normally during your preparations; you must expend a spell slot to grant it charges in the same way you would add additional charges to a normal staff. You can "
+          },
+          {
+            "type": "ref",
+            "id": "bebc593d-f286-5c5e-8c09-f7dbac2837a8"
+          },
+          {
+            "type": "text",
+            "text": " your makeshift staff into any other type of staff for the new staff's usual cost, adding the two spells you originally chose to the staff you Craft."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 8th level, you can expend two spells instead of one when preparing your staff, adding additional charges equal to the combined levels of the expended spells. At 16th level, you can expend up to a total of three spells to add charges to the staff, adding additional charges equal to the combined levels of all three spells."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.Klb35AwlkNrq1gpB"
+    },
+    "data": {
+      "tags": ["wizard-arcane-thesis"]
+    }
   },
   {
     "id": "d975957e-940b-56c4-a8f0-0b65ce9e9a54",
@@ -8150,6 +9647,56 @@
     "data": {}
   },
   {
+    "id": "907b9401-078b-5925-a49a-58b97c79c7ac",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:warden-spells",
+    "name": "Warden Spells",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["ranger"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your relationship with the world around you extends from the physical to the magical. Certain feats grant you warden spells, which are a type of focus spells. It costs 1 Focus Point (FP) to cast a focus spell. When you gain your first warden spell, you also gain a focus pool of 1 FP. You refill your focus pool during your daily preparations, and you regain 1 FP by spending 10 minutes using the Refocus activity to commune with nature."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your warden spells are primal spells. When you first gain a warden spell, you become trained in primal spell attacks and spell DCs. Your spellcasting ability is Wisdom."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Focus spells are automatically heightened to half your level rounded up. Taking feats can give you more focus spells and increase the size of your focus pool, though your focus pool can never hold more than 3 FP. The full rules for focus spells appear here."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.w3HysrCgDs5uFXKX"
+    },
+    "data": {}
+  },
+  {
     "id": "d635c08c-1088-54fb-bef4-762d4fbedcca",
     "pack": "advanced-players-guide",
     "kind": "class-feature",
@@ -8216,6 +9763,210 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.F5BHEav90oOJ2LwN"
     },
     "data": {}
+  },
+  {
+    "id": "98efac76-ac2b-533a-99b0-ede4a4ec4b01",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:wild-patron",
+    "name": "Wild Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The wild places of the world feel the touch of your patron."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " primal"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Nature"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Wilding Word"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your choice of "
+          },
+          {
+            "type": "ref",
+            "id": "c7eb6251-286a-5188-a071-eabce4497407"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "04e10500-24ff-5259-ad16-55b9555f98f2"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.x2gzQMPvLwHWDdAC"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
+  },
+  {
+    "id": "35e6408d-0adc-535c-b263-0b098bf689f3",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:winter-patron",
+    "name": "Winter Patron",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your patron reflects the frozen reaches of the world, bitterly cruel to those who underestimate that power."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spell List",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " primal"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Patron Skill",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Nature"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hex Cantrip",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Clinging Ice"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted Spell",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "e48e01db-df29-5558-b6a3-a78233bae1d1"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.qf12ubZ07Q0z0NcN"
+    },
+    "data": {
+      "tags": ["witch-patron"]
+    }
   },
   {
     "id": "72019935-7b92-5291-b240-c218b74c5cab",
@@ -8301,5 +10052,799 @@
     "data": {
       "tags": ["swashbuckler-style"]
     }
+  },
+  {
+    "id": "85fdd615-dc25-50d2-a680-1bf006984aac",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:witch-lessons",
+    "name": "Witch Lessons",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A witch's knowledge from their patron comes in the form of lessons, which you can learn by selecting feats like Basic Lesson. Each lesson grants you a hex and teaches your familiar a new spell, adding it to the spells you can prepare using your witch spellcasting. You gain this spell even if it's not on your tradition's spell list."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "BASIC LESSONS",
+            "marks": ["strong"]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can select from these lessons when a feat or another effect grants you a basic lesson."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Dreams",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Veil of Dreams"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of the Elements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Elemental Betrayal"
+          },
+          {
+            "type": "text",
+            "text": " hex. Your familiar learns your choice of "
+          },
+          {
+            "type": "ref",
+            "id": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "331c6b08-d0c7-5f40-a23e-692a10a5e4c9"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "34da213b-dfe6-5e19-b7f5-bfc627cadded"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "text",
+            "text": "Pummeling Rubble"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Life",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Life Boost"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "0169fd36-2fab-563c-b9d2-59d5a5fc0d2f"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Protection",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Blood Ward"
+          },
+          {
+            "type": "text",
+            "text": " hex; your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "7c5ef7d9-d7ac-5654-b88c-5504257ec3f7"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Vengeance",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Needle of Vengeance"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "9d047a36-41e0-52cd-b23c-ef49e7d4ebf6"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "GREATER LESSONS",
+            "marks": ["strong"]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can select from these lessons when a feat or other effect grants you a greater lesson."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Mischief",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Deceiver's Cloak"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "text",
+            "text": "Mad Monkeys"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Shadow",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Malicious Shadow"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "19aa4b7a-5dff-51d4-ad37-c412aab2548e"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Snow",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Personal Blizzard"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "ad0650c3-31d5-51c2-8226-045ac8442ae8"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "MAJOR LESSONS",
+            "marks": ["strong"]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can select from these lessons when a feat or other effect grants you a major lesson."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Bargains",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "ref",
+            "id": "025f0795-0f69-5325-9349-97b0d2f5f7ed"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "72597ff4-3a09-5802-9fd2-d42b78034487"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Death",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Curse of Death"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "0fc0fff7-19d9-5610-a6c7-b586b4e07cad"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Renewal",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Restorative Moment"
+          },
+          {
+            "type": "text",
+            "text": " hex, and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "9e74612a-5951-5a86-b13d-31d1a2609c4c"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lesson of Baba Yaga [RARE]",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the "
+          },
+          {
+            "type": "text",
+            "text": "Glacial Heart",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " hex and your familiar learns "
+          },
+          {
+            "type": "ref",
+            "id": "bb0c1c4f-f273-5089-90d5-cde27bd1b122"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.SOan0fqyFTrkqJLV"
+    },
+    "data": {}
+  },
+  {
+    "id": "07298fa1-26f1-55ca-80e2-c0bca28c08f8",
+    "pack": "advanced-players-guide",
+    "kind": "class-feature",
+    "slug": "class-feature:witch-spellcasting",
+    "name": "Witch Spellcasting",
+    "level": 1,
+    "rarity": "common",
+    "traits": ["witch"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "advanced-players-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Using your familiar as a conduit, your patron provides you the power to cast spells. You can cast spells using the "
+          },
+          {
+            "type": "ref",
+            "id": "f2d0bfa9-9177-516b-944e-f80b331a19a4"
+          },
+          {
+            "type": "text",
+            "text": " activity, and you can supply material, somatic, and verbal components when casting spells."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 1st level, you can prepare up to two 1st-level spells and five cantrips each morning from the spells your familiar knows. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare is called your spell slots."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "As you increase in level as a witch, your number of spell slots and the highest level of spells you can cast from spell slots increase."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Some of your spells require you to attempt a spell attack roll to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key ability is Intelligence, your spell attack rolls and spell DCs use your Intelligence modifier."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightening Spells"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When you get spell slots of 2nd level and higher, you can fill those slots with stronger versions of lower-level spells. This increases the spell's level, heightening it to match the spell slot. Many spells have specific improvements when they are heightened to certain levels."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "content": [
+          {
+            "type": "text",
+            "text": "Cantrips"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A cantrip is a special type of spell that doesn't use spell slots. You can cast a cantrip at will, any number of times per day. A cantrip is always automatically heightened to half your level rounded up-this is usually equal to the highest level of spell you can cast as a witch. For example, as a 1st-level witch, your cantrips are 1st-level spells, and as a 5th-level witch, your cantrips are 3rd-level spells."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "f2d0bfa9-9177-516b-944e-f80b331a19a4"
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": "cantrip",
+        "value": 5
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 1,
+        "value": 2
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 1,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 2,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 3]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 3,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 4,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 5,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 9]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 6,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 6,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 7,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 7,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 8,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 8,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 9,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 9,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "witch",
+        "rank": 10,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 19]
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.classfeatures.Item.zT6QiTMxxj8JYoN9"
+    },
+    "data": {}
   }
 ]

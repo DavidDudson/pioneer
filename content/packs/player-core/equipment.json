@@ -107,7 +107,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["9f20bacc-04dd-5019-9788-245c5fbb884d"]
   },
   {
     "id": "fa6fa403-567c-5444-b0a7-92dc8bbedbd2",
@@ -152,7 +153,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["df0f5478-5819-5777-a350-e8140f3dc247"]
   },
   {
     "id": "dd32bffd-7ea1-5412-8638-1505789dd97d",
@@ -260,7 +262,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["578efa90-501e-59f5-8c5b-56b8b9a8bedd"]
   },
   {
     "id": "91a9a00e-54db-58e8-9a07-a1747cdb8d59",
@@ -310,7 +313,8 @@
         "ignored": 2,
         "heldBulk": "light"
       }
-    }
+    },
+    "supersedes": ["545a8035-0b2b-567f-b48c-0abf3e3852dc"]
   },
   {
     "id": "e1a54fa0-bf61-5edd-9341-41303ae8f310",
@@ -355,7 +359,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["89be361f-c014-5436-b05f-cf1ffcc158e5"]
   },
   {
     "id": "42be926a-8d9e-553a-82df-a49b07eebf27",
@@ -399,7 +404,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["8b461633-0437-53e7-a7b8-455d67fcda68"]
   },
   {
     "id": "653560c3-d545-51c2-8198-c3c2c1a5fdc7",
@@ -444,7 +450,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["4a3c07a9-1189-5293-875c-60e034d24d6a"]
   },
   {
     "id": "474c405c-c7e4-5468-9a5d-db9761113555",
@@ -520,7 +527,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["dcfbc404-2573-5052-8030-3dab62729a0a"]
   },
   {
     "id": "f3a73185-c74e-5f0b-a70e-caae5fe7751f",
@@ -700,7 +708,8 @@
       "container": {
         "capacity": 8
       }
-    }
+    },
+    "supersedes": ["006786ba-52e2-5bbb-98c9-955b7d86326f"]
   },
   {
     "id": "3d910627-8c4a-5620-a27d-ffe11f96ac64",
@@ -825,7 +834,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["5c9a5351-3a96-5e0a-a049-bc6f418c2c71"]
   },
   {
     "id": "b8dc23fa-5383-52f0-bb4b-1b31f5d3d88c",
@@ -1132,7 +1142,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["7b0d551f-7142-5e69-9cc1-e83e9be9b243"]
   },
   {
     "id": "2722b1fa-0fa2-57ec-a481-c2cb54928b31",
@@ -1196,7 +1207,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["a68defae-be02-5ea3-868f-6f9090b4a8e8"]
   },
   {
     "id": "d1af2c54-d6b3-5e1a-a388-5198dd86d9d5",
@@ -1231,7 +1243,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["eb11bd37-cd55-5435-bf50-3f6c2fa21456"]
   },
   {
     "id": "6b190ade-4587-5bee-9d6f-9a5dc3e83a3e",
@@ -1398,7 +1411,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["2f7ee1d1-8d3f-59ae-b23f-3e33d3fa381e"]
   },
   {
     "id": "f560145d-fe97-5024-a391-d0edb96a7669",
@@ -1496,7 +1510,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["58fa7e17-2683-5f23-8c05-6ce77acd414b"]
   },
   {
     "id": "60245d6a-d7d0-5730-a2bb-7575d230e105",
@@ -1686,7 +1701,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["aa08b705-fa99-5273-8daa-e4c3f3873ce2"]
   },
   {
     "id": "3143b873-6ff9-5a96-a0bc-e441c297df14",
@@ -1757,7 +1773,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["08a42b32-4fc1-5fd0-b064-097419d20562"]
   },
   {
     "id": "bfd0b812-4c7f-57f7-9b9c-79aa2b5e4082",
@@ -1847,7 +1864,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["9bd43d28-b51d-5718-bfa0-a36265c71c6d"]
   },
   {
     "id": "995ccdb3-a3e9-599a-82e8-511a55d03847",
@@ -1892,7 +1910,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["f08f60e4-f496-5b51-83f7-0abdad95194c"]
   },
   {
     "id": "08a9699f-907a-5703-9b93-50f54043a095",
@@ -1937,7 +1956,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["83da195c-29f7-5a40-bc63-45242f71e254"]
   },
   {
     "id": "d5382ea0-89b6-523b-a0e1-44a3afa9d63f",
@@ -1982,7 +2002,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["4087598c-230e-59ff-99cc-96c1e41828f1"]
   },
   {
     "id": "25db75c9-6799-5c95-b2f3-6b41b59ff524",
@@ -2017,7 +2038,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["e2fff836-6aaf-5c3b-afa7-b81722cac030"]
   },
   {
     "id": "050458fd-ce2e-53a2-ac9d-e9a790d70513",
@@ -2181,7 +2203,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["087ee56f-8793-508a-9d12-eaf6d5630847"]
   },
   {
     "id": "200db759-9ed0-528d-ad3c-29e2ad4c5eb2",
@@ -2260,7 +2283,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["5c654d64-2fd2-52ae-96e3-bed5a6aa9cf1"]
   },
   {
     "id": "d333c741-0bb7-5b3a-80da-a28481b22b58",
@@ -2392,7 +2416,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["146bd6a5-f462-5d8e-8835-53d1cfa80d0e"]
   },
   {
     "id": "b9b5613f-34f2-5e99-9ba1-001bf91b8605",
@@ -2662,7 +2687,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["da0bd101-ced5-58f2-946e-4cc1f78e542e"]
   },
   {
     "id": "53ef6917-65f7-5269-ab3e-80a8c3bd7119",
@@ -2760,7 +2786,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["b8f3476f-b6e1-5a4b-b4a2-cbc21be2574a"]
   },
   {
     "id": "b937cd13-b787-5e21-b0d2-990106de9f0f",
@@ -3120,7 +3147,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["ddc8574c-3011-5679-8559-eb721f154fb0"]
   },
   {
     "id": "107ef05c-4dcb-5668-8509-7aea4ff4eea9",
@@ -3155,7 +3183,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["8ed0981e-19b6-5a10-9e53-52563d20be69"]
   },
   {
     "id": "30585aa4-515c-547d-ab9f-1fcca896cf6a",
@@ -3190,7 +3219,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["f3ba19b6-503a-52da-be05-b26d460f3b5e"]
   },
   {
     "id": "de0af711-2861-5bf2-bc5b-eff49852e5eb",
@@ -3225,7 +3255,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["e67ed299-ad92-5ada-9f01-7bdbf2325c8f"]
   },
   {
     "id": "d85a6121-e5e5-5c4f-bd8f-ca72e86a6de2",
@@ -3457,7 +3488,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["16df45e6-1427-55e7-9b18-04f8dcb88771"]
   },
   {
     "id": "2d4a4325-6430-5fbf-912b-2c3866cc8e1f",
@@ -3536,7 +3568,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["43fb30de-ec9f-5e7f-a43d-b6238c02a0f0"]
   },
   {
     "id": "14d0028d-3693-5799-9f5f-c5b1a3fd4ec4",
@@ -3590,7 +3623,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["be629307-f751-5cd1-b6aa-4bf1c4779742"]
   },
   {
     "id": "abafb9a2-d9d6-5aaf-9676-b947e4522dda",
@@ -3635,7 +3669,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["287b92b2-b17d-59e6-8c58-60430953be5b"]
   },
   {
     "id": "85cccd80-daf8-56ca-99d6-21e004989edf",
@@ -3680,7 +3715,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["2f4a9ee8-bde0-53a2-8c06-2e6e7c084dd8"]
   },
   {
     "id": "7017674d-a471-5a5f-9e84-2244dbc27df9",
@@ -3720,7 +3756,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["20ba0b9f-a8e2-5907-af1a-a40930326047"]
   },
   {
     "id": "6c1a6066-a4c3-572c-a418-39e2949360a2",
@@ -3861,7 +3898,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["cfe2d719-cfe8-5976-97dc-fac873b21106"]
   },
   {
     "id": "5907d521-0c8e-5b20-b136-4e048d3321cc",
@@ -3906,7 +3944,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["9b475cf8-d9a9-59b8-95c4-5e8a11b0f07b"]
   },
   {
     "id": "9eafb125-de05-59df-ad19-4b30c8ec6a82",
@@ -4007,7 +4046,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["898634e7-9ac2-5ec8-bf31-d6dda6057938"]
   },
   {
     "id": "d1bf4239-d05d-502b-9229-ecf03e296c9c",
@@ -4052,7 +4092,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["03ba9c11-fc10-5e68-9fc4-fe1cd48649f1"]
   },
   {
     "id": "2ab37823-ce43-5128-a933-b42d13f65bec",
@@ -4100,7 +4141,8 @@
       "container": {
         "capacity": 8
       }
-    }
+    },
+    "supersedes": ["a3769f61-bdf7-5054-8562-05f158b0d16d"]
   },
   {
     "id": "838061c2-f66b-503c-8d8c-8e3c1838efbb",
@@ -4149,7 +4191,8 @@
         "ignored": 2,
         "heldBulk": 1
       }
-    }
+    },
+    "supersedes": ["c6b26061-07eb-5a18-a4ae-9e7d18911ef3"]
   },
   {
     "id": "5fe5135c-1f72-518f-a33e-824a30baeee7",
@@ -4282,7 +4325,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["26064a36-0195-5b9b-8772-266264b2d244"]
   },
   {
     "id": "410a99df-053f-58a5-87b8-638e24bc535f",
@@ -4327,7 +4371,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["43531574-a5a1-5a3e-8e72-50fe2af17b9d"]
   },
   {
     "id": "abeb67e9-b4f4-565c-8d12-fda2702b01b9",
@@ -4372,7 +4417,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["300d7102-ea9d-52c9-be1b-764f2f5280a6"]
   },
   {
     "id": "8acd8952-180e-50a6-9f6b-fdcb9a0229df",
@@ -4473,7 +4519,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["4dde56ff-48b7-5233-83c6-3f0af6b1eb7c"]
   },
   {
     "id": "94b6f3c8-4418-55f0-abd1-1ab48a9c606e",
@@ -4632,7 +4679,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["7bf7b8c8-a512-5f09-b450-dfc159335dae"]
   },
   {
     "id": "8480d9b1-de95-5527-8b82-57e4ef796a57",
@@ -4676,7 +4724,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["3896e1eb-bed2-50e3-8c91-22637fe8e595"]
   },
   {
     "id": "986477e4-9ff7-59ca-bd16-6d22c9720ce7",
@@ -4721,7 +4770,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["4fc4c9af-93b0-5fcd-bbd7-609b4606d3b4"]
   },
   {
     "id": "88ae9c79-3374-5b32-8f96-f87c06bbe9e2",
@@ -4826,7 +4876,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["1f4814a9-01cd-5c7e-bd84-91c1a43f05ed"]
   },
   {
     "id": "297ef808-c89f-52c9-be6e-f1b1fb2cef8d",
@@ -5102,7 +5153,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["650727f9-3375-5737-88fd-614d53312a6f"]
   },
   {
     "id": "db850b87-6473-5e28-a576-de48351a8180",
@@ -5191,7 +5243,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["b561be33-fa70-57b6-8513-2ad000174ad2"]
   },
   {
     "id": "e58cead6-6304-5f35-8f34-cfa035d6fd1f",
@@ -5245,7 +5298,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["31353e45-68d7-529f-bb30-cc330f56466f"]
   },
   {
     "id": "b6b932e2-44b8-5812-a5e5-61b46397d40b",
@@ -5332,7 +5386,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["4ac14e02-a29e-5188-a4ac-5ebb41d4ea6a"]
   },
   {
     "id": "939990e0-98d4-5ea9-a2da-c734ce933608",
@@ -5465,6 +5520,7 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["8c9e98e7-d432-543d-83bd-78e352385259"]
   }
 ]

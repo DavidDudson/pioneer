@@ -13747,7 +13747,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1c588f98-ea6e-5571-a8c6-cc17468646cb"]
   },
   {
     "id": "3ad805d5-082b-50ad-95d6-8f3c6106c927",
@@ -22297,7 +22298,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["4860e526-5a24-52ab-88ba-9b00c1326036"]
   },
   {
     "id": "28a01ea5-6880-521c-bbdb-6587e6b7adf4",

@@ -1547,6 +1547,49 @@
     }
   },
   {
+    "id": "970aa241-1232-5dd6-871a-6120876b173a",
+    "pack": "secrets-of-magic",
+    "kind": "feat",
+    "slug": "feat:cantrip-expansion-magus",
+    "name": "Cantrip Expansion (Magus)",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["magus"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dedicated study allows you to prepare a wider range of simple spells."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You can prepare two additional cantrips each day."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.t2Uvf6W8Z116DYvo"
+    },
+    "data": {
+      "category": "class"
+    }
+  },
+  {
     "id": "77076f96-d226-5f53-a6e7-db143a0cd4a2",
     "pack": "secrets-of-magic",
     "kind": "feat",
@@ -6160,6 +6203,60 @@
             {
               "type": "text",
               "text": "link spells"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "814a59fd-23d4-5466-ba8e-d49a418c338e",
+    "pack": "secrets-of-magic",
+    "kind": "feat",
+    "slug": "feat:link-wellspring",
+    "name": "Link Wellspring",
+    "level": 18,
+    "rarity": "common",
+    "traits": ["summoner"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your bond replenishes your focus. If you have spent at least 3 Focus Points since the last time you "
+          },
+          {
+            "type": "ref",
+            "id": "89b88561-9f33-536d-886d-928d556a2f70",
+            "label": "Refocused"
+          },
+          {
+            "type": "text",
+            "text": ", you recover 3 Focus Points when you Refocus instead of 1."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feats-srd.Item.5fd95NhJJ55hm0Qt"
+    },
+    "data": {
+      "category": "class",
+      "prerequisites": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Link Focus"
             }
           ]
         }
