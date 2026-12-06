@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796541538996,
+  "lastUpdate": 1796541759796,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -8998,6 +8998,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6ef24f4325ab57bf7db426ee570f6d2d9ef57a39",
+          "message": "feat(interop): detect Automatic Bonus Progression in a Pathbuilder import (#2777)\n\n* feat(interop): detect Automatic Bonus Progression in a Pathbuilder import\n\nA Pathbuilder export whose mods list a \"Potency Bonus\" now turns on the\nAutomatic Bonus Progression variant for the imported character. The\nimport stores no modifier for those bonuses, so the variant supplies\nthem once, by level.\n\nCloses #2229\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(interop): act on mob-review for ABP import detection\n\nName the detector's boolean for what it asks, trim its comment, match the\nmod type whatever its case, and cover the import wiring end to end.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(api): update Pathbuilder golden totals for imported ABP\n\nThe import now enables Automatic Bonus Progression for both fixtures.\nPerception and the saves agree with the export; skills read high\nbecause the variant's skill bonus covers every skill (#2813).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T17:09:16+10:00",
+          "tree_id": "a27a9162d516884c553da12f644a45d870d5e7ec",
+          "url": "https://github.com/DavidDudson/pioneer/commit/6ef24f4325ab57bf7db426ee570f6d2d9ef57a39"
+        },
+        "date": 1796541754674,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 479,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4666,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1266,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6810,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
