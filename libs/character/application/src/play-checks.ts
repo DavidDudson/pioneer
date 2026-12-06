@@ -50,6 +50,8 @@ const COMPANION_MESSAGES = {
   [CompanionProblem.Unknown]: 'character.validation.companionUnknown',
   [CompanionProblem.Illegal]: 'character.validation.companionIllegal',
   [CompanionProblem.Inactive]: 'character.validation.companionInactive',
+  [CompanionProblem.Commanded]: 'character.validation.companionCommanded',
+  [CompanionProblem.Supporting]: 'character.validation.companionSupporting',
 } as const satisfies Record<CompanionProblem, string>;
 
 /** Refuses a companion status edit for a companion the character does not have live, or one its status cannot move to. */

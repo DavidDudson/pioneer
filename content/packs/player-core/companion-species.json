@@ -87,7 +87,30 @@
         ],
         "senses": ["low-light vision"],
         "support": "Your ape threatens your foes with menacing growls. Until the start of your next turn, if you hit and deal damage to a creature in your ape's reach, the creature becomes frightened 1.",
-        "maneuver": "Frightening Display"
+        "maneuver": "Frightening Display",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your ape threatens your foes with menacing growls. Until the start of your next turn, if you hit and deal damage to a creature in your ape's reach, the creature becomes frightened 1."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "text": "The ape attempts to Demoralize the target. The display has the visual trait and needs no shared language. While the target is frightened by it, the target is off-guard to the ape."
+        }
       }
     }
   },
@@ -176,7 +199,30 @@
         ],
         "senses": ["low-light vision"],
         "support": "Your arboreal sapling plants roots around your foe, impeding its movement. Until the start of your next turn, if you hit and deal damage to a creature in your arboreal sapling's reach, the first square the creature moves into after taking that damage is difficult terrain.",
-        "maneuver": "Throw Rock"
+        "maneuver": "Throw Rock",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your arboreal sapling plants roots around your foe, impeding its movement. Until the start of your next turn, if you hit and deal damage to a creature in your arboreal sapling's reach, the first square the creature moves into after taking that damage is difficult terrain."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "text": "The sapling Interacts to pick up or retrieve a rock, then makes a ranged rock Strike with it: 2d6 bludgeoning (3d6 for a specialized companion), range increment 30 feet."
+        }
       }
     }
   },
@@ -273,12 +319,38 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your badger digs around your foe's position, interfering with its footing. Until the start of your next turn, if you hit and deal damage to a creature your badger threatens, the target can't use a Step action (unless it can Step through difficult terrain) until it moves from its current position.",
-        "maneuver": "Badger Rage"
+        "maneuver": "Badger Rage",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your badger digs around your foe's position, interfering with its footing. Until the start of your next turn, if you hit and deal damage to a creature your badger threatens, the target can't use a Step action (unless it can Step through difficult terrain) until it moves from its current position."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["concentrate", "emotion", "mental"],
+          "requirements": "The badger isn't fatigued or raging.",
+          "text": "The badger rages for 1 minute, ending early if no enemies it can perceive remain or it falls unconscious, and it cannot stop voluntarily. Its jaws Strikes deal 4 extra damage and its claw Strikes 2 extra. It takes a -1 penalty to AC and cannot use concentrate actions, but can still Seek. It cannot rage again for 1 minute after it stops."
+        }
       }
     }
   },
@@ -365,7 +437,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "wing",
@@ -374,7 +447,8 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": [
@@ -382,7 +456,30 @@
           "low-light vision"
         ],
         "support": "Your bat flaps around your foes' arms and faces, getting in the way of their attacks. Until the start of your next turn, creatures in your bat's reach that you damage with Strikes take a –1 circumstance penalty to their attack rolls.",
-        "maneuver": "Wing Thrash"
+        "maneuver": "Wing Thrash",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your bat flaps around your foes' arms and faces, getting in the way of their attacks. Until the start of your next turn, creatures in your bat's reach that you damage with Strikes take a –1 circumstance penalty to their attack rolls."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The bat makes wing Strikes against up to three adjacent foes. Each counts toward its multiple attack penalty, which increases only after all the attacks are made."
+        }
       }
     }
   },
@@ -475,12 +572,46 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your bear mauls your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the bear's reach with a Strike, the creature takes 1d8 slashing damage from the bear. If your bear is nimble or savage, the slashing damage increases to 2d8.",
-        "maneuver": "Bear Hug"
+        "maneuver": "Bear Hug",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "damageType": "slashing",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d8",
+            "damageType": "slashing",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The bear's last action was a successful claw Strike.",
+          "text": "The bear makes another claw Strike against the same target. If it hits, the target is also grabbed, as if the bear had successfully Grappled it."
+        }
       }
     }
   },
@@ -567,7 +698,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "talon",
@@ -576,12 +708,47 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision"],
         "support": "The bird pecks at your foes' eyes when you create an opening. Until the start of your next turn, your Strikes that damage a creature that your bird threatens also deal 1d4 persistent bleed damage, and the target is dazzled until it removes the bleed damage. If your bird is nimble or savage, the persistent bleed damage increases to 2d4.",
-        "maneuver": "Flyby Attack"
+        "maneuver": "Flyby Attack",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "damageType": "bleed",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "damageType": "bleed",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The bird Flies and makes a talon Strike at any point along the way."
+        }
       }
     }
   },
@@ -670,7 +837,41 @@
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your boar gores your foes. Until the start of your next turn, your Strikes that damage a creature in your boar's reach also deal 1d6 persistent bleed damage. If your boar is nimble or savage, the persistent bleed damage increases to 2d6.",
-        "maneuver": "Boar Charge"
+        "maneuver": "Boar Charge",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "bleed",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The boar Strides twice in a straight line, then makes a tusk Strike. If it moved at least 20 feet, it gets a +2 circumstance bonus to the attack roll."
+        }
       }
     }
   },
@@ -763,7 +964,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "claw",
@@ -772,13 +974,38 @@
               "dice": 1,
               "die": "d4",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "special": ["Your cat deals 1d4 extra precision damage against off-guard targets."],
         "support": "Your cat throws your enemies off-balance when you create an opening. Until the start of your next turn, your Strikes that deal damage to a creature within your cat's reach make the target off-guard until the end of your next turn.",
-        "maneuver": "Cat Pounce"
+        "maneuver": "Cat Pounce",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your cat throws your enemies off-balance when you create an opening. Until the start of your next turn, your Strikes that deal damage to a creature within your cat's reach make the target off-guard until the end of your next turn."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["flourish"],
+          "text": "The cat Strides, then Strikes. If it was undetected at the start of Cat Pounce, it stays undetected until after the attack."
+        }
       }
     }
   },
@@ -883,13 +1110,38 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision"],
         "special": ["The crocodile can hold its breath for about 2 hours."],
         "support": "Your crocodile clamps its jaws on your foe, refusing to let go. Until the start of your next turn, if your Strike damages a creature in your crocodile's reach, your crocodile can latch onto the creature. While thus attached, the crocodile can move along with the target whenever the target moves until the end of your next turn. Your crocodile can latch onto only one creature in this way, and it must release the creature to make a jaws Strike. If the target is smaller than the crocodile, it takes a –10-foot circumstance penalty to its Speeds and can't Fly while the crocodile is latched on.",
-        "maneuver": "Death Roll"
+        "maneuver": "Death Roll",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your crocodile clamps its jaws on your foe, refusing to let go. Until the start of your next turn, if your Strike damages a creature in your crocodile's reach, your crocodile can latch onto the creature. While thus attached, the crocodile can move along with the target whenever the target moves until the end of your next turn. Your crocodile can latch onto only one creature in this way, and it must release the creature to make a jaws Strike. If the target is smaller than the crocodile, it takes a –10-foot circumstance penalty to its Speeds and can't Fly while the crocodile is latched on."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The crocodile has a creature grabbed.",
+          "text": "The crocodile makes a jaws Strike against the grabbed creature with a +2 circumstance bonus. On a hit it also knocks the creature prone. On a miss it releases the creature."
+        }
       }
     }
   },
@@ -973,7 +1225,8 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           },
           {
             "slug": "talon",
@@ -982,12 +1235,37 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your raptor constantly darts into flanking position. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks.",
-        "maneuver": "Darting Attack"
+        "maneuver": "Darting Attack",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your raptor constantly darts into flanking position. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "traits": ["flourish"],
+          "text": "The raptor Steps up to 10 feet and then Strikes, or Strikes and then Steps up to 10 feet."
+        }
       }
     }
   },
@@ -1080,13 +1358,38 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "special": ["mount"],
         "support": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
-        "maneuver": "Gallop"
+        "maneuver": "Gallop",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "traits": ["move"],
+          "text": "The horse Strides twice with a +10-foot circumstance bonus to its Speed."
+        }
       }
     }
   },
@@ -1179,13 +1482,38 @@
               "dice": 1,
               "die": "d6",
               "damageType": "bludgeoning"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "special": ["mount"],
         "support": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
-        "maneuver": "Gallop"
+        "maneuver": "Gallop",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "traits": ["move"],
+          "text": "The horse Strides twice with a +10-foot circumstance bonus to its Speed."
+        }
       }
     }
   },
@@ -1293,7 +1621,45 @@
         "senses": ["darkvision"],
         "special": ["mount"],
         "support": "Your drake snorts fire in your foes' faces. Until the start of your next turn, each time you Strike while riding the drake and hit a creature in the drake's reach, the creature takes 1d4 fire damage from the drake. If your drake is nimble or savage, the fire damage increases to 2d4.",
-        "maneuver": "Fire Breath"
+        "maneuver": "Fire Breath",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d4",
+            "damageType": "fire",
+            "predicate": [
+              "target:within-companion-reach",
+              "situation:companion:mounted",
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d4",
+            "damageType": "fire",
+            "predicate": [
+              "target:within-companion-reach",
+              "situation:companion:mounted",
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "frequency": {
+            "max": 1,
+            "per": "hour"
+          },
+          "text": "The drake breathes a 30-foot cone of fire that deals 1d6 fire damage for every 2 levels to creatures in the area, with a basic Reflex save. The DC is a trained DC from the drake's Constitution modifier, or expert if specialized. It can do this once per hour."
+        }
       }
     }
   },
@@ -1395,7 +1761,8 @@
               "dice": 1,
               "die": "d6",
               "damageType": "slashing"
-            }
+            },
+            "traits": ["agile"]
           }
         ],
         "senses": ["darkvision"],
@@ -1403,7 +1770,41 @@
           "The scorpion's stinger attack deals an additional 1d4 poison damage or 2d4 poison damage if the scorpion is a specialized companion."
         ],
         "support": "Your scorpion drips poison from its stinger when you create an opening. Until the start of your next turn, your Strikes that damage a creature in your scorpion's reach also deal 1d6 persistent poison damage. If your scorpion is nimble or savage, the persistent poison damage increases to 2d6.",
-        "maneuver": "Grab and Sting"
+        "maneuver": "Grab and Sting",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d6",
+            "damageType": "poison",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d6",
+            "damageType": "poison",
+            "category": "persistent",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "two",
+          "text": "The scorpion makes a pincer Strike. If it hits, the target is grabbed until the end of your next turn, and the scorpion then makes a stinger Strike against it."
+        }
       }
     }
   },
@@ -1507,7 +1908,46 @@
           "The shark has the aquatic trait. Its blood scent enables it to smell blood in the water from up to 1 mile away."
         ],
         "support": "When your shark senses blood, it tears into your enemies. Until the start of your next turn, each time you hit a creature in the shark's reach with a Strike and deal slashing or piercing damage, the creature takes 1d8 slashing damage from the shark. If your shark is nimble or savage, the slashing damage increases to 2d8.",
-        "maneuver": "Shred"
+        "maneuver": "Shred",
+        "supportRules": [
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 1,
+            "dieSize": "d8",
+            "damageType": "slashing",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["damage:type:slashing", "damage:type:piercing"]
+              },
+              {
+                "nor": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          },
+          {
+            "key": "DamageDice",
+            "selectors": ["strike-damage"],
+            "diceNumber": 2,
+            "dieSize": "d8",
+            "damageType": "slashing",
+            "predicate": [
+              "target:within-companion-reach",
+              {
+                "or": ["damage:type:slashing", "damage:type:piercing"]
+              },
+              {
+                "or": ["self:companion:tier:nimble", "self:companion:tier:savage"]
+              }
+            ]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The shark hit with a jaws Strike on its most recent action this turn.",
+          "text": "The target of that Strike takes 2d8 slashing damage, or 3d8 for a specialized companion."
+        }
       }
     }
   },
@@ -1595,12 +2035,37 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your snake holds your enemies with its coils, interfering with reactions. Until the start of your next turn, any creature your snake threatens can't use reactions triggered by your actions unless its level is higher than yours.",
-        "maneuver": "Constrict"
+        "maneuver": "Constrict",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your snake holds your enemies with its coils, interfering with reactions. Until the start of your next turn, any creature your snake threatens can't use reactions triggered by your actions unless its level is higher than yours."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The snake has a smaller creature grabbed.",
+          "text": "The snake deals 12 bludgeoning damage to the grabbed creature (20 if specialized), which makes a basic Fortitude save against your class DC."
+        }
       }
     }
   },
@@ -1684,12 +2149,37 @@
               "dice": 1,
               "die": "d8",
               "damageType": "piercing"
-            }
+            },
+            "traits": ["finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your wolf tears tendons with each opening. Until the start of your next turn, your Strikes that damage creatures your wolf threatens give the target a –5-foot status penalty to its Speeds for 1 minute (–10 on a critical success).",
-        "maneuver": "Takedown"
+        "maneuver": "Takedown",
+        "supportRules": [
+          {
+            "key": "Note",
+            "selectors": ["strike-damage"],
+            "title": "Support Benefit",
+            "text": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your wolf tears tendons with each opening. Until the start of your next turn, your Strikes that damage creatures your wolf threatens give the target a –5-foot status penalty to its Speeds for 1 minute (–10 on a critical success)."
+                  }
+                ]
+              }
+            ],
+            "predicate": ["target:within-companion-reach"]
+          }
+        ],
+        "maneuverAction": {
+          "cost": "one",
+          "requirements": "The companion's last action was a successful jaws Strike.",
+          "text": "The wolf automatically knocks the target of that Strike prone."
+        }
       }
     }
   }

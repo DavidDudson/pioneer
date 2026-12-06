@@ -1,12 +1,30 @@
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { Frequency } from './action';
 import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute';
 import { ContentText } from './content-text';
+import { ActionCostSchema } from './rich-text';
+import { RuleReferences } from './rule-reference';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
+import { Trait } from './trait';
 import { Feet, HitPoints } from './units';
 import { WeaponDamage } from './weapon';
+
+/**
+ * An advanced maneuver as the action the companion takes: what it costs, its traits, what must hold, how often, and
+ * what it does. The effect is wording until a rule element can apply a condition or a timed effect to a target.
+ */
+export const CompanionManeuver = z.strictObject({
+  cost: ActionCostSchema,
+  traits: z.array(Trait).readonly().optional(),
+  requirements: ContentText.optional(),
+  frequency: Frequency.optional(),
+  text: ContentText,
+});
+
+export type CompanionManeuver = z.infer<typeof CompanionManeuver>;
 
 /** The skills a companion can have, with the attribute each one uses. A Lore is not one of them. */
 export const CompanionSkill = {
@@ -67,6 +85,8 @@ export const CompanionAttack = z.strictObject({
   /** The attribute that adds to the attack and its damage: Strength, or Dexterity for a finesse attack. */
   attribute: AttributeSchema,
   damage: WeaponDamage,
+  /** The traits the book lists on the attack: agile, finesse, and the like. A tier's magical is not among them. */
+  traits: z.array(Trait).readonly().optional(),
 });
 
 export type CompanionAttack = z.infer<typeof CompanionAttack>;
@@ -93,6 +113,13 @@ export const CompanionStatBlock = z.strictObject({
   support: ContentText.optional(),
   /** The name of the advanced maneuver a nimble or savage companion of the species learns. */
   maneuver: ContentText.optional(),
+  /** The advanced maneuver as an action, when the species lists one. */
+  maneuverAction: CompanionManeuver.optional(),
+  /**
+   * The Support Benefit as rule elements (held as references, typed with `RuleElements` where they are read), active until the start of the master's next turn. A benefit the elements
+   * cannot yet express (a condition on the target, a latch) is a `Note` of its wording, a recorded gap.
+   */
+  supportRules: RuleReferences.optional(),
   attacks: z.array(CompanionAttack).min(1).readonly(),
 });
 

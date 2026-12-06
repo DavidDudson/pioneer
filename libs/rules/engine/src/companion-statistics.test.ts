@@ -17,6 +17,7 @@ import {
   Proficiency,
   RuleSlug,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 
 import { CompanionSource } from './companion-statistic-types';
@@ -227,7 +228,81 @@ describe('the Support Benefit and the advanced maneuver of a species', () => {
     expect(wording([CompanionTier.Mature, CompanionTier.Savage]).maneuver).toBe(ContentText.parse('Bear Hug'));
   });
 
+  test('gives the Support Benefit rules the block lists, none otherwise', () => {
+    const rules = [
+      {
+        key: 'Note',
+        selectors: ['strike-damage'],
+        text: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bites.' }] }],
+      },
+    ];
+
+    const ruled = CompanionStatBlock.parse({ ...worded, supportRules: rules });
+
+    const stats = deriveCompanionStatistics({
+      level: Level.parse(6),
+      block: ruled,
+      tiers: new Set(),
+      proficiencyBonus: proficiencyAt(6),
+    });
+
+    expect(stats.supportRules).toHaveLength(1);
+    expect(derive(6, []).supportRules).toStrictEqual([]);
+  });
+
+  test('gives the maneuver as an action once the companion is nimble or savage', () => {
+    const action = { cost: 'one', requirements: 'The bear hit.', text: 'Grabs the target.' };
+    const block = CompanionStatBlock.parse({ ...worded, maneuverAction: action });
+
+    function actionAt(tiers: ReadonlyArray<CompanionTier>): CompanionStatistics['maneuverAction'] {
+      return deriveCompanionStatistics({
+        level: Level.parse(6),
+        block,
+        tiers: new Set(tiers),
+        proficiencyBonus: proficiencyAt(6),
+      }).maneuverAction;
+    }
+
+    expect(actionAt([CompanionTier.Mature])).toBeUndefined();
+    expect(actionAt([CompanionTier.Mature, CompanionTier.Savage])?.cost).toBe('one');
+  });
+
   test('has neither when the block words neither', () => {
     expect([derive(6, []).support, derive(6, [CompanionTier.Nimble]).maneuver]).toStrictEqual([undefined, undefined]);
+  });
+});
+
+describe('the traits of a strike', () => {
+  const clawed = CompanionStatBlock.parse({
+    ...bear,
+    attacks: [{ ...bear.attacks[0], traits: ['agile'] }],
+  });
+
+  function traitsAt(tiers: ReadonlyArray<CompanionTier>): ReadonlyArray<Trait> {
+    const [strike] = deriveCompanionStatistics({
+      level: Level.parse(6),
+      block: clawed,
+      tiers: new Set(tiers),
+      proficiencyBonus: proficiencyAt(6),
+    }).strikes;
+
+    return strike?.traits ?? [];
+  }
+
+  test('are the block’s own while the companion is young or mature', () => {
+    expect(traitsAt([])).toStrictEqual([Trait.parse('agile')]);
+    expect(traitsAt([CompanionTier.Mature])).toStrictEqual([Trait.parse('agile')]);
+  });
+
+  test('gain magical once the companion is nimble or savage', () => {
+    const expected = [Trait.parse('agile'), Trait.parse('magical')];
+
+    expect(traitsAt([CompanionTier.Mature, CompanionTier.Nimble])).toStrictEqual(expected);
+    expect(traitsAt([CompanionTier.Mature, CompanionTier.Savage])).toStrictEqual(expected);
+  });
+
+  test('are none for a block that lists none, until magical', () => {
+    expect(derive(6, []).strikes[0]?.traits).toStrictEqual([]);
+    expect(derive(6, [CompanionTier.Savage]).strikes[0]?.traits).toStrictEqual([Trait.parse('magical')]);
   });
 });

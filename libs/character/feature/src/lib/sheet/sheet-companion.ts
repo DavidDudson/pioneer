@@ -6,7 +6,7 @@ import { CompanionCardMovement, CompanionCardStatus, CompanionCardTier } from '@
 import type { CompanionCardSkill, CompanionCardSpeed, CompanionCardStrike, CompanionCardView } from '@pioneer/rules/ui';
 import { capitalise } from '@pioneer/shared/utils';
 
-import { DAMAGE_KEYS, SKILL_KEYS } from './sheet-companion-facts';
+import { DAMAGE_KEYS, SKILL_KEYS, STRIKE_KEYS } from './sheet-companion-facts';
 import type { Translate } from './sheet-companion-facts';
 import { cardLines } from './sheet-companion-lines';
 
@@ -81,9 +81,11 @@ function bonusText(bonus: number): string {
   return bonus < 0 ? `${bonus}` : `+${bonus}`;
 }
 
-/** "jaws" is "Jaws", "tail-slap" is "Tail slap": content names a species' attacks by slug only. */
-function strikeName(slug: string): string {
-  return capitalise(slug.replaceAll('-', ' '));
+/** The attack's name from the message bundle; a slug it has no key for ("tail-slap" in homebrew) reads "Tail slap". */
+function strikeName(slug: string, translate: Translate): string {
+  const key = STRIKE_KEYS.get(slug);
+
+  return key === undefined ? capitalise(slug.replaceAll('-', ' ')) : translate(key);
 }
 
 /** The unarmed attacks with their modifiers and the damage each rolls; flat damage has no dice to roll. */
@@ -96,7 +98,8 @@ function strikesOf(statistics: CompanionStatistics, translate: Translate): Reado
 
     return {
       key: strike.slug,
-      name: strikeName(strike.slug),
+      name: strikeName(strike.slug, translate),
+      traits: strike.traits,
       attack: strike.attack.total,
       attackLines: cardLines(strike.attack, translate),
       damageLines: cardLines(strike.damage, translate),
@@ -157,5 +160,6 @@ export function companionCardView({
     traits: ANIMAL_TRAITS,
     support: statistics.support,
     maneuver: statistics.maneuver,
+    supporting: entry.supported,
   };
 }

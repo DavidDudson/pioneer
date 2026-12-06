@@ -1,5 +1,6 @@
 import type {
   Attribute,
+  CompanionManeuver,
   CompanionMovements,
   CompanionSkill as CompanionSkillName,
   CompanionStatBlock,
@@ -13,8 +14,10 @@ import type {
   Level,
   Modifier,
   Proficiency,
+  RuleReferences,
   RuleSlug,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
@@ -63,6 +66,8 @@ export interface CompanionStrike {
   readonly die: DieSize | undefined;
   readonly damage: CompanionStatistic;
   readonly damageType: DamageType;
+  /** The attack's traits: the block's own, and magical once the companion is nimble or savage. */
+  readonly traits: ReadonlyArray<Trait>;
 }
 
 export interface CompanionStatistics {
@@ -74,8 +79,12 @@ export interface CompanionStatistics {
   readonly special: ReadonlyArray<ContentText>;
   /** What the master gains when it uses Support; undefined when the species' block does not word it. */
   readonly support: ContentText | undefined;
+  /** The Support Benefit as rule elements; a `Note` of its wording where the elements cannot say it. */
+  readonly supportRules: RuleReferences;
   /** The advanced maneuver the species learns, held only once the companion is nimble or savage. */
   readonly maneuver: ContentText | undefined;
+  /** The maneuver as an action with its cost, traits and effect; held with `maneuver`. */
+  readonly maneuverAction: CompanionManeuver | undefined;
   readonly attributes: Readonly<Record<Attribute, CompanionStatistic>>;
   readonly hitPoints: { readonly total: HitPoints; readonly lines: ReadonlyArray<CompanionLine> };
   readonly armorClass: CompanionStatistic;

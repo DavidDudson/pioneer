@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Trait } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
@@ -77,6 +78,12 @@ describe(CompanionStrikes, () => {
     buttonNamed(host, 'Roll Jaws damage')?.click();
 
     expect(events).toStrictEqual([{ name: 'Jaws', expression: '1d8+2', sources: [] }]);
+  });
+
+  it('shows the traits of an attack as chips', async () => {
+    const { host } = await render([{ ...JAWS, traits: [Trait.parse('agile'), Trait.parse('magical')] }]);
+
+    expect(host.querySelectorAll('pio-trait-chip')).toHaveLength(2);
   });
 
   it('offers no damage roll for flat damage', async () => {

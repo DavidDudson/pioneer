@@ -8,9 +8,11 @@ import {
   Modifier,
   Proficiency,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 import type {
   CompanionAttack,
+  CompanionManeuver,
   CompanionSkill as CompanionSkillName,
   ContentText,
   Level,
@@ -39,6 +41,7 @@ const RANKS = [
 const BASE_AC = Modifier.parse(10);
 const HP_PER_LEVEL = Modifier.parse(6);
 const ZERO = Modifier.parse(0);
+const MAGICAL = Trait.parse('magical');
 
 function higher(left: Proficiency, right: Proficiency): Proficiency {
   return RANKS.indexOf(left) >= RANKS.indexOf(right) ? left : right;
@@ -65,6 +68,10 @@ function statistic(lines: ReadonlyArray<CompanionLine>): CompanionStatistic {
 /** The advanced maneuver is learned when the companion becomes nimble or savage (Player Core p. 211). */
 function maneuverOf({ block, tiers }: CompanionInputs): ContentText | undefined {
   return tiers.has(CompanionTier.Nimble) || tiers.has(CompanionTier.Savage) ? block.maneuver : undefined;
+}
+
+function maneuverActionOf({ block, tiers }: CompanionInputs): CompanionManeuver | undefined {
+  return tiers.has(CompanionTier.Nimble) || tiers.has(CompanionTier.Savage) ? block.maneuverAction : undefined;
 }
 
 /** The tiers held, in the order the rules list them, so a breakdown reads the same every time. */
@@ -162,6 +169,13 @@ function sizeOf(inputs: CompanionInputs): Size {
   return size;
 }
 
+/** The block's traits for the attack, and magical once the companion is nimble or savage (Player Core p. 211). */
+function strikeTraits({ tiers }: CompanionInputs, { traits = [] }: CompanionAttack): ReadonlyArray<Trait> {
+  const magical = tiers.has(CompanionTier.Nimble) || tiers.has(CompanionTier.Savage);
+
+  return magical && !traits.includes(MAGICAL) ? [...traits, MAGICAL] : traits;
+}
+
 function strikeOf(inputs: CompanionInputs, attributes: Attributes, attack: CompanionAttack): CompanionStrike {
   const { slug, attribute, damage } = attack;
   const held = heldTiers(inputs);
@@ -191,6 +205,7 @@ function strikeOf(inputs: CompanionInputs, attributes: Attributes, attack: Compa
       ...tierDamage,
     ]),
     damageType: damage.damageType,
+    traits: strikeTraits(inputs, attack),
   };
 }
 
@@ -247,7 +262,9 @@ export function deriveCompanionStatistics(inputs: CompanionInputs): CompanionSta
     senses: inputs.block.senses ?? [],
     special: inputs.block.special ?? [],
     support: inputs.block.support,
+    supportRules: inputs.block.supportRules ?? [],
     maneuver: maneuverOf(inputs),
+    maneuverAction: maneuverActionOf(inputs),
     attributes,
     hitPoints: { total: HitPoints.parse(Math.max(ZERO, sum(hitPointLines))), lines: hitPointLines },
     armorClass: checkStatistic(inputs, attributes, {

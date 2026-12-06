@@ -92,6 +92,8 @@ export interface CompanionCardStrike {
   readonly name: string;
   /** The attack modifier a roll adds to one d20. */
   readonly attack: number;
+  /** The traits of the attack, shown as chips. */
+  readonly traits?: ReadonlyArray<Trait>;
   /** The lines behind the attack modifier. */
   readonly attackLines?: ReadonlyArray<CompanionCardLine>;
   /** The lines behind the damage bonus. */
@@ -144,4 +146,6 @@ export interface CompanionCardView {
   readonly support?: string | undefined;
   /** The advanced maneuver a nimble or savage companion learns, as content words it; absent when it has none. */
   readonly maneuver?: string | undefined;
+  /** Its master used Support this turn, so the Support Benefit applies until the master's next turn. */
+  readonly supporting?: boolean | undefined;
 }
