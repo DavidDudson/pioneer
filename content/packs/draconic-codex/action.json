@@ -3466,7 +3466,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:second-glance"],
+        "predicate": ["option:spellshape:second-glance"],
+        "display": {
+          "label": "Second Glance"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "second-glance",
+            "label": "Second Glance"
+          }
+        ],
         "display": {
           "label": "Second Glance"
         }

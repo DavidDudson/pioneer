@@ -23,6 +23,8 @@ export { PathbuilderBuild, PathbuilderExport, PathbuilderFileJson } from './path
 
 export type { ImportedBoosts } from './read-boosts';
 
+export { usesGradualBoosts } from './read-boosts';
+
 export type { ImportedFeat } from './read-feats';
 
 export type { ImportedCoins, ImportedContainer, ImportedItem, ImportedRunes } from './read-items';

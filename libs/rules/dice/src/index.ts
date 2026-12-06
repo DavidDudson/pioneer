@@ -74,3 +74,5 @@ export {
 } from './units';
 
 export { default as diceMessages } from './i18n/en.json';
+
+export { diceMessageLoaders } from './message-loaders';

@@ -3,12 +3,12 @@ import type { EnvironmentProviders } from '@angular/core';
 import { provideTranslocoScope, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 
-import type { LocaleMessages } from './i18n';
+import type { RootLocaleMessages } from './i18n';
 import { loaderFor, withPseudoLocale } from './pseudo-locale-loader';
 
 export interface MessageScope {
   readonly scope: string;
-  readonly messages: LocaleMessages;
+  readonly messages: RootLocaleMessages;
 }
 
 const MESSAGE_SCOPES = new InjectionToken<ReadonlyArray<MessageScope>>('MESSAGE_SCOPES');
@@ -17,7 +17,7 @@ const MESSAGE_SCOPES = new InjectionToken<ReadonlyArray<MessageScope>>('MESSAGE_
  * A feature's messages, keyed `<scope>.*`. Provide on the feature's route so they are split
  * from the shell and load with the route (see {@link loadWithMessages}).
  */
-export function provideMessageScope(scope: string, messages: LocaleMessages): EnvironmentProviders {
+export function provideMessageScope(scope: string, messages: RootLocaleMessages): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideTranslocoScope({ scope, loader: withPseudoLocale(messages) }),
     { provide: MESSAGE_SCOPES, multi: true, useValue: { scope, messages } },

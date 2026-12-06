@@ -1,0 +1,14 @@
+{
+  "characterList": {
+    "label": "Filtrer les personnages",
+    "search": "Rechercher par nom",
+    "count": "{count, plural, one {# personnage} many {# de personnages} other {# personnages}}",
+    "loadError": "Impossible de charger les personnages.",
+    "empty": "Aucun personnage pour l'instant.",
+    "emptyHint": "Utilisez Créer un personnage pour commencer.",
+    "noMatches": "Aucun personnage ne correspond à ces filtres.",
+    "noMatchesHint": "Réinitialisez les filtres pour voir tous vos personnages.",
+    "clear": "Réinitialiser les filtres",
+    "caption": "Personnages"
+  }
+}

@@ -4454,32 +4454,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:bizarre-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.AV6KZvUed7GdhHzc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "bizarre-transformation"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:blasting-beams",
       "foundry": "Compendium.pf2e.feats-srd.Item.TtAvM02UvfNaXeXd",
       "gaps": [
@@ -4644,32 +4618,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:cryptic-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6oObLoUn3MjmwbaW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "cryptic-spell"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -5031,32 +4979,6 @@
             "predicate": ["item:trait:invested", "intensify-investiture"],
             "selector": "inline-dc",
             "value": "@actor.classDCs.thaumaturge.mod"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:into-the-future",
-      "foundry": "Compendium.pf2e.feats-srd.Item.wuMa6iJyZ83LYJXH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "into-the-future"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -6557,32 +6479,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:unlimited-potential",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lQpY6E5Zvc1kRnyC",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "unlimited-potential"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:violent-unleash",
       "foundry": "Compendium.pf2e.feats-srd.Item.N8mhYbr5xBI8jydb",
       "gaps": [
@@ -6643,32 +6539,6 @@
               {
                 "label": "{item|name}",
                 "value": "warp-space"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:what-could-have-been",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TDaf3DbWymxPmHrO",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "what-could-have-been"
               }
             ],
             "toggleable": true

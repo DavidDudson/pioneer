@@ -1,5 +1,5 @@
 import { boostSets, BoostSource, flawSlots } from '@pioneer/character/domain';
-import type { BoostContent, BoostSlot, CharacterDocument } from '@pioneer/character/domain';
+import type { BoostContent, BoostSet, BoostSlot, CharacterDocument } from '@pioneer/character/domain';
 import { Attribute, AttributeModifier, AttributeSchema, ChoiceValue, Level } from '@pioneer/rules/sdk';
 import type { AttributeModifiers, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
@@ -121,6 +121,60 @@ function leftOver(attributes: ReadonlyArray<Attribute>, taken: ReadonlyArray<Att
 }
 
 /**
+ * The attributes of `boosts` that took a slot of `set`: by level when the character's set has a slot for each level
+ * (Gradual Attribute Boosts is on), else the first free slot.
+ */
+function placedIn(set: BoostSet, boosts: ImportedBoosts, choices: Record<SlotKey, ChoiceValue>): Array<Attribute> {
+  const perLevel = set.slots.some((slot) => slot.level !== set.level);
+
+  if (boosts.taken !== undefined && perLevel) {
+    return placeByLevel(set, boosts, choices);
+  }
+
+  const picks = slotPicks(boosts.attributes, set.fixed);
+
+  return [...matchSlots(set.slots, picks)].flatMap(([slot, pick]) => {
+    const key = set.slots[slot]?.key;
+    const attribute = picks[pick];
+
+    if (key === undefined || attribute === undefined) {
+      return [];
+    }
+
+    choices[key] = ChoiceValue.parse(attribute);
+
+    return [attribute];
+  });
+}
+
+/**
+ * The boosts of a Gradual Attribute Boosts `set`, each in the slot of the level it was taken at that still offers its
+ * attribute. An attribute the set already raises (the rule gives a group's boosts different attributes) takes no slot.
+ */
+function placeByLevel(
+  set: BoostSet,
+  { attributes, taken = [] }: ImportedBoosts,
+  choices: Record<SlotKey, ChoiceValue>,
+): Array<Attribute> {
+  const raised = new Set<Attribute>(set.fixed);
+
+  return attributes.flatMap((attribute, index) => {
+    const slot = set.slots.find(
+      (each) => each.level === taken[index] && choices[each.key] === undefined && each.options.includes(attribute),
+    );
+
+    if (slot === undefined || raised.has(attribute)) {
+      return [];
+    }
+
+    raised.add(attribute);
+    choices[slot.key] = ChoiceValue.parse(attribute);
+
+    return [attribute];
+  });
+}
+
+/**
  * Pathbuilder's boosts in `document`'s boost slots (character-model.md, "Attribute boosts"). Each recorded set goes to
  * the character's set of the same source and level: its fixed boosts take theirs, then each slot takes a different
  * attribute it offers. Whatever no slot takes is unplaced.
@@ -133,23 +187,10 @@ export function placeBoosts(
   const sets = boostSets(document, content);
   const choices: Record<SlotKey, ChoiceValue> = {};
 
-  const unplaced = imported.flatMap(({ source, level, attributes }): Array<UnplacedBoost> => {
+  const unplaced = imported.flatMap((boosts): Array<UnplacedBoost> => {
+    const { source, level, attributes } = boosts;
     const set = sets.find((each) => each.source === source && each.level === level);
-    const open = set?.slots ?? [];
-    const picks = slotPicks(attributes, set?.fixed ?? []);
-
-    const placed = [...matchSlots(open, picks)].flatMap(([slot, pick]) => {
-      const key = open[slot]?.key;
-      const attribute = picks[pick];
-
-      if (key === undefined || attribute === undefined) {
-        return [];
-      }
-
-      choices[key] = ChoiceValue.parse(attribute);
-
-      return [attribute];
-    });
+    const placed = set === undefined ? [] : placedIn(set, boosts, choices);
 
     return leftOver(attributes, [...(set?.fixed ?? []), ...placed]).map((attribute) => ({ source, level, attribute }));
   });

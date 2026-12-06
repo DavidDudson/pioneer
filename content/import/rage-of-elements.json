@@ -5438,24 +5438,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "burning-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",
@@ -5559,24 +5541,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.DousingSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "dousing-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -5856,24 +5820,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.GrowthSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "growth-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -6284,24 +6230,6 @@
           }
         },
         {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "reverberating-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
           "type": "field",
           "reason": "unresolved-reference",
           "field": "archetype",
@@ -6361,24 +6289,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.RockslideSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "rockslide-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {
@@ -6933,24 +6843,6 @@
                 "text": "PF2E.SpecificRule.Spellshape.WindTossedSpell"
               }
             ]
-          }
-        },
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "wind-tossed-spell"
-              }
-            ],
-            "toggleable": true
           }
         },
         {

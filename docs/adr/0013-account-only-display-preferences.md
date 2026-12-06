@@ -3,7 +3,8 @@
 - Status: Accepted
 - Date: 2026-10-09
 - Amended by: [0052](0052-character-scoped-display-preferences.md) (preferences scoped to a character),
-  [0084](0084-first-ui-languages-and-translation-workflow.md) (an unchosen content locale follows the UI locale)
+  [0084](0084-first-ui-languages-and-translation-workflow.md) (an unchosen content locale follows the UI locale),
+  and below (a signed-out visitor chooses their UI language)
 
 ## Context
 
@@ -33,3 +34,16 @@ depends on the device as much as on the person.
   translations ship: a signed-out language switch would then need its own decision.
 - `LocalePreferences` (shared/web) holds no policy of its own: identity's `AccountPreferences` adopts the
   account's choices or resets to the defaults.
+
+## Amendment: a signed-out language switch
+
+German and French ship (ADR-0084), so a visitor can now choose the UI language. This amends the decisions above for
+the UI locale only; content locale, distance unit and fonts stay account-only.
+
+- **Where it lives:** browser storage only (`pioneer.locale.visitor`), written by the visitor through the language
+  menu in the account dropdown. The server never sees it and nothing is merged into an account.
+- **Content locale follows it:** a visitor has no content locale of their own, so it follows the chosen UI locale.
+- **Relation to the account:** a signed-in account's own UI locale wins. An account with none chosen keeps showing the
+  visitor's choice. Choosing a language while signed in, in the menu or at `/account/settings`, saves it to the
+  account (both write `uiLocale`) and forgets the visitor's. Signing out returns to the visitor's choice, or `en`.
+- **`Accept-Language` does not seed it.** The first choice is the visitor's own; until then they see `en`, as before.

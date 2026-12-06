@@ -84,6 +84,36 @@ describe('SettingsPage', () => {
     expect(button(page, 'Feet').getAttribute('aria-checked')).toBe('true');
   });
 
+  it('links the translator guide from the language picker', async () => {
+    const { harness } = await render(true);
+    const page = root(harness);
+    await vi.waitFor(() => {
+      expect(page.textContent).toContain('Help translate Pioneer');
+    });
+    const link = [...page.querySelectorAll('a')].find((each) => each.textContent.trim() === 'Help translate Pioneer');
+
+    expect(link?.getAttribute('href')).toMatch(/docs\/translating\.md$/u);
+  });
+
+  it('offers German and French in the language picker, named in themselves', async () => {
+    const { harness } = await render(true);
+    const page = root(harness);
+    await vi.waitFor(() => {
+      expect(page.textContent).toContain('Rules language');
+    });
+
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    const picker = harness.fixture.debugElement
+      .queryAll(By.directive(Picker))
+      .find(
+        (node) => (node.nativeElement as HTMLElement).closest('fr-field')?.textContent.includes('Language') === true,
+      );
+
+    // SAFETY: the node was matched by directive Picker above and the page configures it with locale rows of this shape.
+    const instance = picker?.componentInstance as Picker<string, { nativeName: string }> | undefined;
+    expect(instance?.rows().map((row) => row.nativeName)).toStrictEqual(['English', 'Deutsch', 'français']);
+  });
+
   it('saves a new distance unit to the account', async () => {
     const { harness, update } = await render(true);
     const page = root(harness);

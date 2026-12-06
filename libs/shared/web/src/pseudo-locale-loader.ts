@@ -5,7 +5,7 @@ import type { Translation } from '@jsverse/transloco';
 import { LocaleSchema, SOURCE_LOCALE } from '@pioneer/shared/kernel';
 import { firstValueFrom } from 'rxjs';
 
-import type { LocaleMessages } from './i18n';
+import type { RootLocaleMessages } from './i18n';
 import { withoutUntranslated } from './untranslated';
 
 /**
@@ -20,7 +20,7 @@ const PSEUDO_LOCALE_PARAM = 'pseudo-locale';
 type MessageLoader = () => Promise<Translation>;
 
 /** The pseudo-locale's loader: the source messages through the transform, which is its own chunk, fetched only here. */
-function pseudoLoader(messages: LocaleMessages): MessageLoader {
+function pseudoLoader(messages: RootLocaleMessages): MessageLoader {
   return async () => {
     const [{ pseudoLocaliseTree }, source] = await Promise.all([import('./pseudo-locale'), messages[SOURCE_LOCALE]()]);
 
@@ -39,7 +39,7 @@ function localeLoader(load: MessageLoader, lang: string): MessageLoader {
 }
 
 /** The loaders by language for Transloco's scope registration: the shipped locales, plus the pseudo-locale in development. */
-export function withPseudoLocale(messages: LocaleMessages): Readonly<Record<string, MessageLoader>> {
+export function withPseudoLocale(messages: RootLocaleMessages): Readonly<Record<string, MessageLoader>> {
   const shipped = Object.fromEntries(
     Object.entries(messages).map(([lang, load]): [string, MessageLoader] => [lang, localeLoader(load, lang)]),
   );
@@ -48,7 +48,7 @@ export function withPseudoLocale(messages: LocaleMessages): Readonly<Record<stri
 }
 
 /** The loader for one language of a message set; a language Pioneer has no messages for is an error. */
-export function loaderFor(messages: LocaleMessages, lang: string): MessageLoader {
+export function loaderFor(messages: RootLocaleMessages, lang: string): MessageLoader {
   if (lang === PSEUDO_LOCALE && isDevMode()) {
     return pseudoLoader(messages);
   }
@@ -59,7 +59,13 @@ export function loaderFor(messages: LocaleMessages, lang: string): MessageLoader
     throw new Error(`No messages for locale "${lang}"`);
   }
 
-  return localeLoader(messages[locale.data], lang);
+  const load = messages[locale.data];
+
+  if (load === undefined) {
+    throw new Error(`No messages for locale "${lang}"`);
+  }
+
+  return localeLoader(load, lang);
 }
 
 /**

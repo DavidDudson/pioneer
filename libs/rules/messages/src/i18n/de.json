@@ -1,0 +1,1802 @@
+{
+  "rules": {
+    "key": {
+      "format": "Verwenden Sie Kleinbuchstaben, verbunden durch Bindestriche und Doppelpunkte, zum Beispiel save:fortitude oder skill-check."
+    },
+    "rollOption": {
+      "format": "Verwenden Sie einen Namensraum und einen Namen, verbunden durch Doppelpunkte, zum Beispiel self:condition:frightened.",
+      "namespaceConflict": "Das Paket {pack} macht {namespace} bereits {kind, select, known {bekannt: Eine fehlende Option ist falsch} other {situationsabhängig: Eine fehlende Option ist unbekannt}}. Geben Sie ihm dieselbe Art oder verwenden Sie einen anderen Namensraum."
+    },
+    "predicate": {
+      "tooDeep": "Prädikate dürfen höchstens {maximum} Ebenen tief verschachtelt sein."
+    },
+    "source": {
+      "aonUrl": "Verlinken Sie einen einzelnen Eintrag auf 2e.aonprd.com, zum Beispiel https://2e.aonprd.com/Feats.aspx?ID=1.",
+      "unknownBook": "{entry} nennt {book} in sources[{index}], aber {book} steht nicht im Buchregister. Nennen Sie ein registriertes Buch oder tragen Sie {book} im Register ein.",
+      "homebrewPack": "{entry} gehört zum Paket {pack}, aber sources[{index}] ist Homebrew aus dem Paket {sourcePack}. Eine Homebrew-Quelle nennt das eigene Paket des Eintrags."
+    },
+    "enrichment": {
+      "unknownSlug": "{pack} hat keinen Eintrag {slug}, daher wird seine Zuordnung nicht angewendet. Korrigieren Sie den Slug in content/enrichment/{pack}.json.",
+      "unknownBook": "Die Zuordnung für {slug} in {pack} nennt {book}, das nicht im Buchregister steht, daher wird sie nicht angewendet. Verwenden Sie ein registriertes Buch."
+    },
+    "book": {
+      "untitled": "{book} hat keinen Titel. Fügen Sie seinen Titelschlüssel zu BOOK_TITLES hinzu.",
+      "aonSourceUrl": "Verlinken Sie die Seite des Buchs unter „Sources“ auf 2e.aonprd.com, zum Beispiel https://2e.aonprd.com/Sources.aspx?ID=216.",
+      "storeUrl": "Verlinken Sie die Seite des Buchs im Paizo Store, zum Beispiel https://store.paizo.com/pathfinder-player-core/.",
+      "foundryVersion": "Eine Versionsnummer des pf2e-Systems, zum Beispiel 8.6.0.",
+      "title": {
+        "playerCore": "Spielerkern",
+        "playerCore2": "Spielerkern 2",
+        "gmCore": "Spielleiterkern",
+        "monsterCore": "Monsterkern",
+        "monsterCore2": "Monsterkern 2",
+        "npcCore": "NPC Core",
+        "divineMysteries": "Lost Omens Divine Mysteries",
+        "treasureVault": "Treasure Vault (Remastered)",
+        "warOfImmortals": "War of Immortals",
+        "howlOfTheWild": "Howl of the Wild",
+        "mwangiExpanse": "Lost Omens The Mwangi Expanse",
+        "secretsOfMagic": "Secrets of Magic",
+        "rageOfElements": "Rage of Elements",
+        "impossibleLands": "Lost Omens Impossible Lands",
+        "ancestryGuide": "Lost Omens Ancestry Guide",
+        "characterGuide": "Lost Omens Character Guide",
+        "coreRulebook": "Core Rulebook",
+        "advancedPlayersGuide": "Advanced Player's Guide",
+        "bookOfTheDead": "Book of the Dead",
+        "knightsOfLastwall": "Lost Omens Knights of Lastwall",
+        "gamemasteryGuide": "Gamemastery Guide",
+        "darkArchive": "Dark Archive",
+        "bestiary1": "Bestiary",
+        "bestiary2": "Bestiary 2",
+        "bestiary3": "Bestiary 3",
+        "theShowMustGoOn": "The Show Must Go On",
+        "darkArchiveRemastered": "Dark Archive (Remastered)",
+        "tianXiaCharacterGuide": "Lost Omens Tian Xia Character Guide",
+        "impossibleMagic": "Impossible Magic",
+        "gunsAndGears": "Guns & Gears",
+        "battlecry": "Battlecry!",
+        "chelaxInfernalInheritance": "Lost Omens Cheliax, Infernal Inheritance",
+        "rivalAcademies": "Lost Omens Rival Academies",
+        "shiningKingdoms": "Lost Omens Shining Kingdoms",
+        "draconicCodex": "Lost Omens Draconic Codex",
+        "hellfireDispatches": "Lost Omens Hellfire Dispatches",
+        "highSeas": "Lost Omens High Seas",
+        "seasonOfGhosts": "Season of Ghosts",
+        "hellbreakers": "Hellbreakers",
+        "gatewalkers": "Gatewalkers",
+        "mythSpeakers": "Myth-Speakers",
+        "revengeOfTheRunelords": "Revenge of the Runelords",
+        "secretsOfTheUnlitStar": "Secrets of the Unlit Star",
+        "troublesInGrayce": "Troubles in Grayce",
+        "hellsDestiny": "Hell's Destiny",
+        "bastionOfBlasphemies": "Bastion of Blasphemies",
+        "theDeadGodsHand": "The Dead God's Hand",
+        "wardensOfWildwood": "Wardens of Wildwood",
+        "curtainCall": "Curtain Call",
+        "triumphOfTheTusk": "Triumph of the Tusk",
+        "sporeWar": "Spore War",
+        "shadesOfBlood": "Shades of Blood",
+        "preyForDeath": "Prey for Death",
+        "clawsOfTheTyrant": "Claws of the Tyrant",
+        "clockworkMystery": "Pathfinder Society Clockwork Mystery",
+        "tianXiaWorldGuide": "Lost Omens Tian Xia World Guide",
+        "foolishHousekeeping": "Foolish Housekeeping and Other Articles",
+        "pioneerExtraRules": "Pioneer Extra Rules"
+      },
+      "publisher": {
+        "paizo": "Paizo",
+        "pioneer": "Pioneer"
+      },
+      "productLine": {
+        "rulebooks": "Regelwerk",
+        "lostOmens": "Lost Omens",
+        "adventurePaths": "Abenteuerpfad",
+        "adventures": "Abenteuer",
+        "society": "Pathfinder Society",
+        "comics": "Comic",
+        "aprilFools": "Aprilscherz",
+        "blogPosts": "Blogbeitrag"
+      },
+      "license": {
+        "orc": "ORC-Lizenz",
+        "ogl": "Open Game License 1.0a",
+        "paizoCup": "Paizo Community Use Policy",
+        "homebrew": "Homebrew"
+      }
+    },
+    "element": {
+      "unknown": "„{key}“ ist kein Regelelement, das Pioneer bereits kennt.",
+      "suboptionsNeedToggle": "Nur ein Schalter (toggleable: true) kann Unteroptionen anbieten.",
+      "adjustModeOrSuppress": "Geben Sie einen Modus und einen Wert an oder suppress: true, aber nicht beides.",
+      "adjustDegreeNeedsChange": "Ändern Sie mindestens einen Erfolgsgrad.",
+      "spellcastingSlugLength": "Der Slug eines Zaubereintrags darf höchstens {maximum} Zeichen lang sein.",
+      "languageGrantOrSlots": "Gewähren Sie mindestens eine Sprache, geben Sie Plätze zur Auswahl an oder beides.",
+      "actorTraitsAddOrRemove": "Fügen Sie mindestens ein Merkmal hinzu, entfernen Sie eines oder beides.",
+      "strikeShape": "Ein Strike ist entweder eine Faust oder ein eigener Angriff mit Slug, Kategorie und Schaden.",
+      "damageDiceNeedsDice": "Geben Sie eine Würfelgröße, eine Würfelanzahl oder eine Überschreibung der Schadensart an."
+    },
+    "formula": {
+      "unknownReference": "„{found}“ an Position {position} ist kein Verweis, den Pioneer kennt. Verweise sehen so aus: @level, @attr.str oder @prof.skill.athletics.",
+      "foundryReference": "„{found}“ an Position {position} ist die Schreibweise von Foundry. Schreiben Sie stattdessen {suggestion}.",
+      "referenceOutOfScope": "„{found}“ an Position {position} liest den Wert eines Gegenstands, aber diese Formel hat keinen Gegenstand.",
+      "referenceNeedsWeapon": "„{found}“ an Position {position} liest den Wert einer Waffe. Nur eine pro Waffe abgeleitete Statistik hat einen.",
+      "referenceNeedsSpellcasting": "„{found}“ an Position {position} liest den Wert eines Zaubereintrags. Nur eine pro Zaubereintrag abgeleitete Statistik hat einen."
+    },
+    "statistic": {
+      "duplicateSelector": "Eine andere Statistik in diesem Paket verwendet bereits den Selektor {selector}.",
+      "perKeyAttribute": "Eine pro Waffe oder Zaubereintrag abgeleitete Statistik übernimmt ihr Schlüsselattribut von jedem Eintrag und nennt daher keines.",
+      "perSelectorLength": "Eine pro Waffe oder Zaubereintrag abgeleitete Statistik darf einen Selektor von höchstens {maximum} Zeichen haben, damit Platz für den Slug jedes Eintrags bleibt."
+    },
+    "proficiencyBonus": {
+      "reference": "„{found}“ an Position {position} ist nicht @level. Eine Formel für den Übungsbonus liest nur @level."
+    },
+    "entry": {
+      "unknownKind": "„{kind}“ ist keine Inhaltsart, für die Pioneer bereits ein Schema hat.",
+      "idMismatch": "Die ID muss die aus {key} abgeleitete sein: {expected}.",
+      "slugKindMismatch": "Der Slug muss zuerst die Art des Eintrags nennen, wie in {expected}.",
+      "duplicateTrait": "Das Merkmal {trait} ist mehrfach aufgeführt.",
+      "supersedesSelf": "Ein Eintrag kann sich nicht selbst ersetzen."
+    },
+    "entryPreview": {
+      "level": "Stufe {level}",
+      "effects": "Änderungen für diesen Charakter",
+      "noEffects": "Ändert keine Statistik.",
+      "values": "Was jeder Wert bewirkt",
+      "stage": "Wert {value}",
+      "endings": "Wie dieser Charakter es beenden kann",
+      "endingDc": "SG {dc}",
+      "endingAgainst": "{statistic} {modifier}",
+      "endingAction": "Aktion:",
+      "easeOptions": "Was Sie haben, um es zu lindern",
+      "easeLower": "Senkt es um {by}",
+      "easeRemove": "Entfernt es",
+      "easeCounteract": "Neutralisiert es",
+      "easeCounteractRanked": "Neutralisiert es mit Grad {rank}",
+      "easeLeft": "{left} übrig",
+      "easeUnavailable": "Derzeit nicht verfügbar",
+      "endingKind": {
+        "automatic": "Geschieht von selbst",
+        "check": "Probe",
+        "action": "Aktion",
+        "others": "Hilfe von anderen",
+        "source": "Nur die Quelle"
+      },
+      "castAt": "Gewirkt mit",
+      "rank": "{rank, selectordinal, other {#.}} Grad",
+      "effect": "{statistic} {value}",
+      "effectMarked": "{words} ({status})",
+      "effectAdjusted": "{words}, angepasst durch {names}",
+      "effectSet": "{statistic} gesetzt auf {value}",
+      "effectSense": "Erhält {sense} ({acuity}{hasRange, select, yes {, {range}} other {}})",
+      "effectTempHp": "Temporäre Trefferpunkte{hasAmount, select, yes { {amount}} other {}}",
+      "effectFastHealing": "Schnelle Heilung{hasAmount, select, yes { {amount}} other {}}{hasDeactivators, select, yes { (abgeschaltet durch {types})} other {}}",
+      "effectRegeneration": "Regeneration{hasAmount, select, yes { {amount}} other {}}{hasDeactivators, select, yes { (abgeschaltet durch {types})} other {}}",
+      "effectSizeTo": "Wird {size}",
+      "effectSizeLarger": "{steps, select, 1 {Eine Größe größer} 2 {Zwei Größen größer} 3 {Drei Größen größer} other {Keine Größenänderung}}{hasMaximum, select, yes {, bis zu {maximum}} other {}}",
+      "effectSizeSmaller": "{steps, select, 1 {Eine Größe kleiner} 2 {Zwei Größen kleiner} 3 {Drei Größen kleiner} other {Keine Größenänderung}}",
+      "effectBattleForm": "Nimmt eine Kampfgestalt an{hasSize, select, yes { ({size})} other {}}",
+      "effectActorTraits": "{kind, select, both {Erhält Merkmale: {added}; verliert Merkmale: {removed}} added {Erhält Merkmale: {added}} other {Verliert Merkmale: {removed}}}",
+      "effectStrike": "Erhält einen Strike {name}: {damage}{hasTraits, select, yes { ({traits})} other {}}{hasRange, select, yes {, Distanzinkrement {range}} other {}}",
+      "effectAdjustStrikeList": "{reach, select, etched {Strikes dieser Waffe} some {Einige Ihrer Strikes} other {Ihre Strikes}} {action, select, traitAdd {erhalten das Merkmal {value}} traitRemove {verlieren das Merkmal {value}} materialAdd {zählen als {value}} materialRemove {zählen nicht mehr als {value}} runeAdd {zählen als mit der Rune {value}} other {zählen nicht mehr als mit der Rune {value}}}",
+      "effectAdjustStrikeNumber": "{reach, select, etched {Strikes dieser Waffe haben} some {Einige Ihrer Strikes haben} other {Ihre Strikes haben}} {property, select, reach {Reichweite} other {Distanzinkrement}} {mode, select, add {um {value} erhöht} subtract {um {value} verringert} multiply {mit {value} multipliziert} upgrade {auf mindestens {value} angehoben} downgrade {auf höchstens {value} gesenkt} other {auf {value} gesetzt}}",
+      "effectNote": "Fügt den Würfen für {targets} eine Notiz hinzu{hasTitle, select, yes { ({title})} other {}}{hasOutcome, select, yes {, bei {degrees}} other {}}",
+      "effectDamageDice": "{kind, select, extra {Fügt {dice}{die}{hasType, select, yes { {type}} other {}}{hasCategory, select, yes { {category}} other {}}-Schaden hinzu} more {Fügt {dice, plural, one {# Schadenswürfel} other {# Schadenswürfel}} hinzu} retype {Ändert die Schadensart der Würfel zu {type}} splash {Fügt {dice} {type}-Spritzschaden hinzu{perDie, select, yes { je Waffenschadenswürfel} other {}}} other {Ändert die Schadenswürfel}} bei Würfen für {targets}{critical, select, yes {, bei einem kritischen Treffer} other {}}{ignoresResistance, select, yes {, Resistenz wird ignoriert} other {}}",
+      "effectDegreeAdjustment": "{changes} bei {targets}{hasCheck, select, yes { (nur {check})} other {}}",
+      "effectRollTwice": "{keep, select, higher {Glück: zweimal würfeln, das höhere behalten} other {Pech: zweimal würfeln, das niedrigere behalten}} bei {targets}",
+      "effectDamageAlteration": "{kind, select, add {Erhöht die Anzahl der Schadenswürfel um {value}} subtract {Verringert die Anzahl der Schadenswürfel um {value}} multiply {Multipliziert die Anzahl der Schadenswürfel mit {value}} upgrade {Hebt die Anzahl der Schadenswürfel auf mindestens {value}} downgrade {Senkt die Anzahl der Schadenswürfel auf höchstens {value}} override {Setzt die Anzahl der Schadenswürfel auf {value}} type {Ändert die Schadensart der Würfel zu {type}} other {Ändert die Schadenswürfel}} bei Würfen für {targets}",
+      "effectCriticalSpecialization": "{kind, select, grievous {Erhält den Effekt der schweren kritischen Spezialisierung} etched {Erhält den Effekt der kritischen Spezialisierung seiner Waffengruppe, auf der Waffe, in die es geätzt ist} alternate {Erhält einen alternativen Effekt der kritischen Spezialisierung} other {Erhält den Effekt der kritischen Spezialisierung seiner Waffengruppe}}",
+      "check": {
+        "skill": "Fertigkeitsproben",
+        "save": "Rettungswürfe"
+      },
+      "effectNotSummarised": "Hat einen Effekt, den diese Liste noch nicht zeigt ({element}).",
+      "loadFailed": "Diese Vorschau konnte nicht geladen werden.",
+      "notFound": "Dieser Eintrag ist nicht in den geladenen Inhalten.",
+      "open": "{name} öffnen"
+    },
+    "creatureStatBlock": {
+      "level": "Kreatur {level}",
+      "npcLevel": "NSC {level}",
+      "perception": "Wahrnehmung",
+      "languages": "Sprachen",
+      "skills": "Fertigkeiten",
+      "skill": "{skill} {modifier}",
+      "attributes": "Attribute",
+      "items": "Gegenstände",
+      "itemQuantity": "×{quantity}",
+      "armorClass": "RK",
+      "saves": "Rettungswürfe",
+      "hitPoints": "TP",
+      "immunities": "Immunitäten",
+      "weaknesses": "Schwächen",
+      "resistances": "Resistenzen",
+      "adjustment": "{target} {value}{hasExceptions, select, yes { (außer {exceptions})} other {}}",
+      "speed": "Bewegungsrate",
+      "otherSpeed": "{movement} {distance}",
+      "strikes": "Strikes",
+      "strike": "{range} {name} {bonus}",
+      "strikeReach": "Reichweite {distance}",
+      "strikeIncrement": "Distanzinkrement {distance}",
+      "strikeDamage": "Schaden",
+      "damagePart": "{amount} {type}",
+      "damagePersistent": "plus {amount} andauernder {type}-Schaden",
+      "abilities": "Fähigkeiten",
+      "trigger": "Auslöser",
+      "requirements": "Voraussetzungen",
+      "frequency": "Häufigkeit",
+      "spellcasting": "Zauberwirken",
+      "spellcastingHeading": "{tradition} {preparation} Zauber",
+      "spellcastingNumbers": "SG {dc}{hasAttack, select, yes {, Angriff {attack}} other {}}",
+      "spellRank": "Grad {rank}",
+      "spellUses": "({uses}/Tag)",
+      "spellConstant": "(ständig)",
+      "conditions": "Beginnt mit",
+      "recallKnowledge": "Wissen abrufen",
+      "npcLevels": "Stufen {min} bis {max}",
+      "npcOccupation": "Beruf",
+      "acuity": {
+        "precise": "präzise",
+        "imprecise": "unpräzise",
+        "vague": "vage"
+      },
+      "movement": {
+        "burrow": "Graben",
+        "climb": "Klettern",
+        "fly": "Fliegen",
+        "swim": "Schwimmen"
+      },
+      "range": {
+        "melee": "Nahkampf",
+        "ranged": "Fernkampf"
+      },
+      "period": {
+        "turn": "pro Zug",
+        "round": "pro Runde",
+        "minute": "pro Minute",
+        "tenMinutes": "pro 10 Minuten",
+        "hour": "pro Stunde",
+        "twentyFourHours": "pro 24 Stunden",
+        "day": "pro Tag",
+        "week": "pro Woche",
+        "month": "pro Monat",
+        "year": "pro Jahr"
+      }
+    },
+    "richText": {
+      "tooDeep": "Formatierter Text kann höchstens {maximum} Ebenen tief verschachtelt sein.",
+      "tooLarge": "Formatierter Text kann insgesamt höchstens {maximum} JSON-Arrays und -Objekte enthalten; jeder Absatz, jeder Listeneintrag und jede Tabellenzeile benötigt mindestens eines.",
+      "unnamedEntry": "verknüpfter Eintrag",
+      "table": "Tabelle",
+      "actionCost": {
+        "one": {
+          "label": "Einzelne Aktion",
+          "glyph": "◆"
+        },
+        "two": {
+          "label": "Zwei Aktionen",
+          "glyph": "◆◆"
+        },
+        "three": {
+          "label": "Drei Aktionen",
+          "glyph": "◆◆◆"
+        },
+        "free": {
+          "label": "Freie Aktion",
+          "glyph": "◇"
+        },
+        "reaction": {
+          "label": "Reaktion",
+          "glyph": "⤾"
+        }
+      },
+      "basicSave": "Nur Rettungswürfe (Werte, die mit save: beginnen) können einfach sein.",
+      "widthOnLine": "Nur eine Linie hat eine Breite; andere Bereiche haben nur eine Größe.",
+      "check": "{hasDc, select, yes {SG {dc} } other {}}{basic, select, yes {Einfacher } other {}}{statistic}{save, select, yes { Rettungswurf} other {}}{against, select, yes { gegen {againstName}} other {}}",
+      "damage": "{formula}{hasCategory, select, yes { {category}} other {}}{hasType, select, yes { {damageType}} other {}}",
+      "healing": "{amount} Heilung",
+      "roll": "{text} würfeln",
+      "noStatistic": "(kein {statistic} bei diesem Charakter)",
+      "template": "{distance} {shape}{wide, select, yes {, {width} breit} other {}}",
+      "unnamedCheck": "Probe",
+      "unnamedSave": "Rettungswurf",
+      "unnamedDc": "der angegebene SG",
+      "damageType": {
+        "bludgeoning": "Wuchtschaden",
+        "piercing": "Stichschaden",
+        "slashing": "Hiebschaden",
+        "acid": "Säure",
+        "cold": "Kälte",
+        "electricity": "Elektrizität",
+        "fire": "Feuer",
+        "sonic": "Schall",
+        "vitality": "Vitalität",
+        "void": "Leere",
+        "force": "Kraft",
+        "spirit": "Geist",
+        "mental": "Mental",
+        "poison": "Gift",
+        "bleed": "Blutung",
+        "precision": "Präzision"
+      },
+      "damageCategory": {
+        "persistent": "andauernd",
+        "splash": "Streuschaden"
+      },
+      "areaShape": {
+        "burst": "Explosion",
+        "cone": "Kegel",
+        "cube": "Würfel",
+        "cylinder": "Zylinder",
+        "emanation": "Ausstrahlung",
+        "line": "Linie",
+        "square": "Quadrat"
+      },
+      "duration": {
+        "round": "{count, plural, one {# Runde} other {# Runden}}",
+        "minute": "{count, plural, one {# Minute} other {# Minuten}}",
+        "hour": "{count, plural, one {# Stunde} other {# Stunden}}",
+        "day": "{count, plural, one {# Tag} other {# Tage}}"
+      }
+    },
+    "reference": {
+      "level": "Die Stufe des Charakters.",
+      "attributeModifier": "Der Modifikator des Charakters für dieses Attribut.",
+      "cappedDexterity": "Der Geschicklichkeitsmodifikator des Charakters, begrenzt durch die Geschicklichkeitsgrenze seiner Rüstung.",
+      "keyAttributeModifier": "Der Modifikator des Charakters für das Schlüsselattribut seiner Klasse.",
+      "ancestryHitPoints": "Die Trefferpunkte, die die Abstammung des Charakters gewährt.",
+      "ancestrySpeed": "Die Land-Bewegungsrate, die die Abstammung des Charakters gewährt.",
+      "classHitPoints": "Die Trefferpunkte, die die Klasse des Charakters pro Stufe gewährt, vor Konstitution.",
+      "proficiencyBonus": "Der Übungsbonus für diesen Wert: der Rangbonus plus Stufe oder 0, wenn ungeübt.",
+      "proficiencyRank": "Der Übungsrang für diesen Wert, von 0 (ungeübt) bis 4 (legendär).",
+      "statistic": "Die Basis dieses Wertes vor seinen Modifikatoren, etwa der Zauberangriffsmodifikator in einem Zauber-SG.",
+      "itemLevel": "Die Stufe des Gegenstands, an dem das Regelelement hängt.",
+      "itemValue": "Der Wert des Zustands, an dem das Regelelement hängt: 2 bei Verängstigt 2.",
+      "itemOriginLevel": "Die Stufe des Zaubers oder Talents, der oder das den Effekt angewendet hat, an dem das Regelelement hängt.",
+      "flag": "Der Wert eines Akteur-Flags, das ein Regelelement setzt, etwa die Anzahl der Würfel, die Furcht verschlingen würfelt.",
+      "weaponAttributeModifier": "Der Modifikator, mit dem die Waffe angreift: Stärke, Geschicklichkeit bei einer Fernkampfwaffe oder der höhere der beiden bei einer Finesse-Waffe.",
+      "weaponDamageModifier": "Der Modifikator, den ein Schlag zum Schaden addiert: Stärke bei Nahkampf- oder Wurfwaffen, die Hälfte einer positiven Stärke (eine negative ganz) bei Antriebswaffen, keiner bei anderen Fernkampfwaffen.",
+      "weaponProficiencyBonus": "Der Übungsbonus für die Kategorie der Waffe: einfach, Kriegswaffe, fortgeschritten oder unbewaffnet.",
+      "spellcastingAttributeModifier": "Der Modifikator für das Attribut des Zauberwirkungseintrags.",
+      "spellcastingProficiencyBonus": "Der Übungsbonus für die Tradition des Zauberwirkungseintrags."
+    },
+    "creature": {
+      "npcOnly": "Nur ein NSC hat NSC-Details.",
+      "levelRange": "Die niedrigste Stufe eines Bereichs darf nicht über seiner höchsten liegen."
+    },
+    "action": {
+      "reactionTrigger": "Eine Reaktion braucht einen Auslöser.",
+      "upTo": "Variable Kosten beginnen bei einer, zwei oder drei Aktionen und reichen bis zu mehr, höchstens sechs.",
+      "minimumProficiency": "Eine Mindestübung braucht Fertigkeiten, gegen die sie geprüft wird."
+    },
+    "actions": {
+      "viewLabel": "Aktionsansicht",
+      "categoriesLabel": "Arten von Aktionen",
+      "category": {
+        "strikes": "Schläge",
+        "spells": "Zauber",
+        "innate": "Angeboren",
+        "items": "Gegenstände",
+        "granted": "Merkmale und Talente",
+        "basic": "Grundaktionen"
+      },
+      "nowView": "Jetzt",
+      "allView": "Alle",
+      "emptyNow": "Gerade gibt es nichts zu tun.",
+      "use": "Einsetzen",
+      "useForOne": "Für 1 Aktion einsetzen",
+      "useForMany": "Für {count} Aktionen einsetzen",
+      "resource": {
+        "quantity": "{current} vorhanden",
+        "charges": "{current}/{max} Ladungen",
+        "uses": "{current}/{max} Anwendungen"
+      },
+      "summary": {
+        "trigger": "Auslöser",
+        "requirements": "Voraussetzungen",
+        "recharge": "Wieder einsetzbar"
+      },
+      "recharge": {
+        "turn": "Im nächsten Zug.",
+        "round": "In der nächsten Runde.",
+        "minute": "Nach einer Minute oder einer Rast.",
+        "tenMinutes": "Nach 10 Minuten oder einer Rast.",
+        "hour": "Nach einer Stunde oder einer Rast.",
+        "twentyFourHours": "24 Stunden nach der Verwendung.",
+        "day": "Bei der nächsten täglichen Vorbereitung.",
+        "week": "Eine Woche nach der Verwendung.",
+        "month": "Einen Monat nach der Verwendung.",
+        "year": "Ein Jahr nach der Verwendung."
+      },
+      "emptyAll": "Keine Aktion passt zu den Filtern.",
+      "filters": "Filter",
+      "filterMode": "Modus",
+      "filterCost": "Kosten",
+      "filterTrait": "Merkmal",
+      "filterSource": "Quelle",
+      "grantedBy": "Gewährt von {name}",
+      "turn": {
+        "tooFewActions": "Benötigt {count, plural, one {# Aktion} other {# Aktionen}}, {left} übrig.",
+        "offTurn": "Nicht Ihr Zug: nur Reaktionen und freie Aktionen mit Auslöser.",
+        "reactionSpent": "Reaktion bereits verbraucht."
+      },
+      "passive": "Keine Kosten",
+      "costRange": {
+        "oneToTwo": "1 bis 2 Aktionen",
+        "oneToThree": "1 bis 3 Aktionen",
+        "twoToThree": "2 bis 3 Aktionen"
+      },
+      "source": {
+        "basic": "Grundaktion",
+        "skill": "Fertigkeitsaktion",
+        "granted": "Gewährt",
+        "item": "Gegenstand"
+      },
+      "status": {
+        "available": "Verfügbar",
+        "conditional": "Bedingt",
+        "unavailable": "Nicht verfügbar"
+      }
+    },
+    "condition": {
+      "impliesWithoutGrant": "Gewähren Sie diesen Zustand zusätzlich mit einer GrantItem-Regel; ihn unter implies aufzuführen wendet ihn nicht an."
+    },
+    "familiar": {
+      "hitPoints": "Trefferpunkte",
+      "temp": "{count} temporäre Trefferpunkte",
+      "armorClass": "RK",
+      "fortitude": "Zähigkeit",
+      "reflex": "Reflex",
+      "will": "Willen",
+      "perception": "Wahrnehmung",
+      "senses": "Sinne",
+      "species": "Vertrauter",
+      "otherSkills": "Weitere Fertigkeiten",
+      "absorbedNote": "Als Zeichen auf seinem Meister getragen. Er kann nur zurückkehren.",
+      "abilities": {
+        "heading": "Fähigkeiten des Tages",
+        "empty": "Keine Fähigkeiten gewählt. Wählen Sie sie im Plan aus.",
+        "use": "Einsetzen",
+        "uses": "{current}/{max} Anwendungen",
+        "spent": "Aufgebraucht.",
+        "from": "Vertrauter: {source}",
+        "type": {
+          "familiar": "Fähigkeit des Vertrauten",
+          "master": "Fähigkeit des Meisters"
+        }
+      },
+      "status": {
+        "active": "Aktiv",
+        "absent": "Abwesend",
+        "absorbed": "Absorbiert",
+        "dead": "Tot"
+      },
+      "movement": {
+        "land": "Bewegungsrate",
+        "burrow": "Graben",
+        "climb": "Klettern",
+        "fly": "Fliegen",
+        "swim": "Schwimmen"
+      },
+      "sense": {
+        "lowLightVision": "Dämmersicht",
+        "darkvision": "Dunkelsicht",
+        "echolocation": "Echoortung",
+        "scent": "Geruchssinn"
+      }
+    },
+    "conditionBadge": {
+      "other": "Zustand",
+      "bloodied": "Blutend",
+      "none": "Keine Zustände",
+      "name": {
+        "dying": "Sterbend",
+        "doomed": "Verdammt",
+        "wounded": "Verwundet",
+        "unconscious": "Bewusstlos",
+        "paralyzed": "Gelähmt",
+        "petrified": "Versteinert",
+        "persistentDamage": "Anhaltender Schaden",
+        "stunned": "Betäubt",
+        "controlled": "Kontrolliert",
+        "confused": "Verwirrt",
+        "restrained": "Festgesetzt",
+        "grabbed": "Gepackt",
+        "immobilized": "Unbeweglich",
+        "fleeing": "Fliehend",
+        "frightened": "Verängstigt",
+        "blinded": "Blind",
+        "deafened": "Taub",
+        "slowed": "Verlangsamt",
+        "sickened": "Übel",
+        "stupefied": "Benommen",
+        "enfeebled": "Geschwächt",
+        "clumsy": "Tollpatschig",
+        "drained": "Ausgelaugt",
+        "fascinated": "Fasziniert",
+        "fatigued": "Erschöpft",
+        "dazzled": "Geblendet",
+        "quickened": "Beschleunigt",
+        "broken": "Zerbrochen",
+        "encumbered": "Überlastet",
+        "offGuard": "Überrumpelt",
+        "prone": "Liegend",
+        "concealed": "Verdeckt",
+        "hidden": "Versteckt",
+        "undetected": "Unentdeckt",
+        "unnoticed": "Unbemerkt",
+        "invisible": "Unsichtbar",
+        "observed": "Beobachtet"
+      }
+    },
+    "trait": {
+      "duplicateKind": "Die Art {kind} ist mehrfach aufgeführt."
+    },
+    "list": {
+      "duplicate": "{value} ist mehrfach aufgeführt."
+    },
+    "environment": {
+      "consequenceAppliesOrDamage": "Eine Folge wendet einen Zustand oder Effekt an oder verursacht Schaden, aber nicht beides."
+    },
+    "deity": {
+      "spellRank": "Eine Gottheit gewährt einen Zauber pro Grad, und Grad {rank} hat bereits einen.",
+      "philosophy": "Eine Philosophie gewährt keine göttliche Quelle, Domänen oder Zauber; lassen Sie dies leer.",
+      "domain": {
+        "abomination": "Abscheulichkeit",
+        "air": "Luft",
+        "airApocryphal": "Luft (apokryph)",
+        "ambition": "Ehrgeiz",
+        "ambitionApocryphal": "Ehrgeiz (apokryph)",
+        "change": "Wandel",
+        "cities": "Städte",
+        "cold": "Kälte",
+        "confidence": "Zuversicht",
+        "confidenceApocryphal": "Zuversicht (apokryph)",
+        "creation": "Schöpfung",
+        "darkness": "Dunkelheit",
+        "darknessApocryphal": "Dunkelheit (apokryph)",
+        "death": "Tod",
+        "deathApocryphal": "Tod (apokryph)",
+        "decay": "Verfall",
+        "delirium": "Desorientierung",
+        "destruction": "Zerstörung",
+        "dreams": "Träume",
+        "dust": "Staub",
+        "duty": "Pflicht",
+        "earth": "Erde",
+        "family": "Familie",
+        "fate": "Schicksal",
+        "fateApocryphal": "Schicksal (apokryph)",
+        "fire": "Feuer",
+        "fireApocryphal": "Feuer (apokryph)",
+        "freedom": "Freiheit",
+        "glyph": "Glyphe",
+        "healing": "Heilung",
+        "indulgence": "Genuss",
+        "indulgenceApocryphal": "Genuss (apokryph)",
+        "introspection": "Selbstbetrachtung",
+        "knowledge": "Wissen",
+        "knowledgeApocryphal": "Wissen (apokryph)",
+        "lightning": "Blitz",
+        "luck": "Glück",
+        "magic": "Magie",
+        "metal": "Metall",
+        "might": "Macht",
+        "mightApocryphal": "Macht (apokryph)",
+        "moon": "Mond",
+        "naga": "Naga",
+        "nature": "Natur",
+        "nightmares": "Albträume",
+        "pain": "Schmerz",
+        "passion": "Leidenschaft",
+        "perfection": "Perfektion",
+        "plague": "Seuche",
+        "protection": "Schutz",
+        "repose": "Ruhe",
+        "secrecy": "Geheimnis",
+        "secrecyApocryphal": "Geheimnis (apokryph)",
+        "sorrow": "Trauer",
+        "soul": "Seele",
+        "star": "Stern",
+        "sun": "Sonne",
+        "swarm": "Schwarm",
+        "time": "Zeit",
+        "toil": "Mühsal",
+        "travel": "Reise",
+        "travelApocryphal": "Reise (apokryph)",
+        "trickery": "Trug",
+        "truth": "Wahrheit",
+        "tyranny": "Tyrannei",
+        "undeath": "Untod",
+        "vigil": "Wachsamkeit",
+        "void": "Nichts",
+        "water": "Wasser",
+        "waterApocryphal": "Wasser (apokryph)",
+        "wealth": "Reichtum",
+        "wood": "Holz",
+        "wyrmkin": "Drache",
+        "zeal": "Eifer"
+      },
+      "none": "Keine Gottheit",
+      "nothing": "Keine",
+      "term": {
+        "font": "Göttliche Quelle",
+        "sanctification": "Heiligung",
+        "domains": "Domänen",
+        "alternateDomains": "Alternative Domänen",
+        "favoredWeapons": "Lieblingswaffe",
+        "attributes": "Göttliches Attribut",
+        "skills": "Göttliche Fertigkeit"
+      },
+      "sanctification": {
+        "canHoly": "Kann heilig sein",
+        "canUnholy": "Kann unheilig sein",
+        "canEither": "Kann heilig oder unheilig sein",
+        "mustHoly": "Muss heilig sein",
+        "mustUnholy": "Muss unheilig sein",
+        "none": "Keine",
+        "mustEither": "Muss heilig oder unheilig sein"
+      },
+      "font": {
+        "heal": "Heilen",
+        "harm": "Verletzen"
+      }
+    },
+    "feat": {
+      "onlyLevel1": "Ein Talent, das nur auf Stufe 1 gewählt wird, muss ein Talent der Stufe 1 sein."
+    },
+    "selector": {
+      "skill": "Verwenden Sie den Selektor einer Fertigkeit, etwa skill:medicine.",
+      "save": "Verwenden Sie den Selektor eines Rettungswurfs, etwa save:reflex."
+    },
+    "ritual": {
+      "ranked": "Ein Rang für jede Fertigkeit ersetzt die einzelne Übung: Nennen Sie jede Fertigkeit der Probe einmal und lassen Sie proficiency weg.",
+      "mythic": "Eine mythische Probe nennt keinen anderen Rang: Lassen Sie proficiency und ranked weg."
+    },
+    "spell": {
+      "castUpTo": "Eine Aktionsspanne reicht von weniger zu mehr, etwa von einer bis drei; eine Reaktion oder freie Aktion hat keine.",
+      "defenseEmpty": "Geben Sie einen Rettungswurf, den Wert, gegen den der Zauber wirkt, oder beides an; lassen Sie defense weg, wenn der Zauber keinen hat.",
+      "damageKey": "Der Zauber hat keinen Schadensteil {key}, der verstärkt werden könnte.",
+      "heightenAbove": "Ein verstärkter Eintrag gilt für einen Grad über dem des Zaubers selbst, {rank}.",
+      "dismissBoth": "Ein Zauber mit der Aktion „Beenden“ hat keine Beenden-Notiz: Die Notiz gilt für einen Zauber, der auf andere Weise vorzeitig endet.",
+      "heightenEmpty": "Ein verstärkter Eintrag ändert mindestens eines von Schaden, Reichweite, Bereich, Zielen, Wirkungsdauer, Zauberzeit oder Merkmalen; beschreiben Sie andere Änderungen im Text.",
+      "variantEmpty": "Eine Zaubervariante ändert mindestens eines von Zauberzeit, Reichweite, Bereich, Zielen, Wirkungsdauer, Verteidigung, Schaden oder Verstärkung.",
+      "against": "Ein Zauber richtet sich gegen die RK oder den SG eines Rettungswurfs, etwa ac oder save:will.",
+      "durationOwner": "Nur eine Runde hat einen Besitzer; tägliche Vorbereitungen gehören der zaubernden Figur.",
+      "durationUpTo": "Eine aufrechterhaltene Wirkungsdauer währt bereits bis zu ihrer Zeit; lassen Sie upTo weg.",
+      "targetUpTo": "Nur eine Anzahl von Zielen kann „bis zu“ sein; lassen Sie upTo bei „beliebig“ oder „alle“ weg.",
+      "targetWithin": "Geben Sie nur mit all an, wo die Ziele sind, und nur mit all: im Bereich oder in Reichweite."
+    },
+    "effect": {
+      "badgeRange": "Der Zähler beginnt zwischen seinem Minimum und Maximum."
+    },
+    "trigger": {
+      "autoApplyWithoutEvent": "Geben Sie auch ein Auslöseereignis an oder lassen Sie autoApply weg: Nur eine Fähigkeit, die bei einem Ereignis auslöst, wird automatisch angewendet."
+    },
+    "item": {
+      "priceEmpty": "Geben Sie mindestens eine Münze an oder lassen Sie den Preis weg, wenn der Gegenstand keinen hat."
+    },
+    "rune": {
+      "etchedOnto": "Eine Rune {rune} ist nicht auf {item, select, weapon {eine Waffe} armor {eine Rüstung} shield {einen Schild} other {{item}}} geätzt.",
+      "grade": "Eine Rune {rune} reicht bis Grad {max}; nur verstärkende Runen gehen höher."
+    },
+    "consumable": {
+      "ammunition": "Nur Munition wird als Munitionsart verschossen; verwenden Sie die Kategorie Munition."
+    },
+    "facet": {
+      "label": {
+        "level": "Stufe",
+        "rarity": "Seltenheit",
+        "traits": "Merkmale",
+        "book": "Buch",
+        "pack": "Paket",
+        "rank": "Grad",
+        "tradition": "Tradition",
+        "role": "Rolle",
+        "size": "Größe",
+        "castActions": "Zaubern",
+        "range": "Reichweite",
+        "area": "Bereich",
+        "targets": "Ziele",
+        "defense": "Verteidigung",
+        "duration": "Wirkungsdauer",
+        "sustained": "Aufrechterhalten",
+        "damageType": "Schadensart",
+        "heightens": "Verstärkt",
+        "actionCost": "Aktionen",
+        "featCategory": "Talentart",
+        "archetype": "Archetyp",
+        "skill": "Fertigkeit",
+        "mode": "Modus",
+        "prerequisites": "Voraussetzungen",
+        "itemKind": "Gegenstandsart",
+        "price": "Preis (KM)",
+        "bulk": "Last",
+        "usage": "Verwendung",
+        "consumable": "Verbrauchsgut",
+        "magical": "Magisch",
+        "weaponGroup": "Waffengruppe",
+        "armorCategory": "Rüstungskategorie"
+      },
+      "prerequisites": {
+        "met": "Erfüllt",
+        "unknown": "Nicht feststellbar",
+        "unmet": "Nicht erfüllt"
+      },
+      "tradition": {
+        "arcane": "Arkan",
+        "divine": "Göttlich",
+        "occult": "Okkult",
+        "primal": "Urtümlich"
+      },
+      "role": {
+        "monster": "Monster",
+        "npc": "NSC"
+      },
+      "size": {
+        "tiny": "Winzig",
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß",
+        "huge": "Riesig",
+        "gargantuan": "Gigantisch"
+      },
+      "castActions": {
+        "one": "1 Aktion",
+        "two": "2 Aktionen",
+        "three": "3 Aktionen",
+        "free": "Freie Aktion",
+        "reaction": "Reaktion",
+        "time": "Minuten oder länger"
+      },
+      "range": {
+        "touch": "Berührung",
+        "upTo30": "Bis 9 m",
+        "upTo60": "Bis 18 m",
+        "upTo120": "Bis 36 m",
+        "long": "Über 36 m",
+        "planetary": "Planetar",
+        "interplanar": "Interplanar",
+        "unlimited": "Unbegrenzt",
+        "none": "Keine Reichweite"
+      },
+      "area": {
+        "burst": "Explosion",
+        "cone": "Kegel",
+        "cube": "Würfel",
+        "cylinder": "Zylinder",
+        "emanation": "Ausstrahlung",
+        "line": "Linie",
+        "square": "Quadrat",
+        "none": "Kein Bereich"
+      },
+      "targets": {
+        "single": "Einzelnes Ziel",
+        "multiple": "Mehrere Ziele",
+        "allies": "Verbündete",
+        "self": "Sie",
+        "none": "Keine Ziele"
+      },
+      "defense": {
+        "attack": "Zauberangriff",
+        "fortitude": "Zähigkeitsrettungswurf",
+        "reflex": "Reflexrettungswurf",
+        "will": "Willensrettungswurf",
+        "none": "Keine Verteidigung"
+      },
+      "duration": {
+        "instant": "Sofort",
+        "round": "Runden",
+        "minute": "Minuten",
+        "hour": "Stunden",
+        "day": "Tage",
+        "long": "Eine Woche oder mehr",
+        "until": "Bis zu einem bestimmten Zeitpunkt",
+        "sustained": "Aufrechterhalten",
+        "unlimited": "Unbegrenzt",
+        "varies": "Variiert"
+      },
+      "rarity": {
+        "common": "Gewöhnlich",
+        "uncommon": "Ungewöhnlich",
+        "rare": "Selten",
+        "unique": "Einzigartig"
+      },
+      "unknown": "Unbekannt",
+      "yes": "Ja",
+      "no": "Nein",
+      "actionCost": {
+        "one": "1 Aktion",
+        "two": "2 Aktionen",
+        "three": "3 Aktionen",
+        "free": "Freie Aktion",
+        "reaction": "Reaktion",
+        "variable": "Variabel",
+        "passive": "Passiv"
+      },
+      "featCategory": {
+        "ancestry": "Abstammung",
+        "class": "Klasse",
+        "general": "Allgemein",
+        "skill": "Fertigkeit",
+        "bonus": "Bonus",
+        "deityBoon": "Gottheitsgabe",
+        "calling": "Berufung",
+        "curse": "Fluch"
+      },
+      "skill": {
+        "acrobatics": "Akrobatik",
+        "arcana": "Arkane Kunde",
+        "athletics": "Athletik",
+        "crafting": "Handwerkskunst",
+        "deception": "Täuschung",
+        "diplomacy": "Diplomatie",
+        "intimidation": "Einschüchtern",
+        "lore": "Wissen",
+        "medicine": "Medizin",
+        "nature": "Naturkunde",
+        "occultism": "Okkultismus",
+        "performance": "Darbietung",
+        "religion": "Religionskunde",
+        "society": "Gesellschaftskunde",
+        "stealth": "Heimlichkeit",
+        "survival": "Überleben",
+        "thievery": "Diebeskunst",
+        "none": "Keine Fertigkeit"
+      },
+      "mode": {
+        "encounter": "Begegnung",
+        "exploration": "Erkundung",
+        "downtime": "Auszeit"
+      },
+      "itemKind": {
+        "weapon": "Waffe",
+        "armor": "Rüstung",
+        "shield": "Schild",
+        "equipment": "Ausrüstung",
+        "consumable": "Verbrauchsgut",
+        "rune": "Rune",
+        "treasure": "Schatz",
+        "kit": "Set"
+      },
+      "usage": {
+        "held": "In der Hand gehalten",
+        "worn": "Getragen",
+        "etched": "Geätzt",
+        "affixed": "Aufgesetzt",
+        "attached": "Angebracht",
+        "applied": "Aufgetragen",
+        "installed": "Eingebaut",
+        "tattooed": "Tätowiert",
+        "implanted": "Implantiert",
+        "carried": "Mitgeführt",
+        "other": "Sonstiges"
+      },
+      "weaponGroup": {
+        "axe": "Axt",
+        "bomb": "Bombe",
+        "bow": "Bogen",
+        "brawling": "Handgemenge",
+        "club": "Keule",
+        "crossbow": "Armbrust",
+        "dart": "Wurfpfeil",
+        "firearm": "Feuerwaffe",
+        "flail": "Flegel",
+        "hammer": "Hammer",
+        "knife": "Messer",
+        "pick": "Spitzhacke",
+        "polearm": "Stangenwaffe",
+        "shield": "Schild",
+        "sling": "Schleuder",
+        "spear": "Speer",
+        "sword": "Schwert"
+      },
+      "armorCategory": {
+        "unarmored": "Ungepanzert",
+        "light": "Leicht",
+        "medium": "Mittel",
+        "heavy": "Schwer",
+        "lightBarding": "Leichte Pferderüstung",
+        "heavyBarding": "Schwere Pferderüstung"
+      }
+    },
+    "sourceBadge": {
+      "ariaLabel": "Quelle: {title}{hasYear, select, yes { {year}} other {}}, {type}",
+      "expanded": "{title} {year}",
+      "unregisteredBook": "{book} (nicht im Verzeichnis)",
+      "homebrew": "{pack}",
+      "web": "{title}",
+      "row": {
+        "line": "{label}: {value}",
+        "productLine": "Produktlinie",
+        "authors": "Autoren",
+        "publisher": "Verlag",
+        "license": "Lizenz",
+        "released": "Erschienen",
+        "errata": "Neueste Errata",
+        "foundryVersion": "Foundry-Version",
+        "page": "Seite"
+      },
+      "link": {
+        "aon": "AoN",
+        "store": "Buch kaufen (Paizo)",
+        "open": "Seite öffnen"
+      },
+      "type": {
+        "label": "Art: {type}",
+        "rulebookRemaster": "Remaster-Regelwerk",
+        "rulebookLegacy": "Älteres Regelwerk",
+        "lostOmensRemaster": "Lost-Omens-Buch (Remaster)",
+        "lostOmensLegacy": "Lost-Omens-Buch (älter)",
+        "campaignRemaster": "Remaster-Kampagne",
+        "campaignLegacy": "Ältere Kampagne",
+        "adventureRemaster": "Remaster-Abenteuer",
+        "adventureLegacy": "Älteres Abenteuer",
+        "societyRemaster": "Society-Szenario (Remaster)",
+        "societyLegacy": "Society-Szenario (älter)",
+        "homebrew": "Homebrew-Paket",
+        "web": "Webseite",
+        "unknown": "Andere Quelle"
+      }
+    },
+    "sourceLine": {
+      "bookPage": "{title}, S. {page}",
+      "partSeparator": " · ",
+      "aon": "AoN",
+      "aonLabel": "{aon}: {book}, Seite {page} bei Archives of Nethys",
+      "aonLabelNoPage": "{aon}: {book} bei Archives of Nethys",
+      "unregisteredBook": "Unbekanntes Buch „{book}“",
+      "homebrew": "{pack} von {author}",
+      "homebrewUnknownAuthor": "{pack} von unbekanntem Autor",
+      "byAuthor": " von {author}",
+      "byUnknownAuthor": " von unbekanntem Autor",
+      "separator": "; "
+    },
+    "speeds": {
+      "walk": "Gehen",
+      "swim": "Schwimmen",
+      "fly": "Fliegen",
+      "climb": "Klettern",
+      "burrow": "Graben",
+      "step": "Schritt",
+      "feet": "{value} ft",
+      "none": "Keine"
+    },
+    "senses": {
+      "sense": "{name} ({acuity}{hasRange, select, yes {, {range} Fuß} other {}})",
+      "fromForm": "von {form}",
+      "unnamedForm": "eine Kampfform",
+      "none": "Keine besonderen Sinne.",
+      "own": "Ihre eigenen Sinne",
+      "acuity": {
+        "precise": "präzise",
+        "imprecise": "unpräzise",
+        "vague": "vage"
+      }
+    },
+    "defences": {
+      "immunities": "Immunitäten",
+      "weaknesses": "Schwächen",
+      "resistances": "Resistenzen",
+      "noImmunities": "Keine Immunitäten.",
+      "noWeaknesses": "Keine Schwächen.",
+      "noResistances": "Keine Resistenzen.",
+      "immunity": "Immunität {target}",
+      "weakness": "Schwäche{hasValue, select, yes { {value}} other {}} {target}{hasExceptions, select, yes {, außer {exceptions}} other {}}",
+      "resistance": "Resistenz{hasValue, select, yes { {value}} other {}} {target}{hasExceptions, select, yes {, außer {exceptions}} other {}}",
+      "groupTypes": "{group} ({types})",
+      "group": {
+        "all": "gesamter Schaden",
+        "physical": "physisch",
+        "energy": "Energie"
+      },
+      "context": {
+        "areaDamage": "Flächenschaden",
+        "splashDamage": "Spritzschaden",
+        "spells": "Zauber",
+        "environmental": "Umgebungsschaden"
+      },
+      "status": {
+        "conditional": "Bedingt",
+        "superseded": "Ersetzt",
+        "failed": "Fehlgeschlagen"
+      },
+      "fromForm": "von {form}",
+      "appliesWhen": "Gilt, wenn {summary}.",
+      "failedConditional": "{error} Gilt nur in manchen Situationen.",
+      "supersededBy": "Stattdessen zählt {name}.",
+      "criticalHitChecks": "Kritische-Treffer-Proben",
+      "criticalHitCheck": "Wenn Sie kritisch getroffen werden, würfeln Sie einen Einfachen Wurf gegen SG {dc}. Bei Erfolg wird es ein normaler Treffer.",
+      "criticalHitCheckRoll": "Einfachen Wurf gegen SG {dc} würfeln",
+      "criticalHitCheckName": "Einfacher Wurf bei kritischem Treffer"
+    },
+    "breakdown": {
+      "base": "Basis {value}",
+      "termValue": "= {value}",
+      "rounding": "Rundung",
+      "reference": {
+        "level": "Stufe",
+        "cappedDexterity": "Geschicklichkeit (durch Rüstung begrenzt)",
+        "keyAttribute": "Schlüsselattribut",
+        "ancestryHitPoints": "Trefferpunkte der Abstammung",
+        "ancestrySpeed": "Bewegungsrate der Abstammung",
+        "classHitPoints": "Trefferpunkte der Klasse",
+        "proficiencyBonus": "Übung in {name}",
+        "proficiencyRank": "Übungsrang in {name}",
+        "itemLevel": "Gegenstandsstufe",
+        "itemValue": "Gegenstandswert",
+        "itemOriginLevel": "Ursprungsstufe des Gegenstands",
+        "weaponAttribute": "Waffenattribut",
+        "weaponDamage": "Waffenschaden",
+        "weaponProficiency": "Waffenübung",
+        "spellcastingAttribute": "Zauberattribut",
+        "spellcastingProficiency": "Zauberübung"
+      },
+      "termVariant": "Festgelegt durch {name}.",
+      "modifiers": "Modifikatoren",
+      "noModifiers": "Keine Modifikatoren.",
+      "lineValue": "{hasValue, select, yes {{value} } other {}}{type}",
+      "modifierType": {
+        "untyped": "ohne Typ",
+        "status": "Status",
+        "circumstance": "Umstand",
+        "item": "Gegenstand",
+        "proficiency": "Übung",
+        "attribute": "Attribut",
+        "potency": "Wirkkraft"
+      },
+      "status": {
+        "suppressed": "Unterdrückt",
+        "conditional": "Bedingt",
+        "inactive": "Inaktiv",
+        "failed": "Fehlgeschlagen",
+        "replaced": "Ersetzt"
+      },
+      "suppressedBy": "Stattdessen zählt {name}.",
+      "removedBy": "{name} entfernt es.",
+      "adjustedBy": "Angepasst durch {names}.",
+      "appliesWhen": "Gilt, wenn {summary}.",
+      "conditionalBeatenBy": "{hasSummary, select, yes {Gilt, wenn {summary}, aber {name} zählt bereits genauso viel.} other {{name} zählt bereits genauso viel.}}",
+      "inactive": "Gilt nicht: Die Bedingung ist nicht erfüllt.",
+      "pinned": "{name} legt es auf {total} fest; berechnet: {computed}.",
+      "overrides": "Änderungen und Überschreibungen",
+      "overrideEffect": "{mode, select, add {addieren} multiply {multiplizieren} upgrade {verbessern} downgrade {verschlechtern} other {überschreiben}} {replaced} → {result}",
+      "replacedBy": "{name} ersetzt es.",
+      "setByHand": "Von Hand festgelegt"
+    },
+    "originChain": {
+      "then": " → ",
+      "choice": "gewählt für {slot}",
+      "grant": "gewährt von {name}",
+      "inventory": "{item}, {state, select, worn {getragen} held {in der Hand} other {investiert}}",
+      "condition": "{name}{hasValue, select, yes { {value}} other {}}",
+      "companionAbility": "{companion, select, familiar {Vertrauter} other {Gefährte}}: {name}",
+      "appliedBy": "{hop}, angewendet durch {event}",
+      "setBy": "festgelegt von {user} ",
+      "note": ", „{note}“",
+      "unknownUser": "ein Benutzer",
+      "unknownItem": "ein Gegenstand",
+      "unknownEntry": "ein Eintrag"
+    },
+    "skills": {
+      "switch": "Fertigkeiten oder Wissen",
+      "skills": "Fertigkeiten",
+      "lores": "Wissensfertigkeiten",
+      "noSkills": "Keine Fertigkeiten.",
+      "noLores": "Noch keine Wissensfertigkeiten."
+    },
+    "statistics": {
+      "none": "Keine Werte.",
+      "noStrikes": "Noch keine Angriffe aufgeführt. Führen Sie eine Waffe, um ihren Angriff hinzuzufügen.",
+      "fist": "Faust",
+      "failed": "Fehlgeschlagen",
+      "pinned": "Festgelegt",
+      "adjusted": "Von Hand angepasst",
+      "computed": "berechnet {computed}",
+      "fromForm": "von {form}",
+      "conditional": "{value} {hasSummary, select, yes {wenn {summary}} other {in manchen Situationen}} ({name})",
+      "roll": "{name} {modifier} würfeln",
+      "rollEffects": {
+        "fortune": "Glück: Zweimal würfeln, das höhere Ergebnis behalten ({name})",
+        "misfortune": "Pech: Zweimal würfeln, das niedrigere Ergebnis behalten ({name})",
+        "substitute": "Ersatzwurf: Sie können {value} anstelle des Würfels verwenden ({name})",
+        "degree": "Erfolgsgrad: {changes} ({name})",
+        "change": "{degree} {change}",
+        "when": "{text}, wenn {summary}",
+        "inSomeSituations": "{text}, in manchen Situationen",
+        "conditionalMark": "{label}, mit weiteren Effekten in manchen Situationen",
+        "degrees": {
+          "all": "jedes Ergebnis",
+          "criticalFailure": "ein kritischer Fehlschlag",
+          "failure": "ein Fehlschlag",
+          "success": "ein Erfolg",
+          "criticalSuccess": "ein kritischer Erfolg"
+        },
+        "changes": {
+          "oneDegreeBetter": "wird einen Grad besser",
+          "oneDegreeWorse": "wird einen Grad schlechter",
+          "twoDegreesBetter": "wird zwei Grade besser",
+          "twoDegreesWorse": "wird zwei Grade schlechter",
+          "toCriticalSuccess": "wird zu einem kritischen Erfolg",
+          "toSuccess": "wird zu einem Erfolg",
+          "toFailure": "wird zu einem Fehlschlag",
+          "toCriticalFailure": "wird zu einem kritischen Fehlschlag"
+        }
+      }
+    },
+    "strikes": {
+      "damage": "{roll} {type}",
+      "multipleAttackPenalty": "Mehrfachangriffsabzug {second} / {third}",
+      "attackHeading": "Angriffswurf",
+      "damageHeading": "Schadensbonus",
+      "noDamage": "Kein Schaden",
+      "attacks": "Angriff {first} / {second} / {third}",
+      "nextAttack": "Nächster Angriff: {modifier}",
+      "shield": "{name}: Härte {hardness}, TP {hitPoints}, Bruchgrenze {brokenThreshold}",
+      "shieldUndamageable": "{name}: Härte {hardness}, kann nicht beschädigt werden",
+      "persistent": "{formula} andauernd {type}",
+      "damageCondition": "Zusätzlicher Schaden, wenn die Bedingung zutrifft ({name})",
+      "splash": "{amount} {type} Spritzschaden",
+      "criticalWeakness": "Bei einem kritischen Treffer erhält das Ziel Schwäche {amount} gegen {type} bis zum Ende Ihres nächsten Zugs",
+      "criticalRange": "{source}: Eine natürliche {natural} beim Angriff ist ein kritischer Treffer, sofern er gelingt",
+      "criticalEffect": {
+        "condition": "{source}: {when} ist das Ziel {condition}{hasValue, select, yes { {value}} other {}} {duration}{hasSave, select, yes {, es sei denn, es besteht einen {save} gegen SG {dc}} other {}}{hasWorse, select, yes { ({worse} bei einem kritischen Fehlschlag)} other {}}",
+        "damageOthers": "{source}: {when} erleidet das Ziel {amount} {type}-Schaden{ignores, select, yes {, Resistenz ignorierend,} other {}} an bis zu {count} anderen Kreaturen im Umkreis von {range} ft um es",
+        "damageArmor": "{source}: {when} erleidet die Rüstung des Ziels oder sein erhobener Schild {amount} {type}-Schaden, vor Härte",
+        "pacify": "{source}: {when} muss das Ziel einen {save} gegen SG {dc} bestehen, sonst wird es besänftigt und erhält {penalty} auf Angriffswürfe, die keinen nichttödlichen Schaden verursachen {duration}",
+        "decapitate": "{source}: {when} muss ein Ziel mit Kopf, falls der Angriff Hiebschaden verursacht, einen {save} gegen SG {dc} bestehen, sonst wird es enthauptet. Das tötet es, außer es braucht keinen Kopf zum Leben",
+        "equalDamage": "gleich",
+        "trigger": {
+          "critical": "bei einem kritischen Treffer",
+          "hit": "wenn Sie eine Kreatur verletzen",
+          "naturalTwenty": "bei einer natürlichen 20, die ein kritischer Treffer ist"
+        },
+        "reaction": "{when}, als Reaktion",
+        "conditions": {
+          "clumsy": "Tollpatschig",
+          "deafened": "Taub",
+          "immobilized": "Bewegungsunfähig",
+          "slowed": "Verlangsamt"
+        },
+        "saves": {
+          "fortitude": "Zähigkeitsrettungswurf",
+          "reflex": "Reflexrettungswurf",
+          "will": "Willensrettungswurf"
+        },
+        "duration": {
+          "nextTurnEnd": "bis zum Ende Ihres nächsten Zugs",
+          "time": "für {span}",
+          "permanent": "dauerhaft"
+        }
+      },
+      "rangeIncrement": "Reichweitenabschnitt {range} ft",
+      "reach": "Reichweite {reach} ft",
+      "materials": "Gefertigt aus {materials}",
+      "propertyRunes": "Eigenschaftsrunen: {runes}",
+      "quantity": "{count} im Stapel",
+      "suppressed": "Durch Ihre Form ersetzt: {names}. Das Basisblatt führt sie auf.",
+      "extraDice": "Zusätzlich {dice} {type}{hasCategory, select, yes { {category}} other {}}{critical, select, yes { bei einem kritischen Treffer} other {}}{ignoresResistance, select, yes {, Resistenz ignorierend} other {}}",
+      "category": {
+        "precision": "Präzision",
+        "persistent": "andauernd",
+        "splash": "Spritzer"
+      },
+      "noteOutcome": "Ergebnis: {degrees}",
+      "degree": {
+        "criticalSuccess": "ein kritischer Erfolg",
+        "success": "ein Erfolg",
+        "failure": "ein Fehlschlag",
+        "criticalFailure": "ein kritischer Fehlschlag"
+      }
+    },
+    "attributes": {
+      "str": "Stärke",
+      "dex": "Geschicklichkeit",
+      "con": "Konstitution",
+      "int": "Intelligenz",
+      "wis": "Weisheit",
+      "cha": "Charisma",
+      "short": {
+        "str": "Stä",
+        "dex": "Ges",
+        "con": "Kon",
+        "int": "Int",
+        "wis": "Wei",
+        "cha": "Cha"
+      },
+      "openBoosts": "Noch zu verteilende Steigerungen",
+      "boost": {
+        "ancestry": "Abstammungssteigerung",
+        "background": "Hintergrundsteigerung",
+        "class": "Schlüsselattribut der Klasse",
+        "secondClass": "Schlüsselattribut der zweiten Klasse",
+        "free": "Steigerung auf Stufe {level}",
+        "apex": "Höchststeigerung auf Stufe {level}",
+        "freeNumbered": "Steigerung {number} auf Stufe {level}"
+      }
+    },
+    "languages": {
+      "none": "Noch keine Sprachen. Wählen Sie zuerst eine Abstammung.",
+      "from": "von {source}",
+      "picked": "Gewählt",
+      "add": "Sprache hinzufügen",
+      "addLabel": "Hinzuzufügende Sprache",
+      "remove": "{language} entfernen",
+      "open": "{count, plural, one {# Sprache noch hinzuzufügen} other {# Sprachen noch hinzuzufügen}}"
+    },
+    "spellPicker": {
+      "column": {
+        "rank": "Rang",
+        "traditions": "Traditionen",
+        "cast": "Wirken",
+        "range": "Reichweite",
+        "areaTargets": "Bereich oder Ziele",
+        "duration": "Dauer",
+        "save": "Rettungswurf"
+      }
+    },
+    "deityPicker": {
+      "column": {
+        "sanctification": "Heiligung",
+        "font": "Göttliche Quelle",
+        "domains": "Domänen",
+        "favoredWeapon": "Lieblingswaffe",
+        "skill": "Göttliche Fertigkeit",
+        "edictsAnathema": "Gebote und Anathema"
+      }
+    },
+    "originPicker": {
+      "column": {
+        "hitPoints": "Trefferpunkte",
+        "size": "Größe",
+        "speed": "Bewegungsrate",
+        "boosts": "Attributssteigerungen",
+        "flaws": "Schwächen",
+        "languages": "Sprachen",
+        "ancestry": "Abstammung",
+        "grants": "Gewährt",
+        "skill": "Geübte Fertigkeit",
+        "lore": "Wissen",
+        "feat": "Gewährtes Talent"
+      },
+      "hitPointsValue": "{{value}} TP",
+      "speedValue": "{{value}} ft",
+      "versatile": "Vielseitig"
+    },
+    "featPicker": {
+      "column": {
+        "category": "Kategorie",
+        "actions": "Aktionen",
+        "prerequisites": "Voraussetzungen",
+        "notes": "Hinweise"
+      },
+      "rarity": {
+        "uncommon": "Ungewöhnlich",
+        "rare": "Selten",
+        "unique": "Einzigartig"
+      }
+    },
+    "timeline": {
+      "level": "Stufe {level}",
+      "current": "Aktuelle Stufe",
+      "nothing": "Auf dieser Stufe wird nichts frei.",
+      "search": "Suchen, um eine Auswahl zu planen",
+      "breaks": "Plan bricht hier ab",
+      "automatic": {
+        "heading": "Automatisch",
+        "rise": {
+          "trained": "{statistic} wird geübt",
+          "expert": "{statistic} wird Experte",
+          "master": "{statistic} wird Meister",
+          "legendary": "{statistic} wird legendär"
+        },
+        "feature": "{name}",
+        "slots": "{count, plural, one {# zusätzlicher Platz} other {# zusätzliche Plätze}} für Zauber des {rank, selectordinal, other {#.}} Rangs",
+        "cantripSlots": "{count, plural, one {# zusätzlicher Zaubertrick} other {# zusätzliche Zaubertricks}}",
+        "heightening": "Zaubertricks werden auf den {rank, selectordinal, other {#.}} Rang verstärkt"
+      }
+    },
+    "choices": {
+      "source": {
+        "class": "Klasse",
+        "classNamed": "Klasse ({name})",
+        "ancestry": "Abstammung",
+        "ancestryNamed": "Abstammung ({name})",
+        "background": "Hintergrund",
+        "backgroundNamed": "Hintergrund ({name})",
+        "spellcasting": "Zauberwirken",
+        "spellcastingNamed": "Zauberwirken ({name})",
+        "archetype": "Archetyp",
+        "archetypeNamed": "Archetyp ({name})",
+        "general": "Allgemeine Entwicklung"
+      },
+      "keep": "{choice} beim Neuwürfeln behalten",
+      "keepShort": "Behalten",
+      "legacy": "Veraltet",
+      "unsupported": "Nicht unterstützt",
+      "replaced": "Für {name} gibt es eine neuere Version",
+      "replacedMark": "!",
+      "replacedExplained": "{name} ist veralteter Inhalt. {replacement} ersetzt ihn.",
+      "replaceWith": "Durch {name} ersetzen",
+      "state": {
+        "open": "Nicht gewählt",
+        "filled": "Gewählt",
+        "planned": "Geplant für Stufe {level}",
+        "hidden": "Behalten, nicht beim Charakter",
+        "invalid": "Neue Wahl nötig",
+        "invalidAt": "Neue Wahl auf Stufe {level} nötig"
+      },
+      "slot": {
+        "ancestry": "Abstammung",
+        "background": "Hintergrund",
+        "class": "Klasse",
+        "deity": "Gottheit",
+        "choice": "{entry}: {prompt}",
+        "choiceOf": "Wahl: {entry}",
+        "choiceTake": "{entry} (wähle {take}): {prompt}",
+        "choiceOfTake": "Wahl: {entry} ({take} wählen)",
+        "unknown": "Eine Wahl, die der Charakter nicht mehr hat",
+        "heritage": "Erbe",
+        "flaw": "Freiwilliger Nachteil",
+        "skillTraining": "Geübte Fertigkeit auf Stufe {level}",
+        "skillIncrease": "Fertigkeitssteigerung auf Stufe {level}",
+        "skillTrainingNumbered": "Geübte Fertigkeit {number} auf Stufe {level}",
+        "language": "Sprache auf Stufe {level}",
+        "languageFrom": "Sprache aus {entry}",
+        "cantripSpell": "Zaubertrick",
+        "rankSpell": "Zauber des {rank, selectordinal, other {#.}} Grades",
+        "familiarAbility": "Fähigkeit des Vertrauten oder Meisters",
+        "familiarCantrip": "Zaubertrick des Vertrauten",
+        "familiarRankSpell": "Zauber des Vertrauten, bis zum {rank, selectordinal, other {#.}} Grad",
+        "rankSignatureSpell": "Signaturzauber des {rank, selectordinal, other {#.}} Grades"
+      },
+      "invalid": {
+        "noHeritageSlot": "Diese Abstammung bietet dieses Erbe nicht an. Es wurde daher wie importiert behalten und verstößt gegen eine Regel. Wählen Sie ein Erbe oder verwerfen Sie es.",
+        "noLanguageSlot": "Kein Sprachplatz hat Raum für diese Sprache. Sie wurde daher wie importiert behalten und verstößt gegen eine Regel. Wählen Sie sie in einem Sprachplatz oder verwerfen Sie sie.",
+        "noSlot": "Kein Platz bietet dieses Talent an. Es wurde daher wie importiert behalten und verstößt gegen eine Regel. Wählen Sie es in einem Talentplatz oder verwerfen Sie es.",
+        "noSpellSlot": "Kein Platz für vorbereitete Zauber oder Repertoire hat diesen Zauber genommen. Er wurde daher wie importiert behalten und verstößt gegen eine Regel. Wählen Sie ihn in einem Zauberplatz oder verwerfen Sie ihn.",
+        "notOffered": "Diese Wahl bietet diese Option nicht mehr an und zählt daher nicht. Wählen Sie eine andere.",
+        "contentNotLoaded": "Der hier gewählte Inhalt ist nicht geladen und zählt daher nicht.",
+        "boostTaken": "Eine mit dieser Wahl gewährte Steigerung erhöht dieses Attribut bereits, daher zählt sie nicht. Wählen Sie eine andere.",
+        "flawTaken": "Ein anderer freiwilliger Nachteil senkt dieses Attribut bereits, daher zählt dieser nicht. Wählen Sie einen anderen.",
+        "skillTrained": "Der Charakter ist in dieser Fertigkeit bereits geübt, daher zählt dies nicht. Wählen Sie eine andere.",
+        "skillRankCapped": "Diese Steigerung würde die Fertigkeit über den Rang heben, den ihre Stufe erlaubt, daher zählt sie nicht. Wählen Sie eine andere.",
+        "languageKnown": "Der Charakter kennt diese Sprache bereits, daher zählt dies nicht. Wählen Sie eine andere.",
+        "spellNoAccess": "Dieser Zauber ist ungewöhnlich oder selten, und der Charakter hat keinen Zugang mehr dazu, daher zählt er nicht. Fügen Sie ihn wieder hinzu oder wählen Sie einen anderen.",
+        "spellUnfit": "Dieser Platz nimmt diesen Zauber nicht mehr auf (andere Tradition oder zu hoher Grad), daher zählt er nicht. Wählen Sie einen anderen.",
+        "spellNotInPool": "Dieser Platz nimmt nur bestimmte Zauber auf (die einer göttlichen Quelle, eines Lehrplans) und diesen nicht mehr, daher zählt er nicht. Wählen Sie einen anderen.",
+        "spellNotInRepertoire": "Ein Signaturzauber muss auf seinem Grad im Repertoire sein, und dieser ist es nicht mehr, daher zählt er nicht. Wählen Sie einen anderen.",
+        "prerequisitesNotMet": "Der Charakter erfüllt die Voraussetzungen dieses Talents auf seiner Stufe nicht. Wählen Sie ein anderes oder erfüllen Sie sie zuerst.",
+        "dedicationLocked": "Diese Widmung folgt zu bald auf eine frühere und zählt daher nicht. Nehmen Sie zuerst mehr Talente aus diesem Archetyp oder wählen Sie eine andere."
+      }
+    },
+    "build": {
+      "size": {
+        "tiny": "Winzig",
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß",
+        "huge": "Riesig",
+        "gargantuan": "Gigantisch"
+      }
+    },
+    "inventory": {
+      "none": "Noch nichts getragen.",
+      "placement": {
+        "worn": "Getragen",
+        "held": "Gehalten",
+        "stowed": "Verstaut",
+        "dropped": "Fallen gelassen"
+      },
+      "quantity": "× {quantity}",
+      "bulk": "Gewicht {bulk}",
+      "bulkPer": "Gewicht {bulk} je {count}",
+      "bulkCount": "{count}",
+      "bulkLight": "L",
+      "bulkNegligible": "—",
+      "contentName": "({name})",
+      "unknownItem": "Ein Gegenstand, den kein geladener Inhalt kennt",
+      "hands": "{count, plural, one {in # Hand} other {in # Händen}}",
+      "invested": "Investiert",
+      "melded": "Verschmolzen",
+      "resized": {
+        "tiny": "Auf Winzig angepasst",
+        "small": "Auf Klein angepasst",
+        "medium": "Auf Mittel angepasst",
+        "large": "Auf Groß angepasst",
+        "huge": "Auf Riesig angepasst",
+        "gargantuan": "Auf Gigantisch angepasst"
+      },
+      "ruleBreaking": "Verstößt gegen eine Regel",
+      "approvedByGm": "Vom SL genehmigt",
+      "acknowledgedByOwner": "Vom Besitzer zur Kenntnis genommen",
+      "keyItem": "Schlüsselgegenstand",
+      "load": "Fasst {held} von {capacity} Gewicht",
+      "loadUnlimited": "Fasst {held} Gewicht",
+      "loadEffect": {
+        "addsAll": "Alles darin zählt",
+        "ignores": "Ignoriert einen Teil des Inhalts",
+        "addsNone": "Fügt kein Gewicht hinzu"
+      },
+      "runedName": "{runes} {name}"
+    },
+    "runes": {
+      "potency": "+{grade}",
+      "potencyName": "Potenz +{grade}",
+      "emptySlot": "Leerer Runenplatz",
+      "notApplied": "Nicht angewendet: Wenden Sie es von Hand an.",
+      "noEffect": "Keine Wirkung: Die Potenzrune des Gegenstands ist dafür zu schwach.",
+      "described": "{label}. {note}",
+      "chosen": "{name} ({choice})",
+      "creatureType": {
+        "aberration": "Aberration",
+        "animal": "Tier",
+        "beast": "Bestie",
+        "celestial": "Himmlisches Wesen",
+        "construct": "Konstrukt",
+        "dragon": "Drache",
+        "elemental": "Elementar",
+        "fey": "Fey",
+        "fiend": "Unhold",
+        "fungusPlant": "Pilz und Pflanze",
+        "giant": "Riese",
+        "monitor": "Monitor",
+        "ooze": "Schlamm"
+      },
+      "striking": "{grade, plural, =1 {Schlagrune} =2 {Große Schlagrune} =3 {Überragende Schlagrune} other {Mythische Schlagrune}}",
+      "resilient": "{grade, plural, =1 {Widerstandsrune} =2 {Große Widerstandsrune} =3 {Überragende Widerstandsrune} other {Mythische Widerstandsrune}}",
+      "reinforcing": "{grade, plural, =1 {Geringe Verstärkungsrune} =2 {Mindere Verstärkungsrune} =3 {Mäßige Verstärkungsrune} =4 {Große Verstärkungsrune} =5 {Überragende Verstärkungsrune} other {Höchste Verstärkungsrune}}"
+    },
+    "investments": {
+      "meter": "Investierte Gegenstände",
+      "count": "{count} von {maximum} investiert",
+      "none": "Nichts investiert.",
+      "off": "Weder getragen noch gehalten, daher ohne Wirkung.",
+      "melded": "Mit Ihrer Gestalt verschmolzen: Seine dauerhaften Effekte gelten weiter, er kann aber nicht aktiviert werden.",
+      "nothingShown": "Noch nichts davon erscheint auf dem Bogen.",
+      "effect": "{statistic} {value}",
+      "effectMarked": "{statistic} {value} ({status})"
+    },
+    "bulk": {
+      "meter": "Getragenes Gewicht",
+      "carried": "{light, plural, =0 {{whole} Gewicht getragen} one {{whole} Gewicht und # leichter Gegenstand getragen} other {{whole} Gewicht und # leichte Gegenstände getragen}}",
+      "limits": "Belastet ab {encumberedAfter} Gewicht; höchstens {maximum} Gewicht tragbar.",
+      "status": {
+        "encumbered": "Belastet",
+        "overMaximum": "Über dem Maximum"
+      }
+    },
+    "spellcasting": {
+      "none": "Kein Zauberwirken.",
+      "origin": "aus {source}",
+      "slots": "Zauberplätze",
+      "poolSlots": "{source}-Plätze",
+      "cantrips": "Zaubertricks",
+      "rank": "{rank, selectordinal, other {#.}} Grad",
+      "cantrip": "Zaubertrick",
+      "rankHeightened": "{rank, selectordinal, other {#.}} Grad, verstärkt auf {to, selectordinal, other {#.}} Grad",
+      "cantripHeightened": "Zaubertrick, verstärkt auf {to, selectordinal, other {#.}} Grad",
+      "preparation": {
+        "prepared": "Vorbereitet",
+        "spontaneous": "Spontan",
+        "innate": "Angeboren",
+        "focus": "Fokus"
+      }
+    },
+    "spellFilter": {
+      "chip": "{value} ({count})",
+      "summary": "{facet}",
+      "summaryPicked": "{facet}: {count} gewählt"
+    },
+    "pickerCell": {
+      "level": "Stufe {level}",
+      "action": {
+        "variable": {
+          "label": "Eine bis drei Aktionen",
+          "glyph": "◆ to ◆◆◆"
+        },
+        "time": {
+          "label": "Minuten oder länger zum Wirken",
+          "glyph": "min+"
+        },
+        "passive": {
+          "label": "Passiv",
+          "glyph": "—"
+        }
+      },
+      "prerequisite": {
+        "met": "Erfüllt: {prerequisite}",
+        "unmet": "Nicht erfüllt: {prerequisite}",
+        "unknown": "Nicht prüfbar: {prerequisite}"
+      },
+      "boost": {
+        "or": "oder",
+        "free": "Freie Steigerung"
+      },
+      "per": "je {count}",
+      "count": "{value} von {max}",
+      "none": "—"
+    },
+    "shop": {
+      "coin": "{count} {coin, select, pp {pp} gp {gp} sp {sp} other {cp}}",
+      "pricePer": "{price} für {per}",
+      "noPrice": "Kein Preis",
+      "line": "Stufe {level} · {price}",
+      "pick": "Wählen",
+      "pickNamed": "{name} wählen",
+      "more": "{shown} von {total} angezeigt. Grenzen Sie die Filter ein, um den Rest zu sehen.",
+      "noneTitle": "Keine passenden Gegenstände",
+      "noneDescription": "Ändern Sie die Filter oder die Suche, oder zeigen Sie alles an.",
+      "cost": "Kosten",
+      "coins": "Ihre Münzen",
+      "free": "Kostenlos",
+      "noCoins": "Keine Münzen",
+      "cannotAfford": "Ihre Münzen reichen nicht aus. Kaufen Sie weniger oder fügen Sie es ohne Bezahlung hinzu.",
+      "cannotAffordKit": "Ihre Münzen reichen für den Preis des Sets nicht aus. Fügen Sie es stattdessen ohne Bezahlung hinzu.",
+      "kitLine": "{count} × {name}",
+      "lineNoLevel": "{price}"
+    },
+    "spellAccess": {
+      "none": "Noch kein Zugang zu ungewöhnlichen, seltenen oder einzigartigen Zaubern.",
+      "remove": "{name} entfernen",
+      "unknownSpell": "Unbekannter Zauber"
+    },
+    "staffSpells": {
+      "charges": "{left} von {max} Ladungen",
+      "notPrepared": "Heute nicht vorbereitet",
+      "cantrip": "Zaubertrick, keine Ladungen",
+      "cost": "{charges, plural, one {# Ladung} other {# Ladungen}}",
+      "castCharges": "Wirken, {charges, plural, one {# Ladung} other {# Ladungen}}",
+      "castSlot": "Wirken, {charges, plural, one {# Ladung} other {# Ladungen}} und ein Zauberplatz des {rank, selectordinal, other {#.}} Grades",
+      "castCantrip": "Wirken, verstärkt auf {rank, selectordinal, other {#.}} Grad, keine Ladungen",
+      "notOnList": "Auf keiner Ihrer Zauberlisten",
+      "rankTooHigh": "Sie wirken noch keine Zauber des {rank, selectordinal, other {#.}} Grades"
+    },
+    "wandSpells": {
+      "casts": "{left} von {max, plural, one {# Anwendung} other {# Anwendungen}} heute",
+      "broken": "Zerbrochen",
+      "rank": "{rank, selectordinal, other {#.}} Grad",
+      "cast": "Wirken",
+      "overcharge": "Überladen",
+      "repair": "Als repariert markieren",
+      "rolled": "Einfacher Wurf: {roll} gegen SG {dc}.",
+      "checkBroken": "Erfolg: Der Zauber wird gewirkt und der Zauberstab zerbricht.",
+      "checkFailed": "Fehlschlag: Der Zauberstab wird zerstört und der Zauber nicht gewirkt.",
+      "checkRepeated": "Heute bereits überladen: Der Zauberstab wird zerstört und der Zauber nicht gewirkt.",
+      "confirm": "Überladen",
+      "cancel": "Abbrechen",
+      "notOnList": "Auf keiner Ihrer Zauberlisten",
+      "rankTooHigh": "Sie wirken noch keine Zauber des {rank, selectordinal, other {#.}} Grades"
+    },
+    "proficiency": {
+      "untrained": "Ungeübt",
+      "trained": "Geübt",
+      "expert": "Experte",
+      "master": "Meister",
+      "legendary": "Legendär",
+      "source": "{rank}: {source}",
+      "future": "{rank} auf Stufe {level}: {source}",
+      "letter": {
+        "untrained": "U",
+        "trained": "G",
+        "expert": "E",
+        "master": "M",
+        "legendary": "L"
+      }
+    },
+    "vitalsAvatar": {
+      "hp": "Trefferpunkte {current} von {max}",
+      "hpTemp": "Trefferpunkte {current} von {max}, zuzüglich {temp} temporäre",
+      "bloodied": "Blutend",
+      "dying": "Sterbend"
+    },
+    "vitals": {
+      "unarmored": "Ungerüstet",
+      "proficiency": "Übung",
+      "luck": "Glück"
+    },
+    "companion": {
+      "pickerTitle": "{source}: Gefährten wählen",
+      "species": "Art",
+      "name": "Name",
+      "confirm": "Gefährten wählen",
+      "cancel": "Abbrechen"
+    },
+    "form": {
+      "active": "In Gestalt: {name}",
+      "dismiss": "Verwerfen",
+      "baseView": "Basisbogen anzeigen",
+      "reference": "Basisbogen, nur zur Ansicht. Die Gestalt ist weiterhin aktiv.",
+      "pickerTitle": "{spell} wirken: Gestalt wählen",
+      "pickerTitleAction": "{spell} einsetzen: Gestalt wählen",
+      "pick": "Gestalt",
+      "previewForm": "{value} in der Gestalt",
+      "previewOwn": "eigener Wert {value}",
+      "previewUnchanged": "Diese Gestalt ändert keine der hier gezeigten Zahlen.",
+      "confirm": "Wirken und verwandeln",
+      "confirmAction": "Einsetzen und verwandeln",
+      "cancel": "Abbrechen"
+    },
+    "spellList": {
+      "castAt": "Als Zauber des {rank, selectordinal, other {#.}} Grades wirken",
+      "rank": "{rank, selectordinal, other {#.}} Grad",
+      "roll": "Wurf: {effect}",
+      "none": "Kein Zauber",
+      "empty": "Noch keine Zauber. Eine Wahl, die sie gewährt, ist vielleicht noch offen.",
+      "filter": {
+        "active": "Nur angezeigt: {filters}",
+        "clear": "Filter zurücksetzen"
+      },
+      "costTo": "bis",
+      "or": "oder",
+      "range": {
+        "feet": "{feet} Fuß",
+        "miles": "{miles, plural, one {# Meile} other {# Meilen}}",
+        "touch": "Berührung",
+        "planetary": "planetar",
+        "interplanar": "interplanar",
+        "unlimited": "unbegrenzt"
+      },
+      "area": "{size}-Fuß-{shape, select, burst {Explosion} cone {Kegel} cube {Würfel} cylinder {Zylinder} emanation {Ausstrahlung} line {Linie} square {Quadrat} other {}}{width, select, none {} other {, {width} Fuß breit}}",
+      "targets": {
+        "count": {
+          "any": "beliebig viele",
+          "all": "alle",
+          "number": "{number}",
+          "upTo": "bis zu {number}"
+        },
+        "kind": {
+          "creature": "{count, plural, one {Kreatur} other {Kreaturen}}",
+          "object": "{count, plural, one {Objekt} other {Objekte}}",
+          "ally": "{count, plural, one {Verbündeter} other {Verbündete}}",
+          "enemy": "{count, plural, one {Feind} other {Feinde}}",
+          "corpse": "{count, plural, one {Leiche} other {Leichen}}",
+          "weapon": "{count, plural, one {Waffe} other {Waffen}}",
+          "item": "{count, plural, one {Gegenstand} other {Gegenstände}}",
+          "spellEffect": "{count, plural, one {Zaubereffekt} other {Zaubereffekte}}",
+          "companion": "{count, plural, one {Gefährte} other {Gefährten}}",
+          "animalCompanion": "{count, plural, one {Tiergefährte} other {Tiergefährten}}",
+          "familiar": "{count, plural, one {Vertrauter} other {Vertraute}}",
+          "eidolon": "{count, plural, one {Eidolon} other {Eidolons}}"
+        },
+        "qualifier": "{qualifier, select, willing {bereitwillig} living {lebendig} dead {tot} dying {sterbend} sleeping {schlafend} falling {fallend} flying {fliegend} corporeal {körperlich} unattended {unbeaufsichtigt} magical {magisch} other {}}",
+        "trait": "mit dem Merkmal {trait}",
+        "within": "{within, select, area {im Wirkungsbereich} range {in Reichweite} other {}}",
+        "triggering": "der auslösende {kind}",
+        "you": "{you, select, and {Sie und} or {Sie oder} other {}}"
+      },
+      "duration": {
+        "time": "{span}",
+        "rolled": "{dice}d{die} {unit, select, round {Runden} minute {Minuten} hour {Stunden} day {Tage} week {Wochen} month {Monate} year {Jahre} other {}}",
+        "sustained": "aufrechterhalten",
+        "until": "bis {when, select, turnEnd {zum Ende {owner, select, target {des Zuges des Ziels} other {Ihres Zuges}}} nextTurnStart {zum Beginn {owner, select, target {des nächsten Zuges des Ziels} other {Ihres nächsten Zuges}}} nextTurnEnd {zum Ende {owner, select, target {des nächsten Zuges des Ziels} other {Ihres nächsten Zuges}}} dailyPreparations {zu Ihren nächsten täglichen Vorbereitungen} other {}}",
+        "unlimited": "unbegrenzt",
+        "varies": "variiert",
+        "upTo": "bis zu {span}",
+        "sustainedUpTo": "aufrechterhalten bis zu {span}"
+      },
+      "defence": {
+        "save": "{basic, select, yes {Einfacher } other {}}{save, select, fortitude {Zähigkeit} reflex {Reflex} will {Willen} other {}}",
+        "dc": "{save, select, fortitude {Zähigkeits-SG} reflex {Reflex-SG} will {Willens-SG} other {}}",
+        "ac": "RK"
+      },
+      "counteract": "Neutralisieren",
+      "tag": {
+        "cantrip": "Zaubertrick",
+        "focus": "Fokus",
+        "innate": "Angeboren",
+        "signature": "Signatur",
+        "attack": "Zauberangriff"
+      },
+      "effect": {
+        "damage": "{formula}{hasCategory, select, yes { {category}} other {}}{hasType, select, yes { {damageType}} other {}}",
+        "healing": "{formula} Heilung",
+        "both": "{formula}{hasType, select, yes { {damageType}} other {}} Schaden oder Heilung"
+      },
+      "effectLabel": "Wirkung",
+      "and": "und",
+      "unit": {
+        "round": "{count, plural, one {# Runde} other {# Runden}}",
+        "minute": "{count, plural, one {# Minute} other {# Minuten}}",
+        "hour": "{count, plural, one {# Stunde} other {# Stunden}}",
+        "day": "{count, plural, one {# Tag} other {# Tage}}",
+        "week": "{count, plural, one {# Woche} other {# Wochen}}",
+        "month": "{count, plural, one {# Monat} other {# Monate}}",
+        "year": "{count, plural, one {# Jahr} other {# Jahre}}"
+      }
+    },
+    "classPicker": {
+      "column": {
+        "keyAttribute": "Schlüsselattribut",
+        "hitPoints": "Trefferpunkte pro Stufe",
+        "skills": "Geübte Fertigkeiten",
+        "tradition": "Tradition",
+        "proficiencies": "Start-Übungsgrade",
+        "score": "Wert"
+      },
+      "hitPointsValue": "{{value}} TP",
+      "additionalSkills": "+{{count}} nach Wahl",
+      "proficiency": "{{statistic}}: {{rank}}"
+    },
+    "optionPicker": {
+      "column": {
+        "name": "Name"
+      }
+    },
+    "slotPicker": {
+      "column": {
+        "attribute": "Attribut",
+        "rank": "Grad",
+        "boosted": "Mit Steigerung",
+        "armorPenalty": "Rüstungsmalus",
+        "rarity": "Seltenheit",
+        "script": "Schrift",
+        "known": "Bekannt"
+      },
+      "rarity": {
+        "common": "Gewöhnlich",
+        "uncommon": "Ungewöhnlich",
+        "rare": "Selten",
+        "unique": "Einzigartig"
+      },
+      "knownYes": "Bekannt",
+      "knownNo": "Unbekannt",
+      "addLore": "Wissensfertigkeit „{name}“ hinzufügen",
+      "legacy": "Veraltet",
+      "replacedBy": "Ersetzt durch {name}",
+      "unsupported": "Nicht unterstützt"
+    },
+    "column": {
+      "name": "Name",
+      "level": "Stufe",
+      "traits": "Merkmale",
+      "source": "Quelle",
+      "price": "Preis",
+      "bulk": "Last",
+      "summary": "Zusammenfassung",
+      "notes": "Anmerkungen",
+      "modifier": "Modifikator"
+    },
+    "messageLine": {
+      "words": "{{text}}"
+    },
+    "companionCard": {
+      "hitPoints": "Trefferpunkte",
+      "temp": "{count} temporäre Trefferpunkte",
+      "armorClass": "RK",
+      "fortitude": "Zähigkeit",
+      "reflex": "Reflex",
+      "will": "Willen",
+      "perception": "Wahrnehmung",
+      "senses": "Sinne",
+      "mounted": "Beritten",
+      "awayNote": "Nicht bei der Gruppe. Gefährten rufen holt es zurück.",
+      "deadNote": "Es kann nicht handeln, bis es in der Ruhephase ersetzt wird.",
+      "status": {
+        "active": "Aktiv",
+        "away": "Abwesend",
+        "dead": "Tot"
+      },
+      "tier": {
+        "young": "Jung",
+        "mature": "Ausgewachsen",
+        "nimble": "Flink",
+        "savage": "Wild",
+        "specialized": "Spezialisiert"
+      },
+      "movement": {
+        "land": "Geschwindigkeit",
+        "burrow": "Graben",
+        "climb": "Klettern",
+        "fly": "Fliegen",
+        "swim": "Schwimmen"
+      },
+      "rollSkill": "{name} {modifier} würfeln",
+      "rollAttack": "Angriff {name} {modifier} würfeln",
+      "rollDamage": "Schaden würfeln",
+      "rollDamageLabel": "Schaden von {name} würfeln",
+      "support": "Unterstützungsvorteil",
+      "maneuver": "Fortgeschrittenes Manöver"
+    }
+  }
+}

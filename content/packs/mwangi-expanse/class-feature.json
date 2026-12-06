@@ -370,6 +370,26 @@
           }
         ],
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:second-blood-magic",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "wyrmblessed",
+            "label": "Wyrmblessed Bloodline"
+          }
+        ],
+        "predicate": [
+          {
+            "or": ["feat:blood-ascendancy", "feat:blood-sovereignty"]
+          }
+        ],
+        "display": {
+          "label": "Second Blood Magic"
+        }
       }
     ],
     "externalIds": {

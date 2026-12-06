@@ -1,0 +1,226 @@
+{
+  "frontier": {
+    "alert": {
+      "dismiss": "Fermer"
+    },
+    "async": {
+      "pending": "En cours",
+      "loading": "Chargement",
+      "success": "Terminé",
+      "loadFailed": "Impossible de charger ceci. Réessayez plus tard.",
+      "empty": "Rien ici pour l'instant.",
+      "noMatches": "Aucun résultat.",
+      "clearFilters": "Effacer les filtres",
+      "actionFailed": "Une erreur s'est produite. Réessayez.",
+      "saveFailed": "Impossible d'enregistrer. Réessayez."
+    },
+    "inlineField": {
+      "edit": "Modifier {label} : {value}"
+    },
+    "saveStatus": {
+      "saving": "Enregistrement de {label}",
+      "saved": "Enregistré",
+      "revert": "Rétablir"
+    },
+    "sheet": {
+      "close": "Fermer {title}"
+    },
+    "tableToolbar": {
+      "filters": "Filtres",
+      "columns": "Colonnes"
+    },
+    "drawer": {
+      "resize": "Redimensionner {title}",
+      "width": {
+        "narrow": "Étroit",
+        "default": "Largeur par défaut",
+        "wide": "Large"
+      }
+    },
+    "table": {
+      "loadMore": "Charger plus",
+      "cardMore": "Plus de détails",
+      "loadingMore": "Chargement de la suite",
+      "retry": "Réessayer",
+      "sortRank": "Position de tri {rank}",
+      "menu": {
+        "label": "Options pour {column}",
+        "labelGeneric": "Options de colonne",
+        "sortAscending": "Trier par ordre croissant",
+        "sortDescending": "Trier par ordre décroissant",
+        "clearSort": "Effacer le tri",
+        "hide": "Masquer la colonne",
+        "addFilter": "Ajouter un filtre"
+      },
+      "sample": {
+        "groupIdentity": "Identité",
+        "groupPlay": "Jeu",
+        "name": "Nom",
+        "ancestry": "Ascendance",
+        "class": "Classe",
+        "level": "Niveau",
+        "rarity": "Rareté",
+        "added": "Ajouté",
+        "id": "Id"
+      },
+      "density": {
+        "label": "Densité des lignes",
+        "compact": "Compacte",
+        "comfortable": "Confortable"
+      }
+    },
+    "viewTabs": {
+      "label": "Vues enregistrées",
+      "name": "Nom de la vue",
+      "save": "Enregistrer la vue",
+      "remove": "Supprimer la vue {name}"
+    },
+    "viewOptions": {
+      "trigger": "Colonnes",
+      "title": "Colonnes",
+      "order": "Ordre",
+      "search": "Rechercher des colonnes",
+      "showAll": "Tout afficher",
+      "reset": "Réinitialiser",
+      "defaultGroup": "Colonnes",
+      "density": "Densité",
+      "presets": "Préréglages",
+      "presetName": "Nom du préréglage",
+      "savePreset": "Enregistrer les colonnes comme préréglage",
+      "removePreset": "Supprimer le préréglage {name}",
+      "moveUp": "Monter {column}",
+      "moveDown": "Descendre {column}"
+    },
+    "property": {
+      "bool": {
+        "yes": "Oui",
+        "no": "Non"
+      }
+    },
+    "breadcrumbs": {
+      "label": "Fil d'Ariane"
+    },
+    "combobox": {
+      "noMatches": "Aucun résultat"
+    },
+    "toggleGroup": {
+      "clearAll": "Tout désélectionner",
+      "clearAllNamed": "Tout désélectionner : {label}"
+    },
+    "loadMore": {
+      "label": "Charger plus",
+      "failed": "Impossible de charger la suite. Réessayez."
+    },
+    "meter": {
+      "valueText": "{value} sur {max}",
+      "fraction": "{value}/{max}"
+    },
+    "numberInput": {
+      "decrease": "Diminuer {label}",
+      "increase": "Augmenter {label}"
+    },
+    "picker": {
+      "modalTitle": "Choisir une option",
+      "placeholder": "Sélectionner…",
+      "search": "Rechercher",
+      "trigger": "{label} : {value}"
+    },
+    "pips": {
+      "place": "{label} {place}"
+    },
+    "refreshableInput": {
+      "refresh": "Actualiser"
+    },
+    "searchInput": {
+      "clear": "Effacer la recherche"
+    },
+    "select": {
+      "placeholder": "Sélectionner…"
+    },
+    "shell": {
+      "skipToContent": "Aller au contenu",
+      "openSearch": "Rechercher",
+      "hidePanel": "Masquer {{panel}}",
+      "showPanel": "Afficher {{panel}}"
+    },
+    "inlineEdit": {
+      "conflict": "Modifié ailleurs. Affichage de la dernière version.",
+      "saveFailed": "Impossible d'enregistrer. Réessayez."
+    },
+    "filterBar": {
+      "label": "Filtres",
+      "add": "Ajouter un filtre",
+      "clearAll": "Tout effacer",
+      "filtersButton": "Filtres ({count})",
+      "menu": {
+        "label": "Filtrer par",
+        "search": "Rechercher des propriétés",
+        "noMatches": "Aucune propriété correspondante"
+      },
+      "drawer": {
+        "title": "Filtres",
+        "remove": "Supprimer le filtre : {filter}",
+        "removeCaption": "Supprimer"
+      },
+      "editor": "Filtre",
+      "done": "Terminé",
+      "search": "Rechercher",
+      "text": "Contient",
+      "min": "Minimum",
+      "max": "Maximum",
+      "value": "Valeur",
+      "any": "Tous",
+      "optionCount": "{label} ({count})",
+      "operator": {
+        "label": "Opérateur",
+        "is": "est",
+        "isNot": "n'est pas",
+        "isAnyOf": "est l'un de",
+        "between": "est entre",
+        "isEmpty": "est vide"
+      },
+      "range": {
+        "between": "{min} à {max}",
+        "from": "à partir de {value}",
+        "upTo": "jusqu'à {value}"
+      }
+    },
+    "filterChip": {
+      "phrase": {
+        "is": "{property} est {value}",
+        "isNot": "{property} n'est pas {value}",
+        "isAnyOf": "{property} est l'un de {value}",
+        "between": "{property} est entre {value}",
+        "isEmpty": "{property} est vide"
+      },
+      "draftPhrase": "{property} {operator}",
+      "operatorMenu": "Opérateur pour {property}",
+      "emptyValue": "Choisir une valeur",
+      "remove": "Supprimer le filtre : {phrase}"
+    },
+    "stepper": {
+      "back": "Retour",
+      "next": "Suivant",
+      "finish": "Terminer",
+      "edit": "Modifier",
+      "editNamed": "Modifier {label}"
+    },
+    "theme": {
+      "frontier": "Frontier",
+      "veil": "Veil",
+      "desert": "Désert",
+      "arctic": "Arctique",
+      "mountain": "Montagne",
+      "plains": "Plaine",
+      "tide": "Marée",
+      "cirrus": "Cirrus",
+      "swamp": "Marais",
+      "underground": "Souterrain",
+      "forest": "Forêt",
+      "jungle": "Jungle",
+      "family": {
+        "environment": "Environnements"
+      }
+    }
+  }
+}

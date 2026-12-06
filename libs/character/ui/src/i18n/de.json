@@ -1,0 +1,14 @@
+{
+  "characterList": {
+    "label": "Charaktere filtern",
+    "search": "Nach Name suchen",
+    "count": "{count, plural, one {# Charakter} other {# Charaktere}}",
+    "loadError": "Die Charaktere konnten nicht geladen werden.",
+    "empty": "Noch keine Charaktere.",
+    "emptyHint": "Mit „Charakter erstellen“ legen Sie los.",
+    "noMatches": "Keine Charaktere passen zu diesen Filtern.",
+    "noMatchesHint": "Setzen Sie die Filter zurück, um alle Ihre Charaktere zu sehen.",
+    "clear": "Filter zurücksetzen",
+    "caption": "Charaktere"
+  }
+}

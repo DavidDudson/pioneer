@@ -1,0 +1,68 @@
+{
+  "shell": {
+    "brand": "Pioneer",
+    "badge": "Pre-Alpha",
+    "sections": {
+      "label": "Sections"
+    },
+    "nav": {
+      "characters": "Personnages",
+      "content": "Contenu",
+      "campaigns": "Campagnes",
+      "homebrew": "Homebrew",
+      "dice": "Dés",
+      "rules": "Règles"
+    },
+    "communityUse": {
+      "beforePolicyLink": "Pioneer utilise des marques et/ou des droits d'auteur appartenant à Paizo Inc., utilisés selon la Community Use Policy de Paizo (",
+      "policyLink": "paizo.com/licenses/communityuse",
+      "afterPolicyLink": "). Il nous est expressément interdit de vous faire payer l'utilisation ou l'accès à ce contenu. Pioneer n'est ni publié, ni soutenu, ni expressément approuvé par Paizo. Pour plus d'informations sur Paizo Inc. et ses produits, consultez",
+      "siteLink": "paizo.com",
+      "end": "."
+    },
+    "appearance": {
+      "theme": "Thème",
+      "themes": {
+        "dynamic": "Dynamique"
+      },
+      "darkMode": "Mode sombre",
+      "modes": {
+        "system": "Système",
+        "dark": "Sombre",
+        "light": "Clair"
+      },
+      "language": "Langue"
+    },
+    "account": {
+      "menu": "Menu du compte",
+      "signIn": "Se connecter",
+      "settings": "Paramètres",
+      "signOut": "Se déconnecter",
+      "reportBug": "Signaler un bug",
+      "bugReports": "Signalements de bugs"
+    },
+    "footer": {
+      "legal": "Mentions légales"
+    },
+    "search": {
+      "label": "Rechercher dans le contenu",
+      "placeholder": "Rechercher dans le contenu (appuyez sur /)",
+      "level": "Niveau {{level}}",
+      "kind": {
+        "action": "Action",
+        "armor": "Armure",
+        "consumable": "Consommable",
+        "creature": "Créature",
+        "equipment": "Équipement",
+        "feat": "Don",
+        "kit": "Kit",
+        "rune": "Rune",
+        "shield": "Bouclier",
+        "spell": "Sort",
+        "statistic": "Statistique",
+        "treasure": "Trésor",
+        "weapon": "Arme"
+      }
+    }
+  }
+}

@@ -1132,7 +1132,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:pitch-perfect-projection"]
+        "predicate": ["option:spellshape:pitch-perfect-projection"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "pitch-perfect-projection",
+            "label": "Pitch-Perfect Projection"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

@@ -1,0 +1,44 @@
+{
+  "page": {
+    "title": "",
+    "description": ""
+  },
+  "crumb": {
+    "browser": ""
+  },
+  "kind": {
+    "action": "",
+    "armor": "",
+    "consumable": "",
+    "creature": "",
+    "equipment": "",
+    "feat": "",
+    "kit": "",
+    "rune": "",
+    "shield": "",
+    "spell": "",
+    "statistic": "",
+    "treasure": "",
+    "weapon": ""
+  },
+  "entry": {
+    "back": "",
+    "backToOrigin": "",
+    "loadError": ""
+  },
+  "sidePanel": {
+    "back": "",
+    "openInBrowser": ""
+  },
+  "column": {
+    "name": "",
+    "kind": "",
+    "role": "",
+    "size": "",
+    "hitPoints": "",
+    "armorClass": "",
+    "traits": "",
+    "source": "",
+    "legacy": ""
+  }
+}

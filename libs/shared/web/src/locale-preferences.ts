@@ -19,6 +19,9 @@ import { FontStylesheets } from './font-stylesheets';
 
 const STORAGE_KEY = 'pioneer.locale';
 
+/** Where a signed-out visitor's own language choice lives (ADR-0013); the account cache above is never written for them. */
+const VISITOR_STORAGE_KEY = 'pioneer.locale.visitor';
+
 /** The choices a signed-in user made; a field left out shows the default. */
 export interface DisplayChoices {
   readonly ui?: Locale | undefined;
@@ -51,6 +54,18 @@ export const PREFERENCE_STORAGE = new InjectionToken<Storage | undefined>('PREFE
     }
   },
 });
+
+/** The language a signed-out visitor chose in this browser, or `undefined` when none or unreadable. */
+function readVisitor(storage: Storage | undefined): Locale | undefined {
+  try {
+    const raw = storage?.getItem(VISITOR_STORAGE_KEY);
+
+    return raw === null || raw === undefined ? undefined : LocaleSchema.safeParse(JSON.parse(raw)).data;
+  } catch {
+    // Unreadable or corrupt choices behave like none.
+    return undefined;
+  }
+}
 
 function readCached(storage: Storage | undefined): DisplayChoices {
   try {
@@ -91,8 +106,12 @@ export class LocalePreferences {
   readonly #storage = inject(PREFERENCE_STORAGE);
   readonly #fonts = inject(FontStylesheets);
   readonly #cached = readCached(this.#storage);
-  readonly #ui = signal(this.#cached.ui ?? SOURCE_LOCALE);
-  readonly #content = signal(this.#cached.content ?? SOURCE_LOCALE);
+  /** The visitor's own choice; it applies wherever the account chose nothing. */
+  #visitor = readVisitor(this.#storage);
+  /** The visitor's switch under way; the next one waits for it, so a slower switch finishing late cannot undo a newer one. */
+  #visitorSwitch: Promise<void> = Promise.resolve();
+  readonly #ui = signal(this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
+  readonly #content = signal(this.#cached.content ?? this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
   readonly #distanceUnit = signal(this.#cached.distanceUnit ?? DistanceUnit.Feet);
   readonly #bodyFont = signal(this.#cached.bodyFont ?? BodyFont.Thematic);
   readonly #monoFont = signal(this.#cached.monoFont ?? MonoFont.Standard);
@@ -115,10 +134,11 @@ export class LocalePreferences {
    */
   public async adopt(choices: DisplayChoices): Promise<void> {
     // Activating the current locale again is cheap: its messages are already loaded.
-    const ui = choices.ui ?? SOURCE_LOCALE;
+    const ui = choices.ui ?? this.#visitor ?? SOURCE_LOCALE;
     await this.#activate(ui);
     this.#ui.set(ui);
-    this.#content.set(choices.content ?? SOURCE_LOCALE);
+    // An unchosen content locale follows the UI locale (ADR-0084).
+    this.#content.set(choices.content ?? ui);
     this.#distanceUnit.set(choices.distanceUnit ?? DistanceUnit.Feet);
     this.#bodyFont.set(choices.bodyFont ?? BodyFont.Thematic);
     this.#monoFont.set(choices.monoFont ?? MonoFont.Standard);
@@ -126,7 +146,53 @@ export class LocalePreferences {
     this.#cache(choices);
   }
 
-  /** Nobody is signed in: back to the defaults, and forget the cached choices. */
+  /**
+   * A signed-out visitor picks their UI language. It is kept in this browser only, and the content locale follows it.
+   * A signed-in account's own choice wins over it, and choosing a language on the account forgets it.
+   */
+  public async chooseAsVisitor(locale: Locale): Promise<void> {
+    const before = this.#visitorSwitch;
+
+    const switching = (async (): Promise<void> => {
+      try {
+        await before;
+      } catch {
+        // An earlier switch failed; it reported to its own caller.
+      }
+
+      await this.#showVisitor(locale);
+    })();
+
+    this.#visitorSwitch = switching;
+
+    return switching;
+  }
+
+  async #showVisitor(locale: Locale): Promise<void> {
+    await this.#activate(locale);
+    this.#ui.set(locale);
+    this.#content.set(locale);
+    this.#visitor = locale;
+
+    try {
+      this.#storage?.setItem(VISITOR_STORAGE_KEY, JSON.stringify(locale));
+    } catch {
+      // Quota or blocked storage: the choice still applies for this visit.
+    }
+  }
+
+  /** The account chose a language of its own, which replaces whatever this browser's visitor chose. */
+  public forgetVisitor(): void {
+    this.#visitor = undefined;
+
+    try {
+      this.#storage?.removeItem(VISITOR_STORAGE_KEY);
+    } catch {
+      // Blocked storage has nothing remembered.
+    }
+  }
+
+  /** Nobody is signed in: back to the visitor's choice or the defaults, and forget the cached account choices. */
   public async reset(): Promise<void> {
     try {
       await this.adopt({});

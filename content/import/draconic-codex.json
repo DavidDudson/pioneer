@@ -289,32 +289,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:phase-dragon-second-glance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.HqT1fM4S5kmCLrBU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.NPCAbility.PhaseDragon.SecondGlance.Label",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "PF2E.NPCAbility.PhaseDragon.SecondGlance.Label",
-                "value": "second-glance"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:requiem-dragon-die-together",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.695gtfH7p2H0G6Ch",
       "gaps": [

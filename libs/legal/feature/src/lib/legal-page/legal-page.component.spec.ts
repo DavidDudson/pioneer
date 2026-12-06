@@ -213,6 +213,7 @@ describe('LegalPage', () => {
       'Bestiary 2',
       'Bestiary 3',
       'The Show Must Go On',
+      'Pioneer Extra Rules',
     ]);
     const licenses = books.map((book) => /Paizo · (?<license>.+)$/u.exec(book.textContent.trim())?.groups?.['license']);
     expect(licenses).toStrictEqual([
