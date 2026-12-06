@@ -1742,6 +1742,74 @@
     }
   },
   {
+    "id": "bd8ba083-e6c2-5b22-8ad7-a3563c81a7ea",
+    "pack": "rage-of-elements",
+    "kind": "effect",
+    "slug": "effect:effect-ghosts-in-the-storm-activation",
+    "name": "Effect: Ghosts in the Storm (Activation)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "f410da96-b56a-5c7c-857b-7096defec0a1"
+          },
+          {
+            "type": "text",
+            "text": ", and its Strikes gain the "
+          },
+          {
+            "type": "ref",
+            "id": "bafaacb5-8430-53b6-b6d9-2dd04e7c6d00"
+          },
+          {
+            "type": "text",
+            "text": " rune."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
+        "allowDuplicate": false
+      },
+      {
+        "key": "AdjustStrike",
+        "property": "property-runes",
+        "mode": "add",
+        "value": "shock"
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.Sb3ZdFs61atILypS"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "e02fb3ed-142c-5762-a507-008e049df208",
     "pack": "rage-of-elements",
     "kind": "effect",
@@ -9140,6 +9208,93 @@
       "category": "feat",
       "duration": {
         "type": "encounter"
+      }
+    }
+  },
+  {
+    "id": "691e9c16-3616-571c-b484-7f8fd44ac296",
+    "pack": "rage-of-elements",
+    "kind": "effect",
+    "slug": "effect:stance-rebirth-in-living-stone",
+    "name": "Stance: Rebirth In Living Stone",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "fb51a8b9-286e-5824-83b0-e51ea4a6abbc"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Rock overflows from within you to consume your form before cracking open to reveal your body transformed into living stone. You gain 40 temporary Hit Points. You're immune to critical hits and precision damage. You can't be pushed, pulled, or tripped while you're standing on earth or stone. Your earth Elemental Blasts deal an additional 1d10 damage of their normal type. These benefits last until the end of your next turn, but you can Sustain them up to 1 minute. After you gain temporary Hit Points from this impulse, you can't do so again for 10 minutes."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Level (20th)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain 50 temporary Hit Points."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Immunity",
+        "type": ["precision"]
+      },
+      {
+        "key": "Immunity",
+        "type": ["critical-hits"]
+      },
+      {
+        "key": "DamageDice",
+        "selectors": ["elemental-blast-damage"],
+        "diceNumber": 1,
+        "dieSize": "d10",
+        "predicate": ["item:trait:earth"]
+      }
+    ],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.feat-effects.Item.zqgOjMU9TGoGwJWc"
+    },
+    "data": {
+      "category": "feat",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-end",
+        "sustained": true
       }
     }
   },

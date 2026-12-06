@@ -17411,7 +17411,8 @@
         ],
         "selfEffect": "83b07841-a329-5f61-a3fe-be29f73972b6"
       }
-    }
+    },
+    "supersedes": ["5035ce8d-21b7-5dff-8624-2cb14b2d3d19"]
   },
   {
     "id": "ce2899c7-8e26-5539-ba33-0e419ce49127",
@@ -48685,7 +48686,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["101d9080-10b1-5e6a-aeca-7a91104bdc37"]
   },
   {
     "id": "af237211-b768-5152-9145-8d2e2edb0017",
@@ -54239,7 +54241,7 @@
         ]
       }
     },
-    "supersedes": ["4312389d-c23b-5fe8-8c67-4911e702b066"]
+    "supersedes": ["4312389d-c23b-5fe8-8c67-4911e702b066", "57ff1d13-5f58-5af6-a1c5-e266b12f1c38"]
   },
   {
     "id": "5cd34c5a-c147-53d3-922c-c5a830860443",
@@ -62701,7 +62703,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["59ec49e3-a6f8-51df-95a2-52509bc85abf"]
   },
   {
     "id": "db7e2f26-7eaa-5085-a567-1236f5d7e449",
@@ -76074,7 +76077,8 @@
       "action": {
         "cost": "three"
       }
-    }
+    },
+    "supersedes": ["ea11a9e6-b320-5749-adfe-42e85f32fb47"]
   },
   {
     "id": "e6bc40dd-53fd-57a5-8e07-ca4ddc034994",

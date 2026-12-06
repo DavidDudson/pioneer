@@ -2397,7 +2397,8 @@
         "type": "worn",
         "slot": "horseshoes"
       }
-    }
+    },
+    "supersedes": ["c1e02712-7e2d-55d5-a27c-f4180c875204"]
   },
   {
     "id": "61ca4e3f-aa4d-59cb-ab4e-645ad643165f",
@@ -2695,7 +2696,8 @@
         "type": "worn",
         "slot": "armbands"
       }
-    }
+    },
+    "supersedes": ["1c3020bb-345f-5c18-855a-82aca94c6485"]
   },
   {
     "id": "41bf6f0d-6910-546d-a1a0-188540f97f80",
@@ -3158,7 +3160,8 @@
         "type": "worn",
         "slot": "armbands"
       }
-    }
+    },
+    "supersedes": ["3853e7f0-95b0-5e8f-9994-cafd12ee8f95"]
   },
   {
     "id": "9359db45-9a2e-56c3-b470-8433182dd706",
@@ -3281,7 +3284,8 @@
         "slot": "belt"
       },
       "apex": "con"
-    }
+    },
+    "supersedes": ["6ddeef0d-984f-5442-a2c9-66cae29185aa"]
   },
   {
     "id": "c3c48e97-4bc3-5144-9bde-d849900852b4",
@@ -3425,7 +3429,8 @@
         "type": "worn",
         "slot": "shoes"
       }
-    }
+    },
+    "supersedes": ["714ed003-fffd-5e09-b24e-565cfee76f07"]
   },
   {
     "id": "20151772-2ff6-5e02-a3b2-f261576ca30d",
@@ -3509,7 +3514,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["f68662c7-a790-515f-8fee-08f1fd7f5a10"]
   },
   {
     "id": "76aa6f47-cd5b-5241-9f04-008b3813ac75",
@@ -3632,7 +3638,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["ed9e818e-0920-5b61-87ab-b28e02a0e1f7"]
   },
   {
     "id": "f9cb5e47-2df2-5e4c-93a0-948f79aeb55f",
@@ -3922,7 +3929,8 @@
         "type": "worn",
         "slot": "bracers"
       }
-    }
+    },
+    "supersedes": ["e82705c5-4a39-59c3-8ef0-aa5a17b27352"]
   },
   {
     "id": "31410814-6d5f-5243-bf36-692a07c256c9",
@@ -4080,7 +4088,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["bd2f1077-0292-5985-a414-0f77b3339f9a"]
   },
   {
     "id": "188dd056-133d-5ad0-a2ae-81ea97154a88",
@@ -4195,7 +4204,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["45d007f0-75db-5726-93de-08bf6fecc2ea"]
   },
   {
     "id": "02224bd7-efac-544a-9ddd-d62ca530c614",
@@ -4690,7 +4700,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["80540b6b-0e0d-51a0-8bd7-f6822b9b3bc7"]
   },
   {
     "id": "686ae485-df1d-5fe8-bc8b-ad5ca4b527d7",
@@ -4866,7 +4877,8 @@
         "type": "worn",
         "slot": "collar"
       }
-    }
+    },
+    "supersedes": ["343071ed-7a34-5f26-a257-9790fe16883e"]
   },
   {
     "id": "947ffe4e-5887-5f11-b4ce-6996ba0bbe17",
@@ -5148,7 +5160,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["b5f41e52-0778-519b-8cd0-3f650284c5af"]
   },
   {
     "id": "36076df1-5606-5fe6-9dcf-a91da8f731b9",
@@ -5812,7 +5825,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["32e6ea11-63e6-5726-bbaa-8623466bb437"]
   },
   {
     "id": "70fcff6c-d835-54e9-a835-a9a930459229",
@@ -6608,7 +6622,8 @@
         "type": "worn",
         "slot": "collar"
       }
-    }
+    },
+    "supersedes": ["27ae000f-a574-5cea-8fbd-a8122ebe53cf"]
   },
   {
     "id": "008bfea8-828e-5dfa-9ced-efe044341355",
@@ -6692,7 +6707,8 @@
         "type": "worn",
         "slot": "collar"
       }
-    }
+    },
+    "supersedes": ["20eb14d6-9980-59e0-9539-8627fb94c362"]
   },
   {
     "id": "2f3bc177-6e76-5523-8351-18f05ae40b01",
@@ -7195,7 +7211,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["bc94c04b-c215-58ae-9b3b-6be417bd45c4"]
   },
   {
     "id": "b1a88cd4-e476-5ec4-847b-5885fe4534e3",
@@ -7375,7 +7392,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["e0b87aee-c3a8-5462-9cd0-7e1044356fa7"]
   },
   {
     "id": "00f3f5f6-affc-5222-8dac-a467daceda99",
@@ -7504,7 +7522,8 @@
         "slot": "circlet"
       },
       "apex": "int"
-    }
+    },
+    "supersedes": ["58bad428-fd70-5093-b611-b81636217448"]
   },
   {
     "id": "37a359ba-9831-537d-91fd-601aa0eb7d48",
@@ -8788,7 +8807,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["bf2e0f56-a8bc-501f-9610-dc2c30b8b87b"]
   },
   {
     "id": "bc4a4b3c-1977-5f04-a6d7-d711e3421298",
@@ -9000,7 +9020,8 @@
         "type": "worn",
         "slot": "belt"
       }
-    }
+    },
+    "supersedes": ["5e1fe0d3-e13d-5161-af94-575680511d62"]
   },
   {
     "id": "830ee217-dbb6-5166-8760-5dd20f3ad0a5",
@@ -9207,7 +9228,8 @@
         "type": "worn",
         "slot": "shoes"
       }
-    }
+    },
+    "supersedes": ["bc64dfe6-6018-5bc9-a793-40d620e096d5"]
   },
   {
     "id": "ecf5dd10-b488-5dd3-b731-9f1aee369fed",
@@ -9993,7 +10015,8 @@
         "type": "worn",
         "slot": "mask"
       }
-    }
+    },
+    "supersedes": ["139f7fd0-78ed-5237-86b2-f49542dd21f3"]
   },
   {
     "id": "1816d156-24d3-5a5f-8b0f-f1bb8eaaf1ef",
@@ -10270,7 +10293,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["96826003-a3e2-5439-919a-cd9299bab77f"]
   },
   {
     "id": "4fbf5563-787c-5baa-a1db-a2ca2423d596",
@@ -10430,7 +10454,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["7abaead2-7b91-589d-b8dd-52f41c62c5ec"]
   },
   {
     "id": "da63b525-cc5c-5ee2-bea1-f56506918938",
@@ -10593,7 +10618,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["40c6ba4a-fa2e-5666-8fda-bd35a660f3f0"]
   },
   {
     "id": "36499a03-5b83-5e72-b4ba-c473cb502066",
@@ -11270,7 +11296,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["9cb35c6d-15f0-5e82-a045-97039c435a6d"]
   },
   {
     "id": "cc2c703f-cc90-5084-8f0d-17e57f2030a8",
@@ -13017,7 +13044,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["2988a17a-d6e6-5fce-ab15-1681eb79a913"]
   },
   {
     "id": "ac671a53-c195-5122-9e3c-e88dfa370b83",
@@ -13135,7 +13163,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["048b9da3-9543-523e-b797-4f0ac7584dc4"]
   },
   {
     "id": "02821304-e497-5311-b965-00d0c95e1f2f",
@@ -13242,7 +13271,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["9e1b5cea-aab2-500d-8c26-429ac900564e"]
   },
   {
     "id": "7b78c6d9-36aa-561a-8d91-f37df4148194",
@@ -13299,7 +13329,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["c032a33e-93dc-59f5-880e-8eccc9b253d4"]
   },
   {
     "id": "c079fc79-a140-565e-b43d-4f5b2a50df2a",
@@ -13401,7 +13432,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["888f653f-c74b-55ce-883a-0e575b4645bd"]
   },
   {
     "id": "6b80b4ca-baaf-5f61-a44d-cbf0a644dada",
@@ -13821,7 +13853,8 @@
         "type": "worn",
         "slot": "collar"
       }
-    }
+    },
+    "supersedes": ["0549316c-3366-5499-87b9-8f5b93f6f6d5"]
   },
   {
     "id": "304e4db1-8534-5a17-b610-f1b08738a2bb",
@@ -14014,7 +14047,8 @@
         "slot": "circlet"
       },
       "apex": "wis"
-    }
+    },
+    "supersedes": ["c2337977-4954-5aaf-a818-260b1222c79c"]
   },
   {
     "id": "2e70e244-780a-50f9-878e-76b3d3c713e5",
@@ -14272,7 +14306,8 @@
         "type": "worn",
         "slot": "gloves"
       }
-    }
+    },
+    "supersedes": ["30f709ba-6580-555e-81a8-a1892837c7cd"]
   },
   {
     "id": "c8e77f5a-3331-5190-947e-3f0f5acca859",
@@ -14408,7 +14443,8 @@
         "type": "worn",
         "slot": "shoes"
       }
-    }
+    },
+    "supersedes": ["08284dca-12db-5eff-9e19-77b46d59adb8"]
   },
   {
     "id": "c6b78b59-06b0-522a-8fae-f013ccb54821",
@@ -15038,7 +15074,8 @@
         "type": "worn",
         "slot": "garment"
       }
-    }
+    },
+    "supersedes": ["77bab829-1956-586b-a947-7ca166100166"]
   },
   {
     "id": "61fd285a-e885-5339-9063-50c42b359960",
@@ -15132,7 +15169,8 @@
         "type": "worn",
         "slot": "belt"
       }
-    }
+    },
+    "supersedes": ["8ed7efd2-51ec-5221-a4ab-661102194b23"]
   },
   {
     "id": "3e6f0372-f7f2-55f2-92f9-cd91497a8437",
@@ -15396,7 +15434,8 @@
         "type": "worn",
         "slot": "cloak"
       }
-    }
+    },
+    "supersedes": ["a04ebf9a-1563-5227-9350-69ecf952f3a0"]
   },
   {
     "id": "14f93fb4-d633-545e-b2d9-aeed7653b1e2",
@@ -15520,7 +15559,8 @@
         "type": "worn",
         "slot": "gloves"
       }
-    }
+    },
+    "supersedes": ["354ce4b2-5de6-5cc1-8463-3b79b7255d64"]
   },
   {
     "id": "94e73b95-bf07-5dcd-aa8c-cc168dd72953",
@@ -16441,7 +16481,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["6e0f40fc-15ce-5693-9768-d4807edc0298"]
   },
   {
     "id": "c05497f7-24b3-5707-b347-11c61f072b3c",
@@ -16618,7 +16659,8 @@
         "type": "worn",
         "slot": "headwear"
       }
-    }
+    },
+    "supersedes": ["50959f1c-4991-58fd-a02f-b814c279bbc8"]
   },
   {
     "id": "960da695-6065-5132-8344-e55619d7c63a",
@@ -16762,7 +16804,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["4b86555f-048b-5486-8e20-0100cfeb0afd"]
   },
   {
     "id": "5b4bb807-0994-509c-804f-7f29f0757907",
@@ -16962,7 +17005,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["23fcf37a-5bf2-57e6-afef-dfc1623833c5"]
   },
   {
     "id": "b1c03c65-d6dd-5be7-8892-93314b3849ec",
@@ -17244,7 +17288,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["72de091e-80b7-506a-8a5e-456af044f74b"]
   },
   {
     "id": "aa1f8d5a-85f1-5a2f-bcff-19ed8fc963bb",
@@ -18064,7 +18109,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["ba0f60a0-f8e1-5fb1-b0f7-a92d601fc8af"]
   },
   {
     "id": "ef72b7fc-13bf-5a9d-bfb5-e39b681f1227",
@@ -18624,7 +18670,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["5c43d294-f98c-526a-bb1b-9f562bb14f8c"]
   },
   {
     "id": "bae081f9-1b72-54e6-af29-a6600b3917e6",
@@ -18902,7 +18949,8 @@
         "type": "worn",
         "slot": "mask"
       }
-    }
+    },
+    "supersedes": ["cf15ef0d-1324-58b8-983a-21157d4a150e"]
   },
   {
     "id": "9b808e33-fcd9-5550-bb11-0132bcb6c287",
@@ -19196,7 +19244,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["7334a7ae-d425-582e-b212-97f7e142248d"]
   },
   {
     "id": "5100ad3f-85a8-5d88-945d-768f0a4cf02d",
@@ -19310,7 +19359,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["82b8954f-6189-55af-b0b9-72f6afa7e8b9"]
   },
   {
     "id": "84cb29a0-9730-55c4-82e6-76c412e971b8",
@@ -19739,7 +19789,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["0512a9b6-493c-57a0-b5ad-629f61be6e89"]
   },
   {
     "id": "ca8dbbc4-f828-5738-b2e2-6b18032f3cb5",
@@ -19854,7 +19905,8 @@
         "type": "worn",
         "slot": "shoes"
       }
-    }
+    },
+    "supersedes": ["ddba0e71-f5c0-55b9-acde-727323f8ec53"]
   },
   {
     "id": "45fd8d2f-67b3-58f2-b1f3-48f65690fac9",
@@ -20319,7 +20371,8 @@
         "capacity": 10,
         "ignored": 10
       }
-    }
+    },
+    "supersedes": ["1b7899db-c56c-5525-b436-69d9a9952ddb"]
   },
   {
     "id": "f91a6111-2269-5be8-b09a-9d1e6eb1d1ba",
@@ -20363,7 +20416,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["0764d732-9dc9-52dd-ac13-402d7169b4d6"]
   },
   {
     "id": "f8d76785-0378-5d3a-92ff-6c0e8631f005",
@@ -20477,7 +20531,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["e1f73854-b772-5439-affb-0e27d269aea4"]
   },
   {
     "id": "a59b3d95-d545-522a-bca2-c11a3b609e13",
@@ -20807,7 +20862,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["2d054897-9f5a-53ac-9558-423f021ff033"]
   },
   {
     "id": "a03f184b-e42a-5cdf-9819-2af4b1916fca",
@@ -20851,7 +20907,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["fa0849ce-fce1-5355-80ba-efdbd23f98c3"]
   },
   {
     "id": "e761e765-ee17-574f-8a93-68ae79884df8",
@@ -20973,7 +21030,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["2ae06e4c-baab-58df-aaf0-4c7c2433eace"]
   },
   {
     "id": "6bf3aaff-4313-553d-8a2f-45f56688ea3d",
@@ -22786,7 +22844,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["63245926-45e2-5580-8c84-bd0070b7a7ea"]
   },
   {
     "id": "32973e52-074f-5e4c-9875-b6a4e79b828b",
@@ -22894,7 +22953,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["96bff8a1-af22-59d2-8008-7c797f798ea9"]
   },
   {
     "id": "7cf2c4ca-3fba-5d3c-982f-249bab9f5dfb",
@@ -23081,7 +23141,8 @@
         "ignored": 40,
         "heldBulk": "light"
       }
-    }
+    },
+    "supersedes": ["09253c9d-73be-5919-ac7b-4acd4db58b14"]
   },
   {
     "id": "bf40f2e5-f763-50b2-b749-553639592257",
@@ -23525,7 +23586,8 @@
         "capacity": 150,
         "ignored": 150
       }
-    }
+    },
+    "supersedes": ["01e429cf-7e90-5c53-b3ad-0d1ed30ef3ce"]
   },
   {
     "id": "21038f40-f8a6-5563-bca3-aec419ad92cf",
@@ -24110,7 +24172,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["775dc9aa-edfc-5395-a421-62e1e3f98d66"]
   },
   {
     "id": "a646c510-27f5-5eac-be1d-c250fcb6a6ec",
@@ -24476,7 +24539,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["6a150596-b943-5f1c-9fe9-16d299204ce5"]
   },
   {
     "id": "164b842d-1e0f-5369-b55e-be73d0ce1996",
@@ -24632,7 +24696,8 @@
         "type": "worn",
         "slot": "eyepiece"
       }
-    }
+    },
+    "supersedes": ["4c8ee3a2-dcf9-5d65-8463-59b1989c9a2d"]
   },
   {
     "id": "108a25de-593b-5331-90a5-6d480d51dc97",
@@ -24716,7 +24781,8 @@
         "type": "held",
         "hands": "two"
       }
-    }
+    },
+    "supersedes": ["3fd9e950-c74f-5166-852b-039a32bcc5a4"]
   },
   {
     "id": "8c588857-388b-5570-83b7-aedf86e6d409",
@@ -24952,7 +25018,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["c2c10d46-bd82-5623-b5d3-320f59587681"]
   },
   {
     "id": "f2fae89c-52b3-540a-9c14-c693c076c10d",
@@ -25110,7 +25177,8 @@
         "capacity": 50,
         "ignored": 50
       }
-    }
+    },
+    "supersedes": ["1fd2fcda-221f-5302-aeea-5011d91cc3ce"]
   },
   {
     "id": "27410bc8-ae5e-56b8-918b-04b9c613d7ce",
@@ -25209,7 +25277,8 @@
       "usage": {
         "type": "other"
       }
-    }
+    },
+    "supersedes": ["09bb73c4-2d6c-52ff-a206-7153a2434f6f"]
   },
   {
     "id": "25eb9507-d42b-58aa-a321-97598ef0cf12",
@@ -26505,7 +26574,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["dd8ae2a2-a3f0-5283-9d19-54047a047c95"]
   },
   {
     "id": "18b7f678-c84b-58af-956a-affe165c6d34",
@@ -28017,7 +28087,8 @@
         "type": "held",
         "hands": "one"
       }
-    }
+    },
+    "supersedes": ["f55a9785-1626-5f97-8e1b-ff63d7d69547"]
   },
   {
     "id": "c86c0b62-b372-56c0-a124-df84b21514b0",
@@ -28271,7 +28342,7 @@
         "type": "worn"
       }
     },
-    "supersedes": ["6bc98712-c4ba-5047-9546-bca8fa650005"]
+    "supersedes": ["6bc98712-c4ba-5047-9546-bca8fa650005", "1eeca820-8b48-5338-9917-8b284556229b"]
   },
   {
     "id": "2192f394-9af8-5734-8714-6ff00842d3ed",
@@ -28405,7 +28476,8 @@
       "usage": {
         "type": "worn"
       }
-    }
+    },
+    "supersedes": ["8a632d13-d2c6-5abf-9b4d-6bf2e5678d66"]
   },
   {
     "id": "34edab93-12e8-563d-b166-86ea6ab5278a",
@@ -28531,6 +28603,7 @@
         "type": "worn",
         "slot": "shoes"
       }
-    }
+    },
+    "supersedes": ["dda05183-257e-54fa-93ea-073166e5f9d1"]
   }
 ]

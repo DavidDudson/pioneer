@@ -72,7 +72,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3808b5a5-c1a8-51a7-b7a5-82237062e27e"]
   },
   {
     "id": "49571332-e8fc-58b2-91a6-c8017bfc9d5e",
@@ -129,7 +130,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["17094ad6-e8ad-5672-ac01-fa203f779dae"]
   },
   {
     "id": "2f19c1a7-0711-5b4c-867d-a82fe7002967",
@@ -185,7 +187,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["c6ac68aa-06aa-5304-8148-dbb2ad0eecef"]
   },
   {
     "id": "718d67ca-de62-523a-9272-837ea4261ede",
@@ -241,7 +244,8 @@
           "text": "can cast 3rd rank spells"
         }
       ]
-    }
+    },
+    "supersedes": ["92a5489e-d967-50ed-b868-8fed9156b48b"]
   },
   {
     "id": "50ac17a9-a644-58e8-8ee0-ce4c6cfbf17b",
@@ -295,7 +299,8 @@
     "data": {
       "category": "skill",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["2939ba04-3222-5046-9ae9-98d2c774d450"]
   },
   {
     "id": "65edd6d2-b766-5b9f-b164-c2fd742675e9",
@@ -378,7 +383,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["69e91539-41a2-5726-8bfc-a926010ec2ba"]
   },
   {
     "id": "987ee9a8-10f0-5f57-be12-a01786ecc575",
@@ -414,7 +420,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["a8d728ee-8aad-591e-b664-06b9399956f0"]
   },
   {
     "id": "0277e215-642e-5c60-8887-05086bd1866b",
@@ -481,7 +488,8 @@
       "maxTakable": "unlimited",
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74",
       "prerequisitePredicate": ["feat:basic-arcana"]
-    }
+    },
+    "supersedes": ["a2f605a8-e96f-5f02-9b14-cc7c18882eeb"]
   },
   {
     "id": "d0b3712d-dcca-5ea9-b5c2-13f01a4844cc",
@@ -548,7 +556,8 @@
       "maxTakable": "unlimited",
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40",
       "prerequisitePredicate": ["feat:basic-dogma"]
-    }
+    },
+    "supersedes": ["0118f9af-3f56-541a-9b13-ee4db40a6d88"]
   },
   {
     "id": "8c5e4798-3e2f-5ff7-98d6-110c1efc9959",
@@ -1019,7 +1028,8 @@
       ],
       "maxTakable": "unlimited",
       "prerequisitePredicate": ["feat:domain-initiate"]
-    }
+    },
+    "supersedes": ["8f2a4e27-1840-5d52-bd24-4e99776621a3"]
   },
   {
     "id": "4f4e17a7-325f-5137-8618-81f0c8563146",
@@ -1105,7 +1115,8 @@
           "effect": "lower"
         }
       ]
-    }
+    },
+    "supersedes": ["f583bb56-dd56-538a-bfb6-2f6f1ea4b81e"]
   },
   {
     "id": "ec6c1954-0450-5d53-977b-c4a48e3d0c81",
@@ -1180,7 +1191,8 @@
     "data": {
       "category": "ancestry",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["0c4ed9d1-709e-5002-8d22-1de365d5a506"]
   },
   {
     "id": "1eb68166-e9ed-5ea7-9fa6-eef39ffd801a",
@@ -1247,7 +1259,8 @@
       "maxTakable": "unlimited",
       "archetype": "f4915953-a349-556c-9c96-34aff718c6a8",
       "prerequisitePredicate": ["feat:basic-hunters-trick"]
-    }
+    },
+    "supersedes": ["cb56274d-3240-5c4b-b6ea-bd167e6f94c7"]
   },
   {
     "id": "6b1ce0a5-fca2-5c38-b5f3-2cb1cb71bd66",
@@ -1314,7 +1327,8 @@
       "maxTakable": "unlimited",
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a",
       "prerequisitePredicate": ["feat:basic-maneuver"]
-    }
+    },
+    "supersedes": ["ec0498a4-c367-5204-a1b1-f2928f86fe9a"]
   },
   {
     "id": "407cd486-bb76-5084-a86d-b5494e535d64",
@@ -1381,7 +1395,8 @@
       "maxTakable": "unlimited",
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:basic-muses-whispers"]
-    }
+    },
+    "supersedes": ["83e47b66-0035-54ad-95aa-aad561c83ce2"]
   },
   {
     "id": "0b0fa48e-3200-5af5-92d7-e43b379ec1a3",
@@ -1428,7 +1443,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b3f05334-8cdd-56a5-b28f-f398089e160c"]
   },
   {
     "id": "a477e25f-a0ef-5dec-bc47-53c96ac617d2",
@@ -1495,7 +1511,8 @@
       "maxTakable": "unlimited",
       "archetype": "cae4783f-e934-5f95-83cc-eddb198f8eff",
       "prerequisitePredicate": ["feat:basic-trickery"]
-    }
+    },
+    "supersedes": ["f7d22a70-c172-564b-96cd-6d49b10441cd"]
   },
   {
     "id": "d734903b-c1e4-5772-8f1c-59f7e5fb13e0",
@@ -1689,7 +1706,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["e9534ad2-404e-598c-ae1c-c73f40e243f5"]
   },
   {
     "id": "c8e56386-8800-5bec-9c23-9939e4c07874",
@@ -1756,7 +1774,8 @@
       "maxTakable": "unlimited",
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353",
       "prerequisitePredicate": ["feat:basic-wilding"]
-    }
+    },
+    "supersedes": ["2823d09c-4087-551f-8eda-c720278b6588"]
   },
   {
     "id": "e0f5aa9c-c1ab-57f4-ad55-4493af97c117",
@@ -1823,7 +1842,8 @@
       "maxTakable": "unlimited",
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f",
       "prerequisitePredicate": ["feat:basic-witchcraft"]
-    }
+    },
+    "supersedes": ["01e85710-f03e-5ea4-abce-1ed283256fc5"]
   },
   {
     "id": "cf00fece-67fc-520e-ad1e-066f93ceeeff",
@@ -1915,7 +1935,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["fb56b3b9-01b8-5386-b2ff-308b711759c5"]
   },
   {
     "id": "3cd15eb5-8afb-51ce-ad97-b95f1037cbdf",
@@ -2035,7 +2056,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["80a550d4-e11c-5e8d-ae32-ab678c0fc872"]
   },
   {
     "id": "cdaa108c-066f-5e55-aa13-ce94272c9505",
@@ -2118,7 +2140,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["33df2759-6266-5ff1-82b7-7fcdd29b17e5"]
   },
   {
     "id": "a47ed89d-b81d-5499-a9f2-480606d8771f",
@@ -2161,7 +2184,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["06275758-a588-59b6-b63f-02e9f5a877f5"]
   },
   {
     "id": "afbb2177-d92a-5a20-8c3b-4dc64b9c4513",
@@ -2213,7 +2237,8 @@
           "gte": ["skill:crafting:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["cdbbf2a1-02ac-5fcb-bfc5-bc1f7451557c"]
   },
   {
     "id": "099e7f39-1d3d-5cf9-93ef-ca081170456c",
@@ -2296,7 +2321,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["aeed0b22-9922-51d9-9354-b9ae83b0d131"]
   },
   {
     "id": "b51a35ef-c553-5953-8e9f-7af9f905e1d5",
@@ -2456,7 +2482,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3119b404-8865-5dfa-a600-25ab29cad16b"]
   },
   {
     "id": "f6aceac4-898b-5949-bd03-1953fb722dc6",
@@ -2503,7 +2530,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["f70e4dca-6a40-5a90-a7d1-b60587991e4c"]
   },
   {
     "id": "2f273e86-b944-545d-ac3f-46989f2385db",
@@ -2562,7 +2590,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["675e8793-2388-5484-9de0-bab8afd16aec"]
   },
   {
     "id": "7f1a8680-ede3-5655-b261-bb36e375aad8",
@@ -2655,7 +2684,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["e01ef98b-720d-5608-a328-4050d9a2b715"]
   },
   {
     "id": "5bfc47a7-0f33-5e38-9366-044e3287a3e0",
@@ -2775,7 +2805,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["dead6533-cea6-5637-a368-cac55adc324d"]
   },
   {
     "id": "a3e86833-6f1c-5861-b896-cc2a9070d333",
@@ -2811,7 +2842,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["7fa7d84a-ef62-58aa-bdda-19f7e5a77d30"]
   },
   {
     "id": "1e5127e6-1837-5f6f-b0bf-cdb3a48aea89",
@@ -2945,7 +2977,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["dba1a65f-7401-501b-9013-35a4e1404d0d"]
   },
   {
     "id": "3dbeb8b6-2d36-5d89-8407-70885e1d566a",
@@ -2997,7 +3030,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["fa98c4c7-232e-5520-8678-78b163298c72"]
   },
   {
     "id": "e6799b06-142e-5f77-8d25-4f7c94a3fad6",
@@ -3163,7 +3197,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["6fcf4860-3f74-5eb4-aa75-f07a2a2389dc"]
   },
   {
     "id": "a84872dd-32aa-5208-8d92-fe61feb0510a",
@@ -3220,7 +3255,8 @@
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:bard-dedication"]
-    }
+    },
+    "supersedes": ["2fa86b8d-da21-57ce-bff7-0a378ebec354"]
   },
   {
     "id": "80e13668-3de6-579d-bd32-6216d94fafd1",
@@ -3284,7 +3320,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["97d09b53-cb4e-5278-b5f1-9ed1e100f316"]
   },
   {
     "id": "947f6f8f-4271-51fa-9efd-3122884d5d52",
@@ -3344,7 +3381,8 @@
           "gte": ["skill:stealth:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["99af7e5d-89e2-5e05-8c9e-1e71703a241f"]
   },
   {
     "id": "c186d24a-e95d-5178-9289-f2a0a9045034",
@@ -3393,7 +3431,8 @@
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74",
       "prerequisitePredicate": ["feat:basic-wizard-spellcasting"]
-    }
+    },
+    "supersedes": ["9daeed47-2bbd-5911-adb4-48287d5e4042"]
   },
   {
     "id": "b7563ffc-1d27-5e6c-a4a5-91ce9150a228",
@@ -3500,7 +3539,8 @@
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74",
       "prerequisitePredicate": ["feat:wizard-dedication"]
-    }
+    },
+    "supersedes": ["69760020-2aee-595b-b3d7-1cac6e6922a1"]
   },
   {
     "id": "2e7a3f2a-4cb5-59ab-a713-07b8f1076bae",
@@ -3560,7 +3600,8 @@
           "gte": ["skill:arcana:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["e3ba9315-903a-5152-ad8c-1c1c5b5703ad"]
   },
   {
     "id": "10549fc2-debc-5f70-8d35-fabc73a34e4f",
@@ -3607,7 +3648,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ec59a937-a686-59bd-a9a8-e5a6c8b6a9de"]
   },
   {
     "id": "e1672739-83e2-5940-8dbd-2fef4aaf5e14",
@@ -3661,7 +3703,8 @@
     "data": {
       "category": "general",
       "maxTakable": 3
-    }
+    },
+    "supersedes": ["ca83d685-d4d4-5efa-bfe7-1fd481c35b3e"]
   },
   {
     "id": "c2873029-b18c-5c30-a2b1-a205b7d18c85",
@@ -3743,7 +3786,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["791d1a38-4aff-5f3f-8dd7-e70dce47a551"]
   },
   {
     "id": "161d1c8a-4304-59c5-bd4b-e0f21e3afa13",
@@ -3808,7 +3852,8 @@
         }
       ],
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["20591311-60e3-57be-ae27-394762027774"]
   },
   {
     "id": "380d6a6d-17fa-50b1-9a8a-2efe742b39c7",
@@ -3909,7 +3954,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:enigma"]
-    }
+    },
+    "supersedes": ["8fc8d20b-0031-5537-81d1-e355e0fd8fe7"]
   },
   {
     "id": "31a2f230-e5cf-550b-b431-c84cd01c7e7d",
@@ -3996,7 +4042,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["98139333-0985-500e-be98-e0c01c66f714"]
   },
   {
     "id": "108373a2-1b48-5fc1-9eac-8d7db05217f1",
@@ -4069,7 +4116,8 @@
         }
       ],
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["e3d96b61-cd84-51b1-b0bb-2a0e1d46b7bb"]
   },
   {
     "id": "52ca834c-da4a-5c71-89e4-94a559386690",
@@ -4121,7 +4169,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d2f05360-7470-56c7-b9a9-f8b36722e6db"]
   },
   {
     "id": "5bc668e9-7632-5480-8446-ed0dbc217e7f",
@@ -4348,7 +4397,8 @@
           "per": "ten-minutes"
         }
       }
-    }
+    },
+    "supersedes": ["2f23a2a5-2ae0-5656-ad31-63d183ffd1cc"]
   },
   {
     "id": "efdbcc74-f481-574e-92e7-83d2a82a2122",
@@ -4454,7 +4504,8 @@
           "gte": ["attribute:cha:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["db491821-14c9-5f9a-8982-ae025f26022b"]
   },
   {
     "id": "6be8c9fb-2ece-5ddb-a315-3b0c68f06994",
@@ -4510,7 +4561,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:enigma"]
-    }
+    },
+    "supersedes": ["450e54a6-fe11-5ff4-87c8-44af25fe52c2"]
   },
   {
     "id": "6421ce8e-13cd-5e56-a029-3a0d51a158af",
@@ -4570,7 +4622,8 @@
           "gte": ["skill:diplomacy:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["ec2d8001-e69c-5f24-b41a-f8cb46692e17"]
   },
   {
     "id": "a82f2fe9-a721-5684-a01f-d891564fd976",
@@ -4712,7 +4765,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["44d9131b-d928-5a9a-98d7-90d7e4beaaa4"]
   },
   {
     "id": "6ba91532-a0a1-5247-ba4d-15ecd2daf395",
@@ -4783,7 +4837,8 @@
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74",
       "prerequisitePredicate": ["feat:wizard-dedication"]
-    }
+    },
+    "supersedes": ["e16db1c4-6b07-5c45-8b40-95bb054b3255"]
   },
   {
     "id": "8ba68b5c-0a00-568b-bc7d-b5fb8d29b0e6",
@@ -4866,7 +4921,8 @@
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:bard-dedication"]
-    }
+    },
+    "supersedes": ["03ebb645-95b0-5d0f-b64d-09bc22274eae"]
   },
   {
     "id": "7667cc16-36e4-581a-9f8e-7ca9ae17a438",
@@ -4949,7 +5005,8 @@
       ],
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40",
       "prerequisitePredicate": ["feat:cleric-dedication"]
-    }
+    },
+    "supersedes": ["a162edb2-a030-5166-8183-3b8f3bb74952"]
   },
   {
     "id": "88d2d541-33c5-5f4b-99a3-6b95682ec959",
@@ -5020,7 +5077,8 @@
       ],
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40",
       "prerequisitePredicate": ["feat:cleric-dedication"]
-    }
+    },
+    "supersedes": ["6ef4563b-f7e6-5d43-892f-bab885e9f5b2"]
   },
   {
     "id": "5d1231c2-fef1-5d5d-b6b5-b7e6007fb525",
@@ -5103,7 +5161,8 @@
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353",
       "prerequisitePredicate": ["feat:druid-dedication"]
-    }
+    },
+    "supersedes": ["f6d44e79-1a22-5e36-82e3-7443870da050"]
   },
   {
     "id": "d0ea3571-a03f-5f16-ad8b-bc029497683b",
@@ -5174,7 +5233,8 @@
       ],
       "archetype": "f4915953-a349-556c-9c96-34aff718c6a8",
       "prerequisitePredicate": ["feat:ranger-dedication"]
-    }
+    },
+    "supersedes": ["13aedb20-1c98-5ef2-8e83-042cc21d7c41"]
   },
   {
     "id": "f297beaf-ee52-5044-8dd8-8b55f06105c6",
@@ -5210,7 +5270,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["13d36c44-16a5-582c-8743-2f1f07053ee9"]
   },
   {
     "id": "f10f3fdb-9f76-56ef-a511-9546c1c06e86",
@@ -5281,7 +5342,8 @@
       ],
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a",
       "prerequisitePredicate": ["feat:fighter-dedication"]
-    }
+    },
+    "supersedes": ["054dc87b-dae1-5afd-9d16-5b1860274a1e"]
   },
   {
     "id": "dce3d94a-9389-5ef6-8d4c-2c90eb9b39b2",
@@ -5352,7 +5414,8 @@
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:bard-dedication"]
-    }
+    },
+    "supersedes": ["5a7343af-8191-59a2-9433-550a546ad907"]
   },
   {
     "id": "3d7cf95d-0446-53f1-aa48-c20040398b5a",
@@ -5423,7 +5486,8 @@
       ],
       "archetype": "cae4783f-e934-5f95-83cc-eddb198f8eff",
       "prerequisitePredicate": ["feat:rogue-dedication"]
-    }
+    },
+    "supersedes": ["1067f9e9-e60e-5c7c-8f11-c56185d9e3f6"]
   },
   {
     "id": "0c818623-134f-53b0-864b-dd0122cdace6",
@@ -5494,7 +5558,8 @@
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353",
       "prerequisitePredicate": ["feat:druid-dedication"]
-    }
+    },
+    "supersedes": ["268002f7-5238-5a8c-862b-abf62ac59d88"]
   },
   {
     "id": "2dca3964-0ff1-5c95-b555-bb27a3f14796",
@@ -5543,7 +5608,8 @@
       ],
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f",
       "prerequisitePredicate": ["feat:witch-dedication"]
-    }
+    },
+    "supersedes": ["67d6942c-7e10-5a58-b166-dc7bff263b1e"]
   },
   {
     "id": "e8413a32-449c-5807-811c-801dd5c2eb98",
@@ -5614,7 +5680,8 @@
       ],
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f",
       "prerequisitePredicate": ["feat:witch-dedication"]
-    }
+    },
+    "supersedes": ["e71bab1d-ba4d-5175-babd-eb82e3b490ff"]
   },
   {
     "id": "02f8dcff-15c4-57f3-8af5-804a97d6e3f5",
@@ -5697,7 +5764,8 @@
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74",
       "prerequisitePredicate": ["feat:wizard-dedication"]
-    }
+    },
+    "supersedes": ["eee58938-1026-5741-9d85-8add552962ee"]
   },
   {
     "id": "37188a85-42df-599d-ba9b-3cbc392fa5a6",
@@ -5765,7 +5833,8 @@
           "gte": ["skill:intimidation:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["88610871-bb2c-5300-a3ac-ea00c650745b"]
   },
   {
     "id": "9848970b-02f3-562b-9a64-29e42647bbc1",
@@ -5864,7 +5933,8 @@
           "gte": ["skill:medicine:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["c639ddb1-2d9f-5c48-8bc2-a98b919fcb70"]
   },
   {
     "id": "c1bb13bd-39da-5a12-ac22-bfa5d93a4f6d",
@@ -5943,7 +6013,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["a6ee9401-c2be-5d08-8ec0-8913199e5702"]
   },
   {
     "id": "86b4a522-0e81-5b35-be9d-f25bf9ec3aaf",
@@ -6262,7 +6333,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["c8d050fd-2092-5a74-a623-83db1647f247"]
   },
   {
     "id": "24405643-a8bb-5ea9-bb69-d2c7580a9130",
@@ -6314,7 +6386,8 @@
           "gte": ["skill:occultism:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["ad1e9a8f-b822-5783-9896-c470a48cfb74"]
   },
   {
     "id": "98be95f9-db21-5791-857d-7767fdcc390b",
@@ -6490,7 +6563,8 @@
           "gte": ["skill:deception:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["11dc80d6-daad-52b0-9c77-7b02a4253ae1"]
   },
   {
     "id": "63e18a11-7fcf-5bdc-b698-5fa077eafbef",
@@ -6567,7 +6641,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["9b310510-4e69-5f37-86e3-16e89e4d6d43"]
   },
   {
     "id": "a7539372-4fec-53a0-8996-95d3194acd8c",
@@ -6708,7 +6783,8 @@
           "gte": ["perception:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["a23c0941-4a26-5b3d-ae24-d0234ec00ef1"]
   },
   {
     "id": "24c72443-004f-5462-92ee-b6628d359427",
@@ -6767,7 +6843,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["19f32e1c-3e5d-5df5-8759-f192b2829415"]
   },
   {
     "id": "e11516c9-258f-553f-9132-e1bde1c89d84",
@@ -6862,7 +6939,8 @@
           "text": "Debilitating Strike"
         }
       ]
-    }
+    },
+    "supersedes": ["791ab23f-f4b9-55a8-8d01-58520f4450bb"]
   },
   {
     "id": "9a394d16-0a21-5ffc-8948-c5570b8494d5",
@@ -6990,7 +7068,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["aa2b6b8e-7549-5f5a-88c5-b175aa659893"]
   },
   {
     "id": "dee75d8f-3eb1-5346-a1e7-9f95e15e375d",
@@ -7076,7 +7155,8 @@
           "gte": ["skill:nature:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["9969a32a-99ac-56ee-8403-5f62ef7f3b94"]
   },
   {
     "id": "8324940a-8cef-54ab-9c38-6c9952c67e22",
@@ -7123,7 +7203,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["21724152-cdf2-5d61-8413-cbacd87e512f"]
   },
   {
     "id": "c20c93d7-0ceb-5bc4-973b-7d33da2031a0",
@@ -7208,7 +7289,8 @@
         "cost": "two"
       },
       "prerequisitePredicate": ["feat:rock-runner"]
-    }
+    },
+    "supersedes": ["b75b06ee-e9a1-5488-9b4a-69f28be512dc"]
   },
   {
     "id": "119fe69c-45c0-5de9-bef8-99a688cdf577",
@@ -7317,7 +7399,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["75525523-7eb4-5c6d-a955-3dcefc0399b9"]
   },
   {
     "id": "ab5e92b5-97da-5788-89b5-79be73e60ade",
@@ -7372,7 +7455,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["b6264faf-39c3-53d3-95a9-fd8fcb85114e"]
   },
   {
     "id": "36f19b8e-8242-5707-9cbb-5785601e83e5",
@@ -7499,7 +7583,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["065e5a2d-c089-59dc-b631-49abe77e030f"]
   },
   {
     "id": "bf3b60cb-0877-552b-932b-18aebda256af",
@@ -7572,7 +7657,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["9632b3bd-3dc6-5b21-92db-e6917cfce932"]
   },
   {
     "id": "f425140b-4116-5ce5-8fcd-fa7acb5b2f6c",
@@ -7628,7 +7714,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b0bceab8-4de0-518f-bede-fe16294f3fe7"]
   },
   {
     "id": "71a1cacb-3bc2-5865-8afd-0499481f8fe1",
@@ -7739,7 +7826,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["d717c924-9503-531a-acf8-117f3bdb9934"]
   },
   {
     "id": "eb48b2df-2f06-54ef-86e8-fa232b3bf0e5",
@@ -7853,7 +7941,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b92e2052-5c1d-51db-ace2-1ae793053617"]
   },
   {
     "id": "a57613c7-46aa-5b21-99e0-41c82e54150d",
@@ -7914,7 +8003,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["7de6ddb1-ef49-51e5-b1b8-fed82bb1b3a9"]
   },
   {
     "id": "154f287a-ce89-5b73-bcd1-e1b2b15f8b20",
@@ -7950,7 +8040,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["9fc85fbf-5819-590f-9eb3-e456390a5b62"]
   },
   {
     "id": "a5931c00-b01c-5237-b69f-0bff468dd465",
@@ -8073,7 +8164,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["893b199f-1db8-5e4a-a22d-023e2c637b0a"]
   },
   {
     "id": "646c8e88-8c17-5713-bd8c-44418d014d66",
@@ -8186,7 +8278,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["f7ed0e32-4698-5c70-8295-d30f9688bdd5"]
   },
   {
     "id": "a08f5d9b-1d54-545a-adb0-b4d2aa7b5b22",
@@ -8236,7 +8329,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["766460f5-e3ae-553d-8aa6-430d1669cb33"]
   },
   {
     "id": "a91847d6-04dd-5a77-9370-4b4ca63a5de1",
@@ -8315,7 +8409,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["577a33bd-720c-5cc9-a101-0d39b652200c"]
   },
   {
     "id": "3eb9a9a0-28ee-5097-9566-30bf92be35de",
@@ -8385,7 +8480,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["e707f130-38fe-559f-9f98-596bbc9f74af"]
   },
   {
     "id": "2a820d41-f61c-501f-83a5-bcd44a7f8669",
@@ -8461,7 +8557,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["e3e14359-f7f9-5106-84e2-e88d3a2fb7bd"]
   },
   {
     "id": "422b82aa-971d-5e82-990d-bf7268a24527",
@@ -8497,7 +8594,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["d7ebc161-7264-5176-b597-906ccbbe733c"]
   },
   {
     "id": "79bb76d9-e8fc-5247-bd4f-6be4a54162c2",
@@ -8625,7 +8723,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["970aa241-1232-5dd6-871a-6120876b173a"]
   },
   {
     "id": "2b4170e7-4a6a-5057-959a-73a80623b9fb",
@@ -8747,7 +8846,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["aa6462f4-5439-5904-b64f-03726e8d55a3"]
   },
   {
     "id": "544472b2-6793-5098-ab1f-d91df1ca2013",
@@ -8818,7 +8918,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:divine-castigation"]
-    }
+    },
+    "supersedes": ["173ba43d-c97f-5a3f-8a8b-7d9b728a5116"]
   },
   {
     "id": "c3a8f7dc-3aca-50df-8358-827d0e215f7c",
@@ -8870,7 +8971,8 @@
           "gte": ["skill:acrobatics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["84d76127-c097-579f-b35e-c42d4e678483"]
   },
   {
     "id": "f6bdced8-70b0-5d7b-95aa-c8f681943f0f",
@@ -8915,7 +9017,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["097f05cf-5d27-5834-bb6c-8ea3e3dbaca4"]
   },
   {
     "id": "3eb09ec6-6293-5520-9c80-69738cae14fc",
@@ -9005,7 +9108,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["06f6183f-6596-56cf-80eb-ff85c840b0b9"]
   },
   {
     "id": "b7276d09-2b37-5b34-b6e9-cf1814068bdb",
@@ -9048,7 +9152,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["be55d78e-14b8-5232-a994-4a1e81de8687"]
   },
   {
     "id": "688495d5-14ff-5723-a69d-5f86d31cc398",
@@ -9128,7 +9233,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:distracting-shadows"]
-    }
+    },
+    "supersedes": ["a1809fc9-1a35-57b3-be15-e0d951555e6b"]
   },
   {
     "id": "c8a6aab5-be34-575c-8ce7-1dce435e08af",
@@ -9286,7 +9392,13 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": [
+      "98eac0e4-0189-5147-8196-7759a37aa4b7",
+      "5306678a-c95d-5430-a194-d62b8894529c",
+      "fd2e3d08-2127-5cd9-92a4-68b7fd184ef1",
+      "0870d029-5238-5a3e-a61b-39368904a393"
+    ]
   },
   {
     "id": "a9b5ab02-265c-57ba-b46b-dfb6eb736698",
@@ -9358,7 +9470,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["04f1c255-7424-5aca-98b2-e395a53664b3"]
   },
   {
     "id": "02fba1ed-ee19-55be-b648-ec6b7e3e0d20",
@@ -9456,7 +9569,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["b3b0da4f-d852-5446-af36-77501d0d468f"]
   },
   {
     "id": "04fdd96a-3a63-5e35-8b66-ec3b91dc70f1",
@@ -9524,7 +9638,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["96cd95c8-6c36-5d7d-8883-1c65a360fe4b"]
   },
   {
     "id": "a605dc99-7d79-53d9-b3de-eedb788e710e",
@@ -9614,7 +9729,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["afb52254-7a84-5b7d-b302-d0854f97746c"]
   },
   {
     "id": "929fc3fe-2632-5484-8ce6-e15d19dc7477",
@@ -9771,7 +9887,8 @@
           "gte": ["skill:deception:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["207e5edd-faae-5b72-94a2-f34fde18c40c"]
   },
   {
     "id": "55b6b333-428a-51f9-b4a9-200059aac1d7",
@@ -9885,7 +10002,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["ce649eb2-17dd-5335-a94a-36cf161dd6fd"]
   },
   {
     "id": "1f81a7e6-20c2-5855-bba8-82332909cc6b",
@@ -9975,7 +10093,8 @@
           "gte": ["attribute:wis:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["657e7b14-dcf3-54fe-b4d8-397145897fcd"]
   },
   {
     "id": "6e5459fa-b42a-5d2a-af36-ffe4300de0b9",
@@ -10058,7 +10177,8 @@
           "predicate": ["feat:quick-recognition"]
         }
       ]
-    }
+    },
+    "supersedes": ["122c17fe-d5f8-5b52-b520-26a63186a1d5"]
   },
   {
     "id": "40c50cc3-44d2-57eb-9a8d-c20399ebf11c",
@@ -10152,7 +10272,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["d251c246-3aea-50d7-ab5e-6ad56919c1ae"]
   },
   {
     "id": "e10ebe63-6fff-5ca5-b68d-5a31013f02b3",
@@ -10201,7 +10322,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["29cdc4f0-ab70-5fb9-bb0d-7e5326c13339"]
   },
   {
     "id": "501d7bf1-099f-5262-a31f-87a5d2a77124",
@@ -10293,7 +10415,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["915e9326-0da6-5c77-81ee-bda8fb670740"]
   },
   {
     "id": "4423e114-41be-55aa-b724-325a74cf8d6b",
@@ -10443,7 +10566,8 @@
           "gte": ["skill:athletics:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["472a6da9-4f2a-5904-8c28-beb0c48435c9"]
   },
   {
     "id": "d10ff334-41ef-58f5-bf60-be10bbb24b71",
@@ -10495,7 +10619,8 @@
           "gte": ["skill:acrobatics:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["879e7b49-a1b0-5dc9-9016-bc1667734d47"]
   },
   {
     "id": "7750ade7-51b0-55c7-99b1-b160d2b59083",
@@ -10604,7 +10729,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["13e47ba5-bdc9-5a56-8d24-c14aa770d153"]
   },
   {
     "id": "832a5b20-4a01-5c8d-b8c6-3a49679891e3",
@@ -10660,7 +10786,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["875e0326-460d-5bfc-b97f-37666bd022f0"]
   },
   {
     "id": "8d47d4b9-3de6-5aca-9993-35356f13d1f6",
@@ -10720,7 +10847,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["f9d4eb12-d26a-55b9-9c18-d65a1203f2ff"]
   },
   {
     "id": "cd8056c6-a2e6-5fd9-87dd-5df6f1d72d84",
@@ -10804,7 +10932,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["67534148-479d-5613-94de-05e07546f8fd"]
   },
   {
     "id": "bc5b943a-605e-5637-9f13-211f41e5c65d",
@@ -10940,7 +11069,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["83a98220-849d-54bb-9c8a-66d988490790"]
   },
   {
     "id": "8f551a7b-7f03-5701-ac1a-60c7dbe750d4",
@@ -11111,7 +11241,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1c4b8458-79bf-5753-abbc-03cf78c57985"]
   },
   {
     "id": "6cd1d49b-a8f2-5a55-aeaa-3f74aaf1f903",
@@ -11167,7 +11298,8 @@
         }
       ],
       "prerequisitePredicate": ["self:companion:animal-companion"]
-    }
+    },
+    "supersedes": ["dc3378a6-bdd2-55a3-8b1d-e87992115414"]
   },
   {
     "id": "ca369885-61e5-527f-8304-cbd7568a55a9",
@@ -11307,7 +11439,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["5a336070-d1d7-545e-9862-8477db3b3850"]
   },
   {
     "id": "d4a15afd-2975-537f-92da-6e5e43cc68d8",
@@ -11375,7 +11508,8 @@
           "gte": ["skill:deception:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["0d918969-3723-5163-ad94-9cd2f5f71840"]
   },
   {
     "id": "915036d0-3b98-5f07-b86a-b260f9458f8b",
@@ -11453,7 +11587,8 @@
           "gte": ["skill:medicine:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["efd24b40-cadf-5294-a82e-286fe00349b9"]
   },
   {
     "id": "259071b5-b566-5b90-b70f-a47d5f795dfd",
@@ -11569,7 +11704,8 @@
           "gte": ["skill:deception:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["efbc702d-0bd0-5ca9-a76f-01a0886a1cb9"]
   },
   {
     "id": "f96787e6-a1d0-53db-99df-7d53b7915d9f",
@@ -11613,7 +11749,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["1dcf2cc1-f53b-5359-a955-8b6bbb0c8848"]
   },
   {
     "id": "033c3595-dc87-5a26-835a-af3140b8bbfb",
@@ -11673,7 +11810,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["4a999184-78b8-52dd-ad95-66d583d0f8a6"]
   },
   {
     "id": "7e321d15-891c-58eb-af52-958fb1801a67",
@@ -11743,7 +11881,8 @@
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:bard-dedication"]
-    }
+    },
+    "supersedes": ["18e752c9-766e-53a0-8ac3-786a191a5279"]
   },
   {
     "id": "73fd01f2-437b-521b-93db-95cd1a253968",
@@ -11920,7 +12059,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["5a1d67ed-dc9b-5f44-94a2-e856f7661418"]
   },
   {
     "id": "0383c872-0666-5a67-81fc-89f41d58bff5",
@@ -12013,7 +12153,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["637f3223-e775-56b7-a1b5-62b32fb74d70"]
   },
   {
     "id": "4e8a6f81-dfca-59b2-82ae-86b89f5da7ef",
@@ -12116,7 +12257,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["932fe5dd-4623-52db-84e2-5157f4b636f7"]
   },
   {
     "id": "6da557f7-550b-5b33-890f-47f75d6e5650",
@@ -12176,7 +12318,8 @@
           "gte": ["skill:society:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["5ba54df3-51ca-50de-89c6-08fc1de8612f"]
   },
   {
     "id": "490f7b93-23a2-5095-b5f5-6b8c261918de",
@@ -12332,7 +12475,8 @@
           "gte": ["skill:crafting:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["2aab0238-439b-5619-956b-c9e7563a8ea9"]
   },
   {
     "id": "e84ccda9-d348-570f-873a-cd1f5eb1430d",
@@ -12405,7 +12549,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:slam-down"]
-    }
+    },
+    "supersedes": ["c217beaf-f629-5a52-bfee-78cf4886809c"]
   },
   {
     "id": "a20c074e-18a0-5b73-a8fa-ad3c81ff6007",
@@ -12476,7 +12621,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3c50b082-27aa-55dc-9998-71abd441f285"]
   },
   {
     "id": "0d82555c-9ad6-5f10-8e57-ac4247a63c46",
@@ -12641,7 +12787,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["13758a3a-e4d2-55fb-a092-901bf20bea82"]
   },
   {
     "id": "aef515b3-1134-55a1-ad8e-9ba19f593145",
@@ -12732,7 +12879,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["cef77740-5985-5e49-a58e-5c9f321b7383"]
   },
   {
     "id": "37533ad8-03a7-5120-a8b2-e866bd8d4eb5",
@@ -12781,7 +12929,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["bf532b43-2101-559f-abbb-4f6013a95a64"]
   },
   {
     "id": "050d440e-906b-58e4-8319-ecc789fd0b17",
@@ -12876,7 +13025,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["3d1341eb-6bf2-58f3-9282-1c1882cdc256"]
   },
   {
     "id": "f6f89db6-6498-54e9-a835-4429eabc3275",
@@ -13005,7 +13155,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["fc886aa7-d7b6-5fce-b9fc-1052a0a86e1c"]
   },
   {
     "id": "2beb7d25-5362-5c27-a8cc-1683073836d0",
@@ -13061,7 +13212,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:step-lively"]
-    }
+    },
+    "supersedes": ["36e1ee8e-e4ea-56db-b02a-22a131da3638"]
   },
   {
     "id": "f5cb0793-767b-5019-ba26-faf8ba0ec7f6",
@@ -13128,7 +13280,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["a7f55cad-0b81-5fa5-933c-78a7b60849c8"]
   },
   {
     "id": "06354065-3e16-5edb-8ae5-ec6ca4214a89",
@@ -13463,7 +13616,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["80481d1e-cd14-5676-bfbc-8066b643f63e"]
   },
   {
     "id": "8d886c7c-4c28-553a-9e7b-8a861d35db93",
@@ -13526,7 +13680,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["b608f444-3c7f-588a-b4f0-f9506d204575"]
   },
   {
     "id": "5f7d941e-bd11-5acc-94eb-39a8413d4003",
@@ -13590,7 +13745,8 @@
           "text": "trained with your deity's favored weapon"
         }
       ]
-    }
+    },
+    "supersedes": ["4bca106d-986a-525f-8e9b-529f8132f735"]
   },
   {
     "id": "c655c72b-b237-5ed9-a2f9-6ba968ee4618",
@@ -13638,7 +13794,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["61eaf2b0-de77-578a-b321-cb8a2ef7e2a2"]
   },
   {
     "id": "822ae94b-14cb-5aa2-b4cb-515dd544ed23",
@@ -13704,7 +13861,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["fbe8308d-ef4b-5ab8-a7f0-c0f33cdc9763"]
   },
   {
     "id": "c4856e0f-c71a-5ee0-81ee-459c8aeb27a9",
@@ -13806,7 +13964,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["13953139-382b-5f4a-a5f9-d09a785c853a"]
   },
   {
     "id": "05e024e5-f1ca-58c1-b29f-579f5dd56057",
@@ -13904,7 +14063,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["0744c68b-d37b-5be5-8802-8dc830e02750"]
   },
   {
     "id": "eee96494-62a3-5f7c-ae54-055396b139d8",
@@ -13989,7 +14149,8 @@
           "per": "ten-minutes"
         }
       }
-    }
+    },
+    "supersedes": ["5b5a85df-68bb-5171-bd9d-228312d9a443"]
   },
   {
     "id": "a4f2faef-d040-5c45-93f2-e2be92e3e7fb",
@@ -14113,7 +14274,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["fb35305b-23f2-592d-b1af-13b3828bb229"]
   },
   {
     "id": "81d782e0-f391-5c90-b65b-c298c4214cf1",
@@ -14176,7 +14338,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["b20a7b69-3953-517a-991e-cd892dcfdac7"]
   },
   {
     "id": "1278fa2c-8a64-5670-825f-01724a57969d",
@@ -14251,7 +14414,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:advanced-domain"]
-    }
+    },
+    "supersedes": ["11cf7fab-9ed5-56db-804d-6c9c6086de14"]
   },
   {
     "id": "d6e831f1-84f1-59e9-bac2-15475fc42540",
@@ -14393,7 +14557,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["0593a0c4-9e75-5dde-bafb-de7b833be21b"]
   },
   {
     "id": "2053afc0-5429-5c35-8c13-5d67caf85030",
@@ -14460,7 +14625,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["738027ac-3074-524c-8a85-3ea2df24e026"]
   },
   {
     "id": "4953415f-a3ca-5434-a7f8-496692b689bc",
@@ -14537,7 +14703,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["7ffb081a-cce9-58d2-a0ba-47de1bc3aed6"]
   },
   {
     "id": "730b86b0-c740-5759-ba8b-82ae1fede883",
@@ -14588,7 +14755,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["511d3396-3e84-58bc-aff4-7e47e1fe6c25"]
   },
   {
     "id": "c421c050-b68c-590a-98df-38c3884fb930",
@@ -14660,7 +14828,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["7cd9dc43-2276-5023-a41e-b14467d576d5"]
   },
   {
     "id": "6587af79-d80a-5718-a8c8-d7ce8355a828",
@@ -14763,7 +14932,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["8e91ff79-516b-53d2-a7fb-b95a2fbe730b"]
   },
   {
     "id": "740cfee7-69d7-5ce9-a679-63b9f596a509",
@@ -14905,7 +15075,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["c66d3b35-e9f6-5c71-aab9-2ea41b583a4e"]
   },
   {
     "id": "bf231e83-2b69-5de2-adc9-5fb9d809484f",
@@ -15043,7 +15214,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["d65613c6-0d0f-53fc-b9a4-dd451dd2e40f"]
   },
   {
     "id": "e212698e-a722-547d-b5dc-d3fc1e264e0f",
@@ -15112,7 +15284,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["513a4fb3-d04b-5c63-9f1b-cd1c2f9fc891"]
   },
   {
     "id": "27fb8560-b0a3-5b7d-9ac2-4fa14917b8b1",
@@ -15168,7 +15341,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:reactive-strike"]
-    }
+    },
+    "supersedes": ["a44327db-2053-5d20-95e2-8591ac7f1b1f"]
   },
   {
     "id": "a4dfe76a-aed9-5e28-adef-b96f011e2940",
@@ -15215,7 +15389,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["e52ed24d-1689-57a7-8c16-28c68ee95ba3"]
   },
   {
     "id": "4068a8ed-ab43-5b7e-a5ae-2f3d06dff3ea",
@@ -15282,7 +15457,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3fa63f66-2916-5030-9e8d-7f16cd64fc82"]
   },
   {
     "id": "e0edd4a4-27e9-5f8e-badd-48de69ed0410",
@@ -15330,7 +15506,8 @@
         "cost": "one",
         "selfEffect": "2eb65bd0-1239-5a16-b020-dc576428934c"
       }
-    }
+    },
+    "supersedes": ["23da6343-6416-5449-9c23-ef5f0ce604ae"]
   },
   {
     "id": "34480340-303f-52fc-93ac-14087298bbdb",
@@ -15430,7 +15607,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["1427145b-f608-5f36-b20c-1f6864f5ccd8"]
   },
   {
     "id": "227a16f4-bfee-54d2-be14-70ba05f40abd",
@@ -15490,7 +15668,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["3c94c5e8-f5ba-58e7-9fb4-007218f04135"]
   },
   {
     "id": "f38b09ef-0a68-5ee3-9d87-1de9c9a28c98",
@@ -15534,7 +15713,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["72673694-6dc7-5cbf-996b-d6dab34a55bd"]
   },
   {
     "id": "7a1c4271-2a20-590c-81d3-18d098ddc869",
@@ -15607,7 +15787,8 @@
         }
       ],
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a"
-    }
+    },
+    "supersedes": ["39d94173-16bd-5088-9683-11729f4f8624"]
   },
   {
     "id": "9ed4eb42-b6cd-5f1d-8afb-73f421335bb0",
@@ -15692,7 +15873,8 @@
       ],
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40",
       "prerequisitePredicate": ["feat:basic-cleric-spellcasting"]
-    }
+    },
+    "supersedes": ["aa1ca52b-9e6a-5690-9d63-e602665ac312"]
   },
   {
     "id": "392dc6f5-9a36-584e-aee3-cf59d91e0383",
@@ -15817,7 +15999,8 @@
           "or": ["self:trait:holy", "self:trait:unholy"]
         }
       ]
-    }
+    },
+    "supersedes": ["c6af034b-5b24-5ced-88e5-b2b4aac102b3"]
   },
   {
     "id": "2d53191c-3c48-5aa0-b148-7ffc7813de9e",
@@ -15861,7 +16044,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["ff395a2f-ddc5-5da4-b5d5-b67b0cd6db93", "40162e73-30c2-5df1-9fed-a46b24216588"]
   },
   {
     "id": "8921fca4-b14e-59d2-9c55-9e06e723d740",
@@ -15922,7 +16106,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["4aa49815-0220-590c-92ad-c4f987f0d15b", "70663664-3998-58e5-88cf-ac9b7875614d"]
   },
   {
     "id": "84a14ce8-bbe9-54cd-8a07-87c3f898a786",
@@ -15991,7 +16176,8 @@
           "gte": ["skill:religion:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["9fd0b8e6-90bd-5bb3-8987-e7117221f13d"]
   },
   {
     "id": "9bd5b0c0-edc9-5c14-8a46-ef8eb8402f0a",
@@ -16130,7 +16316,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["11da5f81-efb5-5de0-85d3-f2a33dcc4c5d"]
   },
   {
     "id": "60b41f6b-b463-5c4e-b1e7-0424c42aff02",
@@ -16357,7 +16544,8 @@
         },
         "selfEffect": "f546bf0e-f7e8-5ec0-b2fa-0c945d238f15"
       }
-    }
+    },
+    "supersedes": ["602af231-034c-50ea-a3f9-31bcfd917689"]
   },
   {
     "id": "438fe839-ebd6-574d-9826-04a219bd5aeb",
@@ -16418,7 +16606,8 @@
         },
         "selfEffect": "f75bfc51-b0dc-56fe-8d72-76c0b6f0d851"
       }
-    }
+    },
+    "supersedes": ["f2b0fe03-d033-5a76-885a-0947f00df340", "22751bd4-1783-5de4-921e-e9c25e328a3f"]
   },
   {
     "id": "ad14215d-e054-5f01-88a3-d16db1a1440a",
@@ -16465,7 +16654,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["cab39bbd-6bab-55f7-865d-e3a78e820d6f", "999836f1-2cc1-5dc3-b7a7-95d302616fdd"]
   },
   {
     "id": "88972cb4-f358-5ce0-9162-98849d6d141a",
@@ -17108,7 +17298,8 @@
     "data": {
       "category": "class",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["0d79a31e-6c19-5d85-b88f-110778141152"]
   },
   {
     "id": "ade21fa4-7e34-5c9d-846c-ff491a7752e5",
@@ -17156,7 +17347,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:cauldron"]
-    }
+    },
+    "supersedes": ["d94f9d38-33b4-508c-a397-ee4035ce114e"]
   },
   {
     "id": "3622970e-6f64-5d58-b74b-0dde0c336355",
@@ -17223,7 +17415,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["24bdea99-6368-57b3-9a72-010bc29d1358"]
   },
   {
     "id": "43cc8300-15d4-5748-9e4b-7c0ec3b5cd14",
@@ -17305,7 +17498,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f67da68c-f949-5625-8103-a2c8f128b0a6"]
   },
   {
     "id": "4f9ec8c4-ec57-5445-a490-9d1741ba41c4",
@@ -17402,7 +17596,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["62b07fe2-7bec-5a7d-a5ed-b3daa45e2df7"]
   },
   {
     "id": "9740165f-3bf5-5f50-ba29-36090f909ab3",
@@ -17475,7 +17670,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:soaring-shape"]
-    }
+    },
+    "supersedes": ["a89d55e1-0024-554f-aa5b-69995af9574a"]
   },
   {
     "id": "c702a8de-2ade-5997-93f6-3e4c535637d4",
@@ -17534,7 +17730,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["759b9544-c135-5867-9a52-b1f700982cd2"]
   },
   {
     "id": "8f2a56fb-a326-5e16-bd35-0a4f1323ad36",
@@ -17592,7 +17789,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["79ba9afd-7779-56ce-801b-2d97e9ccae7d"]
   },
   {
     "id": "f24c01a4-5b43-5023-94d4-7a3eb1daecca",
@@ -17728,7 +17926,8 @@
           "gte": ["attribute:wis:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["46682c73-a9eb-5774-bf5c-1096aa74ce88"]
   },
   {
     "id": "9f1a465e-fd27-5038-ad80-57b7d5a34a01",
@@ -17801,7 +18000,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["83bd4d80-c333-57c0-a445-59a2e6e9e36e"]
   },
   {
     "id": "ea6c8962-0fc5-5db6-8fbd-0ad99296eae2",
@@ -17867,7 +18067,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["df65f5ce-56c4-5d57-b267-4a7596be8c4b"]
   },
   {
     "id": "125b264c-681c-5728-8b13-3b2378bf6245",
@@ -17955,7 +18156,8 @@
         "selfEffect": "6549cb3c-5e4d-5dec-817f-4e3ec4e7ef9e"
       },
       "prerequisitePredicate": ["feat:dueling-parry"]
-    }
+    },
+    "supersedes": ["45e22431-5afe-53d0-b977-85b3aa9442bd"]
   },
   {
     "id": "5a9b2284-f42c-5f2c-9166-3cafad81bffa",
@@ -18170,7 +18372,8 @@
         ]
       },
       "prerequisitePredicate": ["feat:dueling-parry"]
-    }
+    },
+    "supersedes": ["8cd4e3bc-7ea3-5543-8a53-02a8eeb65bf9"]
   },
   {
     "id": "d12dfef6-6383-5a37-a8ad-8d6dd1d9ef0f",
@@ -18221,7 +18424,8 @@
           "by": 2
         }
       ]
-    }
+    },
+    "supersedes": ["2a6ce832-98d3-5cbd-b516-4607145f92b1"]
   },
   {
     "id": "3c9cad48-9bab-59f7-9543-368f1f40db7a",
@@ -18289,7 +18493,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d7dd3006-097e-53c4-9c4b-f8783baf7850"]
   },
   {
     "id": "d33f6fe9-325b-5a64-8652-bb85f0d3b43d",
@@ -18350,7 +18555,8 @@
           "gte": ["skill:crafting:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["d047c3b6-4a89-5f7e-ac42-c17bd840aa7e"]
   },
   {
     "id": "3bbe2e2c-36c2-5ed2-91ff-cd342aaa40a0",
@@ -18436,7 +18642,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["a8fa4a28-7105-5ed9-994b-976220226151", "708964f5-b827-5a31-a5d4-5c320ab17cb6"]
   },
   {
     "id": "8bf35b4f-d08d-5c1c-83f0-c687beaf9cec",
@@ -18533,7 +18740,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["ba79d77f-8ccf-58e0-8c57-83f2242634f4"]
   },
   {
     "id": "489af68e-be98-58f8-b362-684150ebeee5",
@@ -18578,7 +18786,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["4aa26edb-a911-5fba-b51b-277488900efb"]
   },
   {
     "id": "7c00fc9c-4e0a-5496-84d7-cbf724bd7dc4",
@@ -18702,7 +18911,8 @@
         "cost": "one"
       },
       "prerequisitePredicate": ["feat:versatile-font"]
-    }
+    },
+    "supersedes": ["2a4b58a0-9572-5381-bd58-958db51cd9dc"]
   },
   {
     "id": "c0c2f215-2c13-5ce1-879d-4688fdcd7312",
@@ -18770,7 +18980,8 @@
         ],
         "selfEffect": "64c18846-cb6b-5791-b328-e11ad96c3757"
       }
-    }
+    },
+    "supersedes": ["6bcf3414-8174-5156-b328-ac2f0ddba935"]
   },
   {
     "id": "599bd8eb-e882-5e12-9daf-12f196c074d7",
@@ -18924,7 +19135,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["d8693030-20c8-5fc9-9f45-3d4d3d2931cc"]
   },
   {
     "id": "39befb87-4ef0-59b1-9c5e-477b3a566e29",
@@ -18980,7 +19192,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:esoteric-polymath"]
-    }
+    },
+    "supersedes": ["eeec830d-e9da-5c7e-bbde-675c6238aff5"]
   },
   {
     "id": "8901abc0-3fca-5f00-8c00-fc84ca69d051",
@@ -19054,7 +19267,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ed806e83-13c3-516c-9e76-995de7826951"]
   },
   {
     "id": "8299c167-0d04-5338-bbd6-ce25886bb2f2",
@@ -19150,7 +19364,8 @@
         ]
       },
       "prerequisitePredicate": ["feat:well-versed"]
-    }
+    },
+    "supersedes": ["50f98a0a-da83-5bd6-b5d2-615745deddff"]
   },
   {
     "id": "ca049696-e440-5d1e-8ec3-d290ab5706ce",
@@ -19220,7 +19435,8 @@
           "event": "turn-start"
         }
       }
-    }
+    },
+    "supersedes": ["2283956b-e9c6-531e-8087-081f97a1aebe"]
   },
   {
     "id": "c5c912dc-989d-52b2-bf24-2ff474786db0",
@@ -19305,7 +19521,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["fd7f4eaa-4872-5782-8289-f8da1cd43eee"]
   },
   {
     "id": "f22be26c-3c83-5a3d-bd67-d38e393aac11",
@@ -19349,7 +19566,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["723179e4-5b19-5508-9e65-6d2b00cbdba0"]
   },
   {
     "id": "5badb82b-e499-5ae2-bc9d-f81736cf1ede",
@@ -19428,7 +19646,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["749f2400-1328-5854-942b-40d62cd13e2d"]
   },
   {
     "id": "87b4242c-9363-55da-a5f3-52b1913e9818",
@@ -19467,7 +19686,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["caf470bf-7d76-5fa6-a898-178edce887f3"]
   },
   {
     "id": "3798347a-ec02-56a1-8507-be97224589cb",
@@ -19535,7 +19755,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["43792066-b02b-55a4-8a88-b147a46711df"]
   },
   {
     "id": "613619da-423b-57cb-99e1-95ad2e9eb6ba",
@@ -19666,7 +19887,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["0e447bf2-3f9d-513e-a7bc-510ad1f6fe25", "654fd5bd-7efe-5eb6-9a6f-c0d6614277d1"]
   },
   {
     "id": "f15dfa7a-897a-5705-a78f-32aeef1de06b",
@@ -19761,7 +19983,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:emblazon-armament"]
-    }
+    },
+    "supersedes": ["2b1fba7c-24bc-5bc6-986f-b4b41ed8416d"]
   },
   {
     "id": "5da9a6ce-8829-53b5-a442-04f2a4efbb1b",
@@ -19853,7 +20076,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5112e801-b58b-52ea-b148-38d795f3111a"]
   },
   {
     "id": "0bc571d4-8e1d-5f0d-8bad-d7b17632470b",
@@ -19965,7 +20189,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:emblazon-armament"]
-    }
+    },
+    "supersedes": ["769735b9-a3eb-53d9-b7ac-532d7509a987"]
   },
   {
     "id": "ca95312a-084a-5efa-8c1e-28bc814fce9f",
@@ -20119,7 +20344,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["5aa7e29c-8f2e-5922-a18f-e4aa75574176"]
   },
   {
     "id": "7ad02bb6-a3e6-55ff-a87b-f06d22f77071",
@@ -20215,7 +20441,8 @@
         "cost": "one",
         "selfEffect": "d9c83217-fa69-5e63-9db2-de59a6ca6c88"
       }
-    }
+    },
+    "supersedes": ["21ea87cf-9fae-52cd-acef-87c0bc8b0221"]
   },
   {
     "id": "f71d7de3-e812-5b9b-a5b8-873248b692de",
@@ -20360,7 +20587,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b65af817-de99-5868-8678-805c42d0dbaa"]
   },
   {
     "id": "b4f8ed5f-d30c-5fd7-8742-8fbf719b14d1",
@@ -20429,7 +20657,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:assured-knowledge"]
-    }
+    },
+    "supersedes": ["940a311b-30df-5948-8324-38192f7ca5f3"]
   },
   {
     "id": "09ebf0d3-94b0-58d5-b04f-565d2bdcf243",
@@ -20486,7 +20715,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:polymath"]
-    }
+    },
+    "supersedes": ["dc3db070-daa4-5de1-b592-d5d534c90157"]
   },
   {
     "id": "5aca804d-f758-521e-9684-8c798e075d40",
@@ -20542,7 +20772,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:unholy"]
-    }
+    },
+    "supersedes": ["0dbb90a9-495c-5697-9ec2-1e353b8733fb"]
   },
   {
     "id": "3342b12c-fc47-555c-8b9b-bea93ff317b0",
@@ -20619,7 +20850,8 @@
         }
       ],
       "prerequisitePredicate": ["self:trait:holy"]
-    }
+    },
+    "supersedes": ["fa77e523-8b39-5e68-84d3-a089df5d132a"]
   },
   {
     "id": "74c985c9-db98-5404-9f93-2d107acb9292",
@@ -20680,7 +20912,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:maestro"]
-    }
+    },
+    "supersedes": ["063a1216-93c6-562c-8524-f882fd93a909"]
   },
   {
     "id": "5938568d-9903-5c84-8e41-9269b597a191",
@@ -20743,7 +20976,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:divine-wings"]
-    }
+    },
+    "supersedes": ["5d91dc8d-9e84-5ca0-b7b9-08206ef5a77e", "f18c2907-f920-5266-9b5d-b8bbf3800d22"]
   },
   {
     "id": "ecf56a2c-775a-584a-9d7c-9e0785a89843",
@@ -20861,7 +21095,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["80256460-099d-5ad5-a8a5-ecf774324f0b"]
   },
   {
     "id": "3b1816b0-a83d-512a-98d3-dbf735f7274d",
@@ -20921,7 +21156,8 @@
           "gte": ["perception:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["8ceb715f-d8cd-5e03-a5a7-57596b1d6d22"]
   },
   {
     "id": "e6283293-2c8f-5f74-8b61-f753cf4abb4f",
@@ -21008,7 +21244,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["41e50d42-0104-5743-9cd1-733d89c7eb8b"]
   },
   {
     "id": "ab6adadd-c9c7-5a67-8aea-bd1d7c8bfd5f",
@@ -21077,7 +21314,8 @@
           "gte": ["skill:stealth:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["cc942ab7-e4ca-57b9-a985-a44aa1414ff0"]
   },
   {
     "id": "445d2cc0-6a94-5bbf-9b55-03a5e8a5f937",
@@ -21137,7 +21375,8 @@
           "gte": ["skill:survival:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["7b517c9f-e2f3-552c-885b-f03733cefe8b"]
   },
   {
     "id": "6e1dc4b6-9385-5531-acb2-464dac7314f1",
@@ -21244,7 +21483,8 @@
         }
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707"
-    }
+    },
+    "supersedes": ["1687f270-809f-5bcd-af31-b89b3fcf7d9b"]
   },
   {
     "id": "144376f5-fd01-532a-b25f-e6aeffb91909",
@@ -21351,7 +21591,8 @@
         }
       ],
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40"
-    }
+    },
+    "supersedes": ["f8a89b02-8d69-5685-a6f6-fd93a9b1835b"]
   },
   {
     "id": "1f486017-faac-5d1a-b37b-2f4a0fa3e049",
@@ -21458,7 +21699,8 @@
         }
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353"
-    }
+    },
+    "supersedes": ["f0069d2d-aefa-5245-832d-459c5ddfccdd"]
   },
   {
     "id": "8276c7ef-517d-5569-aafe-42dd50f28151",
@@ -21523,7 +21765,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:ancestral-longevity"]
-    }
+    },
+    "supersedes": ["f313afa8-a891-57ab-a7bd-0b95bcf2c043"]
   },
   {
     "id": "a394be24-163c-5e92-bc3d-1324bc1d0e47",
@@ -21586,7 +21829,8 @@
         }
       ],
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f"
-    }
+    },
+    "supersedes": ["a0d45931-637c-575e-9a80-eaf96e47325e"]
   },
   {
     "id": "a1bc67c8-0d82-516c-99d6-b7121c1ea406",
@@ -21693,7 +21937,8 @@
         }
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74"
-    }
+    },
+    "supersedes": ["6ca3a6c4-8466-5799-a47a-4e61af9aeb95"]
   },
   {
     "id": "d757ff6d-a135-56eb-9c04-92b5c49f444a",
@@ -21898,7 +22143,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["98eac0e4-0189-5147-8196-7759a37aa4b7", "7f576c9f-9924-5d86-9f20-6bbbac7e61ee"]
   },
   {
     "id": "440515df-5603-5df6-a17f-7e8a733a20d0",
@@ -21979,7 +22225,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5a4ebd9a-4af8-51ec-afe2-f2268211fb8a"]
   },
   {
     "id": "9e6c22c1-4c93-5e81-a8f5-b6a40dda8bc0",
@@ -22051,7 +22298,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["82237e08-5ad2-5b9b-8724-65789457d157"]
   },
   {
     "id": "47b57311-2ad5-5267-82fc-ab67a61c9c99",
@@ -22115,7 +22363,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["fb61956f-1342-5cbc-89cf-66787640537d"]
   },
   {
     "id": "14f9d0b5-49ea-5225-a302-ddfde1a8a863",
@@ -22159,7 +22408,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["00ef9408-d7af-5efd-9c94-f26909d97ecd"]
   },
   {
     "id": "3543650f-c2ea-5a20-963c-4c78b12fd905",
@@ -22204,7 +22454,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["e55df52a-d142-5044-afd9-283c31239c05"]
   },
   {
     "id": "d8c8a1ba-3ed9-5a9c-b372-87c442637d12",
@@ -22281,7 +22532,8 @@
           "gte": ["skill:performance:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["42db6ebd-57df-5091-b25e-dc2ec9a2d1bd"]
   },
   {
     "id": "2c575be4-0f17-5dc5-97ad-b92c9c20801b",
@@ -22371,7 +22623,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["cbeae9c1-ddcb-5857-b313-253cbdf92ab4"]
   },
   {
     "id": "5775e4a5-c203-5057-a2ae-2f6140bac8f7",
@@ -22447,7 +22700,8 @@
           "gte": ["attribute:con:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["c063c780-69a5-54df-9f04-51e68f66a8d6"]
   },
   {
     "id": "fd66ba08-0979-5a82-9f65-ea505cb2ada8",
@@ -22542,7 +22796,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["7a058d44-06ef-549a-b268-3019125bfd0d"]
   },
   {
     "id": "3dacd583-9d35-5a87-bf0c-66243b247aba",
@@ -22740,7 +22995,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["2fb9edce-382c-52df-a1eb-957d72bafe19"]
   },
   {
     "id": "10bdca1d-1ad6-5396-8614-7c8d82ee9299",
@@ -22806,7 +23062,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5d3ec6a5-df44-543a-b4c1-1511f767b836"]
   },
   {
     "id": "fbec0473-c090-50cb-80b1-2779bfd86a78",
@@ -22858,7 +23115,8 @@
           "gte": ["attribute:dex:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["b60408f0-6593-5e0c-9738-ced1bac777a0"]
   },
   {
     "id": "310099da-afa9-5210-a969-6fbc45110a86",
@@ -22981,7 +23239,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["8e5cbb23-b4b6-53b6-b76c-02c651bb6e66"]
   },
   {
     "id": "1ddbc14d-d14f-5fff-bd76-e79b6f045fb7",
@@ -23037,7 +23296,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["944d2730-2aa8-5a84-8e1d-86d6adc19afe"]
   },
   {
     "id": "a44018ae-70b2-5da9-a210-1c80930db8c6",
@@ -23132,7 +23392,8 @@
           "predicate": ["feat:orc-ferocity"]
         }
       ]
-    }
+    },
+    "supersedes": ["b9b81fa8-ea6c-5e99-b64f-08d3372e227d"]
   },
   {
     "id": "9a8bdec4-a2fb-571c-81af-6205da765e8b",
@@ -23204,7 +23465,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["12295ad1-0725-58f2-9409-fa917252379f"]
   },
   {
     "id": "0de630af-b9bf-5234-bcf7-cb79da5f2b91",
@@ -23264,7 +23526,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["6a5e3c78-bf21-5d47-b380-e8359b7558d4"]
   },
   {
     "id": "774d0420-1468-5024-9df4-84cb040124cf",
@@ -23332,7 +23595,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["968d6f97-d97e-5b88-a323-aa1adcdb0957"]
   },
   {
     "id": "15182cea-ed3b-5ae6-9d34-2f1786d490e4",
@@ -23490,7 +23754,12 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": [
+      "a51b3ccb-87ff-559b-b23d-9e205c5926f8",
+      "64980fdc-f184-5669-995a-24b040442a2f",
+      "f936d48d-171d-5e46-92d3-f99b8bf00dcb"
+    ]
   },
   {
     "id": "88c5ce48-54ea-5d71-ae60-b34fee2532c1",
@@ -23612,7 +23881,8 @@
         }
       ],
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a"
-    }
+    },
+    "supersedes": ["54bb50d7-9008-57bc-b87e-bb89c4836b00"]
   },
   {
     "id": "bde7eb66-c21d-545b-9dda-8cd66401b2cb",
@@ -23669,7 +23939,8 @@
         }
       ],
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a"
-    }
+    },
+    "supersedes": ["ec824d1e-a67a-5fc4-b6aa-caa149c6341a"]
   },
   {
     "id": "17e781c3-48c4-5241-840f-ef8d0e8bae26",
@@ -23759,7 +24030,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["72ba959d-f347-5932-bca3-8cac7b5dd923"]
   },
   {
     "id": "374af2df-5c25-56bc-8db5-b41c4dda07ce",
@@ -23795,7 +24067,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["058103fd-f0c0-522c-bd4d-00b9952e4740"]
   },
   {
     "id": "5ad3008c-1737-5ffb-9df4-868ff7ef2926",
@@ -23838,7 +24111,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["729cb5c3-5672-5f43-a95c-4967ce4c4da1"]
   },
   {
     "id": "6887362d-8e52-547e-a251-a1b3f67bb321",
@@ -23969,7 +24243,8 @@
           "or": ["feat:aggressive-block", "feat:brutish-shove"]
         }
       ]
-    }
+    },
+    "supersedes": ["b1aeb13d-15a3-5ec0-8cf5-47460f6a3d67"]
   },
   {
     "id": "04166754-e1a5-50d3-a0f5-33673e56e3e5",
@@ -24227,7 +24502,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["e7d5ebca-917c-573d-8c49-a0a7352d723e"]
   },
   {
     "id": "6ca62c39-d5b8-523f-b278-fa9cb324578a",
@@ -24306,7 +24582,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["5221612c-b9a9-56d3-b17a-188451aa2714"]
   },
   {
     "id": "5e597080-193c-5a28-a1ed-901ee2ebba74",
@@ -24394,7 +24671,8 @@
           "gte": ["skill:survival:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["2fac102d-6956-5af6-af56-a36e964c80a4"]
   },
   {
     "id": "2f457d96-f168-53f0-b187-244efed3ed7c",
@@ -24488,7 +24766,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["13f81467-29de-5070-a935-39157422c1e5"]
   },
   {
     "id": "70aa8859-147e-5808-9f78-77cab8ce21cc",
@@ -24536,7 +24815,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:leaf-order"]
-    }
+    },
+    "supersedes": ["67da8b6d-900f-5356-adcc-d37d6fba9bb8"]
   },
   {
     "id": "4f577f73-d726-5df0-bfcd-9cc737f0d1c9",
@@ -24610,7 +24890,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["c2b30b55-0c5a-544a-949e-1181fb585914"]
   },
   {
     "id": "244f2b85-be3b-500c-ba76-24f1c469a6dd",
@@ -24695,7 +24976,8 @@
         "cost": "one"
       },
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["ef6cd3ca-58b6-500d-8d53-ed5b0c0ada25"]
   },
   {
     "id": "9aba6502-d401-506e-94dc-6bcba752e724",
@@ -24739,7 +25021,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3796911d-11b0-5a80-ad0f-f9d078361389"]
   },
   {
     "id": "1cc2c308-2d19-5cc8-9d2d-df9edb5b2943",
@@ -24893,7 +25176,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:vicious-swing"]
-    }
+    },
+    "supersedes": ["17a45708-642f-50c7-b9c5-3e90062b17fe"]
   },
   {
     "id": "c784b844-2302-5098-9e34-74e1da81d147",
@@ -24929,7 +25213,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1fce3448-e12b-589e-8e59-1e70e05ea38d"]
   },
   {
     "id": "900dae85-f382-5db7-9f6a-5cc95d01bb24",
@@ -25177,7 +25462,8 @@
     "data": {
       "category": "ancestry",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["245a3d69-e9bb-5955-95c3-ae97613bc7d1"]
   },
   {
     "id": "e1329bb1-1585-53ef-a5ee-4a8f43b24a7c",
@@ -25237,7 +25523,8 @@
           "gte": ["skill:diplomacy:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["254659c9-7936-5991-9d7c-6c6595a6c3d4"]
   },
   {
     "id": "41a58f51-51bf-52e5-9dee-2a54e24ebaa8",
@@ -25301,7 +25588,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["f9f3af06-e98b-5348-89b0-5a69023b2bc3"]
   },
   {
     "id": "54a58533-a773-5a27-a5f4-fa82ca75cb96",
@@ -25386,7 +25674,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["27547a38-3eb2-57ae-950f-683695e7b909", "19ba0d7d-7550-55c3-aba8-2e8e15f37a21"]
   },
   {
     "id": "82f05433-ce5b-5b13-a3d9-542403df3cd2",
@@ -25454,7 +25743,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d31f9fec-2a18-5247-9f97-606a733010c8"]
   },
   {
     "id": "cc8d3c4e-cf23-5758-b9cf-8ff3fc716f2a",
@@ -25521,7 +25811,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["da53232e-6170-5367-88d2-965746183b01"]
   },
   {
     "id": "c6dfaa2d-b76a-51bc-a41d-876e77acd4ca",
@@ -25640,7 +25931,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["c03fea86-3b43-51d8-b181-e5d5d53f21b3"]
   },
   {
     "id": "e1b6b01b-98a9-54ad-b1a6-ce980852f6f4",
@@ -25713,7 +26005,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["b894d731-6410-58a4-883d-0ce19204af6a", "06dc044c-ecfc-5ab6-867a-9119324699bb"]
   },
   {
     "id": "59b845a8-5de6-5a4d-bef9-2a6fb8a1739b",
@@ -25772,7 +26065,8 @@
         "cost": "one"
       },
       "prerequisitePredicate": ["feat:double-slice"]
-    }
+    },
+    "supersedes": ["447961fa-0fbc-58c4-af1d-47389f7499d4"]
   },
   {
     "id": "dea5fd92-1509-56a3-86b9-8b38243924da",
@@ -25881,7 +26175,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:distracting-shot"]
-    }
+    },
+    "supersedes": ["1f1a541f-0979-5d33-b8f5-b49127d45ef7"]
   },
   {
     "id": "36f52170-8de2-5ba9-9b4a-eedf146994ab",
@@ -25917,7 +26212,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1e846018-d12d-5a2e-a8c4-eb58584c26fa"]
   },
   {
     "id": "a3adbecd-4a79-5e1c-b123-657118bda6be",
@@ -25967,7 +26263,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["686f0449-086f-5012-bc27-98c15af8b7ca"]
   },
   {
     "id": "dd55a26b-c90d-5acb-8093-71fb59ab1b67",
@@ -26020,7 +26317,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["7eb0c45e-c814-50e3-a816-297438d5f630"]
   },
   {
     "id": "da16011c-dfcb-5204-bc52-0c1f48812de2",
@@ -26089,7 +26387,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["e6d72e36-2721-53ef-a8ea-6d064fcf0867"]
   },
   {
     "id": "8e689441-f2b0-591d-93f7-18070fbb7d67",
@@ -26149,7 +26448,8 @@
           "gte": ["skill:diplomacy:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["19428d1d-84ef-5c7e-adfe-4ab520fbc41c"]
   },
   {
     "id": "feca5e89-56a2-5f09-8127-359f96436d87",
@@ -26461,7 +26761,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e7054476-53e1-5553-9eb6-f26ae2c05150"]
   },
   {
     "id": "c4340c73-f92e-5bad-9608-b67a47a81163",
@@ -26550,7 +26851,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["c8868426-b513-5945-8e3c-44c9a911c922"]
   },
   {
     "id": "d75e8ff2-c29a-5906-92b2-e180d3758657",
@@ -26616,7 +26918,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:halfling-luck"]
-    }
+    },
+    "supersedes": ["10065296-1523-5aff-a527-3b37f5df7d4c"]
   },
   {
     "id": "0dc26fbb-5d3b-5320-99fa-c1eef887f99b",
@@ -26680,7 +26983,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:dueling-riposte"]
-    }
+    },
+    "supersedes": ["e6d1df61-146f-53e3-ba91-65ea1affe8ce"]
   },
   {
     "id": "5bd83a07-f91c-524f-a0eb-d452b719cef3",
@@ -26749,7 +27053,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["40820b6a-264b-5daa-886c-3eee8ec7bda1"]
   },
   {
     "id": "94952070-a59a-5138-bc57-13f218c95b5a",
@@ -26962,7 +27267,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["8fc37c36-bf66-5fd4-b702-551752f6976e"]
   },
   {
     "id": "75440f80-c5ca-56fb-8c00-9edfa27e868c",
@@ -27003,7 +27309,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["7e15b914-3f97-543a-9458-68c1ad01702c"]
   },
   {
     "id": "a6f8fccd-cff5-51e5-8c52-5e2bf5215135",
@@ -27071,7 +27378,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["748ef3f5-86d0-5dec-9739-e3912a37a17a"]
   },
   {
     "id": "df61a4b0-d706-5981-977b-68e4471ae112",
@@ -27156,7 +27464,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["fbf4729d-2759-5ae9-94d7-90e010d82a56"]
   },
   {
     "id": "4b01bf73-988a-5433-b4b3-eb7c8d9e69cf",
@@ -27240,7 +27549,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["067c6b3d-fb77-51d6-b6c3-2e27c3c631c4", "bcfb5357-50b7-56e6-af90-f8e2f93e3750"]
   },
   {
     "id": "0cb0ee61-a9ae-5aa0-b914-3747e0c4a44d",
@@ -27291,7 +27601,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["f5340973-b696-5e58-8481-ed1f1e917a2f"]
   },
   {
     "id": "26057474-3777-5fa0-a44e-69a7b9447ca9",
@@ -27334,7 +27645,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["8e677dec-c314-529c-a57d-ecfc2f5cb258"]
   },
   {
     "id": "b9c8e3e5-2253-5d94-9596-ff6c7ade0412",
@@ -27389,7 +27701,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["4c061e9d-8154-5d8a-88af-9e9218ee1386"]
   },
   {
     "id": "711b1ea2-ec68-5e29-8799-cf37f54cea1a",
@@ -27530,7 +27843,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["c64d7b31-4af2-51df-ab1d-b8a969660019"]
   },
   {
     "id": "d8a2f595-56aa-546a-8d45-e5fcf577b978",
@@ -27584,7 +27898,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["9354e31d-9878-556c-a4c7-7a35dcf9be0b"]
   },
   {
     "id": "74a24ab6-3e0b-546f-a851-0938a3fc6db8",
@@ -27671,7 +27986,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["57352e09-adf7-5e23-89e7-71507952d286"]
   },
   {
     "id": "9c39a358-fca5-5505-bdf6-6c50adfed4fc",
@@ -27744,7 +28060,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["52760932-0742-5b8a-87db-439d23395826"]
   },
   {
     "id": "c152f54d-654f-50ab-9f96-bbff4226dcf6",
@@ -27799,7 +28116,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["8bccace8-72ab-5669-9621-50385f8a6c3b"]
   },
   {
     "id": "886e4267-d240-57d0-9006-a0189f761098",
@@ -27878,7 +28196,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["0c23460b-2d9b-518f-9452-1de8cd862fba"]
   },
   {
     "id": "7e42ccc3-1342-59f0-b827-0279e78a7260",
@@ -27930,7 +28249,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["2b61832d-a245-544e-a510-d4e71a36a9a2"]
   },
   {
     "id": "961cef95-eb50-56b5-b4c6-303261258051",
@@ -27985,7 +28305,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["6b425e3a-bf1b-5a5a-94ae-ab742c934709"]
   },
   {
     "id": "a9bb0f46-f90d-50b6-b8ec-59aaeb0d2ccf",
@@ -28053,7 +28374,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["653d8230-7348-5bff-9da3-90999302bfa0"]
   },
   {
     "id": "e568613d-b0d8-5d40-afd9-ba7c1f239196",
@@ -28171,7 +28493,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["8a922078-35e8-5f37-802e-a332c74687bf"]
   },
   {
     "id": "2fec4815-ba36-589e-a825-165541b23c52",
@@ -28207,7 +28530,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["44b3ef3e-9802-5e44-bf71-41bca648fa7f", "cad1a1b9-3eca-5bca-a5b3-08ba877ed19e"]
   },
   {
     "id": "052fbe8c-5336-5dc4-8fa0-51b97bbb1840",
@@ -28251,7 +28575,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["273c910d-4a81-5805-8012-d7f6e7f7d2ce"]
   },
   {
     "id": "daded164-adfe-5970-a1b7-2ab9355a2f92",
@@ -28448,7 +28773,8 @@
           "gte": ["skill:stealth:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["991b3d95-e37f-5c1b-b5c0-f65282cf15e7"]
   },
   {
     "id": "fd4838bd-8c55-5ea8-afba-71b16d5e5372",
@@ -28484,7 +28810,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["00120dc6-80d6-5d31-847a-d854b3e0fd3f"]
   },
   {
     "id": "44983a23-2a0b-50b9-981a-a8af5b2d5c16",
@@ -28558,7 +28885,8 @@
           "gte": ["skill:diplomacy:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["2027d8f6-20e3-5865-9c55-6b9a60af9c0e"]
   },
   {
     "id": "eca6c17c-1444-5b57-ac5c-244f4e7abc3d",
@@ -28773,7 +29101,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["6af6e8f2-2d6e-5a98-bc57-2b8cbe73e867"]
   },
   {
     "id": "d5b9c523-0444-5a7b-96c5-6046b5a82d99",
@@ -28849,7 +29178,8 @@
           "per": "week"
         }
       }
-    }
+    },
+    "supersedes": ["5743565e-4f87-5512-83cc-8b36d5034077"]
   },
   {
     "id": "8d01375d-8644-5e89-bc44-84d30b21c900",
@@ -28966,7 +29296,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["48ad88f4-c9c3-5fef-a55b-343e67eeff5c"]
   },
   {
     "id": "5b1b08db-43b9-5fa8-ac69-062a034686bc",
@@ -29027,7 +29358,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["2a9d51e1-e1b8-579d-afe6-3c2b01748b02"]
   },
   {
     "id": "d23390b8-88f2-51d3-b88a-de9e244f559e",
@@ -29130,7 +29462,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d59908a6-92c5-5508-adbe-13c97a4f38de"]
   },
   {
     "id": "c261a5fe-d167-5442-b4a4-f504653d90e7",
@@ -29285,7 +29618,8 @@
           "predicate": ["feat:specialty-crafting"]
         }
       ]
-    }
+    },
+    "supersedes": ["d22bbd5d-d6b7-52e4-9045-f01fef209b3b"]
   },
   {
     "id": "b3007a8e-63a5-57e6-b84c-0536d2eb2324",
@@ -29383,7 +29717,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["1837f3d9-da6e-53c9-ab6d-ef8bf539bdf6"]
   },
   {
     "id": "5fa1bc9c-9e0a-5759-bc74-6de466418474",
@@ -29439,7 +29774,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:predictive-purchase-rogue"]
-    }
+    },
+    "supersedes": ["0d69a428-f53f-5401-b51c-48b8350f5c98"]
   },
   {
     "id": "abad53e0-e34f-5e1d-917a-3d537f4e77cd",
@@ -29506,7 +29842,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["005b3791-7a02-5ddf-97b4-733afc988b93"]
   },
   {
     "id": "d5ce6425-4926-5bba-9a9a-a336c1b6bd26",
@@ -29618,7 +29955,8 @@
           "predicate": ["feat:esoteric-polymath"]
         }
       ]
-    }
+    },
+    "supersedes": ["99dbdfe6-7eff-51e1-ad55-a3da2c5649c8"]
   },
   {
     "id": "2a2d5955-ab1e-5e14-b60e-fe8fc5835729",
@@ -29682,7 +30020,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:sly-striker"]
-    }
+    },
+    "supersedes": ["abcf31ec-7bd4-5ae0-9801-d9b1f437eb8b"]
   },
   {
     "id": "e2838356-4e33-5eab-8e08-0ff2b441187c",
@@ -29778,7 +30117,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3ed0357c-f371-507a-935e-3dbca49bf161"]
   },
   {
     "id": "73f460e2-feec-5d78-983c-ecf0c7a4b1e8",
@@ -29838,7 +30178,8 @@
           "gte": ["skill:performance:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["8f2c4882-70f8-5ac4-9ae5-077b4f1e10ea"]
   },
   {
     "id": "6a268260-250d-5ec3-bfa8-d2032944e44c",
@@ -29902,7 +30243,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:dueling-riposte"]
-    }
+    },
+    "supersedes": ["fed30f97-008e-58f0-8ea1-4dc5217675bb"]
   },
   {
     "id": "5bcc37e4-2771-5c60-bee8-2871df541de0",
@@ -29971,7 +30313,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:poison-weapon"]
-    }
+    },
+    "supersedes": ["e8288da6-a530-52de-8d79-890a1e9bc146"]
   },
   {
     "id": "31276e23-8aa8-5f0a-a13b-79d9d08c033b",
@@ -30053,7 +30396,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:swift-banishment"]
-    }
+    },
+    "supersedes": ["15f4a5a2-5900-5815-b650-e82e735b4cf9"]
   },
   {
     "id": "670ba10b-5e84-5cc9-aca3-85ebabe7ef51",
@@ -30117,7 +30461,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:twin-riposte"]
-    }
+    },
+    "supersedes": ["db1bf390-3503-5c5d-8f5f-59f356cb2108"]
   },
   {
     "id": "7637e9df-a38d-5725-838d-883d4b46e7ec",
@@ -30189,7 +30534,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:twin-riposte"]
-    }
+    },
+    "supersedes": ["bcf7d4de-27b6-51f1-b14b-7be3967db1a3"]
   },
   {
     "id": "ecf0a782-32e6-5e9b-af0e-ea9db96f9aab",
@@ -30369,7 +30715,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["65fd2315-25da-5bab-8fd6-059862e276de"]
   },
   {
     "id": "c722c775-edd1-5581-99ef-74f89c632da7",
@@ -30421,7 +30768,8 @@
           "or": ["feat:mature-animal-companion-druid", "feat:mature-animal-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["e13b2cc4-e9ab-583e-846d-05b9f371556c"]
   },
   {
     "id": "3dbfb1b6-1ca3-57be-94ec-5a0983878294",
@@ -30473,7 +30821,8 @@
           "or": ["feat:mature-animal-companion-druid", "feat:mature-animal-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["46a8c731-7ac7-57e8-9230-c8f6a02e5bba"]
   },
   {
     "id": "f41c3814-4b8b-543a-ad49-3ad06618ef00",
@@ -30566,7 +30915,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:enhanced-familiar"]
-    }
+    },
+    "supersedes": ["b630a7ec-9acf-5d38-93f1-cc6820da514a"]
   },
   {
     "id": "770f20fa-61db-5e51-aff1-7fb86fd45c48",
@@ -30614,7 +30964,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:orc-ferocity"]
-    }
+    },
+    "supersedes": ["39106231-0c36-5f27-95db-3c3afc364484"]
   },
   {
     "id": "c699f720-e3b9-51ef-b831-3a928981537d",
@@ -30725,7 +31076,8 @@
         }
       },
       "prerequisitePredicate": ["feat:clever-improviser"]
-    }
+    },
+    "supersedes": ["42af6d1a-632d-5d41-ad5e-89e67d543f1e"]
   },
   {
     "id": "28fac8d1-6254-5ab0-94a5-8ccf8b4ecd8b",
@@ -30768,7 +31120,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["dbb0c1ad-ecaa-5c6e-b79f-8ea655b51ab4"]
   },
   {
     "id": "7eddbcaf-01b8-5cd2-9b13-faa5823b80bd",
@@ -30820,7 +31173,8 @@
           "gte": ["attribute:cha:mod", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["d804a751-d4b5-56e6-a12f-81d31ab41e90"]
   },
   {
     "id": "6ec234f8-8ae7-50ec-abb2-b7f0942310a1",
@@ -30879,7 +31233,8 @@
         "cost": "one"
       },
       "prerequisitePredicate": ["feat:incredible-aim"]
-    }
+    },
+    "supersedes": ["ee6e4dab-e317-56ee-a390-2cc5fd5c78e3"]
   },
   {
     "id": "7e6f73a3-1b2c-5f33-8e80-43ba3086e456",
@@ -30915,7 +31270,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5c37fd6b-fd5e-582f-95ef-99f8488efb7f"]
   },
   {
     "id": "20f8545a-18c5-5e72-b29b-e54bcf3cbd7e",
@@ -31115,7 +31471,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["11b5fcf8-aed1-551b-aaa5-831047e7406f"]
   },
   {
     "id": "018a60f9-9366-5880-94d5-6258efac256c",
@@ -31151,7 +31508,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["af6a8811-7108-5cde-8d80-0bad2411bbe3"]
   },
   {
     "id": "1fc0e3cd-e2bf-53c5-8c9c-68f09849ffe3",
@@ -31195,7 +31553,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["ebbb8c7e-d136-5706-931f-ff0560952a40"]
   },
   {
     "id": "f4b19276-30d7-5a75-bb2b-3b1223e469dc",
@@ -31291,7 +31650,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["7ffed1a4-b22d-5bb8-949a-f5c59ddb1f86"]
   },
   {
     "id": "731db65e-ac0b-56e2-aece-4bc8e0badc5f",
@@ -31540,7 +31900,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["b40bc35d-f2fa-5a31-a596-737fd5dc7353"]
   },
   {
     "id": "45097be1-bb20-560d-90b8-ed3e7d743436",
@@ -31658,7 +32019,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["a959e2fd-416e-5aa0-8521-3461f40a912e"]
   },
   {
     "id": "8e7c2a33-7e1a-55b7-98f6-ab0cd14091ba",
@@ -31715,7 +32077,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["8a9b9cbf-955f-5dfc-9460-56b293d7bc2c"]
   },
   {
     "id": "41083bf2-459a-5fed-890a-4f0461b2cf27",
@@ -31776,7 +32139,8 @@
           "gte": ["skill:crafting:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["da800988-e7d2-549d-9c17-30b26d4adaf4"]
   },
   {
     "id": "c18c6931-d205-5f7a-803c-c0728d6dac99",
@@ -31887,7 +32251,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:wind-caller"]
-    }
+    },
+    "supersedes": ["83cae73b-1b13-5cc3-b029-d3f6c2dd3416"]
   },
   {
     "id": "1c1e647c-f1eb-5276-9535-a9e88df31db7",
@@ -31928,7 +32293,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["69b9c310-5c7d-56a7-840c-682d4e10ee6a"]
   },
   {
     "id": "cfe43828-d57a-5d6f-af35-ec2c551546a9",
@@ -32017,7 +32383,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["f3fc5075-8505-55b6-87e8-731245302616"]
   },
   {
     "id": "38dfbac2-ff2e-5bc3-970a-dfc31188997f",
@@ -32062,7 +32429,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["3581c880-267d-54f9-9be7-969dfb8bf358"]
   },
   {
     "id": "3925761d-fc24-5965-b5d7-99db4f725b89",
@@ -32114,7 +32482,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["918713f0-88c9-5ff8-a8c5-7c24db90590f"]
   },
   {
     "id": "d58345fb-e608-574c-9b1b-cfa44771e647",
@@ -32169,7 +32538,8 @@
           "gte": ["skill:acrobatics:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["0e5deb29-dd95-5841-865e-2408756950f1"]
   },
   {
     "id": "7f995ef5-7bfb-5fcf-842f-7c467c5784f0",
@@ -32217,7 +32587,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["22308ae1-4abd-579b-aa95-985ff81b2824"]
   },
   {
     "id": "b0b4d4c4-68a1-5ec4-9350-38639e5c9fa9",
@@ -32327,7 +32698,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:sanctify-armament"]
-    }
+    },
+    "supersedes": ["71b3dbce-182e-583f-8f80-9c113426b98a"]
   },
   {
     "id": "35983402-afe7-5650-a062-3ec4d85fc9bd",
@@ -32387,7 +32759,8 @@
           "gte": ["skill:intimidation:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["4142ed6b-777b-545d-a3c4-38a761f25683"]
   },
   {
     "id": "8cd7eb0a-ea35-517f-bde0-417306e959e5",
@@ -32459,7 +32832,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["461c821a-17c2-5179-8b20-5697fce11391"]
   },
   {
     "id": "e5a9594a-e882-58ca-b61f-8bc3ec575196",
@@ -32503,7 +32877,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["0d2b2050-4f69-50b8-85a1-d77ae0603bfc"]
   },
   {
     "id": "b282c75e-39fe-5326-a300-b6134560095c",
@@ -32581,7 +32956,8 @@
           "gte": ["skill:society:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["b406cb78-7d3f-50d3-96e5-bc6047ab5fac"]
   },
   {
     "id": "057b895b-db61-560d-bd82-8c3534e0de94",
@@ -32648,7 +33024,8 @@
           "predicate": ["feat:multilingual"]
         }
       ]
-    }
+    },
+    "supersedes": ["d40f986c-e19d-51c2-9be1-699e33bb6886"]
   },
   {
     "id": "d113c3cb-68cd-5514-8a7a-bc14b7be6021",
@@ -32746,7 +33123,8 @@
           "effect": "remove"
         }
       ]
-    }
+    },
+    "supersedes": ["3739a710-9fd7-5574-a2d6-717b8addf059"]
   },
   {
     "id": "8fdd22ff-2976-5e76-9206-fe724935fef9",
@@ -32837,7 +33215,8 @@
           "predicate": ["feat:master-monster-hunter"]
         }
       ]
-    }
+    },
+    "supersedes": ["9a7679f9-67fa-5664-b75a-f5df27591773"]
   },
   {
     "id": "4b1fad27-6d3d-5b3e-b650-0035edafeed4",
@@ -32908,7 +33287,8 @@
           "gte": ["skill:diplomacy:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["c27775ef-d738-56b6-914d-d9496bc38c99"]
   },
   {
     "id": "f2b2899c-9a3d-5cbd-b75f-84cfe1613b14",
@@ -32983,7 +33363,8 @@
           "predicate": ["feat:virtuosic-performer"]
         }
       ]
-    }
+    },
+    "supersedes": ["1b4f016a-5a60-5c36-b243-984929bd6522"]
   },
   {
     "id": "02b21400-56eb-5c64-9130-34faae81d13d",
@@ -33046,7 +33427,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["10ede9a6-7f80-5055-b82c-6446e1ef8243"]
   },
   {
     "id": "b7e851b8-2853-52bd-b52d-1e823eae821a",
@@ -33116,7 +33498,8 @@
           "predicate": ["feat:far-shot"]
         }
       ]
-    }
+    },
+    "supersedes": ["64e3191f-88c0-5de0-ab90-c2286450b121"]
   },
   {
     "id": "821378a8-95b3-53e1-a363-a8c92afc62c8",
@@ -33216,7 +33599,8 @@
           "predicate": ["feat:swift-sneak"]
         }
       ]
-    }
+    },
+    "supersedes": ["ceb837ec-ca2a-55fc-be53-e87f10ca0a7a"]
   },
   {
     "id": "806f0490-02f1-5778-b98c-2114674f909e",
@@ -33268,7 +33652,8 @@
           "gte": ["skill:survival:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["6c1e7db1-d4de-5cff-9612-d5232b7f8f91"]
   },
   {
     "id": "95c51900-868a-5d11-a677-5af276567ff3",
@@ -33351,7 +33736,8 @@
           "predicate": ["feat:pickpocket"]
         }
       ]
-    }
+    },
+    "supersedes": ["bce780d6-51d5-57f9-8734-292c99b3fac2"]
   },
   {
     "id": "01050454-6c64-5943-a636-4934e12b479d",
@@ -33419,7 +33805,8 @@
           "gte": ["skill:deception:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["1cdd1956-d58b-5f92-a1b9-d90c2e1cc662"]
   },
   {
     "id": "5c409002-1396-5a85-9e82-44b526e643ab",
@@ -33467,7 +33854,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:leaf-order"]
-    }
+    },
+    "supersedes": ["d11dace7-61a5-53b0-9d31-cb047e0100f8"]
   },
   {
     "id": "d9fbfd37-e029-5a2f-be34-7b38458ab6d7",
@@ -33592,7 +33980,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:leaf-order"]
-    }
+    },
+    "supersedes": ["bae91d43-36e2-53a2-8d2c-9c9270eb1c60"]
   },
   {
     "id": "cbde3fd8-8c17-5a4b-a63c-63d77e1fd2d5",
@@ -33902,7 +34291,8 @@
           "per": "minute"
         }
       }
-    }
+    },
+    "supersedes": ["87f1a6ef-6608-5cb0-8b90-69e46e21c1da"]
   },
   {
     "id": "9f1831c4-3f8f-5ed2-8a7d-11dc22cce082",
@@ -33962,7 +34352,8 @@
           "gte": ["skill:deception:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["060e9f34-c513-5a24-a0f8-61defdea0f1f"]
   },
   {
     "id": "c258c415-640e-5b9d-aecd-c1f0f1fbab6c",
@@ -34038,7 +34429,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["183bb640-a1c8-5c9c-a13e-dfbe7cdbfdec"]
   },
   {
     "id": "936f9c98-0462-50fb-bd13-6ac66bb6d96c",
@@ -34074,7 +34466,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["169249fa-f454-587e-94f9-e41f5794afb5"]
   },
   {
     "id": "6205a47d-f8ef-50fc-aa12-ffe5c9df5a68",
@@ -34264,7 +34657,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["3752bd67-22b6-54a0-8c1a-ba169ecec601"]
   },
   {
     "id": "bfbf8271-b4cb-5690-be36-af85b4d81df6",
@@ -34374,7 +34768,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:goblin-song"]
-    }
+    },
+    "supersedes": ["a76fe529-518d-5ca8-b00a-42c1947028fe"]
   },
   {
     "id": "fd59721b-54df-5843-a700-db9a6a97e4c7",
@@ -34515,7 +34910,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["b068658b-9e01-5f3a-94b4-048345442656"]
   },
   {
     "id": "6ca10483-89e2-5b29-84be-27dac271ede1",
@@ -34621,7 +35017,8 @@
         ],
         "selfEffect": "ab13b639-7a49-5c51-9f4c-5bb91f88c470"
       }
-    }
+    },
+    "supersedes": ["306c9280-fade-5778-975a-a7030ec541f1"]
   },
   {
     "id": "3ce966c5-887e-5398-8783-dfde7fc2a581",
@@ -34677,7 +35074,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:healing-hands"]
-    }
+    },
+    "supersedes": ["ef8de670-df5b-5582-a0ae-e36c3e169ab1"]
   },
   {
     "id": "72e13052-a92e-5597-949e-a01398fffddb",
@@ -34721,7 +35119,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["84527db3-8652-57fd-89f8-6eeb771cba0b"]
   },
   {
     "id": "e67e3573-da5e-56c8-9bdf-ec3e8f4a0a71",
@@ -34859,7 +35258,8 @@
           "gte": ["skill:crafting:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["da488b20-e894-5b04-8bb3-a52267b6f91f"]
   },
   {
     "id": "636b2a28-e379-5443-a453-2f019328b01a",
@@ -34968,7 +35368,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e12017cb-0932-577a-9611-661cf15403a2"]
   },
   {
     "id": "19a2f43b-0c93-53d0-9349-722e69468d36",
@@ -35022,7 +35423,8 @@
     "data": {
       "category": "class",
       "maxTakable": 3
-    }
+    },
+    "supersedes": ["e7fe1f58-8475-57ec-9f20-c930f1787773"]
   },
   {
     "id": "eba46e89-bef1-5369-b61d-8a7d951f5dbf",
@@ -35069,7 +35471,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["cf49cf32-cff2-5589-b257-194a97d1f7fd"]
   },
   {
     "id": "e2b9d4bc-63a5-51ad-8c68-d947d825d69d",
@@ -35140,7 +35543,8 @@
           "text": "masterful hunter"
         }
       ]
-    }
+    },
+    "supersedes": ["d2f5d54d-6487-544f-b52b-042f47256eaf"]
   },
   {
     "id": "1bfc469f-72a7-5b25-8e2b-905c74a939fd",
@@ -35236,7 +35640,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["de09308f-896f-5995-a6c0-c4334e2b1550"]
   },
   {
     "id": "9302566e-2e8b-5a2f-8777-b5e82215b042",
@@ -35317,7 +35722,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:warrior"]
-    }
+    },
+    "supersedes": ["8df1afb8-fbd8-507c-8efc-6f1a6826b10e"]
   },
   {
     "id": "50715397-23ad-5914-a69f-3ee9cac3fca2",
@@ -35422,7 +35828,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["406ce20b-18dc-5ede-aad9-da2ba1f625be"]
   },
   {
     "id": "aae7f602-5036-590b-8374-f13ca9c3f9b1",
@@ -35518,7 +35925,8 @@
         }
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707"
-    }
+    },
+    "supersedes": ["60e14c5d-d566-59df-b1a2-204c5097e5d9"]
   },
   {
     "id": "9a0e2d8e-af4f-5b15-8cc5-f6b60b41e75a",
@@ -35614,7 +36022,8 @@
         }
       ],
       "archetype": "6ce27fae-331e-541f-8fc0-4b6c10f17a40"
-    }
+    },
+    "supersedes": ["ddc84902-ec4f-5f73-8bfc-f42f397aa174"]
   },
   {
     "id": "f2a8ff77-57ea-57d1-836f-69506f9ca667",
@@ -35710,7 +36119,8 @@
         }
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353"
-    }
+    },
+    "supersedes": ["7c3eca6e-0d9a-5ccc-b477-eac3a0c81b47"]
   },
   {
     "id": "0b408379-b38c-5602-8ec8-2397c2be3278",
@@ -35828,7 +36238,8 @@
           "predicate": ["feat:monster-hunter"]
         }
       ]
-    }
+    },
+    "supersedes": ["3d42a5ce-56c3-5e4a-9207-aa29364271ac"]
   },
   {
     "id": "bc114f5b-7a31-5756-8747-7f4b4fac0c9b",
@@ -36055,7 +36466,8 @@
         }
       ],
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f"
-    }
+    },
+    "supersedes": ["138c5470-cbb3-5e8b-bc70-d113429f20c2"]
   },
   {
     "id": "13332770-5d17-52bc-8632-30a382779fcb",
@@ -36151,7 +36563,8 @@
         }
       ],
       "archetype": "d0214297-fa79-5c10-9c13-6b52aa145d74"
-    }
+    },
+    "supersedes": ["4e16f47f-805a-52e7-a941-2e1d34ab62b5"]
   },
   {
     "id": "adb3b9c3-5f82-580b-90bf-a0c7acc0f621",
@@ -36245,7 +36658,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["55713a9a-3337-5330-964d-dcdff6d44087"]
   },
   {
     "id": "9fa0baf6-3f3b-5d3e-9e88-3b0c1e21f219",
@@ -36426,7 +36840,8 @@
           "or": ["feat:animal-companion", "feat:animal-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["be6be829-9985-5694-b634-afa6250d45f7"]
   },
   {
     "id": "88b467ef-b0e9-5fd6-87c1-ec296f7a4be5",
@@ -36487,7 +36902,8 @@
           "or": ["feat:animal-companion", "feat:animal-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["b116b0bb-b481-56cd-9f9e-2221f143531e"]
   },
   {
     "id": "049641c9-9851-5774-a664-381b2a2deac6",
@@ -36601,7 +37017,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["42b31656-57c0-53ad-948d-2ffbffa48c19"]
   },
   {
     "id": "de53c681-7781-5a58-815f-26928dc5704a",
@@ -36716,7 +37133,8 @@
           "text": "Debilitating Strike"
         }
       ]
-    }
+    },
+    "supersedes": ["20e2a358-0c91-5e94-872f-48f2bee8edd0"]
   },
   {
     "id": "2aebebf2-ff76-5edc-a08d-8a7e8b6cc564",
@@ -36752,7 +37170,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["50567151-14fe-5371-8bd0-e31626dce1c4"]
   },
   {
     "id": "7a588dec-92f4-5f1a-bb6c-b6fad3a1f6a2",
@@ -36844,7 +37263,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["aebdbeb0-3b6b-5816-ae91-231522a95c34"]
   },
   {
     "id": "54eca0f7-f2cf-5fbc-bef9-bbaa79beaeb1",
@@ -36896,7 +37316,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["91a844ad-caf3-52d9-ab03-3e65b14f7528"]
   },
   {
     "id": "b35237fb-7c37-50fa-bd34-5bdf3afd0c14",
@@ -36961,7 +37382,8 @@
         "cost": "one",
         "selfEffect": "6974fedb-6c92-5a68-9d31-d4b1aced71bd"
       }
-    }
+    },
+    "supersedes": ["9d2b72bd-886d-5632-a115-18ca1082bbed"]
   },
   {
     "id": "da064c0a-e705-5960-9deb-aa5c535ca7fe",
@@ -36997,7 +37419,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["4bb26674-3983-57e3-8043-f4dccfb9d19b"]
   },
   {
     "id": "66a6c8f4-3648-5b73-9278-0f58bcc94baa",
@@ -37119,7 +37542,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["a4ef7d0f-8f32-56c3-a3da-5cc0e7ba5477"]
   },
   {
     "id": "225d9522-ebbe-5e12-b22b-468fec464a2f",
@@ -37202,7 +37626,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:monster-hunter"]
-    }
+    },
+    "supersedes": ["9f48a0fa-be86-5fb9-b79f-57ad27cfdc36"]
   },
   {
     "id": "5f7d2bc4-e351-5f5f-80c3-4242eeb9b1a9",
@@ -37283,7 +37708,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["320c3fc9-6627-519f-b5a6-85766d90d01c"]
   },
   {
     "id": "0f3c9b06-338d-538c-843e-056778877cb3",
@@ -37336,7 +37762,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["04af9784-3022-5fb9-8328-0560a2c84c76"]
   },
   {
     "id": "2ff4780b-c445-563c-ae27-faf21c4ad753",
@@ -37425,7 +37852,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["3ad71ae6-a847-5a63-a5cc-4cdfe41e98bc"]
   },
   {
     "id": "3c290c78-4a83-549b-9a5c-c1efdad90e24",
@@ -37494,7 +37922,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["aaa8d294-135d-511b-8302-2ff8c60a582d"]
   },
   {
     "id": "1c20c255-b7c4-5676-8cfe-ce02fdc877ed",
@@ -37541,7 +37970,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["bd913747-5f8e-5c9f-9982-ef0cb1f81bb1"]
   },
   {
     "id": "fa3f43c4-918d-5da3-8d6c-ac83039e3a44",
@@ -37620,7 +38050,8 @@
     "data": {
       "category": "class",
       "maxTakable": 3
-    }
+    },
+    "supersedes": ["52aaabbb-2f6d-55b5-ad30-94adc309cb98"]
   },
   {
     "id": "2cf519d9-3331-5d83-80da-9041ede7e26f",
@@ -37716,7 +38147,8 @@
           "gte": ["skill:society:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["184859e8-89da-55b3-a682-1f0186c20f3b"]
   },
   {
     "id": "20174c34-8798-5dbd-8999-392bb65b93d8",
@@ -37813,7 +38245,8 @@
         "selfEffect": "0a2612d9-a0d0-5934-83f1-6ebc47da7191"
       },
       "prerequisitePredicate": ["feat:double-shot"]
-    }
+    },
+    "supersedes": ["abddd8ed-9262-53c4-8c70-ec220aeae105"]
   },
   {
     "id": "8bd065cf-fe22-5746-9b0e-496b70d318d1",
@@ -37874,7 +38307,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["5ded7676-59d2-50d1-9f6e-35231ed277ff"]
   },
   {
     "id": "1fcdeb03-202b-5341-b1e4-8e2b8a986a3e",
@@ -37918,7 +38352,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1baa005e-0375-5351-8cec-c182ea92269d"]
   },
   {
     "id": "1bc874ce-8b2c-56df-a604-9c32fcd14b7d",
@@ -38052,7 +38487,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["3deddf93-a81e-5f8e-bc9e-68320b87f074"]
   },
   {
     "id": "05849f6f-0bc5-584c-aa37-2e4f70dd48fb",
@@ -38105,7 +38541,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["cdefe93b-f38a-581c-b2c2-a52e4259ac55"]
   },
   {
     "id": "856964c2-d154-5fe7-afe4-6e4bac163989",
@@ -38190,7 +38627,8 @@
           "gte": ["skill:nature:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["6459c616-a905-5b83-8553-8d4ad07b7c25"]
   },
   {
     "id": "4c18a2b3-f870-5e8f-91b7-1f8fd99d2afb",
@@ -38417,7 +38855,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d914a731-ac15-54ed-8a53-7bf8c5917fe5"]
   },
   {
     "id": "6a0821e4-4718-5dd1-90c7-0ea7eccd4bbb",
@@ -38469,7 +38908,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["acf3a6fa-3a92-5eef-8011-986e89c48950", "60c6752c-d8c3-5b01-8a57-945d71273202"]
   },
   {
     "id": "0d4a1323-38fe-5553-97cc-08977e1cc71e",
@@ -38557,7 +38997,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["5e1d8970-135c-561f-ad56-008067b2a8ac", "815fa425-8084-5825-962b-ab05d3210eff"]
   },
   {
     "id": "2d5b735d-3e08-5a28-b770-f8582dd11328",
@@ -38677,7 +39118,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["0232c111-ee0d-539d-b421-37a5d4dc05cd", "cc99bcf2-125b-5c5a-9866-9e70b1a0aa8a"]
   },
   {
     "id": "3c48c4ab-fc72-5765-8806-6d94ba9de9eb",
@@ -38753,7 +39195,8 @@
           "gte": ["skill:acrobatics:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["7db7a3e0-28c8-5bb5-8d0b-4b6a50cce742"]
   },
   {
     "id": "f183358b-f73a-51b8-a6c1-8ae6d1357315",
@@ -38902,7 +39345,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["8d3a4836-9f0e-55d6-b3c3-7aa61b9aaa0e"]
   },
   {
     "id": "de82642c-e295-5f6d-ac76-5bdd38e4b7bc",
@@ -38962,7 +39406,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["1c3cc8af-33d5-5c16-bad3-f5a43914c79a"]
   },
   {
     "id": "13b42682-8325-5ac9-ae12-5d0140279d3b",
@@ -39035,7 +39480,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:nimble-dodge"]
-    }
+    },
+    "supersedes": ["dd8ae476-7b48-566c-9a47-570332ca1e78"]
   },
   {
     "id": "e9d2bf55-cc25-57ca-b0a3-6ad7df6db946",
@@ -39212,7 +39658,8 @@
           "gte": ["skill:diplomacy:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["faa04ae2-938b-5d3c-9903-22e2c3b8cae9"]
   },
   {
     "id": "01dc5dda-c33b-511f-8f2d-1fa4027e372c",
@@ -39290,7 +39737,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["e1a214fe-95bd-5779-85fa-bd9f7b219db0"]
   },
   {
     "id": "c1dd46d9-9450-5260-88ba-a4607373b325",
@@ -39339,7 +39787,8 @@
       ],
       "archetype": "ae1dba90-2df5-5f63-a5d9-5b5ac92bd707",
       "prerequisitePredicate": ["feat:basic-bard-spellcasting"]
-    }
+    },
+    "supersedes": ["23261152-452e-5006-8d9f-d75e9d0d0ec6"]
   },
   {
     "id": "4b7841d4-5549-5f73-8ecd-0f5fb37d0c28",
@@ -39399,7 +39848,8 @@
           "gte": ["skill:occultism:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["66b5a4c3-55e6-5ff6-995e-6dbef7a2eeb1"]
   },
   {
     "id": "777e0aa6-b6ce-5ea2-959d-6f2331e44907",
@@ -39491,7 +39941,8 @@
           "gte": ["skill:occultism:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["5afff878-c3c8-572e-87b1-4ee5c9408586"]
   },
   {
     "id": "67f4ec1b-789d-5fda-b9e8-c1378e7f44e5",
@@ -39676,7 +40127,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["aa16d272-4eb5-58ec-80cc-770f46debf3e"]
   },
   {
     "id": "9ea21395-7a73-595a-b64f-5c44bd818484",
@@ -39769,7 +40221,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["d66f34c7-5e63-5e7c-94c4-d835cf8a1d5f"]
   },
   {
     "id": "55b311b6-f530-5f5a-953d-1b65fb2be915",
@@ -39837,7 +40290,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["63ab011f-f409-5fc8-86b0-419137b9cc37"]
   },
   {
     "id": "c9f1f6d7-8ac6-546a-92ae-10934a513e50",
@@ -39907,7 +40361,8 @@
         }
       ],
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["3ffff4bb-bb62-56db-82f9-979bd5014d8a"]
   },
   {
     "id": "a50a59d6-604f-52af-85fb-24ad27a68dda",
@@ -39997,7 +40452,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["9b180f6f-05e9-5e11-92ef-7e81e0ac654d"]
   },
   {
     "id": "5276b48c-32fb-569b-84d8-1cac5617d715",
@@ -40082,7 +40538,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["765c8e10-7947-57e8-9c1b-74dba82e5c0a", "6238dfb6-38fe-586c-ab4c-2caa1b3c8734"]
   },
   {
     "id": "b888fa8f-b4a9-55b4-ae31-23a167d6f1f2",
@@ -40207,7 +40664,8 @@
     "data": {
       "category": "class",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["9cde280d-14d0-587d-9f55-8ad64bfa107f"]
   },
   {
     "id": "d4b36515-52a2-5059-b7e7-be7bf52f5e00",
@@ -40341,7 +40799,8 @@
       ],
       "maxTakable": "unlimited",
       "prerequisitePredicate": ["feat:order-explorer"]
-    }
+    },
+    "supersedes": ["185ec984-4b3e-580d-b4b6-e30ee374295b"]
   },
   {
     "id": "6e7900fa-3e57-5c6b-8200-f944ff44b78d",
@@ -40422,7 +40881,8 @@
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353",
       "prerequisitePredicate": ["feat:druid-dedication"]
-    }
+    },
+    "supersedes": ["8f70ab9a-fb1b-55a7-98aa-920bcd22cc4b"]
   },
   {
     "id": "4d706512-8c07-57f3-94ed-c41152e6fa9e",
@@ -40486,7 +40946,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["faaf2d5f-cd8a-53de-bc34-b163e036dd09"]
   },
   {
     "id": "ee8e70cd-8a61-52a0-9863-6be93d9334b1",
@@ -40522,7 +40983,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["e1e45fcb-c6bc-548d-913e-89835effa322"]
   },
   {
     "id": "7c3a99f9-e02e-5a53-8547-c5d87623c31e",
@@ -40632,7 +41094,8 @@
           "gte": ["skill:deception:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["c214e356-78d7-5847-bcb8-78fc4ad7a9a1"]
   },
   {
     "id": "02f626b9-5fe8-5889-9a0e-4152e14e11d1",
@@ -40705,7 +41168,8 @@
       "action": {
         "cost": "three"
       }
-    }
+    },
+    "supersedes": ["d4745c02-e419-5515-8b67-d0d4597ff363"]
   },
   {
     "id": "105617f7-3146-5d3c-8fee-07336aaa6346",
@@ -40842,7 +41306,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["d1146728-1814-502e-bc8d-d335b9b88030"]
   },
   {
     "id": "9de04224-eca3-52ce-90da-c1f88a2b9c59",
@@ -40903,7 +41368,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["fed5dded-336e-51cb-8e77-26ee03c55aec"]
   },
   {
     "id": "93729db5-cbde-5741-86fe-1e4fa3549b64",
@@ -40978,7 +41444,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6a3ca05e-05bc-505d-87c8-0eff22727098"]
   },
   {
     "id": "ab8d7a95-168e-5632-aca6-2420added1e7",
@@ -41053,7 +41520,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["88f7d184-03f0-5be9-bb8b-28198bda0b91"]
   },
   {
     "id": "fd24a776-7ff9-5167-95e7-5c943da41f46",
@@ -41102,7 +41570,8 @@
       ],
       "archetype": "443a7966-be33-5a2c-a35c-1f635e0b8f2f",
       "prerequisitePredicate": ["feat:basic-witch-spellcasting"]
-    }
+    },
+    "supersedes": ["cc01d377-5824-5a38-a0b3-64f665e40c02"]
   },
   {
     "id": "6ddaddb9-0e8c-51c4-ac12-69e961d8953a",
@@ -41237,7 +41706,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["254814c0-a4cc-59df-9632-0f6537ceed66"]
   },
   {
     "id": "1f07d738-e7dd-5951-bea3-fc526338a672",
@@ -41424,7 +41894,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["cfc9e449-de94-51b9-b806-843fc23b5242"]
   },
   {
     "id": "08ff9cc8-d6cd-5022-9160-e79340c123fc",
@@ -41519,7 +41990,8 @@
           "gte": ["skill:deception:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["c714d0b0-94d8-5208-a9fb-58e3d5f61fe9"]
   },
   {
     "id": "2258675d-e03d-5167-9e65-9a6ebca599d1",
@@ -41573,7 +42045,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["4f8a473e-60b6-53e3-a658-12024ec24292"]
   },
   {
     "id": "bfe98101-4b97-594a-9a7e-24da95b61351",
@@ -41656,7 +42129,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["4dc988c7-ee08-5c0c-84cf-3da1be68f5c9"]
   },
   {
     "id": "3917911f-4710-570c-a94f-3612b35ffdc3",
@@ -41723,7 +42197,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["afd75eed-d895-53a8-96a4-29f617f4fead"]
   },
   {
     "id": "2cf3f871-cef3-5095-aa49-0b1fab9e932f",
@@ -41776,7 +42251,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:orc-superstition"]
-    }
+    },
+    "supersedes": ["719e5ec0-ccb8-52c0-bb16-58b9b6be0e81"]
   },
   {
     "id": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d",
@@ -42171,7 +42647,8 @@
           "gte": ["skill:thievery:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["ee4c502c-3f87-5175-b59b-2f09cbad8573"]
   },
   {
     "id": "375fce9e-8ab2-5e7c-90c9-a963e6c95994",
@@ -42273,7 +42750,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["735ea84e-7de0-5e55-a36b-efd9e582b1db"]
   },
   {
     "id": "7a124a1d-a673-5e7d-a109-6fa37a8b2036",
@@ -42325,7 +42803,8 @@
           "gte": ["skill:survival:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["77081494-5d93-5a1b-954e-a4a2d1a202e5"]
   },
   {
     "id": "8f39d3b1-bedb-5ed6-8fc1-f43753c4f8ad",
@@ -42429,7 +42908,8 @@
         "cost": "one"
       },
       "prerequisitePredicate": ["feat:pickpocket"]
-    }
+    },
+    "supersedes": ["abf14c62-4c9a-5745-9ac0-9b1cb32c25fb"]
   },
   {
     "id": "a2595fde-2217-56d5-a9c9-b1bbfd7a6c5f",
@@ -42689,7 +43169,8 @@
           "or": ["feature:leaf-order", "feat:untamed-form"]
         }
       ]
-    }
+    },
+    "supersedes": ["ca909ea3-6f63-5dc4-abc2-c2ba392eac75"]
   },
   {
     "id": "9ca7c58b-ebf6-53e5-9414-4f585d38417d",
@@ -42757,7 +43238,8 @@
         ],
         "selfEffect": "90779c24-cbdf-5d5e-bf46-526ebd044177"
       }
-    }
+    },
+    "supersedes": ["ed46600f-dba7-51e6-b901-b943692e86a1"]
   },
   {
     "id": "9679d5e8-4213-579e-b41a-436092d30e74",
@@ -42837,7 +43319,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["cee0006a-6529-5d7a-91e7-058ff0a00056"]
   },
   {
     "id": "b7f80480-6a22-5b06-b549-e2565a7daacf",
@@ -42938,7 +43421,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["f620ee7e-1957-55b7-a8ff-7644860d270a"]
   },
   {
     "id": "e7ea2ed8-df30-55e2-a89d-ec2de8899374",
@@ -43013,7 +43497,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["2d39ec5f-e391-5e08-ac39-4b2a6491e841"]
   },
   {
     "id": "8eea4e4c-e044-58bc-9a1c-6248d17424e5",
@@ -43089,7 +43574,8 @@
           "gte": ["skill:athletics:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["a9d15cf0-9789-5533-9c3b-743422a1502b"]
   },
   {
     "id": "3ad1a239-84c2-5a37-ab8f-f7859c518ed0",
@@ -43179,7 +43665,8 @@
           "or": ["feat:aggressive-block", "feat:brutish-shove"]
         }
       ]
-    }
+    },
+    "supersedes": ["24d2b0e4-c288-5ddf-ad52-998c789655f8"]
   },
   {
     "id": "1ef1a6d9-eb02-55eb-b64f-1de3a081a1ae",
@@ -43223,7 +43710,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["b77e9457-787e-5b52-ad71-847559079704"]
   },
   {
     "id": "49191ee1-ab37-56e0-834f-ae8969027257",
@@ -43285,7 +43773,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["13d1638c-5845-54aa-a7ed-7768cf026186"]
   },
   {
     "id": "40821e71-59d4-5acc-921e-ba3504548bd6",
@@ -43414,7 +43903,8 @@
           "text": "Debilitating Strike"
         }
       ]
-    }
+    },
+    "supersedes": ["c598e776-e8b4-5f9b-80ff-aeecd5bddcc7"]
   },
   {
     "id": "e319e37c-75d6-59f0-80bb-ac5dc99efcf9",
@@ -43529,7 +44019,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["54a53aca-600d-5cd7-8e61-83ca37e8be70"]
   },
   {
     "id": "ecfc98c6-231b-5891-968c-d7c94d13b8c0",
@@ -43590,7 +44081,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["d6354f0e-5d72-5ec5-9ef3-56f6a0d05fd0"]
   },
   {
     "id": "216f7949-8018-5a53-b338-3cb8db4b0d4f",
@@ -43671,7 +44163,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["375dc8a9-2953-56e4-9455-74a93ba1bcfb"]
   },
   {
     "id": "eb80956c-9e2f-5c35-9768-1a4e34c66a6b",
@@ -43757,7 +44250,8 @@
         },
         "selfEffect": "2ac56459-cc35-524d-8c76-f856ad69cab3"
       }
-    }
+    },
+    "supersedes": ["6ac27cc8-db21-5763-b376-9b55912060d8"]
   },
   {
     "id": "14443219-61b9-5d22-8ec2-3d8b2e7a7a7b",
@@ -43796,7 +44290,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["14dbae6e-be9b-5828-a354-bfd6baeb279d"]
   },
   {
     "id": "71d176fa-e8df-5628-b269-3209b355e557",
@@ -43852,7 +44347,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:prescient-planner"]
-    }
+    },
+    "supersedes": ["044324a6-9920-5cb0-8758-6c32ee0c4bfa"]
   },
   {
     "id": "1efba07c-26bc-52f1-9e6f-f17ef0bb61e5",
@@ -43932,7 +44428,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["71d7a768-de64-5dcb-8923-c4540649f75d"]
   },
   {
     "id": "c41ceba5-3899-5304-9904-2ea4b05b3246",
@@ -43981,7 +44478,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["ed4e7003-4fd2-572d-9122-c7563627d3f0"]
   },
   {
     "id": "d6307f0b-0fa7-5457-a1b2-cdebf9c17afd",
@@ -44030,7 +44528,8 @@
       ],
       "archetype": "e8b78952-b6d8-5ffc-9f8e-5d0904534353",
       "prerequisitePredicate": ["feat:basic-druid-spellcasting"]
-    }
+    },
+    "supersedes": ["75207762-e5f2-5d0d-bbb5-6411cfcb252a"]
   },
   {
     "id": "0b05b2bd-ec96-5c95-88c1-e8aca0163e22",
@@ -44066,7 +44565,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["e0f0867a-320e-5759-a56e-326822bdd59f", "c13f6302-2426-5155-870c-5e661505fef9"]
   },
   {
     "id": "119f615e-6e9c-508c-a994-2f39a2abca5a",
@@ -44325,7 +44825,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:verdant-weapon"]
-    }
+    },
+    "supersedes": ["ac2e8d16-e937-5957-a9f6-b916bb126be1"]
   },
   {
     "id": "fc49d552-6404-5805-bd2b-6568d5de3494",
@@ -44376,7 +44877,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["bd0bc67e-b8bd-5520-88dc-2ae06792c574"]
   },
   {
     "id": "a1f321de-e696-5d28-ad54-980c6372750b",
@@ -44454,7 +44956,8 @@
           "gte": ["skill:athletics:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["86fdc5a1-0733-5295-b4b6-5e0da807482c"]
   },
   {
     "id": "40ae47a1-73c4-58dd-9e66-1d9fc97ace5d",
@@ -44514,7 +45017,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["30847c09-3f55-53f0-a9cc-1fdfdd5541bd"]
   },
   {
     "id": "f3b3a0b6-0bb9-5826-b7ee-23a7493f70ce",
@@ -44574,7 +45078,8 @@
           "gte": ["skill:deception:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["031edc56-f8a2-5534-a881-c36ab91e3615"]
   },
   {
     "id": "89bf9d93-93b0-5e2d-a6e5-db2627b74b44",
@@ -44613,7 +45118,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["a614a09f-e240-57aa-b581-0608ca545f03"]
   },
   {
     "id": "8f60468d-7f71-56d5-8296-a9b16622e2e3",
@@ -44678,7 +45184,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["6f5b783d-aa29-5f2e-bc44-03f0b02560d8"]
   },
   {
     "id": "d84fa288-9b68-5be2-874c-113c1210b212",
@@ -44746,7 +45253,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["796a7bc1-aed5-5386-829f-5a709ba095d1"]
   },
   {
     "id": "8ee72a82-c062-54fe-a1b3-0f300942a0d6",
@@ -44866,7 +45374,8 @@
           "predicate": ["feat:recognize-spell"]
         }
       ]
-    }
+    },
+    "supersedes": ["29e15a1f-9b30-5f61-a6ec-dfacebb1b1f9"]
   },
   {
     "id": "794574f1-29c1-5cfd-abdf-413a512ca0e7",
@@ -44926,7 +45435,8 @@
           "gte": ["skill:crafting:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["fc24d8f7-f114-50f7-8431-3d0228c1d646"]
   },
   {
     "id": "e1412b26-7a44-5323-9884-85c2ae69f36b",
@@ -44993,7 +45503,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["5dcb719d-71c0-522b-9958-a60b2db24b99"]
   },
   {
     "id": "f46e6e2f-9ba5-5845-aa36-6ab64381ebd6",
@@ -45049,7 +45560,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:shield-block"]
-    }
+    },
+    "supersedes": ["f895726e-1067-5131-a7d3-8dcd718ec298"]
   },
   {
     "id": "8d5acd26-e889-5893-a9e0-1bff8da9f84e",
@@ -45101,7 +45613,8 @@
           "gte": ["skill:acrobatics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["fd3e2241-d2a8-5e16-9926-637121f95b5f"]
   },
   {
     "id": "2a913413-ad4e-52b2-8274-9ea393bc9d07",
@@ -45179,7 +45692,8 @@
           "gte": ["skill:athletics:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["0a6755d8-e10c-5f5d-9793-7551472d6a34"]
   },
   {
     "id": "02e36e5e-4bbc-5db4-882d-18ad9c03c38e",
@@ -45239,7 +45753,8 @@
           "gte": ["skill:thievery:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["206d64a1-1f21-5cae-b54e-bf9ef387cd73"]
   },
   {
     "id": "067d040b-2d81-5975-9ebb-5ecebc8e6bd8",
@@ -45385,7 +45900,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["6df385e0-fb9f-52ab-904f-478e2d25c414"]
   },
   {
     "id": "36f39948-afe5-5f75-8c17-7188b99460b0",
@@ -45454,7 +45970,8 @@
           "gte": ["skill:stealth:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["69c77caf-c010-587b-b01b-89bed7e7de3d"]
   },
   {
     "id": "9761d5f7-8993-53c4-8d3a-d372764531a5",
@@ -45856,7 +46373,8 @@
           "gte": ["attribute:dex:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["798043ba-000d-5d4a-b892-08cb379b6e86"]
   },
   {
     "id": "3360f96d-c84e-578d-b02e-0e119b28bb20",
@@ -45913,7 +46431,8 @@
         }
       ],
       "archetype": "f4915953-a349-556c-9c96-34aff718c6a8"
-    }
+    },
+    "supersedes": ["52147bde-3326-5760-b2d0-ecd33023a24e"]
   },
   {
     "id": "05f12a76-26cb-5cf4-8bfd-4a8d5ba711b8",
@@ -45981,7 +46500,8 @@
           "gte": ["skill:athletics:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["fb01a7ae-032a-5479-9e29-5da3bf1d72c0"]
   },
   {
     "id": "e65f5d06-a00f-5c25-8bb0-a8c5ce8d0afd",
@@ -46061,7 +46581,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e4b0cdca-bf16-55be-858e-b643754fa53e"]
   },
   {
     "id": "9539d184-4ec5-5ca2-8bbd-bcd3f2e1d1b5",
@@ -46162,7 +46683,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["cbd323ff-9d54-5d06-94c2-d0cae58315c2"]
   },
   {
     "id": "a6ae35b7-d9be-5867-b799-2eef2436b738",
@@ -46235,7 +46757,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["1f8e88e1-3d84-5ccd-a715-d3f3e49e4075"]
   },
   {
     "id": "97731484-9a20-5e0f-adaa-ea2d6a365dbb",
@@ -46390,7 +46913,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["a0a6d1fe-05fc-5f08-9f39-078bc3271a18"]
   },
   {
     "id": "c9ccc1d1-d1d2-589e-8513-39306224eeaf",
@@ -46476,7 +47000,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["9c92d0bb-b98d-5a22-90bf-3f09a6a03c92"]
   },
   {
     "id": "2cdab2c9-c08a-5ab5-b5b2-478c0230d4cd",
@@ -46543,7 +47068,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["7f2179a4-44f8-51df-86f2-105d1b86c2a5"]
   },
   {
     "id": "4594d502-05e5-5f9c-a62e-0f5c908e00cd",
@@ -46643,7 +47169,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["50360097-af50-58f9-be75-ec92f1749d88"]
   },
   {
     "id": "8735e1c2-b4f2-5e8d-b5bc-f40ea7fe32a3",
@@ -46705,7 +47232,8 @@
       ],
       "archetype": "f4edf378-c3db-5b2e-a2fa-2c1dba8e634a",
       "prerequisitePredicate": ["feat:fighter-dedication"]
-    }
+    },
+    "supersedes": ["82ecd4da-60b2-54d8-be04-aa584b37143b"]
   },
   {
     "id": "46565601-703d-51e5-9535-02660009a5c6",
@@ -46967,7 +47495,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["a2c5964d-32f3-575b-8bfd-ac0ad28083a3"]
   },
   {
     "id": "1494b28e-a28c-5cc5-a1c1-28be70933d49",
@@ -47035,7 +47564,8 @@
           "gte": ["skill:society:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["10a2ad0c-18ac-5c9b-bc02-f19aea78b34e"]
   },
   {
     "id": "49853742-90e4-5452-9101-630b0d69f5c0",
@@ -47213,7 +47743,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8b64e3f6-e067-5895-a8d2-9a37584abdb2"]
   },
   {
     "id": "306811ff-16f9-5858-a25f-f00a3401dc79",
@@ -47459,7 +47990,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["efd5e86c-f672-56f6-a7eb-3cd91c976e3c"]
   },
   {
     "id": "8f08165d-684e-5652-a5d5-e866ae21a74a",
@@ -47495,7 +48027,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["1e2b5f54-f42f-5704-8c72-44b3d5ba5e3d"]
   },
   {
     "id": "2cce040f-5856-5e3f-a702-a741e3f6e337",
@@ -47552,7 +48085,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:counterspell-prepared"]
-    }
+    },
+    "supersedes": ["407fa946-4708-523a-a555-9ed8df2dcc38"]
   },
   {
     "id": "5e847f72-360a-5330-b0be-2e3b0d5ba39e",
@@ -47672,7 +48206,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["686ea833-7842-58f7-95b2-d047cf1e08d8"]
   },
   {
     "id": "67e34112-5e40-5943-b292-5584dffe6eb5",
@@ -47742,7 +48277,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["346e7368-8f9f-5706-bbe1-6e369abe5aaf"]
   },
   {
     "id": "a93e3283-34a8-5267-8f41-ab9e84f137b9",
@@ -47931,7 +48467,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["92b53ea9-34ce-5122-9f31-016cd79dce4d"]
   },
   {
     "id": "e04af6eb-955e-5bb3-ad27-aba75c5bf1c5",
@@ -48005,7 +48542,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["487008a6-df78-5e22-8031-18c71273c69f"]
   },
   {
     "id": "dcff1c0f-40ee-5994-b938-ad155dded23d",
@@ -48058,7 +48596,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["aa06b0ce-3e30-5e23-91d9-9bd4e7307b7a"]
   },
   {
     "id": "6dd5c431-84c5-550a-9bcf-e22774552afe",
@@ -48114,7 +48653,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e854d9cb-bc9c-5f5c-860b-e43bcf9f42bc"]
   },
   {
     "id": "fea82945-4f89-5a30-a6ac-f9ccd28eb84b",
@@ -48202,7 +48742,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["c4b1e5d0-8171-5c15-8b50-746c0d014bc0"]
   },
   {
     "id": "4e6cb550-a8bb-5a18-95bf-d4cd79ad3fd9",
@@ -48289,7 +48830,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["a8f2ff08-e8c5-570c-9597-1592df536164"]
   },
   {
     "id": "b7e80cae-e471-524d-b0cf-b63cad0f3b44",
@@ -48469,7 +49011,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c39d0f68-6892-515e-bc79-aad36b40b961"]
   },
   {
     "id": "88646b07-d5ad-5e9f-9f05-f5d589076caa",
@@ -48569,7 +49112,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["32957efe-9703-56f2-9737-9ef46ad87e18"]
   },
   {
     "id": "a22e7edd-b69d-5d19-b5fa-5c2839d49da8",
@@ -48699,7 +49243,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["95f8aaaf-a339-5f52-b804-d792d39c4a93"]
   },
   {
     "id": "0dea9260-07b1-5b43-b43c-15ede0279075",
@@ -48768,7 +49313,8 @@
           "or": ["feat:ricochet-stance-fighter", "feat:ricochet-stance-rogue"]
         }
       ]
-    }
+    },
+    "supersedes": ["2a1f95e5-7359-551d-85d1-39fa7f5a7daa"]
   },
   {
     "id": "2fbf14bb-4714-5a99-a3d3-0e7f415d6cd8",
@@ -48808,7 +49354,8 @@
         "cost": "one",
         "selfEffect": "fe120a77-08e6-5f49-86b7-50c0d395879e"
       }
-    }
+    },
+    "supersedes": ["85fbb9b1-a042-54d0-af46-296ca27ff6d3"]
   },
   {
     "id": "419c67b5-e1b3-5c23-835b-b432524d8f72",
@@ -48848,7 +49395,8 @@
         "cost": "one",
         "selfEffect": "fe120a77-08e6-5f49-86b7-50c0d395879e"
       }
-    }
+    },
+    "supersedes": ["06fbb769-9d1f-57c7-b5e7-69aa3746e35d"]
   },
   {
     "id": "ab4ac4f4-8bda-5336-a337-835bcadd041c",
@@ -48900,7 +49448,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["b4e68b09-049b-5e37-9eae-e4c2218ea0ce"]
   },
   {
     "id": "ee0d7832-cab1-5b9f-8cb2-61854345df2d",
@@ -48952,7 +49501,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["5f295043-b1a0-5b8c-8850-403278a872e5"]
   },
   {
     "id": "0f59e849-327d-58b9-a5df-10a0782e9c4a",
@@ -49014,7 +49564,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["9543d3ff-1bc0-5e95-921a-9b3c0b0c848b"]
   },
   {
     "id": "74108159-27dd-52c8-b718-919dfbf31ec0",
@@ -49093,7 +49644,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["61fd7ceb-df58-5038-af02-aaabced2392f"]
   },
   {
     "id": "e08dcc4b-e32f-5ab8-8801-186dfe77a925",
@@ -49189,7 +49741,8 @@
           "gte": ["skill:medicine:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["11d8f823-e474-5d01-9f0f-c585aef70e2e"]
   },
   {
     "id": "34adfb0e-ae6b-5781-b687-4ae60cb5abd7",
@@ -49273,7 +49826,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["e7b07124-926b-525e-8005-1b3d13436ddd"]
   },
   {
     "id": "21711a48-2fa9-59c6-a0c9-0add467f774c",
@@ -49401,7 +49955,8 @@
           "gte": ["attribute:dex:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["5c8a4926-9bee-5cb9-b572-79288f2c1b4e"]
   },
   {
     "id": "3fd08da9-5460-567c-9cb6-b1f1cc66f2d6",
@@ -49479,7 +50034,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["af8b5e10-09c7-55eb-8e84-5024fcab6a2c"]
   },
   {
     "id": "07233af7-a109-521e-b5de-bd4d719aa89e",
@@ -49619,7 +50175,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["8a520c22-85e7-50e3-a4fe-90c1b32d067f"]
   },
   {
     "id": "8b1116fe-9db8-5eae-9ef2-8becb69e7f67",
@@ -49775,7 +50332,8 @@
           "or": ["self:trait:holy", "self:trait:unholy"]
         }
       ]
-    }
+    },
+    "supersedes": ["08f325b5-a590-52c4-8721-cccd0a03c6f1"]
   },
   {
     "id": "3dfa9ab5-ca25-5dfd-82bf-ff081dc28695",
@@ -49855,7 +50413,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["10cf8904-8f2c-5e75-8eb6-5936fa52241d"]
   },
   {
     "id": "071dd3c4-2e81-5cbd-a562-21e6ce9a92ee",
@@ -50068,7 +50627,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["31ef184d-f33a-5509-9340-368e31b18a64"]
   },
   {
     "id": "a8971583-a904-5d89-b849-2366340c7f9d",
@@ -50419,7 +50979,8 @@
           "gte": ["skill:intimidation:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["9f1bb817-148c-5dee-9932-fe8d5ce0dae6"]
   },
   {
     "id": "98c6c6f0-eb00-555f-ba34-7be617f28591",
@@ -50496,7 +51057,8 @@
           "gte": ["skill:occultism:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["840a26de-5474-5054-bb8b-8ee1801b6e22"]
   },
   {
     "id": "d01a136b-e8d3-5fbb-a6ce-9bb20a816fdc",
@@ -50591,7 +51153,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["5b086c6f-51c7-5b75-85cf-e56df93ab640"]
   },
   {
     "id": "bd853994-1764-5f03-a861-0fb1b0f669c0",
@@ -50766,7 +51329,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["1e96ec8c-bbc9-5d09-b003-35fef905fb09"]
   },
   {
     "id": "1485f2d8-ab4c-530a-b63e-d685496227ea",
@@ -50827,7 +51391,8 @@
           "gte": ["skill:crafting:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["dea4e5f0-dcaa-5a73-8147-31124409b28e"]
   },
   {
     "id": "e8e773c0-cf51-5daf-b541-b8bfac4aa092",
@@ -50935,7 +51500,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3c1667fb-9bdc-5e92-acdf-419246199d3b"]
   },
   {
     "id": "8669d15d-e3d0-5586-8a88-ca5b0ea90441",
@@ -51016,7 +51582,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6e3a2e95-453e-54ee-bb8c-7d4b69ed8883"]
   },
   {
     "id": "c555ed23-ca78-5751-bd5f-f69a82232d09",
@@ -51083,7 +51650,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["54ceaa2f-5775-514d-b922-420ff8263399"]
   },
   {
     "id": "14bf626c-9810-558a-8ad0-1033cb2d902c",
@@ -51388,7 +51956,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["4b93110f-4a32-5b50-a0f2-7d90f03af8bf"]
   },
   {
     "id": "219e0459-0717-5490-b2fb-6bbfd8df1a01",
@@ -51449,7 +52018,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["4c29e429-405a-567f-b30d-82672fc81995"]
   },
   {
     "id": "83a78430-6a08-5482-8361-e35199ba0cbd",
@@ -51548,7 +52118,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["3d497dde-b7b9-5c93-872a-3b5b5a94b969"]
   },
   {
     "id": "b592164d-f40a-58a6-bd98-faa4e3f14c58",
@@ -51604,7 +52175,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:camouflage"]
-    }
+    },
+    "supersedes": ["77a6ffe0-2c02-5fec-a342-042826eb38d5"]
   },
   {
     "id": "c1701619-1018-52b6-bafd-947a2278d28e",
@@ -51800,7 +52372,8 @@
           "per": "hour"
         }
       }
-    }
+    },
+    "supersedes": ["1fec7a6f-1484-5b27-bac7-d80b7744091e"]
   },
   {
     "id": "d5a00833-d9de-5567-ba4a-ee307cd4ff69",
@@ -51852,7 +52425,8 @@
           "gte": ["skill:diplomacy:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["94e7b2db-d24e-59da-9b66-f0f6772b9add"]
   },
   {
     "id": "91876efe-65ff-5543-bd29-d54efc1235eb",
@@ -51916,7 +52490,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:courageous-assault"]
-    }
+    },
+    "supersedes": ["3109f32b-155c-5964-a63e-e32c7ee8f126"]
   },
   {
     "id": "bfc3d488-b32b-5384-af35-2ad972a0268b",
@@ -51981,7 +52556,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:premonition-of-avoidance"]
-    }
+    },
+    "supersedes": ["b9b86aa9-6c31-5ab3-9dd3-8301be39d6f5"]
   },
   {
     "id": "1fc26a43-e1e7-530f-af17-1c456cdf0ed3",
@@ -52046,7 +52622,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:premonition-of-clarity"]
-    }
+    },
+    "supersedes": ["9e81d9ec-b37e-5c8d-a132-8182cf79837e"]
   },
   {
     "id": "ef24988a-8ac1-51ec-9477-265df6893c70",
@@ -52135,7 +52712,8 @@
           "predicate": ["feat:wardens-boon"]
         }
       ]
-    }
+    },
+    "supersedes": ["59fa0210-8b73-59aa-9f76-fc9e1d545224"]
   },
   {
     "id": "807f2381-3d4c-577c-a2cf-b30315a53903",
@@ -52209,7 +52787,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:replenishment-of-war"]
-    }
+    },
+    "supersedes": ["716d9a84-f7c5-54c8-a9eb-3d32af5128ac"]
   },
   {
     "id": "b16bc8dc-0f90-5b89-97c4-5967afa9ba2b",
@@ -52300,7 +52879,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["faad2344-983c-5761-8694-d239c570f182"]
   },
   {
     "id": "4333cbb5-7f4c-5c8e-bbad-afa6b6f2043b",
@@ -52367,7 +52947,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["84d42de4-c3a7-527f-bbe5-aa5069b28220"]
   },
   {
     "id": "ba10e56a-2055-582a-91cb-e926409c66f3",
@@ -52442,7 +53023,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:domain-initiate"]
-    }
+    },
+    "supersedes": ["d443ef74-0426-5ebb-be70-d75a43713617"]
   },
   {
     "id": "be7de1bc-ac66-55d9-b822-68ccc2b6529f",
@@ -52498,7 +53080,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:shield-block"]
-    }
+    },
+    "supersedes": ["bf1c9ab1-7e1a-54b7-a466-aef0ac69eb62"]
   },
   {
     "id": "f43d7522-e385-5441-8b14-c6676c287fe3",
@@ -52534,7 +53117,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["3a614f05-fb2d-5ee3-ba58-68d545760484"]
   },
   {
     "id": "104b7ade-b13e-59b2-a7cb-e0bc6f9c1fd6",
@@ -52641,7 +53225,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["411064df-9552-50a8-8718-c8c8d5dcc69a"]
   },
   {
     "id": "0bc6f8fb-7ed6-57d1-9edb-4c67b6a837a3",
@@ -52693,7 +53278,8 @@
           "or": ["feat:animal-companion", "feat:animal-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["a0c9c740-63d8-574c-a2bd-d4010d645575"]
   },
   {
     "id": "1c7232a1-aa28-5add-91d8-c1eaf783df27",
@@ -52741,7 +53327,8 @@
         }
       ],
       "prerequisitePredicate": ["self:companion:animal-companion"]
-    }
+    },
+    "supersedes": ["000db80d-a2b4-5890-a36e-5d00bc841131"]
   },
   {
     "id": "44f9d246-2a36-5a48-9579-595a6110e6c2",
@@ -52808,7 +53395,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6d206269-39d5-5936-8abe-dc255655ad69"]
   },
   {
     "id": "533c4d16-5220-54c1-8a06-766d1eb61083",
@@ -52869,7 +53457,8 @@
           "gte": ["skill:society:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["f9f2fbdd-6696-570e-9391-a41a3ab0f8a4"]
   },
   {
     "id": "0c193ca3-b66d-57ae-8b42-68f63be3549a",
@@ -52971,7 +53560,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["884da939-7e1c-50d7-a113-5b254898a1e8"]
   },
   {
     "id": "c422fe79-9374-56cd-af8e-3168ae1a42a6",
@@ -53567,7 +54157,8 @@
           "gte": ["attribute:int:mod", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["bb5c64ab-11c7-5a2a-9240-1161905ca6f1"]
   },
   {
     "id": "ea05b97a-8760-59b5-b2b4-34f04cc72c78",
@@ -53664,7 +54255,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["d5ab0d9c-e326-55c7-9298-98277d2b8eac"]
   },
   {
     "id": "86e9a2ba-fe97-5727-920b-c1d06904b701",
@@ -53712,7 +54304,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:goblin-scuttle"]
-    }
+    },
+    "supersedes": ["7608f1be-9198-5a70-a169-4514c3846865"]
   },
   {
     "id": "6aaa391b-c390-587f-9977-0a9b3c27d5a2",
@@ -53772,7 +54365,8 @@
     "data": {
       "category": "ancestry",
       "onlyLevel1": true
-    }
+    },
+    "supersedes": ["fb76bc0c-fa8d-5ac1-9ac3-cfd205993962"]
   },
   {
     "id": "dc55f74b-1fe3-5829-a5e9-d9416d93df6e",
@@ -53835,7 +54429,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["59af4f90-66b1-5773-9d39-aeedb61bcabd"]
   },
   {
     "id": "b71379f5-4a9d-590f-804c-257a828e2a7b",
@@ -54013,7 +54608,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["6077ed1b-87bc-57c4-8312-f4e69eaa414c"]
   },
   {
     "id": "c31ad6a0-9b6d-589a-b85e-cfde78944d45",
@@ -54065,7 +54661,8 @@
           "gte": ["skill:deception:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["2c335d5d-7079-5185-b37a-7e66aa4eb85e"]
   },
   {
     "id": "4096dfdc-bc16-5f78-8630-c2513da46d83",
@@ -54190,7 +54787,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["153b45a3-fa1f-5db3-8fd2-b50f654a1803"]
   },
   {
     "id": "f4d0e277-2b56-5afb-bb40-3aa477ed2d45",
@@ -54246,7 +54844,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:cut-from-the-air"]
-    }
+    },
+    "supersedes": ["75f11b3e-02c5-5289-a7c2-0924b3d113fb"]
   },
   {
     "id": "71a0c96b-3d80-5d36-8849-486e0bce8d61",
@@ -54321,7 +54920,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["cd42ffd2-9097-5cfd-a983-8467f789c16c"]
   },
   {
     "id": "1eb9b46b-11f4-54e7-bb5c-8100fe37db32",
@@ -54357,7 +54957,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["ac858d6a-d69d-5d67-a1ee-b9eb8d2dadc6"]
   },
   {
     "id": "35635d31-9d68-58d5-bf5c-ebf5b4aa0321",
@@ -54426,7 +55027,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["0205a783-da3d-539f-b565-64ee4c12b277"]
   },
   {
     "id": "79fdf8d8-9759-5629-8570-6f7fbbc4d035",
@@ -54488,7 +55090,8 @@
       ],
       "archetype": "cae4783f-e934-5f95-83cc-eddb198f8eff",
       "prerequisitePredicate": ["feat:rogue-dedication"]
-    }
+    },
+    "supersedes": ["d502f6f8-8a20-59e9-9db0-587eccbf42bb"]
   },
   {
     "id": "f89b42c0-6167-5d13-a99a-0db9c2df8fca",
@@ -54700,7 +55303,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:untamed-form"]
-    }
+    },
+    "supersedes": ["e387c78c-2610-54c8-bfb2-8ad91ed966ce"]
   },
   {
     "id": "22938541-7cc7-5234-850d-9d266d5845a4",
@@ -55037,7 +55641,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["a3254079-91a1-510f-b21d-49b1b00b19a2"]
   },
   {
     "id": "fc43b29d-a447-595f-8544-75c46e6ff3d5",
@@ -55118,7 +55723,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["6a740057-4700-53d6-8f2c-83ed28791b7d"]
   },
   {
     "id": "3a4112f8-ff72-54ff-88a0-486055219db8",
@@ -55232,7 +55838,8 @@
           "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["47c101c0-40b9-5620-aeff-14f14c2fa55d"]
   },
   {
     "id": "2ede35c0-7834-569e-8535-ee6cf9765bc3",
@@ -55301,7 +55908,8 @@
           "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
         }
       ]
-    }
+    },
+    "supersedes": ["01ea22ae-6746-5fea-9518-52b39cf5da81"]
   },
   {
     "id": "cf2fb4e9-9adb-5092-9f78-5dd9b3192301",
@@ -55674,7 +56282,8 @@
           "gte": ["skill:crafting:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["0323fe19-8bcc-5ba3-a090-58ead091373d"]
   },
   {
     "id": "f2ec5dad-4f9f-5cb5-a851-ae078e329730",
@@ -55719,7 +56328,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["57545b33-5e55-54b1-a292-e1596d1a4966"]
   },
   {
     "id": "994e1bce-4801-5821-ace4-8032010c4b4a",
@@ -55790,7 +56400,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:pervasive-superstition"]
-    }
+    },
+    "supersedes": ["a88beb8b-69d8-5e48-96f9-b761845ab736"]
   },
   {
     "id": "a4c9e738-ce80-589f-aa62-1bfee85126f1",
@@ -55931,7 +56542,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["f99c76a8-1828-5be1-9777-139a33c57748"]
   },
   {
     "id": "a46af24a-30a5-592a-b92f-b855bcc07543",
@@ -56004,7 +56616,8 @@
           "gte": ["skill:arcana:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["b81e0899-9289-5549-b75e-895fbc05a35d"]
   },
   {
     "id": "28053494-cd0e-54fe-93de-538dbd035727",
@@ -56077,7 +56690,8 @@
       "action": {
         "cost": "free"
       }
-    }
+    },
+    "supersedes": ["0be6ffcc-9dcb-55fb-a9c9-edd728ab2282"]
   },
   {
     "id": "e2779e7f-7e6c-50cc-be13-f7a75a6c84bb",
@@ -56205,7 +56819,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["56e4248b-7c87-520c-8507-a1b11ec728d7"]
   },
   {
     "id": "57b526f0-c5f5-5fab-9212-5d77e43c49d0",
@@ -56249,7 +56864,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["bcfcd84d-541a-5a2c-9aa2-5675b3bb5f97"]
   },
   {
     "id": "cba72acf-f723-52e0-8ed7-71f0c4a0a9ae",
@@ -56304,7 +56920,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["0f0daf7e-0ec6-5713-8649-27c6ebead640"]
   },
   {
     "id": "07d99d1e-57d2-527c-bce1-13f08142c9da",
@@ -56411,7 +57028,8 @@
           "gte": ["skill:athletics:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["b63ef307-0988-5a87-9942-64c0a4df1754"]
   },
   {
     "id": "8d444974-66cc-5cdd-adba-2921ed4d8bbe",
@@ -56506,7 +57124,8 @@
           "gte": ["skill:acrobatics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["7fc4ae37-28b3-535c-a8bb-b3e26230a9f2"]
   },
   {
     "id": "dd112de3-2da1-5781-93b2-b6bedc7152ac",
@@ -56626,7 +57245,8 @@
           "predicate": ["feat:camouflage"]
         }
       ]
-    }
+    },
+    "supersedes": ["fdb3b75d-33e7-5cf2-bcfa-7cfb1c7a91ad"]
   },
   {
     "id": "6082e214-a111-5e4f-b12e-3858fedd161d",
@@ -56693,7 +57313,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e46dc166-e128-5945-8f8a-35335d2f5073"]
   },
   {
     "id": "3be87ba3-8aa5-5367-8a1c-b90ce18dc046",
@@ -56824,7 +57445,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["bfe69e44-1c6f-5fb8-a06f-e0c728134ffd"]
   },
   {
     "id": "56504cd5-513f-5edb-8896-e86f56c19f5d",
@@ -56897,7 +57519,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:stonewalker"]
-    }
+    },
+    "supersedes": ["6a291e72-34fd-5044-8e44-85c8e9e16efa"]
   },
   {
     "id": "6d59b50f-afd5-5439-874b-106086508c9f",
@@ -57000,7 +57623,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d876913e-e223-5fa6-9700-f841c0806069"]
   },
   {
     "id": "28065fda-3ff5-57c5-acb2-6f3c88b34cad",
@@ -57078,7 +57702,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["cd965661-c1d0-564f-9c72-eaa4dd629f91"]
   },
   {
     "id": "488e5c06-6c7e-5c16-ab3b-0603ebd78515",
@@ -57213,7 +57838,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:storm-order"]
-    }
+    },
+    "supersedes": ["e10f834c-3e9f-5b93-941c-56a34dcab3c6"]
   },
   {
     "id": "8a797195-4d68-5a48-9cf8-daf3d91d66c6",
@@ -57332,7 +57958,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["10acd15c-54ac-59e6-9f1c-b25b75564b3c"]
   },
   {
     "id": "7f7011f1-61c2-5cbd-8d5a-29a2b81efc13",
@@ -57392,7 +58019,8 @@
           "gte": ["skill:society:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["c501e9ba-8147-5427-aafb-7d406d2892f6"]
   },
   {
     "id": "ea63addf-d68f-50db-bc13-ea52819699d9",
@@ -57436,7 +58064,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["a1dc8648-73f9-58c4-b37b-e615a925f86e"]
   },
   {
     "id": "2fb3c812-58fc-545e-8522-b08766c9acf2",
@@ -57489,7 +58118,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["883c56fe-93c6-50a4-8bf1-8bf9a6537d01"]
   },
   {
     "id": "6b5f5e9e-34c3-5952-a24e-4bec4e681633",
@@ -57563,7 +58193,8 @@
           "gte": ["skill:religion:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["865476b1-7796-573f-ab12-f08977fffb36"]
   },
   {
     "id": "f8eac3d2-9ed1-52cf-8d1c-01315b51f26c",
@@ -57629,7 +58260,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["2066d868-78e6-52df-9e69-ed2b771e8950"]
   },
   {
     "id": "8532899f-23d2-5fab-8d18-4902347b0ba2",
@@ -57713,7 +58345,8 @@
           "gte": ["skill:thievery:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["e9d13d9d-6676-5bbf-9bc2-7762499ab7ba"]
   },
   {
     "id": "cbe81225-3622-5e70-b006-9e6dbc9d4ee5",
@@ -57752,7 +58385,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["34649f27-7858-50ae-a7e4-b054e8f4758b"]
   },
   {
     "id": "a4eecda5-5beb-55a2-801c-60382d10d163",
@@ -57877,7 +58511,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["84caffe0-bc5b-5a97-bde8-995c91dd1616"]
   },
   {
     "id": "e65e8922-0fcb-599b-bfff-e8e4a73a2153",
@@ -57967,7 +58602,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["838a823a-5d30-5e51-aa2c-739392479670", "015bab9b-7017-5079-ba5d-04a094f70c2c"]
   },
   {
     "id": "990b727c-2a02-5ae1-a354-b9ba77110fd5",
@@ -58022,7 +58658,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["e36764ca-bae5-575a-963e-66317b629f70"]
   },
   {
     "id": "5cfa00db-a985-5a05-b31d-af9ce8b6fcbb",
@@ -58083,7 +58720,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["eadd0905-2bbd-5374-8e2a-debba5272366"]
   },
   {
     "id": "3ead6131-fd0f-524f-9c4d-f9e243439822",
@@ -58194,7 +58832,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["420d12bf-39bf-5222-ad6b-c875c320de50"]
   },
   {
     "id": "6b6684cf-3420-5481-9a31-6c81df466f3a",
@@ -58279,7 +58918,8 @@
           "per": "day"
         }
       }
-    }
+    },
+    "supersedes": ["8d2d3ea3-74cf-58b0-a6ba-63c68ec81c4d"]
   },
   {
     "id": "5280295f-7e02-5eed-93b0-2287b39ba574",
@@ -58331,7 +58971,8 @@
           "gte": ["skill:survival:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["c6034245-f594-56f0-90fe-71945d8c4ffe"]
   },
   {
     "id": "40c248ee-91c2-510e-bac9-150f6bd97961",
@@ -58448,7 +59089,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["e3b6283a-13fd-5b21-bb9f-b0c03545bec2"]
   },
   {
     "id": "3ae5f488-3f93-5a08-8086-b5b9fc7e0526",
@@ -58539,7 +59181,8 @@
           "gte": ["skill:acrobatics:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["37ecc566-23f5-5f10-9a1d-e65dc989f522"]
   },
   {
     "id": "a0ad78da-296b-5880-af5e-2cc2c4346db8",
@@ -58599,7 +59242,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["d2d9537a-b770-5234-a642-41535a67be60"]
   },
   {
     "id": "f4711cef-639b-5a31-9218-a371d0df797a",
@@ -58683,7 +59327,8 @@
           "predicate": ["feat:experienced-tracker"]
         }
       ]
-    }
+    },
+    "supersedes": ["ea255a5e-bc98-5750-b3bb-761f60be7419"]
   },
   {
     "id": "38625bb3-71e5-5116-b2d6-5d01b8f92670",
@@ -58731,7 +59376,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["ea8d69ee-3289-51d9-a025-240a0dfd1fe9"]
   },
   {
     "id": "5e865e52-1315-51ee-bb4c-c22c3b91fd29",
@@ -59009,7 +59655,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:harmonize"]
-    }
+    },
+    "supersedes": ["39dbbc09-f6ca-56bf-904f-f9508fa7dae1"]
   },
   {
     "id": "c8b258e1-df4a-5309-a3a6-f8793429b238",
@@ -59156,7 +59803,8 @@
           "text": "Debilitating Strike"
         }
       ]
-    }
+    },
+    "supersedes": ["f2374098-0247-542d-b517-5fd2539b05a5"]
   },
   {
     "id": "2de1ab0f-5ad6-59a2-aeb0-a717cfccce25",
@@ -59239,7 +59887,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["e06a5c54-2d99-5fd9-8847-6e6ea611f82e"]
   },
   {
     "id": "084ea386-e2f7-55d2-8906-d1ac6eaca72f",
@@ -59283,7 +59932,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["b9a8643a-78e6-5ec7-b9bf-9d56aebd0676"]
   },
   {
     "id": "c2244a95-63ec-5074-b2f7-ee23d2b8217a",
@@ -59326,7 +59976,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["7b4a1f5d-ed3c-5c32-8b0d-44abb94c00cb"]
   },
   {
     "id": "57542da4-3edc-5464-9143-2236defe9f0e",
@@ -59484,7 +60135,8 @@
           "gte": ["skill:survival:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["f45eddfb-8a29-53e5-be59-32404dd54968"]
   },
   {
     "id": "f8e9e5f4-b45d-5235-845d-c36300d420bc",
@@ -59559,7 +60211,8 @@
           "predicate": ["feat:favored-terrain"]
         }
       ]
-    }
+    },
+    "supersedes": ["31b19ded-2fde-512c-857c-13668fb35e5e"]
   },
   {
     "id": "64a7812f-3d66-543f-92ba-09b830326f80",
@@ -59708,7 +60361,8 @@
           "gte": ["skill:stealth:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["82432214-9a36-54d4-b9f5-49adedc384ff"]
   },
   {
     "id": "130506af-2d2d-52e3-b555-22852444a8b8",
@@ -59776,7 +60430,8 @@
           "gte": ["skill:intimidation:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["f5469b00-b775-527f-8ba0-d7a5fb496a06"]
   },
   {
     "id": "8f3d01a7-10a9-5810-bf1f-372f66a4ff70",
@@ -60088,7 +60743,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["aefe4ccf-9684-5262-a0d6-1a13c6982d6c"]
   },
   {
     "id": "18dead4e-46f1-51dc-ac88-22646cc87a7e",
@@ -60124,7 +60780,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["2fd8be9b-df6f-50f8-b415-371e0a39ae16"]
   },
   {
     "id": "60f109bd-d3e9-52d7-b081-85d51399020d",
@@ -60216,7 +60873,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["abe7ee2a-4b68-5ce8-8241-be54f6e0a811"]
   },
   {
     "id": "240b2771-bc75-5dbe-964d-8822dce42a40",
@@ -60276,7 +60934,8 @@
           "gte": ["skill:survival:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["387f1e88-6406-52eb-b854-70c76368d8d1"]
   },
   {
     "id": "94ba6a5e-f573-5711-8538-f8c0fa0384c8",
@@ -60346,7 +61005,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:dance-underfoot"]
-    }
+    },
+    "supersedes": ["5e31a0c0-c669-54c6-9267-7750f971a410"]
   },
   {
     "id": "d21fd9b4-22f0-5dd9-980e-fd02482e0bcf",
@@ -60389,7 +61049,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["a6328b38-e9b1-565f-9fdc-9ae0161d05d4"]
   },
   {
     "id": "a0a031eb-c6f9-55da-bb39-9f168d623cf8",
@@ -60480,7 +61141,8 @@
           "gte": ["skill:nature:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["aa3b55a5-d8d1-52f1-b27c-4986267acb68"]
   },
   {
     "id": "cd857ea8-3a2a-5799-beea-5147e0de4bf3",
@@ -60540,7 +61202,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["eee3e4db-448b-59cd-970c-b1c088831003"]
   },
   {
     "id": "5f0ae90f-ff2b-54e8-ac12-294af839b5b0",
@@ -60591,7 +61254,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["48ca4852-e642-5bde-84b5-5902bf1f505b"]
   },
   {
     "id": "84668477-281c-5d8d-915d-41b10d9658f7",
@@ -60754,7 +61418,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["ef311090-0844-5e35-99fb-31b19f368ebf"]
   },
   {
     "id": "6c94f750-08e8-5e06-81a4-8c093d78bbba",
@@ -60819,7 +61484,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:double-shot"]
-    }
+    },
+    "supersedes": ["6eb66a7e-3524-5627-875e-986098d59a03"]
   },
   {
     "id": "5f12c7fa-4eb3-5cdf-9dd6-a52297a1eea6",
@@ -60893,7 +61559,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:shared-prey"]
-    }
+    },
+    "supersedes": ["3758229e-2d66-533e-a7d9-d5c711dd8418"]
   },
   {
     "id": "45262137-e90a-5366-82f6-d6d6f37f49e3",
@@ -61040,7 +61707,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["f315191e-8747-598f-808d-1c433bc0eeb9"]
   },
   {
     "id": "55a9326e-4f7e-50af-afdb-84fa031a011d",
@@ -61099,7 +61767,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["accdb97c-fcc3-5aec-81d4-90ee82db6ac7"]
   },
   {
     "id": "97b0e407-b4ee-56ee-a4ee-e5933c3d175c",
@@ -61253,7 +61922,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["cb5062ff-aded-54ee-95ca-12b6d346b6d3"]
   },
   {
     "id": "a72328e9-c2ef-546c-a291-c495661f11d7",
@@ -61429,7 +62099,8 @@
         ]
       },
       "prerequisitePredicate": ["feat:twin-feint"]
-    }
+    },
+    "supersedes": ["2081f06f-38f8-5736-a6a5-963b7ff7b5c8"]
   },
   {
     "id": "36469202-9124-53a2-8fa3-f147cb140b33",
@@ -61504,7 +62175,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["4c48f304-8203-52e4-b51c-287a648b5437"]
   },
   {
     "id": "54d7d08d-1a3f-5d66-8bc3-63261d89f5d4",
@@ -61594,7 +62266,8 @@
         ],
         "selfEffect": "ede09330-b1cc-5c75-8888-6a3773f7248f"
       }
-    }
+    },
+    "supersedes": ["a764fa1b-2594-5e40-a8fb-4b6bfacda3ea"]
   },
   {
     "id": "8998aed1-1911-542f-9cbb-6ba807bad1a7",
@@ -61710,7 +62383,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["6a2ed052-0997-560d-aa0e-c6dc10d03d17"]
   },
   {
     "id": "7d089608-a18e-55df-b9ea-0445f7bb1835",
@@ -61777,7 +62451,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["ece44f6f-26e4-5ff7-8660-064a03ba08a9"]
   },
   {
     "id": "68f45a79-57a9-5fb4-9092-0b51f342da2f",
@@ -61865,7 +62540,8 @@
         "selfEffect": "349597c2-abb6-5da7-8276-05d452331178"
       },
       "prerequisitePredicate": ["feat:twin-parry"]
-    }
+    },
+    "supersedes": ["f0c69065-ac7b-5042-80c3-743468cdcfc5"]
   },
   {
     "id": "292099ca-f33e-5f62-bdb0-7e98fc39ca04",
@@ -61948,7 +62624,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["9a4bcbfc-e79f-5b88-bb28-a3ce963c83d2"]
   },
   {
     "id": "624675fa-a552-5360-8026-2fb1184aa351",
@@ -62015,7 +62692,8 @@
           }
         ]
       }
-    }
+    },
+    "supersedes": ["67f0a322-6011-566a-a1a9-a766af721e2e"]
   },
   {
     "id": "7153cdb0-de78-5cb1-bb40-785ecccbfdb6",
@@ -62128,7 +62806,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:polymath"]
-    }
+    },
+    "supersedes": ["8eb2394b-801e-53fe-aa7f-2fcbaa8e2cc1"]
   },
   {
     "id": "a6f90dca-6ffd-57f9-90d9-29f401b1a210",
@@ -62175,7 +62854,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["461256a2-0798-5050-8f53-261bbce6eee5"]
   },
   {
     "id": "d566a0fc-62c3-5d96-ac79-adbcad09d372",
@@ -62230,7 +62910,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["3c732281-70ed-50da-bc73-510fe3426496"]
   },
   {
     "id": "7ba3f335-eadb-51ac-ad0d-2786f80d7b45",
@@ -62290,7 +62971,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["53525397-6a5f-5d5b-9316-a6d3868c394c"]
   },
   {
     "id": "72165f76-9a1b-5a5f-bec1-3d380aae3a43",
@@ -62352,7 +63034,8 @@
       ],
       "archetype": "cae4783f-e934-5f95-83cc-eddb198f8eff",
       "prerequisitePredicate": ["feat:rogue-dedication"]
-    }
+    },
+    "supersedes": ["51d0866a-a6f3-54e7-9950-d3f427ece2d6"]
   },
   {
     "id": "1b165b21-ba09-5517-9d10-a2c532747704",
@@ -62397,7 +63080,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["d074ea53-a54d-512e-bead-c98163ee7def"]
   },
   {
     "id": "c8100a70-ae09-53c0-85cb-73b69aefff5d",
@@ -62547,7 +63231,8 @@
           "gte": ["skill:stealth:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["4b534b3e-afc8-59e7-9b4c-64c58b105aa3"]
   },
   {
     "id": "92df56f7-e2ed-5915-9d6a-f4aa8862eb23",
@@ -62612,7 +63297,8 @@
           "gte": ["skill:athletics:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["9e43b311-db55-5e49-939a-33963727b14a"]
   },
   {
     "id": "0d194d73-118e-5265-9492-6f45f13cd685",
@@ -62677,7 +63363,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:orc-ferocity"]
-    }
+    },
+    "supersedes": ["8c1e463b-52c5-5661-bddd-dfa93ac0c118"]
   },
   {
     "id": "a7804907-43a9-5733-8dc2-8f44bdccef80",
@@ -62782,7 +63469,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["70f75a51-0a33-518a-bd48-0c73bd88b8e2"]
   },
   {
     "id": "6a4a51ec-9fca-5814-9620-09e16600b0f1",
@@ -62843,7 +63531,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["23fda119-b9c4-5546-9470-053fc41f9abc"]
   },
   {
     "id": "1e6df4e4-c02a-5043-8990-d5e6682e6bd3",
@@ -62895,7 +63584,8 @@
           "gte": ["skill:arcana:rank", 4]
         }
       ]
-    }
+    },
+    "supersedes": ["5f5e3420-2e38-5a73-92b5-13c95cfae728"]
   },
   {
     "id": "0a8a37f2-0d18-572f-a9f3-2fa127baf944",
@@ -62982,7 +63672,8 @@
         }
       },
       "prerequisitePredicate": ["feat:ancestral-longevity"]
-    }
+    },
+    "supersedes": ["9feaaf26-6aa0-5d88-80ae-f32045bbbc4f"]
   },
   {
     "id": "af51d725-a93b-55b7-8f66-3d9593688d48",
@@ -63056,7 +63747,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["647b1964-351a-524e-949b-b9ec00c6cb7d"]
   },
   {
     "id": "30623ecd-f9c7-55a7-8958-ff337c086a83",
@@ -63154,7 +63846,8 @@
     },
     "data": {
       "category": "general"
-    }
+    },
+    "supersedes": ["4d820c07-6a32-533f-a846-9d6cf019715d"]
   },
   {
     "id": "93c7a603-6c06-5129-9f1a-0cd267416742",
@@ -63239,7 +63932,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["0a160ca2-7e15-50a1-a711-f90e0e0c9966"]
   },
   {
     "id": "7744b446-5b84-5550-beeb-4691cf2d29ac",
@@ -63429,7 +64123,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["75a2d011-c4c8-58f5-845a-f0718c8b9228"]
   },
   {
     "id": "b0804be8-d153-5870-b12c-b49a5c03a3cb",
@@ -63613,7 +64308,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["b6fa6ae0-6ee2-5daf-bef6-4319b16453fc"]
   },
   {
     "id": "70c6218a-cd6a-53b3-b552-b54a5b83add7",
@@ -63758,7 +64454,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["2899403b-2348-5f97-bbdd-c032bdce0d98"]
   },
   {
     "id": "244e86b0-a38a-5dab-bbb7-e7f159871e76",
@@ -63838,7 +64535,8 @@
           "text": "deity that allows clerics to have both fonts"
         }
       ]
-    }
+    },
+    "supersedes": ["4d30103f-d227-5835-83db-cbe7d49e940b"]
   },
   {
     "id": "684e2b58-0874-5625-b898-15639747c684",
@@ -63919,7 +64617,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:polymath"]
-    }
+    },
+    "supersedes": ["80a99d6c-10d5-5dc4-bd63-d6bfc799b514"]
   },
   {
     "id": "e1a4f532-7add-5b32-b77f-d64ecad91a80",
@@ -63967,7 +64666,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:polymath"]
-    }
+    },
+    "supersedes": ["fc31be5c-60ac-54dc-9174-427ee8b728f2"]
   },
   {
     "id": "04ec2449-941c-5296-9b1a-b183e4706f7a",
@@ -64028,7 +64728,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["4c71aa5a-75d4-5c40-84ea-30f846a47da5"]
   },
   {
     "id": "4b4026df-0510-59a7-892e-e91fce55239c",
@@ -64100,7 +64801,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:very-sneaky"]
-    }
+    },
+    "supersedes": ["3e01c75f-0e70-59ef-b741-d41d2b72ad94"]
   },
   {
     "id": "44d6980c-6a59-5648-ac06-50a0e103f6b1",
@@ -64206,7 +64908,8 @@
           "text": "Debilitating Strike"
         }
       ]
-    }
+    },
+    "supersedes": ["0dcb4029-ca2b-5e85-8609-1daa34eb674c"]
   },
   {
     "id": "6968a407-ee71-51ef-b1c5-c4bbbd0aa6b3",
@@ -64258,7 +64961,8 @@
       "action": {
         "cost": "two"
       }
-    }
+    },
+    "supersedes": ["3aa3dca5-178c-5c1c-ab29-4c1cdb9bf8cc"]
   },
   {
     "id": "7b513707-1aec-5af5-9ddf-b3e0ebdff0e7",
@@ -64348,7 +65052,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["4c268b5e-d427-53de-bbb6-d3ffe9a11738"]
   },
   {
     "id": "2a0e5242-b541-5e0e-bebc-cd46062960e7",
@@ -64590,7 +65295,8 @@
           "gte": ["skill:performance:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["0fe88165-b3c9-58bb-b327-d28317b02a22"]
   },
   {
     "id": "0ff7dbe5-9ef6-565a-b098-35feff0b195e",
@@ -64649,7 +65355,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["07b9793e-b5b1-5985-99e0-f9808994208c"]
   },
   {
     "id": "ee5b26a7-7828-5d2c-8104-568bc9ba44d2",
@@ -64819,7 +65526,8 @@
           "gte": ["skill:athletics:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["c136e7bd-33d1-51c1-a510-c681ac338af3"]
   },
   {
     "id": "0921947f-69a2-5083-a736-fd7b519d6628",
@@ -64871,7 +65579,8 @@
           "gte": ["skill:survival:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["3606572c-f9bc-5de1-8dcc-8f29d994cdf0"]
   },
   {
     "id": "b405c097-209c-5234-8c6d-360543cdfeac",
@@ -64961,7 +65670,8 @@
           "gte": ["skill:medicine:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["3b785489-d707-50bf-99f2-efac928837c2"]
   },
   {
     "id": "36b3de22-4c74-513a-a74a-78c11ef35b1b",
@@ -65008,7 +65718,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["f2eb7437-e3c8-5d44-8c39-117aace1b480"]
   },
   {
     "id": "8d1886d3-b8af-5fdb-a485-ea62ad7bdadb",
@@ -65055,7 +65766,8 @@
           ]
         }
       ]
-    }
+    },
+    "supersedes": ["b6a46240-6457-58f4-9f76-b2293af79be0", "22e127fa-69f7-54a6-a0e3-89b26136dc68"]
   },
   {
     "id": "f8fc5d54-fbca-5474-89e6-fd05dee5c2a2",
@@ -65100,7 +65812,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["c2c3d519-ed34-537f-833e-1f9cf6c02d39"]
   },
   {
     "id": "0fd847e9-e2f3-5219-8c2b-054169322397",
@@ -65245,7 +65958,8 @@
           "gte": ["skill:stealth:rank", 3]
         }
       ]
-    }
+    },
+    "supersedes": ["0773b920-08b1-5f37-b892-0f8df8651cb6"]
   },
   {
     "id": "bd750d8d-95df-5e50-85ac-a7b98556462b",
@@ -65355,7 +66069,8 @@
           "gte": ["skill:thievery:rank", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["fe6f23c7-eec1-58fd-8857-e66b818c9b79"]
   },
   {
     "id": "5023d5d3-a91a-5a6f-bf71-cae14bdef678",
@@ -65427,7 +66142,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["8699e3fd-ebe2-5c24-9c14-0b5f117d43f8"]
   },
   {
     "id": "0dfc3597-11d5-520a-9fdf-6894b47fddb4",
@@ -65501,7 +66217,8 @@
     },
     "data": {
       "category": "ancestry"
-    }
+    },
+    "supersedes": ["2084244c-5f45-53c2-b4a9-91204cdcd5c9"]
   },
   {
     "id": "0b0642e6-d05c-5ae2-a1b7-768e8ec402a3",
@@ -65571,7 +66288,8 @@
     "data": {
       "category": "general",
       "maxTakable": "unlimited"
-    }
+    },
+    "supersedes": ["143fa348-37c4-5c66-be9c-3ddf085cd872"]
   },
   {
     "id": "8e8f5b80-969d-5706-8572-d70eaf0d55d6",
@@ -65620,7 +66338,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["07ff701f-d31b-5e64-9036-d4c14c079467"]
   },
   {
     "id": "9474d383-c501-5ac7-86cc-5a28e8cfdb9e",
@@ -65672,7 +66391,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["a340c12e-8aa2-503d-ba71-b6dbae25b8f6"]
   },
   {
     "id": "5d4abbe7-52c2-5bcd-95dc-55d85e72c3fe",
@@ -65778,7 +66498,8 @@
       "action": {
         "cost": "one"
       }
-    }
+    },
+    "supersedes": ["97cd21e6-2c18-58a2-8e05-df3eaf74a021"]
   },
   {
     "id": "6cf5593f-c8b7-5ee1-afc0-111d0f75cbc3",
@@ -65840,7 +66561,8 @@
         }
       ],
       "prerequisitePredicate": ["feature:storm-order"]
-    }
+    },
+    "supersedes": ["5653b4e4-bdfe-54a1-b092-948e5babd2d9"]
   },
   {
     "id": "75df6c80-f1cf-546a-a0f4-9ac9396b063a",
@@ -65966,7 +66688,8 @@
           "gte": ["attribute:int:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["781b9328-5f08-59d4-85fe-3adad23bf0e8"]
   },
   {
     "id": "1481190e-1bb7-5e77-bdfd-d2bd0d057e27",
@@ -66158,7 +66881,8 @@
     "data": {
       "category": "class",
       "maxTakable": 3
-    }
+    },
+    "supersedes": ["e704820e-433e-5463-82d8-2de89ac93c6a", "a6316512-c863-5c03-b4f5-5dd5cb2db0f7"]
   },
   {
     "id": "e4abb76c-eaa7-53fc-a51f-fca6d5f5fb71",
@@ -66232,7 +66956,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:cauldron"]
-    }
+    },
+    "supersedes": ["66c701c1-e2f5-5d61-b976-4a6ad1fd553e"]
   },
   {
     "id": "19af5973-a23f-5792-b35b-56a46988b29d",
@@ -66330,7 +67055,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["697ad417-53c1-57c5-a473-77bff780a138"]
   },
   {
     "id": "04204fde-0283-5355-a0ab-62782a51deb0",
@@ -66378,7 +67104,8 @@
         }
       ],
       "prerequisitePredicate": ["feat:witchs-charge"]
-    }
+    },
+    "supersedes": ["608f381d-6ba3-54db-8d74-01560500a66c"]
   },
   {
     "id": "9bda7ec0-1779-53c3-8f31-1785f944c71f",
@@ -66535,7 +67262,8 @@
     },
     "data": {
       "category": "class"
-    }
+    },
+    "supersedes": ["fcdaca29-f705-5688-97a0-a40c2f7c9e38"]
   },
   {
     "id": "da16a6c7-3414-56fa-97ee-8038264dc83a",
@@ -66665,7 +67393,8 @@
           "gte": ["attribute:int:mod", 2]
         }
       ]
-    }
+    },
+    "supersedes": ["77a0097c-b758-5c04-aac2-c3422df87c0e"]
   },
   {
     "id": "74cbb687-c231-5ea4-9956-a3b7bff87da8",
@@ -66791,7 +67520,8 @@
           "gte": ["skill:intimidation:rank", 1]
         }
       ]
-    }
+    },
+    "supersedes": ["a1d6f9db-2024-5f83-ac6b-80973ae75b9a"]
   },
   {
     "id": "7b7a93e8-d8da-598c-aad7-33493d5b64a3",

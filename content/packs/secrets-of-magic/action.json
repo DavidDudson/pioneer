@@ -1061,6 +1061,174 @@
     }
   },
   {
+    "id": "c8ca3a18-63c7-5555-b919-192b693b41af",
+    "pack": "secrets-of-magic",
+    "kind": "action",
+    "slug": "action:breath-weapon-negative-cone",
+    "name": "Breath Weapon (Negative) (Cone)",
+    "rarity": "common",
+    "traits": ["arcane", "eidolon", "evocation", "void"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eidolon exhales a blast of destructive energy. Your eidolon deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "void"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage to all creatures in a "
+          },
+          {
+            "type": "template",
+            "shape": "cone",
+            "size": 30
+          },
+          {
+            "type": "text",
+            "text": ", with a basic Reflex save against your spell DC."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eidolon then can't use their Breath Weapon again for the next 1d4 rounds."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 3rd level and every 2 levels thereafter, the damage increases by 1d6. "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "(ceil(@level/2))d6",
+                "damageType": "void"
+              }
+            ],
+            "label": "Leveled Damage"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.5Vuhf4DjvMvRqiEZ"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive"
+    }
+  },
+  {
+    "id": "1a8bb110-47f1-55e8-8b7d-7e5ad8d5dfe4",
+    "pack": "secrets-of-magic",
+    "kind": "action",
+    "slug": "action:breath-weapon-negative-line",
+    "name": "Breath Weapon (Negative) (Line)",
+    "rarity": "common",
+    "traits": ["arcane", "eidolon", "evocation", "void"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eidolon exhales a blast of destructive energy. Your eidolon deals "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "void"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage to all creatures in a "
+          },
+          {
+            "type": "template",
+            "shape": "line",
+            "size": 60
+          },
+          {
+            "type": "text",
+            "text": ", with a basic Reflex save against your spell DC."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your eidolon then can't use their Breath Weapon again for the next 1d4 rounds."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "At 3rd level and every 2 levels thereafter, the damage increases by 1d6. "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "(ceil(@level/2))d6",
+                "damageType": "void"
+              }
+            ],
+            "label": "Leveled Damage"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.actionspf2e.Item.EmFzFAwgQ0lJZwba"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive"
+    }
+  },
+  {
     "id": "204c33e7-e86a-5629-97f7-c7b390b19ad9",
     "pack": "secrets-of-magic",
     "kind": "action",

@@ -37,7 +37,9 @@ import {
 } from './translate-grants';
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
+import { withMartialProficiency } from './translate-martial-proficiency';
 import { withDiceFormula, withModifierFields } from './translate-modifiers';
+// oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 import { withNoteText } from './translate-notes';
 import {
   ambiguousOwned,
@@ -46,7 +48,6 @@ import {
   ownedFlagsOnce,
   pickedFlagsIn,
   withOwnedPicks,
-  // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 } from './translate-owned-picks';
 import { suboptionOptionsOf, withRollScope } from './translate-roll-options';
 import { withSkillPathChoices } from './translate-skill-raises';
@@ -130,10 +131,7 @@ function localized(value: unknown, context: RuleContext, unresolved: Array<Unres
   );
 }
 
-/**
- * `raw` with Foundry's base `label`, which names what the element produces on the sheet (a modifier's breakdown line,
- * a toggle), as Pioneer's `display.label`.
- */
+/** `raw` with Foundry's base `label` (a modifier's breakdown line, a toggle) as Pioneer's `display.label`. */
 function withDisplayLabel<Raw>(raw: Raw): Raw | Readonly<Record<string, unknown>> {
   if (typeof raw !== 'object' || raw === null || !('label' in raw) || typeof raw.label !== 'string') {
     return raw;
@@ -144,6 +142,9 @@ function withDisplayLabel<Raw>(raw: Raw): Raw | Readonly<Record<string, unknown>
 
   return { ...rest, display: { ...display, label } };
 }
+
+const withLabel = <Raw>(raw: Raw): Raw | Readonly<Record<string, unknown>> =>
+  withMartialProficiency(withDisplayLabel(raw));
 
 /** How an entry's elements resolve: references to other entries, and lang keys with the entry's own name. */
 export interface RuleContext {
@@ -198,7 +199,7 @@ function prepareRule(
   },
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
-  const text = withDisplayLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
+  const text = withLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
   const rolled = withRollScope(text, { item: context.values.item, suboptioned, weapon: context.weapon });
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);

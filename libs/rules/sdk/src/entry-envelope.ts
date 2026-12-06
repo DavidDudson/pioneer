@@ -12,7 +12,7 @@ import { ContentLevel } from './units';
 
 const TRAITS_MAX = 32;
 const SOURCES_MAX = 8;
-const SUPERSEDES_MAX = 8;
+const SUPERSEDES_MAX = 10;
 
 /** Where an entry lives; `kind` follows, then the rest of the envelope (content-model.md, "Content entry"). */
 export const address = { id: ContentId, pack: PackId };

@@ -925,16 +925,6 @@
       "foundry": "Compendium.pf2e.classfeatures.Item.vky5bQfK7SG3uOMA",
       "gaps": [
         {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": ["item:category:martial"],
-            "key": "MartialProficiency",
-            "label": "PF2E.Actor.Character.Proficiency.Attack.Martial",
-            "sameAs": "simple"
-          }
-        },
-        {
           "type": "field",
           "reason": "unmapped-field",
           "field": "subfeatures.suppressedFeatures",
@@ -6267,51 +6257,9 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:crescent-cross-training",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FZVKV1529A2jWYSH",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": ["item:base:crescent-cross"],
-            "key": "MartialProficiency",
-            "label": "PF2E.Weapon.Base.crescent-cross",
-            "sameAs": "simple"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:crossbow-infiltrator-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.NwMiszlcqNZWtezq",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": [
-              {
-                "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow"]
-              }
-            ],
-            "key": "MartialProficiency",
-            "label": "PF2E.SpecificRule.MartialProficiency.HandCrossbowGauntletBow",
-            "sameAs": "simple"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "MartialProficiency",
-          "raw": {
-            "definition": ["item:base:repeating-hand-crossbow"],
-            "key": "MartialProficiency",
-            "label": "PF2E.Weapon.Base.repeating-hand-crossbow",
-            "sameAs": "martial"
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"

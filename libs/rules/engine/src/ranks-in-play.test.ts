@@ -14,6 +14,13 @@ const proficiency = (selector: string, rank: string, predicate?: ReadonlyArray<J
   return predicate === undefined ? element : { ...element, predicate };
 };
 
+const martial = (extra: Record<string, JsonValue>): RuleJson => ({
+  ...extra,
+  key: 'MartialProficiency',
+  slug: 'm',
+  definition: [],
+});
+
 function ranksOf(elements: ReadonlyArray<RuleJson>, options: ReadonlyArray<string> = []): Record<string, string> {
   const rules = elements.map((element, rule) => inPlay(element, 'cleric', { rule }));
 
@@ -45,6 +52,23 @@ describe('ranksInPlay', () => {
     ];
 
     expect(ranksOf(elements, ['self:level:1'])).toEqual({ 'class-dc': 'trained' });
+  });
+
+  test('a MartialProficiency takes its sameAs category rank, held to maxRank, or its value, trained when it has none', () => {
+    expect(ranksOf([proficiency('attack:simple', 'expert'), martial({ sameAs: 'simple' })])).toEqual({
+      'attack:simple': 'expert',
+      'attack:m': 'expert',
+    });
+    expect(ranksOf([proficiency('attack:simple', 'master'), martial({ sameAs: 'simple', maxRank: 'expert' })])).toEqual(
+      {
+        'attack:simple': 'master',
+        'attack:m': 'expert',
+      },
+    );
+    expect(ranksOf([martial({})])).toEqual({ 'attack:m': 'trained' });
+    expect(ranksOf([martial({ value: 'master' })])).toEqual({ 'attack:m': 'master' });
+    expect(ranksOf([martial({ kind: 'defense' })])).toEqual({});
+    expect(ranksOf([martial({ sameAs: 'simple' })])).toEqual({});
   });
 
   test('other rule elements raise nothing', () => {

@@ -1760,7 +1760,8 @@
         "type": "worn",
         "slot": "clothing"
       }
-    }
+    },
+    "supersedes": ["a2c3ed77-b337-5a01-a762-c8326320cde7"]
   },
   {
     "id": "cf279ec3-cb84-5610-982b-34848997597f",
