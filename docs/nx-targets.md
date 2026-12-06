@@ -11,6 +11,7 @@ sharding `configurations`, and the Angular and Bun builds that differ per projec
 | `lint-templates`                                                                                 | `tools/nx/targets/lint-templates.ts`: Angular projects that have `.html` files               |
 | `test` (Angular)                                                                                 | `tools/nx/targets/angular-test.ts`: a `tsconfig.spec.json`; `src/test-setup.ts` when present |
 | `test` (Bun)                                                                                     | `tools/nx/targets/bun-test.ts`: a project with `*.test.ts` files                             |
+| `content-import-dry-run`, `content-coverage`                                                     | `tools/nx/targets/content-tools.ts`: read-only content tools, on `content-packs` only        |
 | `test-storybook`                                                                                 | `tools/nx/targets/test-storybook.ts`: a `.storybook/vitest.config.ts`                        |
 | `build`, `verify-dev-free` defaults                                                              | `nx.json` `targetDefaults`; `project.json` gives the command                                 |
 | `build`, `serve` of `web`; `build`, `serve`, `db-*` of `api`; `build` of `edge`; `verify-styles` | `project.json`: one project each, with project-specific options                              |
