@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796556270282,
+  "lastUpdate": 1796556476730,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9598,6 +9598,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a98d1f9b4b3b428983cecb5d54d2d632571f3adc",
+          "message": "perf(rules): stop tsc inferring the pack JSON in rules-catalog specs (#2833)\n\nEleven specs and testing/condition-entries imported content/packs JSON by\nliteral specifier, so resolveJsonModule made tsc infer 13 pack files\n(195k lines) on every rules-catalog typecheck. Read them through\ntesting/pack-entries, which builds the specifier at runtime and validates\nwith ContentEntryFile.\n\nrules-catalog tsc --noEmit: check time 14.36s -> 2.20s, types 409k -> 156k,\nmemory 1.25 GB -> 0.57 GB.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T21:22:58+10:00",
+          "tree_id": "7a9a8d4e040c2bf09a28f0bb872ea7f3751e5d15",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a98d1f9b4b3b428983cecb5d54d2d632571f3adc"
+        },
+        "date": 1796556471959,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4838,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 229,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7084,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
