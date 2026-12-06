@@ -1762,6 +1762,7 @@
     },
     "companionCard": {
       "hitPoints": "Points de vie",
+      "maxHitPoints": "Points de vie maximum",
       "temp": "{count} points de vie temporaires",
       "armorClass": "CA",
       "fortitude": "Vigueur",

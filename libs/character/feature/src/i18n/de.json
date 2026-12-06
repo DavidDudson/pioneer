@@ -661,6 +661,16 @@
       "senses": "Sinne: {list}",
       "special": "Besonderes: {line}",
       "strike": "Schlag {attack}, {dice}{die} {bonus} {type}",
+      "lines": {
+        "statBlock": "Art",
+        "tier": "Stufe {tier}",
+        "level": "Stufe",
+        "proficiency": "Übung {rank}",
+        "attribute": "Modifikator {attribute}",
+        "base": "Grundwert",
+        "master": "Ihr eigener",
+        "ability": "Fähigkeit des Vertrauten"
+      },
       "replace": "Ersetzen",
       "release": "Freilassen"
     },
