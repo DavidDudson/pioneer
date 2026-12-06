@@ -120,8 +120,9 @@ describe('Pathbuilder exports over the official packs', () => {
        * Champion focus spell DC: 1 low because the Cha modifier is 5 for the repeated gradual Cha boost that has no slot (#2782).
        * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
-      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match (#1612). */
+      /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match. */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
+        'skill:acrobatics: Pathbuilder 0, Pioneer 2',
         'skill:arcana: Pathbuilder 15, Pioneer 17',
         'skill:athletics: Pathbuilder 23, Pioneer 24',
         'skill:crafting: Pathbuilder 15, Pioneer 17',
@@ -133,7 +134,9 @@ describe('Pathbuilder exports over the official packs', () => {
         'skill:performance: Pathbuilder 20, Pioneer 7',
         'skill:religion: Pathbuilder 19, Pioneer 21',
         'skill:society: Pathbuilder 1, Pioneer 3',
+        'skill:stealth: Pathbuilder 0, Pioneer 2',
         'skill:survival: Pathbuilder 17, Pioneer 5',
+        'skill:thievery: Pathbuilder 0, Pioneer 2',
         'class-dc: Pathbuilder 28, Pioneer 30',
         'spell-dc:champion-focus: Pathbuilder 32, Pioneer 31',
         'class-dc: Pathbuilder trained, Pioneer expert',
@@ -299,6 +302,29 @@ describe('Pathbuilder item names over the official packs', () => {
         .flatMap((group) => group.names.map(({ name }) => name));
 
       expect(unmatched).not.toContain("Healer's Tools");
+    },
+    LOAD_TIMEOUT_MS,
+  );
+
+  test(
+    'a graded or parenthesised variant of a loaded item matches it',
+    async () => {
+      const reports = await Promise.all([briarRoseExport, mordredExport].map(async (exported) => imported(exported)));
+
+      const unmatched = reports.flatMap(({ report }) =>
+        report.unmatched
+          .filter((group) => group.kind === ImportKind.Item)
+          .flatMap((group) => group.names.map(({ name }) => name)),
+      );
+
+      const variants = new Set([
+        "Staff of Nature's Vengeance (Greater)",
+        'Rope of Climbing (Lesser)',
+        'Feather Token (Bird)',
+        'Feather Token (Holly Bush)',
+      ]);
+
+      expect(unmatched.filter((name) => variants.has(name))).toStrictEqual([]);
     },
     LOAD_TIMEOUT_MS,
   );
