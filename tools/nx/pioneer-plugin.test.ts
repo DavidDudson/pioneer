@@ -125,23 +125,29 @@ describe('test-storybook', () => {
 });
 
 describe('content tools', () => {
-  test('only the read-only forms are cached, with the tool sources, libraries and content as inputs', () => {
-    const targets = inferContentTools();
+  const targets = inferContentTools();
 
+  test('only the read-only forms are cached, with no outputs', () => {
     expect(Object.keys(targets)).toStrictEqual(['content-import-dry-run', 'content-coverage']);
 
     for (const target of Object.values(targets)) {
       expect(target.cache).toBe(true);
       expect('outputs' in target).toBe(false);
-      expect(target.inputs).toContain('{workspaceRoot}/content/**/*');
-      expect(target.inputs).toContain('{workspaceRoot}/tools/content-import/**/*');
+      expect(target.command).not.toContain('aon-');
     }
   });
 
-  test('the dry run is forced with --dry-run and nothing fetches live pages', () => {
-    const { 'content-import-dry-run': dryRun } = inferContentTools();
+  test.each(Object.entries(targets))(
+    '%s reruns when a tool source, library or content file changes',
+    (_name, target) => {
+      expect(target.inputs).toContain('{workspaceRoot}/tools/content-import/**/*');
+      expect(target.inputs).toContain('{workspaceRoot}/libs/**/*');
+      expect(target.inputs).toContain('{workspaceRoot}/content/**/*');
+      expect(target.inputs).toContain('sharedGlobals');
+    },
+  );
 
-    expect(dryRun.command).toBe('bun tools/content-import/main.ts --dry-run');
-    expect(Object.values(inferContentTools()).some((target) => target.command.includes('aon-'))).toBe(false);
+  test('the dry run is forced with --dry-run', () => {
+    expect(targets['content-import-dry-run'].command).toBe('bun tools/content-import/main.ts --dry-run');
   });
 });
