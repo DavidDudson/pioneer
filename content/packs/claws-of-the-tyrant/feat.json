@@ -1265,12 +1265,29 @@
                 ]
               },
               "terrain-attunement:gravelands",
-              "attunement-shift:gravelands"
+              "option:attunement-shift:gravelands"
             ]
           }
         ],
         "display": {
           "label": "Geomancer Dedication"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:attunement-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gravelands",
+            "label": "Gravelands"
+          }
+        ],
+        "predicate": ["feat:attunement-shift"],
+        "priority": 49,
+        "display": {
+          "label": "Attunement Shift"
         }
       }
     ],

@@ -1807,32 +1807,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "feat:synergistic-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WAWaew53zpTFVwQM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "synergistic-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "feat:tail-spin",
       "foundry": "Compendium.pf2e.feats-srd.Item.rnEfO5eyRw7Fywzb",
       "gaps": [

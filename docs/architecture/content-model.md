@@ -919,9 +919,9 @@ FlatModifier` appends the import's rules of the keys named to the committed entr
 - **Roll options.** A `RollOption`'s `option` gets the same `option:` namespace when bare, its `domain` is read as a
   selector (`performance` is `skill:performance`), its `label` is the toggle's `display.label`, and a suboption
   labelled `{item|name}` takes its item's name. `alwaysActive`, `placement` and `phase` only steer Foundry's sheet
-  and are dropped. `mergeable` (suboptions pooled across items into one choice), `disabledIf`, a `toggleable` that is
-  not a flag (`totm`), `count`, `requiresEquipped` and an option read from an actor flag have no Pioneer meaning yet
-  and stay in the backlog.
+  and are dropped. `mergeable` (suboptions pooled across items into one choice) is carried as a flag; the engine
+  does not pool yet (#817). `disabledIf`, a `toggleable` that is not a flag (`totm`), `count`, `requiresEquipped` and an
+  option read from an actor flag have no Pioneer meaning yet and stay in the backlog.
 - **Choice sets.** A `ChoiceSet`'s camel-case `flag` becomes a slug (`fighterSkill` is `fighter-skill`), and one with no
   flag takes the slug of its item, as Foundry does. A choice's numeric value is text, its predicate reads bare roll
   options as above, and its icon and the set's `adjustName` are dropped. `choices` as a list, a query by `itemType`

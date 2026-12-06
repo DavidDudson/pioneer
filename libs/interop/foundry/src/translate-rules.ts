@@ -48,7 +48,7 @@ import {
   withOwnedPicks,
   // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 } from './translate-owned-picks';
-import { withRollOption } from './translate-roll-options';
+import { suboptionOptionsOf, withRollOption, withSuboptionPredicates } from './translate-roll-options';
 import { withSkillPathChoices } from './translate-skill-raises';
 import { withoutStrikeExtras, withStrikeDamage, withStrikeScope } from './translate-strike';
 import { withoutDropped } from './translate-token-rules';
@@ -187,11 +187,17 @@ function prepareRule(
     unresolved,
     owned,
     entry,
-  }: { readonly unresolved: Array<UnresolvedKey>; readonly owned: ReadonlySet<string>; readonly entry: ContentId },
+    suboptioned,
+  }: {
+    readonly unresolved: Array<UnresolvedKey>;
+    readonly owned: ReadonlySet<string>;
+    readonly entry: ContentId;
+    readonly suboptioned: ReadonlySet<string>;
+  },
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
   const text = withDisplayLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
-  const rolled = withRollOption(withNamespacedOptions(text), context.values.item);
+  const rolled = withRollOption(withNamespacedOptions(withSuboptionPredicates(text, suboptioned)), context.values.item);
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
   const granted = withGrants(withPioneerFormula(options), references, entry);
@@ -323,9 +329,10 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const listed = kept.map((raw) => withFlatPicks(withPooledChoices(raw, pools), pools));
   const granted = withChoiceObjects(withFormSpeedBrackets(withGrantedItems(listed, references)));
   const owned = ownedFlagsOf(granted);
+  const suboptioned = suboptionOptionsOf(granted);
 
   const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) => {
-    const rule = prepareRule(raw, context, { unresolved, owned, entry });
+    const rule = prepareRule(raw, context, { unresolved, owned, entry, suboptioned });
 
     // The backlog keeps a ChoiceSet over a pool as Foundry wrote it, not as the pool listed it.
     return { raw: withPoolPath(rule.raw, kept, pools), plain: rule.plain, chosen: rule.chosen };

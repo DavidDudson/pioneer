@@ -17436,6 +17436,16 @@
             "or": ["frozen-heart-first:icy-claws", "frozen-heart-second:icy-claws"]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "self:heart-of-ice",
+        "predicate": [
+          {
+            "or": ["option:frozen-heart-first:heart-of-ice", "option:frozen-heart-second:heart-of-ice"]
+          }
+        ]
       }
     ],
     "externalIds": {

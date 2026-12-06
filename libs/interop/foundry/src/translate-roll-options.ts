@@ -7,12 +7,14 @@ import { namespaced, selectorOf } from './translate-modifiers';
 /**
  * Foundry's `RollOption` in Pioneer's spelling (ADR-0008): the option it sets is in a namespace, a domain is a selector
  * in Pioneer's vocabulary, and fields that only steer where Foundry shows the toggle are dropped. What this cannot
- * carry over (`mergeable` toggles that pool their suboptions across items, `disabledIf`, a `toggleable` that is not a
- * flag, `count`, `requiresEquipped`) is left as it is, so the element fails and is kept for the backlog.
+ * carry over (`alwaysActive`, `disabledIf`, a `toggleable` that is not a flag, `count`, `requiresEquipped`) is left as it is, so the element fails and is kept for the backlog.
  */
 
-/** Fields that only place a toggle on Foundry's sheet or time its derivation, with no effect on the option it sets. */
-const PLACEMENT_FIELDS: ReadonlySet<string> = new Set(['alwaysActive', 'placement', 'phase']);
+/**
+ * Fields that only place a toggle on Foundry's sheet or time its derivation, with no effect on the option it sets.
+ * `alwaysActive` is not one: it keeps a toggle on with only its suboption changeable, which a toggle cannot say yet.
+ */
+const PLACEMENT_FIELDS: ReadonlySet<string> = new Set(['placement', 'phase']);
 
 /** What Foundry writes in a suboption's label for the name of the item the suboption is on. */
 const ITEM_NAME = '{item|name}';
@@ -25,6 +27,76 @@ function suboptionOf<Raw>(suboption: Raw, item: string): Raw | Fields {
   const { label } = suboption;
 
   return { ...suboption, label: label === ITEM_NAME ? item : label };
+}
+
+/** A predicate statement with each `<option>:<tail>` of one of `options` under the `option` namespace, as the toggle sets it. */
+function suboptionStatement(statement: unknown, options: ReadonlySet<string>): unknown {
+  if (typeof statement === 'string') {
+    const [head] = statement.split(':');
+
+    return head !== undefined && head !== statement && options.has(head)
+      ? namespaced(`option:${statement}`)
+      : statement;
+  }
+
+  if (typeof statement !== 'object' || statement === null || Array.isArray(statement)) {
+    return statement;
+  }
+
+  return Object.fromEntries(
+    Object.entries(statement).map(([operator, operand]) => [
+      operator,
+      Array.isArray(operand)
+        ? operand.map((each: unknown) => suboptionStatement(each, options))
+        : suboptionStatement(operand, options),
+    ]),
+  );
+}
+
+/** `value` with every `predicate` list in it (a suboption's too) read by `suboptionStatement`. */
+function suboptionPredicates(value: unknown, options: ReadonlySet<string>): unknown {
+  if (Array.isArray(value)) {
+    return value.map((each: unknown) => suboptionPredicates(each, options));
+  }
+
+  if (typeof value !== 'object' || value === null) {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.entries(value).map(([field, each]) => [
+      field,
+      field === 'predicate' && Array.isArray(each)
+        ? each.map((statement: unknown) => suboptionStatement(statement, options))
+        : suboptionPredicates(each, options),
+    ]),
+  );
+}
+
+/** The bare options of the `RollOption`s of `raws` that offer suboptions. */
+export function suboptionOptionsOf(raws: ReadonlyArray<unknown>): ReadonlySet<string> {
+  return new Set(
+    raws.flatMap((raw) =>
+      typeof raw === 'object' &&
+      raw !== null &&
+      'key' in raw &&
+      raw.key === RuleElementKey.RollOption &&
+      'option' in raw &&
+      typeof raw.option === 'string' &&
+      !raw.option.includes(':') &&
+      'suboptions' in raw
+        ? [raw.option]
+        : [],
+    ),
+  );
+}
+
+/**
+ * An element whose predicates read `<option>:<suboption>` of a toggle of its own entry (`divine-spark:bands`), with the
+ * option under the `option` namespace the toggle gives it, as a bare roll option is. Foundry writes the option bare.
+ */
+export function withSuboptionPredicates(raw: unknown, options: ReadonlySet<string>): unknown {
+  return options.size === 0 ? raw : suboptionPredicates(raw, options);
 }
 
 /**

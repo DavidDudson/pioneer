@@ -1529,40 +1529,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "class-feature:masterful-hunter-precision",
-      "foundry": "Compendium.pf2e.classfeatures.Item.BJYSUbFUGcTLaPDn",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.SpecificRule.Ranger.HuntersEdge.Precision.ToggleLabel",
-            "mergeable": true,
-            "option": "precision-hunters-edge",
-            "suboptions": [
-              {
-                "label": "PF2E.SpecificRule.Numbers.Ordinals.Second",
-                "value": "second-hit"
-              },
-              {
-                "label": "PF2E.SpecificRule.Numbers.Ordinals.Third",
-                "predicate": [
-                  {
-                    "gte": ["self:level", 19]
-                  }
-                ],
-                "value": "third-hit"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "class-feature:medium-armor-expertise",
       "foundry": "Compendium.pf2e.classfeatures.Item.FCEp9jjxxgRJDJV3",
       "gaps": [
@@ -6772,32 +6738,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:bond-conservation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vhHKUooXX3PYqGaU",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "bond-conservation"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:bonded-animal",
       "foundry": "Compendium.pf2e.feats-srd.Item.pLjvgeqwHrYdg411",
       "gaps": [
@@ -6893,32 +6833,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:call-and-response",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JOq4Xe49A04YycRz",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "call-and-response"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:canny-acumen",
       "foundry": "Compendium.pf2e.feats-srd.Item.i4yRvVwvXbGZDsD1",
       "gaps": [
@@ -6956,32 +6870,6 @@
             "mode": "upgrade",
             "path": "{item|flags.system.rulesSelections.cannyAcumen}",
             "value": "ternary(gte(@actor.level,17),3,2)"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:cast-down",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lGCFVYjL9Lp5m9Ex",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "cast-down"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7138,116 +7026,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:conceal-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sIeuPW0j39fTZm08",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "conceal-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:convincing-illusion",
       "foundry": "Compendium.pf2e.feats-srd.Item.bSXcyu7ExWq9qUzG",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-advance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sv3ywEHaab9oZ3Nj",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-advance"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-assault",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Asb0UsQqeATsxqFJ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-assault"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:courageous-onslaught",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8C9qo5LL9J0UTNGc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "courageous-onslaught"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -7276,32 +7060,6 @@
           "raw": {
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.feat}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:current-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ajesR7y0jWzqjAgc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "current-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7369,58 +7127,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:defensive-coordination",
-      "foundry": "Compendium.pf2e.feats-srd.Item.515N9nl9ChZwLWKR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "defensive-coordination"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:defensive-recovery",
-      "foundry": "Compendium.pf2e.feats-srd.Item.d1ktdX1Fk37dG5ms",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "defensive-recovery"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:defy-death",
       "foundry": "Compendium.pf2e.feats-srd.Item.OXhrwQgnZdOi81Yi",
       "gaps": [
@@ -7473,32 +7179,6 @@
             "mode": "add",
             "path": "flags.system.fighterDedicationCount",
             "value": 1
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:divine-infusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JcXzKwrdMkNszrJQ",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "divine-infusion"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7722,58 +7402,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:ebb-and-flow",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xSJaOcdhqDF1CBs3",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "ebb-and-flow"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:echoing-channel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.T4Xm8vYtnGMOM0Cw",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "echoing-channel"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:elemental-shape",
       "foundry": "Compendium.pf2e.feats-srd.Item.F0MYBfiyOD8YHq5t",
       "gaps": [
@@ -7810,32 +7438,6 @@
               "label": "PF2E.SpecificLore.Elf",
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:energy-ablation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.iS4Vc2zv7vgL5mnX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "energy-ablation"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -7990,24 +7592,6 @@
       "slug": "feat:explosive-arrival",
       "foundry": "Compendium.pf2e.feats-srd.Item.y9lH4EqTGTHvqbNr",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "explosive-arrival"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -8327,59 +7911,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:forcible-energy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UJafwv306v75Syy7",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "forcible-energy"
-              }
-            ],
-            "toggleable": true,
-            "value": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:form-control",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RsluSLtSWq1vN8Hc",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "form-control"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:gang-up",
       "foundry": "Compendium.pf2e.feats-srd.Item.XRahcvEPEAEdGUn8",
       "gaps": [
@@ -8401,24 +7932,6 @@
       "slug": "feat:garland-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.qUoAthRX9cNVHT9s",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "garland-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -8711,32 +8224,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:harmonize",
-      "foundry": "Compendium.pf2e.feats-srd.Item.21YWBdoXGmj60vdI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "harmonize"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:healing-hands",
       "foundry": "Compendium.pf2e.feats-srd.Item.zYhcEX4JnrZ08HfV",
       "gaps": [
@@ -8750,32 +8237,6 @@
             },
             "predicate": ["item:slug:heal"],
             "selector": ["spell-damage", "spell-healing"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:healing-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.85V3vdew0gykEtmu",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "healing-transformation"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -8814,24 +8275,6 @@
       "slug": "feat:heroic-recovery",
       "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "heroic-recovery"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
@@ -8894,32 +8337,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:in-tune",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6FCWkhOo9NqfLKqV",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "in-tune"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -9132,32 +8549,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:ley-line-conduit",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BQkk7qSSRTFc5jNG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "ley-line-conduit"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:lightning-swap",
       "foundry": "Compendium.pf2e.feats-srd.Item.657SMUB2N9VZOgYp",
       "gaps": [
@@ -9309,32 +8700,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:martyr",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fFfRsvDavUsTBDF2",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "martyr"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:master-bard-spellcasting",
       "foundry": "Compendium.pf2e.feats-srd.Item.eJNzP21lFPV3zWkm",
       "gaps": [
@@ -9434,24 +8799,6 @@
       "slug": "feat:melodious-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.kh4bTBgi3C9CjwHK",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "melodious-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ItemAlteration",
@@ -9662,32 +9009,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:nonlethal-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6QOcQ8ooP1vjQACX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "nonlethal-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:oddity-identification",
       "foundry": "Compendium.pf2e.feats-srd.Item.hDGosy2ZTwnyctEP",
       "gaps": [
@@ -9715,32 +9036,6 @@
               "label": "{item|name}",
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:overwhelming-energy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tXNfWDa6P7bCKrCt",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "overwhelming-energy"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -9946,32 +9241,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:quickened-casting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.z2ptq23nNBOeEI7H",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "quickened-casting"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:ranger-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.R00qiDE5pBctgtyU",
       "gaps": [
@@ -10062,32 +9331,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:reach-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BWomK7EVY0WXxWgh",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "reach-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:reactive-striker",
       "foundry": "Compendium.pf2e.feats-srd.Item.OqU6QXkMrZqToEEi",
       "gaps": [
@@ -10132,32 +9375,6 @@
             "selector": "reflex",
             "type": "circumstance",
             "value": "@actor.system.attributes.shield.ac"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:remediate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.H5uZqYVClk3s62ce",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "remediate"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -10324,32 +9541,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:scintillating-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.DSmYJvCHMvZCP0aD",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "scintillating-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:scion-of-many-planes",
       "foundry": "Compendium.pf2e.feats-srd.Item.oM5TORDkpchJF0R2",
       "gaps": [
@@ -10382,24 +9573,6 @@
       "slug": "feat:secondary-detonation-array",
       "foundry": "Compendium.pf2e.feats-srd.Item.cFQKqLf6InMDzADv",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "secondary-detonation-array"
-              }
-            ],
-            "toggleable": true
-          }
-        },
         {
           "type": "rule",
           "key": "ActiveEffectLike",
@@ -10662,32 +9835,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:snowdrift-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ds9dNclMMiDBKRtm",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "snowdrift-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:soaring-shape",
       "foundry": "Compendium.pf2e.feats-srd.Item.wNHUryoRzlfDCFAd",
       "gaps": [
@@ -10741,24 +9888,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.TyWFsX9DliAdAVs8",
       "gaps": [
         {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "sow-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[against]"
         }
@@ -10788,32 +9917,6 @@
         {
           "type": "markup",
           "markup": "table[style]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:split-hex",
-      "foundry": "Compendium.pf2e.feats-srd.Item.KpF7RenGBXIMMGPX",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "split-hex"
-              }
-            ],
-            "toggleable": true
-          }
         }
       ]
     },
@@ -10911,32 +10014,6 @@
             "label": "PF2E.SpecificRule.TOTMToggle.OffGuard",
             "option": "target:condition:off-guard",
             "toggleable": "totm"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:thunderclap-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vYfRgneZnHYBzUy5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "thunderclap-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]
@@ -11237,32 +10314,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:unusual-composition",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tonJdHGheKZ16tMI",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "unusual-composition"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:verdant-weapon",
       "foundry": "Compendium.pf2e.feats-srd.Item.qPFWEyihvbWsCcUv",
       "gaps": [
@@ -11361,32 +10412,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:vigorous-anthem",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4SKech3n0F38HrR5",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "vigorous-anthem"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:virtuosic-performer",
       "foundry": "Compendium.pf2e.feats-srd.Item.lFwfUvH2708rl6i3",
       "gaps": [
@@ -11447,32 +10472,6 @@
                 "text": "{item|description}"
               }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:widen-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FoWO4RnHRwfEIC7Q",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "widen-spell"
-              }
-            ],
-            "toggleable": true
           }
         }
       ]

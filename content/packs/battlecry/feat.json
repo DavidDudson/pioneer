@@ -8890,7 +8890,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:intimidating-spell", "option:damaging-effect"]
+        "predicate": ["option:spellshape:intimidating-spell", "option:damaging-effect"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "intimidating-spell",
+            "label": "Intimidating Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

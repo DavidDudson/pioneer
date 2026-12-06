@@ -514,7 +514,7 @@
         "level": 10,
         "predicate": [
           {
-            "not": "magical-commanders-banner:arcane-standard"
+            "not": "option:magical-commanders-banner:arcane-standard"
           }
         ]
       },
@@ -523,7 +523,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "arcane-standard",
+            "label": "Arcane Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -662,7 +678,7 @@
         "level": 20,
         "predicate": [
           {
-            "not": "magical-commanders-banner:arcane-standard-greater"
+            "not": "option:magical-commanders-banner:arcane-standard-greater"
           }
         ]
       },
@@ -671,7 +687,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "arcane-standard-greater",
+            "label": "Arcane Standard (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -932,7 +964,7 @@
         "level": 14,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-creeping-death-greater"
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-greater"
           }
         ]
       },
@@ -941,7 +973,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 14,
-        "predicate": ["magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-creeping-death-greater",
+            "label": "Banner of Creeping Death (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1077,7 +1125,7 @@
         "level": 4,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-creeping-death-lesser"
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-lesser"
           }
         ]
       },
@@ -1086,7 +1134,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 4,
-        "predicate": ["magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-creeping-death-lesser",
+            "label": "Banner of Creeping Death (Lesser)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1222,7 +1286,7 @@
         "level": 19,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-creeping-death-major"
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-major"
           }
         ]
       },
@@ -1231,7 +1295,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 19,
-        "predicate": ["magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-creeping-death-major",
+            "label": "Banner of Creeping Death (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1367,7 +1447,7 @@
         "level": 9,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-creeping-death-moderate"
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-moderate"
           }
         ]
       },
@@ -1376,7 +1456,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 9,
-        "predicate": ["magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-creeping-death-moderate",
+            "label": "Banner of Creeping Death (Moderate)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1503,7 +1599,7 @@
         "level": 8,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-piercing-shards"
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards"
           }
         ]
       },
@@ -1512,7 +1608,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 8,
-        "predicate": ["magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-piercing-shards",
+            "label": "Banner of Piercing Shards"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1639,7 +1751,7 @@
         "level": 13,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-piercing-shards-greater"
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards-greater"
           }
         ]
       },
@@ -1648,7 +1760,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 13,
-        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-piercing-shards-greater",
+            "label": "Banner of Piercing Shards (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1775,7 +1903,7 @@
         "level": 18,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-piercing-shards-major"
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards-major"
           }
         ]
       },
@@ -1784,7 +1912,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-piercing-shards-major",
+            "label": "Banner of Piercing Shards (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1850,7 +1994,7 @@
         ],
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-the-restful"
+            "not": "option:magical-commanders-banner:banner-of-the-restful"
           }
         ]
       },
@@ -1865,7 +2009,23 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-the-restful",
+            "label": "Banner of the Restful"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -1908,7 +2068,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-the-restful-greater",
+            "label": "Banner of the Restful (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.gIzTEarIzmm037vP"
     },
@@ -1949,7 +2126,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-the-restful-major",
+            "label": "Banner of the Restful (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.NpyFguDxjWng8MLU"
     },
@@ -2079,7 +2273,7 @@
         "level": 20,
         "predicate": [
           {
-            "not": "magical-commanders-banner:banner-of-the-rising-star"
+            "not": "option:magical-commanders-banner:banner-of-the-rising-star"
           }
         ]
       },
@@ -2088,7 +2282,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "banner-of-the-rising-star",
+            "label": "Banner of the Rising Star"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -2381,7 +2591,7 @@
         "level": 14,
         "predicate": [
           {
-            "not": "magical-commanders-banner:beacon-of-the-wilds"
+            "not": "option:magical-commanders-banner:beacon-of-the-wilds"
           }
         ]
       },
@@ -2390,7 +2600,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 14,
-        "predicate": ["magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "beacon-of-the-wilds",
+            "label": "Beacon of the Wilds"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -2977,7 +3203,7 @@
         ],
         "predicate": [
           {
-            "not": "magical-commanders-banner:blazing-banner"
+            "not": "option:magical-commanders-banner:blazing-banner"
           }
         ]
       },
@@ -2992,7 +3218,23 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "blazing-banner",
+            "label": "Blazing Banner"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -3035,7 +3277,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "blazing-banner-greater",
+            "label": "Blazing Banner (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.WZjEGBpI5evPkZTj"
     },
@@ -3076,7 +3335,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "blazing-banner-major",
+            "label": "Blazing Banner (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.6ULZ5To69HSNrfzE"
     },
@@ -4754,7 +5030,7 @@
         "level": 3,
         "predicate": [
           {
-            "not": "magical-commanders-banner:dawnfire-beacon"
+            "not": "option:magical-commanders-banner:dawnfire-beacon"
           }
         ]
       },
@@ -4763,7 +5039,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 3,
-        "predicate": ["magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "dawnfire-beacon",
+            "label": "Dawnfire Beacon"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -4827,7 +5119,7 @@
         ],
         "predicate": [
           {
-            "not": "magical-commanders-banner:dawnfire-beacon-major"
+            "not": "option:magical-commanders-banner:dawnfire-beacon-major"
           }
         ]
       },
@@ -4841,7 +5133,23 @@
             "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
           }
         ],
-        "predicate": ["magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "dawnfire-beacon-major",
+            "label": "Dawnfire Beacon (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -6036,7 +6344,7 @@
         "level": 10,
         "predicate": [
           {
-            "not": "magical-commanders-banner:flag-of-the-stronghold"
+            "not": "option:magical-commanders-banner:flag-of-the-stronghold"
           }
         ]
       },
@@ -6045,7 +6353,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "flag-of-the-stronghold",
+            "label": "Flag of the Stronghold"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -6095,7 +6419,7 @@
         "level": 20,
         "predicate": [
           {
-            "not": "magical-commanders-banner:flag-of-the-stronghold-major"
+            "not": "option:magical-commanders-banner:flag-of-the-stronghold-major"
           }
         ]
       },
@@ -6104,7 +6428,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "flag-of-the-stronghold-major",
+            "label": "Flag of the Stronghold (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -6796,7 +7136,7 @@
         ],
         "predicate": [
           {
-            "not": "magical-commanders-banner:hexwise-banner"
+            "not": "option:magical-commanders-banner:hexwise-banner"
           }
         ]
       },
@@ -6811,7 +7151,23 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hexwise-banner",
+            "label": "Hexwise Banner"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -6862,7 +7218,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hexwise-banner-major",
+            "label": "Hexwise Banner (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.DIabdidLZbSbq767"
     },
@@ -8088,7 +8461,7 @@
         ],
         "predicate": [
           {
-            "not": "magical-commanders-banner:knaves-standard"
+            "not": "option:magical-commanders-banner:knaves-standard"
           }
         ]
       },
@@ -8103,7 +8476,23 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "knaves-standard",
+            "label": "Knave's Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -8154,7 +8543,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "knaves-standard-greater",
+            "label": "Knave's Standard (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.EMll5weE2BlIic2a"
     },
@@ -8203,7 +8609,24 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "knaves-standard-major",
+            "label": "Knave's Standard (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-srd.Item.1BOmEKzD9ADuAn55"
     },
@@ -10417,7 +10840,7 @@
         "level": 18,
         "predicate": [
           {
-            "not": "magical-commanders-banner:quickened-standard"
+            "not": "option:magical-commanders-banner:quickened-standard"
           }
         ]
       },
@@ -10426,7 +10849,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "quickened-standard",
+            "label": "Quickened Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -12373,7 +12812,7 @@
         "level": 7,
         "predicate": [
           {
-            "not": "magical-commanders-banner:stalwarts-banner"
+            "not": "option:magical-commanders-banner:stalwarts-banner"
           }
         ]
       },
@@ -12382,7 +12821,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 7,
-        "predicate": ["magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "stalwarts-banner",
+            "label": "Stalwart's Banner"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -12512,7 +12967,7 @@
         "level": 12,
         "predicate": [
           {
-            "not": "magical-commanders-banner:stalwarts-banner-greater"
+            "not": "option:magical-commanders-banner:stalwarts-banner-greater"
           }
         ]
       },
@@ -12521,7 +12976,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 12,
-        "predicate": ["magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "stalwarts-banner-greater",
+            "label": "Stalwart's Banner (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -12651,7 +13122,7 @@
         "level": 17,
         "predicate": [
           {
-            "not": "magical-commanders-banner:stalwarts-banner-major"
+            "not": "option:magical-commanders-banner:stalwarts-banner-major"
           }
         ]
       },
@@ -12660,7 +13131,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 17,
-        "predicate": ["magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "stalwarts-banner-major",
+            "label": "Stalwart's Banner (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -12773,7 +13260,7 @@
         "level": 11,
         "predicate": [
           {
-            "not": "magical-commanders-banner:standard-of-the-sure-footed"
+            "not": "option:magical-commanders-banner:standard-of-the-sure-footed"
           }
         ]
       },
@@ -12782,7 +13269,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 11,
-        "predicate": ["magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "standard-of-the-sure-footed",
+            "label": "Standard of the Sure-Footed"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -12842,7 +13345,7 @@
         "level": 10,
         "predicate": [
           {
-            "not": "magical-commanders-banner:standard-of-the-true-ally"
+            "not": "option:magical-commanders-banner:standard-of-the-true-ally"
           }
         ]
       },
@@ -12851,7 +13354,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "standard-of-the-true-ally",
+            "label": "Standard of the True Ally"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13151,7 +13670,7 @@
         "level": 12,
         "predicate": [
           {
-            "not": "magical-commanders-banner:swift-standard"
+            "not": "option:magical-commanders-banner:swift-standard"
           }
         ]
       },
@@ -13160,7 +13679,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 12,
-        "predicate": ["magical-commanders-banner:swift-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:swift-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "swift-standard",
+            "label": "Swift Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13219,7 +13754,7 @@
         "level": 15,
         "predicate": [
           {
-            "not": "magical-commanders-banner:swift-standard-greater"
+            "not": "option:magical-commanders-banner:swift-standard-greater"
           }
         ]
       },
@@ -13228,7 +13763,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 15,
-        "predicate": ["magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "swift-standard-greater",
+            "label": "Swift Standard (Greater)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13287,7 +13838,7 @@
         "level": 18,
         "predicate": [
           {
-            "not": "magical-commanders-banner:swift-standard-major"
+            "not": "option:magical-commanders-banner:swift-standard-major"
           }
         ]
       },
@@ -13296,7 +13847,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "swift-standard-major",
+            "label": "Swift Standard (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13469,7 +14036,7 @@
         "level": 10,
         "predicate": [
           {
-            "not": "magical-commanders-banner:timepiece-standard"
+            "not": "option:magical-commanders-banner:timepiece-standard"
           }
         ]
       },
@@ -13478,7 +14045,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "timepiece-standard",
+            "label": "Timepiece Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13537,7 +14120,7 @@
         "level": 20,
         "predicate": [
           {
-            "not": "magical-commanders-banner:timepiece-standard-major"
+            "not": "option:magical-commanders-banner:timepiece-standard-major"
           }
         ]
       },
@@ -13546,7 +14129,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "timepiece-standard-major",
+            "label": "Timepiece Standard (Major)"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -13902,7 +14501,7 @@
         "level": 7,
         "predicate": [
           {
-            "not": "magical-commanders-banner:titans-standard"
+            "not": "option:magical-commanders-banner:titans-standard"
           }
         ]
       },
@@ -13911,7 +14510,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 7,
-        "predicate": ["magical-commanders-banner:titans-standard", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:titans-standard", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "titans-standard",
+            "label": "Titan's Standard"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -14282,7 +14897,7 @@
         "level": 4,
         "predicate": [
           {
-            "not": "magical-commanders-banner:vandals-banner"
+            "not": "option:magical-commanders-banner:vandals-banner"
           }
         ]
       },
@@ -14291,7 +14906,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 4,
-        "predicate": ["magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "vandals-banner",
+            "label": "Vandal's Banner"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {
@@ -15103,7 +15734,7 @@
         "level": 18,
         "predicate": [
           {
-            "not": "magical-commanders-banner:zealous-banner"
+            "not": "option:magical-commanders-banner:zealous-banner"
           }
         ]
       },
@@ -15112,7 +15743,23 @@
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+        "predicate": ["option:magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:magical-commanders-banner",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "zealous-banner",
+            "label": "Zealous Banner"
+          }
+        ],
+        "predicate": ["feature:commanders-banner"],
+        "display": {
+          "label": "Magical Commander's Banner"
+        }
       }
     ],
     "externalIds": {

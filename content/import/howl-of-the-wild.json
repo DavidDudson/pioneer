@@ -2701,32 +2701,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:gusting-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.riQ8sn3Gpbr3LdtR",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "RollOption",
-          "raw": {
-            "key": "RollOption",
-            "label": "PF2E.TraitSpellshape",
-            "mergeable": true,
-            "option": "spellshape",
-            "placement": "spellcasting",
-            "suboptions": [
-              {
-                "label": "{item|name}",
-                "value": "gusting-spell"
-              }
-            ],
-            "toggleable": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:heightened-instincts",
       "foundry": "Compendium.pf2e.feats-srd.Item.WlFJyOz73m67HmW2",
       "gaps": [

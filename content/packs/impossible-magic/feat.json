@@ -1163,7 +1163,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "analyze-magic",
+            "label": "Analyze Magic"
+          }
+        ],
+        "display": {
+          "label": "Spell Shift"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.7DRL9Rd0lrCpNUbw"
     },
@@ -6789,7 +6805,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "dismantle-spell",
+            "label": "Dismantle Spell"
+          }
+        ],
+        "display": {
+          "label": "Spell Shift"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.oJ7G4avFMtgSxcCd"
     },
@@ -8096,7 +8128,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "elemental-substitution",
+            "label": "Elemental Substitution"
+          }
+        ],
+        "display": {
+          "label": "Spell Shift"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.545PMke3oAzwLvEl"
     },
@@ -12388,7 +12436,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "infuse-void",
+            "label": "Infuse Void"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.nUKEfj7fI91JwO3o"
     },
@@ -15635,7 +15699,7 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["spellshape:ostentatious-arrival"],
+        "predicate": ["option:spellshape:ostentatious-arrival"],
         "display": {
           "label": "Ostentatious Arrival: Creature Trait."
         }
@@ -15665,7 +15729,7 @@
             ]
           }
         ],
-        "predicate": ["spellshape:ostentatious-arrival"]
+        "predicate": ["option:spellshape:ostentatious-arrival"]
       },
       {
         "key": "ItemAlteration",
@@ -15692,7 +15756,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:ostentatious-arrival"]
+        "predicate": ["option:spellshape:ostentatious-arrival"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "ostentatious-arrival",
+            "label": "Ostentatious Arrival"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -15890,7 +15969,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:overburdening-spell"]
+        "predicate": ["option:spellshape:overburdening-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "overburdening-spell",
+            "label": "Overburdening Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -17458,7 +17552,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:reach-of-the-dead"]
+        "predicate": ["option:spellshape:reach-of-the-dead"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reach-of-the-dead",
+            "label": "Reach of the Dead"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -18123,7 +18232,23 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "option:spell-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "redirect-spell",
+            "label": "Redirect Magic"
+          }
+        ],
+        "display": {
+          "label": "Spell Shift"
+        }
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qH25Kn0CkSyOduO9"
     },
@@ -20198,7 +20323,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:skeletal-extension"]
+        "predicate": ["option:spellshape:skeletal-extension"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "skeletal-extension",
+            "label": "Skeletal Extension"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -21737,6 +21877,21 @@
       {
         "key": "GrantItem",
         "item": "c1f1e123-88c2-57b8-9311-da81d19d6200"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spell-shift",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "shift-burden",
+            "label": "Shift Burden"
+          }
+        ],
+        "display": {
+          "label": "Spell Shift"
+        }
       }
     ],
     "externalIds": {
@@ -25379,7 +25534,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:reach-spell"]
+        "predicate": ["option:spellshape:reach-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reach-spell",
+            "label": "Vampiric Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

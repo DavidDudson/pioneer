@@ -73,7 +73,6 @@ describe('RollOption from Foundry', () => {
 
   test('suboptions keep their values, a label naming the item is its name, and placement fields are dropped', () => {
     const { rules, untranslated } = translated({
-      alwaysActive: true,
       domain: 'damage',
       key: RuleElementKey.RollOption,
       option: 'spark-dancer',
@@ -103,10 +102,37 @@ describe('RollOption from Foundry', () => {
     ]);
   });
 
+  test('a mergeable toggle keeps its mergeable flag for the engine to pool its suboptions', () => {
+    const { rules, untranslated } = translated({
+      key: RuleElementKey.RollOption,
+      label: 'PF2E.Label',
+      mergeable: true,
+      option: 'spellshape',
+      placement: 'spellcasting',
+      suboptions: [{ label: '{item|name}', value: 'bloodline-conduit' }],
+      toggleable: true,
+    });
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    expect(rules as ReadonlyArray<unknown>).toEqual([
+      {
+        key: RuleElementKey.RollOption,
+        display: { label: 'Divine Spark' },
+        mergeable: true,
+        option: 'option:spellshape',
+        suboptions: [{ label: 'Bands of Imprisonment', value: 'bloodline-conduit' }],
+        toggleable: true,
+      },
+    ]);
+  });
+
   test.each([
-    ['mergeable', { mergeable: true }],
     ['disabledIf', { disabledIf: [{ not: 'amp-spell' }], disabledValue: false }],
     ['a toggleable that is no flag', { toggleable: 'totm' }],
+    ['a mergeable that is no flag', { mergeable: 'yes' }],
+    ['alwaysActive', { alwaysActive: true }],
     ['count', { count: true }],
     ['requiresEquipped', { requiresEquipped: false }],
     ['an option read from an actor flag', { option: 'draconic-benefactor:{actor|flags.system.dragon}' }],
@@ -114,5 +140,27 @@ describe('RollOption from Foundry', () => {
     const raw = { key: RuleElementKey.RollOption, option: 'finisher', toggleable: true, ...extra };
 
     expect(translated(raw).untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.RollOption, raw }]);
+  });
+
+  test('a predicate reading <option>:<suboption> of a toggle of the entry is under the option namespace', () => {
+    const toggle = {
+      key: RuleElementKey.RollOption,
+      option: 'divine-spark',
+      suboptions: [{ label: 'PF2E.Label', value: 'bands' }],
+      toggleable: true,
+    };
+
+    const { rules, untranslated } = translateRules(
+      ENTRY,
+      [toggle, { key: RuleElementKey.FlatModifier, predicate: ['divine-spark:bands'], selector: 'ac', value: 1 }],
+      { lang: { PF2E: { Label: 'Bands' } }, values: { item: 'Divine Spark' } },
+    );
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+    // The wider type lets toEqual take the partial expected literals.
+    const [, modifier] = rules as ReadonlyArray<{ readonly predicate?: unknown }>;
+
+    expect(modifier?.predicate).toEqual(['option:divine-spark:bands']);
   });
 });

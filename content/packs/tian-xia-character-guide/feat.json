@@ -5306,7 +5306,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:familiars-resolve"]
+        "predicate": ["option:spellshape:familiars-resolve"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "familiars-resolve",
+            "label": "Familiar's Resolve"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -8202,9 +8217,24 @@
             ]
           }
         ],
-        "predicate": ["spellshape:golden-dragons-bounty"],
+        "predicate": ["option:spellshape:golden-dragons-bounty"],
         "display": {
           "label": "Precious Material"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "golden-dragons-bounty",
+            "label": "Golden Dragon's Bounty"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
         }
       }
     ],
@@ -24293,7 +24323,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:vexing-tempest"]
+        "predicate": ["option:spellshape:vexing-tempest"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "vexing-tempest",
+            "label": "Vexing Tempest"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {

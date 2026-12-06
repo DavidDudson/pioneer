@@ -1004,14 +1004,29 @@
         "key": "Resistance",
         "type": ["mental"],
         "value": "floor(@level / 2)",
-        "predicate": ["divine-spark:bands-of-imprisonment"]
+        "predicate": ["option:divine-spark:bands-of-imprisonment"]
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will"],
         "type": "status",
         "value": 1,
-        "predicate": ["divine-spark:bands-of-imprisonment"]
+        "predicate": ["option:divine-spark:bands-of-imprisonment"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bands-of-imprisonment",
+            "label": "Bands of Imprisonment"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -1169,7 +1184,27 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:barrows-edge"]
+        "predicate": ["option:divine-spark:barrows-edge"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "barrows-edge",
+            "label": "Barrow's Edge"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:barrows-edge"]
       }
     ],
     "externalIds": {
@@ -3505,6 +3540,21 @@
       {
         "key": "GrantItem",
         "item": "b2954aef-257f-5aa9-9c79-21d8ad3a03a5"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "eye-catching-spot",
+            "label": "Eye-Catching Spot"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -3642,7 +3692,22 @@
         "key": "Aura",
         "radius": 10,
         "traits": ["aura", "mental"],
-        "predicate": ["divine-spark:fetching-bangles"]
+        "predicate": ["option:divine-spark:fetching-bangles"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "fetching-bangles",
+            "label": "Fetching Bangles"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -3947,7 +4012,7 @@
         "type": "status",
         "value": 1,
         "slug": "gaze-sharp-as-steel-perception",
-        "predicate": ["divine-spark:gaze-sharp-as-steel"]
+        "predicate": ["option:divine-spark:gaze-sharp-as-steel"]
       },
       {
         "key": "FlatModifier",
@@ -3955,7 +4020,23 @@
         "type": "status",
         "value": 2,
         "slug": "gaze-sharp-as-steel-ac",
-        "predicate": ["divine-spark:gaze-sharp-as-steel", "item:ranged"]
+        "predicate": ["option:divine-spark:gaze-sharp-as-steel", "item:ranged"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gaze-sharp-as-steel",
+            "label": "Gaze Sharp as Steel"
+          }
+        ],
+        "priority": 51,
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -4122,7 +4203,43 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:gleaming-blade"]
+        "predicate": ["option:divine-spark:gleaming-blade"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "gleaming-blade",
+            "label": "Gleaming Blade"
+          }
+        ],
+        "predicate": ["gleaming-blade:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:gleaming-blade"]
       }
     ],
     "externalIds": {
@@ -4402,7 +4519,43 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:hands-of-the-wildling"]
+        "predicate": ["option:divine-spark:hands-of-the-wildling"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "hands-of-the-wildling",
+            "label": "Hands of the Wildling"
+          }
+        ],
+        "predicate": ["hands-of-the-wildling:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:hands-of-the-wildling"]
       }
     ],
     "externalIds": {
@@ -4592,6 +4745,21 @@
         ],
         "prompt": "What item will be your ikon?",
         "rollOption": "horn-of-plenty-origin"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "horn-of-plenty",
+            "label": "Horn of Plenty"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -5795,7 +5963,7 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["divine-spark:mirrored-aegis"]
+        "predicate": ["option:divine-spark:mirrored-aegis"]
       },
       {
         "key": "ChoiceSet",
@@ -5841,6 +6009,21 @@
         "mode": "add",
         "value": "divine",
         "priority": 121
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "mirrored-aegis",
+            "label": "Mirrored Aegis"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -6388,7 +6571,27 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:mortal-harvest"]
+        "predicate": ["option:divine-spark:mortal-harvest"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "mortal-harvest",
+            "label": "Mortal Harvest"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:mortal-harvest"]
       }
     ],
     "externalIds": {
@@ -6682,7 +6885,27 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:noble-branch"]
+        "predicate": ["option:divine-spark:noble-branch"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "noble-branch",
+            "label": "Noble Branch"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:noble-branch"]
       }
     ],
     "externalIds": {
@@ -7094,6 +7317,21 @@
         ],
         "display": {
           "label": "Pelt of the Beast — Attunement"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "pelt-of-the-beast",
+            "label": "Pelt of the Beast"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
         }
       }
     ],
@@ -7767,7 +8005,22 @@
         "selectors": ["save:fortitude"],
         "type": "status",
         "value": 1,
-        "predicate": ["divine-spark:scar-of-the-survivor"]
+        "predicate": ["option:divine-spark:scar-of-the-survivor"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "scar-of-the-survivor",
+            "label": "Scar of the Survivor"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -8117,7 +8370,28 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["self:effect:shadow-sheath-weapon", "divine-spark:shadow-sheath"],
+        "predicate": ["self:effect:shadow-sheath-weapon", "option:divine-spark:shadow-sheath"],
+        "priority": 51
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "shadow-sheath",
+            "label": "Shadow Sheath"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["self:effect:shadow-sheath-weapon", "option:divine-spark:shadow-sheath"],
         "priority": 51
       }
     ],
@@ -8355,6 +8629,21 @@
       {
         "key": "GrantItem",
         "item": "f27129ea-cf5c-5475-93cb-507554fcb747"
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "skin-hard-as-horn",
+            "label": "Skin Hard as Horn"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -8506,11 +8795,26 @@
         "type": "circumstance",
         "value": 1,
         "predicate": [
-          "divine-spark:skybearers-belt",
+          "option:divine-spark:skybearers-belt",
           {
             "or": ["action:disarm", "action:grapple", "action:shove", "action:trip"]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "skybearers-belt",
+            "label": "Skybearer's Belt"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -9114,7 +9418,27 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:starshot"]
+        "predicate": ["option:divine-spark:starshot"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "starshot",
+            "label": "Starshot"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:starshot"]
       }
     ],
     "externalIds": {
@@ -10320,7 +10644,22 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 10,
-        "predicate": ["divine-spark:thousand-league-sandals"]
+        "predicate": ["option:divine-spark:thousand-league-sandals"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "thousand-league-sandals",
+            "label": "Thousand-League Sandals"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {
@@ -10488,7 +10827,43 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:titans-breaker"]
+        "predicate": ["option:divine-spark:titans-breaker"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:unarmed-ikon",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "titans-breaker",
+            "label": "Titan's Breaker"
+          }
+        ],
+        "predicate": ["titans-breaker:unarmed"],
+        "display": {
+          "label": "Attack with unarmed ikon"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:titans-breaker"]
       }
     ],
     "externalIds": {
@@ -10682,7 +11057,27 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["divine-spark:unfailing-bow"]
+        "predicate": ["option:divine-spark:unfailing-bow"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unfailing-bow",
+            "label": "Unfailing Bow"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
+      },
+      {
+        "key": "RollOption",
+        "option": "option:exemplar-spirit-damage",
+        "predicate": ["option:divine-spark:unfailing-bow"]
       }
     ],
     "externalIds": {
@@ -11205,7 +11600,22 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["divine-spark:victors-wreath"]
+        "predicate": ["option:divine-spark:victors-wreath"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:divine-spark",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "victors-wreath",
+            "label": "Victor's Wreath"
+          }
+        ],
+        "display": {
+          "label": "Divine Spark"
+        }
       }
     ],
     "externalIds": {

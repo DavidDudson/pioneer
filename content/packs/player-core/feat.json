@@ -6934,7 +6934,22 @@
             ]
           }
         ],
-        "predicate": ["feature:arcane-bond", "spellshape:bond-conservation"]
+        "predicate": ["feature:arcane-bond", "option:spellshape:bond-conservation"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "bond-conservation",
+            "label": "Bond Conservation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -8032,7 +8047,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:call-and-response"]
+        "predicate": ["option:spellshape:call-and-response"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "call-and-response",
+            "label": "Call and Response"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -8680,7 +8710,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:cast-down"]
+        "predicate": ["option:spellshape:cast-down"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "cast-down",
+            "label": "Cast Down"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -11218,7 +11263,7 @@
         "property": "traits",
         "mode": "add",
         "value": "subtle",
-        "predicate": ["spellshape:conceal-spell"]
+        "predicate": ["option:spellshape:conceal-spell"]
       },
       {
         "key": "ItemAlteration",
@@ -11236,7 +11281,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:conceal-spell"]
+        "predicate": ["option:spellshape:conceal-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "conceal-spell",
+            "label": "Conceal Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -11822,7 +11882,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:courageous-advance"]
+        "predicate": ["option:spellshape:courageous-advance"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-advance",
+            "label": "Courageous Advance"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -11900,7 +11975,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:courageous-assault"]
+        "predicate": ["option:spellshape:courageous-assault"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-assault",
+            "label": "Courageous Assault"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -11978,7 +12068,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:courageous-onslaught"]
+        "predicate": ["option:spellshape:courageous-onslaught"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "courageous-onslaught",
+            "label": "Courageous Onslaught"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -12746,6 +12851,21 @@
             ]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "current-spell",
+            "label": "Current Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -13639,7 +13759,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:courageous-advance"]
+        "predicate": ["option:spellshape:courageous-advance"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "defensive-coordination",
+            "label": "Defensive Coordination"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -13743,7 +13878,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:defensive-recovery"]
+        "predicate": ["option:spellshape:defensive-recovery"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "defensive-recovery",
+            "label": "Defensive Recovery"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -15954,7 +16104,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:divine-infusion"]
+        "predicate": ["option:spellshape:divine-infusion"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "divine-infusion",
+            "label": "Divine Infusion"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -18499,7 +18664,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:ebb-and-flow"]
+        "predicate": ["option:spellshape:ebb-and-flow"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "ebb-and-flow",
+            "label": "Ebb and Flow"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -18707,7 +18887,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:echoing-channel"]
+        "predicate": ["option:spellshape:echoing-channel"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "echoing-channel",
+            "label": "Echoing Channel"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -19993,7 +20188,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:energy-ablation"]
+        "predicate": ["option:spellshape:energy-ablation"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "energy-ablation",
+            "label": "Energy Ablation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -21553,7 +21763,7 @@
             "label": "Spirit"
           }
         ],
-        "predicate": ["spellshape:explosive-arrival"],
+        "predicate": ["option:spellshape:explosive-arrival"],
         "display": {
           "label": "Explosive Arrival: Creature Trait"
         }
@@ -21583,7 +21793,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:explosive-arrival"]
+        "predicate": ["option:spellshape:explosive-arrival"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "explosive-arrival",
+            "label": "Explosive Arrival"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -24236,7 +24461,23 @@
             ]
           }
         ],
-        "predicate": ["spellshape:forcible-energy"]
+        "predicate": ["option:spellshape:forcible-energy"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "value": true,
+        "suboptions": [
+          {
+            "value": "forcible-energy",
+            "label": "Forcible Energy"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -24416,7 +24657,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:form-control"]
+        "predicate": ["option:spellshape:form-control"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "form-control",
+            "label": "Form Control"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -24813,7 +25069,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:garland-spell"]
+        "predicate": ["option:spellshape:garland-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "garland-spell",
+            "label": "Garland Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -27221,7 +27492,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:harmonize"]
+        "predicate": ["option:spellshape:harmonize"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "harmonize",
+            "label": "Harmonize"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -27566,7 +27852,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:healing-transformation"]
+        "predicate": ["option:spellshape:healing-transformation"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "healing-transformation",
+            "label": "Healing Transformation"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -27833,7 +28134,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:heroic-recovery"]
+        "predicate": ["option:spellshape:heroic-recovery"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "heroic-recovery",
+            "label": "Heroic Recovery"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -29937,7 +30253,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:in-tune"]
+        "predicate": ["option:spellshape:in-tune"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "in-tune",
+            "label": "In Tune"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -33537,11 +33868,26 @@
           }
         ],
         "predicate": [
-          "spellshape:ley-line-conduit",
+          "option:spellshape:ley-line-conduit",
           {
             "not": "option:cantrip"
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "ley-line-conduit",
+            "label": "Ley Line Conduit"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -35039,7 +35385,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:martyr"]
+        "predicate": ["option:spellshape:martyr"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "martyr",
+            "label": "Martyr"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -36214,7 +36575,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:melodious-spell"]
+        "predicate": ["option:spellshape:melodious-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "melodious-spell",
+            "label": "Melodious Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -38888,7 +39264,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:nonlethal-spell"]
+        "predicate": ["option:spellshape:nonlethal-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "nonlethal-spell",
+            "label": "Nonlethal Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -40425,7 +40816,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:overwhelming-energy"]
+        "predicate": ["option:spellshape:overwhelming-energy"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "overwhelming-energy",
+            "label": "Overwhelming Energy"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -44949,7 +45355,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:quickened-casting"]
+        "predicate": ["option:spellshape:quickened-casting"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "quickened-casting",
+            "label": "Quickened Casting"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -45788,7 +46209,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:reach-spell"]
+        "predicate": ["option:spellshape:reach-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "reach-spell",
+            "label": "Reach Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -47465,7 +47901,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:remediate"]
+        "predicate": ["option:spellshape:remediate"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "remediate",
+            "label": "Remediate"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -50114,7 +50565,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:scintillating-spell"]
+        "predicate": ["option:spellshape:scintillating-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "scintillating-spell",
+            "label": "Scintillating Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -50708,7 +51174,7 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["spellshape:secondary-detonation-array"],
+        "predicate": ["option:spellshape:secondary-detonation-array"],
         "display": {
           "label": "Select a damage type."
         }
@@ -50762,7 +51228,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:secondary-detonation-array"]
+        "predicate": ["option:spellshape:secondary-detonation-array"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "secondary-detonation-array",
+            "label": "Secondary Detonation Array"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -54067,6 +54548,21 @@
             ]
           }
         ]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "snowdrift-spell",
+            "label": "Snowdrift Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -54596,7 +55092,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:courageous-advance"]
+        "predicate": ["option:spellshape:courageous-advance"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "sow-spell",
+            "label": "Sow Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -55668,7 +56179,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:split-hex"]
+        "predicate": ["option:spellshape:split-hex"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "split-hex",
+            "label": "Split Hex"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -59476,7 +60002,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:thunderclap-spell"]
+        "predicate": ["option:spellshape:thunderclap-spell"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "thunderclap-spell",
+            "label": "Thunderclap Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -62660,7 +63201,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:unusual-composition"]
+        "predicate": ["option:spellshape:unusual-composition"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "unusual-composition",
+            "label": "Unusual Composition"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -63766,7 +64322,22 @@
             ]
           }
         ],
-        "predicate": ["spellshape:vigorous-anthem"]
+        "predicate": ["option:spellshape:vigorous-anthem"]
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "vigorous-anthem",
+            "label": "Vigorous Anthem"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
@@ -65163,7 +65734,7 @@
         "property": "area-size",
         "mode": "add",
         "value": 5,
-        "predicate": ["spellshape:widen-spell"]
+        "predicate": ["option:spellshape:widen-spell"]
       },
       {
         "key": "ItemAlteration",
@@ -65180,8 +65751,23 @@
         "property": "area-size",
         "mode": "add",
         "value": 10,
-        "predicate": ["spellshape:widen-spell"],
+        "predicate": ["option:spellshape:widen-spell"],
         "priority": 119
+      },
+      {
+        "key": "RollOption",
+        "option": "option:spellshape",
+        "toggleable": true,
+        "mergeable": true,
+        "suboptions": [
+          {
+            "value": "widen-spell",
+            "label": "Widen Spell"
+          }
+        ],
+        "display": {
+          "label": "Spellshape"
+        }
       }
     ],
     "externalIds": {
