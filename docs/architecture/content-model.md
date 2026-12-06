@@ -64,7 +64,7 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
 | Kind           | `data`                                                                                                                                                                                                                                                                           |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `condition`    | `valued`; `group?`, Foundry's sheet grouping, which says nothing about stacking; `overrides`; `implies`; `recovery?`                                                                                                                                                             |
-| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                                               |
+| `action`       | `cost?`; `upTo?`; `skills?`; `minimumProficiency?`; `category?`; `familiarAbility?`; `modes?`; `universal?`; `requirements?`, a predicate; `requirementsText?` and `trigger?` as rich text; `triggerEvent?`; `autoApply?`; `frequency?`; `selfEffect?`                           |
 | `damage-type`  | none yet; a type's group stays in `DAMAGE_GROUP_TYPES`, as Foundry keeps it in code                                                                                                                                                                                              |
 | `sense`        | `acuity?`, the acuity the sense always has; `unlimitedRange?` (darkvision)                                                                                                                                                                                                       |
 | `trait`        | `appliesTo`: each kind that carries it once, from the Foundry trait list it sits in                                                                                                                                                                                              |
@@ -83,6 +83,19 @@ in its `rules`, not repeated in `data`; a condition's `implies` is the one excep
   `skills` are the skills it uses, by selector (`skill:athletics`). `frequency` is `max` uses `per` turn, round,
   minute, ten minutes, hour, 24 hours, day, week, month or year. `selfEffect` is the effect it applies to
   the user, by `ContentId`. `triggerEvent` and `autoApply` are below.
+- **Familiar and master abilities.** An action with Foundry's `familiar` category is picked each day from a familiar's
+  or its master's abilities (familiars.md), and carries `familiarAbility: { type }`, `familiar` or `master`. It is a
+  field on `action`, not a kind of its own (spike #2043). Foundry files both lists under one category and has no master
+  flag, so the importer sets `type` from a curated slug list (`familiarAbilityOf`, `libs/rules/sdk`): the master
+  abilities of Player Core and Player Core 2 (Cantrip Connection, Extra Alchemy, Extra Reagents, Extra Vial,
+  Familiar Focus, Focused Rejuvenation, Innate Surge, Item Delivery, Lifelink, Recall Familiar, Restorative
+  Familiar, Share Senses, Spell Battery, Spell Delivery). Every other familiar-category action is a familiar ability.
+  A catalog test checks every committed ability against the list. `familiarAbility.prerequisites` lists what the
+  builder checks before offering it, all of which must hold: `level`, `class` (an entry slug), `tradition`,
+  `feature` (`hex-cantrips`, `focus-pool`, `cantrips`, `infused-reagents`, `quick-alchemy`, `advanced-alchemy`,
+  `versatile-vials`), `spell-slot-rank`, `skill-rank`, `familiar-kind` (`animal`, `object`, `construct`, `plant`,
+  `homunculus`) and `ability`, another action slug the familiar must carry. They come from the same curated mapping
+  as the type, because the wording varies too much to parse.
 - **Trigger events.** An action or effect that fires on an event has a `triggerEvent`: an `event` (`initiative`,
   `turn-start`, `turn-end`, `cast-spell`, `strike`, `damage-taken`), each from the point of view of the character it
   belongs to, and an optional `predicate` over the event's roll options. The spell cast or the weapon used is the

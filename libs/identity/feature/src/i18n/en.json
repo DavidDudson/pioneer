@@ -39,6 +39,7 @@
     "title": "Settings",
     "uiLocale": "Language",
     "uiLocaleHint": "Menus, buttons and messages.",
+    "translateHelp": "Help translate Pioneer",
     "contentLocale": "Rules language",
     "contentLocaleHint": "Rules text, feats, spells and items. Can differ from the language above.",
     "distanceUnit": "Distances",

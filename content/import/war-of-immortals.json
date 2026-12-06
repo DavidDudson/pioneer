@@ -125,19 +125,6 @@
         },
         {
           "type": "rule",
-          "key": "AdjustModifier",
-          "raw": {
-            "key": "AdjustModifier",
-            "mode": "override",
-            "predicate": ["fracture-mountains"],
-            "relabel": "{item|name}",
-            "selector": "strike-damage",
-            "slug": "titans-breaker-immanence",
-            "value": "ternary(gte(@actor.level,18),8,ternary(gte(@actor.level,10),6,4))"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageDice",
           "raw": {
             "damageType": "spirit",
@@ -209,16 +196,6 @@
             "option": "liars-hidden-blade",
             "priority": 51,
             "toggleable": true
-          }
-        },
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"],
-            "selectors": ["weapon-damage", "weapon-attack-roll"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
           }
         }
       ]
@@ -1190,25 +1167,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitEarth",
-                "value": "earth"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -1250,33 +1208,6 @@
       "slug": "class-feature:dancer-in-the-seasons",
       "foundry": "Compendium.pf2e.classfeatures.Item.vrKfwncFKxapUYRp",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitFire",
-                "value": "fire"
-              },
-              {
-                "label": "PF2E.TraitVoid",
-                "value": "void"
-              },
-              {
-                "label": "PF2E.TraitWood",
-                "value": "wood"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -2662,25 +2593,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitSonic",
-                "value": "sonic"
-              },
-              {
-                "label": "PF2E.TraitVitality",
-                "value": "vitality"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -2933,25 +2845,6 @@
       "slug": "class-feature:restless-as-the-tide",
       "foundry": "Compendium.pf2e.classfeatures.Item.ViXWZMvWWYkVj0cQ",
       "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitCold",
-                "value": "cold"
-              },
-              {
-                "label": "PF2E.TraitWater",
-                "value": "water"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
         {
           "type": "rule",
           "key": "RollOption",
@@ -4816,25 +4709,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "adjustName": false,
-            "choices": [
-              {
-                "label": "PF2E.TraitElectricity",
-                "value": "electricity"
-              },
-              {
-                "label": "PF2E.TraitSonic",
-                "value": "sonic"
-              }
-            ],
-            "flag": "energizedSpark",
-            "key": "ChoiceSet"
-          }
-        },
-        {
-          "type": "rule",
           "key": "RollOption",
           "raw": {
             "alwaysActive": true,
@@ -5498,22 +5372,6 @@
             "property": "other-tags",
             "value": "manifest-will:{item|flags.system.rulesSelections.manifestWillTradition}"
           }
-        },
-        {
-          "type": "rule",
-          "key": "Aura",
-          "raw": {
-            "effects": [
-              {
-                "affects": "allies",
-                "predicate": ["parent:origin:item:tag:multifaceted-will"],
-                "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Multifaceted Will"
-              }
-            ],
-            "key": "Aura",
-            "radius": 10,
-            "slug": "manifest-will"
-          }
         }
       ]
     },
@@ -5575,20 +5433,6 @@
       "gaps": [
         {
           "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.Weapon"
-          }
-        },
-        {
-          "type": "rule",
           "key": "DamageDice",
           "raw": {
             "damageType": "spirit",
@@ -5596,14 +5440,6 @@
             "dieSize": "d8",
             "key": "DamageDice",
             "selector": "{item|flags.system.rulesSelections.weapon}-damage"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "CriticalSpecialization",
-          "raw": {
-            "key": "CriticalSpecialization",
-            "predicate": ["item:id:{item|flags.system.rulesSelections.weapon}"]
           }
         },
         {
@@ -7939,24 +7775,6 @@
             "property": "other-tags",
             "value": "thrown-from-hurl-at-the-horizon"
           }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": [
-              "item:thrown",
-              "item:tag:physical-ikon:{item|flags.system.rulesSelections.ikon}",
-              {
-                "not": "item:tag:thrown-from-hurl-at-the-horizon"
-              }
-            ],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["divine-spark:{item|flags.system.rulesSelections.ikon}"],
-            "property": "range-increment",
-            "value": 10
-          }
         }
       ]
     },
@@ -8101,24 +7919,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:leap-the-falls",
-      "foundry": "Compendium.pf2e.feats-srd.Item.U13oe5dQFLvgNkUG",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
         }
       ]
     },
@@ -8585,24 +8385,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Adventure: Night of the Gray Death"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:red-gold-mortality",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zpeIbe0nQG52YU7a",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": "flags.system.exemplar.ikons",
-            "flag": "ikon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Exemplar.Ikon.Prompt"
-          }
         }
       ]
     },
@@ -9457,24 +9239,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:we-are-one",
-      "foundry": "Compendium.pf2e.feats-srd.Item.N46mQi4Av0HDJmfS",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": ["we-are-one"],
-            "selectors": "strike-attack-roll",
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
         }
       ]
     },

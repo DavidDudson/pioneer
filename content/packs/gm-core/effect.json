@@ -4296,6 +4296,15 @@
         ],
         "prompt": "Select an item variety.",
         "rollOption": "oil-of-potency"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "item",
+        "choices": {
+          "ownedKinds": ["armor", "weapon"],
+          "filter": []
+        },
+        "prompt": "Select an item."
       }
     ],
     "externalIds": {
@@ -4861,6 +4870,56 @@
         "type": ["fire"],
         "value": 15,
         "predicate": ["potion-of-fire-resistance:potion-of-fire-resistance-greater"]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "effect-potion-of-fire-resistance",
+        "choices": [
+          {
+            "value": "80154722-8e69-5db7-beae-fad7b18ec4f6",
+            "label": "Potion of Fire Resistance (Lesser)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:potion-of-fire-resistance-lesser",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "dacbc0a8-35c9-5470-8c45-a2a5c7cee231",
+            "label": "Potion of Fire Resistance (Moderate)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:potion-of-fire-resistance-moderate",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "76b9a2da-0291-5007-a4ea-3cd135775bcb",
+            "label": "Potion of Fire Resistance (Greater)",
+            "predicate": [
+              {
+                "or": [
+                  "parent:origin:item:slug:potion-of-fire-resistance-greater",
+                  {
+                    "not": "parent:origin:item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prompt": "Select an item variety.",
+        "rollOption": "potion-of-fire-resistance"
       }
     ],
     "externalIds": {
@@ -5337,7 +5396,21 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      },
+      {
+        "key": "CriticalSpecialization",
+        "predicate": ["item:picked:weapon"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.Vvl1GFfuvFzvOkbD"
     },
@@ -6488,7 +6561,17 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "weapon",
+        "choices": {
+          "ownedKinds": ["weapon"],
+          "filter": []
+        },
+        "prompt": "Select a weapon."
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.equipment-effects.Item.ci2oacfcvNyjR1Kn"
     },

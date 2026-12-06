@@ -56,8 +56,8 @@ paths:
   mode) and `fr-tab-panel` (`value`): router mode is a labelled `<nav>`-style list of router links, each section its
   own route, `aria-current="page"`, the routed section in a `router-outlet` after `fr-tabs`; panel mode switches what
   one page shows, a `role="tablist"` of `role="tab"` buttons each `aria-controls` its `role="tabpanel"` (give every
-  tab a panel, content behind an `@if` on the chosen value); one Tab stop, arrow keys move focus, Enter or Space
-  chooses, scrolls sideways on phone
+  tab a panel; its content in an `<ng-template frTabBody>` is built when the tab is first chosen, then kept); one
+  Tab stop, arrow keys move focus, Enter or Space chooses, scrolls sideways on phone
 - **Async:** `injectAsyncAction`, `fr-async-indicator`, `fr-async-region` (+ `frAsyncPending` / `frAsyncData` /
   `frAsyncError` / `frAsyncEmpty` / `frAsyncFilteredEmpty` slots; `filtered`, `(cleared)`), `fr-async-list` (`query`,
   `filtered`, `skeletonRows`, `(cleared)`; a `frAsyncItem` row template: item skeleton rows while pending, default

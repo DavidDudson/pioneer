@@ -243,6 +243,26 @@ export {
 
 export { FamiliarCard } from './lib/familiar-card/familiar-card.component';
 
+export type { FamiliarAbilityUses, FamiliarAbilityView } from './lib/familiar-abilities/familiar-abilities';
+
+export { FamiliarAbilities } from './lib/familiar-abilities/familiar-abilities.component';
+
+export {
+  CompanionCardMovement,
+  CompanionCardStatus,
+  CompanionCardTier,
+  type CompanionCardCheck,
+  type CompanionCardDamage,
+  type CompanionCardHitPoints,
+  type CompanionCardSaves,
+  type CompanionCardSkill,
+  type CompanionCardSpeed,
+  type CompanionCardStrike,
+  type CompanionCardView,
+} from './lib/companion-card/companion-card';
+
+export { CompanionCard } from './lib/companion-card/companion-card.component';
+
 export {
   FormPicker,
   type FormPickerOption,

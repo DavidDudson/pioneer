@@ -266,6 +266,17 @@ describe(ViewOptions, () => {
     expect(save().disabled).toBe(false);
   });
 
+  it('counts the saved views toward the limit through savedNames, and still allows replacing one', async () => {
+    const rendered = await render({ presetsEditable: true, maxPresets: 2, savedNames: ['Casters', 'Newest'] });
+    const panel = await openPanel(rendered);
+
+    await typeName(rendered, panel, 'Mine');
+    expect(button(panel, 'Save columns as preset').disabled).toBe(true);
+
+    await typeName(rendered, panel, 'Newest');
+    expect(button(panel, 'Save columns as preset').disabled).toBe(false);
+  });
+
   it('has a search from eleven columns, and none at ten', async () => {
     const ten = await openPanel(await render({}, 10));
     expect(ten.querySelector('fr-search-input')).toBeNull();

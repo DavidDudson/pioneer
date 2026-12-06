@@ -26,6 +26,26 @@ const LEATHER = '55555555-5555-4555-8555-555555555555';
 /** The official packs, with the item fixtures for her armour. */
 const HEADER_PACKS = [...TEST_PACKS, ITEM_FIXTURE_FILES];
 
+/** A 1x1 PNG's opening bytes as base64, and the same with a width of two: all the portrait checks read. */
+const PNG_HEADER = [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
+];
+
+const PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER));
+const WIDE_PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER.with(19, 2)));
+
+/** Chooses a file whose bytes are `base64` in the character block's portrait button. */
+async function chooseFile(root: HTMLElement, base64: string): Promise<void> {
+  const picker = present(root.querySelector<HTMLInputElement>('pio-sheet-character-block fr-file-button input'));
+  const bytes = Uint8Array.from(atob(base64), (char) => char.codePointAt(0) ?? 0);
+  Object.defineProperty(picker, 'files', {
+    value: [new File([bytes], 'portrait.png', { type: 'image/png' })],
+    configurable: true,
+  });
+  picker.dispatchEvent(new Event('change'));
+  await Promise.resolve();
+}
+
 /** Merisiel as a warpriest cleric, in worn leather armour. */
 const WARPRIEST_MERISIEL = {
   ...MERISIEL,
@@ -84,6 +104,38 @@ describe('CharacterSheetPage header', () => {
       expect(textOf(block)).toContain('Level 1 Elf Cleric, Warpriest');
       expect(block.querySelector('fr-avatar')).not.toBeNull();
     });
+  });
+
+  it('shows the portrait in the avatar when the character has one', async () => {
+    const { root } = await openSheet({ ...MERISIEL, portrait: PORTRAIT });
+
+    await vi.waitFor(() => {
+      const picture = present(root.querySelector('pio-sheet-character-block fr-avatar img'));
+      expect(picture.getAttribute('src')).toBe(`data:image/png;base64,${PORTRAIT}`);
+    });
+  });
+
+  it('saves a square PNG as the portrait', async () => {
+    const { root } = await openSheet();
+    await chooseFile(root, PORTRAIT);
+
+    const request = await vi.waitFor(() =>
+      TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
+    );
+
+    expect(request.request.body).toMatchObject({ patch: { field: 'setPortrait', value: PORTRAIT } });
+  });
+
+  it('says why a PNG that is not square is not taken, and saves nothing', async () => {
+    const { root } = await openSheet();
+    await chooseFile(root, WIDE_PORTRAIT);
+
+    await vi.waitFor(() => {
+      const alert = present(root.querySelector('pio-sheet-character-block fr-alert'));
+      expect(textOf(alert)).toBe('That image is not square. Crop it to a square and try again.');
+    });
+
+    TestBed.inject(HttpTestingController).expectNone({ method: 'PATCH', url: `/api/characters/${id}` });
   });
 
   it('offers to report a bug with this character attached', async () => {

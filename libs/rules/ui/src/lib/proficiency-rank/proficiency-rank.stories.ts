@@ -18,5 +18,11 @@ export const Untrained: ProficiencyRankStory = { args: { rank: Proficiency.Untra
 /** Trained: "T". */
 export const Trained: ProficiencyRankStory = { args: { rank: Proficiency.Trained } };
 
+/** Expert: "E". */
+export const Expert: ProficiencyRankStory = { args: { rank: Proficiency.Expert } };
+
+/** Master: "M". */
+export const Master: ProficiencyRankStory = { args: { rank: Proficiency.Master } };
+
 /** Legendary: "L". */
 export const Legendary: ProficiencyRankStory = { args: { rank: Proficiency.Legendary } };

@@ -28,6 +28,7 @@ import { ListItem } from '../../list/list-item/list-item.component';
 import { List } from '../../list/list/list.component';
 import { injectTranslate } from '../../locale/inject-translate';
 import { Heading, HeadingLevel } from '../../text/heading/heading.component';
+import { canSaveName, DEFAULT_MAX_NAME_LENGTH, DEFAULT_MAX_SAVED } from '../table-view/saved-names';
 import type { ViewPreset } from '../table-view/table-view-state';
 import { TableDensity } from '../table-view/table-view-store';
 import { TableDensityControl } from '../table/table-density/table-density.component';
@@ -49,10 +50,6 @@ const ViewOptionsMessage = {
   PresetName: 'frontier.viewOptions.presetName',
   SavePreset: 'frontier.viewOptions.savePreset',
 } as const;
-
-/** What the account keeps by default: the most presets per table, and the longest name. */
-const DEFAULT_MAX_PRESETS = 20;
-const DEFAULT_MAX_PRESET_NAME = 60;
 
 /** The drawer's query parameter, apart from the `drawer` a page's detail panel uses. */
 const DRAWER_PARAM = 'view';
@@ -109,10 +106,12 @@ export class ViewOptions<TData extends RowData> {
   /** The saved column sets, each with the ids of its columns. */
   public readonly presets = input<ReadonlyArray<ViewPreset>>([]);
   /** Lets the user save the current columns under a name and remove a preset. */
-  /** The most presets the account keeps; saving is off once the list is this long. */
-  public readonly maxPresets = input(DEFAULT_MAX_PRESETS);
+  /** The names of everything saved for the table, presets and views, which share the limit and replace each other. Without it, the presets. */
+  public readonly savedNames = input<ReadonlyArray<string> | undefined>(undefined);
+  /** The most saved things the account keeps; saving a new name is off once the list is this long. */
+  public readonly maxPresets = input(DEFAULT_MAX_SAVED);
   /** The longest preset name the account keeps. */
-  public readonly maxPresetNameLength = input(DEFAULT_MAX_PRESET_NAME);
+  public readonly maxPresetNameLength = input(DEFAULT_MAX_NAME_LENGTH);
   public readonly presetsEditable = input(false, { transform: booleanAttribute });
   public readonly presetSaved = output<ViewPreset>();
   public readonly presetRemoved = output<string>();
@@ -145,17 +144,12 @@ export class ViewOptions<TData extends RowData> {
     }),
   );
   protected readonly showPresets = computed(() => this.presetRows().length > 0 || this.presetsEditable());
-  protected readonly canSavePreset = computed(() => {
-    const name = this.presetName().trim();
-
-    const replaces = this.presets().some((preset) => preset.name === name);
-
-    return (
-      name !== '' &&
-      name.length <= this.maxPresetNameLength() &&
-      (replaces || this.presets().length < this.maxPresets())
-    );
-  });
+  protected readonly canSavePreset = computed(() =>
+    canSaveName(this.presetName(), this.savedNames() ?? this.presets().map((preset) => preset.name), {
+      maxSaved: this.maxPresets(),
+      maxNameLength: this.maxPresetNameLength(),
+    }),
+  );
   protected readonly searchable = computed(() => this.#known().length > SEARCH_THRESHOLD);
   protected readonly groups = computed(() => {
     const translate = this.#translate();

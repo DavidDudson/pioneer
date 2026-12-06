@@ -509,6 +509,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:arcane-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["option:magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -655,6 +672,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:arcane-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["option:magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -925,6 +959,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -1068,6 +1119,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-lesser"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -1213,6 +1281,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 19,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 19,
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -1357,6 +1442,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 9,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-creeping-death-moderate"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 9,
+        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -1491,6 +1593,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 8,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 8,
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -1627,6 +1746,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -1762,6 +1898,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-piercing-shards-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -1829,6 +1982,35 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-the-restful"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "96dc19ee-dfc7-5d9b-8d25-7f2207fa0e8b",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["option:magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -2085,6 +2267,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:banner-of-the-rising-star"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["option:magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -2386,6 +2585,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 14,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:beacon-of-the-wilds"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 14,
+        "predicate": ["option:magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -2974,6 +3190,36 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "traits": [],
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:blazing-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "402c2bf1-cb9e-5325-bdc8-51bbfb788fc5",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["option:magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -4779,6 +5025,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 3,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:dawnfire-beacon"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 3,
+        "predicate": ["option:magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -4845,6 +5108,33 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:dawnfire-beacon-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 13,
+        "effects": [
+          {
+            "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
+          }
+        ],
+        "predicate": ["option:magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -6049,6 +6339,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:flag-of-the-stronghold"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -6106,6 +6413,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:flag-of-the-stronghold-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -6800,6 +7124,35 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:hexwise-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "effects": [
+          {
+            "effect": "f3723aab-7538-5a5b-8d81-94807e45d50c",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["option:magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -8096,6 +8449,35 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:knaves-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "effects": [
+          {
+            "effect": "a977ae1e-714b-5354-a673-3f2eff805d24",
+            "affects": "allies"
+          }
+        ],
+        "predicate": ["option:magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -10453,6 +10835,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:quickened-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["option:magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -12408,6 +12807,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:stalwarts-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -12545,6 +12961,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:stalwarts-banner-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -12684,6 +13117,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 17,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:stalwarts-banner-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 17,
+        "predicate": ["option:magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -12805,6 +13255,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 11,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:standard-of-the-sure-footed"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 11,
+        "predicate": ["option:magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -12872,6 +13339,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:standard-of-the-true-ally"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["option:magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -13181,6 +13665,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 12,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:swift-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 12,
+        "predicate": ["option:magical-commanders-banner:swift-standard", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -13248,6 +13749,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 15,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:swift-standard-greater"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 15,
+        "predicate": ["option:magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -13314,6 +13832,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:swift-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["option:magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -13496,6 +14031,23 @@
     ],
     "rules": [
       {
+        "key": "Aura",
+        "radius": 30,
+        "level": 10,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:timepiece-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 10,
+        "predicate": ["option:magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+      },
+      {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
         "toggleable": true,
@@ -13562,6 +14114,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 20,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:timepiece-standard-major"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 20,
+        "predicate": ["option:magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -13926,6 +14495,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 7,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:titans-standard"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 7,
+        "predicate": ["option:magical-commanders-banner:titans-standard", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -14305,6 +14891,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 4,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:vandals-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 4,
+        "predicate": ["option:magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",
@@ -15125,6 +15728,23 @@
       }
     ],
     "rules": [
+      {
+        "key": "Aura",
+        "radius": 30,
+        "level": 18,
+        "predicate": [
+          {
+            "not": "option:magical-commanders-banner:zealous-banner"
+          }
+        ]
+      },
+      {
+        "key": "Aura",
+        "slug": "commanders-banner",
+        "radius": 30,
+        "level": 18,
+        "predicate": ["option:magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+      },
       {
         "key": "RollOption",
         "option": "option:magical-commanders-banner",

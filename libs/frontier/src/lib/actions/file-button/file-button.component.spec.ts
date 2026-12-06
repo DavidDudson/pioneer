@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
-import { FileButton } from './file-button.component';
+import { FileButton, FileReadAs } from './file-button.component';
 
 interface Rendered {
   readonly root: HTMLElement;
@@ -72,6 +72,18 @@ describe(FileButton, () => {
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {
       expect(chosen).toStrictEqual(['{"a":1}']);
+    });
+  });
+
+  it('emits the bytes of the chosen file as base64 when asked', async () => {
+    const { root, chosen } = await render({ readAs: FileReadAs.Base64 });
+    const picker = present(root.querySelector('input'));
+    const file = new File([new Uint8Array([137, 80, 78, 71])], 'kyra.png', { type: 'image/png' });
+    Object.defineProperty(picker, 'files', { value: [file], configurable: true });
+
+    picker.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      expect(chosen).toStrictEqual(['iVBORw==']);
     });
   });
 

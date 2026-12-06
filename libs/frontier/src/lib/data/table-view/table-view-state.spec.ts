@@ -6,17 +6,8 @@ import { FilterOperator } from '../../controls/filter-bar/filter-bar.types';
 import type { FilterCondition } from '../../controls/filter-bar/filter-bar.types';
 import { injectTableView } from './table-view-state';
 import type { FacetTextCodec, TableViewState } from './table-view-state';
+import { MemoryStore, openStored, SCHEMA } from './table-view-state.testing';
 import { TableViewStore } from './table-view-store';
-import type { StoredTableView } from './table-view-store';
-import type { TableViewSchema } from './table-view.types';
-
-const SCHEMA: TableViewSchema = {
-  columns: [
-    { id: 'name', code: 'name' },
-    { id: 'level', code: 'lvl' },
-    { id: 'source', code: 'src' },
-  ],
-};
 
 const IS_FIRE: FilterCondition = { field: 'traits', operator: FilterOperator.Is, values: ['fire'] };
 
@@ -113,35 +104,6 @@ describe('table view state', () => {
     expect(navigate.mock.calls.map(([, extras]) => extras?.replaceUrl)).toStrictEqual([true, false]);
   });
 });
-
-/** A store that keeps what it is given in memory, as the account's would between visits. */
-class MemoryStore extends TableViewStore {
-  public readonly saved: Array<StoredTableView> = [];
-  #view: StoredTableView;
-
-  public constructor(view: StoredTableView = {}) {
-    super();
-    this.#view = view;
-  }
-
-  public override stored(): StoredTableView {
-    return this.#view;
-  }
-
-  public override async update(_entity: string, change: (current: StoredTableView) => StoredTableView): Promise<void> {
-    this.#view = change(this.#view);
-    this.saved.push(this.#view);
-  }
-}
-
-async function openStored(url: string, store: MemoryStore): Promise<TableViewState> {
-  TestBed.configureTestingModule({
-    providers: [provideRouter([{ path: '**', children: [] }]), { provide: TableViewStore, useValue: store }],
-  });
-  await TestBed.inject(Router).navigateByUrl(url);
-
-  return TestBed.runInInjectionContext(() => injectTableView({ schema: SCHEMA, entity: 'characters' }));
-}
 
 describe('table view state with a stored view', () => {
   it('shows the stored columns when the URL names none', async () => {

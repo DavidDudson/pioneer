@@ -11,6 +11,17 @@ export {
   Uses,
 } from './action';
 
+export {
+  FamiliarAbilityData,
+  FamiliarAbilityPrerequisite,
+  familiarAbilityOf,
+  FamiliarAbilityType,
+  FamiliarFeature,
+  FamiliarKind,
+  FamiliarPrerequisiteType,
+  UNMAPPED_PREREQUISITES,
+} from './familiar-ability';
+
 export { Activation, ActivationName, Activations } from './activation';
 
 export { AncestryData, AncestryDefinition, AncestryId, LanguageList } from './ancestry';
@@ -150,6 +161,13 @@ export {
 } from './condition';
 
 export { CompanionKind, companionRollOption } from './companion-kind';
+
+export {
+  COMPANION_MOUNTED,
+  companionTierRollOption,
+  IN_COMPANION_REACH,
+  THREATENED_BY_COMPANION,
+} from './companion-roll-option';
 
 export { CompanionSpeciesData } from './companion-species';
 

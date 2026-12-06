@@ -7,6 +7,7 @@ import {
   itemActivationsOf,
   itemContent,
   itemWands,
+  pickedFamiliarAbilityIds,
   resourceMaxima,
   slotContent,
   staffLimits,
@@ -44,6 +45,7 @@ export async function countedOf(source: CharacterContentSource, character: Chara
     items: character.document.inventory.items,
     activations: itemActivationsOf(registry),
     wands: itemWands(registry),
+    chosen: pickedFamiliarAbilityIds(character.document, registry),
   });
 }
 

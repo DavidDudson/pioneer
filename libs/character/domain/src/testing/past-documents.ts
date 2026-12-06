@@ -208,6 +208,18 @@ const VERSION_23 = {
   inventory: { ...VERSION_22.inventory, ledger: [] },
 };
 
+/** Version 24, before a character had a portrait (#1528): the document had no `portrait`. */
+const VERSION_24 = {
+  ...VERSION_23,
+  schemaVersion: 24,
+};
+
+/** Version 25, before a build carried permanent boons: every boon was a tuple of nothing. */
+const VERSION_25 = {
+  ...VERSION_24,
+  schemaVersion: 25,
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -236,4 +248,6 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_21.schemaVersion), VERSION_21],
   [CharacterSchemaVersion.parse(VERSION_22.schemaVersion), VERSION_22],
   [CharacterSchemaVersion.parse(VERSION_23.schemaVersion), VERSION_23],
+  [CharacterSchemaVersion.parse(VERSION_24.schemaVersion), VERSION_24],
+  [CharacterSchemaVersion.parse(VERSION_25.schemaVersion), VERSION_25],
 ]);

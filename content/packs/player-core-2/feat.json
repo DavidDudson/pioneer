@@ -57924,7 +57924,15 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["initiative"],
+        "slug": "scouting-bonus",
+        "mode": "upgrade",
+        "value": 2
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.qMa2fIP2nqrFzHrq"
     },
@@ -66324,7 +66332,22 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": [
+          "encounter:round:1",
+          {
+            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+          },
+          {
+            "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.io6eJGrw701WbmYe"
     },
@@ -71980,6 +72003,12 @@
         "key": "RollOption",
         "option": "option:tumble-behind",
         "toggleable": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:tumble-behind"]
       }
     ],
     "externalIds": {

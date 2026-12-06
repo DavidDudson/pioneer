@@ -300,28 +300,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-lightning-armillary",
-      "foundry": "Compendium.pf2e.feat-effects.Item.QVk0oRgc1pRwhG7U",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "ChoiceSet",
-          "raw": {
-            "choices": {
-              "includeHandwraps": true,
-              "ownedItems": true,
-              "types": ["weapon"]
-            },
-            "flag": "weapon",
-            "key": "ChoiceSet",
-            "prompt": "PF2E.SpecificRule.Prompt.WeaponOrUnarmed"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "effect:effect-memory-of-skill",
       "foundry": "Compendium.pf2e.feat-effects.Item.K0VkhTXXmyGPilVN",
       "gaps": [
@@ -476,50 +454,6 @@
             },
             "key": "ChoiceSet",
             "rollOption": "regional-specialty"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:effect-signature-weapon",
-      "foundry": "Compendium.pf2e.feat-effects.Item.OqZtUOemGXgi9HDM",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "dawnsilver"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "duskwood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "peachwood"
           }
         }
       ]
@@ -765,35 +699,6 @@
             "radius": "@item.flags.system.rulesSelections.auraRadius",
             "slug": "marshals-aura",
             "traits": ["emotion", "visual", "mental"]
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "effect:stance-twisting-petal-stance",
-      "foundry": "Compendium.pf2e.feat-effects.Item.7Eh8gHNcRNs9iIR8",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "Strike",
-          "raw": {
-            "category": "unarmed",
-            "damage": {
-              "base": {
-                "damageType": "slashing",
-                "dice": 1,
-                "die": "d6"
-              }
-            },
-            "group": "brawling",
-            "key": "Strike",
-            "label": "PF2E.SpecificRule.Stance.Attack.GaleBlossom",
-            "range": null,
-            "replaceAll": false,
-            "slug": "gale-blossom",
-            "traits": ["agile", "finesse", "nonlethal", "shove", "nonlethal"]
           }
         }
       ]
@@ -1887,73 +1792,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:signature-weapon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yiZwGVErxzWCJOlW",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "dawnsilver"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "duskwood"
-          }
-        },
-        {
-          "type": "rule",
-          "key": "AdjustStrike",
-          "raw": {
-            "definition": ["item:id:{item|flags.system.rulesSelections.weapon}"],
-            "key": "AdjustStrike",
-            "mode": "add",
-            "predicate": ["improved-signature-weapon"],
-            "property": "materials",
-            "value": "peachwood"
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:solo-dancer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.0Rr1uS9pmYa5j9f9",
-      "gaps": [
-        {
-          "type": "rule",
-          "key": "EphemeralEffect",
-          "raw": {
-            "key": "EphemeralEffect",
-            "predicate": [
-              "encounter:round:1",
-              {
-                "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-              }
-            ],
-            "selectors": ["strike-attack-roll", "spell-attack-roll", "strike-damage", "attack-spell-damage"],
-            "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
-          }
         }
       ]
     },

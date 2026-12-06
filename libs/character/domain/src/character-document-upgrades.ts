@@ -106,6 +106,10 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   openingLedger,
   /** 23 → 24: the retraining project (#515). A version 23 build is retraining nothing. */
   (document) => document,
+  /** 24 → 25: the portrait (#1528). A version 24 document has none. */
+  (document) => document,
+  /** 25 → 26: the permanent boons a build carries (#1619). A version 25 build carries none. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

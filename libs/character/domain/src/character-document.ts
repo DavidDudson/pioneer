@@ -4,6 +4,7 @@ import * as z from 'zod';
 
 import { CURRENT_SCHEMA_VERSION, StoredCharacterDocument, upgradeDocument } from './character-document-upgrades';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
+import { CharacterPortrait } from './character-portrait';
 import { CUSTOM_EFFECTS_MAX, CustomEffectSchema } from './custom-effect-schema';
 import { CUSTOM_LANGUAGES_MAX, LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
@@ -12,10 +13,8 @@ import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
 import { RetrainingProject } from './retraining-fields';
 
-/**
- * Nothing yet. Boons and conditions (#39) widen these, each with a new schema version.
- */
-const None = z.tuple([]);
+/** The most permanent boons a build lists. */
+export const BOONS_MAX = 100;
 
 /** The most uncommon and rare spells a build lists access to. */
 export const SPELL_ACCESS_MAX = 500;
@@ -67,7 +66,8 @@ export const BuildSchema = z.strictObject({
   repertoireSwaps: z.array(RepertoireSwapRecord).readonly().default([]),
   /** The one retraining under way: the pick in a slot, and the one it becomes once the days are worked. */
   retraining: RetrainingProject.optional(),
-  boons: None.default([]),
+  /** The permanent boons (`effect` entries) the character carries; their rules are in play for good (#1619). */
+  boons: z.array(ContentId).max(BOONS_MAX).readonly().default([]),
 });
 
 export type Build = z.infer<typeof BuildSchema>;
@@ -105,6 +105,8 @@ export const CharacterDocumentSchema = z.strictObject({
   /** Named bundles of adjust lines the owner switches on and off, removed ones kept (#1132); only the switched-on ones compile. */
   customEffects: z.array(CustomEffectSchema).max(CUSTOM_EFFECTS_MAX).readonly().default([]),
   notes: RichText.default([]),
+  /** A square PNG, as base64: the picture in the sheet's character circle. Absent for none. */
+  portrait: CharacterPortrait.optional(),
   /** What the character looks like, shown on the Exploration tab (#500). */
   appearance: RichText.default([]),
   /** How the character acts and what they care about, shown on the Exploration tab (#500). */

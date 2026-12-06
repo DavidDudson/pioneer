@@ -1897,15 +1897,6 @@
         "key": "GrantItem",
         "item": "f71d7de3-e812-5b9b-a5b8-873248b692de",
         "predicate": ["self:has-familiar"]
-      },
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d",
-        "predicate": [
-          {
-            "not": "self:has-familiar"
-          }
-        ]
       }
     ],
     "externalIds": {

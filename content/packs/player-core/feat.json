@@ -2805,12 +2805,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.ED58GzldWb82yc2q"
     },
@@ -8370,6 +8365,18 @@
       {
         "key": "GrantItem",
         "item": "d1ff4227-7dc1-57d9-a3d8-1f16ad627b61"
+      },
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": [
+          "encounter:round:1",
+          "self:participant:initiative:stat:deception",
+          {
+            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -17514,7 +17521,14 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["target:condition:frightened"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.9SYnbjFgyucjhN5e"
     },
@@ -21959,12 +21973,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.bcxIg7wi8ZAhvhOD"
     },
@@ -33440,12 +33449,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "key": "GrantItem",
-        "item": "6bcc37b0-6da4-5c79-90d8-ab7d17f63b9d"
-      }
-    ],
+    "rules": [],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.7y1BCJLrdk9mKXlc"
     },
@@ -51289,7 +51293,20 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "Strike",
+        "slug": "seedpod",
+        "category": "unarmed",
+        "traits": ["unarmed"],
+        "damage": {
+          "dice": 1,
+          "die": "d4",
+          "damageType": "bludgeoning"
+        },
+        "range": 30
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.dWGa6cFSVrASTEfd"
     },
@@ -60775,7 +60792,16 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "AdjustModifier",
+        "selectors": ["ranged-attack-roll"],
+        "slug": "double-shot",
+        "mode": "override",
+        "value": -4,
+        "predicate": ["option:double-shot", "option:triple-shot"]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.feats-srd.Item.hkdP5tsTAoqJDR8v"
     },
@@ -61214,6 +61240,12 @@
         "key": "RollOption",
         "option": "option:tumble-behind",
         "toggleable": true
+      },
+      {
+        "key": "RollOption",
+        "domain": "strike-attack-roll",
+        "option": "target:condition:off-guard",
+        "predicate": ["option:tumble-behind"]
       }
     ],
     "externalIds": {

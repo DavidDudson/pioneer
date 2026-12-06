@@ -81,10 +81,12 @@
         "clawsOfTheTyrant": "Claws of the Tyrant",
         "clockworkMystery": "Pathfinder Society Clockwork Mystery",
         "tianXiaWorldGuide": "Lost Omens Tian Xia World Guide",
-        "foolishHousekeeping": "Foolish Housekeeping and Other Articles"
+        "foolishHousekeeping": "Foolish Housekeeping and Other Articles",
+        "pioneerExtraRules": "Pioneer Extra Rules"
       },
       "publisher": {
-        "paizo": "Paizo"
+        "paizo": "Paizo",
+        "pioneer": "Pioneer"
       },
       "productLine": {
         "rulebooks": "Rulebook",
@@ -451,6 +453,18 @@
       "species": "Familiar",
       "otherSkills": "Other skills",
       "absorbedNote": "Carried as a mark on its master. It can only turn back.",
+      "abilities": {
+        "heading": "Abilities of the day",
+        "empty": "No abilities chosen. Pick them in the plan.",
+        "use": "Use",
+        "uses": "{current}/{max} uses",
+        "spent": "Used up.",
+        "from": "Familiar: {source}",
+        "type": {
+          "familiar": "Familiar ability",
+          "master": "Master ability"
+        }
+      },
       "status": {
         "active": "Active",
         "absent": "Absent",
@@ -1056,6 +1070,7 @@
       "grant": "granted by {name}",
       "inventory": "{item}, {state, select, worn {worn} held {held} other {invested}}",
       "condition": "{name}{hasValue, select, yes { {value}} other {}}",
+      "companionAbility": "{companion, select, familiar {Familiar} other {Companion}}: {name}",
       "appliedBy": "{hop}, applied by {event}",
       "setBy": "set by {user} ",
       "note": ", “{note}”",
@@ -1330,6 +1345,7 @@
         "languageFrom": "Language from {entry}",
         "cantripSpell": "Cantrip",
         "rankSpell": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank spell",
+        "familiarAbility": "Familiar or master ability",
         "familiarCantrip": "Familiar cantrip",
         "familiarRankSpell": "Familiar spell, up to {rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank",
         "rankSignatureSpell": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} rank signature spell"
@@ -1743,6 +1759,44 @@
     },
     "messageLine": {
       "words": "{{text}}"
+    },
+    "companionCard": {
+      "hitPoints": "Hit Points",
+      "temp": "{count} temporary Hit Points",
+      "armorClass": "AC",
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will",
+      "perception": "Perception",
+      "senses": "Senses",
+      "mounted": "Mounted",
+      "awayNote": "Not with the party. Call Companion brings it back.",
+      "deadNote": "It cannot act until it is replaced in downtime.",
+      "status": {
+        "active": "Active",
+        "away": "Away",
+        "dead": "Dead"
+      },
+      "tier": {
+        "young": "Young",
+        "mature": "Mature",
+        "nimble": "Nimble",
+        "savage": "Savage",
+        "specialized": "Specialized"
+      },
+      "movement": {
+        "land": "Speed",
+        "burrow": "Burrow",
+        "climb": "Climb",
+        "fly": "Fly",
+        "swim": "Swim"
+      },
+      "rollSkill": "Roll {name} {modifier}",
+      "rollAttack": "Roll {name} attack {modifier}",
+      "rollDamage": "Roll damage",
+      "rollDamageLabel": "Roll {name} damage",
+      "support": "Support Benefit",
+      "maneuver": "Advanced Maneuver"
     }
   }
 }

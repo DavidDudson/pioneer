@@ -38,6 +38,7 @@ class FakeResizeObserver {
   /** Every observer made, since other parts of a table (the truncation tooltip) watch their own sizes. */
   public static readonly all: Array<FakeResizeObserver> = [];
 
+  public readonly unobserve = vi.fn<() => void>();
   public readonly disconnect = vi.fn<() => void>();
   readonly #notify: () => void;
 

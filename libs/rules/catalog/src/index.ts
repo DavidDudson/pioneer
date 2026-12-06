@@ -3,6 +3,7 @@ import type { ContentPack, ContentPackLoader, PackContents, PackContentsLoader }
 
 import { bookRegistry } from './book-registry';
 import { coreRulesPack } from './core-rules-packs';
+import { evergreenPack } from './homebrew-packs';
 import {
   darkArchiveRemasteredPack,
   divineMysteriesPack,
@@ -215,6 +216,7 @@ export const officialPacks: ReadonlyArray<PackContentsLoader> = [
   checkedLoader('tian-xia-world-guide', tianXiaWorldGuidePack),
   checkedLoader('foolish-housekeeping', foolishHousekeepingPack),
   checkedLoader('gm-core', gmCorePack),
+  checkedLoader('evergreen', evergreenPack),
 ];
 
 /** `load`'s pack as a `ContentPack`, built once: a pack's definitions never change while the process runs. */

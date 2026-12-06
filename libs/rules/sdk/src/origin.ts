@@ -2,6 +2,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import { InstantCodec, Pg, UserId, Uuid } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { CompanionKind } from './companion-kind';
 import { ContentId } from './content-id';
 import { RollOption } from './roll-option';
 import { SlotKey } from './selector';
@@ -53,6 +54,7 @@ export const OriginHopKind = {
   Environment: 'environment',
   Override: 'override',
   Variant: 'variant',
+  Companion: 'companion',
 } as const;
 
 export type OriginHopKind = ValueOf<typeof OriginHopKind>;
@@ -90,6 +92,8 @@ export const OriginHop = z.discriminatedUnion('kind', [
   }),
   /** A variant rule (Proficiency Without Level, Free Archetype) added it. */
   z.strictObject({ kind: z.literal(OriginHopKind.Variant), rule: ContentId }),
+  /** An ability of the character's companion (a familiar's master ability) put it in play: Familiar Focus on a familiar. */
+  z.strictObject({ kind: z.literal(OriginHopKind.Companion), companion: z.enum(CompanionKind), ability: ContentId }),
 ]);
 
 export type OriginHop = z.output<typeof OriginHop>;

@@ -23,6 +23,16 @@ export interface ViewPreset {
   readonly columns: ReadonlyArray<string>;
 }
 
+/**
+ * A saved view as the table offers it, a tab: its name and the query params (`c`, `s` and `f`, ADR-0068) a link to it
+ * carries. The columns are `undefined` for the table's default, and only the ones this schema knows.
+ */
+export interface SavedViewTab {
+  readonly name: string;
+  readonly columns: ReadonlyArray<string> | undefined;
+  readonly params: Params;
+}
+
 export interface TableViewOptions {
   /** Or a function of signals, for a table whose columns change with the page (a kind picked). */
   readonly schema: TableViewSchema | (() => TableViewSchema);
@@ -82,6 +92,12 @@ export class TableViewState {
   public readonly density: Signal<StoredDensity | undefined>;
   /** The account's presets for this table, each with only the columns this schema knows. */
   public readonly presets: Signal<ReadonlyArray<ViewPreset>>;
+  /** The account's saved views for this table, which carry a sort and filters with the columns: the tabs. */
+  public readonly views = computed(() => this.#knownViews());
+  /** The name of the saved view the URL shows right now (its `c`, `s` and `f`); `undefined` when it shows none. */
+  public readonly currentView = computed(() => this.#currentView());
+  /** The names of every saved view and preset: they share one list and one limit. */
+  public readonly savedNames = computed(() => (this.#stored().savedViews ?? []).map((saved) => saved.name));
   public readonly filters: Signal<ReadonlyArray<FilterCondition>>;
   public readonly search: Signal<string>;
   /** `undefined` is the table's default page size. */
@@ -124,6 +140,37 @@ export class TableViewState {
     }));
   }
 
+  /**
+   * Saves what the table shows now, the columns, the sort and the filters, as the view `name`, replacing a view or
+   * preset of that name. Stored with the account. The search words are not part of a view.
+   */
+  public async saveView(name: string): Promise<void> {
+    const entry: StoredPreset = {
+      name,
+      columns: this.visible(),
+      sort: this.sorting(),
+      facets: this.view().facets ?? '',
+    };
+
+    await this.#update((current) => ({
+      ...current,
+      savedViews: [...(current.savedViews ?? []).filter((saved) => saved.name !== name), entry],
+    }));
+  }
+
+  /** Stores a saved view's columns as the ones the account shows, once a link to the view has been followed. */
+  public async useView(name: string): Promise<void> {
+    const found = this.views().find((view) => view.name === name);
+
+    if (found !== undefined) {
+      await this.#storeColumns(found.columns);
+    }
+  }
+
+  public async removeView(name: string): Promise<void> {
+    await this.removePreset(name);
+  }
+
   public async removePreset(name: string): Promise<void> {
     await this.#update((current) => ({
       ...current,
@@ -153,10 +200,39 @@ export class TableViewState {
     const known = new Set(this.#schema().columns.map((column) => column.id));
 
     // A preset of another kind of this table has no column here: it stays listed, so it counts and can be removed.
-    return (this.#stored().savedViews ?? []).map((preset: StoredPreset) => ({
-      name: preset.name,
-      columns: [...new Set(preset.columns?.filter((id) => known.has(id)))],
-    }));
+    return (this.#stored().savedViews ?? [])
+      .filter((preset) => preset.sort === undefined)
+      .map((preset: StoredPreset) => ({
+        name: preset.name,
+        columns: [...new Set(preset.columns?.filter((id) => known.has(id)))],
+      }));
+  }
+
+  #knownViews(): ReadonlyArray<SavedViewTab> {
+    const schema = this.#schema();
+    const known = new Set(schema.columns.map((column) => column.id));
+
+    return (this.#stored().savedViews ?? []).flatMap((saved): Array<SavedViewTab> => {
+      if (saved.sort === undefined) {
+        return [];
+      }
+
+      const shown = [...new Set(saved.columns?.filter((id) => known.has(id)))];
+      const columns = shown.length === 0 ? undefined : shown;
+      const sort = saved.sort.filter((entry) => known.has(entry.column));
+      const facets = saved.facets === undefined || saved.facets === '' ? undefined : saved.facets;
+
+      return [
+        { name: saved.name, columns, params: { ...encodeTableView({ sort, visible: columns, facets }, schema) } },
+      ];
+    });
+  }
+
+  #currentView(): string | undefined {
+    const schema = this.#schema();
+    const now = encodeTableView({ sort: this.sorting(), visible: this.visible(), facets: this.view().facets }, schema);
+
+    return this.views().find((view) => TABLE_KEYS.every((key) => view.params[key] === now[key]))?.name;
   }
 
   /** The stored visible columns, in the order stored, without the ones this schema does not know. */
@@ -174,13 +250,22 @@ export class TableViewState {
    * belong to another kind of the table and are kept after them.
    */
   async #storeColumns(visible: ReadonlyArray<string> | undefined): Promise<void> {
-    const known = new Set(this.#schema().columns.map((column) => column.id));
-
     await this.#update((current) => ({
       ...current,
-      columns:
-        visible === undefined ? undefined : [...visible, ...(current.columns ?? []).filter((id) => !known.has(id))],
+      columns: this.#columnsAfter(current, visible),
     }));
+  }
+
+  /** The ids to keep with the shown ones, or just the ones this schema does not know when the default is chosen. */
+  #columnsAfter(
+    current: StoredTableView,
+    visible: ReadonlyArray<string> | undefined,
+  ): ReadonlyArray<string> | undefined {
+    const known = new Set(this.#schema().columns.map((column) => column.id));
+    const others = (current.columns ?? []).filter((id) => !known.has(id));
+    const kept = [...(visible ?? []), ...others];
+
+    return kept.length === 0 ? undefined : kept;
   }
 
   async #update(change: (current: StoredTableView) => StoredTableView): Promise<void> {

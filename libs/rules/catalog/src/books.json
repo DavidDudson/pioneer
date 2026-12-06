@@ -645,5 +645,12 @@
     "storeUrl": "https://store.paizo.com/pathfinder-adventure-path-151-the-show-must-go-on-extinction-curse-1-of-6-pdf/",
     "released": "2020-01-30",
     "foundryVersion": "8.6.0"
+  },
+  {
+    "id": "pioneer-extra-rules",
+    "publisher": "pioneer",
+    "license": "homebrew",
+    "remaster": true,
+    "productLine": "rulebooks"
   }
 ]
