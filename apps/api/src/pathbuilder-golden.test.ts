@@ -13,7 +13,7 @@ import type {
   SpellGap,
 } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ChoiceValue, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 

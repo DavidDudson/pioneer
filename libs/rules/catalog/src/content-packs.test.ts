@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { ContentEntryFile, ContentKind, ContentRegistry, spellEffectId } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /**
  * Every id the TypeScript packs had when they moved to `content/packs` (#323), as kind-prefixed slugs (ADR-0034)

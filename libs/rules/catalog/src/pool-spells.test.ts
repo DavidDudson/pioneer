@@ -4,7 +4,7 @@ import { ContentId, ContentKind, ContentRegistry, RuleElementKey, Trait } from '
 import type { ContentEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /** A rich text `ref` node, read for the entry it links. */
 const RefNode = z.looseObject({ type: z.literal('ref'), id: ContentId });

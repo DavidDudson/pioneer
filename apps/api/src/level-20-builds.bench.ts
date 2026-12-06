@@ -1,5 +1,5 @@
 import { buildRanks, characterSlots, slotContent } from '@pioneer/character/domain';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry } from '@pioneer/rules/sdk';
 import { benchmark } from '@pioneer/shared/bench';
 

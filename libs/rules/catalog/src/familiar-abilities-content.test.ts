@@ -10,7 +10,7 @@ import {
 } from '@pioneer/rules/sdk';
 import type { ActionData, EntrySlug } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 interface LoadedAction {
   readonly pack: string;

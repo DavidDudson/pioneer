@@ -12,7 +12,7 @@ import {
 } from '@pioneer/rules/sdk';
 import type { ContentEntry, StaffSpells } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 import { isStaffEntry } from './staff-matcher';
 
 const registry = new ContentRegistry();

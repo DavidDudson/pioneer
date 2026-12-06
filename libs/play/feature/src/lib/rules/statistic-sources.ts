@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { coreRulesCatalog } from '@pioneer/rules/catalog';
 import { statisticContent, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
@@ -21,25 +21,13 @@ export const STATISTIC_SOURCE_KEYS: Readonly<Record<StatisticSource, string>> = 
   [StatisticSource.CoreRules]: 'play.rules.statisticSource.coreRules',
 };
 
-/** The pack each pack source loads from the catalog. */
-const SOURCE_PACKS: Readonly<Record<Exclude<StatisticSource, typeof StatisticSource.Example>, PackId>> = {
-  [StatisticSource.CoreRules]: PackId.parse('core-rules'),
-};
-
 /** The definitions `source` gives, as the JSON the statistics tool reads. A pack is loaded on first use. */
 async function statisticDefinitions(source: StatisticSource): Promise<string> {
   if (source === StatisticSource.Example) {
     return rulesExample(RulesTool.Statistics);
   }
 
-  const id = SOURCE_PACKS[source];
-  const loader = contentCatalog.find((candidate) => candidate.id === id);
-
-  if (loader === undefined) {
-    throw new Error(`No content pack "${id}" in the catalog`);
-  }
-
-  const pack = await loader.load();
+  const pack = await coreRulesCatalog.load();
   // The tool edits definitions alone; a pack's statistics also carry their sources.
   const definitions = pack.statistics.map(({ sources: _sources, ...definition }) => definition);
 
@@ -76,14 +64,8 @@ const WITHOUT_LEVEL = EntrySlug.parse('variant-rule:proficiency-without-level');
 
 /** The core rules pack's proficiency bonus table, Proficiency Without Level and namespaces, read through a registry. */
 async function loadCoreRules(): Promise<CoreRules> {
-  const loader = contentCatalog.find((candidate) => candidate.id === CORE_RULES_PACK);
-
-  if (loader === undefined) {
-    throw new Error(`No content pack "${CORE_RULES_PACK}" in the catalog`);
-  }
-
   const registry = new ContentRegistry();
-  await registry.load(loader);
+  await registry.load(coreRulesCatalog);
   const content = statisticContent(registry);
   const variant = registry.variantRule(VariantRuleId.parse(contentId(CORE_RULES_PACK, WITHOUT_LEVEL)));
 

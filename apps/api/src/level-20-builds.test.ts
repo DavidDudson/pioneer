@@ -8,7 +8,7 @@ import {
   slotContent,
   SlotStatus,
 } from '@pioneer/character/domain';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry, Level } from '@pioneer/rules/sdk';
 
 import { level20Builds } from './level-20-build';

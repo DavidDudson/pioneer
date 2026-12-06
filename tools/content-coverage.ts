@@ -14,8 +14,6 @@ import { creatureCoverage, importCoverage, ImportFile } from '@pioneer/interop/f
 import type { BacklogItem } from '@pioneer/interop/foundry';
 import {
   bookRegistry,
-  contentCatalog,
-  officialPacks,
   packEntries,
   prerequisiteCoverage,
   sourceCoverage,
@@ -23,6 +21,7 @@ import {
   triggerCoverage,
 } from '@pioneer/rules/catalog';
 import type { BookCoverage, PrerequisiteCoverage, StaffCoverage, TriggerCoverage } from '@pioneer/rules/catalog';
+import { contentCatalog, officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { ContentRegistry } from '@pioneer/rules/sdk';
 import type { ContentId, ContentText } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';

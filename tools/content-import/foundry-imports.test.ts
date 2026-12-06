@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
 
 import { ImportFile } from '@pioneer/interop/foundry';
-import { FOUNDRY_IMPORTS, foundryReleaseUrl, officialPacks } from '@pioneer/rules/catalog';
+import { FOUNDRY_IMPORTS, foundryReleaseUrl } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { Glob } from 'bun';
 
 import { IMPORT_DIRECTORY } from './pack-writes.ts';

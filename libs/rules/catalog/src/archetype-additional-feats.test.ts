@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 import type { ContentEntry } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /**
  * The archetypes whose "Additional Feats" were filled last (#1259), each with a feat it lists, by name and the level it

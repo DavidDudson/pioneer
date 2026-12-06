@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { testDatabaseUrl } from '@pioneer/shared/server/testing';
 import { $ } from 'bun';
 import * as z from 'zod';

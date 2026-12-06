@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ClassRole, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 
-import { contentCatalog } from './index';
+import { contentCatalog } from './official-packs';
 
 /** Every official class names the roles it plays, and every role has a class, so the generator can always offer one. */
 

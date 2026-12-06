@@ -12,7 +12,7 @@ import {
   oauthAccounts,
   users,
 } from '@pioneer/identity/infrastructure';
-import { contentCatalog } from '@pioneer/rules/catalog';
+import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
 import { CompanionKind, ContentRegistry } from '@pioneer/rules/sdk';
 import { fixedClock, Temporal } from '@pioneer/shared/kernel';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';

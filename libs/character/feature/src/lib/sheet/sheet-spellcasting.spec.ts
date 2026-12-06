@@ -17,7 +17,7 @@ import {
   playerCoreClassId,
   playerCoreId,
 } from '@pioneer/character/domain/testing';
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import { ContentId, ContentKind, contentPackFromContents, ContentRegistry } from '@pioneer/rules/sdk';
 import type { PackContents } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';

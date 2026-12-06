@@ -1,6 +1,6 @@
 import { PackAccessPolicy } from '@pioneer/homebrew/application';
 import { DrizzlePackDirectory } from '@pioneer/homebrew/infrastructure';
-import { officialPacks } from '@pioneer/rules/catalog';
+import { officialPacks } from '@pioneer/rules/catalog/official-packs';
 import {
   backfillEntryFacets,
   ContentListRepository,
