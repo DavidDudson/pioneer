@@ -25,7 +25,7 @@ export const FormulaPatchSchemas = [
   z.object({ field: z.literal(FormulaPatchField.AddFormula), item: ContentId, feat: ContentId.optional() }),
   z.object({
     field: z.literal(FormulaPatchField.StartFormulas),
-    items: z.array(ContentId).max(STARTING_FORMULAS_MAX).readonly(),
+    items: z.array(ContentId).min(1).max(STARTING_FORMULAS_MAX).readonly(),
   }),
   z.object({ field: z.literal(FormulaPatchField.BuyFormula), item: ContentId }),
   z.object({ field: z.literal(FormulaPatchField.ArchiveFormula), item: ContentId }),

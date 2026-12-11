@@ -73,6 +73,20 @@ export function formulasFromFeat(document: CharacterDocument, feat: ContentId): 
   );
 }
 
+/** Whether the formulas `feat`, whose roll option is `slug`, taught fill what it grants. */
+export function featFormulasFull(
+  grants: FormulaGrants,
+  {
+    document,
+    feat,
+    slug,
+  }: { readonly document: CharacterDocument; readonly feat: ContentId; readonly slug: EntrySlug },
+): boolean {
+  const grant = grantOf(grants, slug);
+
+  return grant !== undefined && formulasFromFeat(document, feat).length >= grant.count;
+}
+
 /**
  * Why the feat `feat`, whose roll option is `slug`, can't add a formula for `item`, or undefined when it can. `held` is
  * the character's roll options, whose `feat:...` ones say which feats it has.
@@ -107,7 +121,7 @@ export function formulaGrantRefusal(
     return FormulaGrantRefusal.WrongItem;
   }
 
-  return formulasFromFeat(document, feat).length >= grant.count ? FormulaGrantRefusal.Full : undefined;
+  return featFormulasFull(grants, { document, feat, slug }) ? FormulaGrantRefusal.Full : undefined;
 }
 
 /** Whether the rules give a character trained in Crafting the formula for `item`: a common item up to the starting level. */

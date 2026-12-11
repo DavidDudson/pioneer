@@ -1293,6 +1293,7 @@ export { FORMULAS_MAX, FormulaEntry, FormulaSource } from './formula-book-fields
 
 export {
   CORE_FORMULA_GRANTS,
+  featFormulasFull,
   FormulaGrantRefusal,
   formulaGrantRefusal,
   formulasFromFeat,

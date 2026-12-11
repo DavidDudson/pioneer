@@ -8,6 +8,7 @@ import type { CharacterDocument } from './character-document';
 import { CharacterPatchField } from './character-patch';
 import {
   CORE_FORMULA_GRANTS,
+  featFormulasFull,
   FormulaGrantRefusal,
   formulaGrantRefusal,
   formulasFromFeat,
@@ -23,6 +24,7 @@ const NOW = fixedClock('2026-10-07T10:00:00Z').now();
 const FEAT = ContentId.parse('6f0a1b2c-0000-4000-8000-000000000003');
 const ALCHEMICAL = EntrySlug.parse('feat:alchemical-crafting');
 const MAGICAL = EntrySlug.parse('feat:magical-crafting');
+const TOUGHNESS = EntrySlug.parse('feat:toughness');
 const HELD = new Set<string>([ALCHEMICAL]);
 
 function item(level: number, traits: ReadonlyArray<string>, rarity: Rarity = Rarity.Common): GrantedItem {
@@ -127,5 +129,15 @@ describe('formula grants', () => {
     ['the feat is not in any pack', undefined, false],
   ])('isLapsed when %s', (_name, slug, expected) => {
     expect(isLapsed(CORE_FORMULA_GRANTS, slug, HELD)).toBe(expected);
+  });
+
+  test.each([
+    { name: 'below what the feat grants', slug: ALCHEMICAL, already: 3, expected: false },
+    { name: 'at what the feat grants', slug: ALCHEMICAL, already: 4, expected: true },
+    { name: 'a feat that grants nothing', slug: TOUGHNESS, already: 4, expected: false },
+  ])('featFormulasFull is $expected for $name', ({ slug, already, expected }) => {
+    expect(featFormulasFull(CORE_FORMULA_GRANTS, { document: withFormulasFromFeat(already), feat: FEAT, slug })).toBe(
+      expected,
+    );
   });
 });

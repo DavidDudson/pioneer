@@ -2,6 +2,8 @@ import {
   buildRanks,
   CharacterPatchField,
   CORE_FORMULA_GRANTS,
+  featFormulasFull,
+  formulaFor,
   FormulaGrantRefusal,
   formulaGrantRefusal,
   formulaPrice,
@@ -111,6 +113,20 @@ function assertStartAllowed(character: Character, registry: ContentRegistry, ite
   }
 }
 
+/** Refuses restoring a formula a feat taught while the feat's other formulas already fill what it grants. */
+function assertRestoreAllowed(character: Character, registry: ContentRegistry, item: ContentId): void {
+  const formula = formulaFor(character.document, item);
+  const slug = formula?.feat === undefined ? undefined : featSlug(registry, formula.feat);
+
+  if (
+    formula?.feat !== undefined &&
+    slug !== undefined &&
+    featFormulasFull(CORE_FORMULA_GRANTS, { document: character.document, feat: formula.feat, slug })
+  ) {
+    throw refused(GRANT_REFUSALS[FormulaGrantRefusal.Full], 'feat');
+  }
+}
+
 /** Refuses a starting book that is all held already, or that a character untrained in Crafting or naming unlisted items can't have. */
 function assertStartFormulas(character: Character, registry: ContentRegistry, patch: StartFormulasPatch): void {
   const refusal = formulaRefusal(character.document, patch);
@@ -126,6 +142,15 @@ function assertStartFormulas(character: Character, registry: ContentRegistry, pa
 function assertItemKnown(registry: ContentRegistry, item: ContentId): void {
   if (itemContent(registry).get(item) === undefined) {
     throw refused(message('character.validation.formulaUnknownItem'));
+  }
+}
+
+/** Refuses the edits a feat's cap bears on: a formula added from a feat, and a feat's formula restored. */
+function assertFeatEdit(character: Character, registry: ContentRegistry, patch: FormulaPatch): void {
+  if (patch.field === CharacterPatchField.AddFormula && patch.feat !== undefined) {
+    assertFeatGrantAllowed(character, registry, { item: patch.item, feat: patch.feat });
+  } else if (patch.field === CharacterPatchField.RestoreFormula) {
+    assertRestoreAllowed(character, registry, patch.item);
   }
 }
 
@@ -152,9 +177,7 @@ export function assertFormulaAllowed(character: Character, registry: ContentRegi
     throw refused(REFUSALS[refusal]);
   }
 
-  if (patch.field === CharacterPatchField.AddFormula && patch.feat !== undefined) {
-    assertFeatGrantAllowed(character, registry, { item: patch.item, feat: patch.feat });
-  }
+  assertFeatEdit(character, registry, patch);
 
   if (patch.field === CharacterPatchField.BuyFormula) {
     formulaCost(registry, patch.item);
