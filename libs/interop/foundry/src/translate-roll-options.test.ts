@@ -27,17 +27,17 @@ function toggle(fields: Fields): Fields {
   return { key: RuleElementKey.RollOption, toggleable: true, ...fields };
 }
 
+/** A RollOption as the translation writes it: the fields, under their key. */
+function rollOption(fields: Fields): Fields {
+  return { key: RuleElementKey.RollOption, ...fields };
+}
+
 describe('RollOption from Foundry', () => {
   test('a bare option is under the option namespace, and a label is the toggle display label', () => {
     const rules = rulesOf(toggle({ label: 'PF2E.Label', option: 'marked-for-death' }));
 
     expect(rules).toEqual([
-      {
-        key: RuleElementKey.RollOption,
-        display: { label: 'Divine Spark' },
-        option: 'option:marked-for-death',
-        toggleable: true,
-      },
+      rollOption({ display: { label: 'Divine Spark' }, option: 'option:marked-for-death', toggleable: true }),
     ]);
   });
 
@@ -51,22 +51,19 @@ describe('RollOption from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
-        key: RuleElementKey.RollOption,
+      rollOption({
         option: 'target:condition:off-guard',
         predicate: ['bracers-of-devotion:blessed-shield'],
         toggleable: true,
         value: true,
-      },
+      }),
     ]);
   });
 
   test('a domain is a selector, so a skill is by its statistic', () => {
     const rules = rulesOf(toggle({ domain: 'performance', option: 'playing' }));
 
-    expect(rules).toEqual([
-      { key: RuleElementKey.RollOption, domain: 'skill:performance', option: 'option:playing', toggleable: true },
-    ]);
+    expect(rules).toEqual([rollOption({ domain: 'skill:performance', option: 'option:playing', toggleable: true })]);
   });
 
   test('suboptions keep their values, a label naming the item is its name, and placement fields are dropped', () => {
@@ -84,8 +81,7 @@ describe('RollOption from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
-        key: RuleElementKey.RollOption,
+      rollOption({
         domain: 'damage',
         option: 'option:spark-dancer',
         suboptions: [
@@ -93,7 +89,7 @@ describe('RollOption from Foundry', () => {
           { label: 'Bands of Imprisonment', value: 'electricity', predicate: ['self:effect:spark'] },
         ],
         toggleable: true,
-      },
+      }),
     ]);
   });
 
@@ -109,14 +105,13 @@ describe('RollOption from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
-        key: RuleElementKey.RollOption,
+      rollOption({
         display: { label: 'Divine Spark' },
         mergeable: true,
         option: 'option:spellshape',
         suboptions: [{ label: 'Bands of Imprisonment', value: 'bloodline-conduit' }],
         toggleable: true,
-      },
+      }),
     ]);
   });
 
