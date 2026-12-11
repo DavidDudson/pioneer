@@ -6,6 +6,7 @@ import { PredicateFacts } from '@pioneer/rules/predicate';
 import {
   AttributeModifier,
   BaseWeapon,
+  Feet,
   Hardness,
   HitPoints,
   Modifier,
@@ -189,6 +190,17 @@ describe('equipped weapons with AdjustStrike elements', () => {
       propertyRunes: [Slug.parse('ghost-touch')],
       range: 120,
     });
+  });
+
+  test.each([
+    ['item:range-increment:60', 'a shortbow of range increment 60', 120],
+    ['item:range-increment:30', 'a range increment it does not have', 60],
+  ])('a range increment predicate %s reaches %s', (strikes, _name, range) => {
+    const rules = altering([adjusting([strikes], { property: 'range-increment', mode: 'multiply', value: 2 }), 'a']);
+
+    const [weapon] = equippedInputs(carrying(ItemFixture.Shortbow, HELD), content, { rules: () => rules }).weapons;
+
+    expect(weapon?.range).toBe(Feet.parse(range));
   });
 
   test('an adjustment that does not reach the weapon leaves it as its content has it', () => {
