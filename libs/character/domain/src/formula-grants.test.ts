@@ -124,8 +124,8 @@ describe('formula grants', () => {
   test.each([
     ['the feat is held', ALCHEMICAL, false],
     ['the feat is gone', MAGICAL, true],
-    ['the feat is not in any pack', undefined, true],
-  ])('a formula lapses when it is so: %s', (_name, slug, expected) => {
+    ['the feat is not in any pack', undefined, false],
+  ])('isLapsed when %s', (_name, slug, expected) => {
     expect(isLapsed(CORE_FORMULA_GRANTS, slug, HELD)).toBe(expected);
   });
 });

@@ -115,9 +115,12 @@ export function isStartingFormula(grants: FormulaGrants, item: GrantedItem): boo
   return item.rarity === Rarity.Common && item.level <= grants.starting.maxLevel;
 }
 
-/** Whether a formula a feat taught has lapsed: the feat is gone from the build, so the formula is out of the book with it. */
+/**
+ * Whether a formula a feat taught has lapsed: the feat grants formulas and is gone from the build. A feat no loaded
+ * pack has, or one with no grant, never lapses its formulas.
+ */
 export function isLapsed(grants: FormulaGrants, slug: EntrySlug | undefined, held: ReadonlySet<string>): boolean {
-  return slug === undefined || grantOf(grants, slug) === undefined || !held.has(slug);
+  return slug !== undefined && grantOf(grants, slug) !== undefined && !held.has(slug);
 }
 
 /** The feats of `grants` the character has at its level: their roll options, as its prerequisite facts carry them. */

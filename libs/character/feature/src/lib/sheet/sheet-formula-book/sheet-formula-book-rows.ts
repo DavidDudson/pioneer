@@ -66,7 +66,7 @@ export function formulaCostOf(registry: ContentRegistry, itemId: string): Copper
   return entry === undefined ? undefined : formulaPrice(entry.level);
 }
 
-/** The common items of level 0 the basic crafter's book holds that the character's book lacks. */
+/** The items the basic crafter's book gives that the character's book lacks. */
 export function startingItems(character: Character, registry: ContentRegistry | undefined): ReadonlyArray<ContentId> {
   const known = new Set(character.document.build.formulas.map(({ item }) => item));
 

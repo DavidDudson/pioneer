@@ -98,7 +98,7 @@ export class SheetFormulaBook {
           .join(' ');
   });
 
-  /** The level 0 formulas the basic crafter's book would add, none once the book has them all. */
+  /** The formulas the basic crafter's book would add, none once the book has them all. */
   protected readonly starting = computed(() => {
     const character = this.#sheet.character();
 
