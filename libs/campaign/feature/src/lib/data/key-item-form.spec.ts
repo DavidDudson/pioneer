@@ -5,6 +5,7 @@ import { runeLines } from '../home/campaign-key-item-row/campaign-key-item-row.c
 import { EMPTY_KEY_ITEM, KeyItemForm, toCreateBody } from './key-item-form';
 
 const longsword = ReviewedRuneId.parse('2b3c4d5e-6f70-4a81-92b3-c4d5e6f70819');
+const format = { list: (items: ReadonlyArray<string>): string => items.join(', ') };
 const base = { item: longsword, name: ReviewedName.parse('Longsword') };
 const flaming = KeyPropertyRune.parse({ rune: '3c4d5e6f-7081-4b92-a3c4-d5e6f7081920', name: 'Flaming' });
 
@@ -54,7 +55,7 @@ describe('the lines a key item’s runes read as', () => {
   it('says each grade stated, then the property runes by name', () => {
     const body = toCreateBody({ ...EMPTY_KEY_ITEM, name: 'Caliburn', base: longsword, potency: '3' }, base, [flaming]);
 
-    expect(runeLines(body.runes).map(({ key }) => key)).toStrictEqual([
+    expect(runeLines(body.runes, format).map(({ key }) => key)).toStrictEqual([
       'campaign.keyItems.rune.potency',
       'campaign.keyItems.rune.property',
     ]);
@@ -63,6 +64,6 @@ describe('the lines a key item’s runes read as', () => {
   it('says nothing for a key item with no runes', () => {
     const body = toCreateBody({ ...EMPTY_KEY_ITEM, name: 'Caliburn', base: longsword }, base, []);
 
-    expect(runeLines(body.runes)).toStrictEqual([]);
+    expect(runeLines(body.runes, format)).toStrictEqual([]);
   });
 });

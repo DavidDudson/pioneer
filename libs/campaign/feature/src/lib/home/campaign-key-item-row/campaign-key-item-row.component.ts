@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { KeyItemRunes, KeyItemView } from '@pioneer/campaign/domain';
-import { Badge, ItemContent, Link, ListItem, Stack, Text } from '@pioneer/frontier';
+import { Badge, ItemContent, Link, ListItem, LocaleFormat, Stack, Text } from '@pioneer/frontier';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
@@ -22,14 +22,17 @@ const GRADED = [
 ] as const;
 
 /** What a key item's runes say, as the messages the row shows: each grade it states, then the property runes. */
-export function runeLines({ property, ...grades }: KeyItemRunes): ReadonlyArray<MessageDescriptor> {
+export function runeLines(
+  { property, ...grades }: KeyItemRunes,
+  format: Pick<LocaleFormat, 'list'>,
+): ReadonlyArray<MessageDescriptor> {
   const graded = GRADED.flatMap(([rune, key]): Array<MessageDescriptor> => {
     const grade = grades[rune];
 
     return grade === undefined ? [] : [message(key, { grade })];
   });
 
-  const names = property.map(({ name }) => name).join(', ');
+  const names = format.list(property.map(({ name }) => name));
 
   return property.length === 0
     ? graded
@@ -51,7 +54,9 @@ export class CampaignKeyItemRow {
   /** Whether the viewer may change it: the GM. */
   public readonly manageable = input.required<boolean>();
 
-  protected readonly runes = computed(() => runeLines(this.keyItem().runes));
+  readonly #format = inject(LocaleFormat);
+
+  protected readonly runes = computed(() => runeLines(this.keyItem().runes, this.#format));
   /** The holder's sheet, when the viewer owns the holder: nobody else may open it (ADR-0007). */
   protected readonly sheet = computed((): SheetLink | undefined => {
     const { holder, holderName, holderOwned } = this.keyItem();

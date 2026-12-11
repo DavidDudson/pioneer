@@ -154,8 +154,16 @@ export function withOperator(condition: FilterCondition, operator: FilterOperato
 /** Translates a message key, filling `{name}` from `params`. */
 export type Translate = (key: string, params?: Readonly<Record<string, string>>) => string;
 
+/** What words a chip's value: the messages and the locale's way of listing. */
+export interface ValueWords {
+  readonly translate: Translate;
+  readonly formatList: (items: ReadonlyArray<string>) => string;
+}
+
 /** The values as a person reads them: option labels, or `3 to 5`, `from 3`, `up to 5`. */
-export function valueText(field: FilterField, condition: FilterCondition, translate: Translate): string {
+export function valueText(field: FilterField, condition: FilterCondition, words: ValueWords): string {
+  const { translate, formatList } = words;
+
   if (isBounded(field.kind)) {
     const [min = '', max = ''] = condition.values;
 
@@ -174,5 +182,5 @@ export function valueText(field: FilterField, condition: FilterCondition, transl
 
   const labels = new Map((field.options ?? []).map((option) => [option.value, option.label]));
 
-  return condition.values.map((value) => labels.get(value) ?? value).join(', ');
+  return formatList(condition.values.map((value) => labels.get(value) ?? value));
 }

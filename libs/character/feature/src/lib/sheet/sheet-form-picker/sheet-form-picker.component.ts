@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } 
 import { TranslocoService } from '@jsverse/transloco';
 import { EffectInstanceId, SELF } from '@pioneer/character/domain';
 import type { ActiveEffect } from '@pioneer/character/domain';
+import { LocaleFormat } from '@pioneer/frontier';
 import { ContentId } from '@pioneer/rules/sdk';
 import type { ContentKind } from '@pioneer/rules/sdk';
 import { FormPicker } from '@pioneer/rules/ui';
@@ -36,6 +37,7 @@ export class SheetFormPicker {
   protected readonly spender = inject(SheetSpender);
   readonly #sheet = inject(SheetState);
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   readonly #registry = injectContentRegistry(FORM_PICKER_CONTENT_KINDS);
 
   protected readonly pending = this.spender.pendingForm;
@@ -94,6 +96,7 @@ export class SheetFormPicker {
           character,
           candidate,
           translate: (key, params) => this.#i18n.translate(key, params),
+          format: this.#format,
         });
   });
 

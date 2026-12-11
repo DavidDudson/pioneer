@@ -27,6 +27,7 @@ const TABLE_OPTIONS: TableFromPropertiesOptions = {
   context: {
     compareText: (left, right) => left.localeCompare(right),
     formatNumber: String,
+    formatList: (items) => items.join(', '),
     formatDate: String,
     translate: (key) => key,
   },

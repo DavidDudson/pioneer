@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, untracked } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { injectTranslate } from '@pioneer/frontier';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { LevelTimeline, TimelinePickKind } from '@pioneer/rules/ui';
 import type { AttributePickerRow, LevelTimelineRow, SkillPickerRow, TimelinePick } from '@pioneer/rules/ui';
@@ -51,6 +51,7 @@ export class SheetLevelPlan {
     select: async (slot, selection) => this.#state.store.selectSlot(slot, selection),
     clear: async (slot) => this.#state.store.clearSlot(slot),
     translate: (key, params) => this.#i18n.translate(key, params),
+    format: inject(LocaleFormat),
     messages: this.#messages,
   });
 

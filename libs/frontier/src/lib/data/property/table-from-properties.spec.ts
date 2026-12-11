@@ -28,6 +28,7 @@ const HEROES: ReadonlyArray<Hero> = [
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: String,
+  formatList: (items) => items.join(', '),
   formatDate: (value) => value.toString(),
   translate: (key) => key,
 };

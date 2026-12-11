@@ -1,6 +1,7 @@
 import { computed } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character, CharacterSlot, LoreName } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { ChoiceValue, ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import type { NamedStatistic, NamedStrike, SpellcastingEntryLine, StrikesShield } from '@pioneer/rules/ui';
 import type { MessageParams } from '@pioneer/shared/kernel';
@@ -26,6 +27,8 @@ export interface BuildPickSources {
   readonly select: (slot: SlotKey, selection: ChoiceValue, loreName?: LoreName) => Promise<void>;
   readonly clear: (slot: SlotKey) => Promise<void>;
   readonly translate: (key: string, params?: MessageParams) => string;
+  /** The viewer's list and name ordering, for the lines and sorts worded in the active locale. */
+  readonly format: Pick<LocaleFormat, 'list' | 'compareNames'>;
   /** The situations claimed for the next roll of each statistic; the statistics are derived with them counted. */
   readonly claims: Signal<SituationClaims>;
 }
@@ -75,7 +78,7 @@ export function engineReads(sources: BuildPickSources): EngineReads {
     ),
     skills: loaded(engine, (registry, character) =>
       withSituations(registry, character, {
-        statistics: sheetSkills(registry, character, sources.translate),
+        statistics: sheetSkills(registry, character, sources),
         claims: sources.claims(),
       }),
     ),

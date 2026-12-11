@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { PlayCommandField } from '@pioneer/character/domain';
 import type { PlayCommand } from '@pioneer/character/domain';
-import { AsyncButton, AsyncData, AsyncPending, AsyncRegion, Badge, Skeleton, Stack, Text } from '@pioneer/frontier';
+import {
+  AsyncButton,
+  AsyncData,
+  AsyncPending,
+  AsyncRegion,
+  Badge,
+  LocaleFormat,
+  Skeleton,
+  Stack,
+  Text,
+} from '@pioneer/frontier';
 import { ConditionValue } from '@pioneer/rules/sdk';
 import { ContentPreview, ENTRY_PREVIEWS } from '@pioneer/rules/ui';
 import type { EntryPreviews } from '@pioneer/rules/ui';
@@ -49,6 +59,7 @@ const FIRST_VALUE = 1;
 export class SheetConditions {
   readonly #i18n = inject(TranslocoService);
   readonly #play = inject(PlayStore);
+  readonly #format = inject(LocaleFormat);
 
   protected readonly registry = injectContentRegistry(CONDITION_CONTENT_KINDS);
   protected readonly playQuery = this.#play.play;
@@ -65,7 +76,7 @@ export class SheetConditions {
   protected readonly options = computed((): ReadonlyArray<ConditionOption> => {
     const registry = this.registry.data();
 
-    return registry === undefined ? [] : conditionOptions(registry);
+    return registry === undefined ? [] : conditionOptions(registry, this.#format);
   });
 
   /** Whether an edit is in flight: they share one revision, so a second would meet a conflict nothing caused. */

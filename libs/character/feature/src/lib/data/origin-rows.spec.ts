@@ -19,6 +19,7 @@ import { ancestryRows, backgroundRows, heritageRows } from './origin-rows';
 
 const READS = {
   translate: (key: string, params?: MessageParams): string => `${key} ${JSON.stringify(params ?? {})}`,
+  format: { list: (items: ReadonlyArray<string>): string => items.join(', ') },
 };
 
 async function registry(kinds: ReadonlyArray<ContentKind> = CHARACTER_CONTENT_KINDS): Promise<ContentRegistry> {

@@ -8,6 +8,9 @@ import { NO_SPELL_FILTER, SpellFilterGroupId } from './sheet-spell-filter';
 import { sheetSpellList } from './sheet-spell-list';
 import type { SpellOrigins } from './sheet-spell-list';
 
+const COLLATOR = new Intl.Collator('en', { sensitivity: 'base' });
+const FORMAT = { compareNames: (left: string, right: string): number => COLLATOR.compare(left, right) };
+
 interface Spell {
   readonly id: string;
   readonly name: string;
@@ -59,6 +62,7 @@ describe(sheetSpellList, () => {
         prepared: preparedOf(detail({ id: 'daze', name: 'Daze', source: 'Cleric' })),
       },
       NO_SPELL_FILTER,
+      FORMAT,
     );
 
     expect(namesOf(lines)).toStrictEqual(['Daze (Cleric)', 'Inspire Courage (Composition)', 'Light (Ancestry)']);
@@ -72,6 +76,7 @@ describe(sheetSpellList, () => {
         prepared: preparedOf(detail({ id: 'heal', name: 'Heal', source: 'Cleric' })),
       },
       NO_SPELL_FILTER,
+      FORMAT,
     );
 
     expect(namesOf(lines)).toStrictEqual(['Heal (Ancestry)', 'Heal (Cleric)']);
@@ -88,6 +93,7 @@ describe(sheetSpellList, () => {
         ),
       },
       NO_SPELL_FILTER,
+      FORMAT,
     );
 
     expect(namesOf(lines)).toStrictEqual(['Heal (Cleric)']);
@@ -101,6 +107,7 @@ describe(sheetSpellList, () => {
         prepared: preparedOf(undefined, detail({ id: 'daze', name: 'Daze', source: 'Cleric' })),
       },
       NO_SPELL_FILTER,
+      FORMAT,
     );
 
     expect(namesOf(lines)).toStrictEqual(['Daze (Cleric)']);
@@ -117,6 +124,7 @@ describe(sheetSpellList, () => {
         ),
       },
       new Map([[SpellFilterGroupId.Target, new Set([TargetValue.Multiple])]]),
+      FORMAT,
     );
 
     expect(namesOf(lines)).toStrictEqual(['Burst (Cleric)']);

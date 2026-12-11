@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { HIT_POINTS_EDIT_MAX, PlayCommandField, untypedDamage } from '@pioneer/character/domain';
 import type { PlayCommand } from '@pioneer/character/domain';
-import { AsyncButton, NumberInput, Stack, Text, ToggleButton } from '@pioneer/frontier';
+import { AsyncButton, LocaleFormat, NumberInput, Stack, Text, ToggleButton } from '@pioneer/frontier';
 import { HitPoints } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
@@ -51,6 +51,7 @@ function setTempHpOf(temp: HitPoints): PlayCommand {
 })
 export class SheetHitPointControls {
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   readonly #play = inject(PlayStore);
   readonly #sheet = inject(SheetState);
 
@@ -139,7 +140,7 @@ export class SheetHitPointControls {
       return text;
     }
 
-    const types = stoppedBy.map((type) => this.#translated(type)).join(', ');
+    const types = this.#format.list(stoppedBy.map((type) => this.#translated(type)));
 
     return `${text} ${this.#translated('character.sheet.hp.stoppedBy', { types })}`;
   }

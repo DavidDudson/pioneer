@@ -111,7 +111,7 @@ function rootOptionsOf(sources: BuildPickSources, slot: SlotKey): Signal<Readonl
     const options = sheetRootOptions(registry, character, slot);
 
     return MARKED_ROOT_SLOTS.has(slot)
-      ? markTrainedAgain(sheetTrainedAgain(registry, character, slot), options, sources.translate)
+      ? markTrainedAgain(sheetTrainedAgain(registry, character, slot), options, sources)
       : options;
   });
 }
@@ -130,7 +130,7 @@ function subclassOptionsOf(
       return [];
     }
 
-    return markTrainedAgain(sheetTrainedAgain(registry, character, read.key), read.options, sources.translate);
+    return markTrainedAgain(sheetTrainedAgain(registry, character, read.key), read.options, sources);
   });
 }
 

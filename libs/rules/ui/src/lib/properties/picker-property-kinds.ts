@@ -43,7 +43,7 @@ const AMOUNT_KIND: PropertyKind<Amount> = {
 };
 
 function messageWords(chips: ReadonlyArray<MessageLine>, context: PropertyContext): string {
-  return chips.map(({ key, params }) => context.translate(key, params)).join(', ');
+  return context.formatList(chips.map(({ key, params }) => context.translate(key, params)));
 }
 
 /** Chips named by a message key and its parameters; sorts and reads by the words they translate to. */
@@ -63,7 +63,7 @@ const BOOSTS_KIND: PropertyKind<ReadonlyArray<AttributeBoost>> = {
   operators: [FilterOperator.Is, FilterOperator.IsNot],
   cell: BoostsCell,
   compare: (left, right) => compareNumbers(left.length, right.length),
-  text: (value) => value.map((boost) => boost.join('/')).join(', '),
+  text: (value, context) => context.formatList(value.map((boost) => boost.join('/'))),
 };
 
 /** A count out of a total as a meter, ordered by how full it is. */

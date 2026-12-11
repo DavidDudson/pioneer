@@ -9,6 +9,7 @@ import {
   injectTranslate,
   Label,
   Link,
+  LocaleFormat,
   Page,
   PageBody,
   PageHeader,
@@ -96,6 +97,7 @@ export class SettingsPage implements OnInit {
   protected readonly shown = inject(LocalePreferences);
   readonly #account = inject(AccountPreferences);
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   readonly #destroyRef = inject(DestroyRef);
   /** Ticks when the locale changes or the `identity` message scope finishes loading. */
   readonly #messages = injectTranslate();
@@ -114,9 +116,11 @@ export class SettingsPage implements OnInit {
   protected readonly uiSort = signal<PickerSort | undefined>(undefined);
   protected readonly contentQuery = signal('');
   protected readonly contentSort = signal<PickerSort | undefined>(undefined);
-  protected readonly uiLocales = computed(() => shownLocales(this.#locales(), this.uiQuery(), this.uiSort()));
+  protected readonly uiLocales = computed(() =>
+    shownLocales(this.#locales(), { query: this.uiQuery(), sort: this.uiSort(), format: this.#format }),
+  );
   protected readonly contentLocales = computed(() =>
-    shownLocales(this.#locales(), this.contentQuery(), this.contentSort()),
+    shownLocales(this.#locales(), { query: this.contentQuery(), sort: this.contentSort(), format: this.#format }),
   );
   protected readonly localeValue = localeValue;
   protected readonly localeLabel = localeLabel;

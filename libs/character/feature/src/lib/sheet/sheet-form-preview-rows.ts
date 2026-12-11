@@ -1,5 +1,6 @@
 import { formLimits, itemContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 import { SIZE_MESSAGES } from '@pioneer/rules/ui';
 import type { FormPreviewRow } from '@pioneer/rules/ui';
@@ -30,11 +31,12 @@ export interface FormRowInputs {
   readonly own: Character;
   readonly morphed: Character;
   readonly translate: Translate;
+  readonly format: Pick<LocaleFormat, 'list'>;
 }
 
 /** `list` worded as one line, or undefined when it is empty. */
-function listed(names: ReadonlyArray<string>): string | undefined {
-  return names.length === 0 ? undefined : names.join(', ');
+function listed(names: ReadonlyArray<string>, format: Pick<LocaleFormat, 'list'>): string | undefined {
+  return names.length === 0 ? undefined : format.list(names);
 }
 
 /** The row for `name` when the form's `form` differs from `own`. */
@@ -58,18 +60,21 @@ function sizeRow({ registry, own, morphed, translate }: FormRowInputs): Readonly
   );
 }
 
-function strikesRow({ registry, own, morphed, translate }: FormRowInputs): ReadonlyArray<FormPreviewRow> {
+function strikesRow({ registry, own, morphed, translate, format }: FormRowInputs): ReadonlyArray<FormPreviewRow> {
   const names = (character: Character): ReadonlyArray<string> =>
     sheetStrikes(registry, character).map(({ name, nameKey }) => (nameKey === undefined ? name : translate(nameKey)));
 
-  return differing(translate(RowMessage.Strikes), listed(names(own)), listed(names(morphed)));
+  return differing(translate(RowMessage.Strikes), listed(names(own), format), listed(names(morphed), format));
 }
 
-function sensesRow({ registry, own, morphed, translate }: FormRowInputs): ReadonlyArray<FormPreviewRow> {
+function sensesRow({ registry, own, morphed, translate, format }: FormRowInputs): ReadonlyArray<FormPreviewRow> {
   const inForm = sheetSenses(registry, morphed).senses;
 
   const names = (senses: ReadonlyArray<{ readonly sense: ContentId }>): string | undefined =>
-    listed(senses.map(({ sense }) => entryName(registry, sense)));
+    listed(
+      senses.map(({ sense }) => entryName(registry, sense)),
+      format,
+    );
 
   // A form without senses of its own leaves the character's, so only a form that lists some is a change.
   const formListsSenses = inForm.some(({ fromForm }) => fromForm === true);

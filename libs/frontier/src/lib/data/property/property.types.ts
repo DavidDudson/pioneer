@@ -26,6 +26,8 @@ export interface PropertyContext {
   readonly compareText: (left: string, right: string) => number;
   /** Formats a number by the active locale; `options` are those of `Intl.NumberFormat`, for a sign or units. */
   readonly formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
+  /** Joins items the locale's way ("a, b and c"). */
+  readonly formatList: (items: ReadonlyArray<string>) => string;
   readonly formatDate: (value: DateValue) => string;
   /** Translates a message key, filling its `{{params}}`. */
   readonly translate: (key: string, params?: MessageParams) => string;

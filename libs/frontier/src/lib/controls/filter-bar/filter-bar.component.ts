@@ -9,6 +9,7 @@ import { Box } from '../../layout/box/box.component';
 import { Drawer } from '../../layout/drawer/drawer.component';
 import { Dropdown } from '../../layout/dropdown/dropdown.component';
 import { Stack } from '../../layout/stack/stack.component';
+import { LocaleFormat } from '../../locale/locale-format';
 import { Size } from '../../tokens';
 import { FilterChip, FilterChipSegment } from '../filter-chip/filter-chip.component';
 import { defaultOperator, isComplete, operatorsFor, valueText, withOperator } from './filter-bar.types';
@@ -82,6 +83,7 @@ export class FilterBar {
   protected readonly Size = Size;
 
   readonly #transloco = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   /** Any translation event, so the chips' text built in a `computed` stays current. */
   readonly #translations = toSignal(this.#transloco.events$);
   /** Whether *Add filter*'s menu is open. */
@@ -272,7 +274,10 @@ export class FilterBar {
       return [];
     }
 
-    const text = condition.values.length === 0 ? '' : valueText(field, condition, translate);
+    const text =
+      condition.values.length === 0
+        ? ''
+        : valueText(field, condition, { translate, formatList: (items) => this.#format.list(items) });
 
     return [{ index, field, condition, text, operators: operatorsFor(field.kind) }];
   }

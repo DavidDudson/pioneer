@@ -7,6 +7,7 @@ import {
   Heading,
   injectTranslate,
   Label,
+  LocaleFormat,
   Page,
   PageBody,
   PageHeader,
@@ -97,6 +98,7 @@ export class RulesPlaygroundPage {
   protected readonly rows = JSON_ROWS;
 
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
   readonly #loadDefinitions = inject(STATISTIC_DEFINITIONS);
   readonly #loadCoreRules = inject(CORE_RULES);
   /** Ticks when the locale changes or a message scope (`play`) finishes loading. */
@@ -114,7 +116,9 @@ export class RulesPlaygroundPage {
   });
   protected readonly schemaQuery = signal('');
   protected readonly schemaSort = signal<PickerSort | undefined>(undefined);
-  protected readonly schemas = computed(() => shownRulesRows(this.#schemas(), this.schemaQuery(), this.schemaSort()));
+  protected readonly schemas = computed(() =>
+    shownRulesRows(this.#schemas(), { query: this.schemaQuery(), sort: this.schemaSort(), format: this.#format }),
+  );
   protected readonly schemaColumns = computed(() =>
     rulesPickerColumns<RulesTool>('play.rules.columns.name', 'play.rules.columns.group'),
   );
@@ -132,7 +136,11 @@ export class RulesPlaygroundPage {
   protected readonly entryKindQuery = signal('');
   protected readonly entryKindSort = signal<PickerSort | undefined>(undefined);
   protected readonly entryKinds = computed(() =>
-    shownRulesRows(this.#entryKinds(), this.entryKindQuery(), this.entryKindSort()),
+    shownRulesRows(this.#entryKinds(), {
+      query: this.entryKindQuery(),
+      sort: this.entryKindSort(),
+      format: this.#format,
+    }),
   );
   protected readonly entryKindColumns = computed(() =>
     rulesPickerColumns<RegisteredKind>('play.rules.columns.name', 'play.rules.columns.kind'),

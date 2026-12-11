@@ -111,6 +111,7 @@ describe('feat pickers across a level change', () => {
     const character = signal<Character | undefined>(fighterAt(1));
 
     const sources: FeatPickSources = {
+      format: { list: (items) => items.join(', ') },
       registry: signal(registry),
       character,
       slots: signal([]),
@@ -145,6 +146,7 @@ async function filtered(params: QueryParams = {}): Promise<Filtered> {
   const writes: Array<Record<string, string | undefined>> = [];
 
   const sources: FeatPickSources = {
+    format: { list: (items) => items.join(', ') },
     registry: signal(registry),
     character: signal<Character | undefined>(fighterAt(4)),
     slots: signal([]),

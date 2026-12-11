@@ -7,6 +7,7 @@ import { PICKER_PROPERTY_KINDS, PickerPropertyKindId } from './picker-property-k
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: (value, options) => (options?.signDisplay === 'exceptZero' && value > 0 ? `+${value}` : String(value)),
+  formatList: (items) => items.join(', '),
   formatDate: (value) => value.toString(),
   translate: (key, params) => (params === undefined ? key : `${key} ${JSON.stringify(params)}`),
 };

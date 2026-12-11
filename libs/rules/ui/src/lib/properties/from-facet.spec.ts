@@ -11,6 +11,7 @@ import { RULES_PROPERTY_KINDS, RulesPropertyKindId } from './rules-property-kind
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: String,
+  formatList: (items) => items.join(', '),
   formatDate: (value) => value.toString(),
   translate: (key) => key,
 };

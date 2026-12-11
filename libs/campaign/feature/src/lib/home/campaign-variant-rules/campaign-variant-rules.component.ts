@@ -11,6 +11,7 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
   List,
+  LocaleFormat,
   Skeleton,
   Stack,
   Text,
@@ -30,13 +31,17 @@ interface VariantRuleLine {
 }
 
 /** Every variant rule the campaign can use, in name order, each with whether it is on. */
-function variantRuleLines(rules: CampaignVariantRules): ReadonlyArray<VariantRuleLine> {
+function variantRuleLines(
+  rules: CampaignVariantRules,
+  format: Pick<LocaleFormat, 'compareNames'>,
+): ReadonlyArray<VariantRuleLine> {
   return [
     ...rules.enabled.map((rule): VariantRuleLine => ({ rule, on: true })),
     ...rules.available.map((rule): VariantRuleLine => ({ rule, on: false })),
   ].toSorted(
     (left, right) =>
-      left.rule.name.localeCompare(right.rule.name) || left.rule.variantId.localeCompare(right.rule.variantId),
+      format.compareNames(left.rule.name, right.rule.name) ||
+      format.compareNames(left.rule.variantId, right.rule.variantId),
   );
 }
 
@@ -71,5 +76,8 @@ export class CampaignVariantRulesPanel {
 
   protected readonly placeholders = PLACEHOLDERS;
   protected readonly emptyIcon = Dices;
-  protected readonly linesOf = variantRuleLines;
+  readonly #format = inject(LocaleFormat);
+
+  protected readonly linesOf = (rules: CampaignVariantRules): ReadonlyArray<VariantRuleLine> =>
+    variantRuleLines(rules, this.#format);
 }

@@ -73,6 +73,8 @@ async function registryOf(): Promise<ContentRegistry> {
   return TestBed.inject(ContentLoader).registry(KINDS);
 }
 
+const FORMAT = { list: (items: ReadonlyArray<string>): string => items.join(', ') };
+
 describe(sheetFormPreview, () => {
   beforeAll(async () => {
     await prebuildServerStateTesting([], PACKS);
@@ -86,6 +88,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(),
       candidate: formOf(CANDIDATE_ID),
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const names = rows.map(({ name }) => name);
@@ -110,6 +113,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(),
       candidate: flytrap,
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const strikes = rows.find(({ name }) => name === 'character.sheet.formPreview.strikes');
@@ -125,6 +129,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(),
       candidate: formOf(CANDIDATE_ID),
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const inForm = sheetFormPreview({
@@ -132,6 +137,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(formOf(IN_FORM_ID)),
       candidate: formOf(CANDIDATE_ID),
       translate: (key) => key,
+      format: FORMAT,
     });
 
     expect(inForm.rows).toStrictEqual(outside.rows);
@@ -146,6 +152,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(),
       candidate: dragon,
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const senses = rows.find(({ name }) => name === 'character.sheet.formPreview.senses');
@@ -162,6 +169,7 @@ describe(sheetFormPreview, () => {
       character: clericOf(undefined, []),
       candidate: dragon,
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const senses = rows.find(({ name }) => name === 'character.sheet.formPreview.senses');
@@ -178,6 +186,7 @@ describe(sheetFormPreview, () => {
       character: clericWith(),
       candidate: dragon,
       translate: (key) => key,
+      format: FORMAT,
     });
 
     const lost = rows.filter(({ form }) => form === 'character.sheet.formPreview.cannot').map(({ name }) => name);

@@ -78,11 +78,11 @@ export class SpellFilter {
 
   /** The labels of everything picked, in group order, for the line that lists the active filters. */
   protected readonly active: Signal<string> = computed(() =>
-    this.shown()
-      .flatMap((group) =>
+    this.#format.list(
+      this.shown().flatMap((group) =>
         [...group.selected].map((value) => group.options.find((option) => option.value === value)?.label ?? value),
-      )
-      .join(', '),
+      ),
+    ),
   );
 
   protected optionsOf(group: SpellFilterGroup): ReadonlyArray<SelectOption<string>> {

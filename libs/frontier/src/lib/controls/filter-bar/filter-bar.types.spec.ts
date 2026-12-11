@@ -42,13 +42,17 @@ describe('filter bar types', () => {
       values: ['2026-01-02', ''],
     };
 
-    expect(valueText(released, condition, echo)).toBe('frontier.filterBar.range.from');
+    expect(valueText(released, condition, { translate: echo, formatList: (items) => items.join(', ') })).toBe(
+      'frontier.filterBar.range.from',
+    );
   });
 
   it('reads option labels, falling back to the value', () => {
     const condition: FilterCondition = { field: 'rarity', operator: FilterOperator.IsAnyOf, values: ['common', 'x'] };
 
-    expect(valueText(RARITY, condition, echo)).toBe('Common, x');
+    expect(valueText(RARITY, condition, { translate: echo, formatList: (items) => items.join(', ') })).toBe(
+      'Common, x',
+    );
   });
 
   it('keeps values that still fit a new operator and clears bounds', () => {

@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { injectTranslate } from '@pioneer/frontier';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
 import type { AncestryPickerRow, BackgroundPickerRow, HeritagePickerRow } from '@pioneer/rules/ui';
 import type { MessageParams } from '@pioneer/shared/kernel';
 
@@ -28,7 +28,8 @@ export function injectOriginRows(sheet: SheetState): SheetOriginRows {
   /** Changes when the language changes or the messages load, so the rows' words are read again. */
   const messages = injectTranslate();
   const feats = injectContentRegistry(FEAT_CONTENT_KINDS);
-  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params) };
+  const format = inject(LocaleFormat);
+  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params), format };
 
   return {
     loading: computed(() => sheet.registry.data() === undefined),
