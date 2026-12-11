@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796994329287,
+  "lastUpdate": 1796994332452,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10798,6 +10798,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "aeb35994f21e773cacf206708d9a1036c32d6c81",
+          "message": "feat(engine): record why dual class skill ranks differ in imports (#2908)\n\n* feat(interop): keep a repeated gradual boost as a rule break\n\nA Pathbuilder export can boost one attribute twice inside a Gradual\nAttribute Boosts group (Mordred's Cha at levels 3 and 4). The importer\ndropped the second as an unplaced boost, leaving his Cha modifier and\nchampion focus spell DC one low.\n\nThe import now keeps the repeat in its level's slot. attributeModifiers\ncounts every boost, and repeatedBoosts lists the repeats as rule breaks\n(ADR-0064), worked out on every read. The import report counts them in\nruleBreakingPicks.\n\nCloses #2782\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(interop): record why each ignored Pathbuilder field is dropped\n\nThe reader ignored eleven build fields of both fixtures with no record of\nwhy. IGNORED_BUILD_FIELDS now lists each with its reason (no character\nfield for age, gender, alignment and xp; size comes from the ancestry;\nresistances and proficiencies come from rules; formula and pets wait for\ntheir stories).\n\nA test fails on a fixture field that is neither read nor listed, so the\nnext field Pathbuilder adds is decided, not dropped by accident. The\ncharacter model doc names the list.\n\nCloses #2573\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(engine): record why a dual class's skill ranks differ from Pathbuilder's\n\nThe engine already follows the Gamemastery Guide for a dual class: the\nlarger number of additional skills and a skill increase once per level.\nPathbuilder gives the sum of the additional skills and both classes'\nincreases. Taking that way closes all 7 of Mordred's skill rank gaps and 6\nof Briar Rose's 13, so the engine count is right and the difference is\nPathbuilder's. The golden test records the cause; a domain test pins that\ntwo classes with the same increase levels do not double them.\n\nThe other 7 of Briar Rose's gaps have no found cause yet and say so.\n\nCloses #2905\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:01:02+10:00",
+          "tree_id": "b4909b67e9eab514de0d14c4bc936206674db657",
+          "url": "https://github.com/DavidDudson/pioneer/commit/aeb35994f21e773cacf206708d9a1036c32d6c81"
+        },
+        "date": 1796994328789,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4889,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1317,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7188,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 219,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
