@@ -1156,6 +1156,8 @@ export {
 
 export { characterLiftedRestrictions } from './environment-lifts';
 
+export { characterPositioning } from './character-positioning';
+
 export {
   AirRounds,
   airAfterTurn,

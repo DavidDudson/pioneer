@@ -83,6 +83,19 @@ export {
   type ReactionBlock,
 } from './positioning-in-play';
 
+export {
+  type FlankingCheck,
+  flankingCheck,
+  type LatchOutcome,
+  latchOutcome,
+  type PositioningLine,
+  PositioningEffect,
+  positioningLines,
+  type ReactionCheck,
+  reactionCheck,
+  type Reactor,
+} from './positioning-effects';
+
 export { type LiftedRestriction, liftedRestrictions } from './lifted-restrictions';
 
 export {
