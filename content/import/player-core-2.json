@@ -12571,6 +12571,12 @@
               }
             ]
           }
+        },
+        {
+          "type": "field",
+          "reason": "unresolved-reference",
+          "field": "archetype",
+          "raw": []
         }
       ]
     },

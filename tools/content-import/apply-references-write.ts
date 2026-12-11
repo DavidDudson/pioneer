@@ -6,6 +6,7 @@
 import path from 'node:path';
 
 import type { PackOutput } from '@pioneer/interop/foundry';
+import { ContentLicense } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { withAddedBacklog } from './append-entries.ts';
@@ -73,7 +74,7 @@ async function remasteredPacks(): Promise<ReadonlySet<string>> {
     files.map(async (file) => Manifest.parse(await Bun.file(path.join(ROOT, PACKS_DIRECTORY, file)).json())),
   );
 
-  return new Set(manifests.filter(({ license }) => license === 'ORC').map(({ id }) => id));
+  return new Set(manifests.filter(({ license }) => license === ContentLicense.Orc).map(({ id }) => id));
 }
 
 async function committedDedications(fields: ReadonlySet<string>): Promise<DedicationArchetypes> {
@@ -126,13 +127,13 @@ function filledFiles(
   const fresh = new Map(own.map((entry) => [entry.slug, entry.data]));
 
   const merges = files.map(({ file, raw }) => {
-    const first = withFilledReferences(raw, fresh, wanted);
-    const second = withDedicationArchetypes(first.entries, wanted, dedications);
+    const fromImport = withFilledReferences(raw, fresh, wanted);
+    const fromDedication = withDedicationArchetypes(fromImport.entries, wanted, dedications);
 
     return {
       file,
-      merge: { entries: second.entries, filled: [...first.filled, ...second.filled] },
-      unresolved: second.unresolved,
+      merge: { entries: fromDedication.entries, filled: [...fromImport.filled, ...fromDedication.filled] },
+      unresolved: fromDedication.unresolved,
     };
   });
 

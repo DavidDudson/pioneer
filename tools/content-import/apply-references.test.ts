@@ -150,13 +150,25 @@ describe('withDedicationArchetypes', () => {
     );
   });
 
-  test('reports a feat naming no dedication, two archetypes, or a dedication two archetypes claim', () => {
-    for (const text of ['trained in Nature', 'Cavalier Dedication or Fighter Dedication', 'Twin Dedication']) {
-      const merge = withDedicationArchetypes([feat(text)], wanted, dedications);
+  test.each([
+    ['names no dedication', 'trained in Nature'],
+    ['names two archetypes', 'Cavalier Dedication or Fighter Dedication'],
+    ['names a dedication two archetypes claim', 'Twin Dedication'],
+    ['names a dedication no pack holds beside one it does', 'Cavalier Dedication or Rogue Dedication'],
+    ['names a dedication only inside a longer word', 'Supercavalier Dedication'],
+  ])('reports a feat that %s', (_name, text) => {
+    const merge = withDedicationArchetypes([feat(text)], wanted, dedications);
 
-      expect(merge.filled).toStrictEqual([]);
-      expect(merge.unresolved).toStrictEqual(['feat:arcana-of-iron']);
-    }
+    expect(merge.filled).toStrictEqual([]);
+    expect(merge.unresolved).toStrictEqual(['feat:arcana-of-iron']);
+  });
+
+  test('takes a legacy archetype when no remastered one claims the dedication', () => {
+    const only = dedicationArchetypes(feats, archetypes, new Set());
+
+    expect(withDedicationArchetypes([feat('Fighter Dedication')], wanted, only).entries).toMatchObject([
+      { data: { archetype: 'a3' } },
+    ]);
   });
 
   test('keeps an archetype the feat holds, and a feat whose gap is not wanted', () => {

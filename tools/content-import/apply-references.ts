@@ -169,17 +169,37 @@ export function dedicationArchetypes(
 
   return new Map(
     [...found].map(([name, claims]) => {
-      const current = [...claims].filter(([, pack]) => remastered.has(pack));
+      const remasteredClaims = [...claims].filter(([, pack]) => remastered.has(pack));
+      const kept = remasteredClaims.length > 0 ? remasteredClaims : [...claims];
 
-      return [name, new Set((current.length > 0 ? current : [...claims]).map(([id]) => id))];
+      return [name, new Set(kept.map(([id]) => id))];
     }),
   );
 }
 
+const WORD = /[\p{L}\p{N}]/u;
+
+/** `text` with each occurrence of `name` that is not part of a longer word replaced by a space. */
+function withoutWholeName(text: string, name: string): string {
+  const parts: Array<string> = [];
+  let from = 0;
+  let at = text.indexOf(name, from);
+
+  while (at >= 0) {
+    const end = at + name.length;
+    const whole = !WORD.test(text.charAt(at - 1)) && !WORD.test(text.charAt(end));
+
+    parts.push(text.slice(from, at), whole ? ' ' : name);
+    from = end;
+    at = text.indexOf(name, from);
+  }
+
+  return parts.join('') + text.slice(from);
+}
+
 /**
- * The one archetype whose dedication the prerequisites of `data` name, or undefined when they name none, or dedications
- * of several archetypes (or one that two archetypes claim). A longer dedication name is matched before a shorter one it
- * contains.
+ * The one archetype whose dedication the prerequisites of `data` name. None when they name no dedication, several
+ * archetypes' (or one two archetypes claim), or a dedication no pack holds. A longer name is matched before one it contains.
  */
 export function archetypeOfDedication(data: JsonRecord, dedications: DedicationArchetypes): string | undefined {
   const names = [...dedications.keys()].toSorted((left, right) => right.length - left.length);
@@ -187,8 +207,10 @@ export function archetypeOfDedication(data: JsonRecord, dedications: DedicationA
   let rest = textOf(data['prerequisites']).toLowerCase();
 
   for (const name of names) {
-    if (rest.includes(name)) {
-      rest = rest.replaceAll(name, ' ');
+    const left = withoutWholeName(rest, name);
+
+    if (left !== rest) {
+      rest = left;
 
       for (const archetype of dedications.get(name) ?? []) {
         archetypes.add(archetype);
@@ -198,7 +220,7 @@ export function archetypeOfDedication(data: JsonRecord, dedications: DedicationA
 
   const [only] = archetypes;
 
-  return archetypes.size === 1 ? only : undefined;
+  return archetypes.size === 1 && !rest.includes('dedication') ? only : undefined;
 }
 
 /** A kind file after the dedication lookup: the merge, and the feats (slugs) whose dedication gave no archetype. */
