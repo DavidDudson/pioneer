@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796589678467,
+  "lastUpdate": 1796984285384,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -9958,6 +9958,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fb4f09ddc6fc920cb5d6db8fc9814d0cd6df9c76",
+          "message": "perf(character): scan the spell list once per slot place (#2850)\n\npreparedSlots filtered every spell the content holds for each prepared and\nrepertoire slot, so a Wizard's five cantrip slots and three slots per rank\nran the same scan again and again, on every characterSlots call of a\ngeneration. Slots that share a place (entry, pool, rank, or a floating\nslot's choice) offer the same spells, so each place is scanned once per call.\n\nProfile of three level 20 Wizards, seeds 3-5 (bun --cpu-prof): preparedSlots\nfell from 23% of the run to about 6%; the run from 17.1 s to 15.1 s. The\ngenerate-character and generate-locks API tests went from 72.2 s to 69.2 s.\nfeatSlotLevelsOf (33% of the run) is untouched.\n\nRefs #2778\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:14:18+10:00",
+          "tree_id": "285ca68e3c91bbad44f626a9bfc8e7bf014dc0a6",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fb4f09ddc6fc920cb5d6db8fc9814d0cd6df9c76"
+        },
+        "date": 1796984280977,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4844,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7088,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 222,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
