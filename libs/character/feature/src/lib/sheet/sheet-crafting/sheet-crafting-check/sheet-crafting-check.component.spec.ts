@@ -9,7 +9,7 @@ import { MERISIEL, openerAt, present } from '../../../testing/sheet-page-harness
 const openCrafting = openerAt(SheetMode.Downtime, 'crafting');
 
 const CRAFTING = contentId(PackId.parse('core-rules'), EntrySlug.parse('statistic:crafting'));
-const ITEM = contentId(PackId.parse('core-rules'), EntrySlug.parse('item:longsword'));
+const ITEM = contentId(PackId.parse('core-rules'), EntrySlug.parse('weapon:longsword'));
 const SETUP_DAYS = 4;
 
 /** Merisiel as a fighter with Crafting trained or not, and a crafting project whose setup is worked. */
