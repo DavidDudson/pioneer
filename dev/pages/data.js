@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797028290683,
+  "lastUpdate": 1797028404845,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -11698,6 +11698,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 1919,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5ffc5a552c880f86b2db25daef6a89ab36ac1662",
+          "message": "feat(play): craft more than one item at a time (#2944)\n\n* feat(play): craft more than one item at a time\n\nAn item sold in batches (10 arrows for 1 sp) is crafted in whole\nbatches. StartCrafting takes an optional quantity, one batch when\nabsent; the project keeps it with the price of that many, the raw\nmaterials are half of that, and finishing adds the items as one\ninventory line. An item sold singly is made one at a time, and a part\nof a batch is refused. The Crafting section asks for the quantity only\nwhen the item is sold in batches. Schema version 29.\n\nCloses #2888\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(play): name the batch refusal and trim its doc\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(play): expect the empty formula book in the sparse document test\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T08:22:27+10:00",
+          "tree_id": "331025450187543c840dd658a77d89852a1b6eb0",
+          "url": "https://github.com/DavidDudson/pioneer/commit/5ffc5a552c880f86b2db25daef6a89ab36ac1662"
+        },
+        "date": 1797028398709,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4898,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 207,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7261,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 209,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
