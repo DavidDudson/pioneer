@@ -13,7 +13,7 @@
     }
     @if (positioning().length > 0) {
       <fr-list>
-        @for (line of positioning(); track line.effect) {
+        @for (line of positioning(); track $index) {
           <fr-list-item>
             <fr-text tone="muted">{{ line.text.key | transloco: line.text.params }}</fr-text>
           </fr-list-item>
