@@ -34,11 +34,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:bugbear",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Bugbear feat"
       },
@@ -54,11 +54,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:bugbear",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Bugbear feat",
         "predicate": [
@@ -84,11 +84,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:bugbear",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Bugbear feat",
         "predicate": [
@@ -114,11 +114,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:bugbear",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Bugbear feat",
         "predicate": [
@@ -144,11 +144,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:bugbear",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Bugbear feat",
         "predicate": [
@@ -232,11 +232,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fetchling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fetchling feat"
       },
@@ -252,11 +252,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fetchling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fetchling feat",
         "predicate": [
@@ -282,11 +282,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fetchling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fetchling feat",
         "predicate": [
@@ -312,11 +312,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fetchling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fetchling feat",
         "predicate": [
@@ -342,11 +342,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fetchling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fetchling feat",
         "predicate": [
@@ -436,11 +436,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:strix",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Strix feat"
       },
@@ -456,11 +456,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:strix",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Strix feat",
         "predicate": [
@@ -486,11 +486,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:strix",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Strix feat",
         "predicate": [
@@ -516,11 +516,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:strix",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Strix feat",
         "predicate": [
@@ -546,11 +546,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:strix",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Strix feat",
         "predicate": [

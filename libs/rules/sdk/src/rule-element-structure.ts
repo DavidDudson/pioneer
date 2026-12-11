@@ -74,6 +74,15 @@ export const OwnTrait = { Class: 'class', Ancestry: 'ancestry' } as const;
 
 export type OwnTrait = (typeof OwnTrait)[keyof typeof OwnTrait];
 
+/**
+ * The roll option namespaces whose slugs name the traits a character shares: a class's own, and an ancestry's or the
+ * heritage's (a nephilim human takes nephilim feats in an ancestry feat slot, as Player Core's heritages say).
+ */
+export const OWN_TRAIT_SOURCES: Readonly<Record<OwnTrait, ReadonlyArray<RollOptionNamespace>>> = {
+  [OwnTrait.Class]: [RollOptionNamespace.parse('class')],
+  [OwnTrait.Ancestry]: [RollOptionNamespace.parse('ancestry'), RollOptionNamespace.parse('heritage')],
+};
+
 /** Every entry of a kind whose roll options satisfy `filter`: "a 1st-level fighter feat". */
 export const ChoiceQuery = z.strictObject({
   kind: ContentKindSchema,

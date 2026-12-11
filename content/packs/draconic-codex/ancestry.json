@@ -51,11 +51,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dragonet",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dragonet feat"
       },
@@ -71,11 +71,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dragonet",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dragonet feat",
         "predicate": [
@@ -101,11 +101,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dragonet",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dragonet feat",
         "predicate": [
@@ -131,11 +131,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dragonet",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dragonet feat",
         "predicate": [
@@ -161,11 +161,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dragonet",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dragonet feat",
         "predicate": [

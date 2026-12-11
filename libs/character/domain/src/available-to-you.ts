@@ -5,6 +5,7 @@ import {
   FacetValue,
   isRollOptionStatement,
   Level,
+  OWN_TRAIT_SOURCES,
   PREREQUISITES_MET_FACET,
   PrerequisiteValue,
   RangeBound,
@@ -77,7 +78,12 @@ export function availableToYou(document: CharacterDocument, content: SlotContent
   const reads = prerequisiteReads(withoutPick(document, slot), content);
   const level = reads.featSlotLevels.get(slot) ?? Level.parse(document.level);
   const query = slotQuery(skillReads(document, content).grantsAt(level), content.lookup, slot);
-  const own = query?.ownTrait === undefined ? [] : reads.factsAt(level).tails(query.ownTrait);
+
+  const own =
+    query?.ownTrait === undefined
+      ? []
+      : OWN_TRAIT_SOURCES[query.ownTrait].flatMap((namespace) => reads.factsAt(level).tails(namespace));
+
   const traits = [...filterTraits(query?.filter ?? []), ...own.map((trait) => FacetValue.parse(trait))];
 
   const selections: Array<[FacetId, FacetSelection]> = [
