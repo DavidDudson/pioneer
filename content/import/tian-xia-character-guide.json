@@ -2731,12 +2731,6 @@
           }
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.6F2fSFC1Eo1JdpY4"
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Lost Omens The Grand Bazaar"
         }

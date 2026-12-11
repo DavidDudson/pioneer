@@ -1,5 +1,6 @@
 /** Every official pack the API serves, in manifest order. Add a pack here when one is imported. */
 export const OFFICIAL_PACK_IDS = [
+  'absalom-city-of-lost-omens',
   'advanced-players-guide',
   'ancestry-guide',
   'bastion-of-blasphemies',
@@ -51,6 +52,7 @@ export const OFFICIAL_PACK_IDS = [
   'shining-kingdoms',
   'spore-war',
   'the-dead-gods-hand',
+  'the-grand-bazaar',
   'the-show-must-go-on',
   'tian-xia-character-guide',
   'tian-xia-world-guide',

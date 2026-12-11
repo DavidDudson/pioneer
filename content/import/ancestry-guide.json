@@ -3359,20 +3359,6 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
-      "slug": "heritage:inured-azarketi",
-      "foundry": "Compendium.pf2e.heritages.Item.7ZDCShtRg5QZggrU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.yFoojz6q3ZjvceFw"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "ancestry-guide",
       "slug": "heritage:luminous-sprite",
       "foundry": "Compendium.pf2e.heritages.Item.LU4i3qXtyzeTGWZQ",
       "gaps": [
@@ -3433,20 +3419,6 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
-      "slug": "heritage:murkeyed-azarketi",
-      "foundry": "Compendium.pf2e.heritages.Item.MtH5bq0MhaMQbJEL",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.yFoojz6q3ZjvceFw"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "ancestry-guide",
       "slug": "heritage:mutated-fleshwarp",
       "foundry": "Compendium.pf2e.heritages.Item.CCwTBSNTw0caN1jd",
       "gaps": [
@@ -3461,20 +3433,6 @@
             "property": "pd-recovery-dc",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "ancestry-guide",
-      "slug": "heritage:spined-azarketi",
-      "foundry": "Compendium.pf2e.heritages.Item.9Iu1gFEuvVz9zaYU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.yFoojz6q3ZjvceFw"
         }
       ]
     },
@@ -3499,20 +3457,6 @@
             "property": "pd-recovery-dc",
             "value": 13
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "ancestry-guide",
-      "slug": "heritage:tactile-azarketi",
-      "foundry": "Compendium.pf2e.heritages.Item.S1062No0sYH35AhN",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.yFoojz6q3ZjvceFw"
         }
       ]
     }
