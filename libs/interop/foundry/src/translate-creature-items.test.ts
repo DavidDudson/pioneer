@@ -7,6 +7,7 @@ import { ANCHORED_WYRM } from './testing/anchored-wyrm-fixture';
 import { ARBITER } from './testing/arbiter-fixture';
 import { AZARKETI_CRAB_CATCHER } from './testing/azarketi-crab-catcher-fixture';
 import { coreRulesEntry, coreRulesId, translate } from './testing/import-fixtures';
+import type { DocumentFixture } from './testing/import-fixtures';
 import { contentEntry, entryOf } from './testing/kind-fixtures';
 import { TOR_LINNORM_ITEMS } from './testing/tor-linnorm-items-fixture';
 
@@ -142,6 +143,70 @@ describe('translateCreature: reactions, effects and death notes', () => {
     expect(abilities.map(({ name }) => name)).toContain('Death Throes');
     expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('items.effect');
     expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('deathNote');
+  });
+});
+
+interface AbilityPatch {
+  readonly description?: { readonly value: string };
+  readonly selfEffect?: { readonly uuid: string };
+}
+
+/** The wyrm with the fields of its ability `name`'s `system` replaced. */
+function withAbility(name: string, patch: AbilityPatch): DocumentFixture {
+  const wyrm = structuredClone(ANCHORED_WYRM);
+
+  for (const item of wyrm.items ?? []) {
+    if (
+      'name' in item &&
+      item.name === name &&
+      'system' in item &&
+      typeof item.system === 'object' &&
+      item.system !== null
+    ) {
+      Object.assign(item.system, patch);
+    }
+  }
+
+  return wyrm;
+}
+
+describe('translateCreature: glossary reactions and self effects', () => {
+  const FEROCITY_TRIGGER = 'The monster is reduced to 0 HP.';
+
+  const lang = {
+    PF2E: {
+      NPC: {
+        Abilities: {
+          Glossary: {
+            Ferocity: `<p><strong>Trigger</strong> ${FEROCITY_TRIGGER}</p><hr /><p><strong>Effect</strong> It stays up.</p>`,
+          },
+        },
+      },
+    },
+  };
+
+  const glossary = withAbility('Ferocity', {
+    description: { value: '<p>@Localize[PF2E.NPC.Abilities.Glossary.Ferocity]</p>' },
+  });
+
+  test('a reaction whose trigger is only a glossary line takes the trigger from the lang table', () => {
+    const translation = translate([glossary], { lang });
+    const { abilities } = Abilities.parse(entryOf(translation, 'anchored-wyrm')?.kindData?.data);
+
+    expect(abilities.find(({ name }) => name === 'Ferocity')?.trigger).toStrictEqual([
+      { type: 'paragraph', content: [{ type: 'text', text: FEROCITY_TRIGGER }] },
+    ]);
+    expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('abilities.trigger');
+  });
+
+  test('a self effect that points at an effect item left out on purpose is not reported', () => {
+    const withEffect = withAbility('Soul Anchor', {
+      selfEffect: { uuid: 'Compendium.pf2e.bestiary-effects.Item.Effect: Raise a Shield' },
+    });
+
+    const translation = translate([withEffect]);
+
+    expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('selfEffect');
   });
 });
 
