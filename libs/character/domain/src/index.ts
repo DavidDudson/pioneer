@@ -1322,6 +1322,14 @@ export { isCraftingPatch } from './crafting-patch';
 
 export type { CraftingPatch } from './crafting-patch';
 
-export { craftingMaterials, craftingOutcome, CraftingRefusal, craftingRefusal, CraftingResult } from './crafting';
+export {
+  BatchRefusal,
+  batchRefusal,
+  craftingMaterials,
+  craftingOutcome,
+  CraftingRefusal,
+  craftingRefusal,
+  CraftingResult,
+} from './crafting';
 
 export type { CraftingCheck, CraftingOutcome } from './crafting';

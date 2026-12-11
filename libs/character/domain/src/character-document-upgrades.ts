@@ -114,6 +114,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 27 → 28: crafting projects (#2389). A version 27 build has no project under way. */
   (document) => document,
+  /** 28 → 29: a crafting project makes a quantity (#2888). A version 28 project has none, which reads as one. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

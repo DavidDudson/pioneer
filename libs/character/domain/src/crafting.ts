@@ -29,6 +29,25 @@ export interface CraftingCheck {
   readonly degree: DegreeOfSuccess;
 }
 
+/** Why a quantity can't be made of an item: it is not sold in batches, or is not a whole number of them. */
+export const BatchRefusal = {
+  /** The item is sold singly, and only one is made at a time. */
+  NotBatch: 'notBatch',
+  /** The item is sold in batches, and the quantity is not a whole number of them. */
+  Size: 'size',
+} as const;
+
+export type BatchRefusal = ValueOf<typeof BatchRefusal>;
+
+/** Why `quantity` can't be crafted of an item sold `batch` to a price, or undefined when it can. */
+export function batchRefusal(batch: ItemQuantity, quantity: ItemQuantity): BatchRefusal | undefined {
+  if (batch === ONE_ITEM) {
+    return quantity === ONE_ITEM ? undefined : BatchRefusal.NotBatch;
+  }
+
+  return quantity % batch === 0 ? undefined : BatchRefusal.Size;
+}
+
 /** The raw materials a project of an item of `price` starts with: half the price. */
 export function craftingMaterials(price: CopperValue): CopperValue {
   return CopperValue.parse(Math.floor(price / HALF));
@@ -206,7 +225,7 @@ function withFinished(document: CharacterDocument, check: CraftingCheck, inputs:
   const inventory = addItem(cleared.inventory, {
     id: inputs.newItemId,
     item: project.item,
-    quantity: ONE_ITEM,
+    quantity: project.quantity,
     container: undefined,
   });
 

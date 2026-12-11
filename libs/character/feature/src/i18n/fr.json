@@ -542,7 +542,7 @@
       "start": "Lancer le projet",
       "starting": "Lancement en cours",
       "started": "Lancé",
-      "project": "Fabrication de {item} : {done} jours travaillés, {setup} jours de préparation. Matières premières payées : {materials}.",
+      "project": "Fabrication de {quantity} × {item} : {done} jours travaillés, {setup} jours de préparation. Matières premières payées : {materials}.",
       "days": "Jours travaillés",
       "work": "Travailler des jours",
       "working": "Travail en cours",
@@ -561,7 +561,9 @@
       "finishing": "Fin en cours",
       "finished": "Terminé",
       "cancel": "Abandonner",
-      "cancelConfirm": "Abandonner et reprendre les matières ?"
+      "cancelConfirm": "Abandonner et reprendre les matières ?",
+      "quantity": "Quantité",
+      "batch": "Fabriqué par lots de {batch}."
     },
     "formulaBook": {
       "heading": "Livre de formules",
@@ -1218,7 +1220,9 @@
     "formulaFeatFull": "Toutes les formules de ce don sont choisies. Archivez-en une pour faire de la place.",
     "formulaStartUntrained": "Le manuel de l’artisan exige un personnage entraîné en Artisanat.",
     "formulaStartNotListed": "Le manuel de l’artisan ne contient que des objets courants de niveau 0.",
-    "craftingFormulaLapsed": "Le don qui a donné cette formule ne fait plus partie de la création. Reprenez-le pour fabriquer l’objet."
+    "craftingFormulaLapsed": "Le don qui a donné cette formule ne fait plus partie de la création. Reprenez-le pour fabriquer l’objet.",
+    "craftingNotBatch": "On ne peut fabriquer qu’un seul exemplaire de cet objet à la fois.",
+    "craftingBatchSize": "Cet objet ne se fabrique que par lots entiers."
   },
   "turn": {
     "started": "Votre tour commence.",

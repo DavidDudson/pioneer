@@ -212,6 +212,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCharacterRepository (postgres)',
       boons: [],
       formulas: [],
       lores: {},
+      formulas: [],
     });
     await repository.update(
       loaded.apply({ field: CharacterPatchField.Level, value: CharacterLevel.parse(2) }, later),

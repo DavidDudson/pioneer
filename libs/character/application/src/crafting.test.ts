@@ -9,6 +9,7 @@ import {
   coinsValue,
   CraftDays,
   CRAFTING_SETUP_DAYS,
+  ItemQuantity,
   LedgerReason,
 } from '@pioneer/character/domain';
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
@@ -100,6 +101,46 @@ describe('CharacterService crafting', () => {
     await edit({ field: CharacterPatchField.StartCrafting, item: masterwork, rank: Proficiency.Master });
 
     expect(character.document.build.crafting?.item).toBe(masterwork);
+  });
+
+  test('crafts a batch of an item sold in batches as one inventory line, its price and materials those of the batch', async () => {
+    const arrows = itemFixtureId(ItemFixture.Arrows);
+
+    const batch = {
+      field: CharacterPatchField.StartCrafting,
+      item: arrows,
+      rank: Proficiency.Trained,
+      quantity: ItemQuantity.parse(20),
+    } as const;
+
+    await edit({ field: CharacterPatchField.AddFormula, item: arrows });
+    await edit(batch);
+
+    expect(character.document.build.crafting).toMatchObject({ quantity: 20, price: 20, materials: 10 });
+    expect(character.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ gp: 9, sp: 9, cp: 0 }));
+
+    await edit({ field: CharacterPatchField.WorkCrafting, days: SETUP });
+    await edit(FINISH);
+
+    expect(character.document.inventory.items.filter(({ item }) => item === arrows)).toMatchObject([{ quantity: 20 }]);
+  });
+
+  test('makes one batch when none is asked for, and refuses a part of one and more than one of an item sold singly', async () => {
+    const arrows = itemFixtureId(ItemFixture.Arrows);
+
+    await edit({ field: CharacterPatchField.AddFormula, item: arrows });
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+
+    expect(await refusal({ ...START, item: arrows, quantity: ItemQuantity.parse(15) })).toEqual([
+      'character.validation.craftingBatchSize',
+    ]);
+    expect(await refusal({ ...START, quantity: ItemQuantity.parse(2) })).toEqual([
+      'character.validation.craftingNotBatch',
+    ]);
+
+    await edit({ field: CharacterPatchField.StartCrafting, item: arrows, rank: Proficiency.Trained });
+
+    expect(character.document.build.crafting?.quantity).toBe(ItemQuantity.parse(10));
   });
 
   test('refuses a second project and work with none', async () => {
