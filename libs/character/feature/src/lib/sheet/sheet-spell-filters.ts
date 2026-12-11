@@ -61,6 +61,7 @@ export function injectSpellFilters({ origins, translate, messages }: SpellFilter
       return spellFilterGroups(sheetSpells(origins(), format), picks(), {
         label: translate,
         value: wordValue(translate),
+        compare: (left, right) => format.compareNames(left, right),
       });
     }),
     list: computed((): ReadonlyArray<SpellRowLine> => sheetSpellList(origins(), picks(), format)),

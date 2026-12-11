@@ -69,7 +69,9 @@ describe(SpellFilter, () => {
       cleared += 1;
     });
 
-    expect(host(fixture).textContent).toContain('Showing only: Fire, Mental');
+    expect(host(fixture).textContent).toContain(
+      `Showing only: ${new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(['Fire', 'Mental'])}`,
+    );
 
     const clear = [...host(fixture).querySelectorAll('button')].find(
       (each) => each.textContent.trim() === 'Clear filters',

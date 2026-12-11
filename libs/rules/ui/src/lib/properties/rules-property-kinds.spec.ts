@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 import { RULES_PROPERTY_KINDS, RulesPropertyKindId } from './rules-property-kinds';
 
+/** German, so a plain comma join cannot pass for the locale's own list. */
+const LIST = new Intl.ListFormat('de', { style: 'long', type: 'conjunction' });
+
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: String,
-  formatList: (items) => items.join(', '),
+  formatList: (items) => LIST.format(items),
   formatDate: (value) => value.toString(),
   translate: (key) => `<${key}>`,
 };
