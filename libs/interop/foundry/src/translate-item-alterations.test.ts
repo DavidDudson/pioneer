@@ -18,6 +18,11 @@ function alteration(fields: Fields): Fields {
   return { key: RuleElementKey.ItemAlteration, mode: 'add', ...fields };
 }
 
+/** An ItemAlteration as the translation writes it: the fields, under their key. */
+function alterationOf(fields: Fields): Fields {
+  return { key: RuleElementKey.ItemAlteration, ...fields };
+}
+
 /** The rules of a translation that left nothing behind, widened so toEqual takes partial expected literals. */
 function rulesOf(raw: Fields): ReadonlyArray<unknown> {
   const { rules, untranslated } = translated(raw);
@@ -54,14 +59,13 @@ describe('ItemAlteration from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
+      alterationOf({
         items: ['item:type:spell', 'item:slug:lay-on-hands'],
-        key: RuleElementKey.ItemAlteration,
         mode: 'add',
         predicate: ['option:oath-of-the-avenger'],
         property: 'traits',
         value: 'spirit',
-      },
+      }),
     ]);
   });
 
@@ -74,13 +78,7 @@ describe('ItemAlteration from Foundry', () => {
 
     expect(removed).toHaveLength(1);
     expect(hardness).toEqual([
-      {
-        items: ['item:type:shield', 'item:equipped'],
-        key: RuleElementKey.ItemAlteration,
-        mode: 'add',
-        property: 'hardness',
-        value: 5,
-      },
+      alterationOf({ items: ['item:type:shield', 'item:equipped'], mode: 'add', property: 'hardness', value: 5 }),
     ]);
   });
 
@@ -106,13 +104,12 @@ describe('ItemAlteration of other-tags from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
+      alterationOf({
         items: ['item:type:weapon', 'item:slug:longsword'],
-        key: RuleElementKey.ItemAlteration,
         mode,
         property: 'other-tags',
         value: 'starlit-sentinel-weapon',
-      },
+      }),
     ]);
   });
 });
@@ -147,13 +144,12 @@ describe('ItemAlteration of other properties from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
+      alterationOf({
         items: ['item:type:weapon', 'item:slug:lions-head'],
-        key: RuleElementKey.ItemAlteration,
         mode: 'upgrade',
         property: number,
         value: 1,
-      },
+      }),
     ]);
   });
 

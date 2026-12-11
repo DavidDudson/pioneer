@@ -27,9 +27,14 @@ function leftOver(raw: Fields): number {
   return translated(raw).untranslated.length;
 }
 
+/** A DamageDice element: the fields, under their key. Serves as input and as expected value. */
+function damageDice(fields: Fields): Fields {
+  return { key: RuleElementKey.DamageDice, ...fields };
+}
+
 /** A DamageDice of one d6, unless the fields say otherwise. */
 function dice(fields: Fields): Fields {
-  return { diceNumber: 1, dieSize: 'd6', key: RuleElementKey.DamageDice, ...fields };
+  return damageDice({ diceNumber: 1, dieSize: 'd6', ...fields });
 }
 
 /** A DamageAlteration on strike damage, unless the fields say otherwise. */
@@ -49,40 +54,30 @@ describe('DamageDice from Foundry', () => {
     );
 
     expect(rules).toEqual([
-      {
+      damageDice({
         category: 'precision',
         diceNumber: 1,
         dieSize: 'd6',
-        key: RuleElementKey.DamageDice,
         predicate: ['self:condition:undetected'],
         selectors: ['strike-damage'],
-      },
+      }),
     ]);
   });
 
   test('a formula for the number of dice is in Pioneer spelling', () => {
-    const rules = rulesOf({
-      diceNumber: 'ternary(gte(@actor.level,18),2,1)',
-      key: RuleElementKey.DamageDice,
-      selector: 'melee-strike-damage',
-    });
+    const rules = rulesOf(
+      damageDice({ diceNumber: 'ternary(gte(@actor.level,18),2,1)', selector: 'melee-strike-damage' }),
+    );
 
     expect(rules).toEqual([
-      {
-        diceNumber: 'ternary(gte(@level, 18), 2, 1)',
-        key: RuleElementKey.DamageDice,
-        selectors: ['melee-strike-damage'],
-      },
+      damageDice({ diceNumber: 'ternary(gte(@level, 18), 2, 1)', selectors: ['melee-strike-damage'] }),
     ]);
   });
 
   test('an override of the damage type, a critical-only die and a label', () => {
-    const override = rulesOf({
-      key: RuleElementKey.DamageDice,
-      override: { damageType: 'bludgeoning' },
-      predicate: ['dazing-blow'],
-      selector: 'strike-damage',
-    });
+    const override = rulesOf(
+      damageDice({ override: { damageType: 'bludgeoning' }, predicate: ['dazing-blow'], selector: 'strike-damage' }),
+    );
 
     const critical = rulesOf(
       dice({
@@ -96,15 +91,14 @@ describe('DamageDice from Foundry', () => {
 
     expect(override).toHaveLength(1);
     expect(critical).toEqual([
-      {
+      damageDice({
         critical: true,
         damageType: 'bleed',
         diceNumber: 1,
         display: { label: 'Bleeding Claws' },
         dieSize: 'd4',
-        key: RuleElementKey.DamageDice,
         selectors: ['claw-damage'],
-      },
+      }),
     ]);
   });
 
