@@ -585,8 +585,14 @@
       "source": {
         "feat": "Aus einem Talent",
         "purchase": "Gekauft",
-        "manual": "Von Hand hinzugefügt"
-      }
+        "manual": "Von Hand hinzugefügt",
+        "featNamed": "Von {feat}",
+        "book": "Handbuch des Handwerkers"
+      },
+      "startBook": "Handbuch des Handwerkers hinzufügen",
+      "startBookExplain": "Das Handbuch des Handwerkers gibt einer im Handwerk geübten Figur die Formeln aller gewöhnlichen Gegenstände der Stufe 0.",
+      "startingBook": "Wird hinzugefügt",
+      "startedBook": "Hinzugefügt"
     },
     "retraining": {
       "heading": "Umschulung",
@@ -1205,7 +1211,14 @@
     "spendSustainLimit": "Dieser Zauber hat die längste Dauer erreicht, für die er aufrechterhalten werden kann.",
     "spendTooManySpells": "Es sind zu viele Zauber aktiv, um einen weiteren hinzuzufügen.",
     "spendNoSuchEffect": "Diese Gestalt ist nicht mehr beim Charakter.",
-    "spendShiftNotAllowed": "Dieser Zauber kann den Charakter nicht in diese Gestalt verwandeln."
+    "spendShiftNotAllowed": "Dieser Zauber kann den Charakter nicht in diese Gestalt verwandeln.",
+    "formulaFeatNoGrant": "Dieses Talent fügt keine Formeln hinzu.",
+    "formulaFeatNotTaken": "Die Figur hat dieses Talent nicht.",
+    "formulaFeatWrongItem": "Dieses Talent kann für diesen Gegenstand keine Formel hinzufügen. Es braucht einen gewöhnlichen Gegenstand der passenden Art und Stufe.",
+    "formulaFeatFull": "Alle Formeln dieses Talents sind gewählt. Archivieren Sie eine, um Platz zu schaffen.",
+    "formulaStartUntrained": "Das Handbuch des Handwerkers setzt voraus, dass die Figur im Handwerk geübt ist.",
+    "formulaStartNotListed": "Das Handbuch des Handwerkers enthält nur gewöhnliche Gegenstände der Stufe 0.",
+    "craftingFormulaLapsed": "Das Talent, das diese Formel gab, gehört nicht mehr zum Aufbau. Wählen Sie es erneut, um den Gegenstand herzustellen."
   },
   "turn": {
     "started": "Ihr Zug beginnt.",

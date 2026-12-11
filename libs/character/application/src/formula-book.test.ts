@@ -105,4 +105,21 @@ describe('CharacterService formula book', () => {
       'character.validation.formulaNotArchived',
     ]);
   });
+
+  test('refuses a formula from a feat no loaded pack has', async () => {
+    const feat = ContentId.parse(newId());
+
+    expect(await refusal({ field: CharacterPatchField.AddFormula, item: SWORD, feat })).toEqual([
+      'character.validation.formulaFeatNoGrant',
+    ]);
+  });
+
+  test("refuses the basic crafter's book to a character untrained in Crafting, and changes nothing", async () => {
+    const items = [itemFixtureId(ItemFixture.Rope)];
+
+    expect(await refusal({ field: CharacterPatchField.StartFormulas, items })).toEqual([
+      'character.validation.formulaStartUntrained',
+    ]);
+    expect(character.document.build.formulas).toEqual([]);
+  });
 });

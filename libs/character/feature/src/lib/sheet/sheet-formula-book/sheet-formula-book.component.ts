@@ -20,9 +20,10 @@ import { coinCounts, OptionPicker } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
 import { COIN_MESSAGES } from '../inventory/coin-ledger/coin-messages';
+import { craftingSkillOf } from '../sheet-crafting/sheet-crafting-options';
 import { describeSaveError } from '../sheet-field';
 import { SheetState } from '../sheet-state';
-import { formulaCostOf, formulaOptions, formulaRows, SOURCE_MESSAGES } from './sheet-formula-book-rows';
+import { formulaCostOf, formulaOptions, formulaRows, SOURCE_MESSAGES, startingItems } from './sheet-formula-book-rows';
 
 /** A formula as the template shows it, with the edits that archive or restore it. */
 interface FormulaView {
@@ -60,7 +61,10 @@ export class SheetFormulaBook {
       : formulaRows(character, this.#sheet.equipment.data()).map((row) => ({
           item: row.item,
           name: row.name,
-          source: this.#i18n.translate(SOURCE_MESSAGES[row.source]),
+          source:
+            row.feat === undefined
+              ? this.#i18n.translate(SOURCE_MESSAGES[row.source])
+              : this.#i18n.translate('character.sheet.formulaBook.source.featNamed', { feat: row.feat }),
           archived: row.archived,
           toggle: async () =>
             this.#set(row.archived ? CharacterPatchField.RestoreFormula : CharacterPatchField.ArchiveFormula, row.item),
@@ -69,6 +73,9 @@ export class SheetFormulaBook {
 
   protected readonly listed = computed(() => this.#views().filter(({ archived }) => !archived));
   protected readonly archived = computed(() => this.#views().filter(({ archived }) => archived));
+
+  /** One entry while the book has archived formulas, none otherwise, for the template to loop over. */
+  protected readonly archivedCount = computed(() => (this.archived().length > 0 ? [this.archived().length] : []));
 
   protected readonly options: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
     const character = this.#sheet.character();
@@ -91,6 +98,22 @@ export class SheetFormulaBook {
           .join(' ');
   });
 
+  /** The level 0 formulas the basic crafter's book would add, none once the book has them all. */
+  protected readonly starting = computed(() => {
+    const character = this.#sheet.character();
+
+    return character === undefined || craftingSkillOf(this.#sheet.picks.skills()) === undefined
+      ? []
+      : startingItems(character, this.#sheet.equipment.data());
+  });
+
+  /** One entry while the basic crafter's book has formulas to add, none otherwise, for the template to loop over. */
+  protected readonly startOffer = computed(() => (this.starting().length > 0 ? [this.starting().length] : []));
+
+  protected readonly startBook = async (): Promise<void> => {
+    await this.#characters.patch({ field: CharacterPatchField.StartFormulas, items: this.starting() });
+  };
+
   protected readonly add = async (): Promise<void> => {
     await this.#pick(CharacterPatchField.AddFormula);
   };
@@ -98,6 +121,13 @@ export class SheetFormulaBook {
   protected readonly buy = async (): Promise<void> => {
     await this.#pick(CharacterPatchField.BuyFormula);
   };
+
+  /** The price as a one-line list while there is one, for the template to loop over. */
+  protected readonly priceLines = computed(() => {
+    const price = this.price();
+
+    return price === undefined ? [] : [price];
+  });
 
   /** The server's reason (a conflict, coins that fall short), else the sheet's own wording. */
   protected readonly describeError = (error: Error): string => {

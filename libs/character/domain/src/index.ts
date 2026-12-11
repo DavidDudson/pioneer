@@ -1291,7 +1291,21 @@ export { FormulaRefusal, formulaFor, formulaRefusal } from './formula-book';
 
 export { FORMULAS_MAX, FormulaEntry, FormulaSource } from './formula-book-fields';
 
-export { isFormulaPatch } from './formula-patch';
+export {
+  CORE_FORMULA_GRANTS,
+  FormulaGrantRefusal,
+  formulaGrantRefusal,
+  formulasFromFeat,
+  grantOf,
+  heldGrantFeats,
+  isLapsed,
+  isStartingFormula,
+  trainedInCrafting,
+} from './formula-grants';
+
+export type { FormulaGrant, FormulaGrants, GrantedItem } from './formula-grants';
+
+export { isFormulaPatch, STARTING_FORMULAS_MAX } from './formula-patch';
 
 export type { FormulaPatch } from './formula-patch';
 

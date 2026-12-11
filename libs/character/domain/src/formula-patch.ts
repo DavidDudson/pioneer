@@ -3,10 +3,15 @@ import * as z from 'zod';
 
 import type { CharacterPatch, CharacterPatchField } from './character-patch';
 
+/** The most formulas one starting-book edit carries. */
+export const STARTING_FORMULAS_MAX = 500;
+
 /** The formula book's edits: add a formula, buy one, archive one or restore one. */
 export const FormulaPatchField = {
   /** A formula written into the book, by hand or from a feat. */
   AddFormula: 'addFormula',
+  /** The formulas a character trained in Crafting starts with: the common items the rules name, those not held yet. */
+  StartFormulas: 'startFormulas',
   /** A formula bought at its price for the item's level, paid through the coin ledger. */
   BuyFormula: 'buyFormula',
   /** A formula archived: out of the craftable list, still in the book (ADR-0062). */
@@ -18,6 +23,10 @@ export const FormulaPatchField = {
 /** What the formula edits carry, for the patch schema to list beside the others. */
 export const FormulaPatchSchemas = [
   z.object({ field: z.literal(FormulaPatchField.AddFormula), item: ContentId, feat: ContentId.optional() }),
+  z.object({
+    field: z.literal(FormulaPatchField.StartFormulas),
+    items: z.array(ContentId).max(STARTING_FORMULAS_MAX).readonly(),
+  }),
   z.object({ field: z.literal(FormulaPatchField.BuyFormula), item: ContentId }),
   z.object({ field: z.literal(FormulaPatchField.ArchiveFormula), item: ContentId }),
   z.object({ field: z.literal(FormulaPatchField.RestoreFormula), item: ContentId }),

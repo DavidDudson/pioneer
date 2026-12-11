@@ -11,6 +11,8 @@ export const FormulaSource = {
   Feat: 'feat',
   /** The character paid for it, through the coin ledger. */
   Purchase: 'purchase',
+  /** The basic crafter's book gave it, to a character trained in Crafting. */
+  Book: 'book',
   /** The player wrote it into the book by hand. */
   Manual: 'manual',
 } as const;

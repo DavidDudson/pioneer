@@ -107,4 +107,14 @@ describe('formulaPrice', () => {
   test('has no price past level 20', () => {
     expect(formulaPrice(ContentLevel.parse(21))).toBeUndefined();
   });
+
+  test("starts the book with the items named, skipping the ones it holds, each from the basic crafter's book", () => {
+    const held = withCoins(0).apply({ field: CharacterPatchField.AddFormula, item: TORCH }, LATER);
+    const next = held.apply({ field: CharacterPatchField.StartFormulas, items: [TORCH, CROSSBOW, CROSSBOW] }, LATER);
+
+    expect(next.document.build.formulas).toEqual([
+      { item: TORCH, source: FormulaSource.Manual, archived: false },
+      { item: CROSSBOW, source: FormulaSource.Book, archived: false },
+    ]);
+  });
 });
