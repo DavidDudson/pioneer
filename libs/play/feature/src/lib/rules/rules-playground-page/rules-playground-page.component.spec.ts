@@ -1,3 +1,4 @@
+import type { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -9,6 +10,33 @@ import {
   typeInto,
   typeJson,
 } from './playground-harness';
+
+type Harness = RouterTestingHarness;
+
+async function openOn(schema: string): Promise<Harness> {
+  const harness = await openPlayground();
+  await chooseSchema(harness, schema);
+
+  return harness;
+}
+
+function numberBoxes(harness: Harness): Array<HTMLInputElement> {
+  return [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')];
+}
+
+function formulaInput(harness: Harness): HTMLInputElement {
+  return present(harness.routeNativeElement?.querySelector<HTMLInputElement>('input:not([type="number"])'));
+}
+
+/** Types roll options into the predicate verdict's second text area and returns it. */
+async function typeFacts(harness: Harness, text: string): Promise<HTMLTextAreaElement> {
+  const facts = secondTextArea(harness);
+  facts.value = text;
+  facts.dispatchEvent(new Event('input'));
+  await harness.fixture.whenStable();
+
+  return facts;
+}
 
 describe('RulesPlaygroundPage', () => {
   it('opens on a valid example predicate', async () => {
@@ -57,8 +85,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('checks rule elements, naming an element it does not know', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Rule element');
+    const harness = await openOn('Rule element');
     expect(pageText(harness)).toContain('Valid.');
     expect(pageText(harness)).toContain('"FlatModifier"');
 
@@ -70,20 +97,18 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('switches to a one-line formula input that opens on a valid example', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
+    const harness = await openOn('Formula');
     expect(pageText(harness)).toContain('Value: 20');
     expect(pageText(harness)).toContain('10 + @attr.dex.capped + @prof.ac');
     expect(harness.routeNativeElement?.querySelector('textarea')).toBeNull();
   });
 
   it('evaluates the formula with a number box per reference', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
+    const harness = await openOn('Formula');
     expect(pageText(harness)).toContain('Value: 20');
     expect(pageText(harness)).toContain('@attr.dex.capped');
 
-    const boxes = [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')];
+    const boxes = numberBoxes(harness);
     expect(boxes).toHaveLength(2);
     const proficiency = present(boxes[1]);
     await typeInto(harness, proficiency, '12');
@@ -91,9 +116,8 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('leaves a reference without a value while its box is empty, and points at it', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
-    const boxes = [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')];
+    const harness = await openOn('Formula');
+    const boxes = numberBoxes(harness);
     const proficiency = present(boxes[1]);
     await typeInto(harness, proficiency, '');
     const text = pageText(harness);
@@ -103,13 +127,10 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('keeps the boxes while the formula is mid-edit, and resets one whose reference left the formula', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
-    const formula = present(harness.routeNativeElement?.querySelector<HTMLInputElement>('input:not([type="number"])'));
+    const harness = await openOn('Formula');
+    const formula = formulaInput(harness);
 
-    const proficiency = present(
-      [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')][1],
-    );
+    const proficiency = present(numberBoxes(harness)[1]);
 
     await typeInto(harness, proficiency, '');
 
@@ -118,15 +139,14 @@ describe('RulesPlaygroundPage', () => {
 
     await typeInto(harness, formula, '10 + @attr.dex.capped');
     await typeInto(harness, formula, '10 + @attr.dex.capped + @prof.ac');
-    const boxes = [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')];
+    const boxes = numberBoxes(harness);
     expect(present(boxes[1]).value).toBe('7');
     expect(pageText(harness)).toContain('Value: 20');
   });
 
   it('says what each reference reads, and which ones stored formulas cannot use', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
-    const formula = present(harness.routeNativeElement?.querySelector<HTMLInputElement>('input:not([type="number"])'));
+    const harness = await openOn('Formula');
+    const formula = formulaInput(harness);
     await typeInto(harness, formula, '@prof.ac + @actor.level + @luck');
 
     const text = pageText(harness);
@@ -136,8 +156,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('points into a bad formula in a rule element', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Rule element');
+    const harness = await openOn('Rule element');
     await typeJson(
       harness,
       '{ "key": "FlatModifier", "selectors": ["ac"], "type": "item", "value": "@level + @attr.luck" }',
@@ -150,8 +169,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('points at the first mistake in a formula with text from the formula bundle', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Formula');
+    const harness = await openOn('Formula');
     const input = present(harness.routeNativeElement?.querySelector('input'));
     input.value = 'max(1, level)';
     input.dispatchEvent(new Event('input'));
@@ -164,8 +182,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('evaluates a predicate against roll options and shows each statement verdict', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Predicate verdict');
+    const harness = await openOn('Predicate verdict');
 
     const text = pageText(harness);
     expect(text).toContain('The predicate depends on the situation');
@@ -173,29 +190,21 @@ describe('RulesPlaygroundPage', () => {
     expect(text).toContain('Depends');
     expect(text).toContain('{"gte":["self:level",5]}');
 
-    const facts = secondTextArea(harness);
-    facts.value = 'self:condition:frightened\nself:level:5\naction:seek';
-    facts.dispatchEvent(new Event('input'));
-    await harness.fixture.whenStable();
+    await typeFacts(harness, 'self:condition:frightened\nself:level:5\naction:seek');
     expect(pageText(harness)).toContain('The predicate holds.');
   });
 
   it('points at roll option lines that are not roll options', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Predicate verdict');
+    const harness = await openOn('Predicate verdict');
 
-    const facts = secondTextArea(harness);
-    facts.value = 'self:level:5\nFrightened';
-    facts.dispatchEvent(new Event('input'));
-    await harness.fixture.whenStable();
+    const facts = await typeFacts(harness, 'self:level:5\nFrightened');
 
     expect(pageText(harness)).toContain('Line 2 is not a roll option.');
     expect(facts.getAttribute('aria-invalid')).toBe('true');
   });
 
   it('says in English when a predicate that depends on the situation would hold', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Predicate verdict');
+    const harness = await openOn('Predicate verdict');
     expect(pageText(harness)).toContain('It holds when you use Seek or you are in forest.');
   });
 
@@ -217,8 +226,7 @@ describe('RulesPlaygroundPage', () => {
       'It holds when the target is not undead and target:level is at least 5.',
     ],
   ] as const)('words %s in English', async (predicate, expected) => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Predicate verdict');
+    const harness = await openOn('Predicate verdict');
     await typeJson(harness, predicate);
     expect(pageText(harness)).toContain(expected);
   });
