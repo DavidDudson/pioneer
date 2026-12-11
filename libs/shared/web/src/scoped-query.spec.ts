@@ -1,8 +1,8 @@
 import { ApplicationRef, signal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { notifyManager, provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { injectScopedQuery } from './scoped-query';
 import type { ScopedQuery } from './scoped-query';
@@ -54,10 +54,8 @@ function setup(): Setup {
 }
 
 async function settle(): Promise<void> {
-  // TanStack batches its notifications on a timer.
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, 0);
-  });
+  // The microtask scheduler in `beforeEach` has already delivered TanStack's notifications by now.
+  await Promise.resolve();
   TestBed.tick();
   await TestBed.inject(ApplicationRef).whenStable();
   TestBed.tick();
@@ -111,6 +109,16 @@ function narrowed(): Narrowed {
 describe(injectScopedQuery, () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
+    // TanStack batches its notifications on a timer by default; a microtask lets a spec wait on state, not on time.
+    notifyManager.setScheduler((notify) => {
+      queueMicrotask(notify);
+    });
+  });
+
+  afterEach(() => {
+    notifyManager.setScheduler((notify) => {
+      setTimeout(notify, 0);
+    });
   });
 
   it('reads nothing while no record is open', async () => {

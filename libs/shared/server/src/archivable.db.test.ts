@@ -81,6 +81,33 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
     });
   }
 
+  async function archived(): Promise<string> {
+    const id = await seed();
+    await archive(id, NOW);
+
+    return id;
+  }
+
+  async function restore(id: string): Promise<void> {
+    await database.db.transaction(async (tx) => restoreRows(tx, things, { where: eq(things.id, id) }));
+  }
+
+  /** Writes `name` and `version` on the row, expecting it to be at `expected`. */
+  async function update(
+    id: string,
+    set: { name: string; version: number },
+    expected: number,
+  ): Promise<typeof things.$inferSelect> {
+    return database.db.transaction(async (tx) =>
+      updateVersioned(tx, things, {
+        set,
+        where: and(eq(things.id, id), eq(things.version, expected)),
+        resource: 'Thing',
+        id,
+      }),
+    );
+  }
+
   async function archiveGuarded(id: string, whileLocked: () => Promise<void>): Promise<void> {
     await database.db.transaction(async (tx) => {
       await stampAudit(tx, AUDIT);
@@ -116,8 +143,7 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
   });
 
   test('archiving an archived row keeps the first stamp', async () => {
-    const id = await seed();
-    await archive(id, NOW);
+    const id = await archived();
     const first = await read(id);
     await archive(id, NOW.add({ hours: 1 }));
     const second = await read(id);
@@ -125,18 +151,13 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
     expect(second.archivedAt).toBe(first.archivedAt);
   });
 
-  test('restore clears the stamp', async () => {
-    const id = await seed();
-    await archive(id, NOW);
-    await database.db.transaction(async (tx) => restoreRows(tx, things, { where: eq(things.id, id) }));
-    const row = await read(id);
+  test.each([
+    ['restore clears the stamp', archived],
+    ['restore leaves a live row alone', seed],
+  ])('%s', async (_name, prepare) => {
+    const id = await prepare();
+    await restore(id);
 
-    expect(row.archivedAt).toBeNull();
-  });
-
-  test('restore leaves a live row alone', async () => {
-    const id = await seed();
-    await database.db.transaction(async (tx) => restoreRows(tx, things, { where: eq(things.id, id) }));
     const row = await read(id);
 
     expect(row.archivedAt).toBeNull();
@@ -175,8 +196,7 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
   });
 
   test('a restore guard that throws leaves the row archived', async () => {
-    const id = await seed();
-    await archive(id, NOW);
+    const id = await archived();
 
     await rejection(restoreGuarded(id, { whileLocked: refuse }));
     const row = await read(id);
@@ -196,14 +216,7 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
   test('versioned update writes on the expected version and returns the row', async () => {
     const id = await seed();
 
-    const row = await database.db.transaction(async (tx) =>
-      updateVersioned(tx, things, {
-        set: { name: 'two', version: 2 },
-        where: and(eq(things.id, id), eq(things.version, 1)),
-        resource: 'Thing',
-        id,
-      }),
-    );
+    const row = await update(id, { name: 'two', version: 2 }, 1);
 
     expect(row).toMatchObject({ id, name: 'two', version: 2 });
   });
@@ -211,20 +224,11 @@ describe.skipIf(adminUrl === undefined)('archive, restore and versioned update (
   test('versioned update on a stale version throws a conflict and changes nothing', async () => {
     const id = await seed();
 
-    const error = await rejection(
-      database.db.transaction(async (tx) =>
-        updateVersioned(tx, things, {
-          set: { name: 'two', version: 3 },
-          where: and(eq(things.id, id), eq(things.version, 2)),
-          resource: 'Thing',
-          id,
-        }),
-      ),
-    );
-
-    const row = await read(id);
+    const error = await rejection(update(id, { name: 'two', version: 3 }, 2));
 
     expect(error).toBeInstanceOf(VersionConflictError);
+    const row = await read(id);
+
     expect(row.name).toBe('one');
   });
 });
