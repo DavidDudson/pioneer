@@ -184,16 +184,14 @@ describe('packOutput: backlog', () => {
     });
   });
 
-  test('lists a document that yields no entry, and vocabulary that does not translate', () => {
+  test('lists a document that yields no entry, and none for untyped damage, left out on purpose', () => {
     const twins = translate([feat('twinFeat00000001', 'Twin'), feat('twinFeat00000002', 'Twin')]);
     const { backlog } = packOutput(twins, context);
 
     expect(backlog.filter(({ type }) => type === BacklogItemType.Document)).toMatchObject([
       { foundry: 'Compendium.pf2e.feats-srd.Item.twinFeat00000002', reason: EnvelopeFailureReason.DuplicateSlug },
     ]);
-    expect(backlog.filter(({ type }) => type === BacklogItemType.Vocabulary)).toMatchObject([
-      { kind: ContentKind.DamageType, slug: 'untyped' },
-    ]);
+    expect(backlog.filter(({ type }) => type === BacklogItemType.Vocabulary)).toEqual([]);
   });
 
   test('has no item for an entry that translated whole', () => {

@@ -12819,7 +12819,7 @@
     "name": "Rancorous Priesthood",
     "level": 11,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "humanoid", "troop"],
+    "traits": ["unholy", "humanoid", "troop"],
     "sources": [
       {
         "kind": "book",

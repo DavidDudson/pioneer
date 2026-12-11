@@ -7965,20 +7965,6 @@
           "raw": "60 feet (see text)"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     }
   ]
 }

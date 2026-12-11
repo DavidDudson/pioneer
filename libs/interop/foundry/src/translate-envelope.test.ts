@@ -183,6 +183,15 @@ describe('translateEnvelopes: traits', () => {
     expect(unknownTraits).toEqual([{ entry: toughnessId, trait: 'fortune' }]);
   });
 
+  test('maps evil and good to the remaster traits and drops lawful and chaotic without a gap', () => {
+    const { entries, unknownTraits } = translateOne({
+      traits: { value: ['general', 'evil', 'lawful', 'chaotic', 'good'] },
+    });
+
+    expect(entries[0]?.envelope.traits).toEqual(['general', 'unholy', 'holy'].map((trait) => Trait.parse(trait)));
+    expect(unknownTraits.map(({ trait }) => trait)).toEqual(['unholy', 'holy']);
+  });
+
   test('drops and reports a trait that is not a slug, and repeats only once', () => {
     const { entries, unknownTraits } = translateOne({ traits: { value: ['general', 'Bad Trait', 'general'] } });
 

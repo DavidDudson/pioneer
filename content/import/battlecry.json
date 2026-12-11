@@ -8144,20 +8144,6 @@
     },
     {
       "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
-    },
-    {
-      "type": "vocabulary",
       "kind": "trait",
       "slug": "jotunborn",
       "reason": "missing-description",

@@ -79,14 +79,6 @@
             "selector": "strike-damage",
             "value": 2
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },

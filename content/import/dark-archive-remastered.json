@@ -6991,13 +6991,6 @@
       ]
     },
     {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
       "type": "entry",
       "pack": "dark-archive-remastered",
       "slug": "class:psychic",

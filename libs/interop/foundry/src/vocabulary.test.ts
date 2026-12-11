@@ -146,15 +146,10 @@ describe('importVocabulary: languages', () => {
     ]);
   });
 
-  test('a secret language and a language Foundry does not define are reported', () => {
+  test('a secret language is left out on purpose and a language Foundry does not define is reported', () => {
     const { vocabularyGaps } = translate([DWARF]);
 
-    expect(vocabularyGaps).toContainEqual({
-      kind: ContentKind.Language,
-      slug: 'wildsong',
-      reason: VocabularyGapReason.UnmappedValue,
-      detail: 'secret',
-    });
+    expect(vocabularyGaps.map(({ slug }) => slug)).not.toContain('wildsong');
     expect(vocabularyGaps).toContainEqual({
       kind: ContentKind.Language,
       slug: 'gibberish',
@@ -215,10 +210,8 @@ describe('importVocabulary: damage types', () => {
     expect(trait?.envelope.id).not.toBe(damageType?.envelope.id);
   });
 
-  test('untyped damage has no Pioneer damage type and is reported', () => {
-    expect(translate([]).vocabularyGaps).toEqual([
-      { kind: ContentKind.DamageType, slug: 'untyped', reason: VocabularyGapReason.UnmappedValue, detail: 'untyped' },
-    ]);
+  test('untyped damage has no Pioneer damage type and is left out on purpose', () => {
+    expect(translate([]).vocabularyGaps).toEqual([]);
   });
 });
 

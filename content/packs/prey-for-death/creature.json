@@ -5168,7 +5168,7 @@
     "name": "Frostripper",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["beast", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -14516,7 +14516,7 @@
     "name": "Valkyrie of Gorum",
     "level": 12,
     "rarity": "common",
-    "traits": ["aesir", "chaotic", "monitor"],
+    "traits": ["aesir", "monitor"],
     "sources": [
       {
         "kind": "book",

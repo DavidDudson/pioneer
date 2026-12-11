@@ -3821,7 +3821,7 @@
     "name": "Deathless Acolyte of Urgathoa",
     "level": 3,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",

@@ -950,7 +950,7 @@
     "name": "Athach",
     "level": 12,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "giant", "humanoid"],
+    "traits": ["unholy", "giant", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -1806,7 +1806,7 @@
     "name": "Babau",
     "level": 6,
     "rarity": "common",
-    "traits": ["chaotic", "demon", "evil", "fiend", "unholy"],
+    "traits": ["demon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -1909,7 +1909,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["evil", "magical", "reach-10", "unholy"],
+          "traits": ["unholy", "magical", "reach-10"],
           "reach": 10
         },
         {
@@ -2294,7 +2294,7 @@
     "name": "Baobhan Sith",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -3006,7 +3006,7 @@
     "name": "Bastion Archon",
     "level": 20,
     "rarity": "rare",
-    "traits": ["archon", "celestial", "good", "holy", "lawful"],
+    "traits": ["archon", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -3144,7 +3144,7 @@
         },
         {
           "name": "Bastion Aura",
-          "traits": ["aura", "divine", "good", "healing"],
+          "traits": ["aura", "divine", "holy", "healing"],
           "description": [
             {
               "type": "paragraph",
@@ -3236,7 +3236,7 @@
         },
         {
           "name": "Ultimate Sacrifice",
-          "traits": ["divine", "good", "healing"],
+          "traits": ["divine", "holy", "healing"],
           "description": [
             {
               "type": "paragraph",
@@ -3371,7 +3371,7 @@
         {
           "name": "Holy Beam",
           "cost": "two",
-          "traits": ["divine", "good", "holy", "incapacitation", "light"],
+          "traits": ["divine", "holy", "incapacitation", "light"],
           "description": [
             {
               "type": "paragraph",
@@ -3532,7 +3532,7 @@
     "name": "Bebilith",
     "level": 10,
     "rarity": "common",
-    "traits": ["beast", "chaotic", "evil", "fiend", "unholy"],
+    "traits": ["beast", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -5649,7 +5649,7 @@
     "name": "Blink Dog",
     "level": 2,
     "rarity": "uncommon",
-    "traits": ["beast", "good", "lawful"],
+    "traits": ["beast", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -5843,7 +5843,7 @@
     "name": "Blodeuwedd",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["chaotic", "fey", "plant"],
+    "traits": ["fey", "plant"],
     "sources": [
       {
         "kind": "book",
@@ -7002,7 +7002,7 @@
     "name": "Bodak",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -7357,7 +7357,7 @@
     "name": "Bog Mummy",
     "level": 5,
     "rarity": "common",
-    "traits": ["evil", "lawful", "mummy", "undead", "unholy"],
+    "traits": ["unholy", "mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -8021,7 +8021,7 @@
     "name": "Bralani",
     "level": 6,
     "rarity": "common",
-    "traits": ["azata", "celestial", "chaotic", "good", "holy"],
+    "traits": ["azata", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -8299,7 +8299,7 @@
     "name": "Cairn Linnorm",
     "level": 18,
     "rarity": "uncommon",
-    "traits": ["chaotic", "dragon", "evil"],
+    "traits": ["dragon", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -8838,7 +8838,7 @@
     "name": "Cairn Wight",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["evil", "lawful", "undead", "unholy", "wight"],
+    "traits": ["unholy", "undead", "wight"],
     "sources": [
       {
         "kind": "book",
@@ -9546,7 +9546,7 @@
     "name": "Caligni Slayer",
     "level": 3,
     "rarity": "uncommon",
-    "traits": ["caligni", "chaotic", "evil", "humanoid"],
+    "traits": ["caligni", "unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -10872,7 +10872,7 @@
     "name": "Chernobue",
     "level": 12,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fiend", "qlippoth", "unholy"],
+    "traits": ["unholy", "fiend", "qlippoth"],
     "sources": [
       {
         "kind": "book",
@@ -11004,7 +11004,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["agile", "chaotic", "magical", "reach-15", "unholy"],
+          "traits": ["agile", "magical", "reach-15", "unholy"],
           "reach": 15
         }
       ],
@@ -11456,7 +11456,7 @@
     "name": "Choker",
     "level": 2,
     "rarity": "common",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -11698,7 +11698,7 @@
     "name": "Cornugon",
     "level": 16,
     "rarity": "common",
-    "traits": ["devil", "evil", "fiend", "lawful", "unholy"],
+    "traits": ["devil", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -11821,7 +11821,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["disarm", "evil", "finesse", "magical", "reach-10", "trip", "unholy"],
+          "traits": ["disarm", "unholy", "finesse", "magical", "reach-10", "trip"],
           "reach": 10,
           "effects": [
             {
@@ -11986,7 +11986,7 @@
         },
         {
           "name": "Circle of Protection",
-          "traits": ["aura", "divine", "evil"],
+          "traits": ["aura", "divine", "unholy"],
           "description": [
             {
               "type": "paragraph",
@@ -12332,7 +12332,7 @@
     "name": "Culdewen",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["amphibious", "chaotic", "evil", "fey"],
+    "traits": ["amphibious", "unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -12716,7 +12716,7 @@
     "name": "Derghodaemon",
     "level": 12,
     "rarity": "common",
-    "traits": ["daemon", "evil", "fiend", "unholy"],
+    "traits": ["daemon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -12837,7 +12837,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["evil", "magical", "unholy"]
+          "traits": ["unholy", "magical"]
         }
       ],
       "abilities": [
@@ -13142,7 +13142,7 @@
     "name": "Destrachan",
     "level": 8,
     "rarity": "common",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -13528,7 +13528,7 @@
     "name": "Devourer",
     "level": 11,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -14354,7 +14354,7 @@
     "name": "Fjord Linnorm",
     "level": 16,
     "rarity": "uncommon",
-    "traits": ["amphibious", "chaotic", "dragon", "evil"],
+    "traits": ["amphibious", "dragon", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -16304,7 +16304,7 @@
     "name": "Ghonhatine",
     "level": 10,
     "rarity": "common",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -20674,7 +20674,7 @@
     "name": "Grendel",
     "level": 19,
     "rarity": "unique",
-    "traits": ["chaotic", "evil", "humanoid"],
+    "traits": ["unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -21299,7 +21299,7 @@
     "name": "Grimstalker",
     "level": 5,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -21860,7 +21860,7 @@
     "name": "Hamatula",
     "level": 11,
     "rarity": "common",
-    "traits": ["devil", "evil", "fiend", "lawful", "unholy"],
+    "traits": ["devil", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -21971,7 +21971,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["evil", "magical", "unholy"],
+          "traits": ["unholy", "magical"],
           "effects": [
             {
               "type": "paragraph",
@@ -22001,7 +22001,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["evil", "magical", "unholy"],
+          "traits": ["unholy", "magical"],
           "effects": [
             {
               "type": "paragraph",
@@ -22309,7 +22309,7 @@
     "name": "Hezrou",
     "level": 11,
     "rarity": "common",
-    "traits": ["amphibious", "chaotic", "demon", "evil", "fiend", "unholy"],
+    "traits": ["amphibious", "demon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -22709,7 +22709,7 @@
     "name": "Hound Archon",
     "level": 4,
     "rarity": "common",
-    "traits": ["archon", "celestial", "good", "holy", "lawful"],
+    "traits": ["archon", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -22796,7 +22796,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["good", "holy", "magical", "versatile-p"]
+          "traits": ["holy", "magical", "versatile-p"]
         },
         {
           "name": "Jaws",
@@ -23012,7 +23012,7 @@
     "name": "Hound Of Tindalos",
     "level": 7,
     "rarity": "rare",
-    "traits": ["aberration", "evil", "time"],
+    "traits": ["aberration", "unholy", "time"],
     "sources": [
       {
         "kind": "book",
@@ -23948,7 +23948,7 @@
     "name": "Intellect Devourer",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -24253,7 +24253,7 @@
     "name": "Invidiak",
     "level": 7,
     "rarity": "common",
-    "traits": ["chaotic", "demon", "evil", "fiend", "incorporeal", "unholy"],
+    "traits": ["demon", "unholy", "fiend", "incorporeal"],
     "sources": [
       {
         "kind": "book",
@@ -24595,7 +24595,7 @@
     "name": "Isqulug",
     "level": 11,
     "rarity": "uncommon",
-    "traits": ["aberration", "amphibious", "evil"],
+    "traits": ["aberration", "amphibious", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -25030,7 +25030,7 @@
     "name": "Jabberwock",
     "level": 23,
     "rarity": "rare",
-    "traits": ["chaotic", "dragon", "evil", "tane"],
+    "traits": ["dragon", "unholy", "tane"],
     "sources": [
       {
         "kind": "book",
@@ -25832,7 +25832,7 @@
     "name": "Korred",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["chaotic", "fey"],
+    "traits": ["fey"],
     "sources": [
       {
         "kind": "book",
@@ -26216,7 +26216,7 @@
     "name": "Leng Spider",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "dream", "evil"],
+    "traits": ["aberration", "dream", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -26701,7 +26701,7 @@
     "name": "Lerritan",
     "level": 21,
     "rarity": "common",
-    "traits": ["earth", "elemental", "evil", "fire"],
+    "traits": ["earth", "elemental", "unholy", "fire"],
     "sources": [
       {
         "kind": "book",
@@ -27123,7 +27123,7 @@
     "name": "Leucrotta",
     "level": 5,
     "rarity": "common",
-    "traits": ["beast", "chaotic", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -27381,7 +27381,7 @@
     "name": "Leydroth",
     "level": 17,
     "rarity": "uncommon",
-    "traits": ["beast", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -28151,7 +28151,7 @@
     "name": "Lurker In Light",
     "level": 5,
     "rarity": "common",
-    "traits": ["evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -28743,7 +28743,7 @@
     "name": "Marut",
     "level": 15,
     "rarity": "common",
-    "traits": ["aeon", "inevitable", "lawful", "monitor"],
+    "traits": ["aeon", "inevitable", "monitor"],
     "sources": [
       {
         "kind": "book",
@@ -29766,7 +29766,7 @@
     "name": "Mohrg",
     "level": 8,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -30049,7 +30049,7 @@
     "name": "Monadic Deva",
     "level": 12,
     "rarity": "common",
-    "traits": ["angel", "celestial", "good", "holy"],
+    "traits": ["angel", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -30150,7 +30150,7 @@
               "damageType": "force"
             }
           ],
-          "traits": ["good", "holy", "magical", "shove"],
+          "traits": ["holy", "magical", "shove"],
           "effects": [
             {
               "type": "paragraph",
@@ -30275,7 +30275,7 @@
         {
           "name": "Rebuke Soul",
           "cost": "one",
-          "traits": ["auditory", "divine", "good", "holy", "incapacitation"],
+          "traits": ["auditory", "divine", "holy", "incapacitation"],
           "description": [
             {
               "type": "paragraph",
@@ -30941,7 +30941,7 @@
     "name": "Morlock",
     "level": 2,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "humanoid"],
+    "traits": ["unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -31385,7 +31385,7 @@
     "name": "Movanic Deva",
     "level": 10,
     "rarity": "common",
-    "traits": ["angel", "celestial", "good", "holy"],
+    "traits": ["angel", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -31490,7 +31490,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["good", "holy", "magical", "two-hand-d12"]
+          "traits": ["holy", "magical", "two-hand-d12"]
         }
       ],
       "abilities": [
@@ -32128,7 +32128,7 @@
     "name": "Nabasu",
     "level": 8,
     "rarity": "common",
-    "traits": ["chaotic", "demon", "evil", "fiend", "unholy"],
+    "traits": ["demon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -32470,7 +32470,7 @@
     "name": "Nalfeshnee",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "demon", "evil", "fiend", "unholy"],
+    "traits": ["demon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -33112,7 +33112,7 @@
     "name": "Neothelid",
     "level": 15,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -33682,7 +33682,7 @@
     "name": "Nereid",
     "level": 10,
     "rarity": "common",
-    "traits": ["aquatic", "chaotic", "fey", "water"],
+    "traits": ["aquatic", "fey", "water"],
     "sources": [
       {
         "kind": "book",
@@ -33981,7 +33981,7 @@
     "name": "Nuglub",
     "level": 2,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "fey", "gremlin"],
+    "traits": ["unholy", "fey", "gremlin"],
     "sources": [
       {
         "kind": "book",
@@ -34309,7 +34309,7 @@
     "name": "Nyogoth",
     "level": 10,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fiend", "qlippoth", "unholy"],
+    "traits": ["unholy", "fiend", "qlippoth"],
     "sources": [
       {
         "kind": "book",
@@ -34456,7 +34456,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["agile", "chaotic", "magical", "reach-10", "unholy"],
+          "traits": ["agile", "magical", "reach-10", "unholy"],
           "reach": 10,
           "effects": [
             {
@@ -34845,7 +34845,7 @@
     "name": "Olethrodaemon",
     "level": 20,
     "rarity": "common",
-    "traits": ["daemon", "evil", "fiend", "unholy"],
+    "traits": ["daemon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -35390,7 +35390,7 @@
     "name": "Onidoshi",
     "level": 8,
     "rarity": "common",
-    "traits": ["evil", "fiend", "giant", "humanoid", "lawful", "oni", "unholy"],
+    "traits": ["unholy", "fiend", "giant", "humanoid", "oni"],
     "sources": [
       {
         "kind": "book",
@@ -35880,7 +35880,7 @@
     "name": "Osyluth",
     "level": 9,
     "rarity": "common",
-    "traits": ["devil", "evil", "fiend", "lawful", "unholy"],
+    "traits": ["devil", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -36038,7 +36038,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["evil", "magical", "reach-15", "unholy"],
+          "traits": ["unholy", "magical", "reach-15"],
           "reach": 15,
           "effects": [
             {
@@ -36064,7 +36064,7 @@
               "bonus": 8
             }
           ],
-          "traits": ["evil", "magical", "unholy"]
+          "traits": ["unholy", "magical"]
         }
       ],
       "abilities": [
@@ -36383,7 +36383,7 @@
     "name": "Peluda",
     "level": 10,
     "rarity": "common",
-    "traits": ["dragon", "evil", "fire", "lawful"],
+    "traits": ["dragon", "unholy", "fire"],
     "sources": [
       {
         "kind": "book",
@@ -36910,7 +36910,7 @@
     "name": "Peryton",
     "level": 4,
     "rarity": "common",
-    "traits": ["beast", "chaotic", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -37186,7 +37186,7 @@
     "name": "Piscodaemon",
     "level": 10,
     "rarity": "common",
-    "traits": ["amphibious", "daemon", "evil", "fiend", "unholy"],
+    "traits": ["amphibious", "daemon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -37784,7 +37784,7 @@
     "name": "Planetar",
     "level": 16,
     "rarity": "uncommon",
-    "traits": ["angel", "celestial", "good", "holy"],
+    "traits": ["angel", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -37873,7 +37873,7 @@
               "bonus": 16
             }
           ],
-          "traits": ["good", "holy", "magical", "versatile-p"]
+          "traits": ["holy", "magical", "versatile-p"]
         }
       ],
       "abilities": [
@@ -38393,7 +38393,7 @@
     "name": "Purrodaemon",
     "level": 18,
     "rarity": "common",
-    "traits": ["daemon", "evil", "fiend", "unholy"],
+    "traits": ["daemon", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -38509,7 +38509,7 @@
               "damageType": "bleed"
             }
           ],
-          "traits": ["deadly-d8", "evil", "forceful", "magical", "reach-15", "unholy"],
+          "traits": ["deadly-d8", "unholy", "forceful", "magical", "reach-15"],
           "reach": 15
         },
         {
@@ -38534,7 +38534,7 @@
               "damageType": "bleed"
             }
           ],
-          "traits": ["deadly-d10", "evil", "magical", "propulsive", "unholy"]
+          "traits": ["deadly-d10", "unholy", "magical", "propulsive"]
         }
       ],
       "abilities": [
@@ -38799,7 +38799,7 @@
     "name": "Quickling",
     "level": 3,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -39140,7 +39140,7 @@
     "name": "Quoppopak",
     "level": 11,
     "rarity": "common",
-    "traits": ["aberration", "aquatic", "evil"],
+    "traits": ["aberration", "aquatic", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -40370,7 +40370,7 @@
     "name": "Sandpoint Devil",
     "level": 8,
     "rarity": "rare",
-    "traits": ["beast", "evil", "fiend", "unholy"],
+    "traits": ["beast", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -40829,7 +40829,7 @@
     "name": "Sard",
     "level": 19,
     "rarity": "rare",
-    "traits": ["chaotic", "electricity", "evil", "plant", "tane"],
+    "traits": ["electricity", "unholy", "plant", "tane"],
     "sources": [
       {
         "kind": "book",
@@ -41409,7 +41409,7 @@
     "name": "Scythe Tree",
     "level": 6,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "plant"],
+    "traits": ["unholy", "plant"],
     "sources": [
       {
         "kind": "book",
@@ -41686,7 +41686,7 @@
     "name": "Sea Drake",
     "level": 6,
     "rarity": "common",
-    "traits": ["amphibious", "dragon", "evil", "water"],
+    "traits": ["amphibious", "dragon", "unholy", "water"],
     "sources": [
       {
         "kind": "book",
@@ -42141,7 +42141,7 @@
     "name": "Shadow Drake",
     "level": 2,
     "rarity": "common",
-    "traits": ["chaotic", "dragon", "evil", "shadow"],
+    "traits": ["dragon", "unholy", "shadow"],
     "sources": [
       {
         "kind": "book",
@@ -42473,7 +42473,7 @@
     "name": "Shoal Linnorm",
     "level": 15,
     "rarity": "uncommon",
-    "traits": ["amphibious", "chaotic", "dragon", "evil"],
+    "traits": ["amphibious", "dragon", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -43376,7 +43376,7 @@
     "name": "Shoggti",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["amphibious", "chaotic", "evil", "fiend", "qlippoth", "unholy"],
+    "traits": ["amphibious", "unholy", "fiend", "qlippoth"],
     "sources": [
       {
         "kind": "book",
@@ -43479,7 +43479,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["chaotic", "magical", "reach-10", "unholy"],
+          "traits": ["magical", "reach-10", "unholy"],
           "reach": 10
         },
         {
@@ -43499,7 +43499,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["agile", "chaotic", "magical", "reach-10", "unholy", "versatile-b"],
+          "traits": ["agile", "magical", "reach-10", "unholy", "versatile-b"],
           "reach": 10,
           "effects": [
             {
@@ -44132,7 +44132,7 @@
     "name": "Skulk",
     "level": 1,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "humanoid", "skulk"],
+    "traits": ["unholy", "humanoid", "skulk"],
     "sources": [
       {
         "kind": "book",
@@ -44563,7 +44563,7 @@
     "name": "Solar",
     "level": 23,
     "rarity": "rare",
-    "traits": ["angel", "celestial", "good", "holy"],
+    "traits": ["angel", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -44690,7 +44690,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["good", "holy", "magical", "versatile-p"]
+          "traits": ["holy", "magical", "versatile-p"]
         },
         {
           "name": "Holy Longbow",
@@ -44709,7 +44709,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["deadly-d10", "good", "holy", "magical", "propulsive", "volley-30"],
+          "traits": ["deadly-d10", "holy", "magical", "propulsive", "volley-30"],
           "effects": [
             {
               "type": "paragraph",
@@ -45034,7 +45034,7 @@
     "name": "Soul Eater",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["evil", "fiend", "unholy"],
+    "traits": ["unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -45384,7 +45384,7 @@
     "name": "Specter",
     "level": 7,
     "rarity": "common",
-    "traits": ["evil", "incorporeal", "lawful", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -45782,7 +45782,7 @@
     "name": "Spirit Naga",
     "level": 9,
     "rarity": "uncommon",
-    "traits": ["aberration", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -46221,7 +46221,7 @@
     "name": "Spriggan Bully",
     "level": 3,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "gnome", "humanoid", "spriggan"],
+    "traits": ["unholy", "gnome", "humanoid", "spriggan"],
     "sources": [
       {
         "kind": "book",
@@ -46889,7 +46889,7 @@
     "name": "Star Archon",
     "level": 19,
     "rarity": "common",
-    "traits": ["archon", "celestial", "good", "holy", "lawful"],
+    "traits": ["archon", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -47017,7 +47017,7 @@
               "damageType": "fire"
             }
           ],
-          "traits": ["agile", "deadly-d8", "finesse", "good", "holy", "magical", "reach-10", "versatile-s"],
+          "traits": ["agile", "deadly-d8", "finesse", "holy", "magical", "reach-10", "versatile-s"],
           "reach": 10
         },
         {
@@ -47042,7 +47042,7 @@
               "damageType": "fire"
             }
           ],
-          "traits": ["agile", "deadly-d8", "good", "holy", "magical", "thrown-60", "versatile-s"]
+          "traits": ["agile", "deadly-d8", "holy", "magical", "thrown-60", "versatile-s"]
         }
       ],
       "abilities": [
@@ -47121,7 +47121,7 @@
         },
         {
           "name": "Explosive Rebirth",
-          "traits": ["death", "divine", "fire", "good"],
+          "traits": ["death", "divine", "fire", "holy"],
           "description": [
             {
               "type": "paragraph",
@@ -48281,7 +48281,7 @@
     "name": "Taiga Giant",
     "level": 12,
     "rarity": "common",
-    "traits": ["chaotic", "giant", "humanoid"],
+    "traits": ["giant", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -48716,7 +48716,7 @@
     "name": "Taiga Linnorm",
     "level": 19,
     "rarity": "uncommon",
-    "traits": ["chaotic", "dragon", "evil"],
+    "traits": ["dragon", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -49808,7 +49808,7 @@
     "name": "Thrasfyr",
     "level": 17,
     "rarity": "rare",
-    "traits": ["beast", "chaotic", "evil", "fire", "tane"],
+    "traits": ["beast", "unholy", "fire", "tane"],
     "sources": [
       {
         "kind": "book",
@@ -51288,7 +51288,7 @@
     "name": "Trumpet Archon",
     "level": 14,
     "rarity": "common",
-    "traits": ["archon", "celestial", "good", "holy", "lawful"],
+    "traits": ["archon", "celestial", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -51403,7 +51403,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["good", "holy", "magical", "versatile-p"]
+          "traits": ["holy", "magical", "versatile-p"]
         }
       ],
       "abilities": [
@@ -52327,7 +52327,7 @@
     "name": "Vampiric Mist",
     "level": 3,
     "rarity": "common",
-    "traits": ["aberration", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -52587,7 +52587,7 @@
     "name": "Vexgit",
     "level": 1,
     "rarity": "common",
-    "traits": ["evil", "fey", "gremlin", "lawful"],
+    "traits": ["unholy", "fey", "gremlin"],
     "sources": [
       {
         "kind": "book",
@@ -53409,7 +53409,7 @@
     "name": "Vrykolakas Ancient",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -54403,7 +54403,7 @@
     "name": "Vrykolakas Master",
     "level": 10,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -55165,7 +55165,7 @@
     "name": "Vrykolakas Spawn",
     "level": 6,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -55626,7 +55626,7 @@
     "name": "Wereboar",
     "level": 2,
     "rarity": "common",
-    "traits": ["beast", "chaotic", "human", "humanoid", "werecreature"],
+    "traits": ["beast", "human", "humanoid", "werecreature"],
     "sources": [
       {
         "kind": "book",
@@ -56374,7 +56374,7 @@
     "name": "Witchfire",
     "level": 9,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -56485,7 +56485,7 @@
               "damageType": "void"
             }
           ],
-          "traits": ["agile", "evil", "finesse", "magical", "unholy"],
+          "traits": ["agile", "unholy", "finesse", "magical"],
           "effects": [
             {
               "type": "paragraph",
@@ -56514,7 +56514,7 @@
               "damageType": "void"
             }
           ],
-          "traits": ["evil", "magical", "unholy"],
+          "traits": ["unholy", "magical"],
           "effects": [
             {
               "type": "paragraph",
@@ -57210,7 +57210,7 @@
     "name": "Wood Giant",
     "level": 6,
     "rarity": "common",
-    "traits": ["chaotic", "giant", "good", "humanoid"],
+    "traits": ["giant", "holy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -57909,7 +57909,7 @@
     "name": "Worm That Walks Cultist",
     "level": 14,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil", "swarm"],
+    "traits": ["aberration", "unholy", "swarm"],
     "sources": [
       {
         "kind": "book",
@@ -58308,7 +58308,7 @@
     "name": "Xill",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["aberration", "ethereal", "evil", "lawful"],
+    "traits": ["aberration", "ethereal", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -59845,7 +59845,7 @@
     "name": "Yeth Hound",
     "level": 3,
     "rarity": "common",
-    "traits": ["beast", "chaotic", "evil", "fiend", "unholy"],
+    "traits": ["beast", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -60123,7 +60123,7 @@
     "name": "Zelekhut",
     "level": 9,
     "rarity": "common",
-    "traits": ["aeon", "inevitable", "lawful", "monitor"],
+    "traits": ["aeon", "inevitable", "monitor"],
     "sources": [
       {
         "kind": "book",
@@ -60239,7 +60239,7 @@
               "damageType": "spirit"
             }
           ],
-          "traits": ["lawful", "magical", "reach-10"],
+          "traits": ["magical", "reach-10"],
           "reach": 10,
           "effects": [
             {

@@ -7,7 +7,7 @@
     "name": "Akashti",
     "level": 10,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -1330,7 +1330,7 @@
     "name": "Argyrzei",
     "level": 13,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -1899,7 +1899,7 @@
     "name": "Bakeneko",
     "level": 3,
     "rarity": "rare",
-    "traits": ["beast", "chaotic"],
+    "traits": ["beast"],
     "sources": [
       {
         "kind": "book",
@@ -2140,7 +2140,7 @@
     "name": "Dalgyal Gwishin",
     "level": 5,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "incorporeal", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -2564,7 +2564,7 @@
     "name": "Exorcist",
     "level": 8,
     "rarity": "rare",
-    "traits": ["human", "humanoid", "lawful"],
+    "traits": ["human", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -2925,7 +2925,7 @@
     "name": "False Governor",
     "level": 12,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -3368,7 +3368,7 @@
     "name": "Fan Hongrui",
     "level": 2,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -4273,7 +4273,7 @@
     "name": "Guhdggi",
     "level": 5,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -5034,7 +5034,7 @@
     "name": "Gurglegut (Level 12)",
     "level": 12,
     "rarity": "unique",
-    "traits": ["evil", "humanoid"],
+    "traits": ["unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -5312,7 +5312,7 @@
     "name": "Heart-Eating Vulture",
     "level": 4,
     "rarity": "unique",
-    "traits": ["beast", "chaotic", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -6296,7 +6296,7 @@
     "name": "Hong Meigui",
     "level": 10,
     "rarity": "unique",
-    "traits": ["chaotic", "evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -6862,7 +6862,7 @@
     "name": "Hu Ban-Niang",
     "level": 5,
     "rarity": "unique",
-    "traits": ["human", "humanoid", "lawful"],
+    "traits": ["human", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -7302,7 +7302,7 @@
     "name": "Ijda",
     "level": 6,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -7848,7 +7848,7 @@
     "name": "Imprecasia",
     "level": 11,
     "rarity": "uncommon",
-    "traits": ["chaotic", "fey"],
+    "traits": ["fey"],
     "sources": [
       {
         "kind": "book",
@@ -8350,7 +8350,7 @@
     "name": "Kagekuma",
     "level": 8,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -10071,7 +10071,7 @@
     "name": "Matsuki Shou",
     "level": 5,
     "rarity": "unique",
-    "traits": ["good", "human", "humanoid"],
+    "traits": ["holy", "human", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -10465,7 +10465,7 @@
     "name": "Meokdan",
     "level": 2,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -11629,7 +11629,7 @@
     "name": "Monk of Kugaptee",
     "level": 6,
     "rarity": "rare",
-    "traits": ["evil", "lawful", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -12080,7 +12080,7 @@
     "name": "Noppera-bo Grunt",
     "level": 0,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -12330,7 +12330,7 @@
     "name": "Noppera-Bo Impersonator (Arcane)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -12691,7 +12691,7 @@
     "name": "Noppera-Bo Impersonator (Divine)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -13052,7 +13052,7 @@
     "name": "Noppera-Bo Impersonator (Martial)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -13458,7 +13458,7 @@
     "name": "Noppera-Bo Impersonator (Occult)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -13819,7 +13819,7 @@
     "name": "Noppera-Bo Impersonator (Primal)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -14180,7 +14180,7 @@
     "name": "Noppera-Bo Impersonator (Skilled)",
     "level": 6,
     "rarity": "rare",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -14577,7 +14577,7 @@
     "name": "Noppera-bo Occultist",
     "level": 2,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -15058,7 +15058,7 @@
     "name": "Noppera-bo Trickster",
     "level": 1,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -15399,7 +15399,7 @@
     "name": "Path Maiden",
     "level": 12,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -15725,7 +15725,7 @@
     "name": "Path Maiden (Spring's Path)",
     "level": 12,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -16048,7 +16048,7 @@
     "name": "Phantom Boar",
     "level": 2,
     "rarity": "rare",
-    "traits": ["ethereal", "evil", "incorporeal", "phantom", "spirit"],
+    "traits": ["ethereal", "unholy", "incorporeal", "phantom", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -16402,7 +16402,7 @@
     "name": "Phantom Gecko",
     "level": 1,
     "rarity": "rare",
-    "traits": ["ethereal", "evil", "incorporeal", "phantom", "spirit"],
+    "traits": ["ethereal", "unholy", "incorporeal", "phantom", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -16593,7 +16593,7 @@
     "name": "Phantom Raven",
     "level": -1,
     "rarity": "rare",
-    "traits": ["ethereal", "evil", "incorporeal", "phantom", "spirit"],
+    "traits": ["ethereal", "unholy", "incorporeal", "phantom", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -16906,7 +16906,7 @@
     "name": "Phantom Wolf",
     "level": 1,
     "rarity": "rare",
-    "traits": ["ethereal", "evil", "incorporeal", "phantom", "spirit"],
+    "traits": ["ethereal", "unholy", "incorporeal", "phantom", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -17250,7 +17250,7 @@
     "name": "Red-Hooded Thatchling",
     "level": 2,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -17701,7 +17701,7 @@
     "name": "Ren Mei Li",
     "level": 16,
     "rarity": "unique",
-    "traits": ["chaotic", "humanoid"],
+    "traits": ["humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -18357,7 +18357,7 @@
     "name": "Rin",
     "level": 8,
     "rarity": "unique",
-    "traits": ["chaotic", "ghost", "incorporeal", "kitsune", "spirit", "undead"],
+    "traits": ["ghost", "incorporeal", "kitsune", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -18583,7 +18583,7 @@
     "name": "Shimmerthief",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["beast", "chaotic", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -19023,7 +19023,7 @@
     "name": "Shinigami",
     "level": 17,
     "rarity": "uncommon",
-    "traits": ["lawful", "monitor"],
+    "traits": ["monitor"],
     "sources": [
       {
         "kind": "book",
@@ -19602,7 +19602,7 @@
     "name": "Shisagishin",
     "level": 12,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -20272,7 +20272,7 @@
     "name": "Shrine Caretaker",
     "level": 3,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fire", "undead", "unholy"],
+    "traits": ["unholy", "fire", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -20568,7 +20568,7 @@
     "name": "Shrine Maiden",
     "level": 9,
     "rarity": "rare",
-    "traits": ["human", "humanoid", "lawful"],
+    "traits": ["human", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -21254,7 +21254,7 @@
     "name": "Silsyche",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["chaotic", "incorporeal", "kami", "spirit"],
+    "traits": ["incorporeal", "kami", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -21583,7 +21583,7 @@
     "name": "Sojiruh",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fiend", "nindoru", "unholy"],
+    "traits": ["unholy", "fiend", "nindoru"],
     "sources": [
       {
         "kind": "book",
@@ -22925,7 +22925,7 @@
     "name": "Taunting Monk's Skull",
     "level": 6,
     "rarity": "unique",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -23209,7 +23209,7 @@
     "name": "Thatchling",
     "level": 0,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -23532,7 +23532,7 @@
     "name": "Very Drunken Jinkin",
     "level": -1,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "fey", "gremlin"],
+    "traits": ["unholy", "fey", "gremlin"],
     "sources": [
       {
         "kind": "book",
@@ -24071,7 +24071,7 @@
     "name": "Willowshore Waldgeist",
     "level": 7,
     "rarity": "rare",
-    "traits": ["evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -24381,7 +24381,7 @@
     "name": "Xin Yue",
     "level": 7,
     "rarity": "unique",
-    "traits": ["chaotic", "evil", "undead"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -24919,7 +24919,7 @@
     "name": "Yuni",
     "level": 7,
     "rarity": "unique",
-    "traits": ["chaotic", "ghost", "incorporeal", "spirit", "undead"],
+    "traits": ["ghost", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -25191,7 +25191,7 @@
     "name": "Zhi Hui",
     "level": 7,
     "rarity": "unique",
-    "traits": ["ghost", "good", "incorporeal", "lawful", "spirit", "undead"],
+    "traits": ["ghost", "holy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -25395,7 +25395,7 @@
     "name": "Zoudou the Zealous",
     "level": 3,
     "rarity": "unique",
-    "traits": ["aberration", "chaotic", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",

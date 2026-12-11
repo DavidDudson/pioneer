@@ -3515,13 +3515,6 @@
           "raw": "Compendium.pf2e.ancestries.Item.yFoojz6q3ZjvceFw"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

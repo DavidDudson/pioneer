@@ -333,10 +333,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Religious Symbol of Urgathoa"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2381,13 +2377,6 @@
           "raw": "disrupting"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

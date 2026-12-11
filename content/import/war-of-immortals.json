@@ -9562,13 +9562,6 @@
     },
     {
       "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
       "kind": "trait",
       "slug": "kaiju",
       "reason": "missing-description",

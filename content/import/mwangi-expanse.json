@@ -475,30 +475,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "creature:anadi-hunter",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.aXXvrcggR8EQJOdm",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -536,30 +512,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "creature:asanbosam",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.As0M3PvmrR2055pk",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -579,10 +531,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -608,10 +556,6 @@
           "reason": "unmapped-field",
           "field": "attributes.ac.details",
           "raw": "(18 with shield raised)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -649,46 +593,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Ray of Enfeeblement"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "creature:charau-ka-butcher",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.QUyqY6JiZNkEyTnd",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "creature:charau-ka-warrior",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.TfEGDGqUk3LpokZZ",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -766,26 +670,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Blowgun Darts (Poisoned)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "creature:grootslang",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.NvyAvzxxfb8XEQr2",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -820,10 +704,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -838,10 +718,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "see half-speaker"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -903,14 +779,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Produce Flame"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -930,10 +798,6 @@
             "selectors": ["strike-attack-roll", "strike-damage"],
             "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -991,10 +855,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1021,10 +881,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1444,13 +1300,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

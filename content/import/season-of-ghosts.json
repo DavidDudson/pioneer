@@ -219,14 +219,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -353,14 +345,6 @@
           "reason": "unmapped-value",
           "field": "attributes.resistances.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -375,10 +359,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -416,14 +396,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -438,10 +410,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Key"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -495,14 +463,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -544,14 +504,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -578,14 +530,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -600,26 +544,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Jug of Rice Wine"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
-      "slug": "creature:heart-eating-vulture",
-      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.WenuepXKIpftu95Z",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -993,10 +917,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ],
       "document": {
@@ -2978,14 +2898,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Key"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3006,10 +2918,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Smoking Pipe"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3030,14 +2938,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3058,10 +2958,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -3171,14 +3067,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3297,10 +3185,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Calabash Bottle"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -3403,14 +3287,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3511,14 +3387,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3551,14 +3419,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3591,14 +3451,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3631,14 +3483,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3671,14 +3515,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3711,14 +3547,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3751,14 +3579,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3791,14 +3611,6 @@
             "type": "custom",
             "value": 1
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3854,14 +3666,6 @@
             "predicate": ["impersonate-shape"],
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3928,14 +3732,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3973,14 +3769,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4018,14 +3806,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4051,10 +3831,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4086,10 +3862,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4115,10 +3887,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4150,10 +3918,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4195,14 +3959,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4234,10 +3990,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4269,10 +4021,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4287,14 +4035,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "shimmervision"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4345,10 +4085,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4363,14 +4099,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4428,14 +4156,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "water"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4450,10 +4170,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Key Ring"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4474,10 +4190,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4517,14 +4229,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4625,10 +4329,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4660,14 +4360,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4717,14 +4409,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4756,10 +4440,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4806,14 +4486,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4845,10 +4517,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4904,14 +4572,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5007,14 +4667,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Tattered Ledger"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5988,13 +5640,6 @@
           "enricher": "@Check[traits]"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

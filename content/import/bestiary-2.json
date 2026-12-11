@@ -39,14 +39,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -142,14 +134,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -175,14 +159,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -269,14 +245,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -314,14 +282,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -353,14 +313,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -422,10 +374,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -457,14 +405,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -490,14 +430,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -571,14 +503,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -639,14 +563,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -683,14 +599,6 @@
             "path": "flags.system.drainLifeTempHP",
             "value": 5
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -742,14 +650,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Chill Touch"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -781,30 +681,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Plane Shift (Self only)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-2",
-      "slug": "creature:choker",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-2.Actor.O69kXMo6shkA606k",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -889,14 +765,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -929,14 +797,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -998,10 +858,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1022,14 +878,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "can speak only destrachan"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1105,10 +953,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Seeing"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1189,14 +1033,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1306,14 +1142,6 @@
             "damageType": "acid",
             "category": "persistent"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1361,14 +1189,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1424,14 +1244,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1515,14 +1327,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1594,14 +1398,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1651,14 +1447,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1690,10 +1478,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimensional Anchor"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1794,14 +1578,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Invisibility (At Will) (Self Only)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1873,14 +1649,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1953,10 +1721,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2034,14 +1798,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "vorpal"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2091,10 +1847,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2156,14 +1908,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Freedom of Movement"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2231,10 +1975,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "+3 Greater Striking Warhammer"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2249,14 +1989,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "one additional language (usually gnoll)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2294,10 +2026,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "magic sense (imprecise) 60 feet"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2395,10 +2123,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2489,10 +2213,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door (At will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2532,14 +2252,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2623,10 +2335,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2672,14 +2380,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2763,10 +2463,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2838,14 +2534,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2917,14 +2605,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2978,14 +2658,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3011,10 +2683,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -3062,14 +2730,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3107,14 +2767,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3198,10 +2850,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3251,14 +2899,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "+1 Striking Falchion"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3377,14 +3017,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3399,30 +3031,6 @@
           "reason": "unmapped-field",
           "field": "attributes.allSaves",
           "raw": "+1 status to all saves vs. magic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-2",
-      "slug": "creature:peryton",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-2.Actor.E4aJhHWyFDxgJcy9",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3484,10 +3092,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3606,10 +3210,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -3714,10 +3314,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3760,14 +3356,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3782,10 +3370,6 @@
           "reason": "unmapped-field",
           "field": "attributes.speed.details",
           "raw": "water glide 30 feet"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3829,10 +3413,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3890,14 +3470,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3923,42 +3495,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "axe-vulnerability"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-2",
-      "slug": "creature:sea-drake",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-2.Actor.tIDbOvltrFsgnwgf",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-2",
-      "slug": "creature:shadow-drake",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-2.Actor.WqppjHF2Y8yC6veS",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4019,14 +3555,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4094,14 +3622,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4135,14 +3655,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4267,10 +3779,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -4285,10 +3793,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4326,14 +3830,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4399,10 +3895,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Prying Eye"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4439,14 +3931,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4556,14 +4040,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4660,10 +4136,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Sack of Rocks"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4724,14 +4196,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4775,14 +4239,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4857,10 +4313,6 @@
           "reason": "invalid-data",
           "field": "",
           "raw": "✖ Invalid input: expected string, received null\n  → at attributes.allSaves.value"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ],
       "document": {
@@ -5411,14 +4863,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5447,10 +4891,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "sense blood (imprecise) 60 feet"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5476,14 +4916,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5557,10 +4989,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Vampiric Touch"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5603,10 +5031,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Vampiric Touch"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5632,10 +5056,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5656,10 +5076,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -5736,14 +5152,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5799,14 +5207,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Hide"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -5901,14 +5301,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Ray of Enfeeblement"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5940,14 +5332,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "+1 Longbow"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5973,14 +5357,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6034,10 +5410,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimensional Anchor"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },

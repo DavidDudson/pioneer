@@ -1815,13 +1815,6 @@
     },
     {
       "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
       "kind": "trait",
       "slug": "golem",
       "reason": "missing-description",
@@ -1878,14 +1871,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1931,14 +1916,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1976,10 +1953,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2033,10 +2006,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Calm Emotions"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2051,14 +2020,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "magic hunger (imprecise) 30 feet"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2103,22 +2064,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "creature:ratajin-mastermind",
-      "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.xl2UxOFVSDGqaVS5",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "creature:skinskitter",
       "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.LVY9JAhTnBC2SeqZ",
       "gaps": [
@@ -2133,10 +2078,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2185,14 +2126,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },

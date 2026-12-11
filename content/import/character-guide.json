@@ -31,18 +31,6 @@
     {
       "type": "entry",
       "pack": "character-guide",
-      "slug": "armor:glorious-plate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.tLNsmY90aN668PMG",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
       "slug": "class-feature:order-of-the-chain",
       "foundry": "Compendium.pf2e.classfeatures.Item.YrJj8UI0XpkHv0Ho",
       "gaps": [
@@ -134,10 +122,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -168,14 +152,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -205,10 +181,6 @@
             "key": "CriticalSpecialization",
             "predicate": ["item:slug:war-flail"]
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -288,10 +260,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Ray of Enfeeblement"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -420,10 +388,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Inspire Courage"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -485,14 +449,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Scroll of Remove Fear (Level 2)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -572,10 +528,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Scroll of Speak with Animals (Level 2)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -613,10 +565,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Sack with 5 Rocks"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -726,10 +674,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Magaambya Mask"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -780,14 +724,6 @@
             "key": "CriticalSpecialization",
             "predicate": ["weapon-mastery"]
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -819,14 +755,6 @@
           "reason": "unmapped-field",
           "field": "saves.reflex.saveDetail",
           "raw": "(+9 vs. damaging effects)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2176,32 +2104,6 @@
         },
         "folder": "wnvibtD90h7CStDC"
       }
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "weapon:radiant-lance",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.fLqRH3XpvDZEMxOO",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     }
   ]
 }

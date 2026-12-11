@@ -7,7 +7,7 @@
     "name": "Glorious Plate",
     "level": 14,
     "rarity": "rare",
-    "traits": ["bulwark", "good", "light", "magical"],
+    "traits": ["bulwark", "holy", "light", "magical"],
     "sources": [
       {
         "kind": "book",

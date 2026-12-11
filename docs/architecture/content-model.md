@@ -1271,7 +1271,10 @@ tradition of spell cast in the ritual` its `pick`. Its secondary checks are sepa
   using it (damage types, the first target book). Vocabulary entries go into `core-rules`, beside the hand-authored
   rules core entries, slugged by kind like every entry (`trait:goblin`, `language:goblin`). One another official pack
   already has of the kind and name (the hand-authored languages and senses, or an earlier run's) is left to that entry.
-  Secret languages (Wildsong) have no Pioneer rarity and `untyped` damage no `DamageType`; both are reported. Each Lore
+  Secret languages (Wildsong) have no Pioneer rarity and `untyped` damage no `DamageType`; both are left out on
+  purpose and neither is a backlog item. The alignment traits of legacy entries are mapped as the remaster did
+  (`evil` to `unholy`, `good` to `holy`); `lawful` and `chaotic` have no counterpart and are dropped
+  (`legacy-traits.ts`), on an entry's own traits and on a creature's strikes and abilities. Each Lore
   a background trains or a ritual checks, which Foundry keeps nowhere, gets its `statistic` entry the same way
   (`statistic:scribing-lore`, named as the first document naming it does; rules-engine.md, "Statistics are content").
   Pack output writes the new entries to `core-rules/imported/<pack>/<kind>.json`, beside, never into, the hand-authored

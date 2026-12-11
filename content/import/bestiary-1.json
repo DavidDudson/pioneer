@@ -36,10 +36,6 @@
           "reason": "unmapped-field",
           "field": "attributes.allSaves",
           "raw": "+1 status to all saves vs. disease (critical failures become failures against diseases)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -141,14 +137,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Hypnotic Pattern (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -195,14 +183,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -292,14 +272,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -359,14 +331,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -398,14 +362,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door (Self Only)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -444,14 +400,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -513,14 +461,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -569,14 +509,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -666,14 +598,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -695,14 +619,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -741,14 +657,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -807,14 +715,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -876,14 +776,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -934,14 +826,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1027,14 +911,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1073,14 +949,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1130,14 +998,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Create Water (At Will) (See Desert Thirst)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1182,14 +1042,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1251,14 +1103,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1313,14 +1157,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1398,14 +1234,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1444,14 +1272,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1489,14 +1309,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1547,14 +1359,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1622,14 +1426,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1680,14 +1476,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1761,14 +1549,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1813,14 +1593,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1870,14 +1642,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2003,10 +1767,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2021,14 +1781,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(or sakvroth for darklands variants)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2069,10 +1821,6 @@
             "slug": "envelop",
             "type": "attack-roll"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2136,14 +1884,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Hideous Laughter (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2230,14 +1970,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Hideous Laughter (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2301,14 +2033,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Hideous Laughter (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2401,14 +2125,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Hideous Laughter (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2466,14 +2182,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2542,14 +2250,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Magic Aura"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2598,14 +2298,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2667,14 +2359,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Magic Missile"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2745,10 +2429,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2786,14 +2466,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Invisibility (At Will) (Self Only)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2882,14 +2554,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2921,14 +2585,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2972,14 +2628,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3022,14 +2670,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dancing Lights"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3092,14 +2732,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Gaseous Form"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3171,14 +2803,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3193,14 +2817,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(pidgin of the three languages)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3319,14 +2935,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3459,14 +3067,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -3492,14 +3092,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3525,14 +3117,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3665,14 +3249,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3711,14 +3287,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3756,14 +3324,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "See Invisibility"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3802,14 +3362,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3859,14 +3411,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "See Invisibility"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3905,14 +3449,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3944,14 +3480,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "See Invisibility"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3989,14 +3517,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4060,14 +3580,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4160,14 +3672,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4255,14 +3759,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4397,14 +3893,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4462,14 +3950,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4532,14 +4012,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Entangle"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4633,14 +4105,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4681,10 +4145,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -4758,14 +4218,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4786,14 +4238,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Rock"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4855,14 +4299,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4894,22 +4330,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Plane Shift (to Astral Plane, Elemental Planes, or Material Plane Only)"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-1",
-      "slug": "creature:kapoacinth",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary.Actor.yq1BgQi0BsAMbU69",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4976,14 +4396,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5050,14 +4462,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5124,14 +4528,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5198,14 +4594,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5272,14 +4660,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5350,10 +4730,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Discern Location"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5385,14 +4761,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5430,14 +4798,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5493,14 +4853,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5544,10 +4896,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Detect Alignment (Constant) (Good or Evil Only)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -5661,14 +5009,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5702,10 +5042,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -5811,10 +5147,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6017,14 +5349,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6044,10 +5368,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6103,14 +5423,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Blind Ambition (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6166,14 +5478,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6218,14 +5522,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6311,14 +5607,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6363,14 +5651,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6468,14 +5748,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6514,14 +5786,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6595,14 +5859,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6631,30 +5887,6 @@
           "reason": "unmapped-field",
           "field": "attributes.allSaves",
           "raw": "+2 status to all saves vs. magic"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-1",
-      "slug": "creature:salamander",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary.Actor.CHIh3vMssFixUlw8",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -6680,14 +5912,6 @@
             "path": "flags.system.frenzyMod",
             "value": 5
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6713,14 +5937,6 @@
             "path": "flags.system.frenzyMod",
             "value": 4
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6746,14 +5962,6 @@
             "path": "flags.system.frenzyMod",
             "value": 4
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6797,10 +6005,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Glitterdust"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6882,14 +6086,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -6940,14 +6136,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7015,14 +6203,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7073,14 +6253,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7160,14 +6332,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7212,14 +6376,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7275,14 +6431,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7332,26 +6480,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Detect Alignment (At Will) (Evil Only)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-1",
-      "slug": "creature:skum",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary.Actor.ZSQ4M8qeAv4dkLq1",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7389,14 +6517,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7428,14 +6548,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -7467,10 +6579,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -7502,14 +6610,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7547,14 +6647,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7592,10 +6684,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -7627,10 +6715,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7662,10 +6746,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -7740,14 +6820,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Rock"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -7776,14 +6848,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "regeneration 20 (deactivated by acid or fire)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7798,14 +6862,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "regeneration 30 (deactivated by acid or fire)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7820,14 +6876,6 @@
           "reason": "unmapped-field",
           "field": "attributes.speed.details",
           "raw": "swiftness"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7915,14 +6963,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -7962,10 +7002,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "spider speak"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8036,14 +7072,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8100,14 +7128,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8187,14 +7207,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8251,14 +7263,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8362,14 +7366,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Obscuring Mist (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8403,14 +7399,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8449,14 +7437,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "True Strike"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -8529,14 +7509,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimensional Anchor (At Will) (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     }

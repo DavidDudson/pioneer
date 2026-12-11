@@ -21,7 +21,7 @@ import {
   traitItems,
   VocabularyGapReason,
 } from './vocabulary-items';
-import type { Gap, Item, VocabularyContext } from './vocabulary-items';
+import type { Dropped, Gap, Item, VocabularyContext } from './vocabulary-items';
 
 /**
  * Entries for the vocabularies Foundry keeps in config rather than packs: traits, languages, senses and damage types
@@ -48,7 +48,7 @@ export interface Vocabulary {
   readonly gaps: ReadonlyArray<VocabularyGap>;
 }
 
-function isGap(value: Item | Gap): value is Gap {
+function isGap(value: Item | Gap | Dropped): value is Gap {
   return 'reason' in value;
 }
 
@@ -61,7 +61,7 @@ interface Uses {
   readonly kind: ContentKind;
   /** Each value used, with the book to cite. */
   readonly uses: ReadonlyMap<string, BookId>;
-  readonly itemOf: (slug: string, book: BookId) => Item | Gap;
+  readonly itemOf: (slug: string, book: BookId) => Item | Gap | Dropped;
 }
 
 function collect({ kind, uses, itemOf }: Uses, known: ReadonlyArray<KnownEntry>): Collected {
@@ -72,9 +72,11 @@ function collect({ kind, uses, itemOf }: Uses, known: ReadonlyArray<KnownEntry>)
   for (const [slug, book] of uses) {
     const item = skip.has(slug) ? undefined : itemOf(slug, book);
 
-    if (item !== undefined && isGap(item)) {
+    if (item === undefined || 'dropped' in item) {
+      // Known to another pack, or left out on purpose: nothing to import or report.
+    } else if (isGap(item)) {
       gaps.push({ kind, slug, ...item });
-    } else if (item !== undefined) {
+    } else {
       items.push(item);
     }
   }
@@ -152,7 +154,7 @@ function otherUses(selected: ReadonlyArray<SelectedEntry>, { config, books }: Vo
     {
       kind: ContentKind.Language,
       uses: firstUses(selected, languagesOf),
-      itemOf: (slug: string, book: BookId): Item | Gap => languageItem(slug, book, config),
+      itemOf: (slug: string, book: BookId): Item | Gap | Dropped => languageItem(slug, book, config),
     },
     {
       kind: ContentKind.Sense,

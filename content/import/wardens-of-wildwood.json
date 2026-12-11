@@ -1030,10 +1030,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "(+11 to find concealed objects)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1177,10 +1173,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1694,10 +1686,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Sally Sharp-tongue"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1803,10 +1791,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "axe-vulnerability"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2075,14 +2059,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "splash-damage"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2837,10 +2813,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3329,20 +3301,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     },
     {
       "type": "vocabulary",

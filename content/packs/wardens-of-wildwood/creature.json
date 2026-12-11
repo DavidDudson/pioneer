@@ -4215,7 +4215,7 @@
     "name": "Bystander",
     "level": 1,
     "rarity": "common",
-    "traits": ["human", "humanoid", "lawful"],
+    "traits": ["human", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -6365,7 +6365,7 @@
     "name": "Drinesh",
     "level": 10,
     "rarity": "unique",
-    "traits": ["evil", "fey", "undead", "unholy"],
+    "traits": ["unholy", "fey", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -12605,7 +12605,7 @@
     "name": "Lloyd The Leaper",
     "level": 8,
     "rarity": "rare",
-    "traits": ["evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -13875,7 +13875,7 @@
     "name": "Old Thornbarker",
     "level": 12,
     "rarity": "unique",
-    "traits": ["good", "plant", "wood"],
+    "traits": ["holy", "plant", "wood"],
     "sources": [
       {
         "kind": "book",
@@ -16637,7 +16637,7 @@
     "name": "Rancorous Druids",
     "level": 11,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "humanoid", "troop"],
+    "traits": ["unholy", "humanoid", "troop"],
     "sources": [
       {
         "kind": "book",
@@ -24433,7 +24433,7 @@
     "name": "Verdant Swordkeeper",
     "level": 10,
     "rarity": "uncommon",
-    "traits": ["construct", "lawful", "mindless"],
+    "traits": ["construct", "mindless"],
     "sources": [
       {
         "kind": "book",

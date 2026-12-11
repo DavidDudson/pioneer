@@ -44,6 +44,15 @@ export const VocabularyGapReason = {
 
 export type VocabularyGapReason = ValueOf<typeof VocabularyGapReason>;
 
+/**
+ * A value left out of the vocabulary on purpose, with the reason, and so neither an entry nor a gap: Foundry's `untyped`
+ * damage (Pioneer's `DamageType` is a closed set, and untyped damage is a damage part with no type) and a secret
+ * language's rarity (Pioneer's rarities have no counterpart).
+ */
+export interface Dropped {
+  readonly dropped: string;
+}
+
 export interface Gap {
   readonly reason: VocabularyGapReason;
   readonly detail: string;
@@ -73,6 +82,8 @@ const LANGUAGE_RARITIES: Readonly<Partial<Record<FoundryLanguageRarity, Rarity>>
 /** Ancestry and heritage `vision` that is no sense. */
 const NORMAL_VISION = 'normal';
 const SENSE_RULE = 'Sense';
+const SECRET_RARITY: FoundryLanguageRarity = FoundryLanguageRarity.Secret;
+const UNTYPED_DAMAGE = 'untyped';
 const LIST_MAX = 100;
 const VALUE_MAX = 64;
 
@@ -201,7 +212,7 @@ export function sensesOf({ type, document }: SelectedEntry): ReadonlyArray<strin
   return [...fromVision, ...fromCreature, ...fromRules, ...fromSubfeatures];
 }
 
-export function languageItem(slug: string, book: BookId, config: FoundryConfig): Item | Gap {
+export function languageItem(slug: string, book: BookId, config: FoundryConfig): Item | Gap | Dropped {
   const foundryRarity = config.languages.get(slug);
 
   if (foundryRarity === undefined) {
@@ -209,6 +220,10 @@ export function languageItem(slug: string, book: BookId, config: FoundryConfig):
   }
 
   const rarity = LANGUAGE_RARITIES[foundryRarity];
+
+  if (foundryRarity === SECRET_RARITY) {
+    return { dropped: 'secret language rarity' };
+  }
 
   if (rarity === undefined) {
     return { reason: VocabularyGapReason.UnmappedValue, detail: foundryRarity };
@@ -246,7 +261,11 @@ export function senseItem(slug: string, book: BookId, config: FoundryConfig): It
   };
 }
 
-export function damageTypeItem(slug: string, book: BookId): Item | Gap {
+export function damageTypeItem(slug: string, book: BookId): Item | Gap | Dropped {
+  if (slug === UNTYPED_DAMAGE) {
+    return { dropped: 'untyped damage' };
+  }
+
   if (!DAMAGE_TYPES.has(slug)) {
     return { reason: VocabularyGapReason.UnmappedValue, detail: slug };
   }

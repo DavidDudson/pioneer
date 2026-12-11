@@ -190,7 +190,7 @@
     "name": "Antipaladin",
     "level": 5,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "human", "humanoid", "unholy"],
+    "traits": ["unholy", "human", "humanoid"],
     "sources": [
       {
         "kind": "book",

@@ -7,7 +7,7 @@
     "name": "Anadi Elder",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["anadi", "chaotic", "good", "humanoid"],
+    "traits": ["anadi", "holy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -381,7 +381,7 @@
     "name": "Anadi Hunter",
     "level": 2,
     "rarity": "uncommon",
-    "traits": ["anadi", "chaotic", "good", "humanoid"],
+    "traits": ["anadi", "holy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -708,7 +708,7 @@
     "name": "Anadi Sage",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["anadi", "chaotic", "good", "humanoid"],
+    "traits": ["anadi", "holy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -1053,7 +1053,7 @@
     "name": "Asanbosam",
     "level": 6,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "humanoid"],
+    "traits": ["unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -1449,7 +1449,7 @@
     "name": "Biloko Veteran",
     "level": 4,
     "rarity": "common",
-    "traits": ["evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -1757,7 +1757,7 @@
     "name": "Biloko Warrior",
     "level": 1,
     "rarity": "common",
-    "traits": ["evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -2030,7 +2030,7 @@
     "name": "Charau-ka Acolyte of Angazhan",
     "level": 3,
     "rarity": "common",
-    "traits": ["chaotic", "charau-ka", "evil", "humanoid"],
+    "traits": ["charau-ka", "unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -2364,7 +2364,7 @@
     "name": "Charau-ka Butcher",
     "level": 6,
     "rarity": "common",
-    "traits": ["chaotic", "charau-ka", "evil", "humanoid"],
+    "traits": ["charau-ka", "unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -2908,7 +2908,7 @@
     "name": "Charau-ka Warrior",
     "level": 1,
     "rarity": "common",
-    "traits": ["chaotic", "charau-ka", "evil", "humanoid"],
+    "traits": ["charau-ka", "unholy", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -3586,7 +3586,7 @@
     "name": "Eloko",
     "level": 7,
     "rarity": "common",
-    "traits": ["evil", "fey"],
+    "traits": ["unholy", "fey"],
     "sources": [
       {
         "kind": "book",
@@ -3868,7 +3868,7 @@
     "name": "Grootslang",
     "level": 16,
     "rarity": "uncommon",
-    "traits": ["beast", "chaotic", "evil"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -4738,7 +4738,7 @@
     "name": "Karina",
     "level": 5,
     "rarity": "common",
-    "traits": ["beast", "evil", "fiend", "unholy"],
+    "traits": ["beast", "unholy", "fiend"],
     "sources": [
       {
         "kind": "book",
@@ -5135,7 +5135,7 @@
     "name": "K'nonna",
     "level": 8,
     "rarity": "common",
-    "traits": ["aberration", "evil"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -5461,7 +5461,7 @@
     "name": "Maliadi",
     "level": 17,
     "rarity": "common",
-    "traits": ["beast", "evil", "lawful"],
+    "traits": ["beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -6007,7 +6007,7 @@
     "name": "Mamlambo",
     "level": 9,
     "rarity": "uncommon",
-    "traits": ["aquatic", "beast", "evil"],
+    "traits": ["aquatic", "beast", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -7060,7 +7060,7 @@
     "name": "Sié Goluo",
     "level": 14,
     "rarity": "unique",
-    "traits": ["beast", "good", "incorporeal", "spirit"],
+    "traits": ["beast", "holy", "incorporeal", "spirit"],
     "sources": [
       {
         "kind": "book",
@@ -7438,7 +7438,7 @@
     "name": "Solar Ibis",
     "level": 7,
     "rarity": "common",
-    "traits": ["beast", "good"],
+    "traits": ["beast", "holy"],
     "sources": [
       {
         "kind": "book",
@@ -7671,7 +7671,7 @@
         {
           "name": "Light Shatter",
           "cost": "two",
-          "traits": ["arcane", "fire", "good", "light"],
+          "traits": ["arcane", "fire", "holy", "light"],
           "description": [
             {
               "type": "paragraph",
