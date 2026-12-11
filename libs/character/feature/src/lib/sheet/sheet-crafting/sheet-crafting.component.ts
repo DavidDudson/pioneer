@@ -106,7 +106,7 @@ export class SheetCrafting {
     return (this.#offer()?.withheld ?? []).map((formula) => this.#withheldLine(formula));
   });
 
-  /** Whether the item and the rank are both picked, so a project can start. */
+  /** Whether an item is picked and Crafting is trained, so a project can start. */
   protected readonly canStart = computed(() => this.item() !== undefined && this.craftRank() !== undefined);
 
   /** Whether the formula book has any item to craft, offered or not. */
