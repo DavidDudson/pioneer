@@ -2,7 +2,7 @@ import type { OutputRefSubscription, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import type { ComponentInputs } from '@pioneer/frontier';
-import { vi } from 'vitest';
+import { onTestFinished } from 'vitest';
 
 import { provideRulesUiI18nTesting } from './provide-rich-text-testing';
 
@@ -25,10 +25,29 @@ export interface Rendered<TPicker> {
 
 /** Nothing is laid out in jsdom: give the table's scroller a height and every row a touch-target height. */
 export function stubLayout(): void {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(VIEWPORT_PX);
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-    DOMRect.fromRect({ width: VIEWPORT_PX, height: ROW_PX }),
+  const layout = {
+    offsetHeight: { configurable: true, get: (): number => VIEWPORT_PX },
+    getBoundingClientRect: {
+      configurable: true,
+      value: (): DOMRect => DOMRect.fromRect({ width: VIEWPORT_PX, height: ROW_PX }),
+    },
+  };
+
+  const original = Object.entries(layout).map(
+    ([name]) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const,
   );
+
+  Object.defineProperties(HTMLElement.prototype, layout);
+
+  onTestFinished(() => {
+    for (const [name, descriptor] of original) {
+      if (descriptor === undefined) {
+        Reflect.deleteProperty(HTMLElement.prototype, name);
+      } else {
+        Object.defineProperty(HTMLElement.prototype, name, descriptor);
+      }
+    }
+  });
 }
 
 export async function settle(fixture: ComponentFixture<unknown>): Promise<void> {

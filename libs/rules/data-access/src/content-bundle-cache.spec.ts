@@ -4,7 +4,7 @@ import { bundlePath, contentId, EntrySlug, packContentsFromFiles, PackId } from 
 import type { BundleFile, ContentManifest, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import { ContentLocale, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import { CONTENT_LOCALE } from '@pioneer/shared/web';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { manifestKey } from './bundle-store';
 import type { BundleStore } from './bundle-store';
@@ -98,13 +98,6 @@ async function refused(): Promise<never> {
 /** A store whose every call fails. */
 const brokenStore: BundleStore = { read: refused, write: refused, keys: refused, remove: refused };
 
-/** Lets the store calls the cache makes in the background finish. */
-async function settle(): Promise<void> {
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, 0);
-  });
-}
-
 interface SlowStore {
   readonly store: BundleStore;
   /** Lets the writes held back go through. */
@@ -133,10 +126,14 @@ function slowWrites(): SlowStore {
 }
 
 describe(ContentBundleCache, () => {
+  let store: MemoryBundleStore;
+
+  beforeEach(() => {
+    store = new MemoryBundleStore();
+  });
+
   it('fetches a bundle it does not hold, and keeps it', async () => {
-    const store = new MemoryBundleStore();
-    const { cache, delivery } = visit(store);
-    const names = languageNames(await cache.manifest());
+    const { cache, delivery, names } = await visitWithNames(store);
 
     const body = await cache.bundle(PACK, names);
 
@@ -146,7 +143,6 @@ describe(ContentBundleCache, () => {
   });
 
   it('serves a bundle it holds without a request', async () => {
-    const store = new MemoryBundleStore();
     const first = await visitWithNames(store);
     const { names } = first;
     const fetched = await first.cache.bundle(PACK, names);
@@ -168,27 +164,26 @@ describe(ContentBundleCache, () => {
   });
 
   it('evicts bundles a new manifest no longer names', async () => {
-    const store = new MemoryBundleStore();
     const first = await visitWithNames(store);
     const { names: oldNames } = first;
     await first.cache.bundle(PACK, oldNames);
+    await first.cache.kept();
 
     const { cache } = visit(store, homebrew('Common (Taldane)'));
     const newNames = languageNames(await cache.manifest());
     await cache.bundle(PACK, newNames);
-    await settle();
+    await cache.kept();
 
     expect(newNames).not.toBe(oldNames);
     await expect(store.keys()).resolves.toStrictEqual([manifestKey(SOURCE_CONTENT_LOCALE), bundlePath(PACK, newNames)]);
   });
 
   it('offline, serves the last manifest read and every bundle kept', async () => {
-    const store = new MemoryBundleStore();
-    const first = visit(store);
+    const first = await visitWithNames(store);
+    const { names } = first;
     const manifest = await first.cache.manifest();
-    const names = languageNames(manifest);
     await first.cache.bundle(PACK, names);
-    await settle();
+    await first.cache.kept();
 
     const { cache, delivery } = visit(store);
     delivery.offline = true;
@@ -220,29 +215,24 @@ describe(ContentBundleCache, () => {
   });
 
   it('answers the manifest without waiting for the store to keep it', async () => {
-    const { store, release } = slowWrites();
-    const { cache } = visit(store);
+    const { store: slow, release } = slowWrites();
+    const { cache } = visit(slow);
 
     const manifest = await cache.manifest();
 
     expect(manifest.packs).toHaveLength(1);
-    await expect(store.read(manifestKey(SOURCE_CONTENT_LOCALE))).resolves.toBeUndefined();
+    await expect(slow.read(manifestKey(SOURCE_CONTENT_LOCALE))).resolves.toBeUndefined();
     release();
-    await settle();
-    await expect(store.read(manifestKey(SOURCE_CONTENT_LOCALE))).resolves.toStrictEqual(manifest);
+    await cache.kept();
+    await expect(slow.read(manifestKey(SOURCE_CONTENT_LOCALE))).resolves.toStrictEqual(manifest);
   });
 
   it('shares one fetch between asks for a bundle made while it is in flight', async () => {
     const { cache, delivery, names } = await visitWithNames();
 
-    const [first, second, third] = await Promise.all([
-      cache.bundle(PACK, names),
-      cache.bundle(PACK, names),
-      cache.bundle(PACK, names),
-    ]);
+    const [first, ...others] = await Promise.all(Array.from({ length: 3 }, async () => cache.bundle(PACK, names)));
 
-    expect(second).toBe(first);
-    expect(third).toBe(first);
+    expect(others.map((body) => body === first)).toStrictEqual([true, true]);
     expect(delivery.requests).toStrictEqual(['manifest', `${PACK}/${names}`]);
   });
 
@@ -260,7 +250,6 @@ describe(ContentBundleCache, () => {
     const GERMAN = ContentLocale.parse('de');
 
     it('reads a manifest for each locale and keeps text only for the one in use', async () => {
-      const store = new MemoryBundleStore();
       TestBed.resetTestingModule();
       const delivery = new TestContentDelivery(homebrew('Common'));
       const locale = signal(SOURCE_CONTENT_LOCALE);
@@ -271,12 +260,12 @@ describe(ContentBundleCache, () => {
       const cache = TestBed.inject(ContentBundleCache);
       const englishNames = languageNames(await cache.manifest());
       await cache.bundle(PACK, englishNames);
-      await settle();
+      await cache.kept();
 
       locale.set(GERMAN);
       const germanNames = languageNames(await cache.manifest());
       await cache.bundle(PACK, germanNames);
-      await settle();
+      await cache.kept();
 
       expect(germanNames).toContain('.names.de.');
       expect(germanNames).not.toBe(englishNames);

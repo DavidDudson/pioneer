@@ -4,35 +4,31 @@ import { DamageGroup, DamageType, Immunity } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import { applyDamage, NO_DEFENCES } from './damage';
+import type { DamageApplication, DamageOptions, DamageTarget } from './damage';
 import { DiceMessage } from './messages';
 import { adjustment, amount, CRITICAL, expectedInstance, roll, target } from './testing/damage-fixtures';
 
+/** The result of a hit of 5 piercing and 3 precision against `defences`. */
+function precisionHit(defences: Partial<DamageTarget>, ...critical: ReadonlyArray<DamageOptions>): DamageApplication {
+  return applyDamage(roll('1d8[piercing]+1d6[precision]', [5, 3]), target(defences), ...critical);
+}
+
 describe('applyDamage: precision, bleed and critical immunity', () => {
   test('precision joins the attack instance, so its resistance covers it', () => {
-    const result = applyDamage(
-      roll('1d8[piercing]+1d6[precision]', [5, 3]),
-      target({ resistances: [adjustment(DamageGroup.Physical, 10)] }),
-    );
+    const result = precisionHit({ resistances: [adjustment(DamageGroup.Physical, 10)] });
 
     expect(result.immediate).toHaveLength(1);
     expect(result.immediate[0]).toMatchObject({ type: DamageType.Piercing, rolled: 8, dealt: 8, taken: 0 });
   });
 
   test('a weakness to all damage counts once for an attack with precision', () => {
-    const result = applyDamage(
-      roll('1d8[piercing]+1d6[precision]', [5, 3]),
-      target({ weaknesses: [adjustment(DamageGroup.All, 5)] }),
-    );
+    const result = precisionHit({ weaknesses: [adjustment(DamageGroup.All, 5)] });
 
     expect(result.taken).toBe(amount(13));
   });
 
   test('immunity to precision removes only the precision share', () => {
-    const result = applyDamage(
-      roll('1d8[piercing]+1d6[precision]', [5, 3]),
-      target({ immunities: [Immunity.parse('precision')] }),
-      CRITICAL,
-    );
+    const result = precisionHit({ immunities: [Immunity.parse('precision')] }, CRITICAL);
 
     expect(result.immediate[0]?.taken).toBe(amount(10));
     expect(result.immediate[0]?.lines).toContainEqual(
@@ -41,10 +37,7 @@ describe('applyDamage: precision, bleed and critical immunity', () => {
   });
 
   test('resistance to precision stops only the precision share', () => {
-    const result = applyDamage(
-      roll('1d8[piercing]+1d6[precision]', [5, 3]),
-      target({ resistances: [adjustment(DamageType.Precision, 10)] }),
-    );
+    const result = precisionHit({ resistances: [adjustment(DamageType.Precision, 10)] });
 
     expect(result.taken).toBe(amount(5));
     expect(result.immediate[0]?.lines).toEqual([
@@ -53,10 +46,9 @@ describe('applyDamage: precision, bleed and critical immunity', () => {
   });
 
   test('the resistance that prevents most wins, not the highest value', () => {
-    const result = applyDamage(
-      roll('1d8[piercing]+1d6[precision]', [5, 3]),
-      target({ resistances: [adjustment(DamageType.Precision, 10), adjustment(DamageGroup.Physical, 5)] }),
-    );
+    const result = precisionHit({
+      resistances: [adjustment(DamageType.Precision, 10), adjustment(DamageGroup.Physical, 5)],
+    });
 
     expect(result.taken).toBe(amount(3));
   });

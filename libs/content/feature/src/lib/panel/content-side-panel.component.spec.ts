@@ -35,10 +35,26 @@ interface Opened {
 
 /** The layout jsdom does not do: a listbox with height and rows with a touch target's size. */
 function stubLayout(): void {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(220);
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-    DOMRect.fromRect({ width: 220, height: 44 }),
+  const layout = {
+    offsetHeight: { configurable: true, get: (): number => 220 },
+    getBoundingClientRect: { configurable: true, value: (): DOMRect => DOMRect.fromRect({ width: 220, height: 44 }) },
+  };
+
+  const original = Object.entries(layout).map(
+    ([name]) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const,
   );
+
+  Object.defineProperties(HTMLElement.prototype, layout);
+
+  onTestFinished(() => {
+    for (const [name, descriptor] of original) {
+      if (descriptor === undefined) {
+        Reflect.deleteProperty(HTMLElement.prototype, name);
+      } else {
+        Object.defineProperty(HTMLElement.prototype, name, descriptor);
+      }
+    }
+  });
 }
 
 /** The panel with the address as given, the way a reload or a shared link reaches it. */

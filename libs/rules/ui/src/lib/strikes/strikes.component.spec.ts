@@ -1,3 +1,4 @@
+import type { Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import type { RuleId } from '@pioneer/rules/engine';
@@ -25,14 +26,33 @@ function textOf(element: Element): string {
   return element.textContent.replaceAll(/\s+/gu, ' ').trim();
 }
 
-async function render(strikes: ReadonlyArray<NamedStrike> | undefined): Promise<ComponentFixture<StrikesView>> {
-  TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting()] });
+/** What `render` shows the component: the Strikes, and any providers a test adds (a roller). */
+async function render(
+  strikes: ReadonlyArray<NamedStrike> | undefined,
+  providers: ReadonlyArray<Provider> = [],
+): Promise<ComponentFixture<StrikesView>> {
+  TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting(), ...providers] });
   const fixture = TestBed.createComponent(StrikesView);
   fixture.componentRef.setInput('strikes', strikes);
   fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
   await fixture.whenStable();
 
   return fixture;
+}
+
+/** An input to set on a rendered component. */
+interface Input {
+  readonly name: string;
+  readonly value: unknown;
+}
+
+/** Sets `input` on a rendered component and lets it settle. */
+async function change(fixture: ComponentFixture<StrikesView>, input: Input | undefined): Promise<void> {
+  if (input !== undefined) {
+    fixture.componentRef.setInput(input.name, input.value);
+  }
+
+  await fixture.whenStable();
 }
 
 function hostOf(fixture: ComponentFixture<StrikesView>): HTMLElement {
@@ -50,6 +70,19 @@ function summariesOf(fixture: ComponentFixture<StrikesView>): Array<string> {
   return [...hostOf(fixture).querySelectorAll('summary')].map((summary) => textOf(summary));
 }
 
+/** The text of `strikes` rendered, shields held or not. */
+async function renderedText(strikes: ReadonlyArray<NamedStrike> | undefined, input?: Input): Promise<string> {
+  const fixture = await render(strikes);
+  await change(fixture, input);
+
+  return textOf(hostOf(fixture));
+}
+
+/** The text of each row of the Fighter's Strikes. */
+async function fighterRows(): Promise<Array<string>> {
+  return rowsOf(await render(FIGHTER_STRIKES)).map((row) => textOf(row));
+}
+
 describe(StrikesView, () => {
   it('names each Strike in its summary with its attack modifier', async () => {
     const fixture = await render(FIGHTER_STRIKES);
@@ -57,25 +90,25 @@ describe(StrikesView, () => {
     expect(summariesOf(fixture)).toStrictEqual(['Longsword +9', 'Dagger +9']);
   });
 
-  it('shows the damage roll: its dice, the flat bonus and the type, a striking rune adding a die', async () => {
-    const rows = rowsOf(await render(FIGHTER_STRIKES)).map((row) => textOf(row));
+  it.each([
+    [
+      'shows the damage roll: its dice, the flat bonus and the type, a striking rune adding a die',
+      ['1d8+4 slashing', '2d4 piercing'],
+    ],
+    [
+      'gives an agile weapon the smaller multiple attack penalty',
+      ['Multiple attack penalty -5 / -10', 'Multiple attack penalty -4 / -8'],
+    ],
+    [
+      'shows the attack at each step of the multiple attack penalty, the agile weapon losing less',
+      ['Attack +9 / +4 / -1', 'Attack +9 / +5 / +1'],
+    ],
+  ])('%s', async (_title, expected) => {
+    const rows = await fighterRows();
 
-    expect(rows[0]).toContain('1d8+4 slashing');
-    expect(rows[1]).toContain('2d4 piercing');
-  });
-
-  it('gives an agile weapon the smaller multiple attack penalty', async () => {
-    const rows = rowsOf(await render(FIGHTER_STRIKES)).map((row) => textOf(row));
-
-    expect(rows[0]).toContain('Multiple attack penalty -5 / -10');
-    expect(rows[1]).toContain('Multiple attack penalty -4 / -8');
-  });
-
-  it('shows the attack at each step of the multiple attack penalty, the agile weapon losing less', async () => {
-    const rows = rowsOf(await render(FIGHTER_STRIKES)).map((row) => textOf(row));
-
-    expect(rows[0]).toContain('Attack +9 / +4 / -1');
-    expect(rows[1]).toContain('Attack +9 / +5 / +1');
+    for (const [index, text] of expected.entries()) {
+      expect(rows[index]).toContain(text);
+    }
   });
 
   it("names a Strike's traits, each opening its card", async () => {
@@ -97,47 +130,41 @@ describe(StrikesView, () => {
   });
 
   it('words no conditions for a Strike whose lines all apply', async () => {
-    const rows = rowsOf(await render(FIGHTER_STRIKES));
+    const rows = await fighterRows();
 
-    for (const row of rows) {
-      expect(textOf(row)).not.toContain(' when ');
-    }
+    expect(rows.filter((row) => row.includes(' when '))).toStrictEqual([]);
   });
 
-  it('lists a held shield with its Hardness, Hit Points and Broken Threshold', async () => {
-    const fixture = await render(FIGHTER_STRIKES);
-    fixture.componentRef.setInput('shields', [STEEL_SHIELD]);
-    await fixture.whenStable();
-
-    expect(textOf(hostOf(fixture))).toContain('Steel Shield: Hardness 5, HP 20, Broken Threshold 10');
-  });
-
-  it('lists a held shield when there are no Strikes', async () => {
-    const fixture = await render([]);
-    fixture.componentRef.setInput('shields', [STEEL_SHIELD]);
-    await fixture.whenStable();
-
-    expect(textOf(hostOf(fixture))).toContain('Steel Shield');
+  it.each([
+    [
+      'lists a held shield with its Hardness, Hit Points and Broken Threshold',
+      FIGHTER_STRIKES,
+      'Steel Shield: Hardness 5, HP 20, Broken Threshold 10',
+    ],
+    ['lists a held shield when there are no Strikes', [], 'Steel Shield'],
+  ])('%s', async (_title, strikes, expected) => {
+    await expect(renderedText(strikes, { name: 'shields', value: [STEEL_SHIELD] })).resolves.toContain(expected);
   });
 
   it('opens to the attack roll and the damage bonus', async () => {
     const fixture = await render(FIGHTER_STRIKES);
     hostOf(fixture).querySelector('summary')?.click();
-    await fixture.whenStable();
+    await change(fixture, undefined);
 
     expect(textOf(hostOf(fixture))).toContain('Attack roll');
     expect(textOf(hostOf(fixture))).toContain('Damage bonus');
   });
 
-  it('marks a Strike whose attack could not be derived as failed', async () => {
-    const fixture = await render(FAILED_STRIKE);
-
-    expect(textOf(hostOf(fixture))).toContain('Failed');
+  it.each([
+    ['marks a Strike whose attack could not be derived as failed', FAILED_STRIKE, 'Failed'],
+    ['says a weapon with no dice does no damage', NO_DAMAGE_STRIKE, 'No damage'],
+    ['says there are none', [], 'No Strikes listed yet'],
+  ])('%s', async (_title, strikes, expected) => {
+    await expect(renderedText(strikes)).resolves.toContain(expected);
   });
 
   it('shows a thrown stack range, persistent and splash damage, and how many are left', async () => {
-    const fixture = await render(THROWN_STRIKES);
-    const [fire] = rowsOf(fixture).map((row) => textOf(row));
+    const [fire] = rowsOf(await render(THROWN_STRIKES)).map((row) => textOf(row));
 
     expect(fire).toContain('1d8 fire');
     expect(fire).toContain('Range increment 20 ft');
@@ -147,26 +174,12 @@ describe(StrikesView, () => {
   });
 
   it('shows holy water splash in its own type', async () => {
-    const fixture = await render(THROWN_STRIKES);
-
-    const water = rowsOf(fixture)
+    const water = rowsOf(await render(THROWN_STRIKES))
       .map((row) => textOf(row))
       .at(1);
 
     expect(water).toContain('1 spirit splash');
     expect(water).toContain('1 in stack');
-  });
-
-  it('says a weapon with no dice does no damage', async () => {
-    const fixture = await render(NO_DAMAGE_STRIKE);
-
-    expect(textOf(hostOf(fixture))).toContain('No damage');
-  });
-
-  it('says there are none', async () => {
-    const fixture = await render([]);
-
-    expect(textOf(hostOf(fixture))).toContain('No Strikes listed yet');
   });
 
   it('shows placeholder rows while loading', async () => {
@@ -177,33 +190,31 @@ describe(StrikesView, () => {
 
   it('rolls a Strike attack from a button beside it, only where the page provides a roller', async () => {
     const rolled: Array<RollableStatistic> = [];
-    TestBed.configureTestingModule({
-      providers: [
-        provideRulesUiI18nTesting(),
-        {
-          provide: STATISTIC_ROLLER,
-          useValue: {
-            roll: (rollable: RollableStatistic): undefined => {
-              rolled.push(rollable);
-            },
-          },
+
+    const roller = {
+      provide: STATISTIC_ROLLER,
+      useValue: {
+        roll: (rollable: RollableStatistic): undefined => {
+          rolled.push(rollable);
         },
-      ],
-    });
-    const fixture = TestBed.createComponent(StrikesView);
-    fixture.componentRef.setInput('strikes', FIGHTER_STRIKES);
-    await fixture.whenStable();
+      },
+    };
+
+    const fixture = await render(FIGHTER_STRIKES, [roller]);
     const buttons = hostOf(fixture).querySelectorAll<HTMLButtonElement>('button[aria-label^="Roll "]');
 
     expect([...buttons].map((button) => button.getAttribute('aria-label'))).toStrictEqual([
       expect.stringMatching(/^Roll Longsword [+-]\d+$/u),
       expect.stringMatching(/^Roll Dagger [+-]\d+$/u),
     ]);
+
     buttons[0]?.click();
+
     expect(rolled.map(({ name }) => name)).toStrictEqual(['Longsword']);
 
     TestBed.resetTestingModule();
     const plain = await render(FIGHTER_STRIKES);
+
     expect(hostOf(plain).querySelectorAll('button[aria-label^="Roll "]')).toHaveLength(0);
   });
 });
@@ -225,14 +236,7 @@ async function renderClaiming(
     },
   };
 
-  const rolling = claims === undefined ? [] : [{ provide: STATISTIC_ROLLER, useValue: roller }];
-  TestBed.configureTestingModule({ providers: [provideRulesUiI18nTesting(), ...rolling] });
-  const fixture = TestBed.createComponent(StrikesView);
-  fixture.componentRef.setInput('strikes', strikes);
-  fixture.componentRef.setInput('entryNames', ENTRY_NAMES);
-  await fixture.whenStable();
-
-  return fixture;
+  return render(strikes, claims === undefined ? [] : [{ provide: STATISTIC_ROLLER, useValue: roller }]);
 }
 
 function toggleOf(fixture: ComponentFixture<StrikesView>): HTMLButtonElement {
@@ -251,6 +255,7 @@ describe('StrikesView situations', () => {
     const fixture = await renderClaiming(claimableStrike(false), claims);
 
     const toggle = toggleOf(fixture);
+
     expect(textOf(toggle)).toBe('+1 circumstance when you are in darkness (Gloom Walker)');
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
     toggle.click();
@@ -292,16 +297,12 @@ describe('StrikesView situations', () => {
 
 describe('StrikesView in a form', () => {
   it('names the weapon Strikes the form replaces beneath the list', async () => {
-    const fixture = await render(FIGHTER_STRIKES.slice(0, 1));
-    fixture.componentRef.setInput('suppressed', ['Longsword', 'Dagger']);
-    await fixture.whenStable();
+    const text = renderedText(FIGHTER_STRIKES.slice(0, 1), { name: 'suppressed', value: ['Longsword', 'Dagger'] });
 
-    expect(textOf(hostOf(fixture))).toContain('Replaced by your form: Longsword, Dagger. The base sheet lists them.');
+    await expect(text).resolves.toContain('Replaced by your form: Longsword, Dagger. The base sheet lists them.');
   });
 
   it('says nothing out of a form', async () => {
-    const fixture = await render(FIGHTER_STRIKES);
-
-    expect(textOf(hostOf(fixture))).not.toContain('Replaced by your form');
+    await expect(renderedText(FIGHTER_STRIKES)).resolves.not.toContain('Replaced by your form');
   });
 });

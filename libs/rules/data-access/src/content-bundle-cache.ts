@@ -46,6 +46,13 @@ export class ContentBundleCache {
    * same files, so a second ask for a bundle in flight joins the first rather than fetching it again.
    */
   readonly #bundlesInFlight = new Map<BundlePath, Promise<BundleBody>>();
+  /** Every background keep started so far; each never rejects. */
+  #keeping: Promise<void> = Promise.resolve();
+
+  /** Resolves once the store writes and evictions the cache started in the background have finished. */
+  public async kept(): Promise<void> {
+    await this.#keeping;
+  }
 
   /** The current manifest, read once a session. A failed read is not kept, so the next ask tries again. */
   public async manifest(): Promise<ContentManifest> {
@@ -162,8 +169,7 @@ export class ContentBundleCache {
     try {
       const manifest = await this.#delivery.manifest(locale);
       // Kept in the background: only the next session reads it, and the sheet's content waits on this answer.
-      // oxlint-disable-next-line typescript/no-floating-promises -- #keep catches every error, so it never rejects
-      this.#keep(manifest, locale);
+      this.#keeping = this.#keepAfter(this.#keeping, manifest, locale);
 
       return manifest;
     } catch (error) {
@@ -175,6 +181,11 @@ export class ContentBundleCache {
 
       throw error;
     }
+  }
+
+  /** Starts keeping `manifest` now, and finishes once `earlier` keeps have too. */
+  async #keepAfter(earlier: Promise<void>, manifest: ContentManifest, locale: ContentLocale): Promise<void> {
+    await Promise.all([earlier, this.#keep(manifest, locale)]);
   }
 
   /** Keeps `manifest` for offline starts, then removes the bundles it no longer names. */
