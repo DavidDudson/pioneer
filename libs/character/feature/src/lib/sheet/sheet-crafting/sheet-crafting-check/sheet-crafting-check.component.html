@@ -1,0 +1,37 @@
+@if (setUp()) {
+  <fr-stack gap="sm">
+    <fr-text variant="caption" tone="muted">{{ 'character.sheet.crafting.checkExplain' | transloco }}</fr-text>
+    @if (skill(); as skill) {
+      <fr-text>{{ 'character.sheet.crafting.dc' | transloco: { dc: dc() } }}</fr-text>
+      <fr-grid [columns]="2">
+        <pio-option-picker
+          [ariaLabel]="'character.sheet.crafting.degree' | transloco"
+          [placeholder]="'character.sheet.crafting.degree' | transloco"
+          [options]="degreeOptions()"
+          [value]="degree()"
+          (valueChange)="pickDegree($event)"
+        />
+      </fr-grid>
+    } @else {
+      <fr-text>{{ 'character.sheet.crafting.untrained' | transloco }}</fr-text>
+    }
+    @if (outcome(); as outcome) {
+      <fr-text>{{ outcome }}</fr-text>
+    }
+    <fr-stack direction="horizontal" justify="end" gap="sm" wrap>
+      <fr-button [disabled]="skill() === undefined" (pressed)="roll()">
+        {{ 'character.sheet.crafting.roll' | transloco }}
+      </fr-button>
+      <fr-async-button
+        variant="primary"
+        [action]="finish"
+        [describeError]="describeError"
+        [disabled]="!canFinish()"
+        [pendingLabel]="'character.sheet.crafting.finishing' | transloco"
+        [successLabel]="'character.sheet.crafting.finished' | transloco"
+      >
+        {{ 'character.sheet.crafting.finish' | transloco }}
+      </fr-async-button>
+    </fr-stack>
+  </fr-stack>
+}

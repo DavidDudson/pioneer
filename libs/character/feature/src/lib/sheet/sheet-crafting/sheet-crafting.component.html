@@ -1,7 +1,7 @@
 <fr-stack gap="sm">
   <fr-text variant="caption" tone="muted">{{ 'character.sheet.crafting.explain' | transloco }}</fr-text>
-  @if (projectLine(); as line) {
-    <fr-text>{{ line }}</fr-text>
+  @if (project(); as project) {
+    <fr-text>{{ projectLine() }}</fr-text>
     <fr-grid [columns]="2">
       <fr-field>
         <fr-label>{{ 'character.sheet.crafting.days' | transloco }}</fr-label>
@@ -21,40 +21,7 @@
         {{ 'character.sheet.crafting.work' | transloco }}
       </fr-async-button>
     </fr-stack>
-    @if (setUp()) {
-      <fr-text variant="caption" tone="muted">{{ 'character.sheet.crafting.checkExplain' | transloco }}</fr-text>
-      <fr-grid [columns]="2">
-        <pio-option-picker
-          [ariaLabel]="'character.sheet.crafting.rank.label' | transloco"
-          [placeholder]="'character.sheet.crafting.rank.label' | transloco"
-          [options]="rankOptions()"
-          [value]="rank()"
-          (valueChange)="rank.set($event)"
-        />
-        <pio-option-picker
-          [ariaLabel]="'character.sheet.crafting.degree' | transloco"
-          [placeholder]="'character.sheet.crafting.degree' | transloco"
-          [options]="degreeOptions()"
-          [value]="degree()"
-          (valueChange)="degree.set($event)"
-        />
-      </fr-grid>
-      @if (outcome(); as outcome) {
-        <fr-text>{{ outcome }}</fr-text>
-      }
-      <fr-stack direction="horizontal" justify="end" gap="sm" wrap>
-        <fr-async-button
-          variant="primary"
-          [action]="finish"
-          [describeError]="describeError"
-          [disabled]="rank() === undefined || degree() === undefined"
-          [pendingLabel]="'character.sheet.crafting.finishing' | transloco"
-          [successLabel]="'character.sheet.crafting.finished' | transloco"
-        >
-          {{ 'character.sheet.crafting.finish' | transloco }}
-        </fr-async-button>
-      </fr-stack>
-    }
+    <pio-sheet-crafting-check [project]="project" />
     <fr-stack direction="horizontal" justify="end" gap="sm" wrap>
       <fr-async-button
         [action]="cancel"
@@ -69,13 +36,6 @@
   } @else {
     <fr-grid [columns]="2">
       <pio-option-picker
-        [ariaLabel]="'character.sheet.crafting.startRank' | transloco"
-        [placeholder]="'character.sheet.crafting.startRank' | transloco"
-        [options]="rankOptions()"
-        [value]="startRank()"
-        (valueChange)="startRank.set($event)"
-      />
-      <pio-option-picker
         [ariaLabel]="'character.sheet.crafting.item' | transloco"
         [placeholder]="'character.sheet.crafting.item' | transloco"
         [options]="itemOptions()"
@@ -83,6 +43,9 @@
         (valueChange)="item.set($event)"
       />
     </fr-grid>
+    @if (!craftRank()) {
+      <fr-text>{{ 'character.sheet.crafting.untrained' | transloco }}</fr-text>
+    }
     @for (line of withheldLines(); track line) {
       <fr-text variant="caption" tone="muted">{{ line }}</fr-text>
     }
