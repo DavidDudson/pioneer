@@ -8,32 +8,11 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 206,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66"
-      }
+      { "kind": "book", "book": "player-core", "page": 206, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66" }
     ],
     "description": [
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is an ape or other primate."
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Your companion is an ape or other primate." }] },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: low-light vision" }] },
       {
         "type": "paragraph",
         "content": [
@@ -43,46 +22,23 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Frightening Display"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Frightening Display" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 1,
-          "con": 2,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 1, "con": 2, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "intimidation",
         "speed": 25,
-        "movement": {
-          "climb": 25
-        },
+        "movement": { "climb": 25 },
         "attacks": [
           {
             "slug": "fist",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "bludgeoning" },
             "traits": []
           }
         ],
@@ -93,11 +49,7 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "condition",
-              "condition": "frightened",
-              "value": 1
-            },
+            "effect": { "kind": "condition", "condition": "frightened", "value": 1 },
             "predicate": ["target:in-companion-reach"]
           }
         ],
@@ -114,12 +66,7 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 206,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67"
-      }
+      { "kind": "book", "book": "player-core", "page": 206, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67" }
     ],
     "description": [
       {
@@ -131,15 +78,7 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: low-light vision" }] },
       {
         "type": "paragraph",
         "content": [
@@ -149,31 +88,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Throw Rock"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Throw Rock" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 1,
-          "con": 2,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 1, "con": 2, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "stealth",
         "speed": 25,
@@ -181,11 +103,7 @@
           {
             "slug": "branch",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "bludgeoning" },
             "traits": []
           }
         ],
@@ -196,9 +114,7 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "first-square-difficult-terrain"
-            },
+            "effect": { "kind": "first-square-difficult-terrain" },
             "predicate": ["target:in-companion-reach"]
           }
         ],
@@ -215,31 +131,16 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 207,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68"
-      }
+      { "kind": "book", "book": "player-core", "page": 207, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a badger, wolverine, or other big mustelid."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a badger, wolverine, or other big mustelid." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -250,57 +151,29 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Badger Rage"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Badger Rage" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 2, "con": 2, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "survival",
         "speed": 25,
-        "movement": {
-          "burrow": 10,
-          "climb": 10
-        },
+        "movement": { "burrow": 10, "climb": 10 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           },
           {
             "slug": "claw",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "slashing" },
             "traits": ["agile"]
           }
         ],
@@ -311,9 +184,7 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "no-step"
-            },
+            "effect": { "kind": "no-step" },
             "predicate": ["target:threatened-by-companion"]
           }
         ],
@@ -330,22 +201,12 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 207,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69"
-      }
+      { "kind": "book", "book": "player-core", "page": 207, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a particularly large bat, such as a giant bat."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a particularly large bat, such as a giant bat." }]
       },
       {
         "type": "paragraph",
@@ -365,56 +226,29 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Wing Thrash"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Wing Thrash" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 3,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 3, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 15,
-        "movement": {
-          "fly": 30
-        },
+        "movement": { "fly": 30 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "piercing" },
             "traits": ["finesse"]
           },
           {
             "slug": "wing",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d4",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d4", "damageType": "slashing" },
             "traits": ["agile", "finesse"]
           }
         ],
@@ -428,10 +262,7 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "attack-penalty",
-              "penalty": -1
-            },
+            "effect": { "kind": "attack-penalty", "penalty": -1 },
             "predicate": ["target:in-companion-reach"]
           }
         ],
@@ -448,31 +279,16 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 207,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70"
-      }
+      { "kind": "book", "book": "player-core", "page": 207, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a black, grizzly, polar, or other type of bear."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a black, grizzly, polar, or other type of bear." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -483,31 +299,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Bear Hug"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Bear Hug" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 2, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "intimidation",
         "speed": 35,
@@ -515,21 +314,13 @@
           {
             "slug": "jaws",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           },
           {
             "slug": "claw",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "slashing" },
             "traits": ["agile"]
           }
         ],
@@ -560,9 +351,7 @@
             "damageType": "slashing",
             "predicate": [
               "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] }
             ]
           }
         ],
@@ -579,32 +368,14 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 208,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71"
-      }
+      { "kind": "book", "book": "player-core", "page": 208, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a bird of prey, such as an eagle, hawk, or owl."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a bird of prey, such as an eagle, hawk, or owl." }]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: low-light vision" }] },
       {
         "type": "paragraph",
         "content": [
@@ -614,56 +385,29 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Flyby Attack"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Flyby Attack" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 3,
-          "con": 1,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 3, "con": 1, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 4,
         "extraSkill": "stealth",
         "speed": 10,
-        "movement": {
-          "fly": 60
-        },
+        "movement": { "fly": 60 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "piercing" },
             "traits": ["finesse"]
           },
           {
             "slug": "talon",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d4",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d4", "damageType": "slashing" },
             "traits": ["agile", "finesse"]
           }
         ],
@@ -695,19 +439,14 @@
             "damageType": "bleed",
             "predicate": [
               "target:threatened-by-companion",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] }
             ],
             "category": "persistent"
           },
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "condition",
-              "condition": "dazzled"
-            },
+            "effect": { "kind": "condition", "condition": "dazzled" },
             "predicate": ["target:threatened-by-companion"]
           }
         ],
@@ -724,31 +463,13 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 208,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72"
-      }
+      { "kind": "book", "book": "player-core", "page": 208, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72" }
     ],
     "description": [
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Your companion is a boar or pig." }] },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a boar or pig."
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -759,31 +480,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Boar Charge"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Boar Charge" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 1,
-          "con": 2,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 1, "con": 2, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "survival",
         "speed": 35,
@@ -791,11 +495,7 @@
           {
             "slug": "tusk",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           }
         ],
@@ -827,9 +527,7 @@
             "damageType": "bleed",
             "predicate": [
               "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] }
             ],
             "category": "persistent"
           }
@@ -847,39 +545,21 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 208,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73"
-      }
+      { "kind": "book", "book": "player-core", "page": 208, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a big cat, such as a leopard or tiger."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a big cat, such as a leopard or tiger." }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
         "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Special: Your cat deals 1d4 extra precision damage against off-guard targets."
-          }
+          { "type": "text", "text": "Special: Your cat deals 1d4 extra precision damage against off-guard targets." }
         ]
       },
       {
@@ -891,31 +571,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Cat Pounce"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Cat Pounce" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 3,
-          "con": 1,
-          "int": -4,
-          "wis": 2,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 3, "con": 1, "int": -4, "wis": 2, "cha": 0 },
         "ancestryHp": 4,
         "extraSkill": "stealth",
         "speed": 35,
@@ -923,21 +586,13 @@
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "piercing" },
             "traits": ["finesse"]
           },
           {
             "slug": "claw",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d4",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d4", "damageType": "slashing" },
             "traits": ["agile", "finesse"]
           }
         ],
@@ -949,14 +604,9 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "condition",
-              "condition": "off-guard"
-            },
+            "effect": { "kind": "condition", "condition": "off-guard" },
             "predicate": ["target:in-companion-reach"],
-            "duration": {
-              "type": "next-turn-end"
-            }
+            "duration": { "type": "next-turn-end" }
           }
         ],
         "maneuverAction": "action:cat-pounce"
@@ -972,12 +622,7 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 208,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74"
-      }
+      { "kind": "book", "book": "player-core", "page": 208, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74" }
     ],
     "description": [
       {
@@ -989,23 +634,10 @@
           }
         ]
       },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: low-light vision" }] },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision"
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Special: The crocodile can hold its breath for about 2 hours."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Special: The crocodile can hold its breath for about 2 hours." }]
       },
       {
         "type": "paragraph",
@@ -1016,56 +648,29 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Death Roll"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Death Roll" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 2, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 20,
-        "movement": {
-          "swim": 25
-        },
+        "movement": { "swim": 25 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           },
           {
             "slug": "tail",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "bludgeoning" },
             "traits": ["finesse"]
           }
         ],
@@ -1077,9 +682,7 @@
           {
             "key": "Latch",
             "speedPenalty": 10,
-            "duration": {
-              "type": "next-turn-end"
-            },
+            "duration": { "type": "next-turn-end" },
             "predicate": ["target:in-companion-reach"]
           }
         ],
@@ -1096,12 +699,7 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 209,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75"
-      }
+      { "kind": "book", "book": "player-core", "page": 209, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75" }
     ],
     "description": [
       {
@@ -1115,12 +713,7 @@
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -1131,31 +724,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Darting Attack"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Darting Attack" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 3,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 3, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 50,
@@ -1163,33 +739,20 @@
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": ["finesse"]
           },
           {
             "slug": "talon",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "slashing" },
             "traits": ["agile", "finesse"]
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
         "support": "Your raptor constantly darts into flanking position. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks.",
         "maneuver": "Darting Attack",
-        "supportRules": [
-          {
-            "key": "FlankingOverride",
-            "feet": 10
-          }
-        ],
+        "supportRules": [{ "key": "FlankingOverride", "feet": 10 }],
         "maneuverAction": "action:darting-attack"
       }
     }
@@ -1203,41 +766,18 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 209,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
-      }
+      { "kind": "book", "book": "player-core", "page": 209, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a horse, pony, or similar equine."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a horse, pony, or similar equine." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Special: mount"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Special: mount" }] },
       {
         "type": "paragraph",
         "content": [
@@ -1247,31 +787,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Gallop"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Gallop" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76" },
     "data": {
       "block": {
         "size": "medium",
-        "attributes": {
-          "str": 3,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 2, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "survival",
         "speed": 40,
@@ -1279,11 +802,7 @@
           {
             "slug": "hoof",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "bludgeoning" },
             "traits": ["agile"]
           }
         ],
@@ -1322,41 +841,18 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 209,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
-      }
+      { "kind": "book", "book": "player-core", "page": 209, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a horse, pony, or similar equine."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a horse, pony, or similar equine." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Special: mount"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Special: mount" }] },
       {
         "type": "paragraph",
         "content": [
@@ -1366,31 +862,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Gallop"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Gallop" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76" },
     "data": {
       "block": {
         "size": "large",
-        "attributes": {
-          "str": 3,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 2, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 8,
         "extraSkill": "survival",
         "speed": 40,
@@ -1398,11 +877,7 @@
           {
             "slug": "hoof",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "bludgeoning" },
             "traits": ["agile"]
           }
         ],
@@ -1441,12 +916,7 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 209,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77"
-      }
+      { "kind": "book", "book": "player-core", "page": 209, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77" }
     ],
     "description": [
       {
@@ -1458,24 +928,8 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: darkvision"
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Special: mount"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: darkvision" }] },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Special: mount" }] },
       {
         "type": "paragraph",
         "content": [
@@ -1485,31 +939,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Fire Breath"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Fire Breath" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77" },
     "data": {
       "block": {
         "size": "large",
-        "attributes": {
-          "str": 2,
-          "dex": 1,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 2
-        },
+        "attributes": { "str": 2, "dex": 1, "con": 2, "int": -4, "wis": 1, "cha": 2 },
         "ancestryHp": 8,
         "extraSkill": "intimidation",
         "speed": 45,
@@ -1517,21 +954,13 @@
           {
             "slug": "jaws",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           },
           {
             "slug": "tail",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "bludgeoning"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "bludgeoning" },
             "traits": []
           }
         ],
@@ -1564,9 +993,7 @@
             "damageType": "fire",
             "predicate": [
               "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              },
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] },
               "self:companion:mounted"
             ]
           }
@@ -1584,32 +1011,14 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 210,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78"
-      }
+      { "kind": "book", "book": "player-core", "page": 210, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is one of the various species of giant scorpion."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is one of the various species of giant scorpion." }]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: darkvision"
-          }
-        ]
-      },
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Senses: darkvision" }] },
       {
         "type": "paragraph",
         "content": [
@@ -1628,31 +1037,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Grab and Sting"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Grab and Sting" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 3,
-          "con": 1,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 3, "con": 1, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 30,
@@ -1660,21 +1052,13 @@
           {
             "slug": "stinger",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "piercing" },
             "traits": []
           },
           {
             "slug": "pincer",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d6",
-              "damageType": "slashing"
-            },
+            "damage": { "dice": 1, "die": "d6", "damageType": "slashing" },
             "traits": ["agile"]
           }
         ],
@@ -1709,9 +1093,7 @@
             "damageType": "poison",
             "predicate": [
               "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] }
             ],
             "category": "persistent"
           }
@@ -1729,12 +1111,7 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 210,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79"
-      }
+      { "kind": "book", "book": "player-core", "page": 210, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79" }
     ],
     "description": [
       {
@@ -1748,12 +1125,7 @@
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: blood scent, scent (imprecise, 60 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: blood scent, scent (imprecise, 60 feet)" }]
       },
       {
         "type": "paragraph",
@@ -1773,46 +1145,23 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Shred"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Shred" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 2,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 2, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 0,
-        "movement": {
-          "swim": 40
-        },
+        "movement": { "swim": 40 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "str",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": []
           }
         ],
@@ -1836,9 +1185,7 @@
                   "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
                 }
               },
-              {
-                "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-              }
+              { "or": ["item:damage:type:slashing", "item:damage:type:piercing"] }
             ]
           },
           {
@@ -1849,12 +1196,8 @@
             "damageType": "slashing",
             "predicate": [
               "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              },
-              {
-                "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-              }
+              { "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"] },
+              { "or": ["item:damage:type:slashing", "item:damage:type:piercing"] }
             ]
           }
         ],
@@ -1871,31 +1214,16 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 210,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80"
-      }
+      { "kind": "book", "book": "player-core", "page": 210, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a constrictor snake, such as a boa or python."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a constrictor snake, such as a boa or python." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -1906,47 +1234,23 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Constrict"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Constrict" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 3,
-          "dex": 3,
-          "con": 1,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 3, "dex": 3, "con": 1, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "stealth",
         "speed": 20,
-        "movement": {
-          "climb": 20,
-          "swim": 20
-        },
+        "movement": { "climb": 20, "swim": 20 },
         "attacks": [
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": ["finesse"]
           }
         ],
@@ -1954,11 +1258,7 @@
         "support": "Your snake holds your enemies with its coils, interfering with reactions. Until the start of your next turn, any creature your snake threatens can't use reactions triggered by your actions unless its level is higher than yours.",
         "maneuver": "Constrict",
         "supportRules": [
-          {
-            "key": "ReactionBlock",
-            "unlessLevelHigher": true,
-            "predicate": ["target:threatened-by-companion"]
-          }
+          { "key": "ReactionBlock", "unlessLevelHigher": true, "predicate": ["target:threatened-by-companion"] }
         ],
         "maneuverAction": "action:constrict"
       }
@@ -1973,31 +1273,16 @@
     "rarity": "common",
     "traits": ["animal", "minion"],
     "sources": [
-      {
-        "kind": "book",
-        "book": "player-core",
-        "page": 210,
-        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83"
-      }
+      { "kind": "book", "book": "player-core", "page": 210, "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83" }
     ],
     "description": [
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Your companion is a wolf, dog, or other canine."
-          }
-        ]
+        "content": [{ "type": "text", "text": "Your companion is a wolf, dog, or other canine." }]
       },
       {
         "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Senses: low-light vision, scent (imprecise, 30 feet)"
-          }
-        ]
+        "content": [{ "type": "text", "text": "Senses: low-light vision, scent (imprecise, 30 feet)" }]
       },
       {
         "type": "paragraph",
@@ -2008,31 +1293,14 @@
           }
         ]
       },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "Advanced Maneuver: Takedown"
-          }
-        ]
-      }
+      { "type": "paragraph", "content": [{ "type": "text", "text": "Advanced Maneuver: Takedown" }] }
     ],
     "rules": [],
-    "externalIds": {
-      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83"
-    },
+    "externalIds": { "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83" },
     "data": {
       "block": {
         "size": "small",
-        "attributes": {
-          "str": 2,
-          "dex": 3,
-          "con": 2,
-          "int": -4,
-          "wis": 1,
-          "cha": 0
-        },
+        "attributes": { "str": 2, "dex": 3, "con": 2, "int": -4, "wis": 1, "cha": 0 },
         "ancestryHp": 6,
         "extraSkill": "survival",
         "speed": 40,
@@ -2040,11 +1308,7 @@
           {
             "slug": "jaws",
             "attribute": "dex",
-            "damage": {
-              "dice": 1,
-              "die": "d8",
-              "damageType": "piercing"
-            },
+            "damage": { "dice": 1, "die": "d8", "damageType": "piercing" },
             "traits": ["finesse"]
           }
         ],
@@ -2055,31 +1319,17 @@
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "speed-penalty",
-              "feet": 5
-            },
-            "predicate": ["target:in-companion-reach"],
-            "duration": {
-              "type": "time",
-              "count": 1,
-              "unit": "minute"
-            }
+            "effect": { "kind": "speed-penalty", "feet": 5 },
+            "predicate": ["target:threatened-by-companion"],
+            "duration": { "type": "time", "count": 1, "unit": "minute" }
           },
           {
             "key": "HitEffect",
             "selectors": ["strike-damage"],
-            "effect": {
-              "kind": "speed-penalty",
-              "feet": 10
-            },
-            "predicate": ["target:in-companion-reach"],
+            "effect": { "kind": "speed-penalty", "feet": 10 },
+            "predicate": ["target:threatened-by-companion"],
             "trigger": "critical",
-            "duration": {
-              "type": "time",
-              "count": 1,
-              "unit": "minute"
-            }
+            "duration": { "type": "time", "count": 1, "unit": "minute" }
           }
         ],
         "maneuverAction": "action:takedown"

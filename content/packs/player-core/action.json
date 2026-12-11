@@ -17275,7 +17275,7 @@
         "kind": "book",
         "book": "player-core",
         "page": 206,
-        "aon": "https://2e.aonprd.com/Rules.aspx?ID=149"
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=2113"
       }
     ],
     "description": [
@@ -17306,14 +17306,14 @@
           },
           {
             "type": "text",
-            "text": " You gain the Support Benefit of your companion's type until the start of your next turn. A companion that uses Support can use only basic move actions on that turn, and it cannot Support if it already used another action this turn."
+            "text": " Your animal companion supports you. You gain the Support Benefit of its type, which lasts until the start of your next turn. If the companion uses Support, the only other actions it can use this turn are basic move actions to get into position for the benefit. If it already used another action this turn, it cannot Support you. A companion carrying a rider can use only its land Speed and cannot both move and Support on the same turn, unless it has the mount special ability."
           }
         ]
       }
     ],
     "rules": [],
     "externalIds": {
-      "aon": "https://2e.aonprd.com/Rules.aspx?ID=149"
+      "aon": "https://2e.aonprd.com/Rules.aspx?ID=2113"
     },
     "data": {
       "cost": "one",
