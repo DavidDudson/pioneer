@@ -25,18 +25,26 @@ function translated(raw: Fields): RuleTranslation {
   });
 }
 
+/** The rules of a translation that left nothing behind, widened so toEqual takes partial expected literals. */
+function rulesOf(raw: Fields): ReadonlyArray<unknown> {
+  const { rules, untranslated } = translated(raw);
+
+  expect(untranslated).toEqual([]);
+
+  // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+  return rules;
+}
+
 describe('MartialProficiency from Foundry', () => {
   test('a label with no slug names the proficiency, as Foundry derives it', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       definition: ['item:category:martial', { or: ['item:group:polearm', 'item:group:spear'] }],
       key: 'MartialProficiency',
       label: 'PF2E.SpecificRule.MartialProficiency.MartialPolearmsAndSpears',
       sameAs: 'simple',
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only, so toEqual takes the partial expected literal.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: RuleElementKey.MartialProficiency,
         definition: ['item:category:martial', { or: ['item:group:polearm', 'item:group:spear'] }],
@@ -48,20 +56,18 @@ describe('MartialProficiency from Foundry', () => {
   });
 
   test('a base weapon label names a base weapon proficiency', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       definition: ['item:base:crescent-cross'],
       key: 'MartialProficiency',
       label: 'PF2E.Weapon.Base.crescent-cross',
       sameAs: 'simple',
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only, so toEqual takes the partial expected literal.
-    expect(rules as ReadonlyArray<unknown>).toEqual([expect.objectContaining({ slug: 'crescent-cross' })]);
+    expect(rules).toEqual([expect.objectContaining({ slug: 'crescent-cross' })]);
   });
 
   test('a rank number is the rank by name, and a slug the rule gave is kept', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       definition: ['item:category:simple', { or: ['item:group:firearm', 'item:group:crossbow'] }],
       key: 'MartialProficiency',
       label: 'PF2E.SpecificRule.MartialProficiency.SimpleFirearmsCrossbows',
@@ -69,11 +75,7 @@ describe('MartialProficiency from Foundry', () => {
       value: 2,
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only, so toEqual takes the partial expected literal.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
-      expect.objectContaining({ slug: 'simple-firearms-crossbows', value: 'expert' }),
-    ]);
+    expect(rules).toEqual([expect.objectContaining({ slug: 'simple-firearms-crossbows', value: 'expert' })]);
   });
 
   test('a definition that reads a pick stays in the backlog', () => {
@@ -104,8 +106,7 @@ describe('MartialProficiency from Foundry', () => {
       value,
     });
 
-    // SAFETY: widening only, so toEqual takes the partial expected literal.
-    expect((rules as ReadonlyArray<unknown>)[0]).toEqual(expect.objectContaining({ value: expected }));
+    expect(rules[0]).toEqual(expect.objectContaining({ value: expected }));
   });
 
   test.each([0, 5, 1.5])('a value of %p names no rank, so the rule stays in the backlog', (value) => {

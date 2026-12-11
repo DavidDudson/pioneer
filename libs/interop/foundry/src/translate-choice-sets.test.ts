@@ -17,6 +17,33 @@ function translated(raw: Fields, item = 'Align the Stars'): RuleTranslation {
   });
 }
 
+/** The rules of a translation that left nothing behind. */
+function rulesOf(raw: Fields): ReadonlyArray<unknown> {
+  const { rules, untranslated } = translated(raw);
+
+  expect(untranslated).toEqual([]);
+
+  // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+  return rules;
+}
+
+/** The choices of the one rule a translation made, with nothing left behind. */
+function choicesOf(raw: Fields): unknown {
+  // SAFETY: the input is the rule under test, so the one rule is its translation.
+  // The cast names only the field the test reads from that element.
+  return (rulesOf(raw)[0] as { choices: unknown }).choices;
+}
+
+/** A ChoiceSet of the given fields, with a flag and a roll option of its own. */
+function choiceSet(fields: Fields): Fields {
+  return { flag: 'pick', key: RuleElementKey.ChoiceSet, rollOption: 'pick', ...fields };
+}
+
+/** A ChoiceSet that queries feats, with the given filter. */
+function featQuery(flag: string, filter: ReadonlyArray<unknown>): Fields {
+  return choiceSet({ choices: { filter, itemType: 'feat' }, flag, rollOption: flag });
+}
+
 const YES_NO = [
   { label: 'PF2E.Yes', value: 'yes' },
   { label: 'PF2E.No', value: 'no' },
@@ -24,19 +51,17 @@ const YES_NO = [
 
 describe('ChoiceSet from Foundry', () => {
   test('a camel-case flag is a slug, adjustName is dropped and the roll option stays', () => {
-    const { rules, untranslated } = translated({
-      adjustName: false,
-      choices: YES_NO,
-      flag: 'inizkarAlly',
-      key: RuleElementKey.ChoiceSet,
-      prompt: 'PF2E.Prompt',
-      rollOption: 'inizkar-ally',
-    });
+    const rules = rulesOf(
+      choiceSet({
+        adjustName: false,
+        choices: YES_NO,
+        flag: 'inizkarAlly',
+        prompt: 'PF2E.Prompt',
+        rollOption: 'inizkar-ally',
+      }),
+    );
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: RuleElementKey.ChoiceSet,
         choices: [
@@ -54,154 +79,97 @@ describe('ChoiceSet from Foundry', () => {
     const { rules } = translated({ choices: YES_NO, key: RuleElementKey.ChoiceSet, rollOption: 'inizkar-ally' });
 
     // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
     expect((rules[0] as { flag: string }).flag).toBe('align-the-stars');
   });
 
   test('a number is a text value, an icon is dropped, and a choice predicate reads bare roll options', () => {
-    const { rules, untranslated } = translated({
-      choices: [
-        { img: 'systems/pf2e/icons/one.webp', label: 'PF2E.Yes', value: 1, predicate: ['sheriffs-blessing'] },
-        { label: 'PF2E.No', value: 2 },
-      ],
-      flag: 'rank',
-      rollOption: 'rank',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const choices = choicesOf(
+      choiceSet({
+        choices: [
+          { img: 'systems/pf2e/icons/one.webp', label: 'PF2E.Yes', value: 1, predicate: ['sheriffs-blessing'] },
+          { label: 'PF2E.No', value: 2 },
+        ],
+      }),
+    );
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { choices: unknown }).choices).toEqual([
+    expect(choices).toEqual([
       { label: 'Yes', value: '1', predicate: ['option:sheriffs-blessing'] },
       { label: 'No', value: '2' },
     ]);
   });
 
   test('a choice gated on the level of its item reads item:level', () => {
-    const { rules, untranslated } = translated({
-      choices: [
-        { label: 'PF2E.Yes', value: 'claw' },
-        { label: 'PF2E.No', predicate: [{ gte: ['{item|level}', 4] }], value: 'wings' },
-      ],
-      flag: 'animalFeature',
-      key: RuleElementKey.ChoiceSet,
-      rollOption: 'animal-feature',
-    });
+    const choices = choicesOf(
+      choiceSet({
+        choices: [
+          { label: 'PF2E.Yes', value: 'claw' },
+          { label: 'PF2E.No', predicate: [{ gte: ['{item|level}', 4] }], value: 'wings' },
+        ],
+      }),
+    );
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { choices: unknown }).choices).toEqual([
+    expect(choices).toEqual([
       { label: 'Yes', value: 'claw' },
       { label: 'No', predicate: [{ gte: ['item:level', 4] }], value: 'wings' },
     ]);
   });
 
   test('allowNoSelection is optional, and a predicate on the parent level carries over', () => {
-    const { rules, untranslated } = translated({
-      allowNoSelection: true,
-      choices: YES_NO,
-      flag: 'spellEffectUntamedShiftTwo',
-      key: RuleElementKey.ChoiceSet,
-      predicate: [{ gte: ['parent:level', 6] }],
-      rollOption: 'untamed-shift',
-    });
+    const [rule] = rulesOf(
+      choiceSet({
+        allowNoSelection: true,
+        choices: YES_NO,
+        predicate: [{ gte: ['parent:level', 6] }],
+        rollOption: 'untamed-shift',
+      }),
+    );
 
-    expect(untranslated).toEqual([]);
-    expect(rules[0]).toMatchObject({ optional: true, predicate: [{ gte: ['parent:level', 6] }] });
-    expect(rules[0]).not.toHaveProperty('allowNoSelection');
+    expect(rule).toMatchObject({ optional: true, predicate: [{ gte: ['parent:level', 6] }] });
+    expect(rule).not.toHaveProperty('allowNoSelection');
   });
 
   test('allowNoSelection false is the default and is dropped', () => {
-    const { rules } = translated({
-      allowNoSelection: false,
-      choices: YES_NO,
-      flag: 'rank',
-      key: RuleElementKey.ChoiceSet,
-      rollOption: 'rank',
-    });
+    const [rule] = rulesOf(choiceSet({ allowNoSelection: false, choices: YES_NO }));
 
-    expect(rules[0]).not.toHaveProperty('optional');
+    expect(rule).not.toHaveProperty('optional');
   });
 
   test('a roll option may be a namespace of its own', () => {
-    const { rules, untranslated } = translated({
-      choices: YES_NO,
-      flag: 'initial',
-      key: RuleElementKey.ChoiceSet,
-      rollOption: 'kinetic-gate:initial',
-    });
+    const [rule] = rulesOf(choiceSet({ choices: YES_NO, rollOption: 'kinetic-gate:initial' }));
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { rollOption: string }).rollOption).toBe('kinetic-gate:initial');
+    expect(rule).toMatchObject({ rollOption: 'kinetic-gate:initial' });
   });
 
   test('a query by item type is a query of that kind, its filter reading bare roll options', () => {
-    const { rules, untranslated } = translated({
-      choices: { filter: ['item:category:skill', 'item:level:1', 'blessed'], itemType: 'feat' },
-      flag: 'bonusFeat',
-      rollOption: 'bonus-feat',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const choices = choicesOf(featQuery('bonus-feat', ['item:category:skill', 'item:level:1', 'blessed']));
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { choices: unknown }).choices).toEqual({
+    expect(choices).toEqual({
       kind: ContentKind.Feat,
       filter: ['item:category:skill', 'item:level:1', 'option:blessed'],
     });
   });
 
   test('a query on class feature tags alone, filed as feats by Foundry, is a query of class features', () => {
-    const { rules, untranslated } = translated({
-      choices: { filter: ['item:tag:summoner-eidolon'], itemType: 'feat' },
-      flag: 'eidolon',
-      rollOption: 'eidolon',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const choices = choicesOf(featQuery('eidolon', ['item:tag:summoner-eidolon']));
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { choices: unknown }).choices).toEqual({
-      kind: ContentKind.ClassFeature,
-      filter: ['item:tag:summoner-eidolon'],
-    });
+    expect(choices).toEqual({ kind: ContentKind.ClassFeature, filter: ['item:tag:summoner-eidolon'] });
   });
 
   test("a query's read of its granter's level is a read of the character's level", () => {
-    const { rules, untranslated } = translated({
-      choices: { filter: [{ lte: ['item:level', 'parent:granter:level'] }, 'item:trait:impulse'], itemType: 'feat' },
-      flag: 'impulseOne',
-      rollOption: 'impulse-one',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const choices = choicesOf(
+      featQuery('impulse-one', [{ lte: ['item:level', 'parent:granter:level'] }, 'item:trait:impulse']),
+    );
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    expect((rules[0] as { choices: unknown }).choices).toEqual({
+    expect(choices).toEqual({
       kind: ContentKind.Feat,
       filter: [{ lte: ['item:level', 'self:level'] }, 'item:trait:impulse'],
     });
   });
 
   test('the skills config offers each skill', () => {
-    const { rules, untranslated } = translated({
-      choices: { config: 'skills' },
-      flag: 'skill',
-      rollOption: 'skill-pick',
-      key: RuleElementKey.ChoiceSet,
-    });
+    // SAFETY: the choices of a config are a list of labelled values.
+    const choices = choicesOf(choiceSet({ choices: { config: 'skills' } })) as Array<{ value: string; label: string }>;
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: the input is the rule under test, so rules[0] is its translation.
-    // The cast names only the fields the test reads from that element.
-    const { choices } = rules[0] as { choices: Array<{ value: string; label: string }> };
     expect(choices).toHaveLength(16);
     expect(choices[0]).toEqual({ value: 'acrobatics', label: 'Acrobatics' });
   });
