@@ -38,6 +38,7 @@ import type { AncestryId, ContentRegistry, ContentSource } from '@pioneer/rules/
 import { message, newId, NotFoundError, ValidationError, VersionConflictError } from '@pioneer/shared/kernel';
 import type { Clock, FacetPage, UserId, Version } from '@pioneer/shared/kernel';
 
+import { addsFromContent, assertGrantAllowed } from './build-grant-guard';
 import { editableCharacter, readableCharacter } from './character-access';
 import type { EditableCharacter } from './character-access';
 import type { CharacterCampaignRoles } from './character-campaign-roles';
@@ -56,7 +57,6 @@ import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
 import { assertSlotEditAllowed, isSlotEdit, needsSlotContent } from './slot-edit-guard';
-import { assertSpellNeedsAccess } from './spell-access-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */
 export interface PatchedCharacter {
@@ -301,8 +301,8 @@ export class CharacterService {
       assertSlotEditAllowed(current, slots, patch);
     }
 
-    if (patch.field === CharacterPatchField.GrantSpellAccess) {
-      assertSpellNeedsAccess(await this.#contentOf(current).registry(), current, patch.spell);
+    if (addsFromContent(patch)) {
+      assertGrantAllowed(await this.#contentOf(current).registry(), current, patch);
     }
 
     assertOverrideAllowed(current, patch, actorRole);

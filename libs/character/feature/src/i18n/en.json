@@ -119,6 +119,15 @@
     "sidePanel": {
       "title": "Content"
     },
+    "boonsHeading": "Permanent boons",
+    "boons": {
+      "explain": "A permanent boon is an effect whose rules stay in play for good, such as Harvestman’s Blessing. Add one the content defines, and its modifiers show in every breakdown.",
+      "empty": "No permanent boons",
+      "pick": "Pick a boon",
+      "add": "Add boon",
+      "remove": "Remove",
+      "removeNamed": "Remove {name}"
+    },
     "customEffectsHeading": "Custom effects",
     "customEffects": {
       "empty": "No custom effects",
@@ -1075,6 +1084,8 @@
     "unknownSpell": "That spell is not available to prepare. Choose another.",
     "spellAccessCommon": "That spell is common, so every caster of its tradition has access to it already.",
     "spellAccessFull": "This character has access to {maximum} uncommon, rare and unique spells already, the most a build lists. Remove one first.",
+    "boonUnknown": "That effect is not a boon this build can carry. Choose another.",
+    "boonFull": "This character carries {maximum} permanent boons already, the most a build lists. Remove one first.",
     "overrideReasonRequired": "Say why this statistic differs from what the rules give. An override needs a reason.",
     "overrideUnknown": "That override is no longer on the character. Reload the sheet and try again.",
     "overrideFull": "This character has as many overrides as it can hold. Remove one first.",

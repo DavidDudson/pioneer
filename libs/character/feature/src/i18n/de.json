@@ -119,6 +119,15 @@
     "sidePanel": {
       "title": "Inhalt"
     },
+    "boonsHeading": "Dauerhafte Gaben",
+    "boons": {
+      "explain": "Eine dauerhafte Gabe ist ein Effekt, dessen Regeln für immer gelten, etwa Harvestmans Segen. Fügen Sie eine hinzu, die der Inhalt kennt, und ihre Modifikatoren erscheinen in jeder Aufschlüsselung.",
+      "empty": "Keine dauerhaften Gaben",
+      "pick": "Gabe wählen",
+      "add": "Gabe hinzufügen",
+      "remove": "Entfernen",
+      "removeNamed": "{name} entfernen"
+    },
     "customEffectsHeading": "Eigene Effekte",
     "customEffects": {
       "empty": "Keine eigenen Effekte",
@@ -1083,6 +1092,8 @@
     "unknownSpell": "Dieser Zauber steht zum Vorbereiten nicht zur Verfügung. Wählen Sie einen anderen.",
     "spellAccessCommon": "Dieser Zauber ist gewöhnlich, daher hat jeder Zauberwirker seiner Tradition bereits Zugang dazu.",
     "spellAccessFull": "Dieser Charakter hat bereits Zugang zu {maximum} ungewöhnlichen, seltenen und einzigartigen Zaubern, so vielen, wie ein Aufbau auflistet. Entfernen Sie zuerst einen.",
+    "boonUnknown": "Dieser Effekt ist keine Gabe, die dieser Aufbau tragen kann. Wählen Sie einen anderen.",
+    "boonFull": "Diese Figur trägt bereits {maximum} dauerhafte Gaben, so viele wie ein Aufbau höchstens führt. Entfernen Sie zuerst eine.",
     "overrideReasonRequired": "Geben Sie an, warum sich dieser Wert von dem unterscheidet, was die Regeln ergeben. Eine Überschreibung braucht eine Begründung.",
     "overrideUnknown": "Diese Überschreibung ist nicht mehr beim Charakter. Laden Sie den Bogen neu und versuchen Sie es erneut.",
     "overrideFull": "Dieser Charakter hat so viele Überschreibungen, wie er fassen kann. Entfernen Sie zuerst eine.",

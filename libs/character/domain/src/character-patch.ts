@@ -3,6 +3,7 @@ import { Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import type { BoonPatch, SpellAccessPatch } from './build-grant-patch';
 import { CharacterLevel, CharacterName } from './character-fields';
 import { CharacterPortrait } from './character-portrait';
 import { CoinGrantFields } from './coin-grant';
@@ -88,6 +89,10 @@ export const CharacterPatchField = {
   DismissUnplacedSpell: 'dismissUnplacedSpell',
   /** A custom language an import kept by name, taken off the build. */
   RemoveCustomLanguage: 'removeCustomLanguage',
+  /** A permanent boon (an effect) put on the build, its rules in play for good (#511). */
+  AddBoon: 'addBoon',
+  /** A permanent boon taken off the build. */
+  RemoveBoon: 'removeBoon',
   ...DowntimePatchField,
   /** A modifier or pinned value put on a statistic by hand, with the reason for it (#1127). */
   AddOverride: 'addOverride',
@@ -177,6 +182,8 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.DismissUnplacedLanguage), language: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.DismissUnplacedSpell), spell: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.RemoveCustomLanguage), language: LanguageName }),
+  z.object({ field: z.literal(CharacterPatchField.AddBoon), boon: ContentId }),
+  z.object({ field: z.literal(CharacterPatchField.RemoveBoon), boon: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.AddOverride), override: OverrideInput }),
   z.object({ field: z.literal(CharacterPatchField.EditOverride), id: OverrideId, override: OverrideInput }),
   z.object({ field: z.literal(CharacterPatchField.RemoveOverride), id: OverrideId, reason: OverrideReason }),
@@ -199,15 +206,9 @@ export const PatchCharacterBody = z.object({
 
 export type PatchCharacterBody = z.infer<typeof PatchCharacterBody>;
 
-/** The edits that grant or revoke access to a spell. */
-export type SpellAccessPatch = Extract<
-  CharacterPatch,
-  { readonly field: typeof CharacterPatchField.GrantSpellAccess | typeof CharacterPatchField.RevokeSpellAccess }
->;
-
-/** The edits that change the document apart from its slots and inventory: spell access, unplaced picks, overrides, custom effects, prose. */
+/** The edits that change the document apart from its slots and inventory: spell access, unplaced picks, boons, overrides, custom effects, prose. */
 export type DocumentPatch =
-  SpellAccessPatch | UnplacedPickPatch | OverridePatch | CustomEffectPatch | ProsePatch | DowntimePatch;
+  SpellAccessPatch | UnplacedPickPatch | BoonPatch | OverridePatch | CustomEffectPatch | ProsePatch | DowntimePatch;
 
 const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.GrantSpellAccess,
@@ -217,6 +218,8 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.DismissUnplacedLanguage,
   CharacterPatchField.DismissUnplacedSpell,
   CharacterPatchField.RemoveCustomLanguage,
+  CharacterPatchField.AddBoon,
+  CharacterPatchField.RemoveBoon,
   CharacterPatchField.AddOverride,
   CharacterPatchField.EditOverride,
   CharacterPatchField.RemoveOverride,

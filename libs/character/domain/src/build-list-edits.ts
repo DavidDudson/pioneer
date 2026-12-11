@@ -1,11 +1,11 @@
+import type { BoonPatch, SpellAccessPatch } from './build-grant-patch';
 import type { CharacterDocument } from './character-document';
 import { CharacterPatchField } from './character-patch';
-import type { SpellAccessPatch } from './character-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 import { dismissedPick } from './unplaced-picks';
 
-/** The edits that add to or take from a list the build keeps: spell access, or the picks an import found no slot for. */
-export type BuildListPatch = SpellAccessPatch | UnplacedPickPatch;
+/** The edits that add to or take from a list the build keeps: spell access, permanent boons, or the picks an import found no slot for. */
+export type BuildListPatch = SpellAccessPatch | BoonPatch | UnplacedPickPatch;
 
 /**
  * The document with the build's list changed by `patch`. Spell access gains `patch.spell` at the end unless listed, or
@@ -28,6 +28,16 @@ export function withBuildListEdit(document: CharacterDocument, patch: BuildListP
         ...document,
         build: { ...build, spellAccess: build.spellAccess.filter((spell) => spell !== patch.spell) },
       };
+    }
+
+    case CharacterPatchField.AddBoon: {
+      const boons = build.boons.includes(patch.boon) ? build.boons : [...build.boons, patch.boon];
+
+      return { ...document, build: { ...build, boons } };
+    }
+
+    case CharacterPatchField.RemoveBoon: {
+      return { ...document, build: { ...build, boons: build.boons.filter((boon) => boon !== patch.boon) } };
     }
 
     case CharacterPatchField.DismissUnplacedFeat:

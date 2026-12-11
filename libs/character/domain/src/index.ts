@@ -220,6 +220,10 @@ export {
 
 export { PreparedPickProblem } from './prepared-pick-problem';
 
+export { BoonProblem, boonProblem } from './boons';
+
+export type { BoonPatch } from './build-grant-patch';
+
 export { SpellAccessProblem, spellAccessProblem } from './spell-access';
 
 export { unplacedFeatBreaks } from './unplaced-feats';
@@ -481,6 +485,7 @@ export {
   decodeCharacterDocument,
   CLASS_FEATURES_MAX,
   RITUALS_MAX,
+  BOONS_MAX,
   SPELL_ACCESS_MAX,
   UNPLACED_FEATS_MAX,
   UNPLACED_LANGUAGES_MAX,

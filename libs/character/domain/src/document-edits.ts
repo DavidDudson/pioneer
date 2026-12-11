@@ -49,6 +49,8 @@ export function withDocumentEdit(
   switch (patch.field) {
     case CharacterPatchField.GrantSpellAccess:
     case CharacterPatchField.RevokeSpellAccess:
+    case CharacterPatchField.AddBoon:
+    case CharacterPatchField.RemoveBoon:
     case CharacterPatchField.DismissUnplacedFeat:
     case CharacterPatchField.DismissUnplacedHeritage:
     case CharacterPatchField.DismissUnplacedLanguage:
