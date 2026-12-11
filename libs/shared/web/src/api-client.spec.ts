@@ -2,14 +2,12 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Endpoint, HttpMethod, NoBody, NoQuery } from '@pioneer/shared/kernel';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { ApiClient } from './api-client';
 import { ApiError } from './api-error';
 import { UNAUTHORIZED_HANDLER } from './unauthorized-handler';
-import type { UnauthorizedHandler } from './unauthorized-handler';
 
 const getThing = new Endpoint({
   method: HttpMethod.Get,
@@ -55,15 +53,20 @@ describe('ApiClient on a 401', () => {
 
   let client: ApiClient;
   let http: HttpTestingController;
-  let handler: Mock<UnauthorizedHandler>;
+  let handled: number;
 
   beforeEach(() => {
-    handler = vi.fn<UnauthorizedHandler>(async () => {});
+    handled = 0;
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: UNAUTHORIZED_HANDLER, useValue: handler },
+        {
+          provide: UNAUTHORIZED_HANDLER,
+          useValue: async (): Promise<void> => {
+            handled += 1;
+          },
+        },
       ],
     });
     client = TestBed.inject(ApiClient);
@@ -74,14 +77,14 @@ describe('ApiClient on a 401', () => {
     const pending = client.call(getThing, { params: { id: 'x' }, body: undefined });
     http.expectOne('/api/things/x').flush(unauthorized, { status: 401, statusText: 'Unauthorized' });
     await expect(pending).rejects.toHaveProperty('isUnauthorized', true);
-    expect(handler).toHaveBeenCalledTimes(1);
+    expect(handled).toBe(1);
   });
 
   it('leaves the handler out when signed out is an answer', async () => {
     const pending = client.call(getThing, { params: { id: 'x' }, body: undefined, signedOutIsAnswer: true });
     http.expectOne('/api/things/x').flush(unauthorized, { status: 401, statusText: 'Unauthorized' });
     await expect(pending).rejects.toHaveProperty('isUnauthorized', true);
-    expect(handler).not.toHaveBeenCalled();
+    expect(handled).toBe(0);
   });
 
   it('leaves the handler out for other failures', async () => {
@@ -90,7 +93,7 @@ describe('ApiClient on a 401', () => {
       .expectOne('/api/things/x')
       .flush({ type: 'version-conflict', title: 'Changed', status: 409 }, { status: 409, statusText: 'Conflict' });
     await expect(pending).rejects.toBeInstanceOf(ApiError);
-    expect(handler).not.toHaveBeenCalled();
+    expect(handled).toBe(0);
   });
 });
 
