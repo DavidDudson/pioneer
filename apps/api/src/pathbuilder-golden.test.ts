@@ -72,7 +72,7 @@ const summary = (differences: ReadonlyArray<Discrepancy>): Array<string> =>
  */
 describe('Pathbuilder exports over the official packs', () => {
   test(
-    'Briar Rose differs in focus points and the skill ranks her build does not reach',
+    'Briar Rose differs in the skill ranks her build does not reach',
     async () => {
       const { report } = await imported(briarRoseExport);
       expect(report.discrepancies.compared).toBe(COMPARED_BRIAR);
@@ -81,7 +81,6 @@ describe('Pathbuilder exports over the official packs', () => {
        * Dream Magic DC: accepted, not a bug. Pioneer has one spellcasting rank for every tradition (ADR-0040, as Foundry's pf2e keeps it), so the DC reads that one rank (30); Pathbuilder computes it differently (28).
        */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'focus-points: Pathbuilder 3, Pioneer 1',
         'skill:acrobatics: Pathbuilder 16, Pioneer 18',
         'skill:arcana: Pathbuilder 18, Pioneer 20',
         'skill:athletics: Pathbuilder 0, Pioneer 2',
@@ -261,8 +260,8 @@ describe('Pathbuilder spells over the official packs', () => {
       const { character, report } = await imported(briarRoseExport);
       expect(spellPickCount(character.document.build.choices)).toBe(35);
       expect(gapSummary(report.spellGaps)).toStrictEqual([
-        // The focus spells and the other two focus points come from the apparitions the Animist attunes (#2521).
-        'divine wis focus no-entry: 3',
+        // Pathbuilder lists the vessel spell of every attuned apparition; only the primary's is a focus spell of the Animist (ADR-0092).
+        'divine wis focus not-granted: 2',
         'occult wis focus no-entry: 3',
       ]);
     },

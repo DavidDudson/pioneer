@@ -1,6 +1,7 @@
 import { RuleElementKey } from '@pioneer/rules/sdk';
 import type {
   ContentId,
+  FocusPoolElement,
   FocusSpellsElement,
   GrantedSpell,
   InnateSpellsElement,
@@ -25,6 +26,8 @@ export interface Gathered {
   readonly signatures: Set<Slug>;
   /** The spells the `FocusSpells` elements give, by the entry they name. */
   readonly focusSpells: Map<Slug, Array<ContentId>>;
+  /** The Focus Points the `FocusPool` elements add, by the entry they name. */
+  readonly focusPool: Map<Slug, number>;
   /** The spells the `InnateSpells` elements give, by the entry they name. */
   readonly innateSpells: Map<Slug, Array<GrantedSpell>>;
   /** The spells the `RepertoireSpells` elements give, by the entry they name. */
@@ -62,6 +65,22 @@ function addFocusSpells({ focusSpells }: Gathered, { entry, spells }: FocusSpell
   focusSpells.set(entry, [...known, ...freshIds(known, spells)]);
 }
 
+/** Adds the points of a `FocusPool` element to those gathered for its entry. */
+function addFocusPool({ focusPool }: Gathered, { entry, value }: FocusPoolElement): void {
+  focusPool.set(entry, (focusPool.get(entry) ?? 0) + value);
+}
+
+/** Adds the focus spells and the Focus Points an element gives a focus entry (ADR-0050). */
+function gatherFocus(gathered: Gathered, element: RuleElement): void {
+  if (element.key === RuleElementKey.FocusSpells) {
+    addFocusSpells(gathered, element);
+  }
+
+  if (element.key === RuleElementKey.FocusPool) {
+    addFocusPool(gathered, element);
+  }
+}
+
 /** Adds the repertoire spells and counts an element gives an entry (ADR-0062, ADR-0063). */
 function gatherRepertoire({ grantedSpells, repertoireCounts, deityRepertoire }: Gathered, element: RuleElement): void {
   if (element.key === RuleElementKey.RepertoireSpells) {
@@ -91,9 +110,7 @@ export function gatherSpells(gathered: Gathered, element: RuleElement): void {
     gathered.signatures.add(element.entry);
   }
 
-  if (element.key === RuleElementKey.FocusSpells) {
-    addFocusSpells(gathered, element);
-  }
+  gatherFocus(gathered, element);
 
   if (element.key === RuleElementKey.InnateSpells) {
     addInnateSpells(gathered, element);

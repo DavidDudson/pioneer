@@ -21,6 +21,8 @@ const clericFocus = {
   preparation: 'focus',
 };
 
+const pool = (entry: string, value: number): RuleJson => ({ key: 'FocusPool', entry, value });
+
 const focusSpells = (spells: ReadonlyArray<string>, extra: JsonObject = {}): RuleJson => ({
   key: 'FocusSpells',
   entry: 'cleric-focus',
@@ -75,5 +77,20 @@ describe('spellcastingInPlay: focus spells', () => {
     ]);
 
     expect(entries.map(({ slug, focusSpells: spells }) => [String(slug), spells])).toStrictEqual([['cleric', []]]);
+  });
+
+  test('a focus pool element adds its points to its focus entry, up to 3, and to no other entry', () => {
+    const entries = entriesOf([
+      [clericFocus, 'domain-initiate'],
+      [pool('cleric-focus', 1), 'third-apparition'],
+      [pool('cleric-focus', 3), 'fourth-apparition'],
+      [{ ...clericFocus, slug: 'cleric', preparation: 'prepared' }, 'cleric-spellcasting'],
+      [pool('cleric', 1), 'third-apparition'],
+    ]);
+
+    expect(entries.map(({ slug, focusPool }) => [String(slug), Number(focusPool)])).toStrictEqual([
+      ['cleric', 0],
+      ['cleric-focus', 3],
+    ]);
   });
 });

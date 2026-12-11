@@ -212,6 +212,27 @@ export const FocusPoints = Pg.smallint().min(0).max(FOCUS_POOL_MAX).brand<'Focus
 
 export type FocusPoints = z.infer<typeof FocusPoints>;
 
+/** The Focus Points a `FocusPool` element adds to the pool. */
+export const FocusPoolPoints = Pg.smallint().min(1).max(FOCUS_POOL_MAX).brand<'FocusPoolPoints'>();
+
+export type FocusPoolPoints = z.infer<typeof FocusPoolPoints>;
+
+/**
+ * Adds Focus Points to a focus entry's pool beyond the ones its focus spells give (ADR-0050 left room for it): an
+ * animist's Third and Fourth Apparition each add one, with no spell of their own. The pool is one point per focus
+ * spell that isn't a cantrip plus these, at most 3. Those of every element in play for an entry add up; one for an
+ * entry not in play, or that isn't a focus entry, adds none. A Pioneer element with no Foundry counterpart: Foundry's
+ * `ActiveEffectLike` on `system.resources.focus.max` is the actor's number, which nothing derives.
+ */
+export const FocusPoolElement = z.strictObject({
+  key: z.literal(RuleElementKey.FocusPool),
+  entry: EntrySourceSlug,
+  value: FocusPoolPoints,
+  ...ruleElementBase,
+});
+
+export type FocusPoolElement = z.infer<typeof FocusPoolElement>;
+
 /** The most spells an `InnateSpells` element names: a feat, heritage or ancestry feature grants one or a few. */
 const INNATE_SPELLS_MAX = 8;
 

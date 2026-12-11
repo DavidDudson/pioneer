@@ -40,6 +40,7 @@ const STRUCTURAL = new Set([
   'DeitySpells',
   'SignatureSpells',
   'FocusSpells',
+  'FocusPool',
   'InnateSpells',
   'RepertoireSpells',
   'RepertoireCount',

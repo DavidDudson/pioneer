@@ -24,6 +24,7 @@ export const RuleElementKey = {
   DeitySpells: 'DeitySpells',
   SignatureSpells: 'SignatureSpells',
   FocusSpells: 'FocusSpells',
+  FocusPool: 'FocusPool',
   InnateSpells: 'InnateSpells',
   RepertoireSpells: 'RepertoireSpells',
   RepertoireCount: 'RepertoireCount',

@@ -698,6 +698,8 @@ export {
   DeitySpellsElement,
   FOCUS_POOL_MAX,
   FocusPoints,
+  FocusPoolElement,
+  FocusPoolPoints,
   FocusSpellsElement,
   GrantedSpell,
   PoolSpellsElement,

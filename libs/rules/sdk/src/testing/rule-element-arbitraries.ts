@@ -238,6 +238,11 @@ const focusSpells = element('FocusSpells', {
   spells: uniqueArray(uuid(), { minLength: 1, maxLength: LIST_MAX }),
 });
 
+const focusPool = element('FocusPool', {
+  entry: slugText,
+  value: integer({ min: 1, max: 3 }),
+});
+
 const grantedSpell = record({
   rank: oneof(constant(SlotRank.Cantrip), integer({ min: 1, max: SPELL_RANK_MAX })),
   spell: uuid(),
@@ -309,6 +314,7 @@ export const ruleElementJson: Arbitrary<JsonObject> = oneof(
   repertoireCount,
   repertoireDeitySpells,
   focusSpells,
+  focusPool,
   innateSpells,
   language,
   actorTraits,

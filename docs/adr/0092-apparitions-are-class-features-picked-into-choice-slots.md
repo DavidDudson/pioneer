@@ -47,8 +47,9 @@ Alternatives:
 - What an apparition gives is rule elements on its own class feature, which the grant brings in: a `Proficiency` per
   Lore, `RepertoireSpells` for the entry `animist-apparition` (ADR-0062), and a `FocusSpells` for its vessel spell,
   gated on `apparition-primary:<slug>` so only the primary's counts (ADR-0050).
-- Third and Fourth Apparition add their slot, not a Focus Point by hand: `characterFocus` already counts the pool
-  from the focus spells, to at most 3. Foundry's `ActiveEffectLike` on `focus.max` is dropped.
+- Third and Fourth Apparition add their slot and a `FocusPool` of 1 on the animist's focus entry: only the primary's
+  vessel spell is a focus spell, so the pool the spells give is 1 and the two later points come from no spell
+  (ADR-0050). The pool is 1 at 1st level, 2 at 7th and 3 at 15th. Foundry's `ActiveEffectLike` on `focus.max` is dropped.
 - The importer reads the Lores and spells from each apparition's description and the vessel spell from its Foundry
   link, and the rules come from the backlog (ADR-0031), so the structure is added to the committed pack and nothing is
   retyped.
@@ -59,7 +60,7 @@ Alternatives:
   `RepertoireSpells`, #2521 the `FocusSpells` and the focus pool; each is one slice of this model.
 - Briar Rose's Lores taking the skill slots is the Lore grants being counted against them. #2519 decides whether an
   apparition's Lore costs a slot (it should not: the book grants it) and the import's expected skills follow.
-- The pool-spell and repertoire-count work (ADR-0062, ADR-0063) is reused, so no new element is added but the
-  apparition roll options.
+- The pool-spell and repertoire-count work (ADR-0062, ADR-0063) is reused, so the only new element is
+  `FocusPool`, beside the apparition roll options.
 - Variants an apparition's text mentions (the Dark Tapestry Lurker) stay text on the same feature, not modelled.
 - The Foundry export (roadmap) writes no attunement; Foundry players pick their apparitions by hand.
