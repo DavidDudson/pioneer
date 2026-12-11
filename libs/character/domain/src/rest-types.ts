@@ -34,6 +34,9 @@ export type RestCommandField = ValueOf<typeof RestCommandField>;
 /** The most prepared slots one daily preparations can change: far above the slots any character has. */
 export const PREPARED_PICKS_MAX = 100;
 
+/** The most items one daily preparations can name as invested: far above the limit, so the limit's message is the one shown. */
+export const INVESTED_PICKS_MAX = 100;
+
 /** A prepared slot and the spell to prepare in it, as `selectSlot` asks for it. */
 export const PreparedPickSchema = z.strictObject({ slot: SlotKey, selection: ChoiceValue });
 
@@ -47,6 +50,8 @@ export const RestCommandSchema = z.discriminatedUnion('field', [
     slot: StaffSlotSchema.optional(),
     /** The spells to prepare in place of the build's, which replace them on the build in the same edit. */
     prepared: z.array(PreparedPickSchema).max(PREPARED_PICKS_MAX).optional(),
+    /** The items to leave invested, replacing the ones invested now; none leaves them as they are. */
+    invested: z.array(InventoryItemId).max(INVESTED_PICKS_MAX).optional(),
   }),
   z.object({ field: z.literal(RestCommandField.Refocus) }),
   z.object({ field: z.literal(RestCommandField.StartSession) }),
