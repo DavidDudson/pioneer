@@ -223,6 +223,10 @@
             ]
           }
         ]
+      },
+      "range": {
+        "type": "feet",
+        "feet": 100
       }
     }
   },
@@ -913,7 +917,11 @@
         }
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 30
+      }
     }
   },
   {

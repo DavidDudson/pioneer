@@ -7951,20 +7951,6 @@
           "raw": "1 unattended object of light Bulk or less"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
-      "slug": "spell:infiltrators-tunnel",
-      "foundry": "Compendium.pf2e.spells-srd.Item.U5dw9SiuVcLmdHoi",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "60 feet (see text)"
-        }
-      ]
     }
   ]
 }

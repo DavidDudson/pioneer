@@ -8,8 +8,11 @@ import { present } from '@pioneer/shared/kernel';
  * undefined, for the caller to report.
  */
 
-/** "you and up to 4 allies", "you or 1 ally": the caster, as well as or instead of the targets that follow. */
-const YOU = /^you (?<you>and|or) (?<rest>.+)$/u;
+/** "you and up to 4 allies", "yourself and up to 5 creatures": the caster, as well as or instead of the targets that follow. */
+const YOU = /^you(?:rself)? (?<you>and|or) (?<rest>.+)$/u;
+
+/** A pointer to the description that adds nothing to the target: "1 creature (see text)". */
+const SEE_TEXT = /\s*\(see (?:text|description)\)$/u;
 
 /** "1 ally and 1 enemy": one target as well as another. */
 const BOTH = /^(?<first>.+?) and (?<second>.+)$/u;
@@ -69,6 +72,8 @@ const KINDS: ReadonlyMap<string, TargetKind> = new Map([
   ['item', TargetKind.Item],
   ['items', TargetKind.Item],
   ['companion', TargetKind.Companion],
+  ['eidolon', TargetKind.Eidolon],
+  ['familiar', TargetKind.Familiar],
 ]);
 
 /** The caster's own creatures: "your animal companion", "your familiar". */
@@ -294,7 +299,7 @@ function groupsOf(text: string): Groups | undefined {
 
 /** Foundry's target text as `targets`, or undefined when its wording does not map. Blank text is the caller's to skip. */
 export function targetsOf(text: string): object | undefined {
-  const value = text.trim().toLowerCase();
+  const value = text.trim().toLowerCase().replace(SEE_TEXT, '');
   const you = YOU.exec(value)?.groups;
   const groups = groupsOf(you?.['rest'] ?? value);
   const caster = you?.['you'] === 'or' ? TargetYou.Or : TargetYou.And;

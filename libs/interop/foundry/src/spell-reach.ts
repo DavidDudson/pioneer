@@ -5,7 +5,7 @@ import * as z from 'zod';
 import { KindDataGapReason, report } from './kind-data-gaps';
 import type { GapLog } from './kind-data-gaps';
 import { setFields } from './kind-fields';
-import { castTimeOf, durationOf, rangeOf } from './spell-casting-text';
+import { castTimeOf, durationOf, isInstantaneous, rangeOf } from './spell-casting-text';
 import { targetsOf } from './spell-targets';
 import { plainWords } from './translate-action';
 
@@ -116,7 +116,7 @@ export function defenseOf(defense: z.infer<typeof FoundryDefense>, log: GapLog):
 
 /** A duration; none for an instant spell (blank and not sustained), and one whose wording does not map is reported. */
 function durationField(field: string, duration: z.infer<typeof FoundryDuration>, log: GapLog): object | undefined {
-  if (duration.value.trim() === '' && !duration.sustained) {
+  if ((duration.value.trim() === '' && !duration.sustained) || isInstantaneous(duration)) {
     return undefined;
   }
 

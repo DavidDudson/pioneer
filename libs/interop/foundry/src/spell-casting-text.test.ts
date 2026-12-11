@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { primaryCheckOf, secondaryChecksOf } from './ritual-checks';
-import { castTimeOf, durationOf, rangeOf } from './spell-casting-text';
+import { castTimeOf, durationOf, isInstantaneous, rangeOf } from './spell-casting-text';
 
 describe('castTimeOf', () => {
   test.each([
@@ -44,6 +44,10 @@ describe('rangeOf', () => {
     ['100 miles', { type: 'miles', miles: 100 }],
     ['1 mile', { type: 'miles', miles: 1 }],
     ['half a mile', { type: 'miles', miles: 0.5 }],
+    ['60 ft', { type: 'feet', feet: 60 }],
+    ['100', { type: 'feet', feet: 100 }],
+    ['30 feet (see text)', { type: 'feet', feet: 30 }],
+    ['30 feet (burst only)', { type: 'feet', feet: 30 }],
     ['touch or 30 feet', { type: 'either', options: [{ type: 'touch' }, { type: 'feet', feet: 30 }] }],
   ])('%p', (text, expected) => {
     expect(rangeOf(text)).toEqual(expected);
@@ -84,6 +88,26 @@ describe('durationOf', () => {
     [
       { value: 'until the next time you make your daily preparations', sustained: false },
       { type: 'until', until: 'daily-preparations' },
+    ],
+    [
+      { value: 'until the beginning of your next turn', sustained: false },
+      { type: 'until', until: 'next-turn-start' },
+    ],
+    [
+      { value: 'Until you next make your daily preparations', sustained: false },
+      { type: 'until', until: 'daily-preparations' },
+    ],
+    [
+      { value: '1 minute (see text)', sustained: false },
+      { type: 'time', count: 1, unit: 'minute' },
+    ],
+    [
+      { value: '1 minute (see text)', sustained: true },
+      { type: 'time', count: 1, unit: 'minute', sustained: true },
+    ],
+    [
+      { value: '1 year or until dismissed', sustained: false },
+      { type: 'time', count: 1, unit: 'year', upTo: true },
     ],
     [{ value: 'varies', sustained: false }, { type: 'varies' }],
     [{ value: 'see text', sustained: false }, { type: 'varies' }],
@@ -239,5 +263,14 @@ describe('ritual checks', () => {
     "Nature (whichever is used for the primary check) or Religion (whichever isn't used for the primary check)",
   ])('secondary %p does not map', (text) => {
     expect(secondaryChecksOf(text)).toBeUndefined();
+  });
+});
+
+describe('isInstantaneous', () => {
+  test("is Foundry's word for no duration, unless the spell is sustained", () => {
+    expect(isInstantaneous({ value: 'instantaneous', sustained: false })).toBe(true);
+    expect(isInstantaneous({ value: 'Instantaneous', sustained: false })).toBe(true);
+    expect(isInstantaneous({ value: 'instantaneous', sustained: true })).toBe(false);
+    expect(isInstantaneous({ value: '1 minute', sustained: false })).toBe(false);
   });
 });

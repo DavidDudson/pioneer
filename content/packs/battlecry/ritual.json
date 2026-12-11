@@ -149,6 +149,11 @@
           }
         ],
         "casters": 2
+      },
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "week"
       }
     }
   },

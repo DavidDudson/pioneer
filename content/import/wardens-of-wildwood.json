@@ -3138,34 +3138,6 @@
     {
       "type": "entry",
       "pack": "wardens-of-wildwood",
-      "slug": "spell:boomerang-shot",
-      "foundry": "Compendium.pf2e.spells-srd.Item.zPVJI8Jltt3ERkaU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "100"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "spell:cordyceps-command",
-      "foundry": "Compendium.pf2e.spells-srd.Item.ADwX87fWrpB8cQ5Q",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "30"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
       "slug": "spell:hedge-prison",
       "foundry": "Compendium.pf2e.spells-srd.Item.z0ffligcrkVtKZd6",
       "gaps": [

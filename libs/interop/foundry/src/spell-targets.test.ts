@@ -93,6 +93,20 @@ describe('targetsOf', () => {
   test.each([
     ['you or 1 ally', { any: [{ count: 1, of: 'ally' }], you: 'or' }],
     ['1 ally and 1 enemy', { any: [{ count: 1, of: 'ally' }], plus: [{ count: 1, of: 'enemy' }] }],
+    [
+      'yourself and up to 5 willing creatures',
+      { any: [{ count: 5, upTo: true, of: 'creature', qualifiers: ['willing'] }], you: 'and' },
+    ],
+    ['1 creature (see text)', { any: [{ count: 1, of: 'creature' }] }],
+    [
+      'your companion or eidolon',
+      {
+        any: [
+          { count: 1, of: 'companion' },
+          { count: 1, of: 'eidolon' },
+        ],
+      },
+    ],
     ['1 enemy', { any: [{ count: 1, of: 'enemy' }] }],
   ])('the caster instead, or a target as well: %p', (text, expected) => {
     expect(targetsOf(text)).toEqual(expected);

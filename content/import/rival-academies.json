@@ -916,23 +916,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "spell:annunciation-of-the-outer-gate",
-      "foundry": "Compendium.pf2e.spells-srd.Item.L1JnU3RepQiWxysc",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "10 minutes (see text)",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "spell:beseech-the-sphinx",
       "foundry": "Compendium.pf2e.spells-srd.Item.7GZVTtzN7H4Jujc1",
       "gaps": [
@@ -975,23 +958,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "spell:crescent-scepter",
-      "foundry": "Compendium.pf2e.spells-srd.Item.C8HWMMuB5tMhqJ5W",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "until the beginning of your next turn",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "spell:disruptive-transfer",
       "foundry": "Compendium.pf2e.spells-srd.Item.jSJz4vx0fXPHa3d6",
       "gaps": [
@@ -1014,15 +980,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 unattended object of up to 8 Bulk, or Medium or smaller creature that is currently on the ground"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 minute (see text)",
-            "sustained": true
-          }
         }
       ]
     },
@@ -1065,15 +1022,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 weapon that is unattended or wielded by a willing creature."
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "until the beginning of your next turn",
-            "sustained": false
-          }
         }
       ]
     },

@@ -4979,14 +4979,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 metal weapon"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
         }
       ]
     },

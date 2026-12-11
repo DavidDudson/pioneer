@@ -1682,20 +1682,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "spell:choking-fog",
-      "foundry": "Compendium.pf2e.spells-srd.Item.mJO9YLAjXB3B2UNo",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "60"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "spell:curse-of-slippery-steps",
       "foundry": "Compendium.pf2e.spells-srd.Item.us0dg6vBTEwUBBEX",
       "gaps": [

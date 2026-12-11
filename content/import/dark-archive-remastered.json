@@ -6599,20 +6599,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "ritual:mindscape-door",
-      "foundry": "Compendium.pf2e.spells-srd.Item.8MAHUK6jphbME4BR",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "yourself and up to 5 willing creatures"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "ritual:recall-past-life",
       "foundry": "Compendium.pf2e.spells-srd.Item.bqx1tJeOZq1Ufhcc",
       "gaps": [
@@ -6667,12 +6653,6 @@
         {
           "type": "field",
           "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "30 feet (see text)"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 or 2 creatures other than yourself (see text)"
         }
@@ -6695,22 +6675,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "spell:entropic-wheel",
-      "foundry": "Compendium.pf2e.spells-srd.Item.X4T5RlQBrdpmA35n",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "spell:false-nature",
       "foundry": "Compendium.pf2e.spells-srd.Item.5z1700cfG8Ybm0e6",
       "gaps": [
@@ -6719,22 +6683,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "one unattended item or one item you're holding"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "spell:focusing-hum",
-      "foundry": "Compendium.pf2e.spells-srd.Item.28kgh0JzBO6pt38C",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
         }
       ]
     },

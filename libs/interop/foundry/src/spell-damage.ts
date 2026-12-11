@@ -200,6 +200,17 @@ export interface HeighteningInput {
   readonly log: GapLog;
 }
 
+/** Foundry's default heightening, which a spell that does not heighten keeps: no type and nothing in it. */
+function isUnset({ type, interval, damage, area, levels }: FoundryHeightening): boolean {
+  return (
+    type === undefined &&
+    interval === undefined &&
+    area === undefined &&
+    Object.keys(damage ?? {}).length === 0 &&
+    Object.keys(levels ?? {}).length === 0
+  );
+}
+
 /** The spell's heightening, or undefined when Foundry's has no type Pioneer has, or a fixed one changes nothing. */
 export function heighteningOf({ heightening, kept, changesOf, log }: HeighteningInput): object | undefined {
   if (heightening.type === HeighteningType.Interval) {
@@ -210,7 +221,9 @@ export function heighteningOf({ heightening, kept, changesOf, log }: Heightening
     return fixedOf(heightening, changesOf);
   }
 
-  report(log, { reason: KindDataGapReason.UnmappedValue, field: 'heightening', raw: heightening });
+  if (!isUnset(heightening)) {
+    report(log, { reason: KindDataGapReason.UnmappedValue, field: 'heightening', raw: heightening });
+  }
 
   return undefined;
 }

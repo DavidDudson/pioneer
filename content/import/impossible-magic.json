@@ -5473,20 +5473,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:amalgamizing-leap",
-      "foundry": "Compendium.pf2e.spells-srd.Item.XB65dUQipPCTNNIY",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "60 ft"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:befitting-attire",
       "foundry": "Compendium.pf2e.spells-srd.Item.q5qmNn144ZJGxnvJ",
       "gaps": [
@@ -5667,20 +5653,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:burning-trail",
-      "foundry": "Compendium.pf2e.spells-srd.Item.T9psKCvl7TIdKysl",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion or eidolon"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:calcification",
       "foundry": "Compendium.pf2e.spells-srd.Item.L13n9NKvfGLApse1",
       "gaps": [
@@ -5811,12 +5783,6 @@
       "foundry": "Compendium.pf2e.spells-srd.Item.x9RIFhquazom4p02",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "1 creature (see text)"
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[formula]"
         }
@@ -5921,20 +5887,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:envenom-companion",
-      "foundry": "Compendium.pf2e.spells-srd.Item.gWmLT5SkA0qH2mNE",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion or eidolon"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:explosive-dust",
       "foundry": "Compendium.pf2e.spells-srd.Item.GBgPeMNGW4SnFxxo",
       "gaps": [
@@ -5981,20 +5933,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:fated-confrontation",
-      "foundry": "Compendium.pf2e.spells-srd.Item.Di9gL6KIZ9eFgbs1",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "120"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:fishing-spot",
       "foundry": "Compendium.pf2e.spells-srd.Item.qJ7GCq9su3DKHFtR",
       "gaps": [
@@ -6015,20 +5953,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 of your thralls"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "spell:floating-harness",
-      "foundry": "Compendium.pf2e.spells-srd.Item.aZHjRVBDV9dyo1ro",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion, eidolon, or familiar"
         }
       ]
     },
@@ -6075,20 +5999,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:gleaming-pet",
-      "foundry": "Compendium.pf2e.spells-srd.Item.Vt4DwrWIgo5vcyex",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion or eidolon"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:gravitational-pull",
       "foundry": "Compendium.pf2e.spells-srd.Item.F1fQC9SarAkjNxpP",
       "gaps": [
@@ -6115,20 +6025,6 @@
           "raw": {
             "value": ["concentrate", "manipulate"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "spell:groom-companion",
-      "foundry": "Compendium.pf2e.spells-srd.Item.QpybbsRXXeYFgsRh",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion or eidolon"
         }
       ]
     },
@@ -6989,20 +6885,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "spell:stars-of-another-sky",
-      "foundry": "Compendium.pf2e.spells-srd.Item.o4ew3prcQTQ8suoa",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "100"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "spell:stick-on",
       "foundry": "Compendium.pf2e.spells-srd.Item.5px35eHXGxHeT3am",
       "gaps": [
@@ -7087,34 +6969,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 of your thralls"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "spell:thundering-dominance",
-      "foundry": "Compendium.pf2e.spells-srd.Item.mMgLHTLHjjGa206q",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your companion or eidolon"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "spell:timely-tutor",
-      "foundry": "Compendium.pf2e.spells-srd.Item.OhgfPzB5gymZ0IZM",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "your eidolon or familiar"
         }
       ]
     },
@@ -7245,23 +7099,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "spell:winning-streak",
-      "foundry": "Compendium.pf2e.spells-srd.Item.EGTTGI1pkmsVPqHp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 round (see text)",
-            "sustained": false
-          }
         }
       ]
     },

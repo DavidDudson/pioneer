@@ -191,6 +191,17 @@
           }
         ],
         "casters": 2
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 5,
+            "upTo": true,
+            "of": "creature",
+            "qualifiers": ["willing"]
+          }
+        ],
+        "you": "and"
       }
     },
     "supersedes": ["9904326c-3a2b-5f8e-a4b1-fc16699ec2c3"]
@@ -1204,6 +1215,12 @@
       "secondary": {
         "checks": [],
         "casters": 0
+      },
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "year",
+        "upTo": true
       }
     },
     "supersedes": ["4a4f7abc-61b7-5c66-888b-14c0ef791e19"]

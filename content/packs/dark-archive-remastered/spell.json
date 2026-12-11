@@ -846,7 +846,11 @@
         "cost": "two"
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 30
+      }
     },
     "supersedes": ["87ed84a9-57d0-575c-a2d6-c10c423862fd"]
   },

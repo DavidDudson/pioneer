@@ -540,31 +540,11 @@
         {
           "type": "field",
           "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "60"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
           "field": "duration",
           "raw": {
             "value": "sustained up to 1 minute",
             "sustained": true
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
-      "slug": "spell:with-friends-like-these",
-      "foundry": "Compendium.pf2e.spells-srd.Item.GF7mOra8KPTW5Ggb",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "30"
         }
       ]
     },

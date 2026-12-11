@@ -621,7 +621,11 @@
         }
       },
       "traditions": ["divine", "occult"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 60
+      }
     }
   },
   {
@@ -771,7 +775,11 @@
         }
       },
       "traditions": ["occult"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 30
+      }
     }
   }
 ]
