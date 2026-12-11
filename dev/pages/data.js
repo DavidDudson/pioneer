@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796994332452,
+  "lastUpdate": 1796994458673,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10858,6 +10858,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3cb80b4a9c5e22323a3017f5a482f294e2c6e8fd",
+          "message": "feat(content): model apparition avatar forms (#2909)\n\n* feat(content): model apparition avatar forms\n\nEach apparition's avatar form was prose in its class feature. Add a\npolymorph BattleForm effect per form (Huge, AC 25 + level, 30 temporary\nHit Points, Athletics +35, Strikes at +33) to the pack of the book that\nprints it, and a catalog test that every Avatar block has one.\n\nRefs #2880\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(content): check each avatar form's speeds, strikes and immunities\n\nReview of the avatar forms: make the catalog test table-driven per form,\ncompare the committed Avatar effects with the table, and word the effect\ntext with the form name and its immunities.\n\nRefs #2880\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:01:28+10:00",
+          "tree_id": "e551203e4f14cd76be3faf75bd339c16f3f85a88",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3cb80b4a9c5e22323a3017f5a482f294e2c6e8fd"
+        },
+        "date": 1796994452569,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4889,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 228,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1317,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7191,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 225,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
