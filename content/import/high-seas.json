@@ -258,20 +258,6 @@
     {
       "type": "entry",
       "pack": "high-seas",
-      "slug": "feat:bitter-taste-of-betrayal",
-      "foundry": "Compendium.pf2e.feats-srd.Item.k7KULu12b31htz5A",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
       "slug": "feat:bounce-boost",
       "foundry": "Compendium.pf2e.feats-srd.Item.rR4uViPbbKRzf9TE",
       "gaps": [
@@ -304,12 +290,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.HWEtnPFdlQ6iumAd",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
         },
@@ -322,40 +302,12 @@
     {
       "type": "entry",
       "pack": "high-seas",
-      "slug": "feat:into-the-storm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qVK2GCvkN0iEiQpi",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
       "slug": "feat:marine-marauder-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.3tddWriePr7etTOt",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
-      "slug": "feat:pirates-pet",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TICDIaGvSqWHncox",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -421,12 +373,6 @@
       "slug": "feat:sharkskin-grip",
       "foundry": "Compendium.pf2e.feats-srd.Item.YhnzFJpIxcYb3Va3",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]]"

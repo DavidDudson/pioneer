@@ -272,7 +272,8 @@
           }
         ],
         "selfEffect": "88909864-56eb-527c-b0a8-d0da923662f9"
-      }
+      },
+      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5"
     }
   },
   {
@@ -4583,7 +4584,8 @@
           "max": 1,
           "per": "minute"
         }
-      }
+      },
+      "archetype": "58dbf486-cd2f-5622-833b-142bcf68a0f5"
     }
   },
   {
@@ -7072,7 +7074,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
     }
   },
   {
@@ -7516,7 +7519,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
     }
   },
   {
@@ -11085,7 +11089,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
     }
   },
   {
@@ -20699,7 +20704,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "4aa35a7a-409d-517f-8c02-5c195f911ff1"
     }
   },
   {

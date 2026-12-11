@@ -2,7 +2,14 @@ import { describe, expect, test } from 'bun:test';
 
 import { BacklogGapType, BacklogItem, BacklogItemType, KindDataGapReason } from '@pioneer/interop/foundry';
 
-import { newArchetypes, wantedReferences, withFilledReferences, withoutFilledGaps } from './apply-references.ts';
+import {
+  dedicationArchetypes,
+  newArchetypes,
+  wantedReferences,
+  withDedicationArchetypes,
+  withFilledReferences,
+  withoutFilledGaps,
+} from './apply-references.ts';
 
 const PACK = 'battlecry';
 const FIELDS: ReadonlySet<string> = new Set(['archetype']);
@@ -97,5 +104,68 @@ describe('newArchetypes', () => {
     expect(newArchetypes(fresh, PACK, [{ slug: 'archetype:guardian' }]).map(({ slug }) => slug)).toStrictEqual([
       'archetype:war-mage',
     ]);
+  });
+});
+
+interface FeatEntry {
+  readonly slug: string;
+  readonly data: { readonly prerequisites: ReadonlyArray<object> };
+}
+
+/** A feat whose prerequisites read `prerequisites`. */
+function feat(prerequisites: string): FeatEntry {
+  const content = [{ type: 'text', text: prerequisites }];
+
+  return { slug: 'feat:arcana-of-iron', data: { prerequisites: [{ type: 'paragraph', content }] } };
+}
+
+describe('withDedicationArchetypes', () => {
+  const wanted = wantedReferences(BACKLOG, PACK, FIELDS);
+
+  const feats = [
+    { id: 'f1', name: 'Cavalier Dedication' },
+    { id: 'f2', name: 'Eldritch Cavalier Dedication' },
+    { id: 'f3', name: 'Fighter Dedication' },
+    { id: 'f4', name: 'Twin Dedication' },
+  ];
+
+  const archetypes = [
+    { id: 'a1', pack: 'legacy', data: { dedication: 'f1' } },
+    { id: 'a1b', pack: 'remaster', data: { dedication: 'f1' } },
+    { id: 'a2', pack: 'remaster', data: { dedication: 'f2' } },
+    { id: 'a3', pack: 'remaster', data: { dedication: 'f3' } },
+    { id: 'a4', pack: 'remaster', data: { dedication: 'f4' } },
+    { id: 'a5', pack: 'remaster', data: { dedication: 'f4' } },
+  ];
+
+  const dedications = dedicationArchetypes(feats, archetypes, new Set(['remaster']));
+
+  test("takes the archetype of the dedication the feat's prerequisites name, the longer name first, a remastered reprint over a legacy one", () => {
+    const merge = withDedicationArchetypes([feat('Cavalier Dedication; trained in Nature')], wanted, dedications);
+
+    expect(merge.entries).toMatchObject([{ data: { archetype: 'a1b' } }]);
+    expect([...merge.filled]).toStrictEqual(['feat:arcana-of-iron|archetype']);
+    expect(withDedicationArchetypes([feat('Eldritch Cavalier Dedication')], wanted, dedications).entries).toMatchObject(
+      [{ data: { archetype: 'a2' } }],
+    );
+  });
+
+  test('reports a feat naming no dedication, two archetypes, or a dedication two archetypes claim', () => {
+    for (const text of ['trained in Nature', 'Cavalier Dedication or Fighter Dedication', 'Twin Dedication']) {
+      const merge = withDedicationArchetypes([feat(text)], wanted, dedications);
+
+      expect(merge.filled).toStrictEqual([]);
+      expect(merge.unresolved).toStrictEqual(['feat:arcana-of-iron']);
+    }
+  });
+
+  test('keeps an archetype the feat holds, and a feat whose gap is not wanted', () => {
+    const held = { slug: 'feat:arcana-of-iron', data: { archetype: 'mine' } };
+    const other = { slug: 'feat:other', data: {} };
+
+    const merge = withDedicationArchetypes([held, other], wanted, dedications);
+
+    expect(merge.entries).toStrictEqual([held, other]);
+    expect(merge.unresolved).toStrictEqual([]);
   });
 });

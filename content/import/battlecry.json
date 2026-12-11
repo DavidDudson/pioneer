@@ -5759,34 +5759,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:cushion-landing",
-      "foundry": "Compendium.pf2e.feats-srd.Item.YXyoBZFpOj3WRX3l",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:dashing-pickup",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nV29YjbLgRfEPXMR",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:death-rattle",
       "foundry": "Compendium.pf2e.feats-srd.Item.E3kfs8Erq3iGSE78",
       "gaps": [
@@ -6357,20 +6329,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:mounting-leap",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4k80lxXishAcELDg",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:munitions-master-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.WPGT9wBqwOFlvKbV",
       "gaps": [
@@ -6582,20 +6540,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:rearing-display",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6qIHbbT76zIVmeEt",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -6820,20 +6764,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:vaulting-gallop",
-      "foundry": "Compendium.pf2e.feats-srd.Item.km8ZBNKIlvnJexgc",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

@@ -926,20 +926,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:barricade-snare",
-      "foundry": "Compendium.pf2e.feats-srd.Item.q5nSrvVggjSBcc0f",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:blade-of-law",
       "foundry": "Compendium.pf2e.feats-srd.Item.tBfalnbUZLkG9gs1",
       "gaps": [
@@ -970,20 +956,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:bloom-cabaret-entrance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bgchp6d8tRwo1Uj2",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:branding-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.BpFj45tQY8ExHIRm",
       "gaps": [
@@ -996,34 +968,6 @@
             "path": "flags.system.hellknightArchetype.featCount",
             "value": 1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:brastlewark-snare-engineering",
-      "foundry": "Compendium.pf2e.feats-srd.Item.OuEIsBtQD1Fgx6Gz",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:broad-snare",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VXIfIC7mFHx1Tl7C",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1107,12 +1051,6 @@
       "slug": "feat:do-you-know-who-i-am",
       "foundry": "Compendium.pf2e.feats-srd.Item.1Z4ps6u7RtA57ksK",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@Check[against]"
@@ -1202,12 +1140,6 @@
       "slug": "feat:flower-street-infamy",
       "foundry": "Compendium.pf2e.feats-srd.Item.rgmX9TTthBYo508T",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@Check[against]"
@@ -1521,20 +1453,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:ivy-district-influencer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2wq9XTY7YUnUWl0g",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:ivy-playhouse-strike",
       "foundry": "Compendium.pf2e.feats-srd.Item.0VOzclP73W0txuvF",
       "gaps": [
@@ -1559,12 +1477,6 @@
             "property": "weapon-traits",
             "value": "nonlethal"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1577,20 +1489,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:magpie-manor-recovery",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lWDM4XNj1MQzTVm2",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1745,20 +1643,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:petal-district-socialite",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fWyBSrf2IxMEoqNa",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -2017,34 +1901,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:such-a-disgrace",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ACVze8hUm9L5Slrg",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:sundown-street-posturing",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZFC7VRYrNOsxlihA",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

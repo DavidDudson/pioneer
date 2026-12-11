@@ -935,20 +935,6 @@
     {
       "type": "entry",
       "pack": "claws-of-the-tyrant",
-      "slug": "feat:body-barrier",
-      "foundry": "Compendium.pf2e.feats-srd.Item.w32WGAkrgXw5N7yL",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "claws-of-the-tyrant",
       "slug": "feat:cautious-word",
       "foundry": "Compendium.pf2e.feats-srd.Item.2i6sEZ4rQm1Pd5nD",
       "gaps": [
@@ -995,29 +981,9 @@
     {
       "type": "entry",
       "pack": "claws-of-the-tyrant",
-      "slug": "feat:cut-them-down-burn-them-out",
-      "foundry": "Compendium.pf2e.feats-srd.Item.O8mfeWtUogB74J9E",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "claws-of-the-tyrant",
       "slug": "feat:faith-in-the-fallen",
       "foundry": "Compendium.pf2e.feats-srd.Item.7w8SOlLlFYOBYC5Y",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -1069,46 +1035,12 @@
     {
       "type": "entry",
       "pack": "claws-of-the-tyrant",
-      "slug": "feat:preternatural-polish",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xuZFUOkkjHg9mrcI",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "claws-of-the-tyrant",
       "slug": "feat:rallying-charge-knight-vigilant",
       "foundry": "Compendium.pf2e.feats-srd.Item.xsyiCcJ2YKhn6tOF",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Knights of Lastwall"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "claws-of-the-tyrant",
-      "slug": "feat:shattered-sacrament",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Dthd23nBhnKZaMlP",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1137,12 +1069,6 @@
             ],
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

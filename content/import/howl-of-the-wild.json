@@ -2543,34 +2543,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:bestial-protection",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bHHBEVmrY61MIgsP",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:billowing-wings",
-      "foundry": "Compendium.pf2e.feats-srd.Item.um6NtNmEpWxGelom",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:cellular-reconstruction",
       "foundry": "Compendium.pf2e.feats-srd.Item.11mW5dOCpwROjyV9",
       "gaps": [
@@ -2651,34 +2623,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:ferocious-charge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1VLIJgnTUxNlf7T8",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:heightened-instincts",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WlFJyOz73m67HmW2",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -2856,20 +2800,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:natures-precision",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6B7ksTtpbfp114sA",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:offensive-odor",
       "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s",
       "gaps": [
@@ -2888,20 +2818,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:pack-movement",
-      "foundry": "Compendium.pf2e.feats-srd.Item.QBOhIDAIvpHUGSji",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3042,34 +2958,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:running-kick",
-      "foundry": "Compendium.pf2e.feats-srd.Item.NfNCSLCNmLZZyGqU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:sinking-jaws",
-      "foundry": "Compendium.pf2e.feats-srd.Item.obqFjbH0fciMH5F9",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:siphon-torment",
       "foundry": "Compendium.pf2e.feats-srd.Item.XdicxD5jMJ8JSVqk",
       "gaps": [
@@ -3092,20 +2980,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:spirit-of-the-beast",
-      "foundry": "Compendium.pf2e.feats-srd.Item.GTKzA1rfUtQwxvgz",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3289,34 +3163,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:sweeping-tail",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RBvmQJ661GpT5lkt",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:tenacious-endurance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LT5rw7JfemZSXUKB",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:thlipit-contestant-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.LKHfdSmIg8ZNWDyc",
       "gaps": [
@@ -3379,20 +3225,6 @@
             "selectors": ["spit-ambient-magic-inline-damage"],
             "value": "{item|flags.system.rulesSelections.versatileMutationDamage}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:vicious-rend",
-      "foundry": "Compendium.pf2e.feats-srd.Item.NtWM5UgKBYvrTLQ4",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

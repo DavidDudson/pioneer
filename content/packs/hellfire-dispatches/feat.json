@@ -601,7 +601,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "32d933a4-445d-57a0-b355-b929992bd6ff"
     }
   },
   {
@@ -1035,7 +1036,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -1223,7 +1225,8 @@
           "text": "Snarecrafter Dedication",
           "predicate": ["feat:snarecrafter-dedication"]
         }
-      ]
+      ],
+      "archetype": "32d933a4-445d-57a0-b355-b929992bd6ff"
     }
   },
   {
@@ -1279,7 +1282,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "32d933a4-445d-57a0-b355-b929992bd6ff"
     }
   },
   {
@@ -3084,7 +3088,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -4464,7 +4469,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -6885,7 +6891,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -6967,7 +6974,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -7479,7 +7487,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -9077,7 +9086,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -11974,7 +11984,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {
@@ -12045,7 +12056,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
     }
   },
   {

@@ -2301,7 +2301,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
     },
     "supersedes": ["17131255-53e1-5501-bdb9-bc8c7d3aaf61"]
   },
@@ -2371,7 +2372,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
     },
     "supersedes": ["d3fc3afc-d1a2-5051-bd23-4e9248909b7e"]
   },
@@ -12250,7 +12252,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
     },
     "supersedes": ["dd0a80f5-9da7-5e68-a1b8-e1b6fe224b32"]
   },
@@ -21972,7 +21975,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
     },
     "supersedes": ["ccdf2f99-73bb-5d62-8fbc-a53c673fc5c8"]
   },

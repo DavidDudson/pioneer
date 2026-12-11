@@ -2107,20 +2107,6 @@
     {
       "type": "entry",
       "pack": "myth-speakers",
-      "slug": "feat:hero-gods-bond",
-      "foundry": "Compendium.pf2e.feats-srd.Item.j9TEwIPFOUTZfVn3",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
       "slug": "feat:martyrs-parry",
       "foundry": "Compendium.pf2e.feats-srd.Item.fGwd5g6yHzcyeCG1",
       "gaps": [
