@@ -1,5 +1,5 @@
-import { contentPackId } from './content-id';
-import type { ContentId } from './content-id';
+import { ContentId, contentId, contentPackId } from './content-id';
+import type { ContentPack } from './content-pack';
 import type { ContentRegistry } from './content-registry';
 import { SourceKind } from './source-ref';
 import type { ContentEntry } from './typed-content-entry';
@@ -144,11 +144,28 @@ export function resolveSupersession(entries: ReadonlyArray<SupersedingEntry>): S
   };
 }
 
+/** The ancestries, creatures and statistics of `pack`, which the pack holds as definitions, as the entries they came from. */
+function definitionsOf(pack: ContentPack): ReadonlyArray<SupersedingEntry> {
+  const definitions = [...pack.ancestries, ...pack.creatures, ...pack.statistics];
+
+  return definitions.map(({ slug, sources, supersedes }) => ({
+    id: ContentId.parse(contentId(pack.id, slug)),
+    sources,
+    supersedes,
+  }));
+}
+
 /** What the homebrew entries of the packs in force in `registry` replace. A pack kept only for held picks is not in force. */
 export function supersessionOf(registry: ContentRegistry): Supersession {
   const unsupported = unsupportedPacksOf(registry);
 
-  return resolveSupersession(
-    registry.packs.filter((pack) => !unsupported.has(contentPackId(pack.id))).flatMap((pack) => pack.otherEntries),
-  );
+  const inForce = registry.packs.filter((pack) => !unsupported.has(contentPackId(pack.id)));
+
+  const entries: Array<SupersedingEntry> = [];
+
+  for (const pack of inForce) {
+    entries.push(...pack.otherEntries, ...definitionsOf(pack));
+  }
+
+  return resolveSupersession(entries);
 }

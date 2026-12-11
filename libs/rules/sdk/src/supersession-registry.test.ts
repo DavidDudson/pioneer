@@ -29,6 +29,21 @@ describe('supersessionOf', () => {
     expect(supersessionOf(registry).isReplaced(sword)).toBe(false);
   });
 
+  test('an ancestry a homebrew pack files as a definition still replaces what it names', () => {
+    const base = new ContentPackBuilder().withId('player-core').withAncestry('elf');
+    const elf = ContentId.parse(base.idOf(ContentKind.Ancestry, 'elf'));
+    const registry = new ContentRegistry();
+    registry.register(base.build());
+    registry.register(
+      new ContentPackBuilder()
+        .withId('house')
+        .withAncestry('moon-elf', { supersedes: [elf] })
+        .build(),
+    );
+
+    expect(supersessionOf(registry).isReplaced(elf)).toBe(true);
+  });
+
   test('a pack kept only for held picks replaces nothing', () => {
     const registry = new ContentRegistry();
     registry.register(official.build());

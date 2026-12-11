@@ -45,7 +45,7 @@ function uniqueSlugs(entries: ReadonlyArray<{ readonly slug: EntrySlug }>): bool
  * Every pack entry cites its sources, as the `ContentEntry` envelope does (ADR-0005), so the catalog can check packs
  * against the book registry before Epic 2.3 moves them onto the envelope.
  */
-const sourced = { sources: envelope.sources };
+const sourced = { sources: envelope.sources, supersedes: envelope.supersedes };
 
 /**
  * An ancestry with its rule elements: the features it grants (Keen Eyes) and its ancestry feat slots. Absent for a pack
