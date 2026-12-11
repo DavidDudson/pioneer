@@ -4667,7 +4667,7 @@
         "tradition": "arcane",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": ["feat:sorcerer-dedication:draconic-arcane"]
+        "predicate": ["feat:sorcerer-dedication:draconic:arcane"]
       },
       {
         "key": "SpellcastingEntry",
@@ -4675,7 +4675,7 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": ["feat:sorcerer-dedication:draconic-divine"]
+        "predicate": ["feat:sorcerer-dedication:draconic:divine"]
       },
       {
         "key": "SpellcastingEntry",
@@ -4683,7 +4683,7 @@
         "tradition": "occult",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": ["feat:sorcerer-dedication:draconic-occult"]
+        "predicate": ["feat:sorcerer-dedication:draconic:occult"]
       },
       {
         "key": "SpellcastingEntry",
@@ -4691,7 +4691,7 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": ["feat:sorcerer-dedication:draconic-primal"]
+        "predicate": ["feat:sorcerer-dedication:draconic:primal"]
       },
       {
         "key": "SpellcastingEntry",
@@ -45153,20 +45153,8 @@
             "label": "Diabolic"
           },
           {
-            "value": "draconic-arcane",
-            "label": "Draconic (Arcane)"
-          },
-          {
-            "value": "draconic-divine",
-            "label": "Draconic (Divine)"
-          },
-          {
-            "value": "draconic-occult",
-            "label": "Draconic (Occult)"
-          },
-          {
-            "value": "draconic-primal",
-            "label": "Draconic (Primal)"
+            "value": "draconic",
+            "label": "Draconic"
           },
           {
             "value": "elemental",
@@ -45191,6 +45179,31 @@
         ],
         "prompt": "Select a bloodline.",
         "rollOption": "feat:sorcerer-dedication"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "draconic-exemplar",
+        "rollOption": "feat:sorcerer-dedication:draconic",
+        "prompt": "Select an exemplar.",
+        "choices": [
+          {
+            "value": "arcane",
+            "label": "Arcane"
+          },
+          {
+            "value": "divine",
+            "label": "Divine"
+          },
+          {
+            "value": "occult",
+            "label": "Occult"
+          },
+          {
+            "value": "primal",
+            "label": "Primal"
+          }
+        ],
+        "predicate": ["feat:sorcerer-dedication:draconic"]
       },
       {
         "key": "Proficiency",

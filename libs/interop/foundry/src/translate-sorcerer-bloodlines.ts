@@ -84,24 +84,40 @@ interface Offered {
   readonly label: string;
   readonly tradition: string;
   readonly initial: string;
+  /** The facts that say the bloodline was picked: a draconic one also names its exemplar. */
+  readonly picked: string;
 }
 
-/** A draconic bloodline is offered once for each exemplar, as the exemplar sets the tradition. */
+const EXEMPLAR_FLAG = 'draconic-exemplar';
+
+/** A bloodline's value in the pick: its slug, without `bloodline-`. */
+const valueOf = (slug: string): string => slug.replace('bloodline-', '');
+
+/** One entry per bloodline and, for a draconic one, per exemplar, as the exemplar sets the tradition. */
 const OFFERED: ReadonlyArray<Offered> = BLOODLINES.flatMap(
   ({ slug, name, traditions, initial }): ReadonlyArray<Offered> => {
-    const value = slug.replace('bloodline-', '');
+    const value = valueOf(slug);
 
-    return traditions.map((tradition): Offered =>
-      traditions.length === 1
-        ? { value, label: name, tradition, initial }
-        : { value: `${value}-${tradition}`, label: `${name} (${capitalise(tradition)})`, tradition, initial },
-    );
+    return traditions.map((tradition): Offered => ({
+      value,
+      label: name,
+      tradition,
+      initial,
+      picked:
+        traditions.length === 1 ? `${SORCERER_DEDICATION}:${value}` : `${SORCERER_DEDICATION}:${value}:${tradition}`,
+    }));
   },
 );
 
+/** The bloodlines Sorcerer Dedication lists, each once. */
+const LISTED = BLOODLINES.map(({ slug, name }) => ({ value: valueOf(slug), label: name }));
+
+const DRACONIC_VALUE = valueOf(DRACONIC);
+
 /**
- * Sorcerer Dedication: the bloodline the archetype picks, a draconic one with its exemplar, which grants no ability of
- * its own. The pick sets `feat:sorcerer-dedication:<bloodline>`, which Basic Bloodline Spell reads.
+ * Sorcerer Dedication: the bloodline the archetype picks, once for a draconic one, then the exemplar a draconic
+ * bloodline asks for, which grants no ability of its own. The picks set `feat:sorcerer-dedication:<bloodline>` and, for
+ * draconic, `feat:sorcerer-dedication:draconic:<tradition>`, which Basic Bloodline Spell reads.
  */
 export const SORCERER_DEDICATION_RULES: Planned = [
   {
@@ -109,13 +125,21 @@ export const SORCERER_DEDICATION_RULES: Planned = [
     flag: 'bloodline',
     rollOption: SORCERER_DEDICATION,
     prompt: 'Select a bloodline.',
-    choices: OFFERED.map(({ value, label }) => ({ value, label })),
+    choices: LISTED,
+  },
+  {
+    key: RuleElementKey.ChoiceSet,
+    flag: EXEMPLAR_FLAG,
+    rollOption: `${SORCERER_DEDICATION}:${DRACONIC_VALUE}`,
+    prompt: 'Select an exemplar.',
+    choices: DRACONIC_TRADITIONS.map((tradition) => ({ value: tradition, label: capitalise(tradition) })),
+    predicate: [`${SORCERER_DEDICATION}:${DRACONIC_VALUE}`],
   },
 ];
 
 /** Basic Bloodline Spell: the initial bloodline spell of the bloodline Sorcerer Dedication picked, in its tradition. */
-export const BASIC_BLOODLINE_SPELL_RULES: Planned = OFFERED.flatMap(({ value, tradition, initial }): Planned => {
-  const predicate = [`${SORCERER_DEDICATION}:${value}`];
+export const BASIC_BLOODLINE_SPELL_RULES: Planned = OFFERED.flatMap(({ tradition, initial, picked }): Planned => {
+  const predicate = [picked];
 
   return [entryOf(tradition, predicate), grant(initial, predicate)];
 });
