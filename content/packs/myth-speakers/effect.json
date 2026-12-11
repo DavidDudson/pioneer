@@ -1047,6 +1047,252 @@
     }
   },
   {
+    "id": "a5bf2569-2b2d-5eb8-85ab-fb541272794d",
+    "pack": "myth-speakers",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-medusa-of-merciless-mysteries",
+    "name": "Spell Effect: Avatar (Medusa of Merciless Mysteries)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "myth-speakers"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "1e607e8d-52bc-5e70-b7da-949f3d568cc3"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Medusa of Merciless Mysteries. biting hair adds 2d6 persistent poison damage."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 60,
+            "climb": 60
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "biting-hair",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["poison", "reach-15", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "jarring-prophecy",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["mental", "unarmed", "versatile-sonic"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "mental",
+                "modifier": 3
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "0b32c895-db8a-5891-b213-7bad85afeba9",
+    "pack": "myth-speakers",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-will-of-the-winds",
+    "name": "Spell Effect: Avatar (Will of the Winds)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "myth-speakers"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "8a0eb336-cc39-5e4e-beb3-649032ec311e"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Avatar Will of the Winds."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 40,
+            "fly": 70
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "air-blast",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["air", "reach-20", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d8",
+                "damageType": "bludgeoning",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "thunderclap",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["electricity", "unarmed", "versatile-sonic"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "electricity",
+                "modifier": 3
+              }
+            }
+          ],
+          "traits": []
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["difficult-terrain", "greater-difficult-terrain"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "9e2fc63f-fa5b-5de9-847e-431d16b97254",
     "pack": "myth-speakers",
     "kind": "effect",

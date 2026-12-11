@@ -5505,6 +5505,1430 @@
     }
   },
   {
+    "id": "e6e5f594-0b5d-5845-ba0c-9a636757aa82",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-beast-of-the-boughs",
+    "name": "Spell Effect: Avatar (Beast of the Boughs)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "63107660-1f7f-5afa-875a-76dde356b8f0"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Beast of the Boughs."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 70,
+            "fly": 70
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "devouring-jaws",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["deadly-3d10", "reach-15", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "piercing",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "0ac192f7-d4ad-585d-8e36-538336a72b2b",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-blood-of-planets",
+    "name": "Spell Effect: Avatar (Blood of Planets)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "d101b9d5-8be8-5b49-bbb0-986cf22b8ba4"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Blood of Planets."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "burrow": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "avalanche-of-molten-stone",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "unarmed", "versatile-b"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "fire",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "cleansing-eruption",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["fire", "unarmed"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "fire",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["difficult-terrain", "greater-difficult-terrain"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "98b1cd3a-db71-56a3-9918-ca9e51872028",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-devourer-of-lost-time",
+    "name": "Spell Effect: Avatar (Devourer of Lost Time)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "e7cd54f7-b7cd-52ec-bd41-c049b704f93c"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Devourer of Lost Time."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 30,
+            "fly": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "devour-potential",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "unarmed", "void"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "void",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "scream-of-loss",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "void"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "void",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "dd10f0f2-eb36-5409-bf4a-640b4f76eb28",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-general-of-endless-battle",
+    "name": "Spell Effect: Avatar (General of Endless Battle)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "d92b78f7-4255-5b5f-beba-9a9bfd315fff"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. General of Endless Battle."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 70
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "final-strike",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "fatal-d12", "reach-15", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d8",
+                "damageType": "slashing",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["immobilized"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "622bec32-f9c8-51b3-9031-235ef0cf3726",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-incarnate-dungeon-burrow",
+    "name": "Spell Effect: Avatar (Incarnate Dungeon, burrow)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "9cf8b886-517e-5ff6-ad19-d395ff3997af"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Incarnate Dungeon (burrow Speed 50 feet). dungeon trap also has Grab."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "burrow": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "dungeon-trap",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10", "unarmed", "versatile-b", "versatile-p"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "deadly-darts",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "versatile-poison"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "70fb1044-29aa-5c39-a2a8-7891ea0ff93e",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-incarnate-dungeon-fly",
+    "name": "Spell Effect: Avatar (Incarnate Dungeon, fly)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "9cf8b886-517e-5ff6-ad19-d395ff3997af"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Incarnate Dungeon (fly Speed 50 feet). dungeon trap also has Grab."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "fly": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "dungeon-trap",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-10", "unarmed", "versatile-b", "versatile-p"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "slashing",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "deadly-darts",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "versatile-poison"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "piercing",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "5e572aaa-fbae-5561-8fac-31e694bd1687",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-peaceful-reaches",
+    "name": "Spell Effect: Avatar (Peaceful Reaches)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "a3776931-4836-50b8-a526-457a38660c73"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Peaceful Reaches. garden's cradle also has Grab."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 60
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "gardens-cradle",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "nonlethal", "reach-10", "trip", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "impose-peace",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["nonlethal", "unarmed"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "mental",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["difficult-terrain", "greater-difficult-terrain"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "7efc5f29-bc4e-56f6-86a9-324efcce3821",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-queen-of-the-winter-court",
+    "name": "Spell Effect: Avatar (Queen of the Winter Court)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "51caf543-a7fe-59a6-9dd3-d358686ea2d6"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Queen of the Winter Court."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "fly": 50,
+            "swim": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "queens-caress",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["agile", "reach-15", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "mental",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "monarchs-spite",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["mental", "unarmed", "versatile-cold"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "mental",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "5e724450-807d-57fc-b837-e7b545d9970d",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-ringmaster-of-the-dark-celebration",
+    "name": "Spell Effect: Avatar (Ringmaster of the Dark Celebration)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "d4776236-082c-5d5b-9609-47b9c523a33f"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Ringmaster of the Dark Celebration."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "ringmasters-whip",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "trip", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "slashing",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "feast-of-the-lost",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["acid", "unarmed", "versatile-void"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "acid",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      },
+      {
+        "key": "Immunity",
+        "type": ["difficult-terrain", "greater-difficult-terrain"]
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "ac48d5d5-328e-59e8-ab18-aa233f1bd6ba",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-river-that-splits-the-world",
+    "name": "Spell Effect: Avatar (River that Splits the World)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "256719c8-457e-510d-9e3a-7aab1e77b085"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. River that Splits the World."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "swim": 70
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "parting-mountains",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "unarmed", "versatile-s", "water"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "bludgeoning",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "crash-into-the-sea",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed", "versatile-p", "water"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "bludgeoning",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "e3ceeccc-b8eb-5b7c-ba0d-a56697ae4f76",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-tentacles-from-the-dark",
+    "name": "Spell Effect: Avatar (Tentacles from the Dark)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "f1f7d77a-bb02-52ed-9f8c-377cba0ad4b7"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Tentacles from the Dark. grasping tentacles also has Grab."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 70,
+            "swim": 70
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "grasping-tentacles",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-30", "unarmed"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "bludgeoning",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "bacb47ae-505a-5578-ba3d-1908545e6a14",
+    "pack": "war-of-immortals",
+    "kind": "effect",
+    "slug": "effect:spell-effect-avatar-whisper-hiding-in-shadows",
+    "name": "Spell Effect: Avatar (Whisper Hiding in Shadows)",
+    "level": 10,
+    "rarity": "common",
+    "traits": ["polymorph"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          },
+          {
+            "type": "text",
+            "text": " through "
+          },
+          {
+            "type": "ref",
+            "id": "9b66d415-4290-581f-a03e-3808b2ca244d"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Whisper Hiding in Shadows."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "BattleForm",
+        "form": {
+          "hasHands": true,
+          "size": "huge",
+          "speeds": {
+            "land": 50,
+            "fly": 50
+          },
+          "senses": [
+            {
+              "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb"
+            }
+          ],
+          "armorClass": {
+            "modifier": "25 + @level",
+            "ignoreCheckPenalty": true,
+            "ignoreSpeedReduction": true
+          },
+          "tempHP": 30,
+          "skills": [
+            {
+              "skill": "skill:athletics",
+              "modifier": 35
+            }
+          ],
+          "strikes": [
+            {
+              "slug": "shadowed-touch",
+              "ability": "str",
+              "category": "unarmed",
+              "traits": ["reach-15", "unarmed", "versatile-cold"],
+              "modifier": 33,
+              "damage": {
+                "dice": 6,
+                "die": "d10",
+                "damageType": "void",
+                "modifier": 6
+              }
+            },
+            {
+              "slug": "whisper-of-despair",
+              "ability": "dex",
+              "category": "unarmed",
+              "traits": ["unarmed"],
+              "modifier": 33,
+              "range": 120,
+              "damage": {
+                "dice": 6,
+                "die": "d6",
+                "damageType": "void",
+                "modifier": 6
+              }
+            }
+          ],
+          "traits": []
+        }
+      }
+    ],
+    "data": {
+      "category": "spell",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
     "id": "f2e462f8-e9a0-5064-85e8-ea4d6860badf",
     "pack": "war-of-immortals",
     "kind": "effect",
