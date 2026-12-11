@@ -46,6 +46,23 @@ function buttonOf(host: HTMLElement, name: string): HTMLButtonElement {
   return found;
 }
 
+/** A dismiss action that counts how often it ran. */
+interface CountingDismiss {
+  readonly dismiss: () => Promise<void>;
+  readonly count: () => number;
+}
+
+function countingDismiss(): CountingDismiss {
+  let count = 0;
+
+  return {
+    dismiss: async (): Promise<void> => {
+      count += 1;
+    },
+    count: () => count,
+  };
+}
+
 describe(FormBanner, () => {
   it('is empty when the character is in no form', async () => {
     const { host } = await render(undefined);
@@ -68,23 +85,23 @@ describe(FormBanner, () => {
   });
 
   it('flips the base view with the toggle, and does not dismiss the form', async () => {
-    const dismiss = vi.fn<() => Promise<void>>(async () => undefined);
+    const { dismiss, count } = countingDismiss();
     const { host, baseView } = await render(PLANT, dismiss);
 
     buttonOf(host, 'Show base sheet').click();
 
     expect(baseView()).toBe(true);
-    expect(dismiss).not.toHaveBeenCalled();
+    expect(count()).toBe(0);
   });
 
   it('dismisses the form', async () => {
-    const dismiss = vi.fn<() => Promise<void>>(async () => undefined);
+    const { dismiss, count } = countingDismiss();
     const { host } = await render(PLANT, dismiss);
 
     buttonOf(host, 'Dismiss').click();
 
     await vi.waitFor(() => {
-      expect(dismiss).toHaveBeenCalledTimes(1);
+      expect(count()).toBe(1);
     });
   });
 });

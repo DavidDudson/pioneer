@@ -13,6 +13,7 @@ import {
   RollOption,
   RuleElement,
 } from '@pioneer/rules/sdk';
+import type { ContentPack } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 
 import type { EntryFacts } from './grant-entry';
@@ -20,10 +21,17 @@ import { grantLookup } from './grant-lookup';
 
 /** The `legacy` fact of the one feat in a pack published under `license`. */
 function featLegacy(license: ContentLicense): boolean | undefined {
-  const registry = new ContentRegistry();
-  registry.register(new ContentPackBuilder().withLicense(license).withFeat('sudden-charge').build());
+  const registry = registryOfPack(new ContentPackBuilder().withLicense(license).withFeat('sudden-charge').build());
 
   return grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.legacy;
+}
+
+/** A registry holding `pack`. */
+function registryOfPack(pack: ContentPack): ContentRegistry {
+  const registry = new ContentRegistry();
+  registry.register(pack);
+
+  return registry;
 }
 
 function registryOf(...slugs: ReadonlyArray<string>): ContentRegistry {
@@ -33,10 +41,7 @@ function registryOf(...slugs: ReadonlyArray<string>): ContentRegistry {
     builder.withAncestry(slug);
   }
 
-  const registry = new ContentRegistry();
-  registry.register(builder.build());
-
-  return registry;
+  return registryOfPack(builder.build());
 }
 
 describe('grantLookup', () => {
@@ -52,8 +57,7 @@ describe('grantLookup', () => {
   });
 
   test('gives a heritage the roll option of its ancestry, for a ChoiceSet filter such as item:ancestry:elf', () => {
-    const registry = new ContentRegistry();
-    registry.register(
+    const registry = registryOfPack(
       new ContentPackBuilder().withAncestry('elf').withHeritage('cavern-elf', 'elf').withHeritage('versatile').build(),
     );
 
@@ -73,8 +77,7 @@ describe('grantLookup', () => {
 
   test('flags the facts of a feat from an unsupported pack, and those of any other pack not', () => {
     const pack = new ContentPackBuilder().withFeat('sudden-charge').build();
-    const registry = new ContentRegistry();
-    registry.register(pack);
+    const registry = registryOfPack(pack);
     const feat = (): boolean | undefined => grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.unsupported;
 
     expect(feat()).toBeUndefined();
@@ -83,8 +86,9 @@ describe('grantLookup', () => {
   });
 
   test('holds legacy content back as unsupported until the character has legacy content on', () => {
-    const registry = new ContentRegistry();
-    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Ogl).withFeat('sudden-charge').build());
+    const registry = registryOfPack(
+      new ContentPackBuilder().withLicense(ContentLicense.Ogl).withFeat('sudden-charge').build(),
+    );
 
     const feat = (legacyContent: boolean): boolean | undefined =>
       grantLookup(registry, legacyContent).ofKind(ContentKind.Feat)[0]?.facts?.unsupported;
@@ -94,14 +98,17 @@ describe('grantLookup', () => {
   });
 
   test('never holds back remaster content for want of legacy content', () => {
-    const registry = new ContentRegistry();
-    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Orc).withFeat('sudden-charge').build());
+    const registry = registryOfPack(
+      new ContentPackBuilder().withLicense(ContentLicense.Orc).withFeat('sudden-charge').build(),
+    );
+
     expect(grantLookup(registry).ofKind(ContentKind.Feat)[0]?.facts?.unsupported).toBeUndefined();
   });
 
   test('holds a legacy ancestry back as unsupported until the character has legacy content on', () => {
-    const registry = new ContentRegistry();
-    registry.register(new ContentPackBuilder().withLicense(ContentLicense.Ogl).withAncestry('fleshwarp').build());
+    const registry = registryOfPack(
+      new ContentPackBuilder().withLicense(ContentLicense.Ogl).withAncestry('fleshwarp').build(),
+    );
 
     const ancestry = (legacyContent: boolean): EntryFacts | undefined =>
       grantLookup(registry, legacyContent).ofKind(ContentKind.Ancestry)[0]?.facts;
@@ -118,21 +125,20 @@ describe('grantLookup', () => {
   });
 
   test('finds backgrounds and classes, the other kinds a character picks in a root slot', () => {
-    const registry = new ContentRegistry();
-    registry.register(
+    const registry = registryOfPack(
       new ContentPackBuilder()
         .withBackground('farmhand', [['con']])
         .withClass('fighter', ['str'])
         .build(),
     );
+
     const lookup = grantLookup(registry);
     expect(lookup.ofKind(ContentKind.Background).map((entry) => String(entry.slug))).toEqual(['farmhand']);
     expect(lookup.ofKind(ContentKind.Class).map((entry) => String(entry.slug))).toEqual(['fighter']);
   });
 
   test("finds deities, with what each says of its follower as Foundry's deity sets it", () => {
-    const registry = new ContentRegistry();
-    registry.register(
+    const registry = registryOfPack(
       new ContentPackBuilder()
         .withDeity('sarenrae', {
           sanctification: { modal: 'can', what: ['holy'] },
@@ -144,6 +150,7 @@ describe('grantLookup', () => {
         .withDeity('irori', { font: ['heal'], weapons: ['fist'] })
         .build(),
     );
+
     const [sarenrae, irori] = grantLookup(registry).ofKind(ContentKind.Deity);
     expect(sarenrae?.characterOptions?.map(String)).toEqual([
       'deity:primary:sanctification:can:holy',
@@ -163,13 +170,13 @@ describe('grantLookup', () => {
   });
 
   test('exposes the level, rarity, traits and description of an envelope entry, and only the standing of an ancestry', () => {
-    const registry = new ContentRegistry();
-    registry.register(
+    const registry = registryOfPack(
       new ContentPackBuilder()
         .withAncestry('human')
         .withFeat('sudden-charge', { level: 3, traits: ['fighter'] })
         .build(),
     );
+
     const lookup = grantLookup(registry);
     const [feat] = lookup.ofKind(ContentKind.Feat);
     expect(Number(feat?.facts?.level)).toBe(3);
@@ -206,8 +213,7 @@ describe('grantLookup', () => {
   test('finds ancestry features, and an ancestry with the rule elements that grant them', () => {
     const builder = new ContentPackBuilder().withAncestryFeature('keen-eyes');
     const grant = { key: 'GrantItem', item: builder.idOf(ContentKind.AncestryFeature, 'keen-eyes') };
-    const registry = new ContentRegistry();
-    registry.register(builder.withAncestry('halfling', { rules: [grant] }).build());
+    const registry = registryOfPack(builder.withAncestry('halfling', { rules: [grant] }).build());
     const lookup = grantLookup(registry);
     const [halfling] = lookup.ofKind(ContentKind.Ancestry);
     expect(halfling?.rules).toEqual([RuleElement.parse(grant)]);
@@ -220,8 +226,7 @@ describe('grantLookup', () => {
       .withHeritage('rock', 'dwarf')
       .withHeritage('changeling');
 
-    const registry = new ContentRegistry();
-    registry.register(builder.build());
+    const registry = registryOfPack(builder.build());
     const heritages = grantLookup(registry).ofKind(ContentKind.Heritage);
     expect(heritages.map((entry) => [String(entry.slug), entry.belongsTo])).toEqual([
       ['rock', builder.idOf(ContentKind.Ancestry, 'dwarf')],
@@ -230,8 +235,7 @@ describe('grantLookup', () => {
   });
 
   test("finds feats, which a background grants, each with its category and level, which a feat slot's query reads", () => {
-    const registry = new ContentRegistry();
-    registry.register(new ContentPackBuilder().withFeat('assurance').build());
+    const registry = registryOfPack(new ContentPackBuilder().withFeat('assurance').build());
     expect(
       grantLookup(registry)
         .ofKind(ContentKind.Feat)
@@ -244,8 +248,7 @@ describe('grantLookup', () => {
       .withClassFeature('doctrine')
       .withClassFeature('cloistered-cleric', { tags: ['cleric-doctrine'] });
 
-    const registry = new ContentRegistry();
-    registry.register(builder.build());
+    const registry = registryOfPack(builder.build());
     const features = grantLookup(registry).ofKind(ContentKind.ClassFeature);
     expect(features.map((entry) => [String(entry.slug), entry.rollOptions.map(String)])).toEqual([
       ['doctrine', ['level:1']],
@@ -255,8 +258,7 @@ describe('grantLookup', () => {
 
   test('finds conditions, roots while they last, each saying whether it carries a value', () => {
     const builder = new ContentPackBuilder().withCondition('encumbered').withCondition('clumsy', [], { valued: true });
-    const registry = new ContentRegistry();
-    registry.register(builder.build());
+    const registry = registryOfPack(builder.build());
     const conditions = grantLookup(registry).ofKind(ContentKind.Condition);
     expect(conditions.map((entry) => [String(entry.slug), entry.valued])).toEqual([
       ['encumbered', false],
@@ -280,8 +282,7 @@ describe('grantLookup replacements', () => {
   const remasterPack = remasterBuilder.withFeat('charge', { supersedes: [legacyId] }).build();
 
   function registryOfBoth(): ContentRegistry {
-    const registry = new ContentRegistry();
-    registry.register(legacyPack);
+    const registry = registryOfPack(legacyPack);
     registry.register(remasterPack);
 
     return registry;

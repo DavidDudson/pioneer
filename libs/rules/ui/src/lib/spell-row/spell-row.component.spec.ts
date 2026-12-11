@@ -12,14 +12,14 @@ import {
   SpellRank,
 } from '@pioneer/rules/sdk';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { ActionUser } from '../actions/action-user';
 import type { UsableLine } from '../actions/action-user';
 import { provideEntryPreviews } from '../entry-preview/entry-preview';
 import type { EntryPreviews, PanelLink } from '../entry-preview/entry-preview';
 import { INLINE_ROLLER } from '../rich-text/inline-roller';
-import type { InlineRoller } from '../rich-text/inline-roller';
+import type { InlineDamageRoll, InlineRoller } from '../rich-text/inline-roller';
 import type { SpellDetailLine } from '../spell-list/spell-detail-line';
 import { SpellListMessage } from '../spell-list/spell-list-messages';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
@@ -65,7 +65,7 @@ function render(spell: SpellDetailLine, { panel, roller, spends = true }: Page =
       provideTanStackQuery(new QueryClient()),
       provideEntryPreviews(previews),
       ...(roller === undefined ? [] : [{ provide: INLINE_ROLLER, useValue: roller }]),
-      ...(spends ? [{ provide: ActionUser, useValue: { use: vi.fn<ActionUser['use']>() } }] : []),
+      ...(spends ? [{ provide: ActionUser, useValue: { use: async (): Promise<void> => undefined } }] : []),
     ],
   });
   const fixture = TestBed.createComponent(SpellRow);
@@ -102,10 +102,14 @@ describe(SpellRow, () => {
   });
 
   it('rolls each damage part from its dice button, named for the spell', () => {
+    const rolled: Array<InlineDamageRoll> = [];
+
     const roller: InlineRoller = {
       hasStatistic: () => false,
-      check: vi.fn<InlineRoller['check']>(),
-      damage: vi.fn<InlineRoller['damage']>(),
+      check: () => undefined,
+      damage: (roll) => {
+        rolled.push(roll);
+      },
     };
 
     const fixture = render(FIREBALL, { roller });
@@ -113,7 +117,7 @@ describe(SpellRow, () => {
     const dice = buttons(fixture).find((button) => button.textContent.includes('6d6 fire'));
     dice?.click();
 
-    expect(roller.damage).toHaveBeenCalledExactlyOnceWith({ node: ROLL, label: 'Fireball' });
+    expect(rolled).toStrictEqual([{ node: ROLL, label: 'Fireball' }]);
   });
 
   it('has no dice button on a page that rolls nothing, and no cast button on one that spends nothing', () => {

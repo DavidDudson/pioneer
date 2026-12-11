@@ -54,12 +54,16 @@ describe(FamiliarAbilities, () => {
   });
 
   it('spends the use under its key when Use is pressed', async () => {
-    const spend = vi.fn<(use: string) => Promise<void>>(spendNothing);
-    const host = await render([RECALL_FAMILIAR], spend);
+    const spent: Array<string> = [];
+
+    const host = await render([RECALL_FAMILIAR], async (use) => {
+      spent.push(use);
+    });
+
     host.querySelector('button')?.click();
 
     await vi.waitFor(() => {
-      expect(spend).toHaveBeenCalledWith('recall-familiar');
+      expect(spent).toStrictEqual(['recall-familiar']);
     });
   });
 

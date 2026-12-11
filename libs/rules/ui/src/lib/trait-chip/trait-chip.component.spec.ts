@@ -35,6 +35,15 @@ const stops = (fixture: ComponentFixture<unknown>): NodeListOf<Element> =>
   // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
   (fixture.nativeElement as HTMLElement).querySelectorAll('[tabindex="0"]');
 
+/** Focuses the chip and waits for the card to show `shown`. */
+async function expectCard(fixture: ComponentFixture<unknown>, shown: string): Promise<void> {
+  stops(fixture)[0]?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(shown);
+  });
+}
+
 describe(TraitChip, () => {
   it('shows the producer label before anything else', async () => {
     const fixture = await render(HELD_TRAIT_PREVIEWS, { trait: FIRE, label: 'Flame' });
@@ -82,31 +91,31 @@ describe(TraitChip, () => {
     const fixture = await render(HELD_TRAIT_PREVIEWS, { trait: FIRE });
 
     expect(stops(fixture)).toHaveLength(1);
-    stops(fixture)[0]?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    await vi.waitFor(() => {
-      fixture.detectChanges();
-      expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('deal fire damage');
-    });
+    await expectCard(fixture, 'deal fire damage');
   });
 
   it('opens a trait with no text on a card that names it', async () => {
     const fixture = await render(HELD_TRAIT_PREVIEWS, { trait: MANIPULATE });
 
-    stops(fixture)[0]?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    await vi.waitFor(() => {
-      fixture.detectChanges();
-      expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Manipulate');
-    });
+    expect(stops(fixture)).toHaveLength(1);
+    await expectCard(fixture, 'Manipulate');
   });
 
   it('fetches the trait when the page holds none, and names an unknown one as missing', async () => {
-    const load = vi.fn<(id: ContentId) => Promise<EntryPreview | undefined>>(async () => undefined);
+    const asked: Array<ContentId> = [];
+
+    const load = async (id: ContentId): Promise<EntryPreview | undefined> => {
+      asked.push(id);
+
+      return undefined;
+    };
+
     const fixture = await render({ preview: (): undefined => undefined, load }, { trait: NOT_A_TRAIT });
 
     stops(fixture)[0]?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(load).toHaveBeenCalledWith(traitId(NOT_A_TRAIT));
+      expect(asked).toStrictEqual([traitId(NOT_A_TRAIT)]);
     });
   });
 });

@@ -37,6 +37,12 @@ function searchBox(fixture: ComponentFixture<LanguageAdd>): HTMLElement | null {
   return host(fixture).querySelector<HTMLElement>('pio-table-picker input');
 }
 
+/** Presses Add language and waits for the picker. */
+async function openPicker(fixture: ComponentFixture<LanguageAdd>): Promise<void> {
+  addButton(fixture)?.click();
+  await fixture.whenStable();
+}
+
 async function choose(fixture: ComponentFixture<LanguageAdd>, label: string): Promise<void> {
   const cell = await vi.waitFor(() => {
     const found = nameCells(host(fixture)).find((each) => each.textContent.trim() === label);
@@ -67,16 +73,14 @@ describe(LanguageAdd, () => {
     const fixture = await render(2);
     expect(host(fixture).textContent).toContain('2 languages left to add');
 
-    addButton(fixture)?.click();
-    await fixture.whenStable();
+    await openPicker(fixture);
     expect(document.activeElement).toBe(searchBox(fixture));
     expect(addButton(fixture)).toBeUndefined();
   });
 
   it('offers each language with its rarity and whether it is known', async () => {
     const fixture = await render(1);
-    addButton(fixture)?.click();
-    await fixture.whenStable();
+    await openPicker(fixture);
 
     await vi.waitFor(() => {
       expect(host(fixture).querySelector('fr-picker-row')?.textContent).toContain('Uncommon');
@@ -84,20 +88,23 @@ describe(LanguageAdd, () => {
   });
 
   it('adds the picked language, then closes and says so', async () => {
-    const add = vi.fn<AddLanguage>(async () => undefined);
-    const fixture = await render(1, add);
-    const added = vi.fn<() => void>();
-    fixture.componentInstance.added.subscribe(() => {
-      added();
+    const saved: Array<string> = [];
+    let added = 0;
+
+    const fixture = await render(1, async (language) => {
+      saved.push(language);
     });
-    addButton(fixture)?.click();
-    await fixture.whenStable();
+
+    fixture.componentInstance.added.subscribe(() => {
+      added += 1;
+    });
+    await openPicker(fixture);
 
     await choose(fixture, 'Elven');
     await vi.waitFor(() => {
-      expect(added).toHaveBeenCalledTimes(1);
+      expect(added).toBe(1);
     });
-    expect(add).toHaveBeenCalledWith('elven');
+    expect(saved).toStrictEqual(['elven']);
     expect(searchBox(fixture)).toBeNull();
   });
 
@@ -106,8 +113,7 @@ describe(LanguageAdd, () => {
       throw new Error('offline');
     });
 
-    addButton(fixture)?.click();
-    await fixture.whenStable();
+    await openPicker(fixture);
 
     await choose(fixture, 'Elven');
     await vi.waitFor(() => {
@@ -118,8 +124,7 @@ describe(LanguageAdd, () => {
 
   it('closes on Escape and returns focus to Add language', async () => {
     const fixture = await render(1);
-    addButton(fixture)?.click();
-    await fixture.whenStable();
+    await openPicker(fixture);
 
     searchBox(fixture)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await fixture.whenStable();

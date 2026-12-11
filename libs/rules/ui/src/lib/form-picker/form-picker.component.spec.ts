@@ -77,11 +77,16 @@ describe(FormPicker, () => {
   });
 
   it('casts when confirmed', async () => {
-    const confirm = vi.fn<() => Promise<void>>(async () => undefined);
+    let confirmed = 0;
+
+    const confirm = async (): Promise<void> => {
+      confirmed += 1;
+    };
+
     const { host } = await render({ picked: 'animal-form:bear', preview: BEAR, confirm });
     buttonOf(host, 'Cast and transform').click();
     await vi.waitFor(() => {
-      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(confirmed).toBe(1);
     });
   });
 
