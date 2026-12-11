@@ -114,9 +114,15 @@ export class SheetCraftingCheck {
       return;
     }
 
-    this.#awaiting.set(this.#rolls.last()?.view.id ?? 0);
+    const before = this.#rolls.last()?.view.id ?? 0;
+
+    this.#awaiting.set(before);
     this.#rolls.typeDc(this.dc());
     this.#rolls.rollAgainst({ name: skill.name, statistic: skill.statistic }, this.dc());
+
+    if ((this.#rolls.last()?.view.id ?? 0) === before) {
+      this.#awaiting.set(undefined);
+    }
   }
 
   protected readonly finish = async (): Promise<void> => {
