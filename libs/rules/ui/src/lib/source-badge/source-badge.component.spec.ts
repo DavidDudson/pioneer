@@ -3,7 +3,7 @@ import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ContentLicense, ProductLine } from '@pioneer/rules/sdk';
 import type { Book, SourceRef } from '@pioneer/rules/sdk';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
 import { SourceBadge, SourceBadgeMode } from './source-badge.component';
@@ -40,12 +40,11 @@ const host = (fixture: ComponentFixture<SourceBadge>): HTMLElement => fixture.na
 /** Opens the popover the way a keyboard does, by focusing the trigger. */
 async function open(fixture: ComponentFixture<SourceBadge>): Promise<string> {
   host(fixture).querySelector('button')?.focus();
-  // The card opens on a timer, so a focus is a macrotask before it shows.
-  await new Promise((resolve) => {
-    setTimeout(resolve, 20);
+  // The card opens on a timer, so wait for it to show rather than guess how long.
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
   });
-  fixture.detectChanges();
-  await fixture.whenStable();
 
   return document.body.textContent;
 }

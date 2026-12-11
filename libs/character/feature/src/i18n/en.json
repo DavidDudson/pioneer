@@ -119,6 +119,24 @@
     "sidePanel": {
       "title": "Content"
     },
+    "knownRitualsHeading": "Known rituals",
+    "knownRituals": {
+      "explain": "A ritual the character knows can be cast with the right skills and casters. Learn one the content defines.",
+      "empty": "No known rituals",
+      "pick": "Pick a ritual",
+      "learn": "Learn ritual",
+      "forget": "Forget",
+      "forgetNamed": "Forget {name}"
+    },
+    "boonsHeading": "Permanent boons",
+    "boons": {
+      "explain": "A permanent boon is an effect whose rules stay in play for good, such as Harvestman’s Blessing. Add one the content defines, and its modifiers show in every breakdown.",
+      "empty": "No permanent boons",
+      "pick": "Pick a boon",
+      "add": "Add boon",
+      "remove": "Remove",
+      "removeNamed": "Remove {name}"
+    },
     "customEffectsHeading": "Custom effects",
     "customEffects": {
       "empty": "No custom effects",
@@ -384,9 +402,11 @@
       "acknowledgementRevoking": "Taking back…",
       "removeConfirm": "Remove {name}? Press again",
       "customHeading": "Items with no content",
-      "customExplain": "The import kept these by the name Pathbuilder gave them because no loaded content has them. They weigh nothing. Remove one once you have added the real item.",
+      "customExplain": "The import kept these by the name Pathbuilder gave them because no loaded content has them. They weigh nothing until you set their Bulk. Remove one once you have added the real item.",
       "customLine": "{name} × {count}",
       "customBadge": "Imported",
+      "customBulkOf": "Bulk of {name}",
+      "customBulkPlaceholder": "L, 0 or a whole number",
       "removing": "Removing…",
       "coinsHeading": "Coins",
       "simplify": {
@@ -398,7 +418,10 @@
       "loot": {
         "heading": "Add or take coins",
         "reasonLabel": "Reason",
-        "reason": { "gift": "Gift", "loot": "Loot" },
+        "reason": {
+          "gift": "Gift",
+          "loot": "Loot"
+        },
         "note": "Note (optional)",
         "cannotTake": "The coins are worth less than that, so they can't be taken.",
         "add": "Add coins",
@@ -414,7 +437,12 @@
         "empty": "No changes to the coins yet.",
         "showAll": "Show every change",
         "amount": "{amount} {coin}",
-        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
+        "coin": {
+          "pp": "pp",
+          "gp": "gp",
+          "sp": "sp",
+          "cp": "cp"
+        },
         "reason": {
           "opening": "Starting coins",
           "purchase": "Shop purchase",
@@ -507,18 +535,22 @@
       "empty": "No formulas to craft from. Add one to the formula book first.",
       "item": "Item",
       "materials": "Raw materials for this item cost {materials}.",
+      "dc": "The DC for this item is {dc}.",
+      "roll": "Roll Crafting",
+      "untrained": "Crafting needs a skill you are trained in. Train it first.",
+      "withheldLevel": "Not offered: {item} is level {level}, above the character’s level.",
+      "withheldRank": "Not offered: {item} is level {level} and needs {rank} in Crafting.",
       "nothing": "nothing",
       "start": "Start project",
       "starting": "Starting",
       "started": "Started",
-      "project": "Crafting {item}: {done} days worked, {setup} days of setup. Raw materials paid: {materials}.",
+      "project": "Crafting {quantity} × {item}: {done} days worked, {setup} days of setup. Raw materials paid: {materials}.",
       "days": "Days worked",
       "work": "Work days",
       "working": "Working",
       "worked": "Worked",
-      "checkExplain": "The setup is done. Roll the Crafting check, then pick the rank you rolled with and the result.",
+      "checkExplain": "The setup is done. Roll the Crafting check, or pick the result you rolled.",
       "rank": {
-        "label": "Rank in Crafting",
         "trained": "Trained",
         "expert": "Expert",
         "master": "Master",
@@ -531,7 +563,9 @@
       "finishing": "Finishing",
       "finished": "Finished",
       "cancel": "Give up",
-      "cancelConfirm": "Give up and take the materials back?"
+      "cancelConfirm": "Give up and take the materials back?",
+      "quantity": "Quantity",
+      "batch": "Made in batches of {batch}."
     },
     "formulaBook": {
       "heading": "Formula book",
@@ -555,8 +589,14 @@
       "source": {
         "feat": "From a feat",
         "purchase": "Bought",
-        "manual": "Added by hand"
-      }
+        "manual": "Added by hand",
+        "featNamed": "From {feat}",
+        "book": "Basic crafter's book"
+      },
+      "startBook": "Add the basic crafter's book",
+      "startBookExplain": "The basic crafter's book gives a character trained in Crafting the formulas for every common item of level 0.",
+      "startingBook": "Adding",
+      "startedBook": "Added"
     },
     "retraining": {
       "heading": "Retraining",
@@ -970,6 +1010,10 @@
       "preparedChange": "Change",
       "preparedDone": "Done",
       "preparedSpell": "{spell} is prepared in {slot}",
+      "investedHeading": "Invested items",
+      "investedCount": "{count} of {max} items invested",
+      "investedOff": "{name} comes off",
+      "investedOn": "{name} is invested",
       "heading": "Rest and preparations"
     },
     "packsHeading": "Content packs",
@@ -1071,6 +1115,10 @@
     "unknownSpell": "That spell is not available to prepare. Choose another.",
     "spellAccessCommon": "That spell is common, so every caster of its tradition has access to it already.",
     "spellAccessFull": "This character has access to {maximum} uncommon, rare and unique spells already, the most a build lists. Remove one first.",
+    "boonUnknown": "That effect is not a boon this build can carry. Choose another.",
+    "boonFull": "This character carries {maximum} permanent boons already, the most a build lists. Remove one first.",
+    "ritualUnknown": "That is not a ritual this character can learn. Choose another.",
+    "ritualFull": "This character knows {maximum} rituals already, the most a build lists. Forget one first.",
     "overrideReasonRequired": "Say why this statistic differs from what the rules give. An override needs a reason.",
     "overrideUnknown": "That override is no longer on the character. Reload the sheet and try again.",
     "overrideFull": "This character has as many overrides as it can hold. Remove one first.",
@@ -1094,6 +1142,7 @@
     "craftingNotSetUp": "The four days of setup are not worked yet. Work them before the check.",
     "craftingNotCraftable": "This item has no price, or is too high a level to craft.",
     "craftingTooHigh": "This item is above the character’s level.",
+    "craftingRankTooLow": "This item needs a higher rank in Crafting than the one reported.",
     "cannotAffordCrafting": "The character’s coins do not cover this. Add coins or choose another item.",
     "retrainingSlotBusy": "This pick is being retrained. Cancel the retraining or finish it first.",
     "retrainingBusy": "This character is retraining already. Finish or cancel it first.",
@@ -1111,6 +1160,8 @@
     "staffSlotNotExpendable": "Only a spell slot of a prepared spellcasting entry can be expended for charges. Choose another.",
     "preparedSlotNotPrepared": "Daily preparations only change prepared spells. Choose a slot of a prepared spellcasting entry.",
     "preparedSlotRepeated": "A slot can be changed once in one daily preparations. Remove the repeat.",
+    "investedItemNotHeld": "That item is not in this character's inventory. Choose another.",
+    "investedItemRepeated": "An item can be invested once. Remove the repeat.",
     "environmentUnknown": "That is not an environment in the content this character uses.",
     "explorationUnknown": "That is not an exploration activity in the content this character uses.",
     "shapeNotShifting": "That item has no shifting rune, so it cannot take another shape.",
@@ -1164,7 +1215,16 @@
     "spendSustainLimit": "That spell has run to the longest it can be sustained.",
     "spendTooManySpells": "There are too many active spells to add another.",
     "spendNoSuchEffect": "That form is no longer on the character.",
-    "spendShiftNotAllowed": "That spell cannot change the character into that form."
+    "spendShiftNotAllowed": "That spell cannot change the character into that form.",
+    "formulaFeatNoGrant": "That feat adds no formulas.",
+    "formulaFeatNotTaken": "The character doesn't have that feat.",
+    "formulaFeatWrongItem": "That feat can't add a formula for this item. It needs a common item of the feat's kind, within its level.",
+    "formulaFeatFull": "That feat's formulas are all chosen. Archive one to make room.",
+    "formulaStartUntrained": "The basic crafter's book needs the character trained in Crafting.",
+    "formulaStartNotListed": "The basic crafter's book holds only common items of level 0.",
+    "craftingFormulaLapsed": "The feat that gave this formula is no longer in the build. Take it again to craft the item.",
+    "craftingNotBatch": "Only one of this item can be made at a time.",
+    "craftingBatchSize": "This item is made in whole batches only."
   },
   "turn": {
     "started": "Your turn begins.",
@@ -1297,6 +1357,7 @@
       "filePlaceholder": "Paste the text of a .pioneer.json file",
       "problem": {
         "malformed": "This isn't a Pioneer character file. Choose the .pioneer.json file Export as JSON saved, or paste all of its text.",
+        "tooLarge": "This file is over {{ megabytes }} MB, more than Pioneer reads. Choose a smaller file.",
         "newerFormat": "This file was saved by a newer Pioneer than this one, so it cannot be read here yet. Update Pioneer and try again.",
         "newerCharacter": "This character was saved by a newer Pioneer than this one, so it cannot be read here yet. Update Pioneer and try again.",
         "invalidCharacter": "This is a Pioneer file, but its character is not valid, so nothing can be imported from it."

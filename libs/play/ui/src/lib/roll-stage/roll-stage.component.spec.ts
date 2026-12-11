@@ -98,14 +98,19 @@ async function render(): Promise<Rendered> {
   return { fixture, presenter: TestBed.inject(RollPresenter) as RecordingPresenter, surfaces };
 }
 
-/** Renders with motion reduced, presents `roll` and returns the toast's status region. */
 interface Toast extends Rendered {
   readonly status: Element | null;
 }
 
-async function toastFor(roll: RollPresentation): Promise<Toast> {
+/** Renders with motion reduced, registers `log` when given, presents `roll` and returns the toast's status region. */
+async function toastFor(roll: RollPresentation, log?: RecordingLog): Promise<Toast> {
   reduceMotion(true);
   const rendered = await render();
+
+  if (log !== undefined) {
+    TestBed.inject(RollLogLauncher).register(log.open);
+  }
+
   rendered.presenter.present(roll);
   await rendered.fixture.whenStable();
 
@@ -143,21 +148,14 @@ describe(RollStage, () => {
   });
 
   it('offers no roll log button while no log is on the page', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(PERCEPTION);
-    await fixture.whenStable();
-    expect(hostOf(fixture).querySelector('[role="status"] button')).toBeNull();
+    const { status } = await toastFor(PERCEPTION);
+    expect(status?.querySelector('button')).toBeNull();
   });
 
   it('opens the roll log from its toast button and puts the toast away', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
     const log = new RecordingLog();
-    TestBed.inject(RollLogLauncher).register(log.open);
-    presenter.present(PERCEPTION);
-    await fixture.whenStable();
-    const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
+    const { fixture, presenter, status } = await toastFor(PERCEPTION, log);
+    const button = status?.querySelector<HTMLButtonElement>('button');
     expect(button?.textContent.trim()).toBe('Roll log');
     button?.click();
     await fixture.whenStable();
@@ -166,12 +164,8 @@ describe(RollStage, () => {
   });
 
   it('holds the toast while its button has the pointer or focus', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    TestBed.inject(RollLogLauncher).register(new RecordingLog().open);
-    presenter.present(PERCEPTION);
-    await fixture.whenStable();
-    const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
+    const { presenter, status } = await toastFor(PERCEPTION, new RecordingLog());
+    const button = status?.querySelector<HTMLButtonElement>('button');
     // Mouseenter does not bubble, so it goes to the toast the button sits in.
     button?.closest('fr-toast')?.dispatchEvent(new MouseEvent('mouseenter'));
     expect(presenter.holds).toStrictEqual([true]);
@@ -209,11 +203,8 @@ describe(RollStage, () => {
   });
 
   it('names no degree for a roll that was not against a DC', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(PERCEPTION);
-    await fixture.whenStable();
-    expect(hostOf(fixture).querySelector('[role="status"]')?.textContent).not.toContain('Takes');
+    const { status } = await toastFor(PERCEPTION);
+    expect(status?.textContent).not.toContain('Takes');
   });
 
   it('shows one toast row per damage type, each in its own colour', async () => {

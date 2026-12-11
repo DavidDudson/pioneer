@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { CharacterId } from './character-fields';
 import {
   addItem,
+  bondItem,
   carryItem,
   EMPTY_INVENTORY,
   InventoryItemId,
@@ -187,5 +189,28 @@ describe('InventorySchema: carrying', () => {
     expect(InventorySchema.safeParse(ropes(INVESTED_MAX + 1, (item) => ({ ...item, invested: true }))).success).toBe(
       false,
     );
+  });
+});
+
+function bondedOf(inventory: Inventory): CharacterId | undefined {
+  return inventory.items.find((each) => each.id === ropeId)?.bondedTo;
+}
+
+describe('bonding', () => {
+  const owner = CharacterId.parse('99999999-9999-4999-8999-999999999999');
+
+  test('an item is bonded to a character, and bonded to none again', () => {
+    const bonded = bondItem(packed(), ropeId, owner);
+
+    expect(bondedOf(bonded)).toBe(owner);
+    expect(bondedOf(bondItem(bonded, ropeId, undefined))).toBeUndefined();
+    expect(InventorySchema.safeParse(bonded).success).toBe(true);
+  });
+
+  test('bonding leaves how it is carried and where it is stowed alone', () => {
+    const bonded = bondItem(packed(), ropeId, owner);
+
+    expect(carryOf(bonded, ropeId)).toStrictEqual(STOWED);
+    expect(containerOf(bonded, ropeId)).toBe(pouchId);
   });
 });

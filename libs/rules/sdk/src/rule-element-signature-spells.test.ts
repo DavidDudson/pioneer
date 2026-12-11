@@ -13,10 +13,11 @@ function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
-/** A bard's signature spells, and the same gated on a level. */
+/** A bard's signature spells, the same gated on a level, and an entry whose every spell is one. */
 const examples: Array<object> = [
   { key: 'SignatureSpells', entry: 'bard' },
   { key: 'SignatureSpells', entry: 'bard', predicate: [{ gte: ['self:level', 3] }] },
+  { key: 'SignatureSpells', entry: 'animist-apparition', every: true },
 ];
 
 describe('SignatureSpells element', () => {
@@ -27,5 +28,9 @@ describe('SignatureSpells element', () => {
   test('names its entry, and nothing else', () => {
     expect(issues({ key: 'SignatureSpells' })).toMatchObject([{ path: ['entry'] }]);
     expect(issues({ key: 'SignatureSpells', entry: 'bard', rank: 1 })).not.toStrictEqual([]);
+  });
+
+  test('every is true or absent', () => {
+    expect(issues({ key: 'SignatureSpells', entry: 'bard', every: false })).not.toStrictEqual([]);
   });
 });

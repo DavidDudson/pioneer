@@ -1,32 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  CampaignInviteService,
-  CampaignPartyService,
-  CampaignService,
-  InMemoryCampaignInviteRepository,
-  InMemoryCampaignPartyRepository,
-  InMemoryCampaignRepository,
-  InMemoryCharacterDirectory,
-  InMemoryMemberDirectory,
-} from '@pioneer/campaign/application';
-import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
+import { newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
-import { problemHandler } from '@pioneer/shared/server';
-import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
-import { Elysia } from 'elysia';
 
-import { campaignRoutes } from './campaign-routes';
-import {
-  itemApprovalService,
-  itemTransferService,
-  keyItemService,
-  packService,
-  partyStashService,
-  ruleLimitService,
-  variantService,
-} from './testing/campaign-pack-fixtures';
+import { campaignApp } from './testing/campaign-app';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -45,42 +23,7 @@ function actingAsAmiri(web: RouteClient): RouteClient {
 }
 
 function app(): RouteClient {
-  const clock = fixedClock('2026-10-10T10:00:00Z');
-  const campaigns = new InMemoryCampaignRepository();
-  const inviteRepository = new InMemoryCampaignInviteRepository();
-  const directory = new InMemoryMemberDirectory();
-  const service = new CampaignService({ campaigns, invites: inviteRepository, directory }, clock);
-  const invites = new CampaignInviteService(campaigns, inviteRepository, clock);
-
-  const partyService = new CampaignPartyService(
-    {
-      campaigns,
-      party: new InMemoryCampaignPartyRepository(campaigns),
-      characters: new InMemoryCharacterDirectory(),
-      directory,
-    },
-    clock,
-  );
-
-  const api = new Elysia().use(problemHandler).use(
-    campaignRoutes(
-      {
-        campaigns: service,
-        invites,
-        party: partyService,
-        packs: packService(campaigns, clock),
-        variants: variantService(campaigns, clock),
-        ruleLimits: ruleLimitService(campaigns, clock),
-        itemApprovals: itemApprovalService(campaigns, clock),
-        keyItems: keyItemService(campaigns, clock),
-        itemTransfers: itemTransferService(campaigns, clock),
-        partyStash: partyStashService(campaigns),
-      },
-      new FakeAuthenticator(),
-    ),
-  );
-
-  return actingAsAmiri(routeClient(api));
+  return actingAsAmiri(campaignApp());
 }
 
 /** The part of a campaign response these tests read. */

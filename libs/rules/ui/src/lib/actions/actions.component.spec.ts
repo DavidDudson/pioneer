@@ -71,25 +71,60 @@ function rowText(fixture: ComponentFixture<ActionsView>, name: string): string {
   return row === undefined ? '' : textOf(row);
 }
 
-function press(fixture: ComponentFixture<ActionsView>, label: string): void {
-  const button = [...hostOf(fixture).querySelectorAll('button')].find((candidate) => textOf(candidate) === label);
-  button?.click();
+/** Presses the buttons labelled `labels`, then lets the view settle. */
+async function press(fixture: ComponentFixture<ActionsView>, ...labels: ReadonlyArray<string>): Promise<void> {
+  for (const label of labels) {
+    [...hostOf(fixture).querySelectorAll('button')].find((candidate) => textOf(candidate) === label)?.click();
+  }
+
+  await fixture.whenStable();
+}
+
+/** The All view of the standing actions after `labels` were pressed. */
+async function filteredBy(...labels: ReadonlyArray<string>): Promise<ComponentFixture<ActionsView>> {
+  const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
+  await press(fixture, ...labels);
+
+  return fixture;
+}
+
+/** The buttons of the standing actions' Now view, as a page with no roller and no user shows it. */
+async function plainButtons(): Promise<Array<HTMLButtonElement>> {
+  const fixture = await render(STANDING_ACTIONS);
+
+  return [...hostOf(fixture).querySelectorAll('button')];
 }
 
 describe(ActionsView, () => {
   describe('the Now view', () => {
-    it('lists the usable actions of the mode grouped by cost, by name in each group, leaving out those that cannot be used', async () => {
-      const fixture = await render(STANDING_ACTIONS);
+    it.each([
+      {
+        title:
+          'lists the usable actions of the mode grouped by cost, by name in each group, leaving out those that cannot be used',
+        lines: STANDING_ACTIONS,
+        options: {},
+        headings: ['1 action', '2 actions'],
+        names: ['Demoralize', 'Escape', 'Grapple', 'Stand', 'Stride', 'Disable a Device'],
+      },
+      {
+        title: 'enables Shield Block while a shield is raised',
+        lines: SHIELD_RAISED_ACTIONS,
+        options: {},
+        headings: ['Reaction', '1 action'],
+        names: ['Shield Block', 'Stride'],
+      },
+      {
+        title: 'follows the sheet mode: downtime lists the downtime actions, with no cost',
+        lines: STANDING_ACTIONS,
+        options: { mode: ActionMode.Downtime },
+        headings: ['No cost'],
+        names: ['Earn Income'],
+      },
+    ])('$title', async ({ lines, options, headings, names }) => {
+      const fixture = await render(lines, options);
 
-      expect(headingsOf(fixture)).toStrictEqual(['1 action', '2 actions']);
-      expect(namesOf(fixture)).toStrictEqual([
-        'Demoralize',
-        'Escape',
-        'Grapple',
-        'Stand',
-        'Stride',
-        'Disable a Device',
-      ]);
+      expect(headingsOf(fixture)).toStrictEqual(headings);
+      expect(namesOf(fixture)).toStrictEqual(names);
     });
 
     it('leaves the unusable and dormant ones out', async () => {
@@ -100,30 +135,15 @@ describe(ActionsView, () => {
       expect(text).not.toContain('Shield Block');
     });
 
-    it('sorts by name when prone, not by what the situation calls for', async () => {
-      const fixture = await render(PRONE_ACTIONS);
-
-      expect(namesOf(fixture)).toStrictEqual(['Crawl', 'Demoralize', 'Stand', 'Stride']);
-    });
-
-    it('sorts by name when grabbed', async () => {
-      const fixture = await render(GRABBED_ACTIONS);
-
-      expect(namesOf(fixture)).toStrictEqual(['Demoralize', 'Escape', 'Stride']);
-    });
-
-    it('enables Shield Block while a shield is raised', async () => {
-      const fixture = await render(SHIELD_RAISED_ACTIONS);
-
-      expect(headingsOf(fixture)).toStrictEqual(['Reaction', '1 action']);
-      expect(namesOf(fixture)).toStrictEqual(['Shield Block', 'Stride']);
-    });
-
-    it('follows the sheet mode: downtime lists the downtime actions, with no cost', async () => {
-      const fixture = await render(STANDING_ACTIONS, { mode: ActionMode.Downtime });
-
-      expect(headingsOf(fixture)).toStrictEqual(['No cost']);
-      expect(namesOf(fixture)).toStrictEqual(['Earn Income']);
+    it.each([
+      [
+        'sorts by name when prone, not by what the situation calls for',
+        PRONE_ACTIONS,
+        ['Crawl', 'Demoralize', 'Stand', 'Stride'],
+      ],
+      ['sorts by name when grabbed', GRABBED_ACTIONS, ['Demoralize', 'Escape', 'Stride']],
+    ])('%s', async (_title, lines, names) => {
+      expect(namesOf(await render(lines))).toStrictEqual(names);
     });
 
     it('says so when nothing can be done', async () => {
@@ -141,39 +161,26 @@ describe(ActionsView, () => {
 
   describe('the All view', () => {
     it('lists every action with its status', async () => {
-      const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
+      const fixture = await filteredBy();
 
       expect(namesOf(fixture)).toHaveLength(STANDING_ACTIONS.length);
       expect(rowText(fixture, 'Pick a Lock')).toContain('Unavailable');
       expect(rowText(fixture, 'Stride')).toContain('Available');
     });
 
-    it('filters by mode', async () => {
-      const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
-
-      press(fixture, 'Downtime');
-      await fixture.whenStable();
-
-      expect(namesOf(fixture)).toStrictEqual(['Earn Income']);
-    });
-
-    it('filters by trait, cost and source, all of them together', async () => {
-      const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
-
-      press(fixture, 'attack');
-      press(fixture, '1 action');
-      press(fixture, 'Skill action');
-      await fixture.whenStable();
-
-      expect(namesOf(fixture)).toStrictEqual(['Escape', 'Grapple']);
+    it.each([
+      ['filters by mode', ['Downtime'], ['Earn Income']],
+      [
+        'filters by trait, cost and source, all of them together',
+        ['attack', '1 action', 'Skill action'],
+        ['Escape', 'Grapple'],
+      ],
+    ])('%s', async (_title, labels, names) => {
+      expect(namesOf(await filteredBy(...labels))).toStrictEqual(names);
     });
 
     it('says so when the filters leave nothing', async () => {
-      const fixture = await render(STANDING_ACTIONS, { view: ActionsViewKind.All });
-
-      press(fixture, 'Reaction');
-      press(fixture, 'Basic action');
-      await fixture.whenStable();
+      const fixture = await filteredBy('Reaction', 'Basic action');
 
       expect(textOf(hostOf(fixture))).toContain('No action matches the filters.');
     });
@@ -195,12 +202,21 @@ describe(ActionsView, () => {
 
       expect(rolled.map(({ name }) => name)).toStrictEqual(['Escape']);
     });
+  });
 
-    it('offers no roll button without a roller', async () => {
-      const fixture = await render(STANDING_ACTIONS);
+  it.each([
+    {
+      title: 'offers no roll button without a roller',
+      offered: (button: HTMLButtonElement): boolean => button.matches('[aria-label^="Roll "]'),
+    },
+    {
+      title: 'shows no Use button when the page spends nothing',
+      offered: (button: HTMLButtonElement): boolean => textOf(button) === 'Use',
+    },
+  ])('$title', async ({ offered }) => {
+    const buttons = await plainButtons();
 
-      expect(hostOf(fixture).querySelectorAll('button[aria-label^="Roll "]')).toHaveLength(0);
-    });
+    expect(buttons.filter((button) => offered(button))).toStrictEqual([]);
   });
 });
 
@@ -237,11 +253,6 @@ function upToTwo(line: ActionLine): ActionLine {
 
 describe('using an action', () => {
   const variable = STANDING_ACTIONS.slice(0, 1).map((line) => upToTwo(line));
-
-  it('shows no Use button when the page spends nothing', async () => {
-    const fixture = await render(STANDING_ACTIONS);
-    expect(buttonsOf(fixture).filter((button) => textOf(button) === 'Use')).toHaveLength(0);
-  });
 
   it('uses the action when its Use button is clicked', async () => {
     const { user, used } = recorder();

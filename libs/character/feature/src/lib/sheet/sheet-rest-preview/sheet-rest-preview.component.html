@@ -1,0 +1,16 @@
+<fr-stack gap="xs">
+  <fr-text weight="semibold">{{ title() | transloco }}</fr-text>
+  <fr-list>
+    @for (line of lines(); track $index) {
+      <fr-list-item>{{ line.key | transloco: line.params }}</fr-list-item>
+    }
+  </fr-list>
+  <fr-stack direction="horizontal" gap="sm" wrap>
+    <fr-async-button [action]="confirm()" [disabled]="disabled()" [describeError]="describeError">
+      {{ 'character.sheet.rest.confirm' | transloco }}
+    </fr-async-button>
+    <fr-button [variant]="cancelVariant" [disabled]="disabled()" (pressed)="cancelled.emit()">
+      {{ 'character.sheet.rest.cancel' | transloco }}
+    </fr-button>
+  </fr-stack>
+</fr-stack>

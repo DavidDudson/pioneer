@@ -27,6 +27,7 @@ import type { Temporal } from '@pioneer/shared/kernel';
 
 import { checkConsumable, consumableInventory } from './play-consumable';
 import { WAND_MESSAGES } from './play-defaults';
+import { investedAfter, investedOf } from './play-invested';
 import { preparedAfter, preparedPicksOf } from './play-prepared';
 import { checkShield, shieldInventoryAfter, shieldsOf } from './play-shield';
 
@@ -99,7 +100,8 @@ export function changesInventory(command: PlayEdit): boolean {
     isWandCommand(command) ||
     isShieldCommand(command) ||
     isConsumableCommand(command) ||
-    preparedPicksOf(command).length > 0
+    preparedPicksOf(command).length > 0 ||
+    investedOf(command) !== undefined
   );
 }
 
@@ -112,8 +114,10 @@ export function inventoryAfter(edit: InventoryEdit, command: PlayEdit): Characte
     return wanded(edit, command);
   }
 
-  if (preparedPicksOf(command).length > 0) {
-    return preparedAfter(edit, command);
+  if (preparedPicksOf(command).length > 0 || investedOf(command) !== undefined) {
+    const prepared = preparedAfter(edit, command);
+
+    return investedAfter({ character: prepared ?? edit.character, now: edit.now }, command) ?? prepared;
   }
 
   if (isConsumableCommand(command)) {

@@ -262,7 +262,8 @@
         "day": "pro Tag",
         "week": "pro Woche",
         "month": "pro Monat",
-        "year": "pro Jahr"
+        "year": "pro Jahr",
+        "polymorphEffect": "pro Polymorph-Effekt"
       }
     },
     "richText": {
@@ -408,7 +409,8 @@
         "day": "Bei der nächsten täglichen Vorbereitung.",
         "week": "Eine Woche nach der Verwendung.",
         "month": "Einen Monat nach der Verwendung.",
-        "year": "Ein Jahr nach der Verwendung."
+        "year": "Ein Jahr nach der Verwendung.",
+        "polymorphEffect": "Wenn der Polymorph-Effekt endet."
       },
       "emptyAll": "Keine Aktion passt zu den Filtern.",
       "filters": "Filter",

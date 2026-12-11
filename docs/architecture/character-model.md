@@ -323,6 +323,12 @@ the same edit, and `apply` writes the ledger entry as a purchase. `ArchiveFormul
 a formula is archived, never deleted (ADR-0062). The service refuses an item no loaded pack has, a formula the book
 has already, an archive of one it lacks and a restore of one not archived, and the same cost check as a shop purchase
 refuses a buy the coins don't cover. Schema version 27.
+Formulas from feats and the basic crafter's book (#2887) are data too (`formula-grants.json`, like the Earn Income
+table, ADR-0064). A feat that grants formulas (Alchemical Crafting, Magical Crafting) lets the player pick a number of
+common items of a trait up to a level; `AddFormula` with a `feat` is refused when the character lacks the feat, the
+item is not of its kind, or the feat's formulas are all picked. A formula a feat taught lapses with the feat: crafting
+it is refused until the character has the feat again. `StartFormulas` adds every common level 0 item the book lacks,
+source `book`, and is refused to a character not trained in Crafting.
 A `RepertoireSpells` element ([ADR-0062](../adr/0062-repertoire-spells-are-a-rule-element.md)) fills the first
 repertoire slot of a rank with a spell the entry must know: a sorcerer's bloodline gift, an oracle's granted
 spell. The slot reads filled and `granted` in the character read, offers that spell alone, and shows on the
@@ -337,8 +343,16 @@ the degree of the Crafting check and refuses before the setup is worked. A succe
 and pays the rest of the price, less what each extra day takes off: a day of Earn Income for the item's level at that
 degree (`craftingOutcome`, never below nothing). A failure makes nothing and returns all the materials; a critical
 failure spoils a tenth of them. `CancelCrafting` gives the project up with the materials back. Every coin movement is
-a `crafting` ledger entry. The rank is the player's to report, as with Earn Income; the rank an item level needs is
-not enforced yet. Schema version 28.
+a `crafting` ledger entry. The rank is the player's to report, as with Earn Income. `StartCrafting` carries it and
+is refused when the item's level needs a higher one (#2883): the table is data (`crafting-rank.json`, like the Earn
+Income table, ADR-0064), master from level 9 and legendary from level 17. The Crafting section leaves such items out
+and says why. Schema version 28.
+Batch crafting (#2888): an item sold in batches (10 arrows for 1 sp) is made in whole
+batches. `StartCrafting` takes an optional `quantity`, one batch when absent. The project keeps
+it with the price of that many (`purchaseCost`), the materials are half of that, and
+`FinishCrafting` adds the items as one inventory line of that quantity. An item sold singly
+is made one at a time, and a part of a batch is refused (`batchRefusal`). The Crafting section
+asks for the quantity only for an item sold in batches. Schema version 29.
 
 A focus entry has the focus spells its `FocusSpells` elements name
 ([ADR-0050](../adr/0050-focus-spells-are-rule-elements.md)), cast heightened to half the level rounded up, focus

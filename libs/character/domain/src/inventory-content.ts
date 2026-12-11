@@ -3,6 +3,7 @@ import type { ContentEntry, ContentId, ContentRegistry, Usage } from '@pioneer/r
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
+import type { CharacterId } from './character-fields';
 import { InventoryRefusalField } from './inventory';
 import type { Inventory, InventoryItem, InventoryItemId, InventoryRefusal } from './inventory';
 import { CarryState, HANDS_MAX, ONE_HAND } from './item-carry';
@@ -66,7 +67,18 @@ const INVESTED = Trait.parse('invested');
 export function isWearable(entry: ItemEntry): boolean {
   const usage = usageOf(entry);
 
-  return entry.kind === ContentKind.Armor || (usage !== undefined && usage.type !== UsageType.Held);
+  return (
+    entry.kind === ContentKind.Armor ||
+    (usage !== undefined && usage.type !== UsageType.Held && usage.type !== UsageType.Bonded)
+  );
+}
+
+/**
+ * Whether `item` is bonded to `owner`: its content has the bonded usage and the line records the owner. Such an item's
+ * activations work wherever it is, stowed or dropped, as it is not held or worn.
+ */
+export function isBondedTo(item: InventoryItem, entry: ItemEntry, owner: CharacterId): boolean {
+  return usageOf(entry)?.type === UsageType.Bonded && item.bondedTo === owner;
 }
 
 /**

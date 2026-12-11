@@ -111,12 +111,14 @@ export type DeitySpellsElement = z.infer<typeof DeitySpellsElement>;
 /**
  * Gives a spontaneous entry signature spells (ADR-0047): one spell of each rank of its slots, picked from its
  * repertoire at that rank, which it casts heightened to any rank of its slots, or lower down to its own rank, without
- * learning each rank apart. One for an entry not in play, or a prepared one, gives none. A Pioneer element with no
- * Foundry counterpart, like `SpellSlots`.
+ * learning each rank apart. With `every`, every spell of the repertoire is a signature spell instead, with nothing to
+ * pick: the Animist's apparition spells. One for an entry not in play, or a prepared one, gives none. A Pioneer element
+ * with no Foundry counterpart, like `SpellSlots`.
  */
 export const SignatureSpellsElement = z.strictObject({
   key: z.literal(RuleElementKey.SignatureSpells),
   entry: EntrySourceSlug,
+  every: z.literal(true).optional(),
   ...ruleElementBase,
 });
 

@@ -36,6 +36,13 @@
       "formCantCast": "Impossible de lancer des sorts sous {form}.",
       "formCantSpeak": "Impossible de parler sous {form}.",
       "formNoHands": "Aucune main utilisable sous {form}."
+    },
+    "positioning": {
+      "flanking": "Votre compagnon compte comme prenant en tenaille depuis son propre emplacement ou un emplacement vide à {feet} pieds ou moins, choisi pour chaque attaque.",
+      "reactionBlock": "Les créatures que votre compagnon menace ne peuvent pas utiliser de réactions déclenchées par vos actions.",
+      "reactionBlockUnlessHigher": "Les créatures que votre compagnon menace ne peuvent pas utiliser de réactions déclenchées par vos actions, sauf si leur niveau est supérieur au vôtre.",
+      "reactionBlocked": "Votre compagnon la menace, donc elle ne peut pas réagir à vos actions.",
+      "latch": "Votre compagnon peut s'agripper à une créature que vous avez blessée. Une créature plus petite subit une pénalité de {feet} pieds à ses Vitesses et ne peut pas Voler tant qu'elle est agrippée."
     }
   }
 }

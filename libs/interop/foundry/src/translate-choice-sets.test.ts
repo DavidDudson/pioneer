@@ -83,32 +83,28 @@ describe('ChoiceSet from Foundry', () => {
   });
 
   test('a number is a text value, an icon is dropped, and a choice predicate reads bare roll options', () => {
-    const choices = choicesOf(
-      choiceSet({
-        choices: [
-          { img: 'systems/pf2e/icons/one.webp', label: 'PF2E.Yes', value: 1, predicate: ['sheriffs-blessing'] },
-          { label: 'PF2E.No', value: 2 },
-        ],
-      }),
-    );
+    const picked = choiceSet({
+      choices: [
+        { img: 'systems/pf2e/icons/one.webp', label: 'PF2E.Yes', value: 1, predicate: ['sheriffs-blessing'] },
+        { label: 'PF2E.No', value: 2 },
+      ],
+    });
 
-    expect(choices).toEqual([
+    expect(choicesOf(picked)).toEqual([
       { label: 'Yes', value: '1', predicate: ['option:sheriffs-blessing'] },
       { label: 'No', value: '2' },
     ]);
   });
 
   test('a choice gated on the level of its item reads item:level', () => {
-    const choices = choicesOf(
-      choiceSet({
-        choices: [
-          { label: 'PF2E.Yes', value: 'claw' },
-          { label: 'PF2E.No', predicate: [{ gte: ['{item|level}', 4] }], value: 'wings' },
-        ],
-      }),
-    );
+    const gated = choiceSet({
+      choices: [
+        { label: 'PF2E.Yes', value: 'claw' },
+        { label: 'PF2E.No', predicate: [{ gte: ['{item|level}', 4] }], value: 'wings' },
+      ],
+    });
 
-    expect(choices).toEqual([
+    expect(choicesOf(gated)).toEqual([
       { label: 'Yes', value: 'claw' },
       { label: 'No', predicate: [{ gte: ['item:level', 4] }], value: 'wings' },
     ]);

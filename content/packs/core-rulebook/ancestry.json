@@ -47,11 +47,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dwarf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dwarf feat"
       },
@@ -67,11 +67,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dwarf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dwarf feat",
         "predicate": [
@@ -97,11 +97,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dwarf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dwarf feat",
         "predicate": [
@@ -127,11 +127,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dwarf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dwarf feat",
         "predicate": [
@@ -157,11 +157,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:dwarf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Dwarf feat",
         "predicate": [
@@ -250,11 +250,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:elf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Elf feat"
       },
@@ -270,11 +270,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:elf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Elf feat",
         "predicate": [
@@ -300,11 +300,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:elf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Elf feat",
         "predicate": [
@@ -330,11 +330,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:elf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Elf feat",
         "predicate": [
@@ -360,11 +360,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:elf",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Elf feat",
         "predicate": [
@@ -452,11 +452,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:gnome",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Gnome feat"
       },
@@ -472,11 +472,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:gnome",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Gnome feat",
         "predicate": [
@@ -502,11 +502,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:gnome",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Gnome feat",
         "predicate": [
@@ -532,11 +532,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:gnome",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Gnome feat",
         "predicate": [
@@ -562,11 +562,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:gnome",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Gnome feat",
         "predicate": [
@@ -658,11 +658,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goblin",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goblin feat"
       },
@@ -678,11 +678,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goblin",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goblin feat",
         "predicate": [
@@ -708,11 +708,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goblin",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goblin feat",
         "predicate": [
@@ -738,11 +738,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goblin",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goblin feat",
         "predicate": [
@@ -768,11 +768,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goblin",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goblin feat",
         "predicate": [
@@ -865,11 +865,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:halfling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Halfling feat"
       },
@@ -885,11 +885,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:halfling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Halfling feat",
         "predicate": [
@@ -915,11 +915,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:halfling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Halfling feat",
         "predicate": [
@@ -945,11 +945,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:halfling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Halfling feat",
         "predicate": [
@@ -975,11 +975,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:halfling",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Halfling feat",
         "predicate": [
@@ -1066,11 +1066,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:human",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Human feat"
       },
@@ -1086,11 +1086,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:human",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Human feat",
         "predicate": [
@@ -1116,11 +1116,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:human",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Human feat",
         "predicate": [
@@ -1146,11 +1146,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:human",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Human feat",
         "predicate": [
@@ -1176,11 +1176,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:human",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Human feat",
         "predicate": [

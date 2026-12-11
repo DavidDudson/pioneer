@@ -93,6 +93,8 @@ export const UsageType = {
   Tattooed: 'tattooed',
   Implanted: 'implanted',
   Carried: 'carried',
+  /** Bonded to one character, who uses its activations wherever it is (a mirror), not held or worn. */
+  Bonded: 'bonded',
   Other: 'other',
 } as const;
 
@@ -118,7 +120,7 @@ export const Usage = z.discriminatedUnion('type', [
     to: UsageTarget,
   }),
   z.strictObject({
-    type: z.enum([UsageType.Tattooed, UsageType.Implanted, UsageType.Carried, UsageType.Other]),
+    type: z.enum([UsageType.Tattooed, UsageType.Implanted, UsageType.Carried, UsageType.Bonded, UsageType.Other]),
   }),
 ]);
 

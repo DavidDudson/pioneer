@@ -36,6 +36,13 @@
       "formCantCast": "In {form} können keine Zauber gewirkt werden.",
       "formCantSpeak": "In {form} kann nicht gesprochen werden.",
       "formNoHands": "In {form} sind keine Hände zum Einsatz vorhanden."
+    },
+    "positioning": {
+      "flanking": "Dein Gefährte gilt als in die Zange nehmend, von seinem eigenen Feld oder einem leeren Feld innerhalb von {feet} Fuß, für jeden Angriff neu gewählt.",
+      "reactionBlock": "Kreaturen, die dein Gefährte bedroht, können keine Reaktionen nutzen, die durch deine Aktionen ausgelöst werden.",
+      "reactionBlockUnlessHigher": "Kreaturen, die dein Gefährte bedroht, können keine Reaktionen nutzen, die durch deine Aktionen ausgelöst werden, es sei denn, ihre Stufe ist höher als deine.",
+      "reactionBlocked": "Dein Gefährte bedroht diese Kreatur, daher kann sie nicht auf deine Aktionen reagieren.",
+      "latch": "Dein Gefährte kann sich an einer Kreatur festbeißen, der du Schaden zugefügt hast. Eine kleinere Kreatur erhält einen Geschwindigkeitsmalus von {feet} Fuß und kann nicht fliegen, solange sie festgehalten wird."
     }
   }
 }

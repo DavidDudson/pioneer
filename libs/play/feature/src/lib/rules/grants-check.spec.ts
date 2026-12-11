@@ -14,6 +14,9 @@ import type { GrantsCheck, GrantsTexts } from './grants-check';
 import { EXAMPLE_FACTS } from './predicate-verdict';
 import { CheckStatus } from './rules-check';
 
+/** A check that resolved with nothing to report. */
+const RESOLVED = { status: GrantsStatus.Valid, errors: [] } as const;
+
 /** The grants tool with the example texts unless given. */
 function check(texts: Partial<GrantsTexts>): GrantsCheck {
   return checkGrants(
@@ -45,7 +48,7 @@ function itemNames(result: GrantsCheck): Array<string> {
 describe(checkGrants, () => {
   it('opens on an example that resolves, roots in id order, each entry with the chain that granted it', () => {
     expect(check({})).toMatchObject({
-      status: GrantsStatus.Valid,
+      ...RESOLVED,
       items: [
         { name: 'Woodland Elf', via: [] },
         { name: 'Shield Block', via: [] },
@@ -70,7 +73,6 @@ describe(checkGrants, () => {
         'self:level:5',
         'weapon-group:sword',
       ],
-      errors: [],
     });
   });
 
@@ -90,9 +92,8 @@ describe(checkGrants, () => {
     ]);
 
     expect(check({ entries, roots: 'fighter', picks: '' })).toMatchObject({
-      status: GrantsStatus.Valid,
+      ...RESOLVED,
       open: [{ slot: 'fighter:0', options: [] }],
-      errors: [],
     });
   });
 
@@ -107,7 +108,7 @@ describe(checkGrants, () => {
 
   it('grants the picked entry, named by slug, through the choice', () => {
     expect(check({ picks: 'fighter:4 = double-slice' })).toMatchObject({
-      status: GrantsStatus.Valid,
+      ...RESOLVED,
       open: [{ slot: 'fighter:6' }],
       answered: [{ slot: 'fighter:4', pick: 'double-slice' }],
       items: [
@@ -119,7 +120,6 @@ describe(checkGrants, () => {
         { name: 'Bravery' },
         { name: 'Double Slice', via: ['Fighter'] },
       ],
-      errors: [],
     });
   });
 
@@ -231,9 +231,8 @@ describe(checkGrants, () => {
     ]);
 
     expect(check({ entries, roots: 'fighter\nresolve', picks: '', toggles: '' })).toMatchObject({
-      status: GrantsStatus.Valid,
+      ...RESOLVED,
       items: [{ name: 'Resolve' }, { name: 'Steady' }, { name: 'Fighter' }, { name: 'Bravery' }],
-      errors: [],
     });
   });
 });

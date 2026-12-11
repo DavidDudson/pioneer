@@ -2,7 +2,7 @@ import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { provideI18n } from './i18n';
 import type { CountsLoadedKeys } from './remember-loaded-languages';
@@ -21,40 +21,46 @@ async function setup(): Promise<TranslocoService> {
   return TestBed.inject(TranslocoService);
 }
 
+/** The service's `isLoadedTranslation`, which Transloco's typings hide. */
+function loadedKeys(i18n: TranslocoService): CountsLoadedKeys {
+  const instance: object = i18n;
+
+  // SAFETY: Transloco defines `isLoadedTranslation` on the service at runtime; only its typings hide it.
+  return instance as CountsLoadedKeys;
+}
+
 describe(provideI18n, () => {
-  it('formats ICU params and keeps plain apostrophes', async () => {
+  it.each([
+    {
+      name: 'formats ICU params and keeps plain apostrophes',
+      key: 'greeting',
+      params: { name: 'Ezren' },
+      expected: "Hello Ezren, welcome to Paizo's world",
+    },
+    { name: 'formats an ICU plural of none', key: 'characters', params: { count: 0 }, expected: 'No characters' },
+    { name: 'formats an ICU plural of one', key: 'characters', params: { count: 1 }, expected: '1 character' },
+    { name: 'formats an ICU plural of many', key: 'characters', params: { count: 12 }, expected: '12 characters' },
+    { name: 'flattens nested messages into dotted keys', key: 'nested.label', params: {}, expected: 'Nested' },
+  ])('$name', async ({ key, params, expected }) => {
     const i18n = await setup();
-    expect(i18n.translate('greeting', { name: 'Ezren' })).toBe("Hello Ezren, welcome to Paizo's world");
+    expect(i18n.translate(key, params)).toBe(expected);
   });
 
-  it('formats ICU plurals', async () => {
+  it('remembers the keys of a loaded language instead of counting them again', async () => {
     const i18n = await setup();
-    expect(i18n.translate('characters', { count: 0 })).toBe('No characters');
-    expect(i18n.translate('characters', { count: 1 })).toBe('1 character');
-    expect(i18n.translate('characters', { count: 12 })).toBe('12 characters');
-  });
+    const loaded = loadedKeys(i18n);
+    const first = loaded.isLoadedTranslation('en');
+    expect(first).toBeGreaterThan(0);
 
-  it('flattens nested messages into dotted keys', async () => {
-    const i18n = await setup();
-    expect(i18n.translate('nested.label')).toBe('Nested');
-  });
+    // Messages are only ever added, so a later count would be larger; the remembered one is not.
+    i18n.setTranslation({ added: 'Added' }, 'en', { merge: true });
 
-  it('knows a language with messages is loaded without counting them again', async () => {
-    const i18n = await setup();
-    const instance: object = i18n;
-    // SAFETY: Transloco defines `isLoadedTranslation` on the service at runtime; only its typings hide it.
-    const counting = instance as CountsLoadedKeys;
-    expect(counting.isLoadedTranslation('en')).toBeGreaterThan(0);
-    const counted = vi.spyOn(i18n, 'getTranslation');
-    expect(counting.isLoadedTranslation('en')).toBeGreaterThan(0);
-    expect(counted).not.toHaveBeenCalled();
+    expect(loaded.isLoadedTranslation('en')).toBe(first);
   });
 
   it('does not take a language with no messages for loaded', async () => {
     const i18n = await setup();
-    const instance: object = i18n;
-    // SAFETY: Transloco defines `isLoadedTranslation` on the service at runtime; only its typings hide it.
-    expect((instance as CountsLoadedKeys).isLoadedTranslation('es')).toBe(0);
+    expect(loadedKeys(i18n).isLoadedTranslation('es')).toBe(0);
   });
 
   it('shows messages pseudo-localised in a development build on request', async () => {

@@ -10,7 +10,7 @@ import type { ContentPack, PackContentsLoader } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER, provideI18n } from '@pioneer/shared/web';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { GlobalSearch } from './global-search.component';
 
@@ -49,10 +49,26 @@ interface Opened {
 
 /** The layout jsdom does not do: a listbox with height and rows with a touch target's size. */
 function stubLayout(): void {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(220);
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-    DOMRect.fromRect({ width: 220, height: 44 }),
+  const layout = {
+    offsetHeight: { configurable: true, get: (): number => 220 },
+    getBoundingClientRect: { configurable: true, value: (): DOMRect => DOMRect.fromRect({ width: 220, height: 44 }) },
+  };
+
+  const original = Object.entries(layout).map(
+    ([name]) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const,
   );
+
+  Object.defineProperties(HTMLElement.prototype, layout);
+
+  onTestFinished(() => {
+    for (const [name, descriptor] of original) {
+      if (descriptor === undefined) {
+        Reflect.deleteProperty(HTMLElement.prototype, name);
+      } else {
+        Object.defineProperty(HTMLElement.prototype, name, descriptor);
+      }
+    }
+  });
 }
 
 async function open(): Promise<Opened> {

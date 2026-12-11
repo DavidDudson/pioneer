@@ -124,6 +124,47 @@ describe('Player Core companion species', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { attacks: [{ traits: ['agile'] }] } });
   });
 
+  test('all 26 attacks match the Archives of Nethys animal companion pages', () => {
+    // Read from Companions.aspx?ID=66-83 (not the book): each attack as slug, traits, dice and damage type.
+    const expected = {
+      Ape: ['fist||1d8 bludgeoning'],
+      'Arboreal Sapling': ['branch||1d8 bludgeoning'],
+      Badger: ['jaws||1d8 piercing', 'claw|agile|1d6 slashing'],
+      Bat: ['jaws|finesse|1d6 piercing', 'wing|agile,finesse|1d4 slashing'],
+      Bear: ['jaws||1d8 piercing', 'claw|agile|1d6 slashing'],
+      Bird: ['jaws|finesse|1d6 piercing', 'talon|agile,finesse|1d4 slashing'],
+      Boar: ['tusk||1d8 piercing'],
+      Cat: ['jaws|finesse|1d6 piercing', 'claw|agile,finesse|1d4 slashing'],
+      Crocodile: ['jaws||1d8 piercing', 'tail|finesse|1d6 bludgeoning'],
+      Dromaeosaur: ['jaws|finesse|1d8 piercing', 'talon|agile,finesse|1d6 slashing'],
+      Horse: ['hoof|agile|1d6 bludgeoning'],
+      'Horse (Large)': ['hoof|agile|1d6 bludgeoning'],
+      'Riding Drake': ['jaws||1d8 piercing', 'tail||1d6 bludgeoning'],
+      Scorpion: ['stinger||1d6 piercing', 'pincer|agile|1d6 slashing'],
+      Shark: ['jaws||1d8 piercing'],
+      Snake: ['jaws|finesse|1d8 piercing'],
+      Wolf: ['jaws|finesse|1d8 piercing'],
+    } satisfies Record<string, Array<string>>;
+
+    const read = Object.fromEntries(
+      SPECIES.map(({ name, data }) => [
+        String(name),
+        ('block' in data ? data.block.attacks : []).map(
+          ({ slug, traits, damage }) => `${slug}|${traits.join(',')}|${damage.dice}${damage.die} ${damage.damageType}`,
+        ),
+      ]),
+    );
+
+    expect(read).toEqual(expected);
+    expect(Object.values(expected).flat()).toHaveLength(26);
+  });
+
+  test("the scorpion's stinger poison is a special rule of the species, not of the attack", () => {
+    expect(named('Scorpion')?.data).toMatchObject({
+      block: { special: [expect.stringContaining('additional 1d4 poison damage or 2d4 poison damage')] },
+    });
+  });
+
   test('the bird flies 60 feet and its land Speed is 10', () => {
     expect(named('Bird')?.data).toMatchObject({ block: { speed: 10, movement: { fly: 60 } } });
   });

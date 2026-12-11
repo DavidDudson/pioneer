@@ -65,8 +65,8 @@ function rankOf(predicate: unknown): number | undefined {
     return undefined;
   }
 
-  // SAFETY: widening only: Array.isArray narrowed predicate to an array, whose elements are unchecked, so they are unknown.
-  const [statement] = predicate as ReadonlyArray<unknown>;
+  const statements: ReadonlyArray<unknown> = predicate;
+  const [statement] = statements;
   const operands = isFields(statement) ? statement['gte'] : undefined;
 
   if (!Array.isArray(operands) || operands[0] !== LEVEL_PREDICATE_FIELD || typeof operands[1] !== 'number') {
@@ -84,8 +84,8 @@ function fromRank(value: number, rank: number): string {
 /** The slug of the granted item the `DamageAlteration` `raw` reaches by its inline damage, if it reaches one. */
 function damageTarget(raw: Fields, granted: ReadonlyMap<string, string>): string | undefined {
   const { selectors } = raw;
-  // SAFETY: widening only: Array.isArray narrowed selectors to an array, whose elements are unchecked, so they are unknown.
-  const [only, ...others] = Array.isArray(selectors) ? (selectors as ReadonlyArray<unknown>) : [];
+  const listed: ReadonlyArray<unknown> = Array.isArray(selectors) ? selectors : [];
+  const [only, ...others] = listed;
   const flag = others.length === 0 ? flagOf(only, INLINE_DAMAGE) : undefined;
 
   return flag === undefined ? undefined : granted.get(flag);

@@ -3,18 +3,18 @@ import type { Signal } from '@angular/core';
 import { form, FormField, validateStandardSchema } from '@angular/forms/signals';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
+  batchRefusal,
   CharacterPatchField,
   costCoins,
   CraftDays,
   CRAFTING_SETUP_DAYS,
-  craftingOutcome,
-  CraftingResult,
-  EarnRank,
+  ItemQuantity,
 } from '@pioneer/character/domain';
 import {
   AsyncButton,
   Field,
   FieldError,
+  FieldHint,
   Grid,
   injectTranslate,
   Label,
@@ -24,7 +24,7 @@ import {
   Text,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { ContentId, DegreeOfSuccess, DegreeOfSuccessSchema } from '@pioneer/rules/sdk';
+import { ContentId } from '@pioneer/rules/sdk';
 import type { Coin, CopperValue } from '@pioneer/rules/sdk';
 import { coinCounts, OptionPicker } from '@pioneer/rules/ui';
 import * as z from 'zod';
@@ -33,17 +33,28 @@ import { CharacterStore } from '../../data/character-store';
 import { COIN_MESSAGES } from '../inventory/coin-ledger/coin-messages';
 import { describeSaveError } from '../sheet-field';
 import { SheetState } from '../sheet-state';
+import { SheetCraftingCheck } from './sheet-crafting-check/sheet-crafting-check.component';
 import {
-  CRAFT_RANKS,
-  craftableOptions,
-  DEGREE_MESSAGES,
+  batchOf,
+  craftingOffer,
+  craftingSkillOf,
   itemName,
   materialsFor,
   RANK_MESSAGES,
+  Withheld,
 } from './sheet-crafting-options';
+import type { WithheldFormula } from './sheet-crafting-options';
 
 /** What the days field checks: the days the server takes for one edit. */
 const WorkedSchema = z.object({ days: CraftDays });
+
+/** What the quantity field checks: the items one project makes. */
+const QuantitySchema = z.object({ quantity: ItemQuantity });
+
+/** The items a project makes, as typed. */
+interface QuantityModel {
+  readonly quantity: number;
+}
 
 /** The days worked at once. */
 interface WorkedModel {
@@ -57,11 +68,13 @@ interface WorkedModel {
     AsyncButton,
     Field,
     FieldError,
+    FieldHint,
     FormField,
     Grid,
     Label,
     NumberInput,
     OptionPicker,
+    SheetCraftingCheck,
     Stack,
     Text,
     TranslocoPipe,
@@ -79,37 +92,81 @@ export class SheetCrafting {
 
   /** The item to start a project on, while none is under way. */
   protected readonly item = signal<string | undefined>(undefined);
-  /** The rank in Crafting and the degree of the check, for finishing. */
-  protected readonly rank = signal<string | undefined>(undefined);
-  protected readonly degree = signal<string | undefined>(undefined);
 
   protected readonly worked = signal<WorkedModel>({ days: 1 });
   protected readonly workedForm = form(this.worked, (path) => {
     validateStandardSchema(path, WorkedSchema);
   });
 
+  /** The items the project makes, for an item sold in batches. */
+  protected readonly made = signal<QuantityModel>({ quantity: 1 });
+  protected readonly madeForm = form(this.made, (path) => {
+    validateStandardSchema(path, QuantitySchema);
+  });
+
   /** The project under way. */
   protected readonly project = computed(() => this.#sheet.character()?.document.build.crafting);
 
-  protected readonly itemOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
+  /** The rank in the character's Crafting skill, undefined while it is untrained. */
+  protected readonly craftRank = computed(() => craftingSkillOf(this.#sheet.picks.skills())?.rank);
+
+  /** The items on offer for the Crafting rank, and the ones left out with why. */
+  readonly #offer = computed(() => {
     const character = this.#sheet.character();
 
-    return character === undefined ? [] : craftableOptions(character, this.#sheet.equipment.data());
+    return character === undefined
+      ? undefined
+      : craftingOffer(character, this.#sheet.equipment.data(), this.craftRank());
   });
 
-  protected readonly rankOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
+  protected readonly itemOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(
+    () => this.#offer()?.options ?? [],
+  );
+
+  /** Why each formula left out is not offered, in words. */
+  protected readonly withheldLines: Signal<ReadonlyArray<string>> = computed(() => {
     this.#messages();
 
-    return CRAFT_RANKS.map((rank) => ({ value: rank, label: this.#i18n.translate(RANK_MESSAGES[rank]) }));
+    return (this.#offer()?.withheld ?? []).map((formula) => this.#withheldLine(formula));
   });
 
-  protected readonly degreeOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
-    this.#messages();
+  /** How many of the picked item a batch holds; undefined with no item picked. */
+  protected readonly batch: Signal<ItemQuantity | undefined> = computed(() => {
+    const registry = this.#sheet.equipment.data();
+    const item = this.item();
 
-    return Object.values(DegreeOfSuccess).map((degree) => ({
-      value: degree,
-      label: this.#i18n.translate(DEGREE_MESSAGES[degree]),
-    }));
+    return registry === undefined || item === undefined ? undefined : batchOf(registry, item);
+  });
+
+  /** Whether the picked item is sold in batches, so the section asks how many to make. */
+  protected readonly batched = computed(() => (this.batch() ?? 1) > 1);
+
+  /** The items to make: the quantity asked for an item sold in batches, else one. */
+  readonly #quantity = computed(() => {
+    const parsed = ItemQuantity.safeParse(this.batched() ? this.made().quantity : 1);
+
+    return parsed.success ? parsed.data : undefined;
+  });
+
+  /** Whether an item is picked, Crafting is trained and the quantity fits the item's batch, so a project can start. */
+  protected readonly canStart = computed(() => {
+    const batch = this.batch();
+    const quantity = this.#quantity();
+
+    return (
+      this.item() !== undefined &&
+      this.craftRank() !== undefined &&
+      batch !== undefined &&
+      quantity !== undefined &&
+      batchRefusal(batch, quantity) === undefined
+    );
+  });
+
+  /** Whether the formula book has any item to craft, offered or not. */
+  protected readonly hasFormulas = computed(() => {
+    const offer = this.#offer();
+
+    return offer !== undefined && offer.options.length + offer.withheld.length > 0;
   });
 
   /** What starting the picked item costs in raw materials, in coins. */
@@ -117,7 +174,12 @@ export class SheetCrafting {
     this.#messages();
     const registry = this.#sheet.equipment.data();
     const item = this.item();
-    const cost = registry === undefined || item === undefined ? undefined : materialsFor(registry, item);
+    const quantity = this.#quantity();
+
+    const cost =
+      registry === undefined || item === undefined || quantity === undefined
+        ? undefined
+        : materialsFor(registry, item, quantity);
 
     return cost === undefined ? undefined : this.#coins(cost);
   });
@@ -131,65 +193,45 @@ export class SheetCrafting {
       ? undefined
       : this.#i18n.translate('character.sheet.crafting.project', {
           item: itemName(this.#sheet.equipment.data(), project.item),
+          quantity: project.quantity,
           done: project.daysDone,
           setup: CRAFTING_SETUP_DAYS,
           materials: this.#coins(project.materials),
         });
   });
 
-  /** Whether the setup days are worked, so the check can be made. */
-  protected readonly setUp = computed(() => (this.project()?.daysDone ?? 0) >= CRAFTING_SETUP_DAYS);
-
-  /** What the chosen rank and degree do to the project: the item for the rest of its price, or the materials back. */
-  protected readonly outcome: Signal<string | undefined> = computed(() => {
-    this.#messages();
-    const project = this.project();
-    const rank = EarnRank.safeParse(this.rank());
-    const degree = DegreeOfSuccessSchema.safeParse(this.degree());
-
-    if (project === undefined || !rank.success || !degree.success) {
-      return undefined;
-    }
-
-    const result = craftingOutcome(project, { rank: rank.data, degree: degree.data });
-
-    return result.result === CraftingResult.Made
-      ? this.#i18n.translate('character.sheet.crafting.outcomeMade', { pay: this.#coins(result.pay) })
-      : this.#i18n.translate('character.sheet.crafting.outcomeLost', { refund: this.#coins(result.refund) });
-  });
-
   protected readonly start = async (): Promise<void> => {
     const item = this.item();
+    const rank = this.craftRank();
+    const quantity = this.#quantity();
 
-    if (item === undefined) {
+    if (item === undefined || rank === undefined || quantity === undefined) {
       return;
     }
 
-    await this.#characters.patch({ field: CharacterPatchField.StartCrafting, item: ContentId.parse(item) });
+    await this.#characters.patch({
+      field: CharacterPatchField.StartCrafting,
+      item: ContentId.parse(item),
+      rank,
+      quantity,
+    });
+
     this.item.set(undefined);
+    this.made.set({ quantity: 1 });
+  };
+
+  /** Picks the item, and a batch of it when it is sold in batches. */
+  protected readonly pick = (item: string | undefined): void => {
+    const registry = this.#sheet.equipment.data();
+
+    this.item.set(item);
+    this.made.set({ quantity: registry === undefined || item === undefined ? 1 : (batchOf(registry, item) ?? 1) });
   };
 
   protected readonly work = async (): Promise<void> => {
     const { days } = WorkedSchema.parse(this.worked());
 
     await this.#characters.patch({ field: CharacterPatchField.WorkCrafting, days });
-  };
-
-  protected readonly finish = async (): Promise<void> => {
-    const rank = EarnRank.safeParse(this.rank());
-    const degree = DegreeOfSuccessSchema.safeParse(this.degree());
-
-    if (!rank.success || !degree.success) {
-      return;
-    }
-
-    await this.#characters.patch({
-      field: CharacterPatchField.FinishCrafting,
-      rank: rank.data,
-      degree: degree.data,
-    });
-    this.rank.set(undefined);
-    this.degree.set(undefined);
   };
 
   protected readonly cancel = async (): Promise<void> => {
@@ -202,6 +244,17 @@ export class SheetCrafting {
 
     return this.#i18n.translate(key, params);
   };
+
+  /** Why `formula` is not offered, in words. */
+  #withheldLine({ name, level, reason, needs }: WithheldFormula): string {
+    if (reason === Withheld.Level) {
+      return this.#i18n.translate('character.sheet.crafting.withheldLevel', { item: name, level });
+    }
+
+    const rank: string = this.#i18n.translate(RANK_MESSAGES[needs]);
+
+    return this.#i18n.translate('character.sheet.crafting.withheldRank', { item: name, level, rank });
+  }
 
   /** `copper` as coins in words, or "nothing" for none. */
   #coins(copper: CopperValue): string {

@@ -2,6 +2,7 @@ import {
   activationUseKey,
   CarryState,
   heldCount,
+  isBondedTo,
   isInvestable,
   isStaff,
   itemActivationsOf,
@@ -170,11 +171,13 @@ function activationActions(registry: ContentRegistry, character: Character, play
   return character.document.inventory.items.flatMap((held): Array<ItemAction> => {
     const entry = entries.get(held.item);
 
-    if (entry === undefined || held.carry.state === CarryState.Dropped) {
+    const bonded = entry !== undefined && isBondedTo(held, entry, character.id);
+
+    if (entry === undefined || (held.carry.state === CarryState.Dropped && !bonded)) {
       return [];
     }
 
-    const own = heldReasons(held, entry);
+    const own = bonded ? [] : heldReasons(held, entry);
 
     return activations(held).flatMap(({ slug, name, cost, upTo, frequency }): Array<ItemAction> => {
       const key = activationUseKey(held.id, slug);

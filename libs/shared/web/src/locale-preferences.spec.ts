@@ -1,9 +1,11 @@
-import { ApplicationInitStatus, DOCUMENT } from '@angular/core';
+import { ApplicationInitStatus, DOCUMENT, Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
+import type { LoadOptions, Translation } from '@jsverse/transloco';
 import { BodyFont, DistanceUnit, Locale, MonoFont } from '@pioneer/shared/kernel';
 import { throwError } from 'rxjs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Observable } from 'rxjs';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { provideI18n } from './i18n';
 import type { RootLocaleMessages } from './i18n';
@@ -18,6 +20,16 @@ const ENGLISH_AND_GERMAN: RootLocaleMessages = {
   en: async () => ({ hello: 'Hello' }),
   de: async () => ({ hello: 'Hallo' }),
 };
+
+/** A Transloco whose loads fail once the network drops: the loader seam, since a loaded language never asks again. */
+@Injectable()
+class DroppingTransloco extends TranslocoService {
+  public offline = false;
+
+  public override load(path: string, options?: LoadOptions): Observable<Translation> {
+    return this.offline ? throwError(() => new Error('offline')) : super.load(path, options);
+  }
+}
 
 async function setup(
   storage: Storage | undefined = localStorage,
@@ -163,8 +175,11 @@ describe(LocalePreferences, () => {
 
   it('forgets the cache even when the default locale fails to load', async () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ distanceUnit: 'metres' }));
+    TestBed.configureTestingModule({
+      providers: [{ provide: TranslocoService, useExisting: DroppingTransloco }, DroppingTransloco],
+    });
     const preferences = await setup();
-    vi.spyOn(TestBed.inject(TranslocoService), 'load').mockReturnValue(throwError(() => new Error('offline')));
+    TestBed.inject(DroppingTransloco).offline = true;
 
     await expect(preferences.reset()).rejects.toThrow('offline');
 

@@ -6,17 +6,18 @@ companion. It is not a virtual tabletop. Everything is text; there are no images
 This folder is the architecture. Decisions with real alternatives are recorded as ADRs in [`../adr`](../adr), and
 the delivery plan is in [`../roadmap.md`](../roadmap.md).
 
-| Document                                       | Covers                                                                 |
-| ---------------------------------------------- | ---------------------------------------------------------------------- |
-| [rules-engine.md](rules-engine.md)             | Statistics, modifiers, stacking, rule elements, predicates, provenance |
-| [content-model.md](content-model.md)           | Content kinds, books and source references, packs, Foundry import      |
-| [character-model.md](character-model.md)       | Build choices, inventory, play state, overrides, persistence           |
-| [play-and-campaigns.md](play-and-campaigns.md) | Actions, conditions, dice, campaigns, live sync, interop               |
-| [animal-companions.md](animal-companions.md)   | Animal companion rules with citations: tiers, statistics, Command      |
-| [familiars.md](familiars.md)                   | Familiar rules, ability counts, lifecycle, with citations              |
-| [familiar-catalogue.md](familiar-catalogue.md) | Every feat, item and spell touching a familiar, by story               |
-| [familiar-spells.md](familiar-spells.md)       | A witch's familiar as the spell repository, learning, formulas         |
-| [companion-kinds.md](companion-kinds.md)       | Companion kinds: where stat blocks come from, gaps, story changes      |
+| Document                                               | Covers                                                                 |
+| ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| [rules-engine.md](rules-engine.md)                     | Statistics, modifiers, stacking, rule elements, predicates, provenance |
+| [content-model.md](content-model.md)                   | Content kinds, books and source references, packs, Foundry import      |
+| [character-model.md](character-model.md)               | Build choices, inventory, play state, overrides, persistence           |
+| [play-and-campaigns.md](play-and-campaigns.md)         | Actions, conditions, dice, campaigns, live sync, interop               |
+| [animal-companions.md](animal-companions.md)           | Animal companion rules with citations: tiers, statistics, Command      |
+| [familiars.md](familiars.md)                           | Familiar rules, ability counts, lifecycle, with citations              |
+| [familiar-catalogue.md](familiar-catalogue.md)         | Every feat, item and spell touching a familiar, by story               |
+| [familiar-spells.md](familiar-spells.md)               | A witch's familiar as the spell repository, learning, formulas         |
+| [companion-kinds.md](companion-kinds.md)               | Companion kinds: where stat blocks come from, gaps, story changes      |
+| [pioneer-character-file.md](pioneer-character-file.md) | The Pioneer character file: shape, references, versions, import        |
 
 ## Pillars
 

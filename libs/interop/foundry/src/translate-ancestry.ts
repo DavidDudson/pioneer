@@ -1,4 +1,4 @@
-import { ContentKind, slugName } from '@pioneer/rules/sdk';
+import { ContentKind, OwnTrait } from '@pioneer/rules/sdk';
 import type { ContentId, Size } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
@@ -124,9 +124,9 @@ function sizeOf({ size, hands }: FoundryAncestrySystem, log: GapLog): Size | und
 
 /** Ancestry feat slots on Player Core's schedule: feats with the ancestry's trait. */
 function ancestryFeatSlots(input: KindInput): void {
-  const trait = slugName(input.envelope.slug);
   const prompt = `${input.envelope.name} feat`;
-  featSlots({ slot: 'ancestry-feat', trait, prompt, field: 'ancestryFeatLevels' }, ANCESTRY_FEAT_LEVELS, input);
+  const slot = { slot: 'ancestry-feat', trait: undefined, own: OwnTrait.Ancestry, prompt, field: 'ancestryFeatLevels' };
+  featSlots(slot, ANCESTRY_FEAT_LEVELS, input);
 }
 
 /** The ancestry's data, unparsed; undefined when its `system` is not shaped as an ancestry's. */

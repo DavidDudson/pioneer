@@ -8,6 +8,7 @@ import {
   Level,
   Rarity,
   Trait,
+  WebUrl,
 } from '@pioneer/rules/sdk';
 import { InstantCodec } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -21,6 +22,8 @@ const entryFields = {
   level: z.union([ContentLevel, Level]).optional(),
   rarity: z.enum(Rarity),
   traits: z.array(Trait).max(TRAITS_MAX),
+  /** A web page the author cites for the entry; the entry's source is always its own pack and author (ADR-0005). */
+  sourceUrl: WebUrl.optional(),
 };
 
 /** A new entry: its kind is fixed from here on, because the kind is part of its id (ADR-0034). */

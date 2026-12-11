@@ -36,13 +36,16 @@ function rulesOf(raw: Fields): ReadonlyArray<unknown> {
   return rules;
 }
 
+/** A GrantItem of Assurance as Foundry writes it, with the fields given. */
+function grantAssurance(fields: Fields): Fields {
+  return { key: 'GrantItem', uuid: 'Compendium.pf2e.feats-srd.Item.Assurance', ...fields };
+}
+
 describe('GrantItem from Foundry', () => {
   test('preselected choices become choices by flag', () => {
-    const rules = rulesOf({
-      key: 'GrantItem',
-      preselectChoices: { assurance: 'athletics', specialtyCrafting: 'stonemasonry' },
-      uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
-    });
+    const rules = rulesOf(
+      grantAssurance({ preselectChoices: { assurance: 'athletics', specialtyCrafting: 'stonemasonry' } }),
+    );
 
     expect(rules).toEqual([
       {
@@ -54,24 +57,20 @@ describe('GrantItem from Foundry', () => {
   });
 
   test('the flag a grant is named by becomes a slug', () => {
-    const rules = rulesOf({
-      flag: 'dragonBreath',
-      key: 'GrantItem',
-      uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
-    });
+    const rules = rulesOf(grantAssurance({ flag: 'dragonBreath' }));
 
     expect(rules).toEqual([{ key: 'GrantItem', item: ASSURANCE, flag: 'dragon-breath' }]);
   });
 
   test('where the sheet files the grant, and re-evaluating it on update, are dropped', () => {
-    const rules = rulesOf({
-      allowDuplicate: false,
-      key: 'GrantItem',
-      nestUnderGranter: false,
-      predicate: [{ gte: ['self:level', 5] }],
-      reevaluateOnUpdate: true,
-      uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
-    });
+    const rules = rulesOf(
+      grantAssurance({
+        allowDuplicate: false,
+        nestUnderGranter: false,
+        predicate: [{ gte: ['self:level', 5] }],
+        reevaluateOnUpdate: true,
+      }),
+    );
 
     expect(rules).toEqual([
       {
@@ -176,11 +175,7 @@ describe('GrantItem preselected from a pick', () => {
     prompt: 'Select a skill.',
   };
 
-  const grant = {
-    key: 'GrantItem',
-    preselectChoices: { assurance: '{item|flags.system.rulesSelections.skill}' },
-    uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
-  };
+  const grant = grantAssurance({ preselectChoices: { assurance: '{item|flags.system.rulesSelections.skill}' } });
 
   test("a read of the entry's own ChoiceSet pick is a choice reference", () => {
     const { rules, untranslated } = translatedAll([skills, grant]);

@@ -22,6 +22,7 @@ import { withUnderwater } from './environment-fixtures';
 import { FIRE_ITEMS, FIRE_STAFF_SPELLS } from './fire-staff';
 import { HUNTERS_BLADE } from './hunters-blade';
 import { HUNTERS_CLOAK } from './hunters-cloak';
+import { MASTERWORK_SWORD } from './masterwork-sword';
 import { MOVEMENT_CHARM } from './movement-charm';
 import { RuneFixture, RUNES } from './rune-fixtures';
 import { ALCHEMISTS_FIRE, HOLY_WATER } from './thrown-items';
@@ -79,6 +80,8 @@ export const ItemFixture = {
   AlchemistsFire: 'alchemists-fire',
   /** Holy water, a thrown consumable of 1d6 spirit with 1 splash. */
   HolyWater: 'holy-water',
+  /** A cheap sword of level 9, which only a master of Crafting can make. */
+  MasterworkSword: 'masterwork-sword',
   /** A specific magic weapon at level 8: +1 striking, with the flaming rune printed on it. */
   FlameTongue: 'flame-tongue',
   /** Worn boots with an activation once per hour, to count its uses. */
@@ -95,6 +98,8 @@ export const ItemFixture = {
   /** A wand of Fireball: cast once a day at 3rd rank, kept when spent. */
   FireballWand: 'fireball-wand',
   FireballScroll: 'fireball-scroll',
+  /** A mirror bonded to one character, who uses its activation once a day wherever it is. */
+  BondedMirror: 'bonded-mirror',
 } as const;
 
 export type ItemFixture = (typeof ItemFixture)[keyof typeof ItemFixture];
@@ -149,6 +154,7 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       tags: ['starlit-sentinel-weapon'],
     },
   },
+  [ItemFixture.MasterworkSword]: MASTERWORK_SWORD,
   [ItemFixture.LeatherArmor]: {
     kind: ContentKind.Armor,
     data: { bulk: 1, category: 'light', group: 'leather', acBonus: 1, dexCap: 4, checkPenalty: 1 },
@@ -223,6 +229,15 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       activations: [
         { slug: 'take-to-the-skies', name: 'Take to the Skies', frequency: { max: 1, per: 'hour' }, cost: 'two' },
       ],
+    },
+    traits: ['magical'],
+  },
+  [ItemFixture.BondedMirror]: {
+    kind: ContentKind.Equipment,
+    data: {
+      bulk: 'light',
+      usage: { type: 'bonded' },
+      activations: [{ slug: 'scry', name: 'Scry', frequency: { max: 1, per: 'day' }, cost: 'two' }],
     },
     traits: ['magical'],
   },

@@ -1,6 +1,6 @@
 import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { contentIdOf, RollOptionNamespace } from '@pioneer/rules/sdk';
+import { contentIdOf, OWN_TRAIT_SOURCES, RollOptionNamespace } from '@pioneer/rules/sdk';
 import type {
   ChoiceOption,
   ChoiceQuery,
@@ -57,14 +57,16 @@ function byLabel(left: OfferedOption, right: OfferedOption): number {
 
 /**
  * Whether the candidate carries a trait named like the character's class or ancestry, when the query asks for one
- * (`ownTrait`); with two classes (Dual Class) either will do. A query that asks for none is met by every candidate.
+ * (`ownTrait`): the class's, or the ancestry's or heritage's; with two classes (Dual Class) either will do. A query that asks for none is met by every candidate.
  */
 function sharesOwnTrait({ ownTrait }: ChoiceQuery, candidateFacts: PredicateFacts): boolean {
   if (ownTrait === undefined) {
     return true;
   }
 
-  return candidateFacts.tails(ownTrait).some((slug) => candidateFacts.has(`item:trait:${slug}`));
+  return OWN_TRAIT_SOURCES[ownTrait]
+    .flatMap((namespace) => candidateFacts.tails(namespace))
+    .some((slug) => candidateFacts.has(`item:trait:${slug}`));
 }
 
 /**

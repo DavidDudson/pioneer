@@ -126,7 +126,7 @@ export {
   ResourcesSpentSchema,
 } from './resources';
 
-export { abilityFrequencies, characterCounted, itemActivations, itemActivationsOf } from './ability-frequency';
+export { abilityFrequencies, characterCounted, itemActivationsOf } from './ability-frequency';
 
 export type { ActivationsOf, CarriedActivations } from './ability-frequency';
 
@@ -220,6 +220,12 @@ export {
 
 export { PreparedPickProblem } from './prepared-pick-problem';
 
+export { BoonProblem, boonProblem } from './boons';
+
+export { RitualProblem, ritualProblem } from './rituals';
+
+export type { BoonPatch, ContentListPatch, RitualPatch } from './build-grant-patch';
+
 export { SpellAccessProblem, spellAccessProblem } from './spell-access';
 
 export { unplacedFeatBreaks } from './unplaced-feats';
@@ -262,6 +268,7 @@ export type { FamiliarSpellSlot } from './familiar-spells';
 
 export {
   castRanks,
+  everySignatureCastRanks,
   isSignatureKey,
   SignaturePickProblem,
   type SignatureSlot,
@@ -309,13 +316,9 @@ export {
   loreDisplayName,
   type LoreSelection,
   loreSelectionOf,
-  loreSelectorOf,
   loreTopicOf,
-  loreTopicOfChoice,
   type LoreNames,
-  loresOf,
   TypedLore,
-  withCustomLores,
   withoutUnpickedLores,
 } from './custom-lore';
 
@@ -450,7 +453,7 @@ export { authorizedDamage, hasAuthorizedRune, unauthorizedWielder } from './auth
 
 export type { AuthorizedDamage } from './authorized-weapon';
 
-export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, fitsCoating, hasCoatingRune } from './coating';
+export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, hasCoatingRune } from './coating';
 
 export { setItemState } from './inventory-state';
 
@@ -481,6 +484,7 @@ export {
   decodeCharacterDocument,
   CLASS_FEATURES_MAX,
   RITUALS_MAX,
+  BOONS_MAX,
   SPELL_ACCESS_MAX,
   UNPLACED_FEATS_MAX,
   UNPLACED_LANGUAGES_MAX,
@@ -520,11 +524,13 @@ export {
   inventoryRefusal,
   InventorySchema,
   investItem,
+  bondItem,
   ItemQuantity,
   moveItem,
   type NewItem,
   removeItem,
   renameItem,
+  setCustomItemBulk,
   setItemQuantity,
 } from './inventory';
 
@@ -536,6 +542,7 @@ export {
   type InventoryKind,
   isContainer,
   isInvestable,
+  isBondedTo,
   isWearable,
   type ItemContent,
   itemContent,
@@ -808,11 +815,14 @@ export {
   needsRestContent,
 } from './play-needs';
 
+export { reinvest, type ReinvestOutcome, type Reinvestment, type ReinvestRefusal } from './reinvest';
+
 export { applyRestCommand, preparedDaily, refocused, rested, sessionStarted } from './rest-actions';
 
 export { conditionRecovery, restHealing, restRecovery } from './rest-limits';
 
 export {
+  INVESTED_PICKS_MAX,
   isRestCommand,
   PREPARED_PICKS_MAX,
   type PreparedPick,
@@ -888,7 +898,7 @@ export {
 
 export { isStaff } from './staff-items';
 
-export { isWand, itemWands, type WandSpell, wandSpell, wandSpellOf } from './wand-items';
+export { itemWands, type WandSpell, wandSpell } from './wand-items';
 
 export {
   isWandCommand,
@@ -1029,7 +1039,6 @@ export {
   shieldCondition,
   ShieldDamageSchema,
   shieldContent,
-  shieldDamaged,
   shieldHitPoints,
   ShieldProblem,
 } from './shield-commands';
@@ -1083,7 +1092,6 @@ export type { RollAs } from './initiative-roll';
 export {
   AcknowledgeItemBody,
   CharacterItemApprovals,
-  covers,
   ItemAcknowledgementId,
   ItemApproval,
   partitionApproved,
@@ -1143,6 +1151,8 @@ export {
 } from './environments';
 
 export { characterLiftedRestrictions } from './environment-lifts';
+
+export { characterPositioning } from './character-positioning';
 
 export {
   AirRounds,
@@ -1276,7 +1286,21 @@ export { FormulaRefusal, formulaFor, formulaRefusal } from './formula-book';
 
 export { FORMULAS_MAX, FormulaEntry, FormulaSource } from './formula-book-fields';
 
-export { isFormulaPatch } from './formula-patch';
+export {
+  CORE_FORMULA_GRANTS,
+  featFormulasFull,
+  FormulaGrantRefusal,
+  formulaGrantRefusal,
+  formulasFromFeat,
+  heldGrantFeats,
+  isLapsed,
+  isStartingFormula,
+  trainedInCrafting,
+} from './formula-grants';
+
+export type { FormulaGrant, FormulaGrants, GrantedItem } from './formula-grants';
+
+export { isFormulaPatch, STARTING_FORMULAS_MAX } from './formula-patch';
 
 export type { FormulaPatch } from './formula-patch';
 
@@ -1284,10 +1308,22 @@ export { formulaPrice } from './formula-price';
 
 export { CRAFTING_SETUP_DAYS, CraftDays, CraftingProject, CraftProgress, type CraftedItem } from './crafting-fields';
 
+export { CORE_CRAFTING_RANKS, rankForLevel, rankMeetsLevel } from './crafting-rank';
+
+export type { CraftingRankTable } from './crafting-rank';
+
 export { isCraftingPatch } from './crafting-patch';
 
 export type { CraftingPatch } from './crafting-patch';
 
-export { craftingMaterials, craftingOutcome, CraftingRefusal, craftingRefusal, CraftingResult } from './crafting';
+export {
+  BatchRefusal,
+  batchRefusal,
+  craftingMaterials,
+  craftingOutcome,
+  CraftingRefusal,
+  craftingRefusal,
+  CraftingResult,
+} from './crafting';
 
 export type { CraftingCheck, CraftingOutcome } from './crafting';

@@ -254,7 +254,7 @@ interface Blow {
 }
 
 /** `shields` after `item` takes `amount` more, never past its Hit Points; a shield not yet tracked is added unless the character tracks the most. */
-export function shieldDamaged(shields: ShieldDamage, item: InventoryItemId, blow: Blow): ShieldDamage {
+function shieldDamaged(shields: ShieldDamage, item: InventoryItemId, blow: Blow): ShieldDamage {
   const { stats, amount } = blow;
 
   if (!(item in shields) && Object.keys(shields).length >= SHIELDS_MAX) {

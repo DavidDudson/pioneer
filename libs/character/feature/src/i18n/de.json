@@ -119,6 +119,24 @@
     "sidePanel": {
       "title": "Inhalt"
     },
+    "knownRitualsHeading": "Bekannte Rituale",
+    "knownRituals": {
+      "explain": "Ein bekanntes Ritual kann mit den passenden Fertigkeiten und Wirkenden gewirkt werden. Lernen Sie eines, das der Inhalt kennt.",
+      "empty": "Keine bekannten Rituale",
+      "pick": "Ritual wählen",
+      "learn": "Ritual lernen",
+      "forget": "Vergessen",
+      "forgetNamed": "{name} vergessen"
+    },
+    "boonsHeading": "Dauerhafte Gaben",
+    "boons": {
+      "explain": "Eine dauerhafte Gabe ist ein Effekt, dessen Regeln für immer gelten, etwa Harvestmans Segen. Fügen Sie eine hinzu, die der Inhalt kennt, und ihre Modifikatoren erscheinen in jeder Aufschlüsselung.",
+      "empty": "Keine dauerhaften Gaben",
+      "pick": "Gabe wählen",
+      "add": "Gabe hinzufügen",
+      "remove": "Entfernen",
+      "removeNamed": "{name} entfernen"
+    },
     "customEffectsHeading": "Eigene Effekte",
     "customEffects": {
       "empty": "Keine eigenen Effekte",
@@ -384,9 +402,11 @@
       "acknowledgementRevoking": "Wird zurückgenommen …",
       "removeConfirm": "{name} entfernen? Erneut drücken",
       "customHeading": "Gegenstände ohne Inhalt",
-      "customExplain": "Der Import hat diese unter dem Namen behalten, den Pathbuilder ihnen gab, weil kein geladener Inhalt sie enthält. Sie wiegen nichts. Entfernen Sie einen, sobald Sie den echten Gegenstand hinzugefügt haben.",
+      "customExplain": "Der Import hat diese unter dem Namen behalten, den Pathbuilder ihnen gab, weil kein geladener Inhalt sie enthält. Sie wiegen nichts, bis Sie ihre Sperrigkeit festlegen. Entfernen Sie einen, sobald Sie den echten Gegenstand hinzugefügt haben.",
       "customLine": "{name} × {count}",
       "customBadge": "Importiert",
+      "customBulkOf": "Sperrigkeit von {name}",
+      "customBulkPlaceholder": "L, 0 oder eine ganze Zahl",
       "removing": "Wird entfernt …",
       "coinsHeading": "Münzen",
       "simplify": {
@@ -515,18 +535,22 @@
       "empty": "Keine Formeln zum Herstellen. Fügen Sie zuerst eine zum Formelbuch hinzu.",
       "item": "Gegenstand",
       "materials": "Das Rohmaterial für diesen Gegenstand kostet {materials}.",
+      "dc": "Der SG für diesen Gegenstand ist {dc}.",
+      "roll": "Handwerk würfeln",
+      "untrained": "Handwerk erfordert eine Fertigkeit, in der Sie geübt sind. Üben Sie sie zuerst.",
+      "withheldLevel": "Nicht angeboten: {item} hat Stufe {level} und liegt über der Stufe des Charakters.",
+      "withheldRank": "Nicht angeboten: {item} hat Stufe {level} und erfordert {rank} in Handwerk.",
       "nothing": "nichts",
       "start": "Projekt starten",
       "starting": "Wird gestartet",
       "started": "Gestartet",
-      "project": "Herstellen von {item}: {done} Tage gearbeitet, {setup} Tage Vorbereitung. Gezahltes Rohmaterial: {materials}.",
+      "project": "Herstellung von {quantity} × {item}: {done} Tage gearbeitet, {setup} Tage Vorbereitung. Gezahlte Rohmaterialien: {materials}.",
       "days": "Gearbeitete Tage",
       "work": "Tage arbeiten",
       "working": "Wird gearbeitet",
       "worked": "Gearbeitet",
-      "checkExplain": "Die Vorbereitung ist fertig. Würfeln Sie die Probe auf Handwerk und wählen Sie dann den Rang, mit dem Sie gewürfelt haben, und das Ergebnis.",
+      "checkExplain": "Die Vorbereitung ist fertig. Würfeln Sie die Probe auf Handwerk oder wählen Sie das Ergebnis, das Sie gewürfelt haben.",
       "rank": {
-        "label": "Rang in Handwerk",
         "trained": "Geübt",
         "expert": "Experte",
         "master": "Meister",
@@ -539,7 +563,9 @@
       "finishing": "Wird abgeschlossen",
       "finished": "Abgeschlossen",
       "cancel": "Aufgeben",
-      "cancelConfirm": "Aufgeben und das Material zurücknehmen?"
+      "cancelConfirm": "Aufgeben und das Material zurücknehmen?",
+      "quantity": "Menge",
+      "batch": "Wird in Chargen zu {batch} hergestellt."
     },
     "formulaBook": {
       "heading": "Formelbuch",
@@ -563,8 +589,14 @@
       "source": {
         "feat": "Aus einem Talent",
         "purchase": "Gekauft",
-        "manual": "Von Hand hinzugefügt"
-      }
+        "manual": "Von Hand hinzugefügt",
+        "featNamed": "Von {feat}",
+        "book": "Handbuch des Handwerkers"
+      },
+      "startBook": "Handbuch des Handwerkers hinzufügen",
+      "startBookExplain": "Das Handbuch des Handwerkers gibt einer im Handwerk geübten Figur die Formeln aller gewöhnlichen Gegenstände der Stufe 0.",
+      "startingBook": "Wird hinzugefügt",
+      "startedBook": "Hinzugefügt"
     },
     "retraining": {
       "heading": "Umschulung",
@@ -978,6 +1010,10 @@
       "preparedChange": "Ändern",
       "preparedDone": "Fertig",
       "preparedSpell": "{spell} ist in {slot} vorbereitet",
+      "investedHeading": "Investierte Gegenstände",
+      "investedCount": "{count} von {max} Gegenständen investiert",
+      "investedOff": "{name} wird abgelegt",
+      "investedOn": "{name} wird investiert",
       "heading": "Rast und Vorbereitungen"
     },
     "packsHeading": "Inhaltspakete",
@@ -1079,6 +1115,10 @@
     "unknownSpell": "Dieser Zauber steht zum Vorbereiten nicht zur Verfügung. Wählen Sie einen anderen.",
     "spellAccessCommon": "Dieser Zauber ist gewöhnlich, daher hat jeder Zauberwirker seiner Tradition bereits Zugang dazu.",
     "spellAccessFull": "Dieser Charakter hat bereits Zugang zu {maximum} ungewöhnlichen, seltenen und einzigartigen Zaubern, so vielen, wie ein Aufbau auflistet. Entfernen Sie zuerst einen.",
+    "boonUnknown": "Dieser Effekt ist keine Gabe, die dieser Aufbau tragen kann. Wählen Sie einen anderen.",
+    "boonFull": "Diese Figur trägt bereits {maximum} dauerhafte Gaben, so viele wie ein Aufbau höchstens führt. Entfernen Sie zuerst eine.",
+    "ritualUnknown": "Das ist kein Ritual, das diese Figur lernen kann. Wählen Sie ein anderes.",
+    "ritualFull": "Diese Figur kennt bereits {maximum} Rituale, so viele wie ein Aufbau höchstens führt. Vergessen Sie zuerst eines.",
     "overrideReasonRequired": "Geben Sie an, warum sich dieser Wert von dem unterscheidet, was die Regeln ergeben. Eine Überschreibung braucht eine Begründung.",
     "overrideUnknown": "Diese Überschreibung ist nicht mehr beim Charakter. Laden Sie den Bogen neu und versuchen Sie es erneut.",
     "overrideFull": "Dieser Charakter hat so viele Überschreibungen, wie er fassen kann. Entfernen Sie zuerst eine.",
@@ -1102,6 +1142,7 @@
     "craftingNotSetUp": "Die vier Tage Vorbereitung sind noch nicht gearbeitet. Arbeiten Sie sie vor der Probe ab.",
     "craftingNotCraftable": "Dieser Gegenstand hat keinen Preis oder ist zu hochstufig zum Herstellen.",
     "craftingTooHigh": "Dieser Gegenstand liegt über der Stufe des Charakters.",
+    "craftingRankTooLow": "Dieser Gegenstand erfordert einen höheren Rang in Handwerk als den angegebenen.",
     "cannotAffordCrafting": "Die Münzen des Charakters reichen dafür nicht. Fügen Sie Münzen hinzu oder wählen Sie einen anderen Gegenstand.",
     "retrainingSlotBusy": "Diese Wahl wird gerade umgeschult. Brechen Sie die Umschulung ab oder schließen Sie sie zuerst ab.",
     "retrainingBusy": "Dieser Charakter schult bereits um. Schließen Sie die Umschulung zuerst ab oder brechen Sie sie ab.",
@@ -1119,6 +1160,8 @@
     "staffSlotNotExpendable": "Nur ein Zauberplatz eines vorbereiteten Zauberwirker-Eintrags kann für Ladungen verbraucht werden. Wählen Sie einen anderen.",
     "preparedSlotNotPrepared": "Tägliche Vorbereitungen ändern nur vorbereitete Zauber. Wählen Sie einen Platz eines vorbereiteten Zauberwirker-Eintrags.",
     "preparedSlotRepeated": "Ein Platz kann bei einer täglichen Vorbereitung nur einmal geändert werden. Entfernen Sie die Wiederholung.",
+    "investedItemNotHeld": "Dieser Gegenstand befindet sich nicht im Inventar des Charakters. Wählen Sie einen anderen.",
+    "investedItemRepeated": "Ein Gegenstand kann nur einmal investiert werden. Entfernen Sie die Wiederholung.",
     "environmentUnknown": "Das ist keine Umgebung im Inhalt, den dieser Charakter verwendet.",
     "explorationUnknown": "Das ist keine Erkundungsaktivität im Inhalt, den dieser Charakter verwendet.",
     "shapeNotShifting": "Dieser Gegenstand hat keine Wandlungsrune, daher kann er keine andere Form annehmen.",
@@ -1172,7 +1215,16 @@
     "spendSustainLimit": "Dieser Zauber hat die längste Dauer erreicht, für die er aufrechterhalten werden kann.",
     "spendTooManySpells": "Es sind zu viele Zauber aktiv, um einen weiteren hinzuzufügen.",
     "spendNoSuchEffect": "Diese Gestalt ist nicht mehr beim Charakter.",
-    "spendShiftNotAllowed": "Dieser Zauber kann den Charakter nicht in diese Gestalt verwandeln."
+    "spendShiftNotAllowed": "Dieser Zauber kann den Charakter nicht in diese Gestalt verwandeln.",
+    "formulaFeatNoGrant": "Dieses Talent fügt keine Formeln hinzu.",
+    "formulaFeatNotTaken": "Die Figur hat dieses Talent nicht.",
+    "formulaFeatWrongItem": "Dieses Talent kann für diesen Gegenstand keine Formel hinzufügen. Es braucht einen gewöhnlichen Gegenstand der passenden Art und Stufe.",
+    "formulaFeatFull": "Alle Formeln dieses Talents sind gewählt. Archivieren Sie eine, um Platz zu schaffen.",
+    "formulaStartUntrained": "Das Handbuch des Handwerkers setzt voraus, dass die Figur im Handwerk geübt ist.",
+    "formulaStartNotListed": "Das Handbuch des Handwerkers enthält nur gewöhnliche Gegenstände der Stufe 0.",
+    "craftingFormulaLapsed": "Das Talent, das diese Formel gab, gehört nicht mehr zum Aufbau. Wählen Sie es erneut, um den Gegenstand herzustellen.",
+    "craftingNotBatch": "Von diesem Gegenstand lässt sich nur einer auf einmal herstellen.",
+    "craftingBatchSize": "Dieser Gegenstand wird nur in ganzen Chargen hergestellt."
   },
   "turn": {
     "started": "Ihr Zug beginnt.",
@@ -1305,6 +1357,7 @@
       "filePlaceholder": "Fügen Sie den Text einer .pioneer.json-Datei ein",
       "problem": {
         "malformed": "Das ist keine Pioneer-Charakterdatei. Wählen Sie die .pioneer.json-Datei, die „Als JSON exportieren“ gespeichert hat, oder fügen Sie ihren gesamten Text ein.",
+        "tooLarge": "Diese Datei ist größer als {{ megabytes }} MB und damit größer, als Pioneer liest. Wählen Sie eine kleinere Datei.",
         "newerFormat": "Diese Datei wurde von einer neueren Pioneer-Version gespeichert und kann hier noch nicht gelesen werden. Aktualisieren Sie Pioneer und versuchen Sie es erneut.",
         "newerCharacter": "Dieser Charakter wurde von einer neueren Pioneer-Version gespeichert und kann hier noch nicht gelesen werden. Aktualisieren Sie Pioneer und versuchen Sie es erneut.",
         "invalidCharacter": "Das ist eine Pioneer-Datei, aber ihr Charakter ist ungültig, daher kann nichts daraus importiert werden."

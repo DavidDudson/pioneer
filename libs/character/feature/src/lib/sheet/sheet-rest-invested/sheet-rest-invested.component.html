@@ -1,0 +1,18 @@
+@if (shown()) {
+  <fr-stack gap="xs">
+    <fr-text weight="semibold">{{ 'character.sheet.rest.investedHeading' | transloco }}</fr-text>
+    <fr-text variant="caption" tone="subtle">{{
+      'character.sheet.rest.investedCount' | transloco: { count: count(), max: maximum }
+    }}</fr-text>
+    <fr-stack direction="horizontal" gap="xs" wrap>
+      @for (item of items(); track item.id) {
+        <fr-toggle-button
+          [value]="on(item)"
+          [disabled]="disabled() || full(item)"
+          (valueChange)="stage(item, $event)"
+          >{{ item.name }}</fr-toggle-button
+        >
+      }
+    </fr-stack>
+  </fr-stack>
+}

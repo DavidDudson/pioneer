@@ -1,4 +1,4 @@
-import { ChoiceValue, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
+import { Bulk, ChoiceValue, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
 import { Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -10,16 +10,13 @@ import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
 import { DowntimePatchField, DowntimePatchSchemas } from './downtime-patch';
-import type { DowntimePatch } from './downtime-patch';
 import { EarnDays, EarnRank, TaskLevel } from './earn-income-fields';
 import { CoinsSchema, InventoryItemId, InventoryItemName, ItemQuantity } from './inventory';
 import { CarrySchema } from './item-carry';
 import { ItemStateSchema } from './item-state';
-import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
-import type { ProsePatch } from './prose-patch';
+import type { UntargetedPatch } from './patch-kinds';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
-import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 /** Every edit the sheet makes: a field, a choice slot or the inventory. One PATCH per edit. */
 export const CharacterPatchField = {
@@ -52,6 +49,8 @@ export const CharacterPatchField = {
   MoveItem: 'moveItem',
   /** The player's name for an item, or the content's again when `name` is absent. */
   RenameItem: 'renameItem',
+  /** What one of a custom item (an import's item no content matched) weighs: negligible, light or whole Bulk. */
+  SetCustomItemBulk: 'setCustomItemBulk',
   /** How an item is carried: worn, held in one or two hands, stowed or dropped. */
   CarryItem: 'carryItem',
   /** An item is invested, or no longer is. */
@@ -88,6 +87,14 @@ export const CharacterPatchField = {
   DismissUnplacedSpell: 'dismissUnplacedSpell',
   /** A custom language an import kept by name, taken off the build. */
   RemoveCustomLanguage: 'removeCustomLanguage',
+  /** A permanent boon (an effect) put on the build, its rules in play for good (#511). */
+  /** A ritual the character learned, put on the build's known rituals (#516). */
+  AddRitual: 'addRitual',
+  /** A ritual taken off the build's known rituals. */
+  RemoveRitual: 'removeRitual',
+  AddBoon: 'addBoon',
+  /** A permanent boon taken off the build. */
+  RemoveBoon: 'removeBoon',
   ...DowntimePatchField,
   /** A modifier or pinned value put on a statistic by hand, with the reason for it (#1127). */
   AddOverride: 'addOverride',
@@ -147,6 +154,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
     id: InventoryItemId,
     name: InventoryItemName.optional(),
   }),
+  z.object({ field: z.literal(CharacterPatchField.SetCustomItemBulk), id: InventoryItemId, bulk: Bulk }),
   z.object({ field: z.literal(CharacterPatchField.CarryItem), id: InventoryItemId, carry: CarrySchema }),
   z.object({ field: z.literal(CharacterPatchField.InvestItem), id: InventoryItemId, invested: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.SetItemBroken), id: InventoryItemId, broken: z.boolean() }),
@@ -177,6 +185,10 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.DismissUnplacedLanguage), language: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.DismissUnplacedSpell), spell: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.RemoveCustomLanguage), language: LanguageName }),
+  z.object({ field: z.literal(CharacterPatchField.AddRitual), ritual: ContentId }),
+  z.object({ field: z.literal(CharacterPatchField.RemoveRitual), ritual: ContentId }),
+  z.object({ field: z.literal(CharacterPatchField.AddBoon), boon: ContentId }),
+  z.object({ field: z.literal(CharacterPatchField.RemoveBoon), boon: ContentId }),
   z.object({ field: z.literal(CharacterPatchField.AddOverride), override: OverrideInput }),
   z.object({ field: z.literal(CharacterPatchField.EditOverride), id: OverrideId, override: OverrideInput }),
   z.object({ field: z.literal(CharacterPatchField.RemoveOverride), id: OverrideId, reason: OverrideReason }),
@@ -198,68 +210,6 @@ export const PatchCharacterBody = z.object({
 });
 
 export type PatchCharacterBody = z.infer<typeof PatchCharacterBody>;
-
-/** The edits that grant or revoke access to a spell. */
-export type SpellAccessPatch = Extract<
-  CharacterPatch,
-  { readonly field: typeof CharacterPatchField.GrantSpellAccess | typeof CharacterPatchField.RevokeSpellAccess }
->;
-
-/** The edits that change the document apart from its slots and inventory: spell access, unplaced picks, overrides, custom effects, prose. */
-export type DocumentPatch =
-  SpellAccessPatch | UnplacedPickPatch | OverridePatch | CustomEffectPatch | ProsePatch | DowntimePatch;
-
-const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
-  CharacterPatchField.GrantSpellAccess,
-  CharacterPatchField.RevokeSpellAccess,
-  CharacterPatchField.DismissUnplacedFeat,
-  CharacterPatchField.DismissUnplacedHeritage,
-  CharacterPatchField.DismissUnplacedLanguage,
-  CharacterPatchField.DismissUnplacedSpell,
-  CharacterPatchField.RemoveCustomLanguage,
-  CharacterPatchField.AddOverride,
-  CharacterPatchField.EditOverride,
-  CharacterPatchField.RemoveOverride,
-  CharacterPatchField.AddCustomEffect,
-  CharacterPatchField.ToggleCustomEffect,
-  CharacterPatchField.RemoveCustomEffect,
-  ...Object.values(DowntimePatchField),
-  CharacterPatchField.SetAppearance,
-  CharacterPatchField.SetPersonality,
-  CharacterPatchField.SetPortrait,
-];
-
-const DOCUMENT_FIELDS: ReadonlySet<CharacterPatchField> = new Set(DOCUMENT_FIELD_LIST);
-
-/** Whether `patch` changes the document apart from its slots and inventory (`DocumentPatch`). */
-export function isDocumentPatch(patch: CharacterPatch): patch is DocumentPatch {
-  return DOCUMENT_FIELDS.has(patch.field);
-}
-
-/** The edits that touch no inventory item, kit, container or rune: a field, a slot, or any `DocumentPatch`. */
-export type UntargetedPatch = Extract<
-  CharacterPatch,
-  {
-    readonly field:
-      | typeof CharacterPatchField.Name
-      | typeof CharacterPatchField.Level
-      | typeof CharacterPatchField.SelectSlot
-      | typeof CharacterPatchField.ClearSlot
-      | DocumentPatch['field'];
-  }
->;
-
-const UNTARGETED_FIELDS: ReadonlySet<CharacterPatchField> = new Set<UntargetedPatch['field']>([
-  CharacterPatchField.Name,
-  CharacterPatchField.Level,
-  CharacterPatchField.SelectSlot,
-  CharacterPatchField.ClearSlot,
-  ...DOCUMENT_FIELD_LIST,
-]);
-
-export function isUntargetedPatch(patch: CharacterPatch): patch is UntargetedPatch {
-  return UNTARGETED_FIELDS.has(patch.field);
-}
 
 /** The edits that change what the inventory holds, apart from how items are carried. */
 export type InventoryPatch = Exclude<
@@ -283,14 +233,9 @@ export type KitPatch = Extract<
   { readonly field: typeof CharacterPatchField.GiftKit | typeof CharacterPatchField.BuyKit }
 >;
 
-const KIT_FIELDS: ReadonlySet<CharacterPatchField> = new Set<KitPatch['field']>([
-  CharacterPatchField.GiftKit,
-  CharacterPatchField.BuyKit,
-]);
-
 /** Whether `patch` adds a kit's items (`KitPatch`). */
 export function isKitPatch(patch: CharacterPatch): patch is KitPatch {
-  return KIT_FIELDS.has(patch.field);
+  return patch.field === CharacterPatchField.GiftKit || patch.field === CharacterPatchField.BuyKit;
 }
 
 const INVENTORY_FIELDS: ReadonlySet<CharacterPatchField> = new Set<InventoryPatch['field']>([
@@ -302,6 +247,7 @@ const INVENTORY_FIELDS: ReadonlySet<CharacterPatchField> = new Set<InventoryPatc
   CharacterPatchField.SetItemQuantity,
   CharacterPatchField.MoveItem,
   CharacterPatchField.RenameItem,
+  CharacterPatchField.SetCustomItemBulk,
   CharacterPatchField.SetCoins,
   CharacterPatchField.EarnIncome,
   CharacterPatchField.GiftCoins,

@@ -1,15 +1,19 @@
 import type { Temporal } from '@pioneer/shared/kernel';
 
+import { isContentListPatch } from './build-grant-patch';
 import { withBuildListEdit } from './build-list-edits';
 import type { CharacterDocument } from './character-document';
 import { withOverrideEdit } from './character-override';
 import { CharacterPatchField } from './character-patch';
-import type { DocumentPatch } from './character-patch';
 import { withProse } from './character-prose';
+import { withContentListEdit } from './content-list-edits';
 import { withCustomEffectEdit } from './custom-effect';
 import { withDowntimeEdit } from './downtime-edits';
 import { isDowntimePatch } from './downtime-patch';
 import type { EditInputs } from './item-purchase';
+import type { DocumentPatch } from './patch-kinds';
+
+export { isDocumentPatch } from './patch-kinds';
 
 /** The user who makes an edit; an edit that names its author is refused without one. */
 function editor(inputs: EditInputs): NonNullable<EditInputs['actor']> {
@@ -41,6 +45,10 @@ export function withDocumentEdit(
   context: DocumentEditContext,
 ): CharacterDocument {
   const { inputs } = context;
+
+  if (isContentListPatch(patch)) {
+    return withContentListEdit(document, patch);
+  }
 
   if (isDowntimePatch(patch)) {
     return withDowntimeEdit(document, patch, inputs);

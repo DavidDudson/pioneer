@@ -119,6 +119,24 @@
     "sidePanel": {
       "title": "Contenu"
     },
+    "knownRitualsHeading": "Rituels connus",
+    "knownRituals": {
+      "explain": "Un rituel connu peut être lancé avec les bonnes compétences et les bons lanceurs. Apprenez-en un que le contenu définit.",
+      "empty": "Aucun rituel connu",
+      "pick": "Choisir un rituel",
+      "learn": "Apprendre le rituel",
+      "forget": "Oublier",
+      "forgetNamed": "Oublier {name}"
+    },
+    "boonsHeading": "Faveurs permanentes",
+    "boons": {
+      "explain": "Une faveur permanente est un effet dont les règles restent en vigueur pour de bon, comme la Bénédiction du moissonneur. Ajoutez-en une que le contenu définit, et ses modificateurs apparaissent dans chaque détail.",
+      "empty": "Aucune faveur permanente",
+      "pick": "Choisir une faveur",
+      "add": "Ajouter la faveur",
+      "remove": "Retirer",
+      "removeNamed": "Retirer {name}"
+    },
     "customEffectsHeading": "Effets personnalisés",
     "customEffects": {
       "empty": "Aucun effet personnalisé",
@@ -384,9 +402,11 @@
       "acknowledgementRevoking": "Annulation…",
       "removeConfirm": "Retirer {name} ? Appuyez à nouveau",
       "customHeading": "Objets sans contenu",
-      "customExplain": "L’import les a conservés sous le nom donné par Pathbuilder, car aucun contenu chargé ne les contient. Ils ne pèsent rien. Retirez-en un une fois l’objet réel ajouté.",
+      "customExplain": "L’import les a conservés sous le nom donné par Pathbuilder, car aucun contenu chargé ne les contient. Ils ne pèsent rien tant que vous n’avez pas réglé leur Encombrement. Retirez-en un une fois l’objet réel ajouté.",
       "customLine": "{name} × {count}",
       "customBadge": "Importé",
+      "customBulkOf": "Encombrement de {name}",
+      "customBulkPlaceholder": "L, 0 ou un nombre entier",
       "removing": "Retrait…",
       "coinsHeading": "Pièces",
       "simplify": {
@@ -515,18 +535,22 @@
       "empty": "Aucune formule à fabriquer. Ajoutez-en une au livre de formules d’abord.",
       "item": "Objet",
       "materials": "Les matières premières de cet objet coûtent {materials}.",
+      "dc": "Le DD pour cet objet est {dc}.",
+      "roll": "Lancer Artisanat",
+      "untrained": "L’Artisanat exige une compétence entraînée. Entraînez-la d’abord.",
+      "withheldLevel": "Non proposé : {item} est de niveau {level}, au-dessus du niveau du personnage.",
+      "withheldRank": "Non proposé : {item} est de niveau {level} et exige le rang {rank} en Artisanat.",
       "nothing": "rien",
       "start": "Lancer le projet",
       "starting": "Lancement en cours",
       "started": "Lancé",
-      "project": "Fabrication de {item} : {done} jours travaillés, {setup} jours de préparation. Matières premières payées : {materials}.",
+      "project": "Fabrication de {quantity} × {item} : {done} jours travaillés, {setup} jours de préparation. Matières premières payées : {materials}.",
       "days": "Jours travaillés",
       "work": "Travailler des jours",
       "working": "Travail en cours",
       "worked": "Travaillé",
-      "checkExplain": "La préparation est terminée. Faites le test d’Artisanat, puis choisissez le rang avec lequel vous l’avez fait et le résultat.",
+      "checkExplain": "La préparation est terminée. Faites le test d’Artisanat, ou choisissez le résultat obtenu.",
       "rank": {
-        "label": "Rang en Artisanat",
         "trained": "Qualifié",
         "expert": "Expert",
         "master": "Maître",
@@ -539,7 +563,9 @@
       "finishing": "Fin en cours",
       "finished": "Terminé",
       "cancel": "Abandonner",
-      "cancelConfirm": "Abandonner et reprendre les matières ?"
+      "cancelConfirm": "Abandonner et reprendre les matières ?",
+      "quantity": "Quantité",
+      "batch": "Fabriqué par lots de {batch}."
     },
     "formulaBook": {
       "heading": "Livre de formules",
@@ -563,8 +589,14 @@
       "source": {
         "feat": "Depuis un don",
         "purchase": "Achetée",
-        "manual": "Ajoutée à la main"
-      }
+        "manual": "Ajoutée à la main",
+        "featNamed": "De {feat}",
+        "book": "Manuel de l’artisan"
+      },
+      "startBook": "Ajouter le manuel de l’artisan",
+      "startBookExplain": "Le manuel de l’artisan donne à un personnage entraîné en Artisanat les formules de tous les objets courants de niveau 0.",
+      "startingBook": "Ajout",
+      "startedBook": "Ajouté"
     },
     "retraining": {
       "heading": "Réapprentissage",
@@ -978,6 +1010,10 @@
       "preparedChange": "Modifier",
       "preparedDone": "Terminé",
       "preparedSpell": "{spell} est préparé dans {slot}",
+      "investedHeading": "Objets investis",
+      "investedCount": "{count} objets investis sur {max}",
+      "investedOff": "{name} est retiré",
+      "investedOn": "{name} est investi",
       "heading": "Repos et préparatifs"
     },
     "packsHeading": "Packs de contenu",
@@ -1079,6 +1115,10 @@
     "unknownSpell": "Ce sort n’est pas disponible pour la préparation. Choisissez-en un autre.",
     "spellAccessCommon": "Ce sort est courant : tous les lanceurs de sorts de sa tradition y ont déjà accès.",
     "spellAccessFull": "Ce personnage a déjà accès à {maximum} sorts peu courants, rares et uniques, le maximum qu’une construction liste. Retirez-en d’abord un.",
+    "boonUnknown": "Cet effet n’est pas une faveur que ce personnage peut porter. Choisissez-en un autre.",
+    "boonFull": "Ce personnage porte déjà {maximum} faveurs permanentes, le maximum qu’une construction liste. Retirez-en une d’abord.",
+    "ritualUnknown": "Ce n’est pas un rituel que ce personnage peut apprendre. Choisissez-en un autre.",
+    "ritualFull": "Ce personnage connaît déjà {maximum} rituels, le maximum qu’une construction liste. Oubliez-en un d’abord.",
     "overrideReasonRequired": "Indiquez pourquoi cette statistique diffère de ce que donnent les règles. Une dérogation a besoin d’une raison.",
     "overrideUnknown": "Cette dérogation ne figure plus sur le personnage. Rechargez la fiche et réessayez.",
     "overrideFull": "Ce personnage a autant de dérogations qu’il peut en contenir. Retirez-en d’abord une.",
@@ -1102,6 +1142,7 @@
     "craftingNotSetUp": "Les quatre jours de préparation ne sont pas encore travaillés. Travaillez-les avant le test.",
     "craftingNotCraftable": "Cet objet n’a pas de prix, ou son niveau est trop élevé pour être fabriqué.",
     "craftingTooHigh": "Cet objet dépasse le niveau du personnage.",
+    "craftingRankTooLow": "Cet objet exige un rang en Artisanat plus élevé que celui indiqué.",
     "cannotAffordCrafting": "Les pièces du personnage ne couvrent pas cela. Ajoutez des pièces ou choisissez un autre objet.",
     "retrainingSlotBusy": "Ce choix est en cours de rééducation. Annulez la rééducation ou terminez-la d’abord.",
     "retrainingBusy": "Ce personnage est déjà en rééducation. Terminez-la ou annulez-la d’abord.",
@@ -1119,6 +1160,8 @@
     "staffSlotNotExpendable": "Seul un emplacement de sort d’une entrée de lanceur de sorts préparés peut être dépensé pour des charges. Choisissez-en un autre.",
     "preparedSlotNotPrepared": "Les préparatifs quotidiens ne modifient que les sorts préparés. Choisissez un emplacement d’une entrée de lanceur de sorts préparés.",
     "preparedSlotRepeated": "Un emplacement ne peut être modifié qu’une fois par préparatifs quotidiens. Retirez le doublon.",
+    "investedItemNotHeld": "Cet objet n’est pas dans l’inventaire du personnage. Choisissez-en un autre.",
+    "investedItemRepeated": "Un objet ne peut être investi qu’une fois. Retirez le doublon.",
     "environmentUnknown": "Ce n’est pas un environnement du contenu que ce personnage utilise.",
     "explorationUnknown": "Ce n’est pas une activité d’exploration du contenu que ce personnage utilise.",
     "shapeNotShifting": "Cet objet n’a pas de rune de métamorphose : il ne peut pas prendre une autre forme.",
@@ -1172,7 +1215,16 @@
     "spendSustainLimit": "Ce sort a atteint la durée maximale pendant laquelle il peut être maintenu.",
     "spendTooManySpells": "Il y a trop de sorts actifs pour en ajouter un autre.",
     "spendNoSuchEffect": "Cette forme ne figure plus sur le personnage.",
-    "spendShiftNotAllowed": "Ce sort ne peut pas transformer le personnage en cette forme."
+    "spendShiftNotAllowed": "Ce sort ne peut pas transformer le personnage en cette forme.",
+    "formulaFeatNoGrant": "Ce don n’ajoute aucune formule.",
+    "formulaFeatNotTaken": "Le personnage n’a pas ce don.",
+    "formulaFeatWrongItem": "Ce don ne peut pas ajouter de formule pour cet objet. Il faut un objet courant du bon type et du bon niveau.",
+    "formulaFeatFull": "Toutes les formules de ce don sont choisies. Archivez-en une pour faire de la place.",
+    "formulaStartUntrained": "Le manuel de l’artisan exige un personnage entraîné en Artisanat.",
+    "formulaStartNotListed": "Le manuel de l’artisan ne contient que des objets courants de niveau 0.",
+    "craftingFormulaLapsed": "Le don qui a donné cette formule ne fait plus partie de la création. Reprenez-le pour fabriquer l’objet.",
+    "craftingNotBatch": "On ne peut fabriquer qu’un seul exemplaire de cet objet à la fois.",
+    "craftingBatchSize": "Cet objet ne se fabrique que par lots entiers."
   },
   "turn": {
     "started": "Votre tour commence.",
@@ -1305,6 +1357,7 @@
       "filePlaceholder": "Collez le texte d’un fichier .pioneer.json",
       "problem": {
         "malformed": "Ce n’est pas un fichier de personnage Pioneer. Choisissez le fichier .pioneer.json enregistré par « Exporter en JSON », ou collez tout son texte.",
+        "tooLarge": "Ce fichier dépasse {{ megabytes }} Mo, plus que Pioneer ne peut lire. Choisissez un fichier plus petit.",
         "newerFormat": "Ce fichier a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "newerCharacter": "Ce personnage a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "invalidCharacter": "C’est bien un fichier Pioneer, mais son personnage n’est pas valide : rien ne peut en être importé."

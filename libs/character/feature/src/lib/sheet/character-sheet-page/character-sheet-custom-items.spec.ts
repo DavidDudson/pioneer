@@ -35,7 +35,10 @@ describe('CharacterSheetPage custom items', () => {
 
   it('removes it with the item removal', async () => {
     const { root } = await openSheet(WITH_COMB);
-    const remove = await vi.waitFor(() => present(customItems(root).querySelector<HTMLButtonElement>('button')));
+
+    const remove = await vi.waitFor(() =>
+      present([...customItems(root).querySelectorAll<HTMLButtonElement>('button')].at(-1)),
+    );
 
     remove.click();
 

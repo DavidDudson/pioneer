@@ -5,7 +5,7 @@ import { playerCoreClassId } from '@pioneer/character/domain/testing';
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { openPickerTable } from '../../testing/feat-table-testing';
+import { openPickerTable, stubTableLayout } from '../../testing/feat-table-testing';
 import type { JsonObject } from '../../testing/json-fixture';
 import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/provide-server-state-testing';
 import { id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
@@ -132,9 +132,8 @@ describe('CharacterSheetPage spellcasting', () => {
     expect(rankHeadings).toStrictEqual(['Prepared spells: Arcane', 'Cantrips, cast at 1st rank', '1st rank']);
   });
 
-  // Skipped: the spell table renders no rows in this harness (#734).
-  // oxlint-disable-next-line vitest/no-disabled-tests -- #734
-  it.skip('prepares a cantrip from the table of spells', async () => {
+  it('prepares a cantrip from the table of spells', async () => {
+    stubTableLayout();
     const { root } = await openSheet(as('wizard'), { packs: SPELL_PACKS });
 
     const prepared = await vi.waitFor(() =>

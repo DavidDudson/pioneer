@@ -1,13 +1,27 @@
 <fr-async-region>
-  <ng-template frAsyncPending><fr-skeleton width="lg" /></ng-template>
+  <ng-template frAsyncPending>
+    <fr-stack direction="horizontal" gap="sm" wrap>
+      <fr-skeleton kind="block" width="sm" />
+      <fr-skeleton kind="block" width="sm" />
+      <fr-skeleton kind="block" width="sm" />
+      <fr-skeleton kind="block" width="sm" />
+    </fr-stack>
+  </ng-template>
   <ng-template [frAsyncData]="registry">
     <fr-async-region>
-      <ng-template frAsyncPending><fr-skeleton width="lg" /></ng-template>
+      <ng-template frAsyncPending>
+        <fr-stack direction="horizontal" gap="sm" wrap>
+          <fr-skeleton kind="block" width="sm" />
+          <fr-skeleton kind="block" width="sm" />
+          <fr-skeleton kind="block" width="sm" />
+          <fr-skeleton kind="block" width="sm" />
+        </fr-stack>
+      </ng-template>
       <ng-template [frAsyncData]="playQuery">
         <fr-stack>
           <fr-stack direction="horizontal" gap="sm" wrap>
             @for (action of actions; track action.command.field) {
-              <fr-button [disabled]="busy()" (pressed)="choose(action)()">
+              <fr-button [disabled]="busy()" (pressed)="choose(action)($event)">
                 {{ action.labelKey | transloco }}
               </fr-button>
             }
@@ -37,23 +51,16 @@
             [disabled]="busy()"
             (picked)="stagePick($event)"
           />
+          <pio-sheet-rest-invested [active]="isPreparing()" [disabled]="busy()" (changed)="invested.set($event)" />
           @if (preview(); as shown) {
-            <fr-stack gap="xs">
-              <fr-text weight="semibold">{{ shown.action.previewKey | transloco }}</fr-text>
-              @for (line of shown.lines; track $index) {
-                <fr-text>{{ line.key | transloco: line.params }}</fr-text>
-              } @empty {
-                <fr-text tone="muted">{{ 'character.sheet.rest.nothing' | transloco }}</fr-text>
-              }
-              <fr-stack direction="horizontal" gap="sm" wrap>
-                <fr-async-button [action]="confirm" [disabled]="busy()" [describeError]="describeError">
-                  {{ 'character.sheet.rest.confirm' | transloco }}
-                </fr-async-button>
-                <fr-button [variant]="cancelVariant" [disabled]="busy()" (pressed)="cancel()">
-                  {{ 'character.sheet.rest.cancel' | transloco }}
-                </fr-button>
-              </fr-stack>
-            </fr-stack>
+            <pio-sheet-rest-preview
+              [title]="shown.action.previewKey"
+              [lines]="shown.lines"
+              [confirm]="confirm"
+              [disabled]="busy()"
+              [opener]="opener()"
+              (cancelled)="cancel()"
+            />
           }
         </fr-stack>
       </ng-template>
