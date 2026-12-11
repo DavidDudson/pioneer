@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797000682074,
+  "lastUpdate": 1797026348647,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -11578,6 +11578,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "11d65e7a115bc4daf97fa5892ca3a8278e55b873",
+          "message": "feat(content): model signature spells for apparition spells (#2910)\n\n* feat(content): model signature spells for apparition spells\n\nSignatureSpells takes `every: true`, making every spell in the entry's\nrepertoire a signature spell with no signature slots to pick. Animist &\nApparition Spellcasting names its animist-apparition entry with it.\neverySignatureCastRanks gives each repertoire spell the ranks from its own\nup to the entry's highest below 10th, and the sheet tags those spells as\nsignature spells at their top rank.\n\nCloses #2879\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(content): act on mob-review findings\n\n- Rename the sheet's cast-rank map to everySignatureCasts, so it no longer\n  shares a name with the everySignature flag.\n- Shorten the everySignatureCastRanks doc comment and fix a dangling\n  \"The same\" in the repertoire spec.\n- Pin that a picked cantrip is left out of the every-signature cast ranks.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T07:54:39+10:00",
+          "tree_id": "112d480e6ad3d47082128a57cf06ee997888efbf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/11d65e7a115bc4daf97fa5892ca3a8278e55b873"
+        },
+        "date": 1797026344575,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4895,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7258,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
