@@ -10,7 +10,7 @@ import { Drawer } from '../../layout/drawer/drawer.component';
 import { Dropdown } from '../../layout/dropdown/dropdown.component';
 import { Stack } from '../../layout/stack/stack.component';
 import { LocaleFormat } from '../../locale/locale-format';
-import { Size } from '../../tokens';
+import { Size, wrapRowClasses } from '../../tokens';
 import { FilterChip, FilterChipSegment } from '../filter-chip/filter-chip.component';
 import { defaultOperator, isComplete, operatorsFor, valueText, withOperator } from './filter-bar.types';
 import type { FilterCondition, FilterField, FilterOperator, FilterSearch, Translate } from './filter-bar.types';
@@ -18,7 +18,7 @@ import { FilterDrawerRow } from './filter-drawer-row.component';
 import { FilterMenu } from './filter-menu.component';
 import { FilterValues } from './filter-values.component';
 
-const rowClasses = cva('flex flex-wrap items-center gap-xs')();
+const rowClasses = wrapRowClasses;
 const panelClasses = cva('flex flex-col gap-sm border border-line-default bg-surface-base p-sm')();
 const PANEL_ID = 'fr-filter-bar-editor';
 const SLASH_KEY = '/';

@@ -7,9 +7,10 @@ import { X } from 'lucide';
 import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { Icon } from '../../icon/icon.component';
 import { Heading } from '../../text/heading/heading.component';
+import { splitRowClasses } from '../../tokens';
 
 const contentClasses = cva('flex min-h-none min-w-none flex-1 flex-col gap-md')();
-const headerClasses = cva('flex items-center justify-between gap-sm')();
+const headerClasses = splitRowClasses;
 const headingClasses = cva('min-w-none focus:outline-hidden')();
 
 /**
