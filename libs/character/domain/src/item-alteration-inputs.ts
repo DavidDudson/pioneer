@@ -98,7 +98,7 @@ function materialsOf(entry: ItemEntry): ReadonlyArray<Slug> {
   return material === undefined ? [] : [material.type];
 }
 
-/** The roll options a weapon adds to an item's: its category, group and base, how it is used, and whether its deity favours it. */
+/** The roll options a weapon adds to an item's: its category, group and base, its range increment, how it is used, and whether its deity favours it. */
 function weaponRollOptions(
   entry: Extract<ItemEntry, { readonly kind: typeof ContentKind.Weapon }>,
   favored: boolean,
@@ -111,7 +111,7 @@ function weaponRollOptions(
     `category:${category}`,
     ...(group === undefined ? [] : [`group:${group}`]),
     ...(baseItem === undefined ? [] : [`base:${baseItem}`]),
-    ...(range === undefined ? ['melee'] : ['ranged']),
+    ...(range === undefined ? ['melee'] : ['ranged', `range-increment:${range}`]),
     ...(thrown ? ['thrown'] : []),
     ...(entry.traits.includes(MAGICAL) ? ['magical'] : []),
     ...(category === WeaponCategory.Unarmed ? ['unarmed'] : []),
