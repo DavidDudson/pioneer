@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, spyOn, test } from 'bun:test';
+import { afterEach, describe, expect, test } from 'bun:test';
 
 import { benchmark, budgetFor, calibrate, median, REFERENCE_CALIBRATION_MS, speedFactor, summarise } from './bench';
 
@@ -87,13 +87,30 @@ describe('calibrate', () => {
   });
 });
 
+/** Swaps the console methods for ones that drop their output, until restored. */
+function muteConsole(): () => void {
+  const { log, error } = console;
+  // oxlint-disable-next-line eslint/no-console -- the benchmark reports to the console; the spec keeps that out of the test log
+  console.log = (): void => {};
+
+  // oxlint-disable-next-line eslint/no-console -- same
+  console.error = (): void => {};
+
+  return () => {
+    // oxlint-disable-next-line eslint/no-console -- restores the console
+    console.log = log;
+    // oxlint-disable-next-line eslint/no-console -- restores the console
+    console.error = error;
+  };
+}
+
 describe('benchmark retries', () => {
   afterEach(() => {
     process.exitCode = 0;
   });
 
   test('passes a case that is slow in its first round only', () => {
-    const log = spyOn(console, 'log').mockReturnValue(undefined);
+    const restore = muteConsole();
     let calls = 0;
 
     const result = benchmark(
@@ -116,14 +133,13 @@ describe('benchmark retries', () => {
       1,
     );
 
-    log.mockRestore();
+    restore();
     expect(result.fastestMs).toBeLessThan(20);
     expect(process.exitCode).not.toBe(1);
   });
 
   test('fails a case that stays over its budget in every round', () => {
-    const log = spyOn(console, 'log').mockReturnValue(undefined);
-    const error = spyOn(console, 'error').mockReturnValue(undefined);
+    const restore = muteConsole();
     benchmark(
       {
         name: 'always slow',
@@ -141,8 +157,7 @@ describe('benchmark retries', () => {
       },
       1,
     );
-    log.mockRestore();
-    error.mockRestore();
+    restore();
     expect(process.exitCode).toBe(1);
   });
 });

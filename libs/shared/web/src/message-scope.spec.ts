@@ -7,7 +7,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import type { Translation } from '@jsverse/transloco';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { provideI18n } from './i18n';
 import { loadMessageScopes, loadWithMessages, provideMessageScope } from './message-scope';
@@ -39,7 +39,13 @@ describe(loadWithMessages, () => {
   it('loads the route scope together with the route code', async () => {
     TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
     await TestBed.inject(ApplicationInitStatus).donePromise;
-    const scopeMessages = vi.fn<() => Promise<Translation>>(async () => ({ greeting: 'Hello {name}' }));
+    let fetched = 0;
+
+    const scopeMessages = async (): Promise<Translation> => {
+      fetched += 1;
+
+      return { greeting: 'Hello {name}' };
+    };
 
     // Stands in for the injector the router creates for a route's `providers`.
     const routeInjector = createEnvironmentInjector(
@@ -54,7 +60,7 @@ describe(loadWithMessages, () => {
 
     expect(loaded).toBe('component');
     // Also fetched as the `en` fallback; the module import is cached, so this costs nothing.
-    expect(scopeMessages).toHaveBeenCalledWith();
+    expect(fetched).toBeGreaterThan(0);
     expect(TestBed.inject(TranslocoService).translate('demo.greeting', { name: 'Kyra' })).toBe('Hello Kyra');
   });
 

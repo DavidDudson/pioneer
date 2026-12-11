@@ -6,17 +6,25 @@ import { throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { provideI18n } from './i18n';
+import type { RootLocaleMessages } from './i18n';
 import { LocalePreferences, PREFERENCE_STORAGE } from './locale-preferences';
 
 const STORAGE_KEY = 'pioneer.locale';
 const VISITOR_KEY = 'pioneer.locale.visitor';
 
-async function setup(storage: Storage | undefined = localStorage): Promise<LocalePreferences> {
+const ENGLISH: RootLocaleMessages = { en: async () => ({ hello: 'Hello' }) };
+
+const ENGLISH_AND_GERMAN: RootLocaleMessages = {
+  en: async () => ({ hello: 'Hello' }),
+  de: async () => ({ hello: 'Hallo' }),
+};
+
+async function setup(
+  storage: Storage | undefined = localStorage,
+  loaders: RootLocaleMessages = ENGLISH,
+): Promise<LocalePreferences> {
   TestBed.configureTestingModule({
-    providers: [
-      provideI18n({ en: async () => ({ hello: 'Hello' }) }),
-      { provide: PREFERENCE_STORAGE, useValue: storage },
-    ],
+    providers: [provideI18n(loaders), { provide: PREFERENCE_STORAGE, useValue: storage }],
   });
   await TestBed.inject(ApplicationInitStatus).donePromise;
 
@@ -39,17 +47,11 @@ describe(LocalePreferences, () => {
   });
 
   it('follows an unchosen content locale to the UI locale and falls back to en per key', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideI18n({
-          en: async () => ({ hello: 'Hello', only: 'English only' }),
-          de: async () => ({ hello: 'Hallo' }),
-        }),
-        { provide: PREFERENCE_STORAGE, useValue: localStorage },
-      ],
+    const preferences = await setup(localStorage, {
+      en: async () => ({ hello: 'Hello', only: 'English only' }),
+      de: async () => ({ hello: 'Hallo' }),
     });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
-    const preferences = TestBed.inject(LocalePreferences);
+
     const i18n = TestBed.inject(TranslocoService);
     const root = TestBed.inject(DOCUMENT).documentElement;
 
@@ -65,26 +67,13 @@ describe(LocalePreferences, () => {
   });
 
   it("keeps a visitor's language across a reload, and the account's choice wins over it", async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
-        { provide: PREFERENCE_STORAGE, useValue: localStorage },
-      ],
-    });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
-    await TestBed.inject(LocalePreferences).chooseAsVisitor(Locale.German);
+    const visitor = await setup(localStorage, ENGLISH_AND_GERMAN);
+    await visitor.chooseAsVisitor(Locale.German);
     expect(localStorage.getItem(VISITOR_KEY)).toBe('"de"');
 
     // A reload: a new injector over the same storage.
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
-      providers: [
-        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
-        { provide: PREFERENCE_STORAGE, useValue: localStorage },
-      ],
-    });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
-    const preferences = TestBed.inject(LocalePreferences);
+    const preferences = await setup(localStorage, ENGLISH_AND_GERMAN);
     const i18n = TestBed.inject(TranslocoService);
 
     expect([preferences.ui(), i18n.translate('hello')]).toStrictEqual(['de', 'Hallo']);
@@ -97,14 +86,7 @@ describe(LocalePreferences, () => {
   });
 
   it("forgets the visitor's language when the account chooses one", async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideI18n({ en: async () => ({ hello: 'Hello' }), de: async () => ({ hello: 'Hallo' }) }),
-        { provide: PREFERENCE_STORAGE, useValue: localStorage },
-      ],
-    });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
-    const preferences = TestBed.inject(LocalePreferences);
+    const preferences = await setup(localStorage, ENGLISH_AND_GERMAN);
     await preferences.chooseAsVisitor(Locale.German);
 
     preferences.forgetVisitor();
