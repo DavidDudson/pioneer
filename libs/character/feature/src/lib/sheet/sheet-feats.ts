@@ -6,6 +6,7 @@ import type {
   FeatSlot,
   PrerequisiteClauseStatus,
 } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { ContentKind, FeatCategory, Rarity, Trait } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId, ContentRegistry, SlotKey, SourceRef } from '@pioneer/rules/sdk';
 import { ActionKind, featActionKind, PrerequisiteState, richTextWords } from '@pioneer/rules/ui';
@@ -192,6 +193,7 @@ function unavailableReason(option: SheetFeatOption, translate: Translate): strin
 /** What a feat picker words its rows with: its messages, and what each feat would train again. */
 export interface FeatRowReads {
   readonly translate: Translate;
+  readonly format: Pick<LocaleFormat, 'list'>;
   readonly trainedAgain: TrainedAgain;
 }
 
@@ -228,7 +230,7 @@ function prerequisiteLines(option: SheetFeatOption): ReadonlyArray<PrerequisiteL
  */
 export function featRows(
   options: ReadonlyArray<SheetFeatOption>,
-  { translate, trainedAgain }: FeatRowReads,
+  { translate, format, trainedAgain }: FeatRowReads,
   hidden: ReadonlySet<string> = new Set(),
 ): ReadonlyArray<FeatPickerRow> {
   const shown = options.filter((option) => !hidden.has(option.value));
@@ -248,7 +250,7 @@ export function featRows(
       prerequisites: prerequisiteLines(option),
       sources: option.sources,
       disabledReason: unavailableReason(option, translate),
-      note: skills === undefined ? undefined : trainedAgainNote(skills, translate),
+      note: skills === undefined ? undefined : trainedAgainNote(skills, translate, format),
     };
   });
 }

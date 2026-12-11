@@ -157,6 +157,7 @@ const PARTY_PROPERTIES: ReadonlyArray<PropertyDescriptor<PartyMember>> = [
 const STORY_CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: (value) => value.toLocaleString(),
+  formatList: (items) => items.join(', '),
   formatDate: (value) => value.toLocaleString(),
   translate: (key) => key,
 };

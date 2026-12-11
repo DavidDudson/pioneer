@@ -17,7 +17,7 @@ import type { ContentRegistry, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { NamedStatistic, SkillPickerRow } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
-import type { Translate } from './sheet-skill-repeats';
+import type { SkillWords, Translate } from './sheet-skill-repeats';
 import { rankSourcesOf, skillSlotLabel, sourceName, sourceNamesOf } from './sheet-skill-sources';
 import type { SourceNames } from './sheet-skill-sources';
 import { sheetSlotContent } from './sheet-slot-content';
@@ -58,7 +58,7 @@ const FORM_TRAITS_KEY = 'character.sheet.skills.formTraits';
 export function sheetSkills(
   registry: ContentRegistry,
   character: Character,
-  translate: Translate,
+  { translate, format }: SkillWords,
 ): ReadonlyArray<NamedStatistic> {
   const content = characterStatisticContent(registry, character.document);
 
@@ -78,7 +78,7 @@ export function sheetSkills(
   const ranks = buildRanks(character.document, sheetSlotContent(registry));
   const rankSources = rankSourcesOf(registry, character, translate);
   const traits = formTraits(character.document, itemContent(registry), sheetSlotContent(registry));
-  const formNote = traits.length === 0 ? undefined : translate(FORM_TRAITS_KEY, { traits: traits.join(', ') });
+  const formNote = traits.length === 0 ? undefined : translate(FORM_TRAITS_KEY, { traits: format.list(traits) });
 
   return skills
     .flatMap((definition): Array<NamedStatistic> => {
@@ -102,7 +102,7 @@ export function sheetSkills(
             },
           ];
     })
-    .toSorted((left, right) => perceptionFirst(left, right) || left.name.localeCompare(right.name));
+    .toSorted((left, right) => perceptionFirst(left, right) || format.compareNames(left.name, right.name));
 }
 
 /** Orders Perception before every skill, and leaves any two others to the caller. */

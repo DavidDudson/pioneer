@@ -7,6 +7,7 @@ import {
   skillContent,
 } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { Feet, HitPoints, Trait } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import type { AncestryPickerRow, BackgroundPickerRow, HeritagePickerRow } from '@pioneer/rules/ui';
@@ -20,6 +21,7 @@ import { sheetSlotContent } from '../sheet/sheet-slot-content';
 /** What the origin rows read besides the content: words. */
 export interface OriginRowReads {
   readonly translate: (key: string, params?: MessageParams) => string;
+  readonly format: Pick<LocaleFormat, 'list'>;
 }
 
 /** The ids a character's own slot offers; undefined without a character, which offers everything it is given. */
@@ -122,7 +124,7 @@ const LORE_PREFIX = 'skill:lore:';
 export function backgroundRows(
   registry: ContentRegistry,
   character: Character,
-  { translate }: OriginRowReads,
+  { translate, format }: OriginRowReads,
 ): ReadonlyArray<BackgroundPickerRow> {
   const slot = offered(registry, character, BACKGROUND_SLOT);
   const skills = new Map(skillContent(registry).skills.map((skill) => [skill.selector, skill.name]));
@@ -150,7 +152,7 @@ export function backgroundRows(
       lores: trained(true),
       feats: background.feats,
       sources: background.sources,
-      note: again === undefined ? undefined : trainedAgainNote(again, translate),
+      note: again === undefined ? undefined : trainedAgainNote(again, translate, format),
       disabledReason: undefined,
     };
   });

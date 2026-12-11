@@ -1,3 +1,4 @@
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 import { tableSchema } from '@pioneer/frontier/data';
 
@@ -8,11 +9,17 @@ export interface RulesPickerRow<TValue extends string> {
   readonly group: string;
 }
 
+/** What narrows and orders the rows: the typed search, the sort asked for, and the viewer's collation. */
+export interface RulesPickerView {
+  readonly query: string;
+  readonly sort: PickerSort | undefined;
+  readonly format: Pick<LocaleFormat, 'compare' | 'compareNames'>;
+}
+
 /** The rows whose name or group hold `query`, in the order asked for; the list is short, so the page holds it all. */
 export function shownRulesRows<TValue extends string>(
   rows: ReadonlyArray<RulesPickerRow<TValue>>,
-  query: string,
-  sort: PickerSort | undefined,
+  { query, sort, format }: RulesPickerView,
 ): ReadonlyArray<RulesPickerRow<TValue>> {
   const needle = query.trim().toLocaleLowerCase();
   const matching = rows.filter((row) => `${row.label} ${row.group}`.toLocaleLowerCase().includes(needle));
@@ -24,9 +31,9 @@ export function shownRulesRows<TValue extends string>(
   const direction = sort.descending ? -1 : 1;
 
   return matching.toSorted((left, right) => {
-    const order = sort.column === 'group' ? left.group.localeCompare(right.group) : 0;
+    const order = sort.column === 'group' ? format.compare(left.group, right.group) : 0;
 
-    return direction * (order || left.label.localeCompare(right.label));
+    return direction * (order || format.compareNames(left.label, right.label));
   });
 }
 

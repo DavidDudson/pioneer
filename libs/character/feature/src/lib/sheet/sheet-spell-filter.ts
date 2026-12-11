@@ -148,7 +148,11 @@ export function wordValue(translate: (key: string) => string): ValueWords {
 export function spellFilterGroups(
   spells: ReadonlyArray<SourcedSpell>,
   filter: SpellPicks,
-  words: { readonly label: (key: string) => string; readonly value: ValueWords },
+  words: {
+    readonly label: (key: string) => string;
+    readonly value: ValueWords;
+    readonly compare: (left: string, right: string) => number;
+  },
 ): ReadonlyArray<SpellFilterGroup> {
   // Worked out once, so the passes over the groups below do not repeat it for every spell.
   const valuesPerSpell = spells.map((spell) => valuesOf(spell));
@@ -169,7 +173,7 @@ export function spellFilterGroups(
 
     const options = [...counts]
       .map(([value, count]): SpellFilterOption => ({ value, label: words.value(group, value), count }))
-      .toSorted((left, right) => left.label.localeCompare(right.label));
+      .toSorted((left, right) => words.compare(left.label, right.label));
 
     return { id: group, label: words.label(GROUP_MESSAGES[group]), options, selected };
   });

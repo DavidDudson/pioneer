@@ -1,6 +1,7 @@
 import type { OwnedCharacter } from '@pioneer/campaign/domain';
 import type { Character } from '@pioneer/character/domain';
 import { CHARACTER_PROPERTIES, CharacterPropertyId } from '@pioneer/character/feature';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { tableFromProperties } from '@pioneer/frontier/data';
 import type { PickerSort, PropertyDescriptor, TableColumn, TableFromPropertiesOptions } from '@pioneer/frontier/data';
 
@@ -30,18 +31,27 @@ export function attachRows(
 /** How a column orders two rows. */
 type ColumnOrder = (left: AttachRow, right: AttachRow) => number;
 
-const columnOrder: ReadonlyMap<string, ColumnOrder> = new Map<string, ColumnOrder>([
-  ['name', (left, right) => left.name.localeCompare(right.name)],
-  ['ancestry', (left, right) => left.ancestry.localeCompare(right.ancestry)],
-  ['class', (left, right) => left.class.localeCompare(right.class)],
-  ['level', (left, right) => left.level - right.level],
-]);
+/** The orders of the columns that sort: text by the locale's collation, the level by number. */
+function columnOrders(format: Pick<LocaleFormat, 'compareNames'>): ReadonlyMap<string, ColumnOrder> {
+  return new Map<string, ColumnOrder>([
+    ['name', (left, right) => format.compareNames(left.name, right.name)],
+    ['ancestry', (left, right) => format.compareNames(left.ancestry, right.ancestry)],
+    ['class', (left, right) => format.compareNames(left.class, right.class)],
+    ['level', (left, right) => left.level - right.level],
+  ]);
+}
+
+/** What narrows and orders the rows: the typed search, the sort asked for, and the viewer's collation. */
+export interface AttachView {
+  readonly query: string;
+  readonly sort: PickerSort | undefined;
+  readonly format: Pick<LocaleFormat, 'compareNames'>;
+}
 
 /** The rows whose name, ancestry or class hold `query`, in the order asked for, then by name. */
 export function shownAttachRows(
   rows: ReadonlyArray<AttachRow>,
-  query: string,
-  sort: PickerSort | undefined,
+  { query, sort, format }: AttachView,
 ): ReadonlyArray<AttachRow> {
   const needle = query.trim().toLocaleLowerCase();
 
@@ -49,14 +59,14 @@ export function shownAttachRows(
     `${row.name} ${row.ancestry} ${row.class}`.toLocaleLowerCase().includes(needle),
   );
 
-  const orderOf = columnOrder.get(sort?.column ?? '');
+  const orderOf = columnOrders(format).get(sort?.column ?? '');
 
   if (sort === undefined || orderOf === undefined) {
     return matching;
   }
 
   return matching.toSorted(
-    (left, right) => (orderOf(left, right) || left.name.localeCompare(right.name)) * (sort.descending ? -1 : 1),
+    (left, right) => (orderOf(left, right) || format.compareNames(left.name, right.name)) * (sort.descending ? -1 : 1),
   );
 }
 

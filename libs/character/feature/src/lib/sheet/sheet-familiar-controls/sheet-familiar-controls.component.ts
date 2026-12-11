@@ -13,7 +13,7 @@ import {
   SpendKind,
 } from '@pioneer/character/domain';
 import type { CompanionId, ConditionInstanceId, PlayCommand } from '@pioneer/character/domain';
-import { AsyncButton, NumberInput, Stack, Text } from '@pioneer/frontier';
+import { AsyncButton, LocaleFormat, NumberInput, Stack, Text } from '@pioneer/frontier';
 import { HitPoints } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
@@ -71,6 +71,7 @@ export class SheetFamiliarControls {
   public readonly maxHitPoints = input.required<HitPoints>();
 
   readonly #play = inject(PlayStore);
+  readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
   readonly #registry = injectContentRegistry([...ACTION_CONTENT_KINDS, ...CONDITION_CONTENT_KINDS]);
 
@@ -85,7 +86,7 @@ export class SheetFamiliarControls {
   protected readonly options = computed((): ReadonlyArray<ConditionOption> => {
     const registry = this.#registry.data();
 
-    return registry === undefined ? [] : conditionOptions(registry);
+    return registry === undefined ? [] : conditionOptions(registry, this.#format);
   });
 
   protected readonly conditions = computed((): ReadonlyArray<ConditionView> => {

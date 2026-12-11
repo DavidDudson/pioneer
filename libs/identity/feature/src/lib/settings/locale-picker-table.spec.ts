@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 
 import { localeRows, shownLocales, translatedShare } from './locale-picker-table';
 
+const COLLATOR = new Intl.Collator('en', { sensitivity: 'base' });
+const FORMAT = { compareNames: (left: string, right: string): number => COLLATOR.compare(left, right) };
+
 const rows = localeRows(
   (locale) => `English name of ${locale}`,
   () => 1,
@@ -10,21 +13,33 @@ const rows = localeRows(
 
 describe(shownLocales, () => {
   it('lists every locale when nothing is typed', () => {
-    expect(shownLocales(rows, '  ', undefined)).toStrictEqual(rows);
+    expect(shownLocales(rows, { query: '  ', sort: undefined, format: FORMAT })).toStrictEqual(rows);
   });
 
   it('matches the native or the English name, ignoring case', () => {
-    expect(shownLocales(rows, 'ENGLISH NAME', undefined)).toStrictEqual(rows);
-    expect(shownLocales(rows, 'english', undefined).map((row) => row.locale)).toContain(Locale.English);
+    expect(shownLocales(rows, { query: 'ENGLISH NAME', sort: undefined, format: FORMAT })).toStrictEqual(rows);
+    expect(
+      shownLocales(rows, { query: 'english', sort: undefined, format: FORMAT }).map((row) => row.locale),
+    ).toContain(Locale.English);
   });
 
   it('is empty when nothing matches', () => {
-    expect(shownLocales(rows, 'no such language', undefined)).toStrictEqual([]);
+    expect(shownLocales(rows, { query: 'no such language', sort: undefined, format: FORMAT })).toStrictEqual([]);
   });
 
   it('orders by the named column, descending when asked', () => {
-    const ascending = shownLocales(rows, '', { column: 'englishName', descending: false });
-    const descending = shownLocales(rows, '', { column: 'englishName', descending: true });
+    const ascending = shownLocales(rows, {
+      query: '',
+      sort: { column: 'englishName', descending: false },
+      format: FORMAT,
+    });
+
+    const descending = shownLocales(rows, {
+      query: '',
+      sort: { column: 'englishName', descending: true },
+      format: FORMAT,
+    });
+
     expect(descending.map((row) => row.locale)).toStrictEqual(ascending.map((row) => row.locale).toReversed());
   });
 });

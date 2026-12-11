@@ -1,7 +1,7 @@
 import { computed, untracked } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character, CharacterSlot } from '@pioneer/character/domain';
-import type { InlineEdit } from '@pioneer/frontier';
+import type { InlineEdit, LocaleFormat } from '@pioneer/frontier';
 import { ChoiceValue } from '@pioneer/rules/sdk';
 import type { ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
 import type { FeatPickerRow } from '@pioneer/rules/ui';
@@ -24,6 +24,7 @@ export interface FeatPickSources {
   readonly select: (slot: SlotKey, selection: ChoiceValue) => Promise<void>;
   readonly clear: (slot: SlotKey) => Promise<void>;
   readonly translate: (key: string, params?: MessageParams) => string;
+  readonly format: Pick<LocaleFormat, 'list'>;
   /** Changes when the language changes or the messages load, so translated text is read again. */
   readonly messages: Signal<unknown>;
   /** Where the pickers keep their filters; without it they list everything their slot offers, unfiltered. */
@@ -78,7 +79,11 @@ function featField(sources: FeatPickSources, feats: Signal<SheetFeats | undefine
 
       return featRows(
         options(),
-        { translate: sources.translate, trainedAgain: slot()?.trainedAgain ?? (() => new Map()) },
+        {
+          translate: sources.translate,
+          format: sources.format,
+          trainedAgain: slot()?.trainedAgain ?? (() => new Map()),
+        },
         filter?.hidden(),
       );
     }),

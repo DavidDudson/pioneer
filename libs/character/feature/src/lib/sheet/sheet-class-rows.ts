@@ -2,7 +2,7 @@ import { computed, inject } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { CLASS_SLOT, SECOND_CLASS_SLOT } from '@pioneer/character/domain';
-import { injectTranslate } from '@pioneer/frontier';
+import { injectTranslate, LocaleFormat } from '@pioneer/frontier';
 import { AttributeModifiers } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
@@ -31,7 +31,8 @@ export function injectClassRows(sheet: SheetState, second: () => boolean = () =>
   const i18n = inject(TranslocoService);
   /** Changes when the language changes or the messages load, so the rows' words are read again. */
   const messages = injectTranslate();
-  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params) };
+  const format = inject(LocaleFormat);
+  const reads = { translate: (key: string, params?: MessageParams): string => i18n.translate(key, params), format };
 
   return {
     loading: computed(() => sheet.registry.data() === undefined),
@@ -49,7 +50,7 @@ export function injectClassRows(sheet: SheetState, second: () => boolean = () =>
 
       return registry === undefined || character === undefined || subclass === undefined
         ? []
-        : subclassRows(registry, character, { subclass, translate: reads.translate });
+        : subclassRows(registry, character, { subclass, ...reads });
     }),
     keyAttributes: computed(() => {
       messages();

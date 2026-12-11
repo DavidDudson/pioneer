@@ -86,7 +86,13 @@ describe(filterSpells, () => {
 });
 
 describe(spellFilterGroups, () => {
-  const words = { label: (key: string): string => key, value: wordValue((key) => key) };
+  const COLLATOR = new Intl.Collator('en', { sensitivity: 'base' });
+
+  const words = {
+    label: (key: string): string => key,
+    value: wordValue((key) => key),
+    compare: (left: string, right: string): number => COLLATOR.compare(left, right),
+  };
 
   it('offers only the values the spells have, each with the spells it would leave', () => {
     const groups = spellFilterGroups(SPELLS, NO_SPELL_FILTER, words);

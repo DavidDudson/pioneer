@@ -1,3 +1,4 @@
+import type { LocaleFormat } from '@pioneer/frontier';
 import { tableSchema } from '@pioneer/frontier/data';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 import { Locale } from '@pioneer/shared/kernel';
@@ -54,11 +55,17 @@ export function localeRows(
   }));
 }
 
+/** What narrows and orders the locales: the typed search, the sort asked for, and the viewer's collation. */
+export interface LocaleView {
+  readonly query: string;
+  readonly sort: PickerSort | undefined;
+  readonly format: Pick<LocaleFormat, 'compareNames'>;
+}
+
 /** The locales whose names hold `query`, in the order asked for; the list is short, so the page holds it all. */
 export function shownLocales(
   rows: ReadonlyArray<LocaleRow>,
-  query: string,
-  sort: PickerSort | undefined,
+  { query, sort, format }: LocaleView,
 ): ReadonlyArray<LocaleRow> {
   const typed = query.trim().toLowerCase();
   const matching = rows.filter((row) => `${row.nativeName} ${row.englishName}`.toLowerCase().includes(typed));
@@ -69,17 +76,21 @@ export function shownLocales(
 
   const direction = sort.descending ? -1 : 1;
 
-  return matching.toSorted((left, right) => direction * compare(left, right, sort.column));
+  return matching.toSorted((left, right) => direction * compare(left, right, { column: sort.column, format }));
 }
 
-function compare(left: LocaleRow, right: LocaleRow, column: string): number {
+function compare(
+  left: LocaleRow,
+  right: LocaleRow,
+  { column, format }: Pick<LocaleView, 'format'> & { readonly column: string },
+): number {
   if (column === 'coverage') {
     return left.coverage - right.coverage;
   }
 
   return column === 'englishName'
-    ? left.englishName.localeCompare(right.englishName)
-    : left.nativeName.localeCompare(right.nativeName);
+    ? format.compareNames(left.englishName, right.englishName)
+    : format.compareNames(left.nativeName, right.nativeName);
 }
 
 /** The columns of a locale picker: native name, English name and translation coverage. */

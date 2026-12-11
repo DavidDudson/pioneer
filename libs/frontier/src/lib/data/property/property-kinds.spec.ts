@@ -10,6 +10,7 @@ import type { PropertyContext, PropertyKind } from './property.types';
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: (value) => `#${String(value)}`,
+  formatList: (items) => items.join(', '),
   formatDate: (value) => `on ${value.toString()}`,
   translate: (key) => `<${key}>`,
 };

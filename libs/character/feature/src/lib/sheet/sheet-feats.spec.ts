@@ -11,6 +11,7 @@ import type { TrainedAgain } from './sheet-skill-repeats';
 
 const FIGHTER_CHIP: Chip = { label: 'Fighter', trait: Trait.parse('fighter') };
 const FLOURISH_CHIP: Chip = { label: 'Flourish', trait: Trait.parse('flourish') };
+const FORMAT = { list: (items: ReadonlyArray<string>): string => items.join(', ') };
 const translate = (key: string, params: MessageParams): string => `${key} ${JSON.stringify(params)}`;
 const none: TrainedAgain = () => new Map();
 const twice: TrainedAgain = () => new Map([['feat', ['Religion', 'Medicine']]]);
@@ -34,7 +35,7 @@ function option(overrides: Partial<SheetFeatOption>): SheetFeatOption {
 }
 
 function only(options: ReadonlyArray<SheetFeatOption>, trainedAgain: TrainedAgain = none): FeatPickerRow {
-  const [row] = featRows(options, { translate, trainedAgain });
+  const [row] = featRows(options, { translate, format: FORMAT, trainedAgain });
 
   if (row === undefined) {
     throw new Error('Expected a row');
@@ -73,7 +74,7 @@ describe(featRows, () => {
       option({ value: `feat-${index}`, label: `Feat ${index}` }),
     );
 
-    expect(featRows(many, { translate, trainedAgain: none })).toHaveLength(120);
+    expect(featRows(many, { translate, format: FORMAT, trainedAgain: none })).toHaveLength(120);
   });
 
   it('disables a locked dedication, saying which archetype it waits on and how many feats', () => {
@@ -147,7 +148,11 @@ describe(featRows, () => {
       return new Map();
     };
 
-    featRows([option({}), option({ value: 'other', label: 'Other' })], { translate, trainedAgain: again });
+    featRows([option({}), option({ value: 'other', label: 'Other' })], {
+      translate,
+      format: FORMAT,
+      trainedAgain: again,
+    });
 
     expect(asked).toStrictEqual([['feat', 'other']]);
   });
@@ -167,7 +172,7 @@ describe(featRows, () => {
       option({ value: 'third', label: 'Third' }),
     ];
 
-    const rows = featRows(options, { translate, trainedAgain: again }, new Set(['feat', 'third']));
+    const rows = featRows(options, { translate, format: FORMAT, trainedAgain: again }, new Set(['feat', 'third']));
 
     expect(rows.map((row) => row.id)).toStrictEqual(['other']);
     expect(asked).toStrictEqual([['other']]);

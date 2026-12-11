@@ -14,6 +14,7 @@ import {
   Heading,
   Label,
   Link,
+  LocaleFormat,
   Stack,
 } from '@pioneer/frontier';
 import { injectPropertyContext, Picker, PROPERTY_KINDS } from '@pioneer/frontier/data';
@@ -64,6 +65,7 @@ export class CampaignAttachPicker {
   public readonly attached = output<CharacterId>();
 
   readonly #store = inject(CampaignStore);
+  readonly #format = inject(LocaleFormat);
   readonly #i18n = inject(TranslocoService);
 
   protected readonly emptyIcon = UserPlus;
@@ -114,8 +116,7 @@ export class CampaignAttachPicker {
   protected readonly shown = computed(() =>
     shownAttachRows(
       attachRows(this.attachable(), (id) => this.#nameOf()(id)),
-      this.query(),
-      this.sorting(),
+      { query: this.query(), sort: this.sorting(), format: this.#format },
     ),
   );
   readonly #kinds = inject(PROPERTY_KINDS);

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CampaignContract, CampaignId, CharacterId, OfferedCoinsSchema } from '@pioneer/campaign/domain';
 import type { CampaignParty, OfferedCoins, PartyCharacter } from '@pioneer/campaign/domain';
-import { Alert, AsyncButton, Disclosure, Grid, NumberInput, Stack, Text } from '@pioneer/frontier';
+import { Alert, AsyncButton, Disclosure, Grid, LocaleFormat, NumberInput, Stack, Text } from '@pioneer/frontier';
 import { Picker } from '@pioneer/frontier/data';
 import type { PickerSort } from '@pioneer/frontier/data';
 import { ApiClient } from '@pioneer/shared/web';
@@ -50,6 +50,7 @@ export class CampaignOfferCoins {
   readonly #api = inject(ApiClient);
   readonly #client = inject(QueryClient);
   readonly #i18n = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
 
   protected readonly fields = FIELDS;
   protected readonly open = signal(false);
@@ -74,6 +75,7 @@ export class CampaignOfferCoins {
       giver: this.character(),
       search: this.query(),
       sort: this.sorting(),
+      format: this.#format,
     }),
   );
 

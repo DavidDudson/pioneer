@@ -1,4 +1,5 @@
 import type { PartyCharacter } from '@pioneer/campaign/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { tableSchema } from '@pioneer/frontier/data';
 import type { PickerSort, TableColumn } from '@pioneer/frontier/data';
 
@@ -24,10 +25,17 @@ interface RecipientSearch {
   readonly giver: string;
   readonly search: string;
   readonly sort: PickerSort | undefined;
+  readonly format: Pick<LocaleFormat, 'compareNames'>;
 }
 
 /** The other live characters of the party whose name holds the search, in the order asked for. */
-export function otherRecipients({ party, giver, search, sort }: RecipientSearch): ReadonlyArray<PartyCharacter> {
+export function otherRecipients({
+  party,
+  giver,
+  search,
+  sort,
+  format,
+}: RecipientSearch): ReadonlyArray<PartyCharacter> {
   const needle = search.trim().toLocaleLowerCase();
 
   const others = party.filter(
@@ -39,7 +47,7 @@ export function otherRecipients({ party, giver, search, sort }: RecipientSearch)
   }
 
   return others.toSorted((left, right) => {
-    const compared = byColumn(left, right, sort) || left.name.localeCompare(right.name);
+    const compared = byColumn(left, right, sort) || format.compareNames(left.name, right.name);
 
     return sort.descending ? -compared : compared;
   });

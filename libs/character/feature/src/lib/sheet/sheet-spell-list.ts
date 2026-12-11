@@ -1,5 +1,6 @@
 import type { Signal } from '@angular/core';
 import type { PickedPreparation } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { MagicTradition } from '@pioneer/rules/sdk';
 import type { SpellDetailLine, SpellRowLine, UsableLine } from '@pioneer/rules/ui';
 
@@ -91,11 +92,14 @@ function linesOf({ focus, innate, prepared, items = [], preparedSource }: SpellO
   return [...fromFocus, ...fromInnate, ...fromPrepared, ...fromItems];
 }
 
+/** What sorting spells by name needs of the viewer's locale. */
+type Collation = Pick<LocaleFormat, 'compareNames'>;
+
 /**
  * Every spell the character can cast, whatever its origin (#1784): alphabetical by name, then by source, each spell once per
  * source and rank it is held at. A prepared slot with no spell yet is not in it; its picker is under the list.
  */
-export function sheetSpells(origins: SpellOrigins): ReadonlyArray<SourcedSpell> {
+export function sheetSpells(origins: SpellOrigins, format: Collation): ReadonlyArray<SourcedSpell> {
   const seen = new Set<string>();
 
   return linesOf(origins)
@@ -108,12 +112,16 @@ export function sheetSpells(origins: SpellOrigins): ReadonlyArray<SourcedSpell> 
     })
     .toSorted(
       (left, right) =>
-        left.line.detail.name.localeCompare(right.line.detail.name) ||
-        (left.line.detail.source ?? '').localeCompare(right.line.detail.source ?? ''),
+        format.compareNames(left.line.detail.name, right.line.detail.name) ||
+        format.compareNames(left.line.detail.source ?? '', right.line.detail.source ?? ''),
     );
 }
 
 /** The spell rows of `origins` that pass `filter` (#1785). */
-export function sheetSpellList(origins: SpellOrigins, filter: SpellPicks): ReadonlyArray<SpellRowLine> {
-  return filterSpells(sheetSpells(origins), filter).map(({ line }) => line);
+export function sheetSpellList(
+  origins: SpellOrigins,
+  filter: SpellPicks,
+  format: Collation,
+): ReadonlyArray<SpellRowLine> {
+  return filterSpells(sheetSpells(origins, format), filter).map(({ line }) => line);
 }

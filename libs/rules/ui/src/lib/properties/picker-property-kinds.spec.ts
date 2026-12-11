@@ -4,9 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { words } from './message-line';
 import { PICKER_PROPERTY_KINDS, PickerPropertyKindId } from './picker-property-kinds';
 
+/** German, so a plain comma join cannot pass for the locale's own list. */
+const LIST = new Intl.ListFormat('de', { style: 'long', type: 'conjunction' });
+
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: (value, options) => (options?.signDisplay === 'exceptZero' && value > 0 ? `+${value}` : String(value)),
+  formatList: (items) => LIST.format(items),
   formatDate: (value) => value.toString(),
   translate: (key, params) => (params === undefined ? key : `${key} ${JSON.stringify(params)}`),
 };
@@ -54,7 +58,7 @@ describe('the messages kind', () => {
 
   it('reads and orders by the words the messages translate to', () => {
     expect(messages.text([words('Arcana'), { key: 'skills.more', params: { count: 2 } }], CONTEXT)).toBe(
-      'rules.messageLine.words {"text":"Arcana"}, skills.more {"count":2}',
+      'rules.messageLine.words {"text":"Arcana"} und skills.more {"count":2}',
     );
     expect(messages.compare([{ key: 'a' }], [{ key: 'b' }], CONTEXT)).toBeLessThan(0);
   });
@@ -68,7 +72,7 @@ describe('the boosts kind', () => {
   });
 
   it('reads each boost as its choices', () => {
-    expect(boosts.text([['str', 'int'], ['dex']], CONTEXT)).toBe('str/int, dex');
+    expect(boosts.text([['str', 'int'], ['dex']], CONTEXT)).toBe('str/int und dex');
   });
 });
 
@@ -95,6 +99,6 @@ describe('the ordered lines kind', () => {
   });
 
   it('reads as the words of its lines', () => {
-    expect(ordered.text({ order: 1, lines: [{ key: 'a' }, { key: 'b' }] }, CONTEXT)).toBe('a, b');
+    expect(ordered.text({ order: 1, lines: [{ key: 'a' }, { key: 'b' }] }, CONTEXT)).toBe('a und b');
   });
 });

@@ -19,6 +19,7 @@ const row = (id: string, name: string, level: number | undefined): Row => ({
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right, 'en', { sensitivity: 'base' }),
   formatNumber: String,
+  formatList: (items) => items.join(', '),
   formatDate: String,
   translate: (key) => key,
 };

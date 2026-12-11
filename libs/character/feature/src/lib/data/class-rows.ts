@@ -1,5 +1,6 @@
 import { CLASS_SLOT, classPickerContent, rootSlotOptions, skillContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { ContentId, RichText } from '@pioneer/rules/sdk';
 import type { Attribute, AttributeModifiers, ContentRegistry, Selector, SlotKey } from '@pioneer/rules/sdk';
 import { ATTRIBUTE_MESSAGES, ClassPickerMessage, PROFICIENCY_NAMES, TRADITION_MESSAGES } from '@pioneer/rules/ui';
@@ -13,6 +14,7 @@ import { sheetSlotContent } from '../sheet/sheet-slot-content';
 /** What the class rows read besides the content: words. */
 export interface ClassRowReads {
   readonly translate: (key: string, params?: MessageParams) => string;
+  readonly format: Pick<LocaleFormat, 'list'>;
 }
 
 /** What the class rows read: words, and the slot (the class slot unless the second class's) they are for. */
@@ -52,7 +54,7 @@ function statisticNames(registry: ContentRegistry): ReadonlyMap<Selector, string
 export function classRows(
   registry: ContentRegistry,
   character: Character | undefined,
-  { translate, slot = CLASS_SLOT }: ClassPickerReads,
+  { translate, format, slot = CLASS_SLOT }: ClassPickerReads,
 ): ReadonlyArray<ClassPickerRow> {
   const offered =
     character === undefined
@@ -85,7 +87,7 @@ export function classRows(
           }),
         ),
         sources,
-        note: again === undefined ? undefined : trainedAgainNote(again, translate),
+        note: again === undefined ? undefined : trainedAgainNote(again, translate, format),
         disabledReason: undefined,
       };
     },
@@ -99,7 +101,7 @@ export function classRows(
 export function subclassRows(
   registry: ContentRegistry,
   character: Character,
-  { subclass, translate }: SubclassRowReads,
+  { subclass, translate, format }: SubclassRowReads,
 ): ReadonlyArray<SubclassPickerRow> {
   const { features } = classPickerContent(registry);
   const trainedAgain = sheetTrainedAgain(registry, character, subclass.key)(subclass.options.map((each) => each.value));
@@ -113,7 +115,7 @@ export function subclassRows(
       name: label,
       summary: feature?.description ?? RichText.parse([]),
       sources: feature?.sources ?? [],
-      note: again === undefined ? undefined : trainedAgainNote(again, translate),
+      note: again === undefined ? undefined : trainedAgainNote(again, translate, format),
       disabledReason: undefined,
     };
   });

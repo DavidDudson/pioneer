@@ -63,6 +63,7 @@ export function injectPropertyContext(): PropertyContext {
   return {
     compareText: (left, right) => format.compare(left, right),
     formatNumber: (value, options) => format.number(value, options),
+    formatList: (items) => format.list(items),
     formatDate: (value) => value.toLocaleString(format.locale(), { dateStyle: 'medium' }),
     // The language is passed so reading it makes a cell's text follow a locale switch.
     translate: (key, params) => i18n.translate(key, params ?? {}, format.locale()),

@@ -2,6 +2,7 @@ import { computed, inject } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LocaleFormat } from '@pioneer/frontier';
 import type { QueryParams } from '@pioneer/rules/sdk';
 import type { SpellFilterChange, SpellFilterGroup, SpellRowLine } from '@pioneer/rules/ui';
 
@@ -45,6 +46,7 @@ export interface SpellFilterSources {
 export function injectSpellFilters({ origins, translate, messages }: SpellFilterSources): SpellFilters {
   const route = inject(ActivatedRoute);
   const router = inject(Router);
+  const format = inject(LocaleFormat);
   const params = toSignal(route.queryParams, { initialValue: NO_PARAMS });
   const picks = computed((): SpellPicks => spellFilterFromQuery(params()));
 
@@ -56,9 +58,13 @@ export function injectSpellFilters({ origins, translate, messages }: SpellFilter
     groups: computed((): ReadonlyArray<SpellFilterGroup> => {
       messages();
 
-      return spellFilterGroups(sheetSpells(origins()), picks(), { label: translate, value: wordValue(translate) });
+      return spellFilterGroups(sheetSpells(origins(), format), picks(), {
+        label: translate,
+        value: wordValue(translate),
+        compare: (left, right) => format.compareNames(left, right),
+      });
     }),
-    list: computed((): ReadonlyArray<SpellRowLine> => sheetSpellList(origins(), picks())),
+    list: computed((): ReadonlyArray<SpellRowLine> => sheetSpellList(origins(), picks(), format)),
     pick: async ({ group, selected }) => {
       const next = withSpellPicks(picks(), group, selected);
       await write(spellFilterToQuery(next));

@@ -1,5 +1,6 @@
 import { withPlay } from '@pioneer/character/domain';
 import type { ActiveEffect, Character } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import type { StatisticResult } from '@pioneer/rules/engine';
 import { Selector } from '@pioneer/rules/sdk';
 import type { ContentRegistry } from '@pioneer/rules/sdk';
@@ -72,6 +73,7 @@ export interface FormPreviewInputs {
   readonly character: Character;
   readonly candidate: ActiveEffect;
   readonly translate: Translate;
+  readonly format: Pick<LocaleFormat, 'list'>;
 }
 
 /**
@@ -81,7 +83,13 @@ export interface FormPreviewInputs {
  * worked out by the engine as it is for the sheet, on the character without the form it is in now, which the
  * candidate replaces. A statistic the form leaves as it is does not show.
  */
-export function sheetFormPreview({ registry, character, candidate, translate }: FormPreviewInputs): FormPreview {
+export function sheetFormPreview({
+  registry,
+  character,
+  candidate,
+  translate,
+  format,
+}: FormPreviewInputs): FormPreview {
   const { play } = character.document;
   const base = withoutForms(registry, play.effects);
   const own = withPlay(character, { ...play, effects: [...base] });
@@ -101,7 +109,7 @@ export function sheetFormPreview({ registry, character, candidate, translate }: 
       ? []
       : [{ name: translate(FormPreviewMessage.TempHp), own: String(play.hp.temp), form: String(tempHp) }];
 
-  const rest = formRows({ registry, own, morphed, translate: (key) => translate(key) });
+  const rest = formRows({ registry, own, morphed, translate: (key) => translate(key), format });
 
   return { rows: [...PREVIEWED.flatMap((selector) => rowOf(selector, comparison)), ...temp, ...rest] };
 }

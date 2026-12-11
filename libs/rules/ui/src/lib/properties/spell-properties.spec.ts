@@ -12,6 +12,7 @@ import { SPELL_PICKER_COLUMNS, SPELL_PROPERTIES, SpellPropertyId } from './spell
 const CONTEXT: PropertyContext = {
   compareText: (left, right) => left.localeCompare(right),
   formatNumber: String,
+  formatList: (items) => items.join(', '),
   formatDate: (value) => value.toString(),
   translate: (key) => key,
 };

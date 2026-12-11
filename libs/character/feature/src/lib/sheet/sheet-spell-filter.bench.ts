@@ -49,7 +49,13 @@ const PICKS: SpellPicks = new Map([
 ]);
 
 const label = (key: string): string => key;
-const WORDS = { label, value: (_group: SpellFilterGroupId, value: string): string => value };
+const COLLATOR = new Intl.Collator('en', { sensitivity: 'base' });
+
+const WORDS = {
+  label,
+  value: (_group: SpellFilterGroupId, value: string): string => value,
+  compare: (left: string, right: string): number => COLLATOR.compare(left, right),
+};
 
 const kept = filterSpells(spells(), PICKS).length;
 const groups = spellFilterGroups(spells(), PICKS, WORDS).length;

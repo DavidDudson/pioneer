@@ -1,5 +1,6 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { classPickerContent, originContent } from '@pioneer/character/domain';
+import { LocaleFormat } from '@pioneer/frontier';
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 
@@ -15,6 +16,7 @@ export interface FilterOption {
 @Injectable({ providedIn: 'root' })
 export class CharacterFilterOptions {
   readonly #content = inject(ContentLoader);
+  readonly #format = inject(LocaleFormat);
   readonly #registry = injectQuery(() => contentRegistryQuery(this.#content, CHARACTER_CONTENT_KINDS));
 
   /** Every loaded class, by name; none while the content loads. */
@@ -25,7 +27,7 @@ export class CharacterFilterOptions {
       ? []
       : classPickerContent(registry)
           .classes.map(({ id, name }): FilterOption => ({ value: id, label: name }))
-          .toSorted((left, right) => left.label.localeCompare(right.label));
+          .toSorted((left, right) => this.#format.compareNames(left.label, right.label));
   });
 
   /** The class's name, its id while the content loads, empty while the class slot is unpicked. */
@@ -45,6 +47,6 @@ export class CharacterFilterOptions {
       ? []
       : originContent(registry)
           .ancestries.map(({ id, name }): FilterOption => ({ value: id, label: name }))
-          .toSorted((left, right) => left.label.localeCompare(right.label));
+          .toSorted((left, right) => this.#format.compareNames(left.label, right.label));
   });
 }

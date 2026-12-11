@@ -1,4 +1,5 @@
 import type { ActiveCondition, ConditionInstanceId, PlayState } from '@pioneer/character/domain';
+import type { LocaleFormat } from '@pioneer/frontier';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
 import type { ConditionValue, ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 
@@ -61,10 +62,13 @@ export function conditionName(registry: ContentRegistry, id: ContentId): string 
 }
 
 /** Every condition the content has, by name, for the add picker. */
-export function conditionOptions(registry: ContentRegistry): ReadonlyArray<ConditionOption> {
+export function conditionOptions(
+  registry: ContentRegistry,
+  format: Pick<LocaleFormat, 'compareNames'>,
+): ReadonlyArray<ConditionOption> {
   return [...conditionEntries(registry).values()]
     .map((entry) => ({ id: entry.id, name: entry.name, valued: entry.data.valued }))
-    .toSorted((left, right) => left.name.localeCompare(right.name));
+    .toSorted((left, right) => format.compareNames(left.name, right.name));
 }
 
 /**

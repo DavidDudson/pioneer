@@ -81,7 +81,7 @@ const PREREQUISITES_KIND: PropertyKind<ReadonlyArray<PrerequisiteLine>> = {
   operators: [FilterOperator.Is, FilterOperator.IsNot],
   cell: PrerequisiteList,
   compare: (left, right) => compareNumbers(unmetCount(left), unmetCount(right)),
-  text: (value) => value.map(({ label }) => label).join(', '),
+  text: (value, context) => context.formatList(value.map(({ label }) => label)),
 };
 
 const SOURCES_KIND: PropertyKind<ReadonlyArray<SourceRef>> = {
@@ -94,7 +94,7 @@ const SOURCES_KIND: PropertyKind<ReadonlyArray<SourceRef>> = {
 };
 
 function facetWords(keys: ReadonlyArray<string>, context: PropertyContext): string {
-  return keys.map((key) => context.translate(key)).join(', ');
+  return context.formatList(keys.map((key) => context.translate(key)));
 }
 
 /** The message keys of a facet's values; sorts and reads by the words they translate to. */
