@@ -135288,7 +135288,7 @@
     "name": "Smoke Creeper",
     "level": 6,
     "rarity": "common",
-    "traits": ["air", "elemental", "evil"],
+    "traits": ["air", "elemental", "unholy"],
     "sources": [
       {
         "kind": "book",

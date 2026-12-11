@@ -1354,14 +1354,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "splash-damage"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3031,13 +3023,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

@@ -880,18 +880,6 @@
     {
       "type": "entry",
       "pack": "curtain-call",
-      "slug": "creature:honor-guard",
-      "foundry": "Compendium.pf2e.curtain-call-bestiary.Actor.aYilwFsxQZkdqv6z",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "lawful"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "curtain-call",
       "slug": "creature:izhkarial",
       "foundry": "Compendium.pf2e.curtain-call-bestiary.Actor.HGCOaH2EJ2AyVYJO",
       "gaps": [
@@ -1874,14 +1862,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "tongues"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2034,14 +2014,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Silver Scissors"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2528,13 +2500,6 @@
           "raw": []
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     },
     {
       "type": "vocabulary",

@@ -10,6 +10,7 @@ import { expandLocalize } from './foundry-lang';
 import { htmlToRichText } from './html-rich-text';
 import { KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
+import { remasterTraits } from './legacy-traits';
 import { actionData } from './translate-action';
 import { translateRules } from './translate-rules';
 
@@ -90,7 +91,7 @@ function abilityOf(item: Embedded, input: KindInput): object | undefined {
     name: item.name,
     ...present({ cost }),
     ...present({ trigger: usage?.trigger, requirements: usage?.requirementsText, frequency: usage?.frequency }),
-    traits: system.traits.value.filter((trait) => Trait.safeParse(trait).success),
+    traits: remasterTraits(system.traits.value).filter((trait) => Trait.safeParse(trait).success),
     description: htmlToRichText(html.text, input.links).richText,
     rules: rulesOf(item, input),
   };

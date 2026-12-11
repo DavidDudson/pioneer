@@ -2603,7 +2603,7 @@
     "name": "Devil's Bargain",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["evil"],
+    "traits": ["unholy"],
     "sources": [
       {
         "kind": "book",

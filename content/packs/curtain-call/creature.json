@@ -10193,7 +10193,7 @@
     "name": "Honor Guard",
     "level": 9,
     "rarity": "common",
-    "traits": ["giant", "humanoid", "lawful"],
+    "traits": ["giant", "humanoid"],
     "sources": [
       {
         "kind": "book",
@@ -22570,7 +22570,7 @@
     "name": "Rooftop Guardian",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["aberration", "chaotic", "dream", "evil"],
+    "traits": ["aberration", "dream", "unholy"],
     "sources": [
       {
         "kind": "book",
@@ -25066,7 +25066,7 @@
     "name": "Skinsaw Trophy",
     "level": 14,
     "rarity": "rare",
-    "traits": ["aberration", "evil", "lawful"],
+    "traits": ["aberration", "unholy"],
     "sources": [
       {
         "kind": "book",

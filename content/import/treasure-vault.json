@@ -126,18 +126,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "armor:devils-bargain",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WOwVBsiwLQxnIJRV",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "armor:linnorms-sankeit",
       "foundry": "Compendium.pf2e.equipment-srd.Item.XKsPGGbPKLkrqHwM",
       "gaps": [
@@ -5400,13 +5388,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

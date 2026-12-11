@@ -9064,10 +9064,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "smoke vision"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -13857,20 +13853,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     }
   ]
 }

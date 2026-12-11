@@ -10,6 +10,7 @@ import { langLabel } from './foundry-config';
 import { slugify } from './foundry-slug';
 import { KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
+import { remasterTraits } from './legacy-traits';
 
 /** A creature's `melee` items as strikes: attack bonus, damage parts, reach or increment, and what a hit adds. */
 
@@ -127,7 +128,7 @@ function strikeOf(item: Embedded, items: ReadonlyArray<Embedded>, input: KindInp
     range: ranged ? RANGED : 'melee',
     bonus: system.bonus.value,
     damage,
-    traits: traits.filter((trait) => Trait.safeParse(trait).success),
+    traits: remasterTraits(traits).filter((trait) => Trait.safeParse(trait).success),
     ...present({ reach }),
     ...present({ increment }),
     ...present({ effects }),

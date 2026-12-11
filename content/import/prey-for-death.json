@@ -345,10 +345,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1189,10 +1185,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "ravenspeaker, tongues"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1827,20 +1819,6 @@
           "raw": "dancing"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     }
   ]
 }

@@ -25,6 +25,7 @@ import type { UnresolvedText } from './foundry-lang';
 import { actorUuid, itemUuid } from './foundry-links';
 import type { FoundryLang, FoundryPack, PackDocument } from './foundry-release';
 import type { ImportedEnvelope } from './imported-envelope';
+import { remasterTraits } from './legacy-traits';
 import type { SelectedEntry } from './select-entries';
 import { choicePoolsOf, poolSourceOf } from './translate-choice-pools';
 import type { ChoicePools } from './translate-choice-pools';
@@ -140,7 +141,7 @@ function translateTraits(entry: ContentId, values: ReadonlyArray<string>, known:
   const traits: Array<Trait> = [];
   const unknown: Array<UnknownTrait> = [];
 
-  for (const value of new Set(values)) {
+  for (const value of remasterTraits(values)) {
     const trait = Trait.safeParse(value);
 
     if (trait.success) {

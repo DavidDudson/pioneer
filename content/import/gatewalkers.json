@@ -1532,10 +1532,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Shell (Porcelain Doll)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1782,10 +1778,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Winter Clothing"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2753,20 +2745,6 @@
           "raw": "up to 50 feet of unattended rope or an inanimate rope-like object"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
-      "kind": "language",
-      "slug": "wildsong",
-      "reason": "unmapped-value",
-      "detail": "secret"
     }
   ]
 }

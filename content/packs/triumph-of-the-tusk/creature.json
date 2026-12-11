@@ -18300,7 +18300,7 @@
     "name": "Skeletal Drummer",
     "level": 3,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -24348,7 +24348,7 @@
     "name": "Yagrekash",
     "level": 10,
     "rarity": "common",
-    "traits": ["aesir", "chaotic", "monitor"],
+    "traits": ["aesir", "monitor"],
     "sources": [
       {
         "kind": "book",

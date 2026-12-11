@@ -14613,7 +14613,7 @@
     "name": "Mindmoppet",
     "level": 5,
     "rarity": "uncommon",
-    "traits": ["lawful", "ooze"],
+    "traits": ["ooze"],
     "sources": [
       {
         "kind": "book",
@@ -17296,7 +17296,7 @@
     "name": "Sakuachi",
     "level": 4,
     "rarity": "unique",
-    "traits": ["good", "human", "humanoid"],
+    "traits": ["holy", "human", "humanoid"],
     "sources": [
       {
         "kind": "book",

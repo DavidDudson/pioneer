@@ -7,7 +7,7 @@
     "name": "Bhuta",
     "level": 11,
     "rarity": "common",
-    "traits": ["evil", "incorporeal", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -294,7 +294,7 @@
     "name": "Bone Croupier",
     "level": 5,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -652,7 +652,7 @@
     "name": "Cadaverous Rake",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -948,7 +948,7 @@
     "name": "Child of Urgathoa",
     "level": 8,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -1059,7 +1059,7 @@
               "damageType": "void"
             }
           ],
-          "traits": ["deadly-d10", "evil", "magical", "reach-10", "trip", "unholy"],
+          "traits": ["deadly-d10", "unholy", "magical", "reach-10", "trip"],
           "reach": 10
         },
         {
@@ -1074,7 +1074,7 @@
               "bonus": 6
             }
           ],
-          "traits": ["agile", "disease", "evil", "magical", "reach-10", "unholy"],
+          "traits": ["agile", "disease", "unholy", "magical", "reach-10"],
           "reach": 10,
           "effects": [
             {
@@ -1092,7 +1092,7 @@
       "abilities": [
         {
           "name": "Share Blessings",
-          "traits": ["disease", "divine", "evil"],
+          "traits": ["disease", "divine", "unholy"],
           "description": [
             {
               "type": "paragraph",
@@ -1425,7 +1425,7 @@
     "name": "Combusted",
     "level": 3,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "fire", "undead", "unholy"],
+    "traits": ["unholy", "fire", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -1702,7 +1702,7 @@
     "name": "Corpse Sugi",
     "level": 12,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -2109,7 +2109,7 @@
     "name": "Corpseroot",
     "level": 11,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -2546,7 +2546,7 @@
     "name": "Daqqanoenyent",
     "level": 9,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -3000,7 +3000,7 @@
     "name": "Death Coach",
     "level": 14,
     "rarity": "uncommon",
-    "traits": ["evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -3362,7 +3362,7 @@
     "name": "Deathless Acolyte Of Urgathoa",
     "level": 3,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -3619,7 +3619,7 @@
     "name": "Deathless Hierophant Of Urgathoa",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -3914,7 +3914,7 @@
     "name": "Decrepit Mummy",
     "level": 2,
     "rarity": "common",
-    "traits": ["evil", "lawful", "mummy", "undead", "unholy"],
+    "traits": ["unholy", "mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -4159,7 +4159,7 @@
     "name": "Drake Skeleton",
     "level": 8,
     "rarity": "common",
-    "traits": ["evil", "mindless", "skeleton", "undead", "unholy"],
+    "traits": ["unholy", "mindless", "skeleton", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -4354,7 +4354,7 @@
     "name": "Ecorche",
     "level": 16,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -4730,7 +4730,7 @@
     "name": "Excorion",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -5058,7 +5058,7 @@
     "name": "Faithless Ecclesiarch",
     "level": 6,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -5457,7 +5457,7 @@
     "name": "Fallen Champion",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -5976,7 +5976,7 @@
     "name": "Festering Gnasher",
     "level": 1,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -6210,7 +6210,7 @@
     "name": "Fiddling Bones",
     "level": 3,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -6664,7 +6664,7 @@
     "name": "Fluxwraith",
     "level": 17,
     "rarity": "rare",
-    "traits": ["evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -6935,7 +6935,7 @@
     "name": "Gallowdead",
     "level": 15,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -7383,7 +7383,7 @@
     "name": "Gashadokuro",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -7799,7 +7799,7 @@
     "name": "Geist",
     "level": 9,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "incorporeal", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -8169,7 +8169,7 @@
     "name": "Gholdako",
     "level": 10,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -8508,7 +8508,7 @@
     "name": "Ghost Pirate Captain",
     "level": 8,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "ghost", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "ghost", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -8792,7 +8792,7 @@
     "name": "Ghul",
     "level": 5,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "genie", "ghul", "undead", "unholy"],
+    "traits": ["unholy", "genie", "ghul", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -9178,7 +9178,7 @@
     "name": "Grappling Spirit",
     "level": 9,
     "rarity": "uncommon",
-    "traits": ["incorporeal", "lawful", "spirit", "undead"],
+    "traits": ["incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -9652,7 +9652,7 @@
     "name": "Harlo Krant",
     "level": 4,
     "rarity": "unique",
-    "traits": ["evil", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -9815,7 +9815,7 @@
         },
         {
           "name": "Create Zombies",
-          "traits": ["concentrate", "divine", "evil"],
+          "traits": ["concentrate", "divine", "unholy"],
           "description": [
             {
               "type": "paragraph",
@@ -10180,7 +10180,7 @@
     "name": "Hollow Serpent",
     "level": 15,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -10679,7 +10679,7 @@
     "name": "Horde Lich",
     "level": 15,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -11203,7 +11203,7 @@
     "name": "Hunter Wight",
     "level": 7,
     "rarity": "uncommon",
-    "traits": ["evil", "lawful", "undead", "unholy", "wight"],
+    "traits": ["unholy", "undead", "wight"],
     "sources": [
       {
         "kind": "book",
@@ -11499,7 +11499,7 @@
     "name": "Husk Zombie",
     "level": 2,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -11753,7 +11753,7 @@
     "name": "Ice Mummy",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["cold", "evil", "mummy", "undead", "unholy"],
+    "traits": ["cold", "unholy", "mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -12152,7 +12152,7 @@
     "name": "Ichor Slinger",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -12573,7 +12573,7 @@
     "name": "Iroran Mummy",
     "level": 10,
     "rarity": "rare",
-    "traits": ["lawful", "mummy", "undead"],
+    "traits": ["mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -13199,7 +13199,7 @@
     "name": "Jitterbone Contortionist",
     "level": 4,
     "rarity": "rare",
-    "traits": ["chaotic", "halfling", "humanoid", "mortic"],
+    "traits": ["halfling", "humanoid", "mortic"],
     "sources": [
       {
         "kind": "book",
@@ -13490,7 +13490,7 @@
     "name": "Lacedon",
     "level": 2,
     "rarity": "common",
-    "traits": ["amphibious", "chaotic", "evil", "ghoul", "undead", "unholy"],
+    "traits": ["amphibious", "unholy", "ghoul", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -13973,7 +13973,7 @@
     "name": "Last Guard",
     "level": 20,
     "rarity": "uncommon",
-    "traits": ["incorporeal", "lawful", "spirit", "troop", "undead"],
+    "traits": ["incorporeal", "spirit", "troop", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -14492,7 +14492,7 @@
     "name": "Little Man In The Woods",
     "level": 6,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -14841,7 +14841,7 @@
     "name": "Llorona",
     "level": 12,
     "rarity": "common",
-    "traits": ["evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -15285,7 +15285,7 @@
     "name": "Minister Of Tumult",
     "level": 14,
     "rarity": "common",
-    "traits": ["evil", "lawful", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -16031,7 +16031,7 @@
     "name": "Mummified Cat",
     "level": 0,
     "rarity": "common",
-    "traits": ["evil", "mummy", "undead", "unholy"],
+    "traits": ["unholy", "mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -16263,7 +16263,7 @@
     "name": "Mummy Prophet Of Set",
     "level": 13,
     "rarity": "uncommon",
-    "traits": ["evil", "mummy", "undead", "unholy"],
+    "traits": ["unholy", "mummy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -16952,7 +16952,7 @@
     "name": "Obrousian",
     "level": 14,
     "rarity": "uncommon",
-    "traits": ["amphibious", "evil", "undead", "unholy"],
+    "traits": ["amphibious", "unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -17261,7 +17261,7 @@
     "name": "Onryo",
     "level": 12,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -17637,7 +17637,7 @@
     "name": "Pale Sovereign",
     "level": 16,
     "rarity": "rare",
-    "traits": ["lawful", "undead"],
+    "traits": ["undead"],
     "sources": [
       {
         "kind": "book",
@@ -18124,7 +18124,7 @@
     "name": "Pale Stranger",
     "level": 10,
     "rarity": "rare",
-    "traits": ["lawful", "undead"],
+    "traits": ["undead"],
     "sources": [
       {
         "kind": "book",
@@ -18619,7 +18619,7 @@
     "name": "Polong",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["evil", "incorporeal", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "incorporeal", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -18932,7 +18932,7 @@
     "name": "Predatory Rabbit",
     "level": -1,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -19118,7 +19118,7 @@
     "name": "Priest Of Kabriri",
     "level": 5,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "ghoul", "undead", "unholy"],
+    "traits": ["unholy", "ghoul", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -19705,7 +19705,7 @@
     "name": "Provincial Jiang-shi",
     "level": 11,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -20281,7 +20281,7 @@
     "name": "Prowler Wight",
     "level": 9,
     "rarity": "uncommon",
-    "traits": ["evil", "lawful", "undead", "unholy", "wight"],
+    "traits": ["unholy", "undead", "wight"],
     "sources": [
       {
         "kind": "book",
@@ -20567,7 +20567,7 @@
     "name": "Queen Sluagh",
     "level": 18,
     "rarity": "rare",
-    "traits": ["evil", "fey", "undead", "unholy"],
+    "traits": ["unholy", "fey", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -21275,7 +21275,7 @@
     "name": "Raw Nerve",
     "level": 8,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -21656,7 +21656,7 @@
     "name": "Relictner Eroder",
     "level": 12,
     "rarity": "rare",
-    "traits": ["dwarf", "evil", "humanoid", "lawful", "mortic"],
+    "traits": ["dwarf", "unholy", "humanoid", "mortic"],
     "sources": [
       {
         "kind": "book",
@@ -21987,7 +21987,7 @@
     "name": "Runecarved Lich",
     "level": 19,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -22738,7 +22738,7 @@
     "name": "Scorned Hound",
     "level": 1,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -22930,7 +22930,7 @@
     "name": "Seetangeist",
     "level": 12,
     "rarity": "uncommon",
-    "traits": ["aquatic", "evil", "mindless", "swarm", "undead", "unholy"],
+    "traits": ["aquatic", "unholy", "mindless", "swarm", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -23192,7 +23192,7 @@
     "name": "Shadern Immolator",
     "level": 1,
     "rarity": "rare",
-    "traits": ["chaotic", "evil", "fire", "goblin", "humanoid", "mortic"],
+    "traits": ["unholy", "fire", "goblin", "humanoid", "mortic"],
     "sources": [
       {
         "kind": "book",
@@ -23452,7 +23452,7 @@
     "name": "Shredskin",
     "level": 2,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -23834,7 +23834,7 @@
     "name": "Siabrae",
     "level": 16,
     "rarity": "rare",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -24284,7 +24284,7 @@
     "name": "Silent Stalker",
     "level": 13,
     "rarity": "common",
-    "traits": ["lawful", "undead"],
+    "traits": ["undead"],
     "sources": [
       {
         "kind": "book",
@@ -24744,7 +24744,7 @@
     "name": "Skeletal Mage",
     "level": 5,
     "rarity": "common",
-    "traits": ["evil", "skeleton", "undead", "unholy"],
+    "traits": ["unholy", "skeleton", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -24929,7 +24929,7 @@
     "name": "Skeletal Soldier",
     "level": 1,
     "rarity": "common",
-    "traits": ["evil", "mindless", "skeleton", "undead", "unholy"],
+    "traits": ["unholy", "mindless", "skeleton", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -25130,7 +25130,7 @@
     "name": "Sluagh Reaper",
     "level": 10,
     "rarity": "uncommon",
-    "traits": ["evil", "fey", "undead", "unholy"],
+    "traits": ["unholy", "fey", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -25564,7 +25564,7 @@
     "name": "Taunting Skull",
     "level": 5,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -25854,7 +25854,7 @@
     "name": "Tormented (Burning)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -26134,7 +26134,7 @@
     "name": "Tormented (Crushing)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -26414,7 +26414,7 @@
     "name": "Tormented (Dislocation)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -26681,7 +26681,7 @@
     "name": "Tormented (Drowning)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -26961,7 +26961,7 @@
     "name": "Tormented (Impalement)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -27241,7 +27241,7 @@
     "name": "Tormented (Starvation)",
     "level": 14,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy"],
+    "traits": ["unholy", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -27508,7 +27508,7 @@
     "name": "Vetalarana Emergent",
     "level": 8,
     "rarity": "common",
-    "traits": ["chaotic", "evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -28032,7 +28032,7 @@
     "name": "Vetalarana Manipulator",
     "level": 11,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy", "vampire"],
+    "traits": ["unholy", "undead", "vampire"],
     "sources": [
       {
         "kind": "book",
@@ -28794,7 +28794,7 @@
     "name": "Waldgeist",
     "level": 8,
     "rarity": "uncommon",
-    "traits": ["evil", "spirit", "undead", "unholy"],
+    "traits": ["unholy", "spirit", "undead"],
     "sources": [
       {
         "kind": "book",
@@ -29178,7 +29178,7 @@
     "name": "Wight Commander",
     "level": 12,
     "rarity": "rare",
-    "traits": ["evil", "lawful", "undead", "unholy", "wight"],
+    "traits": ["unholy", "undead", "wight"],
     "sources": [
       {
         "kind": "book",
@@ -29637,7 +29637,7 @@
     "name": "Withered",
     "level": 5,
     "rarity": "common",
-    "traits": ["evil", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -29922,7 +29922,7 @@
     "name": "Zombie Lord",
     "level": 4,
     "rarity": "uncommon",
-    "traits": ["evil", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -30092,7 +30092,7 @@
         },
         {
           "name": "Create Zombies",
-          "traits": ["concentrate", "divine", "evil"],
+          "traits": ["concentrate", "divine", "unholy"],
           "description": [
             {
               "type": "paragraph",
@@ -30201,7 +30201,7 @@
     "name": "Zombie Mammoth",
     "level": 11,
     "rarity": "common",
-    "traits": ["evil", "mindless", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "mindless", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -30554,7 +30554,7 @@
     "name": "Zombie Owlbear",
     "level": 3,
     "rarity": "common",
-    "traits": ["evil", "mindless", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "mindless", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",
@@ -30973,7 +30973,7 @@
     "name": "Zombie Snake",
     "level": 0,
     "rarity": "common",
-    "traits": ["evil", "mindless", "undead", "unholy", "zombie"],
+    "traits": ["unholy", "mindless", "undead", "zombie"],
     "sources": [
       {
         "kind": "book",

@@ -980,10 +980,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Drum"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1408,10 +1404,6 @@
           "reason": "unresolved-reference",
           "field": "selfEffect",
           "raw": "Compendium.pf2e.bestiary-effects.Item.Effect: Challenge Foe"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1722,13 +1714,6 @@
           "enricher": "@Check[traits]"
         }
       ]
-    },
-    {
-      "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
     }
   ]
 }

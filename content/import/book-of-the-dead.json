@@ -60,10 +60,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -89,10 +85,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -124,14 +116,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -157,10 +141,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -218,14 +198,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "water"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -263,10 +235,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "axe-vulnerability"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -304,10 +272,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "axe-vulnerability"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -339,10 +303,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -392,10 +352,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -486,10 +442,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Religious Symbol of Urgathoa"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -580,10 +532,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Religious Symbol of Urgathoa"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -621,14 +569,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -654,26 +594,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "book-of-the-dead",
-      "slug": "creature:ecorche",
-      "foundry": "Compendium.pf2e.book-of-the-dead-bestiary.Actor.zqftTUpxqkdLx2IY",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -699,10 +619,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -769,10 +685,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Defiled Religious Symbol of Nethys"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -835,10 +747,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Defiled Religious Symbol of Kazutal"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -864,10 +772,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -905,10 +809,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Flute"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -958,10 +858,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -987,10 +883,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1022,10 +914,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1063,14 +951,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1096,10 +976,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1131,14 +1007,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1176,14 +1044,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1215,10 +1075,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1256,10 +1112,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Bag of Holding (Type I)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1297,10 +1149,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Freedom of Movement (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1414,10 +1262,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Wand of Dispel Magic (Level 6)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1454,14 +1298,6 @@
             "path": "flags.system.drainLifeTempHP",
             "value": 7
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1498,10 +1334,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1559,10 +1391,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1606,10 +1434,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Infused Reagents"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1652,10 +1476,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1762,10 +1582,6 @@
             "slug": "bone-dart",
             "traits": ["agile", "thrown"]
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1808,14 +1624,6 @@
             "selectors": ["strike-attack-roll", "strike-damage"],
             "uuid": "Compendium.pf2e.conditionitems.Item.Off-Guard"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1853,10 +1661,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1888,14 +1692,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1927,10 +1723,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2012,14 +1804,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2056,10 +1840,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2164,10 +1944,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Religious Symbol of Set"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2193,10 +1969,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2246,10 +2018,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Spider Climb (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2309,10 +2077,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Feeblemind"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2350,10 +2114,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2397,10 +2157,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2432,14 +2188,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2482,14 +2230,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Chill Touch"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2527,14 +2267,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2582,14 +2314,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2640,10 +2364,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2684,10 +2404,6 @@
               "feature": "all"
             }
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2731,14 +2447,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Chain Mail (Broken)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2846,10 +2554,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Wand of Wall of Force (Level 6)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2870,10 +2574,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "sense companion"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2899,10 +2599,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2934,14 +2630,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2979,10 +2667,6 @@
           "reason": "unmapped-field",
           "field": "attributes.immunities.exceptions",
           "raw": ["slashing"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3119,10 +2803,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Scroll of True Seeing (Level 6)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3160,10 +2840,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3201,10 +2877,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Magic Missile"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3230,10 +2902,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3289,10 +2957,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3324,10 +2988,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3374,14 +3034,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3428,14 +3080,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3482,14 +3126,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3536,14 +3172,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3590,14 +3218,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3644,14 +3264,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3677,14 +3289,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3761,10 +3365,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tongues (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3853,10 +3453,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tanglefoot"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3922,14 +3518,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tongues (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3966,10 +3554,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4007,10 +3591,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Ray of Enfeeblement"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4036,10 +3616,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4065,10 +3641,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4094,10 +3666,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     }

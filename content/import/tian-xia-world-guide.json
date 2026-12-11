@@ -1078,13 +1078,6 @@
     },
     {
       "type": "vocabulary",
-      "kind": "damage-type",
-      "slug": "untyped",
-      "reason": "unmapped-value",
-      "detail": "untyped"
-    },
-    {
-      "type": "vocabulary",
       "kind": "trait",
       "slug": "trial",
       "reason": "missing-description",

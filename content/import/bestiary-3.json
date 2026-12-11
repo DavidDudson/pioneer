@@ -65,14 +65,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -141,10 +133,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Blink"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -189,14 +177,6 @@
               "value": 0
             }
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -222,22 +202,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:azarketi-explorer",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.RTTs4lvkcPz8u6IY",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -309,14 +273,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "earth"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -331,18 +287,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "water"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:buso-farmer",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.hNW3X8MbQQ9pUMiR",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -429,22 +373,6 @@
             "slug": "hurl-net",
             "type": "attack-roll"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:chouchin-obake",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.EGyCQDseM9FaCl78",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -488,14 +416,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -521,10 +441,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -550,10 +466,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -591,14 +503,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -761,10 +665,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Toenail Cutter"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1007,10 +907,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Ray of Enfeeblement"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1048,10 +944,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Disrupt Undead"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1096,10 +988,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1125,10 +1013,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1147,14 +1031,6 @@
             "damageType": "acid",
             "category": "persistent"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1192,14 +1068,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1231,10 +1099,6 @@
             "path": "system.attributes.flanking.flankable",
             "value": false
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1249,14 +1113,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1389,14 +1245,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1442,18 +1290,6 @@
     {
       "type": "entry",
       "pack": "bestiary-3",
-      "slug": "creature:gurglegut",
-      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.F7Bqz4kI1rhm4AzW",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "evil"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
       "slug": "creature:harmona",
       "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.Pnw71fJ41j6Wx62M",
       "gaps": [
@@ -1473,10 +1309,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1502,10 +1334,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1579,10 +1407,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1597,30 +1421,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(can't speak any language)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:hieracosphinx",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.6rtLd2rN1qd6eCqK",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1641,10 +1441,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -1798,26 +1594,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:kasa-obake",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.hh7OuFB5BQIrfeRT",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -1869,14 +1645,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Calm Emotions (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -1902,10 +1670,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -1931,10 +1695,6 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2095,10 +1855,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2113,14 +1869,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Silver Scissors"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2159,14 +1907,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2198,10 +1938,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2270,14 +2006,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Scroll of Fly (Level 4)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2303,14 +2031,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -2325,10 +2045,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(can't speak any language)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2343,10 +2059,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(can't speak any language)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2367,10 +2079,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "water"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2385,10 +2093,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(can't speak any language)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -2432,10 +2136,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Glyph of Warding (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2467,10 +2167,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Glyph of Warding (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2520,10 +2216,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Glyph of Warding (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2573,10 +2265,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Glyph of Warding (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2674,10 +2362,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Inspire Courage"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -2842,14 +2526,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2875,14 +2551,6 @@
           "reason": "unmapped-field",
           "field": "attributes.speed.details",
           "raw": "limited flight"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -2929,10 +2597,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -3047,14 +2711,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3129,10 +2785,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Misdirection"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -3205,30 +2857,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:namorrodor",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.kBIl96jzJjOd0LkZ",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3308,10 +2936,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3379,10 +3003,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3486,14 +3106,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3546,10 +3158,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -3641,14 +3249,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -3718,14 +3318,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "unholy"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -3777,10 +3369,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Rock"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3806,14 +3394,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -3887,10 +3467,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Scroll of Fly (Level 4)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4128,14 +3704,6 @@
           "reason": "unmapped-field",
           "field": "attributes.resistances.doubleVs",
           "raw": ["non-magical"]
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4155,26 +3723,6 @@
               "value": 2
             }
           }
-        },
-        {
-          "type": "trait",
-          "trait": "good"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bestiary-3",
-      "slug": "creature:shantak",
-      "foundry": "Compendium.pf2e.pathfinder-bestiary-3.Actor.HhuHFmaq69ekSgEl",
-      "gaps": [
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4212,14 +3760,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4323,10 +3863,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4381,10 +3917,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Mage Hand"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4434,14 +3966,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4482,14 +4006,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4567,14 +4083,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4713,14 +4221,6 @@
             "title": "{item|name}",
             "visibility": "owner"
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -4735,10 +4235,6 @@
           "reason": "unmapped-field",
           "field": "attributes.speed.details",
           "raw": "10 while waterlogged"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4864,10 +4360,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Endure Elements (Constant)"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -4929,10 +4421,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
-        },
-        {
-          "type": "trait",
-          "trait": "good"
         }
       ]
     },
@@ -4958,10 +4446,6 @@
             "path": "system.attributes.hp.negativeHealing",
             "value": true
           }
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5035,10 +4519,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Dimension Door (At Will)"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     },
@@ -5071,10 +4551,6 @@
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Blowgun Darts with Harvester Poison"
-        },
-        {
-          "type": "trait",
-          "trait": "chaotic"
         }
       ]
     },
@@ -5231,10 +4707,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5446,10 +4918,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "silver"
-        },
-        {
-          "type": "trait",
-          "trait": "evil"
         }
       ]
     },
@@ -5577,10 +5045,6 @@
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Touch of Idiocy"
-        },
-        {
-          "type": "trait",
-          "trait": "lawful"
         }
       ]
     }
