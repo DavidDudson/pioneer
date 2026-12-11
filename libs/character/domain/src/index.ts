@@ -222,7 +222,9 @@ export { PreparedPickProblem } from './prepared-pick-problem';
 
 export { BoonProblem, boonProblem } from './boons';
 
-export type { BoonPatch } from './build-grant-patch';
+export { RitualProblem, ritualProblem } from './rituals';
+
+export type { BoonPatch, ContentListPatch, RitualPatch } from './build-grant-patch';
 
 export { SpellAccessProblem, spellAccessProblem } from './spell-access';
 

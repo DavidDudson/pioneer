@@ -1,9 +1,11 @@
 import type { ContentId } from '@pioneer/rules/sdk';
 
-import { CharacterPatchField, isKitPatch, isUntargetedPatch } from './character-patch';
-import type { CharacterPatch, KitPatch, UntargetedPatch } from './character-patch';
+import { CharacterPatchField, isKitPatch } from './character-patch';
+import type { CharacterPatch, KitPatch } from './character-patch';
 import type { InventoryItemId } from './inventory';
 import type { Carry } from './item-carry';
+import { isUntargetedPatch } from './patch-kinds';
+import type { UntargetedPatch } from './patch-kinds';
 import { RuneAction } from './rune-edits';
 import type { RuneEdit } from './rune-edits';
 

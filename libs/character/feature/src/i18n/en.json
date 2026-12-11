@@ -119,6 +119,15 @@
     "sidePanel": {
       "title": "Content"
     },
+    "knownRitualsHeading": "Known rituals",
+    "knownRituals": {
+      "explain": "A ritual the character knows can be cast with the right skills and casters. Learn one the content defines.",
+      "empty": "No known rituals",
+      "pick": "Pick a ritual",
+      "learn": "Learn ritual",
+      "forget": "Forget",
+      "forgetNamed": "Forget {name}"
+    },
     "boonsHeading": "Permanent boons",
     "boons": {
       "explain": "A permanent boon is an effect whose rules stay in play for good, such as Harvestman’s Blessing. Add one the content defines, and its modifiers show in every breakdown.",
@@ -1086,6 +1095,8 @@
     "spellAccessFull": "This character has access to {maximum} uncommon, rare and unique spells already, the most a build lists. Remove one first.",
     "boonUnknown": "That effect is not a boon this build can carry. Choose another.",
     "boonFull": "This character carries {maximum} permanent boons already, the most a build lists. Remove one first.",
+    "ritualUnknown": "That is not a ritual this character can learn. Choose another.",
+    "ritualFull": "This character knows {maximum} rituals already, the most a build lists. Forget one first.",
     "overrideReasonRequired": "Say why this statistic differs from what the rules give. An override needs a reason.",
     "overrideUnknown": "That override is no longer on the character. Reload the sheet and try again.",
     "overrideFull": "This character has as many overrides as it can hold. Remove one first.",

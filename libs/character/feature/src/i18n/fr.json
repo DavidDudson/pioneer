@@ -119,6 +119,15 @@
     "sidePanel": {
       "title": "Contenu"
     },
+    "knownRitualsHeading": "Rituels connus",
+    "knownRituals": {
+      "explain": "Un rituel connu peut être lancé avec les bonnes compétences et les bons lanceurs. Apprenez-en un que le contenu définit.",
+      "empty": "Aucun rituel connu",
+      "pick": "Choisir un rituel",
+      "learn": "Apprendre le rituel",
+      "forget": "Oublier",
+      "forgetNamed": "Oublier {name}"
+    },
     "boonsHeading": "Faveurs permanentes",
     "boons": {
       "explain": "Une faveur permanente est un effet dont les règles restent en vigueur pour de bon, comme la Bénédiction du moissonneur. Ajoutez-en une que le contenu définit, et ses modificateurs apparaissent dans chaque détail.",
@@ -1094,6 +1103,8 @@
     "spellAccessFull": "Ce personnage a déjà accès à {maximum} sorts peu courants, rares et uniques, le maximum qu’une construction liste. Retirez-en d’abord un.",
     "boonUnknown": "Cet effet n’est pas une faveur que ce personnage peut porter. Choisissez-en un autre.",
     "boonFull": "Ce personnage porte déjà {maximum} faveurs permanentes, le maximum qu’une construction liste. Retirez-en une d’abord.",
+    "ritualUnknown": "Ce n’est pas un rituel que ce personnage peut apprendre. Choisissez-en un autre.",
+    "ritualFull": "Ce personnage connaît déjà {maximum} rituels, le maximum qu’une construction liste. Oubliez-en un d’abord.",
     "overrideReasonRequired": "Indiquez pourquoi cette statistique diffère de ce que donnent les règles. Une dérogation a besoin d’une raison.",
     "overrideUnknown": "Cette dérogation ne figure plus sur le personnage. Rechargez la fiche et réessayez.",
     "overrideFull": "Ce personnage a autant de dérogations qu’il peut en contenir. Retirez-en d’abord une.",

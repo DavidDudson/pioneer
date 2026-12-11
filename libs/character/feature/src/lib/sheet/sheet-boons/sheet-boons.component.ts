@@ -9,10 +9,10 @@ import { OptionPicker } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';
-import { boonChoices, boonViews } from '../sheet-boons';
-import type { BoonView } from '../sheet-boons';
 import { EFFECT_CONTENT_KINDS, effectOptions } from '../sheet-effects';
 import type { EffectOption } from '../sheet-effects';
+import { heldViews, unheldChoices } from '../sheet-held-content';
+import type { HeldView } from '../sheet-held-content';
 
 /**
  * The permanent boons the character carries (#511): effects whose rules stay in play for good, such as Harvestman's
@@ -38,9 +38,9 @@ export class SheetBoons {
   /** The effect picked to add as a boon. */
   protected readonly picked = signal<string | undefined>(undefined);
 
-  protected readonly boons = computed((): ReadonlyArray<BoonView> => boonViews(this.#held(), this.#options()));
+  protected readonly boons = computed((): ReadonlyArray<HeldView> => heldViews(this.#held(), this.#options()));
   protected readonly choices = computed((): ReadonlyArray<SelectOption<string>> =>
-    boonChoices(this.#held(), this.#options()),
+    unheldChoices(this.#held(), this.#options()),
   );
 
   protected readonly add = async (): Promise<void> => {
