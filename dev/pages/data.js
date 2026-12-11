@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796999910755,
+  "lastUpdate": 1797000005000,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10978,6 +10978,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "58907eb31fbded88231f4c5c38b88129cc35bf85",
+          "message": "feat(content): offer one draconic sorcerer dedication (#2935)\n\nSorcerer Dedication listed the draconic bloodline once per exemplar. It now\nlists it once and asks for the exemplar in a second choice that only shows\nonce draconic is picked. Basic Bloodline Spell reads the exemplar from\nfeat:sorcerer-dedication:draconic:<tradition>.\n\nCloses #994\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:42:11+10:00",
+          "tree_id": "960c31d35e8ea429126562ad0677aa52367dd4fb",
+          "url": "https://github.com/DavidDudson/pioneer/commit/58907eb31fbded88231f4c5c38b88129cc35bf85"
+        },
+        "date": 1796999999418,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4891,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7254,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 226,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
