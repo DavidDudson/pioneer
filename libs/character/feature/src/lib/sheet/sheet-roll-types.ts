@@ -1,7 +1,7 @@
 import type { RollAs } from '@pioneer/character/domain';
 import type { DamageApplication, DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RuleId, StatisticValue } from '@pioneer/rules/engine';
-import type { CheckNode, Dc, Selector } from '@pioneer/rules/sdk';
+import type { CheckNode, Dc, Selector, Trait } from '@pioneer/rules/sdk';
 
 /** The check as last rolled: what it was, the dice that fell, the toggles it was rolled with, worded. */
 export interface RolledCheck {
@@ -38,10 +38,25 @@ export interface Against {
   readonly reasons?: ReadonlyArray<string>;
 }
 
+/** `members` with `member` in it when `on`, without it otherwise; the set given is left as it was. */
+export function switched<Member>(members: ReadonlySet<Member>, member: Member, on: boolean): ReadonlySet<Member> {
+  const next = new Set(members);
+
+  if (on) {
+    next.add(member);
+  } else {
+    next.delete(member);
+  }
+
+  return next;
+}
+
 /** A check being set up: what it is, and the situations the roll has claimed so far. */
 export interface PendingCheck {
   readonly name: string;
   readonly selector: Selector;
   readonly chosen: ReadonlySet<RuleId>;
   readonly as?: RollAs | undefined;
+  /** The traits the roll is made against, as the player said. */
+  readonly against: ReadonlySet<Trait>;
 }

@@ -1,10 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Alert, Button, ButtonVariant, Disclosure, LocaleFormat, Stack, Text } from '@pioneer/frontier';
+import {
+  Alert,
+  Button,
+  ButtonVariant,
+  Disclosure,
+  LocaleFormat,
+  Size,
+  Stack,
+  Text,
+  ToggleButton,
+} from '@pioneer/frontier';
 import { RollToggles } from '@pioneer/play/ui';
 import type { RollToggleChange, RollToggleView } from '@pioneer/play/ui';
 import { RuleId } from '@pioneer/rules/engine';
-import { StatisticKind } from '@pioneer/rules/sdk';
+import { StatisticKind, Trait } from '@pioneer/rules/sdk';
 import { BreakdownView, conditionalLineText, numberStyle } from '@pioneer/rules/ui';
 import type { ConditionWords } from '@pioneer/rules/ui';
 
@@ -17,6 +27,8 @@ interface SetupDisplay {
   readonly modifier: string;
   readonly situations: ReadonlyArray<RollToggleView>;
   readonly remembered: ReadonlyArray<RollToggleView>;
+  /** The traits a source may carry that a line reads, each on while the roll is made against it. */
+  readonly against: ReadonlyArray<RollToggleView>;
 }
 
 /**
@@ -27,7 +39,7 @@ interface SetupDisplay {
  */
 @Component({
   selector: 'pio-sheet-roll-setup',
-  imports: [Alert, BreakdownView, Button, Disclosure, RollToggles, Stack, Text, TranslocoPipe],
+  imports: [Alert, BreakdownView, Button, Disclosure, RollToggles, Stack, Text, ToggleButton, TranslocoPipe],
   templateUrl: './sheet-roll-setup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,6 +52,7 @@ export class SheetRollSetup {
   protected readonly originNames = this.#sheet.originNames;
   protected readonly kind = StatisticKind.Check;
   protected readonly secondary = ButtonVariant.Secondary;
+  protected readonly small = Size.Sm;
 
   protected readonly display = computed((): SetupDisplay | undefined => {
     const setup = this.rolls.setup();
@@ -62,6 +75,11 @@ export class SheetRollSetup {
         text: conditionalLineText(line, words),
         on: setup.chosen.has(line.modifier.id),
       })),
+      against: setup.sourceTraits.map((trait): RollToggleView => ({
+        id: trait,
+        text: trait,
+        on: setup.against.has(trait),
+      })),
       remembered: setup.toggles.map(({ key, origin, on }): RollToggleView => ({
         id: key,
         text: words.names.entries.get(origin.entry) ?? origin.entry,
@@ -72,6 +90,10 @@ export class SheetRollSetup {
 
   protected chooseSituation({ id, on }: RollToggleChange): void {
     this.rolls.choose(RuleId.parse(id), on);
+  }
+
+  protected chooseTrait({ id, on }: RollToggleChange): void {
+    this.rolls.against(Trait.parse(id), on);
   }
 
   protected async flipToggle({ id, on }: RollToggleChange): Promise<void> {

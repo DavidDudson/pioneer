@@ -188,6 +188,13 @@ describe('rollSetups against a source', () => {
     expect(Number(setup?.statistic.total)).toBe(base + 2);
   });
 
+  test('the traits a line reads are offered, and stay offered once the source carries them', () => {
+    const fear = [Trait.parse('fear')];
+    expect(setupFor([], [])?.sourceTraits).toStrictEqual(fear);
+    expect(setupFor(['fear'], [])?.sourceTraits).toStrictEqual(fear);
+    expect(setupFor(['poison'], [])?.sourceTraits).toStrictEqual([...fear, Trait.parse('poison')]);
+  });
+
   test('a source without the trait leaves both lines to claim', () => {
     const setup = setupFor(['poison'], []);
     expect(new Set(setup?.conditional.map(({ modifier }) => modifier.id))).toStrictEqual(new Set([keenId, braveId]));
