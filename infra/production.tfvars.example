@@ -3,4 +3,5 @@
 domain                = "pioneer.example.com"
 cloudflare_zone       = "example.com"
 cloudflare_account_id = "<cloudflare-account-id>"
+alert_email           = "ops@example.com"
 image_tag             = "sha-0000000"

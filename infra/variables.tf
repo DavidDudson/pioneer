@@ -85,6 +85,17 @@ variable "backup_retention_days" {
   }
 }
 
+variable "alert_email" {
+  description = "Address that is paged when the site is down or the function fails. AWS emails a link to confirm each subscription once."
+  type        = string
+}
+
+variable "error_log_threshold" {
+  description = "Error log lines in 5 minutes that page."
+  type        = number
+  default     = 5
+}
+
 variable "github_repository" {
   description = "owner/name of the GitHub repository whose production environment may assume the deploy role."
   type        = string
