@@ -6,6 +6,7 @@ import {
   CharacterVariantRuleId,
   inventoryViolations,
   itemContent,
+  repeatedBoosts,
   runeContent,
   slotContent,
   unplacedFeatBreaks,
@@ -196,7 +197,9 @@ export class PathbuilderImportService {
       }),
       ruleBreaking: ruleBreaking(character.document.inventory, content),
       ruleBreakingFeats: RuleBreakingCount.parse(unplacedFeatBreaks(character.document).length),
-      ruleBreakingPicks: RuleBreakingCount.parse(unplacedPickBreaks(character.document).length),
+      ruleBreakingPicks: RuleBreakingCount.parse(
+        unplacedPickBreaks(character.document).length + repeatedBoosts(character.document, slots.boosts).length,
+      ),
     });
 
     return { character: saved, report };

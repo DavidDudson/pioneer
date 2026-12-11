@@ -60,7 +60,7 @@ export const CharacterImportReport = z.object({
   ruleBreaking: RuleBreakingCount,
   /** The imported feats no slot offers, kept on the character and flagged rather than forced into a slot. */
   ruleBreakingFeats: RuleBreakingCount,
-  /** The imported heritage and languages no slot holds, kept on the character and flagged the same way. */
+  /** The imported heritage, languages, spells and repeated attribute boosts no slot holds, kept on the character and flagged the same way. */
   ruleBreakingPicks: RuleBreakingCount,
 });
 

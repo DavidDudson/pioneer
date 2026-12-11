@@ -1,9 +1,22 @@
 import { describe, expect, test } from 'bun:test';
 
-import { attributeModifiers, BACKGROUND_SLOT, BoostSource, CLASS_SLOT } from '@pioneer/character/domain';
+import {
+  attributeModifiers,
+  BACKGROUND_SLOT,
+  BoostSource,
+  CLASS_SLOT,
+  repeatedBoosts,
+} from '@pioneer/character/domain';
 import type { BoostContent, CharacterDocument } from '@pioneer/character/domain';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from '@pioneer/character/domain/testing';
-import { AncestryId, Attribute, AttributeModifiers, AttributeModifiersWire, Level } from '@pioneer/rules/sdk';
+import {
+  AncestryId,
+  Attribute,
+  AttributeModifier,
+  AttributeModifiers,
+  AttributeModifiersWire,
+  Level,
+} from '@pioneer/rules/sdk';
 
 import { modifierDifferences, placeBoosts, placeFlaws } from './boost-placement';
 import type { ImportedBoosts } from './read-boosts';
@@ -92,6 +105,28 @@ describe('placeBoosts', () => {
       { source: BoostSource.Class, level: Level.parse(1), attribute: CHA },
       { source: BoostSource.Free, level: Level.parse(5), attribute: STR },
     ]);
+  });
+
+  test('a boost a Gradual Attribute Boosts group repeats keeps its level slot, flagged as a repeat', () => {
+    const gradual: BoostContent = { ...BOOST_FIXTURES, gradual: true };
+    const document = dwarf(5);
+
+    const { choices, unplaced } = placeBoosts(document, gradual, [
+      { ...boosts(BoostSource.Free, 5, [DEX, CHA, CHA, INT]), taken: [2, 3, 4, 5].map((level) => Level.parse(level)) },
+    ]);
+
+    expect<Readonly<Record<string, string>>>(choices).toStrictEqual({
+      'boost:2:free:0': DEX,
+      'boost:3:free:0': CHA,
+      'boost:4:free:0': CHA,
+      'boost:5:free:0': INT,
+    });
+    expect(unplaced).toStrictEqual([]);
+
+    const placed = { ...document, build: { ...document.build, choices: { ...document.build.choices, ...choices } } };
+    expect(repeatedBoosts(placed, gradual).map(({ key }) => String(key))).toStrictEqual(['boost:4:free:0']);
+    // The dwarf flaws Charisma, so the two Charisma boosts make it +1.
+    expect(attributeModifiers(placed, gradual).toWire().cha).toBe(AttributeModifier.parse(1));
   });
 
   test('moves an earlier boost along when a later one fits only the slot it took', () => {

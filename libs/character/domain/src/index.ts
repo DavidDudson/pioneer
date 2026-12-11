@@ -167,6 +167,8 @@ export {
   flawSlots,
 } from './attribute-boosts';
 
+export { repeatedBoosts } from './repeated-boosts';
+
 export { type BoostContentOptions } from './boost-content-options';
 
 export {

@@ -535,7 +535,10 @@ variant is off, reads as hidden, and is read again when it comes back.
 17th-20th), keyed `boost:<level>:free:0`; the four at 1st level are unchanged. A pick in a slot the schedule no longer
 has (`boost:5:free:2`) is kept, reads as hidden, and counts again when the variant is off.
 Each group is one set of boosts, so its four boosts raise different attributes, and a boost counts from the level
-it is taken at. A Pathbuilder import always uses the usual schedule.
+it is taken at. A Pathbuilder export can boost one attribute twice in a group (Mordred's Charisma at 3rd and 4th
+level): the import keeps the repeat in its level's slot, it raises the attribute like any boost, and `repeatedBoosts`
+lists it as breaking a rule (ADR-0064), worked out on every read. The import report counts it in `ruleBreakingPicks`.
+Picking a different attribute in that slot clears it.
 
 **Ancestry Paragon** ([#706](https://github.com/DavidDudson/pioneer/issues/706)): the same `extraSlots` mechanism, with
 an ancestry feat `ChoiceSet` (`ownTrait: ancestry`, feats up to the slot's level) at 1st level and each even level, so

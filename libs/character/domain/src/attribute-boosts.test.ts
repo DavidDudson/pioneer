@@ -7,6 +7,7 @@ import { attributeModifiers, boostContent, boostSlots, BoostSource, flawSlots } 
 import type { BoostContent, BoostSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { BACKGROUND_SLOT, CLASS_SLOT } from './character-slots';
+import { repeatedBoosts } from './repeated-boosts';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from './testing';
 
 type Modifiers = Readonly<Record<Attribute, number>>;
@@ -158,9 +159,19 @@ describe('attributeModifiers', () => {
     expect(modifiers(dwarfFighter(10, strong)).str).toBe(5);
   });
 
-  test('counts an attribute once per set, however many of its slots hold it', () => {
+  test('counts each slot that holds an attribute, a repeat within a set included', () => {
     const twice = dwarfFighter(1, { 'boost:1:free:0': 'int', 'boost:1:free:1': 'int' });
-    expect(modifiers(twice).int).toBe(1);
+    expect(modifiers(twice).int).toBe(2);
+  });
+});
+
+describe('repeatedBoosts', () => {
+  test('lists the slots that repeat an earlier slot of their set, and nothing else', () => {
+    const repeated = dwarfFighter(1, { 'boost:1:free:0': 'int', 'boost:1:free:1': 'int', 'boost:1:free:2': 'dex' });
+    expect(repeatedBoosts(repeated, BOOST_FIXTURES).map((slot) => String(slot.key))).toStrictEqual(['boost:1:free:1']);
+    expect(
+      repeatedBoosts(dwarfFighter(1, { 'boost:1:free:0': 'int', 'boost:5:free:0': 'int' }), BOOST_FIXTURES),
+    ).toStrictEqual([]);
   });
 });
 

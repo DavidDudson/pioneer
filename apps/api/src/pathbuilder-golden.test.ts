@@ -110,13 +110,13 @@ describe('Pathbuilder exports over the official packs', () => {
   );
 
   test(
-    'Mordred differs in the champion focus spell DC, the class DC and the skill ranks his build does not reach',
+    'Mordred differs in the class DC and the skill ranks his build does not reach',
     async () => {
       const { report } = await imported(mordredExport);
       expect(report.discrepancies.compared).toBe(COMPARED);
       /**
        * Class DC: accepted. Champion Expertise raises the champion class DC to expert (Player Core 2), so Pioneer's 30 follows the rules; Pathbuilder keeps it trained (28).
-       * Champion focus spell DC: 1 low because the Cha modifier is 5 for the repeated gradual Cha boost that has no slot (#2782).
+       * Champion focus spell DC: agrees now that the repeated gradual Cha boost keeps its slot (#2782).
        * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
        */
       /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match. */
@@ -125,19 +125,17 @@ describe('Pathbuilder exports over the official packs', () => {
         'skill:arcana: Pathbuilder 15, Pioneer 17',
         'skill:athletics: Pathbuilder 23, Pioneer 24',
         'skill:crafting: Pathbuilder 15, Pioneer 17',
-        'skill:deception: Pathbuilder 20, Pioneer 21',
-        'skill:diplomacy: Pathbuilder 27, Pioneer 23',
-        'skill:intimidation: Pathbuilder 22, Pioneer 21',
+        'skill:deception: Pathbuilder 20, Pioneer 22',
+        'skill:diplomacy: Pathbuilder 27, Pioneer 24',
         'skill:medicine: Pathbuilder 17, Pioneer 19',
         'skill:nature: Pathbuilder 17, Pioneer 19',
-        'skill:performance: Pathbuilder 20, Pioneer 7',
+        'skill:performance: Pathbuilder 20, Pioneer 8',
         'skill:religion: Pathbuilder 19, Pioneer 21',
         'skill:society: Pathbuilder 1, Pioneer 3',
         'skill:stealth: Pathbuilder 0, Pioneer 2',
         'skill:survival: Pathbuilder 17, Pioneer 5',
         'skill:thievery: Pathbuilder 0, Pioneer 2',
         'class-dc: Pathbuilder 28, Pioneer 30',
-        'spell-dc:champion-focus: Pathbuilder 32, Pioneer 31',
         'class-dc: Pathbuilder trained, Pioneer expert',
         'skill:diplomacy: Pathbuilder master, Pioneer expert',
         'skill:intimidation: Pathbuilder expert, Pioneer trained',
@@ -186,12 +184,15 @@ describe('Pathbuilder gradual attribute boosts over the official packs', () => {
   test(
     "Mordred's boosts sit in the slot of the level each was taken at, under the Gradual Attribute Boosts variant",
     async () => {
-      const { character } = await imported(mordredExport);
+      const { character, report } = await imported(mordredExport);
       const { choices } = character.document.build;
-      const picked = [2, 3, 7, 10, 12].map((level) => choices[SlotKey.parse(`boost:${level}:free:0`)]);
+      const picked = [2, 3, 4, 7, 10, 12].map((level) => choices[SlotKey.parse(`boost:${level}:free:0`)]);
       expect<ReadonlyArray<ChoiceValue | undefined>>(picked).toStrictEqual(
-        ['wis', 'cha', 'con', 'str', 'cha'].map((attribute) => ChoiceValue.parse(attribute)),
+        ['wis', 'cha', 'cha', 'con', 'str', 'cha'].map((attribute) => ChoiceValue.parse(attribute)),
       );
+      // The Charisma repeated at 4th level stays, flagged as a repeat, so his modifier is Pathbuilder's.
+      expect(report.unplacedBoosts).toStrictEqual([]);
+      expect(report.modifierDifferences).toStrictEqual([]);
     },
     LOAD_TIMEOUT_MS,
   );
