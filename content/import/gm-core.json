@@ -1510,20 +1510,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "equipment:gorget-of-the-primal-roar",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WYg2dZ8UK1N3rpgs",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "description.frequency",
-          "raw": "once during the duration of each polymorph effect"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "equipment:lifting-belt",
       "foundry": "Compendium.pf2e.equipment-srd.Item.g2oaOGSpttfH1q6W",
       "gaps": [

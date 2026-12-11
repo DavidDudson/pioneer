@@ -13849,6 +13849,16 @@
         }
       },
       "bulk": "light",
+      "activations": [
+        {
+          "slug": "primal-roar",
+          "name": "Primal Roar",
+          "frequency": {
+            "max": 1,
+            "per": "polymorph-effect"
+          }
+        }
+      ],
       "usage": {
         "type": "worn",
         "slot": "collar"

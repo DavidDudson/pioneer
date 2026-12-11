@@ -5,6 +5,7 @@ import {
   ActivationName,
   Attribute,
   ContentId,
+  EffectExpiry,
   FrequencyPeriod,
   HitPoints,
   MagicTradition,
@@ -32,6 +33,9 @@ import {
   useMaxima,
 } from './counted-resources';
 import type { CountedMaxima } from './counted-resources';
+import { EffectCommandField } from './effect-commands';
+import { EffectInstanceId, SELF } from './effects';
+import type { EffectContent } from './effects';
 import { InventoryItemId, InventoryItemSchema } from './inventory';
 import type { InventoryItem } from './inventory';
 import { applyPlayCommand, FRESH_PLAY, PlayCommandField } from './play-state';
@@ -129,6 +133,7 @@ describe('use maxima', () => {
       Boundary.Manual,
       Boundary.Manual,
       Boundary.Manual,
+      Boundary.PolymorphEffect,
     ]);
   });
 });
@@ -268,5 +273,62 @@ describe('overcharge', () => {
 
     expect(spent.resources.uses[use]).toBe(count(1));
     expect(spent.resources.uses[activationUseKey(STAFF, SPARK)]).toBeUndefined();
+  });
+});
+
+function applyEffect(id: EffectInstanceId, effect: ContentId): PlayCommand {
+  return { field: EffectCommandField.ApplyEffect, id, effect, source: SELF };
+}
+
+describe('uses counted over a polymorph effect', () => {
+  const FORM = ContentId.parse('00000000-0000-4000-8000-0000000000f1');
+  const BOON = ContentId.parse('00000000-0000-4000-8000-0000000000f2');
+  const FORM_EFFECT = EffectInstanceId.parse('00000000-0000-4000-8000-0000000000a1');
+  const BOON_EFFECT = EffectInstanceId.parse('00000000-0000-4000-8000-0000000000a2');
+  const SHIFT = ContentId.parse('00000000-0000-4000-8000-0000000000f3');
+  const SHIFT_USE = abilityUseKey(SHIFT);
+
+  const effects: EffectContent = new Map([
+    [
+      FORM,
+      { remaining: undefined, expiry: EffectExpiry.TurnStart, sustained: false, badge: undefined, polymorph: true },
+    ],
+    [BOON, { remaining: undefined, expiry: undefined, sustained: false, badge: undefined, polymorph: false }],
+  ]);
+
+  const limits = {
+    ...within(HP, undefined, {
+      slots: new Map(),
+      uses: useMaxima([SHIFT, BLAST], (id) =>
+        id === SHIFT ? frequency(1, FrequencyPeriod.PolymorphEffect) : frequency(1, FrequencyPeriod.Day),
+      ),
+    }),
+    effects,
+  };
+
+  const run = (play: PlayState, command: PlayCommand): PlayState => applyPlayCommand(play, command, limits);
+
+  const withForm = run(FRESH_PLAY, applyEffect(FORM_EFFECT, FORM));
+  const withBoon = run(withForm, applyEffect(BOON_EFFECT, BOON));
+  const spentShift = run(withBoon, { field: PlayCommandField.SpendUse, use: SHIFT_USE });
+  const shifted = run(spentShift, { field: PlayCommandField.SpendUse, use: BLAST_USE });
+
+  test('the use is back when the polymorph effect is dismissed, and a use of another period is not', () => {
+    const ended = run(shifted, { field: EffectCommandField.RemoveEffect, id: FORM_EFFECT });
+
+    expect(ended.resources.uses[SHIFT_USE]).toBe(count(0));
+    expect(ended.resources.uses[BLAST_USE]).toBe(count(1));
+  });
+
+  test('a newer polymorph effect gives the use back too', () => {
+    const next = run(shifted, applyEffect(EffectInstanceId.parse('00000000-0000-4000-8000-0000000000a3'), FORM));
+
+    expect(next.resources.uses[SHIFT_USE]).toBe(count(0));
+  });
+
+  test('ending an effect that is not a polymorph effect leaves it spent', () => {
+    const ended = run(shifted, { field: EffectCommandField.RemoveEffect, id: BOON_EFFECT });
+
+    expect(ended.resources.uses[SHIFT_USE]).toBe(count(1));
   });
 });

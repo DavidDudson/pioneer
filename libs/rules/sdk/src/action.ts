@@ -27,7 +27,8 @@ const ActionCategorySchema = z.enum(ActionCategory);
 
 /**
  * The span a frequency's uses refresh over, Foundry pf2e's set in words: `twenty-four-hours` is "once every 24
- * hours", `day` is "once per day" (refreshed by daily preparations).
+ * hours", `day` is "once per day" (refreshed by daily preparations). `polymorph-effect` is "once during the duration of
+ * each polymorph effect": it has no fixed span, play gives the use back when the polymorph effect ends.
  */
 export const FrequencyPeriod = {
   Turn: 'turn',
@@ -40,6 +41,7 @@ export const FrequencyPeriod = {
   Week: 'week',
   Month: 'month',
   Year: 'year',
+  PolymorphEffect: 'polymorph-effect',
 } as const;
 
 export type FrequencyPeriod = ValueOf<typeof FrequencyPeriod>;

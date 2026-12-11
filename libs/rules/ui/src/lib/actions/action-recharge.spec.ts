@@ -21,6 +21,7 @@ const NOTES: Readonly<Record<FrequencyPeriod, string>> = {
   [FrequencyPeriod.Week]: 'A week after it was used.',
   [FrequencyPeriod.Month]: 'A month after it was used.',
   [FrequencyPeriod.Year]: 'A year after it was used.',
+  [FrequencyPeriod.PolymorphEffect]: 'Until the polymorph effect ends.',
 };
 
 function render(recharge: FrequencyPeriod | undefined): ComponentFixture<ActionRow> {
