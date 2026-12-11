@@ -54,6 +54,8 @@ export const SHEET_SECTIONS = {
   income: { anchor: 'sheet-income', headingKey: 'character.sheet.income.heading' },
   /** Retraining: swap a feat, skill increase, spell or class choice over days. */
   retraining: { anchor: 'sheet-retraining', headingKey: 'character.sheet.retraining.heading' },
+  /** The formula book: the items the character can craft. */
+  formulaBook: { anchor: 'sheet-formula-book', headingKey: 'character.sheet.formulaBook.heading' },
   /** The shop. */
   downtime: { anchor: 'sheet-downtime', headingKey: 'character.sheet.downtimeHeading' },
 } as const satisfies Readonly<Record<string, SheetSection>>;
@@ -108,6 +110,7 @@ export const SHEET_TAB_SECTIONS: Readonly<Record<SheetMode, ReadonlyArray<SheetS
     SHEET_SECTIONS.actions,
     SHEET_SECTIONS.income,
     SHEET_SECTIONS.retraining,
+    SHEET_SECTIONS.formulaBook,
     SHEET_SECTIONS.downtime,
   ],
 };

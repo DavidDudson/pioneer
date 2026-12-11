@@ -8,6 +8,7 @@ import { CharacterPortrait } from './character-portrait';
 import { CUSTOM_EFFECTS_MAX, CustomEffectSchema } from './custom-effect-schema';
 import { CUSTOM_LANGUAGES_MAX, LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
+import { FormulaEntry, FORMULAS_MAX } from './formula-book-fields';
 import { EMPTY_INVENTORY, InventorySchema } from './inventory';
 import { OVERRIDES_MAX, OverrideSchema } from './override-schema';
 import { FRESH_PLAY, PlayStateSchema } from './play-state';
@@ -66,6 +67,8 @@ export const BuildSchema = z.strictObject({
   repertoireSwaps: z.array(RepertoireSwapRecord).readonly().default([]),
   /** The one retraining under way: the pick in a slot, and the one it becomes once the days are worked. */
   retraining: RetrainingProject.optional(),
+  /** The formulas the character knows, archived ones too: what the sheet lists as craftable (#2388). */
+  formulas: z.array(FormulaEntry).max(FORMULAS_MAX).readonly().default([]),
   /** The permanent boons (`effect` entries) the character carries; their rules are in play for good (#1619). */
   boons: z.array(ContentId).max(BOONS_MAX).readonly().default([]),
 });
@@ -96,6 +99,7 @@ export const CharacterDocumentSchema = z.strictObject({
     lores: {},
     repertoireSwaps: [],
     boons: [],
+    formulas: [],
   }),
   inventory: InventorySchema.default(EMPTY_INVENTORY),
   /** Stored apart, in `character_play` (ADR-0022); a build save never writes it. */

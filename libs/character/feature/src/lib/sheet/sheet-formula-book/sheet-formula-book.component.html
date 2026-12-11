@@ -1,0 +1,78 @@
+<fr-stack gap="sm">
+  <fr-text variant="caption" tone="muted">{{ 'character.sheet.formulaBook.explain' | transloco }}</fr-text>
+  @if (listed().length === 0) {
+    <fr-text>{{ 'character.sheet.formulaBook.nothing' | transloco }}</fr-text>
+  } @else {
+    <fr-list>
+      @for (row of listed(); track row.item) {
+        <fr-list-item>
+          <fr-stack direction="horizontal" gap="sm" wrap>
+            <fr-text>{{ row.name }}</fr-text>
+            <fr-badge>{{ row.source }}</fr-badge>
+            <fr-async-button
+              [action]="row.toggle"
+              [describeError]="describeError"
+              [pendingLabel]="'character.sheet.formulaBook.archiving' | transloco"
+              [successLabel]="'character.sheet.formulaBook.archived' | transloco"
+            >
+              {{ 'character.sheet.formulaBook.archive' | transloco }}
+            </fr-async-button>
+          </fr-stack>
+        </fr-list-item>
+      }
+    </fr-list>
+  }
+  <fr-grid [columns]="2">
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.formulaBook.item' | transloco"
+      [placeholder]="'character.sheet.formulaBook.item' | transloco"
+      [options]="options()"
+      [value]="item()"
+      (valueChange)="item.set($event)"
+    />
+  </fr-grid>
+  @if (price(); as price) {
+    <fr-text>{{ 'character.sheet.formulaBook.price' | transloco: { price } }}</fr-text>
+  }
+  <fr-stack direction="horizontal" justify="end" gap="sm" wrap>
+    <fr-async-button
+      [action]="add"
+      [describeError]="describeError"
+      [disabled]="item() === undefined"
+      [pendingLabel]="'character.sheet.formulaBook.adding' | transloco"
+      [successLabel]="'character.sheet.formulaBook.added' | transloco"
+    >
+      {{ 'character.sheet.formulaBook.add' | transloco }}
+    </fr-async-button>
+    <fr-async-button
+      variant="primary"
+      [action]="buy"
+      [describeError]="describeError"
+      [disabled]="item() === undefined || price() === undefined"
+      [pendingLabel]="'character.sheet.formulaBook.buying' | transloco"
+      [successLabel]="'character.sheet.formulaBook.bought' | transloco"
+    >
+      {{ 'character.sheet.formulaBook.buy' | transloco }}
+    </fr-async-button>
+  </fr-stack>
+  @if (archived().length > 0) {
+    <fr-text variant="caption" tone="muted">{{ 'character.sheet.formulaBook.archivedHeading' | transloco }}</fr-text>
+    <fr-list>
+      @for (row of archived(); track row.item) {
+        <fr-list-item>
+          <fr-stack direction="horizontal" gap="sm" wrap>
+            <fr-text>{{ row.name }}</fr-text>
+            <fr-async-button
+              [action]="row.toggle"
+              [describeError]="describeError"
+              [pendingLabel]="'character.sheet.formulaBook.restoring' | transloco"
+              [successLabel]="'character.sheet.formulaBook.restored' | transloco"
+            >
+              {{ 'character.sheet.formulaBook.restore' | transloco }}
+            </fr-async-button>
+          </fr-stack>
+        </fr-list-item>
+      }
+    </fr-list>
+  }
+</fr-stack>

@@ -220,6 +220,12 @@ const VERSION_25 = {
   schemaVersion: 25,
 };
 
+/** Version 26, before the formula book (#2388): the build had no `formulas`. */
+const VERSION_26 = {
+  ...VERSION_25,
+  schemaVersion: 26,
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -250,4 +256,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_23.schemaVersion), VERSION_23],
   [CharacterSchemaVersion.parse(VERSION_24.schemaVersion), VERSION_24],
   [CharacterSchemaVersion.parse(VERSION_25.schemaVersion), VERSION_25],
+  [CharacterSchemaVersion.parse(VERSION_26.schemaVersion), VERSION_26],
 ]);

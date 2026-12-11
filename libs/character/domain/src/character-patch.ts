@@ -10,14 +10,15 @@ import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
 import { EarnDays, EarnRank, TaskLevel } from './earn-income-fields';
+import { FormulaPatchField, FormulaPatchSchemas } from './formula-patch';
+import type { DowntimePatch } from './formula-patch';
 import { CoinsSchema, InventoryItemId, InventoryItemName, ItemQuantity } from './inventory';
 import { CarrySchema } from './item-carry';
 import { ItemStateSchema } from './item-state';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
 import type { ProsePatch } from './prose-patch';
-import { RetrainDays } from './retraining-fields';
-import type { RetrainingPatch } from './retraining-patch';
+import { RetrainingPatchField, RetrainingPatchSchemas } from './retraining-patch';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
@@ -88,9 +89,8 @@ export const CharacterPatchField = {
   DismissUnplacedSpell: 'dismissUnplacedSpell',
   /** A custom language an import kept by name, taken off the build. */
   RemoveCustomLanguage: 'removeCustomLanguage',
-  StartRetraining: 'startRetraining',
-  WorkRetraining: 'workRetraining',
-  CancelRetraining: 'cancelRetraining',
+  ...RetrainingPatchField,
+  ...FormulaPatchField,
   /** A modifier or pinned value put on a statistic by hand, with the reason for it (#1127). */
   AddOverride: 'addOverride',
   /** An override changed; the state it replaces is kept. */
@@ -185,9 +185,8 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.AddCustomEffect), effect: CustomEffectInput }),
   z.object({ field: z.literal(CharacterPatchField.ToggleCustomEffect), id: CustomEffectId, enabled: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.RemoveCustomEffect), id: CustomEffectId, reason: OverrideReason }),
-  z.object({ field: z.literal(CharacterPatchField.StartRetraining), slot: SlotKey, to: ChoiceValue }),
-  z.object({ field: z.literal(CharacterPatchField.WorkRetraining), days: RetrainDays }),
-  z.object({ field: z.literal(CharacterPatchField.CancelRetraining) }),
+  ...RetrainingPatchSchemas,
+  ...FormulaPatchSchemas,
   z.object({ field: z.literal(CharacterPatchField.SetAppearance), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPersonality), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: CharacterPortrait.optional() }),
@@ -211,7 +210,7 @@ export type SpellAccessPatch = Extract<
 
 /** The edits that change the document apart from its slots and inventory: spell access, unplaced picks, overrides, custom effects, prose. */
 export type DocumentPatch =
-  SpellAccessPatch | UnplacedPickPatch | OverridePatch | CustomEffectPatch | ProsePatch | RetrainingPatch;
+  SpellAccessPatch | UnplacedPickPatch | OverridePatch | CustomEffectPatch | ProsePatch | DowntimePatch;
 
 const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.GrantSpellAccess,
@@ -227,9 +226,8 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.AddCustomEffect,
   CharacterPatchField.ToggleCustomEffect,
   CharacterPatchField.RemoveCustomEffect,
-  CharacterPatchField.StartRetraining,
-  CharacterPatchField.WorkRetraining,
-  CharacterPatchField.CancelRetraining,
+  ...Object.values(RetrainingPatchField),
+  ...Object.values(FormulaPatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,

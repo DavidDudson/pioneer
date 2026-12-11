@@ -110,6 +110,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 25 → 26: the permanent boons a build carries (#1619). A version 25 build carries none. */
   (document) => document,
+  /** 26 → 27: the formula book (#2388). A version 26 build knows no formulas. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

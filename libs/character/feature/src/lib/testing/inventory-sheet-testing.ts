@@ -256,3 +256,10 @@ export async function openRetraining(): Promise<HTMLElement> {
 
   return present(sheet.querySelector<HTMLElement>('pio-sheet-retraining'));
 }
+
+/** Opens Valeros's Formula book section on the Downtime tab. */
+export async function openFormulaBook(): Promise<HTMLElement> {
+  const sheet = await openSheet(`/characters/${id}/downtime/formula-book`, VALEROS, { limits: false });
+
+  return present(sheet.querySelector<HTMLElement>('pio-sheet-formula-book'));
+}

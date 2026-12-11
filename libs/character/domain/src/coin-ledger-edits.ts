@@ -15,6 +15,7 @@ const NO_COINS = CoinsSchema.parse({});
 const REASONS: Readonly<Partial<Record<CharacterPatchField, LedgerReason>>> = {
   [CharacterPatchField.BuyItem]: LedgerReason.Purchase,
   [CharacterPatchField.BuyKit]: LedgerReason.Purchase,
+  [CharacterPatchField.BuyFormula]: LedgerReason.Purchase,
   [CharacterPatchField.SetCoins]: LedgerReason.Adjustment,
   [CharacterPatchField.EarnIncome]: LedgerReason.Income,
   [CharacterPatchField.SimplifyCoins]: LedgerReason.Simplify,

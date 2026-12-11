@@ -1266,3 +1266,13 @@ export { EarnDays, EarnRank, TASK_LEVEL_MAX, TaskLevel } from './earn-income-fie
 export { retrainDaysFor, RetrainDays } from './retraining-fields';
 
 export type { RetrainingPatch } from './retraining-patch';
+
+export { FormulaRefusal, formulaFor, formulaRefusal } from './formula-book';
+
+export { FORMULAS_MAX, FormulaEntry, FormulaSource } from './formula-book-fields';
+
+export { isFormulaPatch } from './formula-patch';
+
+export type { FormulaPatch } from './formula-patch';
+
+export { formulaPrice } from './formula-price';
