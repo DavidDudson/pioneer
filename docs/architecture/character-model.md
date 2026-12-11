@@ -314,6 +314,13 @@ on the last one the slot's pick and the project change in one write, so a projec
 target must still be offered then. `CancelRetraining` drops the project; the days worked are lost. A finished
 retraining is not a level-up swap, so it does not count against the repertoire swap a level.
 
+The formula book (#2388) lists what the character can craft: `build.formulas`, one entry a loaded item with its source
+(`feat`, naming the feat; `purchase`; `manual`) and an `archived` flag. `AddFormula` writes one by hand or from a
+feat; `BuyFormula` pays the Player Core price for the item's level (`formulaPrice`, level 0 to 20) from the purse in
+the same edit, and `apply` writes the ledger entry as a purchase. `ArchiveFormula` and `RestoreFormula` flip the flag:
+a formula is archived, never deleted (ADR-0062). The service refuses an item no loaded pack has, a formula the book
+has already, an archive of one it lacks and a restore of one not archived, and the same cost check as a shop purchase
+refuses a buy the coins don't cover. Schema version 27.
 A `RepertoireSpells` element ([ADR-0062](../adr/0062-repertoire-spells-are-a-rule-element.md)) fills the first
 repertoire slot of a rank with a spell the entry must know: a sorcerer's bloodline gift, an oracle's granted
 spell. The slot reads filled and `granted` in the character read, offers that spell alone, and shows on the

@@ -169,6 +169,7 @@ describe('Character', () => {
           lores: {},
           repertoireSwaps: [],
           boons: [],
+          formulas: [],
         },
       },
       version: original.version,

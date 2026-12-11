@@ -7,8 +7,11 @@ import { CharacterPatchField } from './character-patch';
 import type { DocumentPatch } from './character-patch';
 import { withProse } from './character-prose';
 import { withCustomEffectEdit } from './custom-effect';
+import { withFormulaEdit } from './formula-book';
+import { isFormulaPatch } from './formula-patch';
 import type { EditInputs } from './item-purchase';
 import { withRetrainingEdit } from './retraining';
+import { isRetrainingPatch } from './retraining-patch';
 
 /** The user who makes an edit; an edit that names its author is refused without one. */
 function editor(inputs: EditInputs): NonNullable<EditInputs['actor']> {
@@ -41,6 +44,14 @@ export function withDocumentEdit(
 ): CharacterDocument {
   const { inputs } = context;
 
+  if (isRetrainingPatch(patch)) {
+    return withRetrainingEdit(document, patch);
+  }
+
+  if (isFormulaPatch(patch)) {
+    return withFormulaEdit(document, patch, inputs);
+  }
+
   switch (patch.field) {
     case CharacterPatchField.GrantSpellAccess:
     case CharacterPatchField.RevokeSpellAccess:
@@ -65,12 +76,6 @@ export function withDocumentEdit(
         ...authored(context),
         newCustomEffectId: inputs.newCustomEffectId,
       });
-    }
-
-    case CharacterPatchField.StartRetraining:
-    case CharacterPatchField.WorkRetraining:
-    case CharacterPatchField.CancelRetraining: {
-      return withRetrainingEdit(document, patch);
     }
 
     case CharacterPatchField.SetAppearance:

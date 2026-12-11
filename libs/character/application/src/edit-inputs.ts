@@ -5,6 +5,7 @@ import {
   coinsValue,
   InventoryItemId,
   isCoinPatch,
+  isFormulaPatch,
   isKitPatch,
   itemContent,
   ItemQuantity,
@@ -16,6 +17,8 @@ import {
 import type { Character, CharacterPatch, CoinPatch, EditInputs, KitPatch } from '@pioneer/character/domain';
 import type { ContentSource, CopperValue } from '@pioneer/rules/sdk';
 import { message, newId, ValidationError } from '@pioneer/shared/kernel';
+
+import { formulaCost } from './formula-guard';
 
 /** A fresh id for an item an edit adds. */
 function newItemId(): InventoryItemId {
@@ -36,6 +39,7 @@ const UNAFFORDABLE_TAKE: Unaffordable = { field: 'coins', key: 'character.valida
 const OVERFULL_PURSE: Unaffordable = { field: 'coins', key: 'character.validation.cannotHoldCoins' };
 const NOTHING_TO_SIMPLIFY: Unaffordable = { field: 'coins', key: 'character.validation.nothingToSimplify' };
 const UNAFFORDABLE_KIT: Unaffordable = { field: 'kit', key: 'character.validation.cannotAffordKit' };
+const UNAFFORDABLE_FORMULA: Unaffordable = { field: 'item', key: 'character.validation.cannotAffordFormula' };
 
 /**
  * `cost`, once the character's coins are found to cover it; refused on its field, with its reason, when they are worth
@@ -117,6 +121,12 @@ export async function editInputs(
 
   if (isCoinPatch(patch)) {
     return coinInputs(character, patch);
+  }
+
+  if (isFormulaPatch(patch)) {
+    return patch.field === CharacterPatchField.BuyFormula
+      ? { cost: affordable(character, formulaCost(await content.registry(), patch.item), UNAFFORDABLE_FORMULA) }
+      : {};
   }
 
   if (patch.field !== CharacterPatchField.BuyItem) {

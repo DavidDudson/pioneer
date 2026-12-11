@@ -42,6 +42,16 @@
   </fr-section>
 
   <fr-section
+    [concealed]="shown()?.anchor !== sections.formulaBook.anchor"
+    [anchor]="sections.formulaBook.anchor"
+    [heading]="sections.formulaBook.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-formula-book />
+    </ng-template>
+  </fr-section>
+
+  <fr-section
     [concealed]="shown()?.anchor !== sections.downtime.anchor"
     [anchor]="sections.downtime.anchor"
     [heading]="sections.downtime.headingKey | transloco"

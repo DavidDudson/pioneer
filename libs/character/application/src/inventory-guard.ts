@@ -1,6 +1,7 @@
 import {
   inventoryRefusal,
   inventoryTarget,
+  isFormulaPatch,
   itemContent,
   itemRefusal,
   keyItemRefusal,
@@ -20,6 +21,8 @@ import type {
 } from '@pioneer/character/domain';
 import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
 import { ValidationError } from '@pioneer/shared/kernel';
+
+import { assertFormulaAllowed } from './formula-guard';
 
 /** Throws a refused inventory edit as a 422 on the patch field it blames. */
 function refuse(refusal: InventoryRefusal | undefined): void {
@@ -54,22 +57,43 @@ function contentRefusal(
  * none has or past the limit (`kitRefusal`), holding more than two hands hold, an investment past the limit, a move
  * that would put a container inside itself, content no loaded pack has as an item, stowing in an item that holds
  * nothing, carrying an item in a way its content isn't carried, investing an item that isn't invested, and a rune the
- * rules don't allow etched, erased or moved there (`runeRefusal`). Other edits pass untouched; content is loaded only
+ * rules don't allow etched, erased or moved there (`runeRefusal`), and a formula edit the book refuses
+ * (`assertFormulaAllowed`). Other edits pass untouched; content is loaded only
  * for an edit that names an item, a kit or a container, carries or invests one, or changes its runes. The limits are the
  * table's, held to what the schema stores (`storableLimits`); absent means the core rules'.
  */
 export async function assertInventoryAllows(
   character: Character,
   patch: CharacterPatch,
-  { content, tableLimits }: { readonly content: ContentSource; readonly tableLimits?: RuleLimits },
+  options: InventoryGuardOptions,
 ): Promise<void> {
   refuse(keyItemRefusal(character.document.inventory, patch));
-  const target = inventoryTarget(patch);
 
-  if (target === undefined) {
+  if (isFormulaPatch(patch)) {
+    assertFormulaAllowed(character, await options.content.registry(), patch);
+
     return;
   }
 
+  const target = inventoryTarget(patch);
+
+  if (target !== undefined) {
+    await assertTargetAllowed(character, target, options);
+  }
+}
+
+/** Where the guard reads content, and the limits the table holds the inventory to. */
+interface InventoryGuardOptions {
+  readonly content: ContentSource;
+  readonly tableLimits?: RuleLimits;
+}
+
+/** Refuses an edit to the inventory that names `target`, loading content only when the target reads it. */
+async function assertTargetAllowed(
+  character: Character,
+  target: InventoryTarget,
+  { content, tableLimits }: InventoryGuardOptions,
+): Promise<void> {
   const { inventory } = character.document;
   const limits = storableLimits(tableLimits);
   refuse(inventoryRefusal(inventory, target, limits));

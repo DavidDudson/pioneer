@@ -15,15 +15,15 @@ import type { CharacterPatch } from './character-patch';
 import { customEffectProblem } from './custom-effect';
 import type { CustomEffectProblem } from './custom-effect';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
+import type { FormulaPatch } from './formula-patch';
 import { InventoryItemId, inventoryRefusal, ItemQuantity } from './inventory';
 import type { InventoryEdit, InventoryItem, NewItem } from './inventory';
 import { inventoryTarget } from './inventory-target';
 import { isCustomEffectPatch, isOverridePatch } from './override-patches';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId } from './override-schema';
-import { retrainDaysFor } from './retraining-fields';
 import type { RetrainingPatch } from './retraining-patch';
-import { CharacterBuilder, inventory, takeRefused } from './testing';
+import { CharacterBuilder, formulaRefused, inventory, retrainingRefused, takeRefused } from './testing';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 installRulesFakes();
@@ -115,6 +115,7 @@ type UnaimedField =
   | OverridePatch['field']
   | CustomEffectPatch['field']
   | RetrainingPatch['field']
+  | FormulaPatch['field']
   | typeof CharacterPatchField.SetAppearance
   | typeof CharacterPatchField.SetPersonality
   | typeof CharacterPatchField.SetPortrait;
@@ -147,6 +148,10 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.StartRetraining,
   CharacterPatchField.WorkRetraining,
   CharacterPatchField.CancelRetraining,
+  CharacterPatchField.AddFormula,
+  CharacterPatchField.BuyFormula,
+  CharacterPatchField.ArchiveFormula,
+  CharacterPatchField.RestoreFormula,
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,
@@ -253,17 +258,6 @@ function customEffectRefusal(held: Character, patch: CharacterPatch): CustomEffe
   return isCustomEffectPatch(patch) ? customEffectProblem(held.document, patch) : undefined;
 }
 
-/** Whether `patch` is a retraining edit the character can't take (a second project, or work on none), which the service refuses. */
-function retrainingRefused(held: Character, patch: CharacterPatch): boolean {
-  const { retraining } = held.document.build;
-
-  if (patch.field === CharacterPatchField.StartRetraining) {
-    return retraining !== undefined || retrainDaysFor(patch.slot) === undefined;
-  }
-
-  return patch.field === CharacterPatchField.WorkRetraining && retraining === undefined;
-}
-
 /** What an inventory edit touches, as `inventoryRefusal` reads it. */
 function touched(patch: CharacterPatch): InventoryEdit {
   return inventoryTarget(patch) ?? {};
@@ -292,6 +286,7 @@ describe('Character (properties)', () => {
         pre(overrideRefusal(original, patch) === undefined);
         pre(customEffectRefusal(original, patch) === undefined);
         pre(!retrainingRefused(original, patch));
+        pre(!formulaRefused(original, patch));
         pre(!takeRefused(original, patch));
 
         const next = original.apply(patch, later, {
