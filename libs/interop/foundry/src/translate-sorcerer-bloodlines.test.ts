@@ -73,17 +73,23 @@ describe('translateKindData: sorcerer bloodline spells', () => {
   });
 
   test('Sorcerer Dedication picks a bloodline, a draconic one with its exemplar, and grants nothing', () => {
-    const [choice] = keyed(ChoiceSet, 'sorcerer-dedication', SORCERER_DEDICATION);
+    const [choice, exemplar] = keyed(ChoiceSet, 'sorcerer-dedication', SORCERER_DEDICATION);
 
     expect(choice).toMatchObject({ flag: 'bloodline', rollOption: 'feat:sorcerer-dedication' });
     expect(choice?.['choices']).toContainEqual({ value: 'demonic', label: 'Demonic' });
-    expect(choice?.['choices']).toContainEqual({ value: 'draconic-primal', label: 'Draconic (Primal)' });
-    expect(choice?.['choices']).not.toContainEqual({ value: 'draconic', label: 'Draconic' });
+    expect(choice?.['choices']).toContainEqual({ value: 'draconic', label: 'Draconic' });
+    expect(choice?.['choices']).not.toContainEqual({ value: 'draconic-primal', label: 'Draconic (Primal)' });
+    expect(exemplar).toMatchObject({
+      flag: 'draconic-exemplar',
+      rollOption: 'feat:sorcerer-dedication:draconic',
+      predicate: ['feat:sorcerer-dedication:draconic'],
+    });
+    expect(exemplar?.['choices']).toContainEqual({ value: 'primal', label: 'Primal' });
     expect(keyed(FocusSpells, 'sorcerer-dedication', SORCERER_DEDICATION)).toEqual([]);
   });
 
   test("Basic Bloodline Spell gives the initial spell of the dedication's bloodline, in its tradition", () => {
-    const predicate = ['feat:sorcerer-dedication:draconic-divine'];
+    const predicate = ['feat:sorcerer-dedication:draconic:divine'];
 
     expect(focusEntries('basic-bloodline-spell', BASIC_BLOODLINE_SPELL)).toContainEqual(entry('divine', predicate));
     expect(keyed(FocusSpells, 'basic-bloodline-spell', BASIC_BLOODLINE_SPELL)).toContainEqual({
