@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796992132629,
+  "lastUpdate": 1796992159154,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10132,6 +10132,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7099,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0834f23086b331f74f90e33f1258fb42ad5c8967",
+          "message": "feat(content): vessel spells and focus points from apparitions (#2859)\n\n* feat(content): vessel spells and focus points from apparitions\n\nEach apparition grants its vessel spell to the Animist's focus entry,\ngated on `apparition-primary:<slug>`, so only the primary apparition's\ncounts. Apparition Attunement gives the focus entry.\n\nA focus pool followed only from focus spells, so Third and Fourth\nApparition, which add a Focus Point with no spell of their own, could not\nraise it. A new `FocusPool` element adds points to a focus entry's pool\n(at most 3 in all), and each of the two features carries one. Briar Rose's\npool is 3, so the focus-points discrepancy is gone; the vessel spells of her\nother attuned apparitions stay Pathbuilder-only, as only the primary's is a\nfocus spell.\n\nRefs #2521\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* docs(pathbuilder): name the held outcome in placement comments\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:25:26+10:00",
+          "tree_id": "e7aa4b87b8d10d223ee3324d1262a18e77c4ea00",
+          "url": "https://github.com/DavidDudson/pioneer/commit/0834f23086b331f74f90e33f1258fb42ad5c8967"
+        },
+        "date": 1796992155500,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4858,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7103,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
