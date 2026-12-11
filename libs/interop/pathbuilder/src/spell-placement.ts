@@ -20,6 +20,8 @@ interface Entry {
   readonly preparation: PreparedSlot['preparation'];
   readonly tradition: PreparedSlot['tradition'];
   readonly slots: ReadonlyArray<PreparedSlot>;
+  /** The slots a `RepertoireSpells` element fills: spells the character already knows, which take no pick. */
+  readonly granted: ReadonlyArray<PreparedSlot>;
 }
 
 /** The slots a pick can go in: an entry's own, not a pool's, not one an element fills. */
@@ -27,9 +29,14 @@ function pickable(slot: PreparedSlot): boolean {
   return slot.pool === undefined && !slot.granted && !slot.deitySpell && slot.stored === undefined;
 }
 
+/** The slots a `RepertoireSpells` element fills in an entry's own slots. */
+function held(slot: PreparedSlot): boolean {
+  return slot.pool === undefined && slot.granted;
+}
+
 function entriesOf(slots: ReadonlyArray<PreparedSlot>): Array<Entry> {
   const bySlug = Map.groupBy(
-    slots.filter((slot) => pickable(slot)),
+    slots.filter((slot) => pickable(slot) || held(slot)),
     (slot) => slot.entry,
   );
 
@@ -38,15 +45,29 @@ function entriesOf(slots: ReadonlyArray<PreparedSlot>): Array<Entry> {
 
     return first === undefined
       ? []
-      : [{ slug, preparation: first.preparation, tradition: first.tradition, slots: own }];
+      : [
+          {
+            slug,
+            preparation: first.preparation,
+            tradition: first.tradition,
+            slots: own.filter((slot) => pickable(slot)),
+            granted: own.filter((slot) => held(slot)),
+          },
+        ];
   });
 }
 
 /** Where one listed spell went: a slot, or the reason it found none. */
-type Placed = { readonly slot: PreparedSlot } | { readonly reason: SpellGapReason };
+type Placed = { readonly slot: PreparedSlot } | { readonly held: true } | { readonly reason: SpellGapReason };
 
 /** Where one listed spell goes: the first open slot of its rank that offers it, else why none did. */
-function placeOne(slots: ReadonlyArray<PreparedSlot>, { rank, id }: Listed, used: ReadonlySet<SlotKey>): Placed {
+function placeOne(entry: Entry, { rank, id }: Listed, used: ReadonlySet<SlotKey>): Placed {
+  const { slots, granted } = entry;
+
+  if (granted.some((slot) => slot.rank === rank && slot.pick?.id === id)) {
+    return { held: true };
+  }
+
   const open = slots.filter((slot) => slot.rank === rank && !used.has(slot.key));
   const fitting = open.find((slot) => slot.options.some((option) => option.id === id));
 
@@ -67,13 +88,12 @@ function placeCaster(caster: ImportedCaster, entry: Entry | undefined, lookup: C
   const gaps: Array<SpellGap> = [];
 
   for (const spell of listed(caster, lookup)) {
-    const placed: Placed =
-      entry === undefined ? { reason: SpellGapReason.NoEntry } : placeOne(entry.slots, spell, used);
+    const placed: Placed = entry === undefined ? { reason: SpellGapReason.NoEntry } : placeOne(entry, spell, used);
 
     if ('slot' in placed) {
       picks[placed.slot.key] = ChoiceValue.parse(spell.id);
       used.add(placed.slot.key);
-    } else {
+    } else if (!('held' in placed)) {
       gaps.push({ caster: caster.name, rank: spell.rank, name: spell.name, reason: placed.reason });
     }
   }

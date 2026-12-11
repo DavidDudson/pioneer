@@ -24,7 +24,7 @@ const LOAD_TIMEOUT_MS = 60_000;
 const COMPARED = 66;
 
 /** Briar Rose's too, and the DC of her Dream Magic, which her Free Archetype feat now places. */
-const COMPARED_BRIAR = 63;
+const COMPARED_BRIAR = 78;
 
 const registry = new ContentRegistry();
 
@@ -259,11 +259,9 @@ describe('Pathbuilder spells over the official packs', () => {
     "Briar Rose's Druid fills its prepared slots; the Animist and the innate casters whose feats are not placed have no entry; Vigilant Goloma's cantrip is granted",
     async () => {
       const { character, report } = await imported(briarRoseExport);
-      expect(spellPickCount(character.document.build.choices)).toBe(22);
+      expect(spellPickCount(character.document.build.choices)).toBe(35);
       expect(gapSummary(report.spellGaps)).toStrictEqual([
-        'Animist Prepared no-entry: 13',
-        'Animist Apparition no-entry: 21',
-        // The focus spells and the other two focus points come from the apparitions the Animist attunes (#2518 to #2521).
+        // The focus spells and the other two focus points come from the apparitions the Animist attunes (#2521).
         'divine wis focus no-entry: 3',
         'occult wis focus no-entry: 3',
       ]);
@@ -277,10 +275,9 @@ describe('Pathbuilder spells over the official packs', () => {
       const { character, report } = await imported(mordredExport);
       expect(spellPickCount(character.document.build.choices)).toBe(27);
       expect(gapSummary(report.spellGaps)).toStrictEqual([
-        // Pathbuilder lists one more Oracle spell than the repertoire has slots at each rank up to 4.
-        // The extra ones are not divine: Sure Strike, Weapon Storm and Telekinetic Maneuver.
-        // The uncommon and rare divine ones are offered, since the import grants access to the spells it lists.
-        'Oracle no-slot: 6',
+        // Pathbuilder lists one more Oracle spell than the repertoire has slots at some ranks: Stabilize and Manifestation of Spirits find none.
+        // A spell a mystery or bloodline already grants is held, not a gap.
+        'Oracle no-slot: 2',
         // Lay on Hands: Devotion Spells offers it only with a deity whose font heals, and his export has "Not set".
         // Read Fate: the Deity's Domain feat has no rules in the content yet, and a domain comes from a deity too.
         // The legacy Core Rulebook feat Lasting Doubt now fills his Champion Feat 12 slot, so the Blessed One Dedication is not taken.
