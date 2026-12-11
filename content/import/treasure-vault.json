@@ -3763,20 +3763,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:inquisitive-quill",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.oJLQaiCSmFJx0bxe",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "held-in-one-hand-or-free-standing"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:instinct-crown-animal",
       "foundry": "Compendium.pf2e.equipment-srd.Item.QbCraR5KFlkIJiVA",
       "gaps": [

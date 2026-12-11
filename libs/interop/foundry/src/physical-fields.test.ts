@@ -46,6 +46,10 @@ describe('usageOf', () => {
     ['held-in-one-hand', { type: 'held', hands: 'one' }],
     ['held-in-one-plus-hands', { type: 'held', hands: 'one-plus' }],
     ['held-in-two-hands', { type: 'held', hands: 'two' }],
+    ['held-in-one-or-two-hands', { type: 'held', hands: 'one-plus' }],
+    ['affixed-or-held-in-one-hand', { type: 'held', hands: 'one' }],
+    ['held-in-1-hand-hung-on-a-cord-or-attached-to-clothing', { type: 'held', hands: 'one' }],
+    ['held-in-one-hand-or-free-standing', { type: 'held', hands: 'one' }],
     ['worn', { type: 'worn' }],
     ['worncloak', { type: 'worn', slot: 'cloak' }],
     ['worn-under-armor', { type: 'worn', slot: 'under-armor' }],
@@ -67,7 +71,7 @@ describe('usageOf', () => {
     expect(log.gaps).toEqual([]);
   });
 
-  test.each(['held-in-one-or-two-hands', 'touched'])('%s is reported', (usage) => {
+  test.each(['touched'])('%s is reported', (usage) => {
     const log = freshLog();
 
     expect(usageOf(usage, log)).toBeUndefined();

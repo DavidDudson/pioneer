@@ -4969,6 +4969,10 @@
         }
       },
       "bulk": "light",
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      },
       "category": "other",
       "activation": {
         "cost": "one"

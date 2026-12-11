@@ -9020,20 +9020,6 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "equipment:banner-of-common-cause",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.PyBc9ZIKHXdwvkoO",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "equipment:the-eye-of-the-slumberer",
       "foundry": "Compendium.pf2e.equipment-srd.Item.L6HpgX8EsBWCRJ3u",
       "gaps": [
