@@ -354,6 +354,7 @@ export {
   type SlotContent,
   slotContent,
   withCompanions,
+  withSupporting,
   type SlotPick,
   type SlotRefusal,
   SlotRefusalField,
@@ -731,6 +732,8 @@ export type { CompanionCommand, CompanionPlay, CompanionsPlay } from './companio
 export { liveCompanionKinds } from './live-companion-kinds';
 
 export { presentCompanionKinds } from './present-companion-kinds';
+
+export { supportingSpecies, supportRulesInPlay } from './support-rules';
 
 export { masterAbilityRoots } from './master-ability-roots';
 

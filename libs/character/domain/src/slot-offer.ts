@@ -34,6 +34,7 @@ export {
   type SlotContext,
   slotContextOf,
   withCompanions,
+  withSupporting,
 } from './slot-reads';
 
 const FAMILIAR_ABILITY_REFUSALS: Readonly<Record<FamiliarAbilityRefusal, SlotRefusal>> = {

@@ -6,6 +6,7 @@ import type {
   AttributeModifiers,
   ChoiceValue,
   CompanionKind,
+  ContentId,
   ContentRegistry,
   RollOption,
   VariantRuleEntry,
@@ -60,6 +61,8 @@ export interface SlotContent {
   readonly companions?: ReadonlyArray<CompanionKind> | undefined;
   /** The kinds whose companion is present and active, when the caller knows play state; each live kind otherwise. */
   readonly presentCompanions?: ReadonlyArray<CompanionKind> | undefined;
+  /** The species of each animal companion that is supporting, whose Support Benefit applies to the master's rules. */
+  readonly supportingSpecies?: ReadonlyArray<ContentId> | undefined;
   /** The familiar and master abilities the loaded packs offer, which the day's ability slots take. */
   readonly familiarAbilities?: FamiliarAbilityContent | undefined;
   /** The items the loaded packs offer, which the character's inventory is read against; none when absent. */
@@ -185,6 +188,11 @@ export function withCompanions(
   }
 
   return present === undefined ? { ...content, companions } : { ...content, companions, presentCompanions: present };
+}
+
+/** `content` read for a character whose animal companions of `species` are supporting: their Support Benefits are in play. */
+export function withSupporting(content: SlotContent, species: ReadonlyArray<ContentId>): SlotContent {
+  return species.length === 0 ? content : { ...content, supportingSpecies: species };
 }
 
 /** `content` over `picks` (the character's own unless given) with its attribute modifiers, which the engine sets facts from. */
