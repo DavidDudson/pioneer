@@ -3182,34 +3182,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "feat:aura-enhancement",
-      "foundry": "Compendium.pf2e.feats-srd.Item.o1Bj8xvco9MtBVkl",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:aura-expertise",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SCplu0Ewfkf0W3xZ",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "feat:basic-rivethun-spellcasting",
       "foundry": "Compendium.pf2e.feats-srd.Item.vqSLlUdEvkAPJIQM",
       "gaps": [
@@ -3232,12 +3204,6 @@
           "raw": "class-2"
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[feats-srd]"
         },
@@ -3254,12 +3220,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.bvyCaOChX3lwKUn8",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
         }
@@ -3272,28 +3232,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.hqasqwjrTzOFkDY3",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[spells-srd]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:cursebreaker",
-      "foundry": "Compendium.pf2e.feats-srd.Item.f1gxSpqjYryc1yc4",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3402,20 +3342,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "feat:empowered-onslaught",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4evo0jTAKBhowyDG",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "feat:enforce-oath",
       "foundry": "Compendium.pf2e.feats-srd.Item.g0C3tqGjgShoDyif",
       "gaps": [
@@ -3440,20 +3366,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "feat:esoteric-spellcasting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.YtfmSKoUFjnqEH0T",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "feat:exalted-greatness",
       "foundry": "Compendium.pf2e.feats-srd.Item.sJtsgS6lUBgvN02R",
       "gaps": [
@@ -3464,20 +3376,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:exigent-aura",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6aNBNGFDSWoaQALf",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3607,28 +3505,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.Z91dIlVcJXoicbHj",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:greater-esoteric-spellcasting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.cIClNoUqtX2SGWfz",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3638,12 +3516,6 @@
       "slug": "feat:harbingers-armament",
       "foundry": "Compendium.pf2e.feats-srd.Item.KuLH3nG3chToIffB",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd]"
@@ -3665,12 +3537,6 @@
             "path": "system.proficiencies.defenses.heavy.rank",
             "value": "max(@actor.system.proficiencies.defenses.unarmored.rank,@actor.system.proficiencies.defenses.light.rank,@actor.system.proficiencies.defenses.medium.rank)"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3776,20 +3642,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:live-the-creed",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fUvV0zsNf1Rj0eox",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -4092,12 +3944,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.lFc7HTNUCUemzSiV",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[spells-srd]"
         },
@@ -4118,12 +3964,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",
@@ -4149,12 +3989,6 @@
           }
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[actionspf2e]"
         },
@@ -4170,12 +4004,6 @@
       "slug": "feat:palatine-strike",
       "foundry": "Compendium.pf2e.feats-srd.Item.OfKfYPrlxo8jdqmp",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[classfeatures]"
@@ -4309,43 +4137,9 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "feat:tandem-auras",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PMFmVchpuOyqiWPp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:tandem-onslaught",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zz7hFuycrynz3tgG",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "feat:text-decoder",
       "foundry": "Compendium.pf2e.feats-srd.Item.CR23F2O59fc70RXM",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "[[/act]][skill]"

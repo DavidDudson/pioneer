@@ -5509,12 +5509,6 @@
             "slug": "bespell-strikes",
             "value": 8
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -5646,34 +5640,6 @@
             "path": "flags.system.guardianDedicationCount",
             "value": 1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:battlefield-arcana",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SQ46dXVR0v4bZjQC",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:burrowing-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.G6aNxXTIJYIGeicK",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -5963,20 +5929,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:focused-fire",
-      "foundry": "Compendium.pf2e.feats-srd.Item.t4022d8ndt8YJPSe",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:frightful-attrition",
       "foundry": "Compendium.pf2e.feats-srd.Item.Gx8MXDn2WcNARCJn",
       "gaps": [
@@ -6237,20 +6189,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:intimidating-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.SQM1Rrqihn1IoJJD",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:invented-vulnerability",
       "foundry": "Compendium.pf2e.feats-srd.Item.0bFXHrLuMKcuz9DD",
       "gaps": [
@@ -6398,20 +6336,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:mages-field-dressing",
-      "foundry": "Compendium.pf2e.feats-srd.Item.buUSr6Dh9md9WqJx",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:mighty-bulwark",
       "foundry": "Compendium.pf2e.feats-srd.Item.5TPKikTyN7lrCvzY",
       "gaps": [
@@ -6455,12 +6379,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",
@@ -6684,20 +6602,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:recoiling-relocation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.PZb9yNbDzqd0QiVk",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:repositioning-block",
       "foundry": "Compendium.pf2e.feats-srd.Item.vw93yCHEmxutFO8h",
       "gaps": [
@@ -6776,26 +6680,6 @@
             "predicate": ["self:effect:bespell-strikes", "item:tag:bespell-strikes"],
             "selector": "strike-damage"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:shield-spell-reinforcement",
-      "foundry": "Compendium.pf2e.feats-srd.Item.V6RsK1B39FTgmYMv",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -6839,48 +6723,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "feat:shielding-formation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.CXC2aNz4ir4VFtn2",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:siege-celerity",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vp6Di3mj2zq1xsBg",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:siege-ritualist",
-      "foundry": "Compendium.pf2e.feats-srd.Item.L4PK2he79ikr4ToV",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "feat:snare-expert",
       "foundry": "Compendium.pf2e.feats-srd.Item.BTE7BTAwnw2O5fz3",
       "gaps": [
@@ -6894,20 +6736,6 @@
             "selector": "inline-dc",
             "value": "@actor.system.attributes.classDC.totalModifier"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:spellshield",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8T4MRIKN6t5FBeyN",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -7038,28 +6866,8 @@
           "raw": "class-2"
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "feat:wrapped-in-smoke",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VPnkSL25EfrEpPSX",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

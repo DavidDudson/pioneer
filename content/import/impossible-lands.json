@@ -1585,20 +1585,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "heritage:cataphract-fleshwarp",
-      "foundry": "Compendium.pf2e.heritages.Item.PQuJEYI0UFl8W7fH",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "heritage:discarded-fleshwarp",
       "foundry": "Compendium.pf2e.heritages.Item.OtqOC3ElpF444qMe",
       "gaps": [
@@ -1614,12 +1600,6 @@
             "predicate": ["item:trait:transmutation"],
             "selector": "saving-throw"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi"
         }
       ]
     },
@@ -1644,20 +1624,6 @@
             "text": "PF2E.SpecificRule.Nagaji.VenomSpit.CriticalNote",
             "title": "{item|name}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "heritage:surgewise-fleshwarp",
-      "foundry": "Compendium.pf2e.heritages.Item.hzW7VoRDYsKJB8ku",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi"
         }
       ]
     },

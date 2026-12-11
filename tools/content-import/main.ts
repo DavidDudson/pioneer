@@ -55,6 +55,8 @@ import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 
 import { appendEntries } from './append-entries-write.ts';
 import { DESCRIBED_KINDS } from './apply-descriptions.ts';
+import { applyReferences } from './apply-references-write.ts';
+import { REFERENCE_FIELDS } from './apply-references.ts';
 import { formatCoverage, formatCreatureCoverage } from './coverage-table.ts';
 import { formatCreatures } from './creature-report.ts';
 import { loadFoundryConfig } from './foundry-config-loader';
@@ -97,6 +99,8 @@ interface Options {
   readonly applyOutcomes: boolean;
   /** The vocabulary kinds whose empty committed descriptions the import now fills (`apply-descriptions.ts`). */
   readonly applyDescriptions: ReadonlySet<string>;
+  /** The data fields whose unresolved references the import now resolves, taken into the committed entries (`apply-references.ts`). */
+  readonly applyReferences: ReadonlySet<string>;
 }
 
 /** The keys of `--apply-rules`; a run that writes names some, as a committed pack is never replaced. */
@@ -124,11 +128,23 @@ function describedKinds(argument: string | undefined): ReadonlySet<string> {
   return new Set(kinds);
 }
 
+/** The fields of `--apply-references`, each one a reference the import resolves. */
+function referenceFields(argument: string | undefined): ReadonlySet<string> {
+  const fields = (argument ?? '').split(',').filter((field) => field !== '');
+  const unknown = fields.filter((field) => !REFERENCE_FIELDS.has(field));
+
+  if (unknown.length > 0) {
+    throw new Error(`--apply-references takes ${[...REFERENCE_FIELDS].join(', ')}, not ${unknown.join(', ')}`);
+  }
+
+  return new Set(fields);
+}
+
 /** The write modes are separate runs: the one that runs would hide the others. */
 function rejectMixedModes(requested: ReadonlyArray<boolean>): void {
   if (requested.filter(Boolean).length > 1) {
     throw new Error(
-      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes and --apply-descriptions are separate runs',
+      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes, --apply-descriptions and --apply-references are separate runs',
     );
   }
 }
@@ -143,6 +159,7 @@ const FLAGS = {
   'apply-rules': { type: 'string' },
   'apply-outcomes': { type: 'boolean', default: false },
   'apply-descriptions': { type: 'string' },
+  'apply-references': { type: 'string' },
 } as const;
 
 function options(): Options {
@@ -170,6 +187,7 @@ function options(): Options {
     values['replaced-legacy'],
     values['apply-outcomes'],
     values['apply-descriptions'] !== undefined,
+    values['apply-references'] !== undefined,
   ]);
 
   return {
@@ -186,10 +204,12 @@ function options(): Options {
         values['replaced-legacy'] ||
         values.creatures ||
         values['append-entries'] ||
-        values['apply-descriptions'] !== undefined,
+        values['apply-descriptions'] !== undefined ||
+        values['apply-references'] !== undefined,
     ),
     applyOutcomes: values['apply-outcomes'],
     applyDescriptions: describedKinds(values['apply-descriptions']),
+    applyReferences: referenceFields(values['apply-references']),
   };
 }
 
@@ -399,6 +419,7 @@ const {
   applyRules: rulesOnly,
   applyOutcomes: outcomesOnly,
   applyDescriptions: describedOnly,
+  applyReferences: referencesOnly,
 } = options();
 
 const targets: PackTargets = { pack, vocabularyPack: VOCABULARY_PACK };
@@ -476,6 +497,14 @@ if (!dryRun && outcomesOnly) {
   console.log(
     [
       `Filled the empty ${[...describedOnly].join(', ')} descriptions of ${filled} committed entries; wrote:`,
+      ...written.map((file) => `  ${file}`),
+    ].join('\n'),
+  );
+} else if (!dryRun && referencesOnly.size > 0) {
+  const { written, filled, added } = await applyReferences(output, targets, referencesOnly);
+  console.log(
+    [
+      `Took ${filled} ${[...referencesOnly].join(', ')} references into committed entries and added ${added} archetypes; wrote:`,
       ...written.map((file) => `  ${file}`),
     ].join('\n'),
   );

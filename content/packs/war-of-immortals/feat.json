@@ -2633,7 +2633,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7c6a5134-27b5-5642-a9b2-83cb331edfff"
     }
   },
   {
@@ -3777,7 +3778,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -3883,7 +3885,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -4975,7 +4978,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "964c8f64-bfa7-503f-9826-bcce41a46f40"
     }
   },
   {
@@ -9912,7 +9916,8 @@
         {
           "text": "legendary in Arcana or Religion, depending on your chosen tradition"
         }
-      ]
+      ],
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -12564,7 +12569,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -12669,7 +12675,8 @@
           "per": "ten-minutes"
         },
         "selfEffect": "c59efffd-a8a5-5dd9-b26d-0c1ad617b3c5"
-      }
+      },
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -13852,7 +13859,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "964c8f64-bfa7-503f-9826-bcce41a46f40"
     }
   },
   {
@@ -14645,7 +14653,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -16453,7 +16462,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -17625,7 +17635,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -18177,7 +18188,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -18241,7 +18253,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -18321,7 +18334,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -18649,7 +18663,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -19516,7 +19531,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -21120,7 +21136,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -22151,7 +22168,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -22222,7 +22240,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -22375,7 +22394,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7c6a5134-27b5-5642-a9b2-83cb331edfff"
     }
   },
   {
@@ -23066,7 +23086,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -23207,7 +23228,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7c6a5134-27b5-5642-a9b2-83cb331edfff"
     }
   },
   {
@@ -23518,7 +23540,8 @@
           }
         ],
         "selfEffect": "ae09afeb-f631-5f94-810c-107415d29e9b"
-      }
+      },
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -23938,7 +23961,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -24407,7 +24431,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -25404,7 +25429,8 @@
         {
           "text": "master in Arcana or Religion, depending on your chosen tradition"
         }
-      ]
+      ],
+      "archetype": "7f891bf6-848f-573b-a096-147ef4c19d37"
     }
   },
   {
@@ -27003,7 +27029,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -27166,7 +27193,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "964c8f64-bfa7-503f-9826-bcce41a46f40"
     }
   },
   {
@@ -27228,7 +27256,8 @@
         {
           "text": "warden spells"
         }
-      ]
+      ],
+      "archetype": "964c8f64-bfa7-503f-9826-bcce41a46f40"
     }
   },
   {
@@ -27644,7 +27673,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5afc3fe4-a074-555d-b5a3-f597841aee40"
     }
   },
   {
@@ -27694,7 +27724,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "863ce7bc-24a2-585e-a4be-885ace1d8f4d"
     }
   },
   {
@@ -28886,7 +28917,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7c6a5134-27b5-5642-a9b2-83cb331edfff"
     }
   }
 ]

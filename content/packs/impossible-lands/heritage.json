@@ -181,7 +181,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.PQuJEYI0UFl8W7fH"
     },
-    "data": {}
+    "data": {
+      "ancestry": "e2101776-f83a-5828-b46a-ffd770e095d1"
+    }
   },
   {
     "id": "983ecbb4-729d-58a0-a2c8-d5498c97cdd0",
@@ -214,7 +216,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.OtqOC3ElpF444qMe"
     },
-    "data": {}
+    "data": {
+      "ancestry": "e2101776-f83a-5828-b46a-ffd770e095d1"
+    }
   },
   {
     "id": "0451eee8-7efd-5826-9073-3c8ca48fc2c0",
@@ -1042,7 +1046,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.hzW7VoRDYsKJB8ku"
     },
-    "data": {}
+    "data": {
+      "ancestry": "e2101776-f83a-5828-b46a-ffd770e095d1"
+    }
   },
   {
     "id": "20485351-0b41-5617-9785-381ad7a4620e",

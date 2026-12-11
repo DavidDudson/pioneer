@@ -36,6 +36,190 @@
     }
   },
   {
+    "id": "7c6a5134-27b5-5642-a9b2-83cb331edfff",
+    "pack": "war-of-immortals",
+    "kind": "archetype",
+    "slug": "archetype:avenger",
+    "name": "Avenger",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Most people are aware of champions and clerics as the most obvious of a deity's divinely empowered servants, and those familiar with vindicators as the more subtle arm of the church's might have generally grown to accept their necessity. There exists, however, other corners of religious power that churches may be less open about with their lay worshippers. Avengers are one such example."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Sometimes known as slayers among more brutal doctrines, avengers are trained in remote monasteries or secret cloisters hidden from the eyes of casual passersby. They are indoctrinated in their church's teachings while being taught a variety of martial skills, many focused around mastery of their deity's favored weapon. These training environments often also enforce vows of silence, vows of celibacy, or other practices intended to keep the avengers-in-training from forming strong personal attachments."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "4th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Twin Takedown; "
+          },
+          {
+            "type": "text",
+            "text": "6th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Twin Parry; "
+          },
+          {
+            "type": "text",
+            "text": "12th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Twin Riposte; "
+          },
+          {
+            "type": "text",
+            "text": "14th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Second Sting; "
+          },
+          {
+            "type": "text",
+            "text": "16th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Improved Twin Riposte"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.HgQMFkvMik43f47C"
+    },
+    "data": {
+      "dedication": "73e149c2-b6ea-56b1-8370-f98924f78010"
+    }
+  },
+  {
+    "id": "7f891bf6-848f-573b-a096-147ef4c19d37",
+    "pack": "war-of-immortals",
+    "kind": "archetype",
+    "slug": "archetype:bloodrager",
+    "name": "Bloodrager",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "There is a visceral power in blood. It sustains life through its flow. Bloodragers exist throughout societies in different forms. Matanji orcs are demon hunters that turn the power of fiendish blood against its vessels. The Skoan-Quah protect the tombs of their dead, preserved with containers of their fallen companions' blood. This blood is used by their closest living comrades in combat to utilize lost power and knowledge or drank during festivities to celebrate once more with their companions in battle. In Ustalav, cloaked ministers perform rituals with the blood of extraplanar entities to feed and strengthen their congregation against all manner of maladies and horrors. In Casmaron, divine entities coordinate with mortals to provide their blood as catalysts in wars against hidden threats."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whatever the path, bloodragers have awakened magical powers to become dangerous forces of physical and magical might wherever there is blood to be found."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "4th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Split Shot; "
+          },
+          {
+            "type": "text",
+            "text": "8th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Bespell Strikes; "
+          },
+          {
+            "type": "text",
+            "text": "12th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Energy Ward"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.V87pMN1WuIHaoYpQ"
+    },
+    "data": {
+      "dedication": "fa9f2df7-27d4-532c-9dfe-90528a380738"
+    }
+  },
+  {
     "id": "5b645939-372d-57f0-adf4-36689f8d582a",
     "pack": "war-of-immortals",
     "kind": "archetype",
@@ -86,6 +270,272 @@
     "data": {
       "dedication": "7e0e9bb7-e474-59dc-a6c3-6a17bd469d38",
       "multiclass": "c91ec883-4c7c-53bb-bc82-1ed6007f2091"
+    }
+  },
+  {
+    "id": "863ce7bc-24a2-585e-a4be-885ace1d8f4d",
+    "pack": "war-of-immortals",
+    "kind": "archetype",
+    "slug": "archetype:seneschal",
+    "name": "Seneschal",
+    "rarity": "rare",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rare"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Whether dead or simply missing, your patron has gone silent, and you can no longer hear its whisper. While other witches might find this silence disquieting and lose hope without direction, you embrace this new challenge. Without a governor, you can now realize the true potential of your magic by tapping into the connection you once shared with your absent patron. You are no longer bound by the your patron's desires; you are free to forge your own path."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "10th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Martyr; "
+          },
+          {
+            "type": "text",
+            "text": "16th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Premonition of Clarity; "
+          },
+          {
+            "type": "text",
+            "text": "18th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Inviolable"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.4goI7CCdYrtao62w"
+    },
+    "data": {
+      "dedication": "844d2ee9-cfd4-571a-84f5-795a54c3a275"
+    }
+  },
+  {
+    "id": "964c8f64-bfa7-503f-9826-bcce41a46f40",
+    "pack": "war-of-immortals",
+    "kind": "archetype",
+    "slug": "archetype:vindicator",
+    "name": "Vindicator",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Many undead and supernatural predators have the ability to blend unseen among the general population, preying on mortals completely unaware of their presence. Vindicators are skilled warriors who use keen analytical talents and a smattering of divine magic to seek out such monstrous prey and pronounce judgment upon them. Evil religions, whose vindicators are more likely to be referred to as \"inquisitors,\" occasionally train their agents to seek out heretics within their own ranks, a fact that contributes heavily to the attitudes of fear and mistrust many vindicators find themselves faced with in the course of their duties."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "1st",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Domain Initiate; "
+          },
+          {
+            "type": "text",
+            "text": "4th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Instructive Strike, Ongoing Investigation; "
+          },
+          {
+            "type": "text",
+            "text": "6th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Thorough Research; "
+          },
+          {
+            "type": "text",
+            "text": "8th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Advanced Domain"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.Aka7A3c28QqBeRxU"
+    },
+    "data": {
+      "dedication": "f65e7a30-85b0-5b69-8d94-507c9f942223"
+    }
+  },
+  {
+    "id": "5afc3fe4-a074-555d-b5a3-f597841aee40",
+    "pack": "war-of-immortals",
+    "kind": "archetype",
+    "slug": "archetype:warrior-of-legend",
+    "name": "Warrior of Legend",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "war-of-immortals"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "It is said that the greatest heroes are often stalked by an implacable doom, the shadow cast by the light of their deeds. Such warriors of legend often garner great reputations for their prowess and ferocity in battle, spawning legends of their invincibility. These stories almost always end in tragedy, however, for the blessings that carry the warriors to victory are always accompanied by a terrible curse that all but ensures their heroic tales have grim endings."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Since the Godsrain scattered divine power across Golarion, more and more tales of such legendary warriors have sprung up all over the world, from Garund to Tian Xia, Casmaron to Arcadia, and across Avistan all the way to the Crown of the World. Hallmarks of these stories include heroes and villains who prefer lighter armor, hafted weapons, and who all seem to have an aversion or vulnerability to certain types of opponents."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The would-be ruler Gulrik the Fierce slew a linnorm in the depths of the Grungir Forest but was slain by the arrows of lowly bandits before he could claim a kingdom for himself. The warrior Mohaadjii had just begun to forge a legend by driving pillagers from Bloodcove out of the Kaava Lands, when a slingstone from a halfling raider struck her dead before she even realized she was under attack."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This cursed weakness perhaps goes a long way to explaining why certain pieces of gear are so common to the figures at the center of these stories. With each warrior of legend living under the shadow of finding their doom at the hands of a particular threat, even such staunch stalwarts might prefer a weapon that gives them enough reach to assess their opponent before closing in for the kill, and armor light enough that it won't become a burden if flight becomes the better part of valor."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "6th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Clear the Way; "
+          },
+          {
+            "type": "text",
+            "text": "14th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Unbalancing Sweep"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.61SHt571HJFGZ9Bl"
+    },
+    "data": {
+      "dedication": "a79b1190-d74d-5cb2-8c30-f1a82b39d0b5"
     }
   }
 ]

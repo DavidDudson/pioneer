@@ -284,6 +284,17 @@ describe('importArchetypes', () => {
     system: { ...FIGHTER_DEDICATION.system, traits: { rarity: 'common', value: ['archetype', 'dedication'] } },
   };
 
+  test("a page title's class archetype or rarity note is not part of the archetype's name", () => {
+    const noted = translate([...BUILD, dedication], {
+      journals: [withPages({ ...martial, name: 'Martial Artist (Class Archetype)' })],
+    });
+
+    expect(archetypeSlugs(noted)).toContain('archetype:martial-artist');
+    const entry = noted.archetypes.find(({ envelope }) => envelope.slug === 'archetype:martial-artist');
+
+    expect(String(entry?.envelope.name)).toBe('Martial Artist');
+  });
+
   test('a feat two pages link belongs to the archetype whose dedication its prerequisites name', () => {
     const both = translate([...BUILD, dedication], { journals: [withPages(martial)] });
 

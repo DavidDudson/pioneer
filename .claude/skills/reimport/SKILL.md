@@ -51,3 +51,12 @@ as they are (key order included) and every other backlog item stays. Run it afte
 `no-kind-data` or `unresolved-reference` left-out; the dry run's "Left out of the pack" count shows what it will add.
 
 A pack the import has not committed yet is a story of its own: the importer cannot create it here.
+
+## References the import now resolves
+
+`just content-import --pack <pack> --book <book> --apply-references archetype,ancestry` sets the reference a committed
+entry lacks (a feat's `archetype`, a heritage's `ancestry`) when its backlog lists an `unresolved-reference` gap on
+that field and the import now resolves it, then clears the gap. With `archetype` it also adds the archetypes the import
+now builds and the pack lacks (their backlog items come from the import). Fields the entry already holds, and
+everything else, stay as committed. A second run changes nothing. Review that `git diff` shows added
+`archetype`/`ancestry` fields, new archetype entries and cleared gaps only.

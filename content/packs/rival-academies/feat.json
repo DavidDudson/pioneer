@@ -152,7 +152,8 @@
           ]
         }
       ],
-      "maxTakable": 2
+      "maxTakable": 2,
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     },
     "supersedes": ["942bb3ad-1618-5163-979a-5a05d0c3d711"]
   },
@@ -1303,7 +1304,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     },
     "supersedes": ["d9a2c602-f288-5a49-a552-615607d0d7e7"]
   },
@@ -2543,7 +2545,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     }
   },
   {
@@ -3695,7 +3698,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     }
   },
   {
@@ -3751,7 +3755,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     },
     "supersedes": ["f309543d-d84a-5da8-89ed-34caed5a1c7e"]
   },
@@ -4006,7 +4011,8 @@
           "text": "Counterspell",
           "predicate": ["feat:counterspell-prepared"]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     }
   },
   {
@@ -4053,7 +4059,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     },
     "supersedes": ["3f5873c4-e30d-5f67-8ba4-005d159df049"]
   },
@@ -4172,7 +4179,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     }
   },
   {
