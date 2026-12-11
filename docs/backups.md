@@ -8,7 +8,7 @@ with `pg_restore --list`, and uploads `dumps/pioneer-YYYY-MM-DD.dump` to the R2 
 objects at rest; the R2 keys can write the one bucket and nothing else.
 
 **Failure alert.** Any failed step fails the run, and GitHub emails the repository owner about a failed scheduled
-workflow. The run also fails if the dump is under 1 KiB.
+workflow. The run also fails if the dump is under 1 KiB. Other alerts are in [monitoring](monitoring.md).
 
 ## One-time setup
 
