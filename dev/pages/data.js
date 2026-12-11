@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797029627449,
+  "lastUpdate": 1797029678904,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12058,6 +12058,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ab1a43d2c329436dd6b23dfc8a559765c75929ae",
+          "message": "feat(sheet): edit the Bulk of a custom item (#2946)\n\n* feat(sheet): edit the Bulk of a custom item\n\nA custom item (gear a Pathbuilder import kept because no content matched)\nweighed nothing and could not be changed. The player can now set its Bulk:\nL, 0 or a whole number, inline on the sheet, and carried Bulk counts\nquantity times it.\n\nNew setCustomItemBulk patch stores an optional bulk on the custom item.\nInventory edits now say which lines their id may name: a removal takes\neither kind, a Bulk change only a custom item, and every other edit only an\nitem with content.\n\nRe-lands #2816, which was squash-merged into a stack branch and never\nreached main.\n\nCloses #1587\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(character): drop the duplicate formulas key in the sparse-row load test\n\nThe formulas default was added to this expectation twice, once by the\nimport body cap change and once by the crafting change, so\ncharacter-infrastructure typecheck fails on main.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T08:46:58+10:00",
+          "tree_id": "20a0597c19a74c617902f2666efffdbc5d5444da",
+          "url": "https://github.com/DavidDudson/pioneer/commit/ab1a43d2c329436dd6b23dfc8a559765c75929ae"
+        },
+        "date": 1797029674529,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4899,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
