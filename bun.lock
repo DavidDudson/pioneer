@@ -33,14 +33,12 @@
         "rxjs": "7.8.2",
         "temporal-polyfill": "1.0.6",
         "tslib": "2.8.1",
-        "uuid": "14.0.3",
         "zod": "4.6.7",
       },
       "devDependencies": {
         "@analogjs/storybook-angular": "2.9.2",
         "@analogjs/vite-plugin-angular": "2.9.2",
         "@angular-eslint/eslint-plugin": "22.6.0",
-        "@angular/animations": "22.2.4",
         "@angular/build": "22.2.5",
         "@angular/compiler-cli": "22.2.4",
         "@angular/language-service": "22.2.4",
@@ -87,6 +85,7 @@
         "tsrs": "7.1.0-beta.tsrs5",
         "typescript": "6.0.3",
         "typescript-eslint": "8.72.1",
+        "uuid": "14.0.3",
         "vite": "8.3.5",
         "vitest": "5.0.2",
         "zod-schema-faker": "3.0.1",
@@ -130,8 +129,6 @@
     "@angular-eslint/template-parser": ["@angular-eslint/template-parser@22.6.0", "", { "dependencies": { "@angular-eslint/bundled-angular-compiler": "22.6.0", "eslint-scope": "9.1.2" }, "peerDependencies": { "eslint": "^9.0.0 || ^10.0.0", "typescript": "*" } }, "sha512-QmrW5T9Sb8ve2cgEGtkhDujp7ENRnXkqT+nCxLK0rZkbPXET+i1svLxuc4tzyVJpceYo772EzMyQuJbNqiH/cA=="],
 
     "@angular-eslint/utils": ["@angular-eslint/utils@22.6.0", "", { "dependencies": { "@angular-eslint/bundled-angular-compiler": "22.6.0" }, "peerDependencies": { "@typescript-eslint/utils": "^8.0.0", "eslint": "^9.0.0 || ^10.0.0", "typescript": "*" } }, "sha512-Nd5pZGgkBTvcCNMBt88iG6r/Tzk1XTWHpQQccwYUWYhz4PMim0yyXAEvqAabxag8S9iLPUEufpaOw20OOxNJ3w=="],
-
-    "@angular/animations": ["@angular/animations@22.2.4", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/core": "22.2.4" } }, "sha512-xReQVMwND+JLpI1C9AUIwkdb/u5KO11hRrECGVsNt4ATQ4njS5ZeTXFgLgPSAjb4DoTPvzcNrDHoDS/Hbd7qCQ=="],
 
     "@angular/aria": ["@angular/aria@22.2.5", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/cdk": "22.2.5", "@angular/core": "^22.0.0 || ^23.0.0" } }, "sha512-IVcfgqLM5oZCRjiKkmhwMgrF39tEwPxqOHJeGgp79WLEe6vNE6LpT3hI6J91TAlYakXt5/ZR07Uy1LQ7/yhTAg=="],
 
