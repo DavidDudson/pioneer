@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797000243586,
+  "lastUpdate": 1797000406041,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -11098,6 +11098,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "71d6d46c7b983b6eef94c6f66d4be8643b2b08ec",
+          "message": "test(content): pin the companion attacks against Archives of Nethys (#2920)\n\nEach of the 26 companion attacks was compared with the Archives of Nethys\nanimal companion pages (Companions.aspx IDs 66-83): name, traits, dice and\ndamage type. None differed, including the Scorpion stinger, whose extra\npoison is already the species' special rule, and the Horse, whose single\nhoof is listed for both sizes.\n\nThe comparison used the website, not the book pages, and a summarising\nfetch; the test pins the result so a later change shows up.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:43:40+10:00",
+          "tree_id": "5d7c57872cff8dde272d6d63e4d9b97a348d39bb",
+          "url": "https://github.com/DavidDudson/pioneer/commit/71d6d46c7b983b6eef94c6f66d4be8643b2b08ec"
+        },
+        "date": 1797000401345,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4894,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7257,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 209,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
