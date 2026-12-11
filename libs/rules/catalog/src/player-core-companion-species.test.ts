@@ -73,6 +73,11 @@ describe('Player Core companion species', () => {
     }
   });
 
+  test('the wolf reads the creatures it threatens, as its Support Benefit does', () => {
+    expect(JSON.stringify(rules('Wolf'))).not.toContain('target:in-companion-reach');
+    expect(JSON.stringify(rules('Wolf'))).toContain('target:threatened-by-companion');
+  });
+
   test('each species names an advanced maneuver action of the pack, named for its maneuver', () => {
     const actions = contentPackFromContents(PACK).otherEntries.filter(({ kind }) => kind === ContentKind.Action);
 
