@@ -20,6 +20,14 @@ async function openOn(schema: string): Promise<Harness> {
   return harness;
 }
 
+/** Opens the predicate tool with `text` typed into its JSON. */
+async function openTyped(text: string): Promise<Harness> {
+  const harness = await openPlayground();
+  await typeJson(harness, text);
+
+  return harness;
+}
+
 function numberBoxes(harness: Harness): Array<HTMLInputElement> {
   return [...present(harness.routeNativeElement).querySelectorAll<HTMLInputElement>('input[type="number"]')];
 }
@@ -31,9 +39,7 @@ function formulaInput(harness: Harness): HTMLInputElement {
 /** Types roll options into the predicate verdict's second text area and returns it. */
 async function typeFacts(harness: Harness, text: string): Promise<HTMLTextAreaElement> {
   const facts = secondTextArea(harness);
-  facts.value = text;
-  facts.dispatchEvent(new Event('input'));
-  await harness.fixture.whenStable();
+  await typeInto(harness, facts, text);
 
   return facts;
 }
@@ -52,8 +58,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('points at each problem with text from the rules and kernel bundles', async () => {
-    const harness = await openPlayground();
-    await typeJson(harness, '["Frightened", { "and": ["a:b"], "label": "x" }]');
+    const harness = await openTyped('["Frightened", { "and": ["a:b"], "label": "x" }]');
 
     const text = pageText(harness);
     expect(text).toContain('2 problems');
@@ -64,8 +69,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('describes the textarea with the problem summary, so screen readers announce it', async () => {
-    const harness = await openPlayground();
-    await typeJson(harness, '["Frightened", { "and": ["a:b"], "label": "x" }]');
+    const harness = await openTyped('["Frightened", { "and": ["a:b"], "label": "x" }]');
 
     const textarea = present(harness.routeNativeElement?.querySelector('textarea'));
     const describedBy = present(textarea.getAttribute('aria-describedby'));
@@ -79,8 +83,7 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('says when the text is not JSON yet', async () => {
-    const harness = await openPlayground();
-    await typeJson(harness, '[self:condition:frightened');
+    const harness = await openTyped('[self:condition:frightened');
     expect(pageText(harness)).toContain('This is not valid JSON yet.');
   });
 
@@ -171,9 +174,7 @@ describe('RulesPlaygroundPage', () => {
   it('points at the first mistake in a formula with text from the formula bundle', async () => {
     const harness = await openOn('Formula');
     const input = present(harness.routeNativeElement?.querySelector('input'));
-    input.value = 'max(1, level)';
-    input.dispatchEvent(new Event('input'));
-    await harness.fixture.whenStable();
+    await typeInto(harness, input, 'max(1, level)');
 
     const text = pageText(harness);
     expect(text).toContain('max(1, level)\n       ^');

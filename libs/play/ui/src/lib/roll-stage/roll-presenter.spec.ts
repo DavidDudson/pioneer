@@ -77,6 +77,40 @@ function reduceMotion(reduce: boolean): void {
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: reduce, media: query }));
 }
 
+interface Shown extends Stage {
+  readonly roll: RollPresentation;
+}
+
+interface Throwing extends Shown {
+  readonly playing: Promise<void>;
+}
+
+/** A presenter showing `roll` (a fireball with dice unless given), the dice not yet thrown. */
+function shown(roll: RollPresentation = rollOf(1, DICE)): Shown {
+  const built = stage();
+  built.presenter.present(roll);
+
+  return { ...built, roll };
+}
+
+/** A presenter whose dice for `roll` are thrown and waiting for `finish()`. */
+async function throwing(roll: RollPresentation = rollOf(1, DICE)): Promise<Throwing> {
+  const built = shown(roll);
+  const playing = built.presenter.play(surface, roll);
+  await vi.advanceTimersByTimeAsync(0);
+
+  return { ...built, playing };
+}
+
+/** A presenter whose dice for `roll` have settled. */
+async function settled(roll: RollPresentation = rollOf(1, DICE)): Promise<Throwing> {
+  const built = await throwing(roll);
+  built.finish();
+  await built.playing;
+
+  return built;
+}
+
 describe(RollPresenter, () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -88,13 +122,8 @@ describe(RollPresenter, () => {
   });
 
   it('throws the dice first and shows the toast only once they settle', async () => {
-    const { presenter, thrown, finish } = stage();
-    const roll = rollOf(1, DICE);
-    presenter.present(roll);
+    const { presenter, roll, thrown, finish, playing } = await throwing();
     expect(presenter.throwing()).toBe(roll);
-    expect(presenter.toast()).toBeUndefined();
-    const playing = presenter.play(surface, roll);
-    await vi.advanceTimersByTimeAsync(0);
     expect(thrown).toStrictEqual(['6d6@3,4,3,4,3,4']);
     expect(presenter.toast()).toBeUndefined();
     finish();
@@ -103,13 +132,7 @@ describe(RollPresenter, () => {
   });
 
   it('removes the dice a moment after they settle, and the toast after its time', async () => {
-    const { presenter, finish, disposed } = stage();
-    const roll = rollOf(1, DICE);
-    presenter.present(roll);
-    const playing = presenter.play(surface, roll);
-    await vi.advanceTimersByTimeAsync(0);
-    finish();
-    await playing;
+    const { presenter, roll, disposed } = await settled();
     expect(presenter.throwing()).toBe(roll);
     await vi.advanceTimersByTimeAsync(DICE_LINGER);
     expect(presenter.throwing()).toBeUndefined();
@@ -120,25 +143,19 @@ describe(RollPresenter, () => {
   });
 
   it('replaces a roll in flight: the first never shows its toast and its dice are cleared', async () => {
-    const { presenter, finish, disposed } = stage();
-    const first = rollOf(1, DICE);
+    const { presenter, finish, disposed, playing } = await throwing();
     const second = rollOf(2, DICE);
-    presenter.present(first);
-    const firstPlay = presenter.play(surface, first);
-    await vi.advanceTimersByTimeAsync(0);
     presenter.present(second);
     expect(disposed).toHaveLength(1);
     finish();
-    await firstPlay;
+    await playing;
     expect(presenter.toast()).toBeUndefined();
     expect(presenter.throwing()).toBe(second);
   });
 
   it('keeps the toast up while held, and puts it away once let go', async () => {
     reduceMotion(true);
-    const { presenter } = stage();
-    const roll = rollOf(1, DICE);
-    presenter.present(roll);
+    const { presenter, roll } = shown();
     presenter.hold(true);
     await vi.advanceTimersByTimeAsync(TOAST_DURATION);
     expect(presenter.toast()).toBe(roll);
@@ -148,9 +165,7 @@ describe(RollPresenter, () => {
 
   it('keeps a toast that was held and let go before its time running to its time', async () => {
     reduceMotion(true);
-    const { presenter } = stage();
-    const roll = rollOf(1, DICE);
-    presenter.present(roll);
+    const { presenter, roll } = shown();
     presenter.hold(true);
     presenter.hold(false);
     expect(presenter.toast()).toBe(roll);
@@ -160,26 +175,21 @@ describe(RollPresenter, () => {
 
   it('closes the toast when dismissed', () => {
     reduceMotion(true);
-    const { presenter } = stage();
-    presenter.present(rollOf(1, DICE));
+    const { presenter } = shown();
     presenter.dismiss();
     expect(presenter.toast()).toBeUndefined();
   });
 
   it('shows the toast at once, with no overlay, under reduced motion', () => {
     reduceMotion(true);
-    const { presenter, thrown } = stage();
-    const roll = rollOf(1, DICE);
-    presenter.present(roll);
+    const { presenter, roll, thrown } = shown();
     expect(presenter.throwing()).toBeUndefined();
     expect(presenter.toast()).toBe(roll);
     expect(thrown).toStrictEqual([]);
   });
 
   it('shows the toast at once for a roll with no dice to throw', () => {
-    const { presenter } = stage();
-    const roll = rollOf(1, []);
-    presenter.present(roll);
+    const { presenter, roll } = shown(rollOf(1, []));
     expect(presenter.throwing()).toBeUndefined();
     expect(presenter.toast()).toBe(roll);
   });
@@ -196,10 +206,7 @@ describe(RollPresenter, () => {
     const twenty: RollPresentation = { ...rollOf(1, DICE), natural: Natural.High };
 
     it('tells the dice which natural it was, and flashes only once they settle', async () => {
-      const { presenter, naturals, finish } = stage();
-      presenter.present(twenty);
-      const playing = presenter.play(surface, twenty);
-      await vi.advanceTimersByTimeAsync(0);
+      const { presenter, naturals, finish, playing } = await throwing(twenty);
       expect(naturals).toStrictEqual([Natural.High]);
       expect(presenter.burst()).toBeUndefined();
       finish();
@@ -208,23 +215,13 @@ describe(RollPresenter, () => {
     });
 
     it('ends the flash with the dice', async () => {
-      const { presenter, finish } = stage();
-      presenter.present(twenty);
-      const playing = presenter.play(surface, twenty);
-      await vi.advanceTimersByTimeAsync(0);
-      finish();
-      await playing;
+      const { presenter } = await settled(twenty);
       await vi.advanceTimersByTimeAsync(DICE_LINGER);
       expect(presenter.burst()).toBeUndefined();
     });
 
     it('keeps the toast longer than a plain result', async () => {
-      const { presenter, finish } = stage();
-      presenter.present(twenty);
-      const playing = presenter.play(surface, twenty);
-      await vi.advanceTimersByTimeAsync(0);
-      finish();
-      await playing;
+      const { presenter } = await settled(twenty);
       await vi.advanceTimersByTimeAsync(TOAST_DURATION);
       expect(presenter.toast()).toBe(twenty);
       await vi.advanceTimersByTimeAsync(NATURAL_TOAST_DURATION - TOAST_DURATION);
@@ -233,8 +230,7 @@ describe(RollPresenter, () => {
 
     it('skips the flash when motion is reduced, and still shows the toast', () => {
       reduceMotion(true);
-      const { presenter } = stage();
-      presenter.present(twenty);
+      const { presenter } = shown(twenty);
       expect(presenter.burst()).toBeUndefined();
       expect(presenter.toast()).toBe(twenty);
     });

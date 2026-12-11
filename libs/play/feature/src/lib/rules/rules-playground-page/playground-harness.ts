@@ -37,6 +37,21 @@ export async function openPlayground(providers: ReadonlyArray<Provider> = []): P
   return harness;
 }
 
+/** Opens the playground on the tool labelled `label`. */
+export async function openTool(label: string, providers: ReadonlyArray<Provider> = []): Promise<RouterTestingHarness> {
+  const harness = await openPlayground(providers);
+  await chooseSchema(harness, label);
+
+  return harness;
+}
+
+/** What of `expected` the page does not show, so an empty list reads as "all shown". */
+export function missingFromPage(harness: RouterTestingHarness, expected: ReadonlyArray<string>): Array<string> {
+  const text = pageText(harness);
+
+  return expected.filter((shown) => !text.includes(shown));
+}
+
 export async function typeJson(harness: RouterTestingHarness, text: string): Promise<void> {
   const textarea = present(harness.routeNativeElement?.querySelector('textarea'));
   textarea.value = text;

@@ -1,7 +1,7 @@
 import type { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 
-import { chooseIn, chooseSchema, openPlayground, pageText, present, typeJson } from './playground-harness';
+import { chooseIn, openTool, pageText, present, typeJson } from './playground-harness';
 
 /** The JSON text area's current text. */
 function json(harness: RouterTestingHarness): string {
@@ -42,16 +42,14 @@ const KIND_EXAMPLES = [
 
 describe('RulesPlaygroundPage content entry', () => {
   it('opens on a valid ancestry entry', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
 
     expect(pageText(harness)).toContain('Valid.');
     expect(json(harness)).toContain('"kind": "ancestry"');
   });
 
   it.each(KIND_EXAMPLES)('loads a valid %s example', async (kind, label) => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await chooseIn(harness, 'Example', label);
 
     expect(json(harness)).toContain(`"kind": "${kind}"`);
@@ -59,8 +57,7 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('says which implied condition has no grant', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await chooseIn(harness, 'Example', 'Condition');
     await typeJson(harness, json(harness).replace(/"rules": \[[^\]]*\]/u, '"rules": []'));
 
@@ -71,8 +68,7 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('names a kind with no schema', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await typeJson(harness, json(harness).replace('"kind": "ancestry"', '"kind": "hazard"'));
 
     const text = pageText(harness);
@@ -81,8 +77,7 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('says which source cites a book that is not registered', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await typeJson(harness, json(harness).replace('"book": "player-core"', '"book": "unregistered-book"'));
 
     const text = pageText(harness);
@@ -94,15 +89,13 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('shows a valid entry’s source line', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
 
     expect(pageText(harness)).toContain('Player Core p. 1');
   });
 
   it('links a source’s AoN entry, named for the book and page', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     const aon = 'https://2e.aonprd.com/Ancestries.aspx?ID=64';
     await typeJson(harness, json(harness).replace('"page": 1', `"page": 1, "aon": "${aon}"`));
 
@@ -112,8 +105,7 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('shows no source line while a source is wrong', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await typeJson(harness, json(harness).replace('"book": "player-core"', '"book": "unregistered-book"'));
 
     expect(harness.routeNativeElement?.querySelector('pio-source-line')).toBeNull();
@@ -121,8 +113,7 @@ describe('RulesPlaygroundPage content entry', () => {
   });
 
   it('points at the envelope or data field that is wrong', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Content entry');
+    const harness = await openTool('Content entry');
     await typeJson(
       harness,
       json(harness).replace('"slug": "ancestry:human"', '"slug": "ancestry:elf"').replace('"speed": 25', '"speed": -5'),

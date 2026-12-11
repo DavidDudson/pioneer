@@ -18,12 +18,20 @@ const perSource = (selector: string, per: string, base: string): JsonObject => (
   per,
 });
 
-/** The statistics tool on `definitions`, the example inputs and no rule elements. */
-function check(definitions: ReadonlyArray<JsonObject>): StatisticsCheck {
-  const texts = { inputs: EXAMPLE_STATISTIC_INPUTS, rules: '[]', overrides: '[]', facts: '' };
-
+/** The statistics tool on `definitions`, the example inputs and no rule elements unless `texts` say otherwise. */
+function check(
+  definitions: ReadonlyArray<JsonObject>,
+  texts: Partial<{ readonly inputs: string; readonly rules: string }> = {},
+): StatisticsCheck {
   return checkStatistics(
-    { definitions: JSON.stringify(definitions), ...texts },
+    {
+      definitions: JSON.stringify(definitions),
+      inputs: EXAMPLE_STATISTIC_INPUTS,
+      rules: '[]',
+      overrides: '[]',
+      facts: '',
+      ...texts,
+    },
     { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
     CORE_NAMESPACES,
   );
@@ -54,17 +62,7 @@ describe('checkStatistics per source', () => {
       per: undefined,
     };
 
-    const result = checkStatistics(
-      {
-        definitions: JSON.stringify([perSource('strike', 'weapon', '@weapon.attr'), custom]),
-        inputs: EXAMPLE_STATISTIC_INPUTS,
-        rules: '[]',
-        overrides: '[]',
-        facts: '',
-      },
-      { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
-      CORE_NAMESPACES,
-    );
+    const result = check([perSource('strike', 'weapon', '@weapon.attr'), custom]);
 
     expect(result).toMatchObject({
       status: StatisticsStatus.Valid,
@@ -73,20 +71,10 @@ describe('checkStatistics per source', () => {
   });
 
   it('shows each weapon’s and entry’s instance under its family, with a caret into the family’s base', () => {
-    const result = checkStatistics(
-      {
-        definitions: JSON.stringify([
-          perSource('strike', 'weapon', '@weapon.attr + @weapon.prof'),
-          perSource('spell-dc', 'spellcasting', '10 + @stat.spell-attack'),
-        ]),
-        inputs: EXAMPLE_STATISTIC_INPUTS,
-        rules: '[]',
-        overrides: '[]',
-        facts: '',
-      },
-      { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
-      CORE_NAMESPACES,
-    );
+    const result = check([
+      perSource('strike', 'weapon', '@weapon.attr + @weapon.prof'),
+      perSource('spell-dc', 'spellcasting', '10 + @stat.spell-attack'),
+    ]);
 
     expect(result).toMatchObject({
       status: StatisticsStatus.Valid,
@@ -131,14 +119,8 @@ function itemBonus(value: number): JsonObject {
 
 /** The longsword's Strike row with `rules` in play. */
 function longsword(rules: ReadonlyArray<JsonObject>, inputs = EXAMPLE_STATISTIC_INPUTS): StatisticRow | undefined {
-  const texts = { inputs, rules: JSON.stringify(rules), overrides: '[]', facts: '' };
   const strike = perSource('strike', 'weapon', '@weapon.attr + @weapon.prof');
-
-  const result = checkStatistics(
-    { definitions: JSON.stringify([strike]), ...texts },
-    { table: PLAYER_CORE_PROFICIENCY_BONUS, variant: undefined },
-    CORE_NAMESPACES,
-  );
+  const result = check([strike], { inputs, rules: JSON.stringify(rules) });
 
   return result.status === StatisticsStatus.Valid
     ? result.rows.find((row) => row.selector === 'strike:longsword')

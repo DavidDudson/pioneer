@@ -34,6 +34,45 @@ export async function openPlayground(faces: ReadonlyArray<number>): Promise<Rout
   return harness;
 }
 
+/** Opens the playground on `faces` and presses each of `labels` in turn. */
+export async function openAndPress(
+  faces: ReadonlyArray<number>,
+  labels: ReadonlyArray<string>,
+): Promise<RouterTestingHarness> {
+  const harness = await openPlayground(faces);
+  await pressAll(harness, labels);
+
+  return harness;
+}
+
+/** Presses each of `labels` in turn. */
+export async function pressAll(harness: RouterTestingHarness, labels: ReadonlyArray<string>): Promise<void> {
+  const [first, ...rest] = labels;
+
+  if (first !== undefined) {
+    await press(harness, first);
+    await pressAll(harness, rest);
+  }
+}
+
+export function pageText(harness: RouterTestingHarness): string {
+  return present(harness.routeNativeElement).textContent;
+}
+
+/** What of `wanted` the page lacks and what of `unwanted` it shows, as one list so a failure names them. */
+export function textProblems(
+  harness: RouterTestingHarness,
+  wanted: ReadonlyArray<string>,
+  unwanted: ReadonlyArray<string> = [],
+): Array<string> {
+  const text = pageText(harness);
+
+  return [
+    ...wanted.flatMap((shown) => (text.includes(shown) ? [] : [`missing: ${shown}`])),
+    ...unwanted.flatMap((shown) => (text.includes(shown) ? [`unexpected: ${shown}`] : [])),
+  ];
+}
+
 export async function typeExpression(harness: RouterTestingHarness, text: string): Promise<void> {
   const input = present(harness.routeNativeElement?.querySelector('input'));
   input.value = text;

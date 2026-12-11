@@ -1,11 +1,15 @@
+import type { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 
 import {
   button,
+  openAndPress,
   openPlayground,
+  pageText,
   present,
   press,
   rollButton,
+  textProblems,
   typeDc,
   typeExpression,
 } from './testing/playground-harness';
@@ -17,121 +21,103 @@ describe('DicePlaygroundPage', () => {
     rollButton(harness).click();
     await harness.fixture.whenStable();
 
-    const text = present(harness.routeNativeElement).textContent;
     // Text from the route's `play` scope, loaded with the page's code.
-    expect(text).toContain('Total 16');
-    expect(text).toContain('4d6kh3[fire]+2');
-    expect(text).toContain('1 dropped');
-    expect(text).toContain('Fire');
+    expect(textProblems(harness, ['Total 16', '4d6kh3[fire]+2', '1 dropped', 'Fire'])).toStrictEqual([]);
   });
 
   it('explains a mistake with text from the dice scope and does not roll', async () => {
     const harness = await openPlayground([20]);
     await typeExpression(harness, '1d20+x');
 
-    const root = present(harness.routeNativeElement);
-    expect(root.textContent).toContain('“x” at position 6 is not part of a dice expression.');
+    const problems = textProblems(harness, [
+      '“x” at position 6 is not part of a dice expression.',
+      'No rolls yet.',
+      'Enter an expression and roll; results show here.',
+    ]);
+
+    expect(problems).toStrictEqual([]);
     expect(rollButton(harness).disabled).toBe(true);
-    expect(root.textContent).toContain('No rolls yet.');
-    expect(root.textContent).toContain('Enter an expression and roll; results show here.');
   });
 
   it('rolls twice with fortune, keeps the higher and marks the other discarded', async () => {
-    const harness = await openPlayground([5, 14]);
-    await press(harness, 'Fortune');
+    const harness = await openAndPress([5, 14], ['Fortune']);
     expect(button(harness, 'Fortune').getAttribute('aria-pressed')).toBe('true');
     await press(harness, 'Roll');
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Total 21');
-    expect(text).toContain('Fortune: rolled twice and kept the higher.');
-    expect(text).toContain('Roll 1: 12, discarded');
-    expect(text).toContain('Roll 2: 21, kept');
+    const wanted = [
+      'Total 21',
+      'Fortune: rolled twice and kept the higher.',
+      'Roll 1: 12, discarded',
+      'Roll 2: 21, kept',
+    ];
+
+    expect(textProblems(harness, wanted)).toStrictEqual([]);
   });
 
-  it('keeps the lower with misfortune', async () => {
-    const harness = await openPlayground([5, 14]);
-    await press(harness, 'Misfortune');
-    await press(harness, 'Roll');
+  it.each([
+    {
+      name: 'keeps the lower with misfortune',
+      toggles: ['Misfortune'],
+      wanted: ['Total 12', 'Roll 1: 12, kept', 'Roll 2: 21, discarded'],
+      unwanted: [],
+    },
+    {
+      name: 'rolls once when fortune and misfortune cancel',
+      toggles: ['Fortune', 'Misfortune'],
+      wanted: ['Total 12', 'Fortune and misfortune cancel out: rolled once.'],
+      unwanted: ['Roll 1'],
+    },
+    {
+      name: 'switches fortune back off and rolls once again',
+      toggles: ['Fortune', 'Fortune'],
+      wanted: ['Total 12'],
+      unwanted: ['Roll 1'],
+    },
+  ])('$name', async ({ toggles, wanted, unwanted }) => {
+    const harness = await openAndPress([5, 14], [...toggles, 'Roll']);
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Total 12');
-    expect(text).toContain('Roll 1: 12, kept');
-    expect(text).toContain('Roll 2: 21, discarded');
-  });
-
-  it('rolls once when fortune and misfortune cancel', async () => {
-    const harness = await openPlayground([5, 14]);
-    await press(harness, 'Fortune');
-    await press(harness, 'Misfortune');
-    await press(harness, 'Roll');
-
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Total 12');
-    expect(text).toContain('Fortune and misfortune cancel out: rolled once.');
-    expect(text).not.toContain('Roll 1');
+    expect(textProblems(harness, wanted, unwanted)).toStrictEqual([]);
   });
 
   it('shows the degree of success against a DC and every step to it', async () => {
-    const harness = await openPlayground([20]);
-    await press(harness, 'Against a DC');
+    const harness = await openAndPress([20], ['Against a DC']);
     expect(button(harness, 'Against a DC').getAttribute('aria-pressed')).toBe('true');
     await typeDc(harness, '30');
     await press(harness, 'Roll');
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Total 27');
-    expect(text).toContain('27 misses DC 30.');
-    expect(text).toContain('Natural 20: one degree better.');
-    expect(text).toContain('Success');
+    const wanted = ['Total 27', '27 misses DC 30.', 'Natural 20: one degree better.', 'Success'];
+
+    expect(textProblems(harness, wanted)).toStrictEqual([]);
   });
 
   it('compares the kept roll when fortune rolls twice', async () => {
-    const harness = await openPlayground([1, 14]);
-    await press(harness, 'Fortune');
-    await press(harness, 'Against a DC');
-    await press(harness, 'Roll');
+    const harness = await openAndPress([1, 14], ['Fortune', 'Against a DC', 'Roll']);
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('21 meets or exceeds DC 20.');
-    expect(text).not.toContain('Natural 1');
+    expect(textProblems(harness, ['21 meets or exceeds DC 20.'], ['Natural 1'])).toStrictEqual([]);
   });
 
   it('rolls on Enter in the DC box', async () => {
-    const harness = await openPlayground([12]);
-    await press(harness, 'Against a DC');
-    const root = present(harness.routeNativeElement);
-    const dcInput = present(root.querySelector<HTMLInputElement>('input[type="number"]'));
-    dcInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    await harness.fixture.whenStable();
+    const harness = await openAndPress([12], ['Against a DC']);
+    await pressEnterInDc(harness);
 
-    expect(root.textContent).toContain('19 misses DC 20.');
+    expect(pageText(harness)).toContain('19 misses DC 20.');
   });
 
   it.each(['-3', '100', ''])('does not roll with the DC box holding “%s”', async (entry) => {
-    const harness = await openPlayground([20]);
-    await press(harness, 'Against a DC');
+    const harness = await openAndPress([20], ['Against a DC']);
     await typeDc(harness, entry);
 
-    const root = present(harness.routeNativeElement);
-    expect(root.textContent).toContain('Enter a DC from 0 to 99.');
+    expect(pageText(harness)).toContain('Enter a DC from 0 to 99.');
     expect(rollButton(harness).disabled).toBe(true);
 
-    const dcInput = present(root.querySelector<HTMLInputElement>('input[type="number"]'));
-    dcInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    await harness.fixture.whenStable();
-    expect(root.textContent).toContain('No rolls yet.');
-  });
-
-  it('switches fortune back off and rolls once again', async () => {
-    const harness = await openPlayground([5, 14]);
-    await press(harness, 'Fortune');
-    await press(harness, 'Fortune');
-    expect(button(harness, 'Fortune').getAttribute('aria-pressed')).toBe('false');
-    await press(harness, 'Roll');
-
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Total 12');
-    expect(text).not.toContain('Roll 1');
+    await pressEnterInDc(harness);
+    expect(pageText(harness)).toContain('No rolls yet.');
   });
 });
+
+/** Presses Enter in the DC box, as a player does to roll. */
+async function pressEnterInDc(harness: RouterTestingHarness): Promise<void> {
+  const dcInput = present(harness.routeNativeElement?.querySelector<HTMLInputElement>('input[type="number"]'));
+  dcInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await harness.fixture.whenStable();
+}

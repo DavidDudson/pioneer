@@ -3,13 +3,14 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { CORE_RULES, STATISTIC_DEFINITIONS, StatisticSource } from '../statistic-sources';
 import {
-  chooseSchema,
-  openPlayground,
+  missingFromPage,
+  openTool,
   pageText,
   present,
   pressIn,
   secondTextArea,
   textAreas,
+  typeInto,
   typeJson,
 } from './playground-harness';
 
@@ -27,8 +28,7 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
   }, WARM_TIMEOUT);
 
   it('derives statistics from definitions and inputs, term by term', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
 
     const text = pageText(harness);
     expect(text).toContain('spell-dc:arcane');
@@ -38,12 +38,9 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
   });
 
   it('shows each modifier line: applied, suppressed by what, conditional on what, inactive', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
 
-    const text = pageText(harness);
-
-    const expected = [
+    const missing = missingFromPage(harness, [
       'Total 19',
       'Breastplate',
       '+4 item',
@@ -51,41 +48,35 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
       'Applies when you are in forest.',
       'Does not apply: its condition does not hold.',
       '-1 status',
-    ];
+    ]);
 
-    expect(expected.filter((shown) => !text.includes(shown))).toStrictEqual([]);
+    expect(missing).toStrictEqual([]);
   });
 
   it('flags a statistic a set override pinned, with the computed value and who set it', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
 
-    const text = pageText(harness);
-
-    const expected = [
+    const missing = missingFromPage(harness, [
       'Pinned',
       'Set by the GM pins it to 18; computed 15.',
       'Changes and overrides',
       'override 15 → 18',
       'Set by hand',
       'GM blessing',
-    ];
+    ]);
 
-    expect(expected.filter((shown) => !text.includes(shown))).toStrictEqual([]);
+    expect(missing).toStrictEqual([]);
   });
 
   it('loads the statistics of the core rules pack in place of the example', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
     await pressIn(harness, 'Statistics from', 'Core rules pack');
     await vi.waitFor(() => {
       expect(pageText(harness)).toContain('save:reflex');
     });
     await harness.fixture.whenStable();
 
-    const text = pageText(harness);
-
-    const expected = [
+    const missing = missingFromPage(harness, [
       'save:will',
       'perception',
       'skill:thievery',
@@ -98,16 +89,15 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
       'spell-attack:arcane',
       'spell-dc:arcane',
       '+ @stat.spell-attack',
-    ];
+    ]);
 
-    expect(expected.filter((shown) => !text.includes(shown))).toStrictEqual([]);
+    expect(missing).toStrictEqual([]);
     // The example's spell DC names its spell attack in full; the pack's reads its own entry's.
-    expect(text).not.toContain('+ @stat.spell-attack.arcane');
+    expect(pageText(harness)).not.toContain('+ @stat.spell-attack.arcane');
   });
 
   it('shows a statistic cycle with text from the engine bundle and a caret', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
     await typeJson(
       harness,
       '[{ "slug": "statistic:ac", "name": "AC", "selector": "ac", "domains": [], "base": "10 + @stat.ac", "kind": "dc" }]',
@@ -120,8 +110,7 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
   });
 
   it('shows an empty state, not an empty list, when there are no statistics', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
     await typeJson(harness, '[]');
 
     expect(pageText(harness)).toContain('The array has no statistics.');
@@ -130,21 +119,17 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
   });
 
   it('points at bad character inputs', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
 
     const inputs = secondTextArea(harness);
-    inputs.value = '{ "level": 3 }';
-    inputs.dispatchEvent(new Event('input'));
-    await harness.fixture.whenStable();
+    await typeInto(harness, inputs, '{ "level": 3 }');
 
     expect(pageText(harness)).toContain('Character inputs');
     expect(inputs.getAttribute('aria-invalid')).toBe('true');
   });
 
   it('names a weapon’s potency line where it beats a lower item bonus', async () => {
-    const harness = await openPlayground();
-    await chooseSchema(harness, 'Statistics');
+    const harness = await openTool('Statistics');
     await pressIn(harness, 'Statistics from', 'Core rules pack');
     await vi.waitFor(() => {
       expect(pageText(harness)).toContain('strike:longsword');
@@ -152,12 +137,13 @@ describe('RulesPlaygroundPage statistics', { timeout: TEST_TIMEOUT }, () => {
 
     const areas = textAreas(harness);
     const inputs = present(areas.find((area) => area.value.includes('"weapons"')));
-    inputs.value = inputs.value.replace('"potency": 1', '"potency": 2');
-    inputs.dispatchEvent(new Event('input'));
+    await typeInto(harness, inputs, inputs.value.replace('"potency": 1', '"potency": 2'));
     const rules = present(areas.find((area) => area.value.includes('Breastplate')));
-    rules.value = '[{ "key": "FlatModifier", "selectors": ["strike:longsword"], "type": "item", "value": 1 }]';
-    rules.dispatchEvent(new Event('input'));
-    await harness.fixture.whenStable();
+    await typeInto(
+      harness,
+      rules,
+      '[{ "key": "FlatModifier", "selectors": ["strike:longsword"], "type": "item", "value": 1 }]',
+    );
 
     expect(pageText(harness)).toContain('Item bonus of longsword counts instead.');
   });
