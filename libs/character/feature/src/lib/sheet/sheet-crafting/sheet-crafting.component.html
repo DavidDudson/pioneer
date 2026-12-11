@@ -64,10 +64,17 @@
         {{ 'character.sheet.crafting.cancel' | transloco }}
       </fr-async-button>
     </fr-stack>
-  } @else if (itemOptions().length === 0) {
+  } @else if (!hasFormulas()) {
     <fr-text>{{ 'character.sheet.crafting.empty' | transloco }}</fr-text>
   } @else {
     <fr-grid [columns]="2">
+      <pio-option-picker
+        [ariaLabel]="'character.sheet.crafting.startRank' | transloco"
+        [placeholder]="'character.sheet.crafting.startRank' | transloco"
+        [options]="rankOptions()"
+        [value]="startRank()"
+        (valueChange)="startRank.set($event)"
+      />
       <pio-option-picker
         [ariaLabel]="'character.sheet.crafting.item' | transloco"
         [placeholder]="'character.sheet.crafting.item' | transloco"
@@ -76,6 +83,9 @@
         (valueChange)="item.set($event)"
       />
     </fr-grid>
+    @for (line of withheldLines(); track line) {
+      <fr-text variant="caption" tone="muted">{{ line }}</fr-text>
+    }
     @if (materials(); as materials) {
       <fr-text>{{ 'character.sheet.crafting.materials' | transloco: { materials } }}</fr-text>
     }
@@ -84,7 +94,7 @@
         variant="primary"
         [action]="start"
         [describeError]="describeError"
-        [disabled]="item() === undefined"
+        [disabled]="!canStart()"
         [pendingLabel]="'character.sheet.crafting.starting' | transloco"
         [successLabel]="'character.sheet.crafting.started' | transloco"
       >

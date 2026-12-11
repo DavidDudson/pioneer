@@ -337,8 +337,10 @@ the degree of the Crafting check and refuses before the setup is worked. A succe
 and pays the rest of the price, less what each extra day takes off: a day of Earn Income for the item's level at that
 degree (`craftingOutcome`, never below nothing). A failure makes nothing and returns all the materials; a critical
 failure spoils a tenth of them. `CancelCrafting` gives the project up with the materials back. Every coin movement is
-a `crafting` ledger entry. The rank is the player's to report, as with Earn Income; the rank an item level needs is
-not enforced yet. Schema version 28.
+a `crafting` ledger entry. The rank is the player's to report, as with Earn Income. `StartCrafting` carries it and
+is refused when the item's level needs a higher one (#2883): the table is data (`crafting-rank.json`, like the Earn
+Income table, ADR-0064), master from level 9 and legendary from level 17. The Crafting section leaves such items out
+and says why. Schema version 28.
 
 A focus entry has the focus spells its `FocusSpells` elements name
 ([ADR-0050](../adr/0050-focus-spells-are-rule-elements.md)), cast heightened to half the level rounded up, focus

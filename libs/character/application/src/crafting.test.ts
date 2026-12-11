@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 
 import {
   CharacterCommand,
+  CharacterLevel,
   CharacterName,
   CharacterPatchField,
   CoinsSchema,
@@ -23,6 +24,8 @@ import { InMemoryCharacterRepository } from './in-memory-character-repository';
 const amiri = UserId.parse(newId());
 const SWORD = itemFixtureId(ItemFixture.Longsword);
 const SETUP = CraftDays.parse(CRAFTING_SETUP_DAYS);
+
+const START = { field: CharacterPatchField.StartCrafting, item: SWORD, rank: Proficiency.Trained } as const;
 
 const FINISH = {
   field: CharacterPatchField.FinishCrafting,
@@ -62,14 +65,12 @@ describe('CharacterService crafting', () => {
   }
 
   test('refuses a start with no formula for the item', async () => {
-    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
-      'character.validation.craftingNoFormula',
-    ]);
+    expect(await refusal(START)).toEqual(['character.validation.craftingNoFormula']);
   });
 
   test('starts, works and finishes a project, paying through the ledger', async () => {
     await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
-    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit(START);
 
     expect(character.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ gp: 9, sp: 5 }));
     expect(character.document.inventory.ledger.at(-1)?.reason).toBe(LedgerReason.Crafting);
@@ -86,31 +87,42 @@ describe('CharacterService crafting', () => {
     expect(repository.audits.at(-1)?.command).toBe(CharacterCommand.FinishCrafting);
   });
 
+  test('refuses an item whose level needs a higher rank than the one reported', async () => {
+    const masterwork = itemFixtureId(ItemFixture.MasterworkSword);
+
+    await edit({ field: CharacterPatchField.Level, value: CharacterLevel.parse(9) });
+    await edit({ field: CharacterPatchField.AddFormula, item: masterwork });
+
+    expect(
+      await refusal({ field: CharacterPatchField.StartCrafting, item: masterwork, rank: Proficiency.Expert }),
+    ).toEqual(['character.validation.craftingRankTooLow']);
+
+    await edit({ field: CharacterPatchField.StartCrafting, item: masterwork, rank: Proficiency.Master });
+
+    expect(character.document.build.crafting?.item).toBe(masterwork);
+  });
+
   test('refuses a second project and work with none', async () => {
     expect(await refusal({ field: CharacterPatchField.WorkCrafting, days: SETUP })).toEqual([
       'character.validation.craftingNone',
     ]);
 
     await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
-    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit(START);
 
-    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
-      'character.validation.craftingBusy',
-    ]);
+    expect(await refusal(START)).toEqual(['character.validation.craftingBusy']);
   });
 
   test('refuses materials the coins do not cover', async () => {
     await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
     await edit({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({}) });
 
-    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
-      'character.validation.cannotAffordCrafting',
-    ]);
+    expect(await refusal(START)).toEqual(['character.validation.cannotAffordCrafting']);
   });
 
   test('refuses a finish the coins do not cover, and keeps the project', async () => {
     await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
-    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit(START);
     await edit({ field: CharacterPatchField.WorkCrafting, days: SETUP });
     await edit({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({}) });
 
@@ -120,7 +132,7 @@ describe('CharacterService crafting', () => {
 
   test('gives the project up with the materials back', async () => {
     await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
-    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit(START);
     await edit({ field: CharacterPatchField.CancelCrafting });
 
     expect(character.document.build.crafting).toBeUndefined();
