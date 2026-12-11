@@ -100,9 +100,9 @@ async function craftingInputs(content: ContentSource, character: Character, patc
   }
 
   const registry = await content.registry();
-  affordable(character, craftingStartCost(registry, patch.item), UNAFFORDABLE_CRAFTING);
+  affordable(character, craftingStartCost(registry, patch.item, patch.quantity), UNAFFORDABLE_CRAFTING);
 
-  return { craft: craftedItem(registry, patch.item) };
+  return { craft: craftedItem(registry, patch.item, patch.quantity) };
 }
 
 /** A formula or crafting edit's inputs: a bought formula's price, a started project's item, a made item's id. */

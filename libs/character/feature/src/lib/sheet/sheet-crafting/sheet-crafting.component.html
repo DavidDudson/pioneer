@@ -40,8 +40,16 @@
         [placeholder]="'character.sheet.crafting.item' | transloco"
         [options]="itemOptions()"
         [value]="item()"
-        (valueChange)="item.set($event)"
+        (valueChange)="pick($event)"
       />
+      @if (batched()) {
+        <fr-field>
+          <fr-label>{{ 'character.sheet.crafting.quantity' | transloco }}</fr-label>
+          <fr-number-input [formField]="madeForm.quantity" />
+          <fr-field-hint>{{ 'character.sheet.crafting.batch' | transloco: { batch: batch() } }}</fr-field-hint>
+          <fr-field-error />
+        </fr-field>
+      }
     </fr-grid>
     @if (!craftRank()) {
       <fr-text>{{ 'character.sheet.crafting.untrained' | transloco }}</fr-text>

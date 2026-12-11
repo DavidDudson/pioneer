@@ -542,7 +542,7 @@
       "start": "Projekt starten",
       "starting": "Wird gestartet",
       "started": "Gestartet",
-      "project": "Herstellen von {item}: {done} Tage gearbeitet, {setup} Tage Vorbereitung. Gezahltes Rohmaterial: {materials}.",
+      "project": "Herstellung von {quantity} × {item}: {done} Tage gearbeitet, {setup} Tage Vorbereitung. Gezahlte Rohmaterialien: {materials}.",
       "days": "Gearbeitete Tage",
       "work": "Tage arbeiten",
       "working": "Wird gearbeitet",
@@ -561,7 +561,9 @@
       "finishing": "Wird abgeschlossen",
       "finished": "Abgeschlossen",
       "cancel": "Aufgeben",
-      "cancelConfirm": "Aufgeben und das Material zurücknehmen?"
+      "cancelConfirm": "Aufgeben und das Material zurücknehmen?",
+      "quantity": "Menge",
+      "batch": "Wird in Chargen zu {batch} hergestellt."
     },
     "formulaBook": {
       "heading": "Formelbuch",
@@ -1218,7 +1220,9 @@
     "formulaFeatFull": "Alle Formeln dieses Talents sind gewählt. Archivieren Sie eine, um Platz zu schaffen.",
     "formulaStartUntrained": "Das Handbuch des Handwerkers setzt voraus, dass die Figur im Handwerk geübt ist.",
     "formulaStartNotListed": "Das Handbuch des Handwerkers enthält nur gewöhnliche Gegenstände der Stufe 0.",
-    "craftingFormulaLapsed": "Das Talent, das diese Formel gab, gehört nicht mehr zum Aufbau. Wählen Sie es erneut, um den Gegenstand herzustellen."
+    "craftingFormulaLapsed": "Das Talent, das diese Formel gab, gehört nicht mehr zum Aufbau. Wählen Sie es erneut, um den Gegenstand herzustellen.",
+    "craftingNotBatch": "Von diesem Gegenstand lässt sich nur einer auf einmal herstellen.",
+    "craftingBatchSize": "Dieser Gegenstand wird nur in ganzen Chargen hergestellt."
   },
   "turn": {
     "started": "Ihr Zug beginnt.",

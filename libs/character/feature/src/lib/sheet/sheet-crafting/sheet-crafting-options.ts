@@ -115,11 +115,18 @@ export function craftingOffer(
   };
 }
 
-/** The raw materials a project on `item` starts with; undefined for an item no loaded pack has. */
-export function materialsFor(registry: ContentRegistry, item: string): CopperValue | undefined {
+/** How many of `item` a batch holds: more than one for an item sold in batches (10 arrows), else one; undefined for an item no loaded pack has. */
+export function batchOf(registry: ContentRegistry, item: string): ItemQuantity | undefined {
   const entry = [...itemContent(registry).values()].find(({ id }) => id === item);
 
-  return entry === undefined ? undefined : craftingMaterials(purchaseCost(entry.data.price, ONE_ITEM));
+  return entry === undefined ? undefined : ItemQuantity.parse(entry.data.price?.per ?? ONE_ITEM);
+}
+
+/** The raw materials a project on `quantity` of `item` starts with; undefined for an item no loaded pack has. */
+export function materialsFor(registry: ContentRegistry, item: string, quantity: ItemQuantity): CopperValue | undefined {
+  const entry = [...itemContent(registry).values()].find(({ id }) => id === item);
+
+  return entry === undefined ? undefined : craftingMaterials(purchaseCost(entry.data.price, quantity));
 }
 
 /** The name of `item`, its id when no loaded pack has it. */

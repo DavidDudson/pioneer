@@ -542,7 +542,7 @@
       "start": "Start project",
       "starting": "Starting",
       "started": "Started",
-      "project": "Crafting {item}: {done} days worked, {setup} days of setup. Raw materials paid: {materials}.",
+      "project": "Crafting {quantity} × {item}: {done} days worked, {setup} days of setup. Raw materials paid: {materials}.",
       "days": "Days worked",
       "work": "Work days",
       "working": "Working",
@@ -561,7 +561,9 @@
       "finishing": "Finishing",
       "finished": "Finished",
       "cancel": "Give up",
-      "cancelConfirm": "Give up and take the materials back?"
+      "cancelConfirm": "Give up and take the materials back?",
+      "quantity": "Quantity",
+      "batch": "Made in batches of {batch}."
     },
     "formulaBook": {
       "heading": "Formula book",
@@ -1218,7 +1220,9 @@
     "formulaFeatFull": "That feat's formulas are all chosen. Archive one to make room.",
     "formulaStartUntrained": "The basic crafter's book needs the character trained in Crafting.",
     "formulaStartNotListed": "The basic crafter's book holds only common items of level 0.",
-    "craftingFormulaLapsed": "The feat that gave this formula is no longer in the build. Take it again to craft the item."
+    "craftingFormulaLapsed": "The feat that gave this formula is no longer in the build. Take it again to craft the item.",
+    "craftingNotBatch": "Only one of this item can be made at a time.",
+    "craftingBatchSize": "This item is made in whole batches only."
   },
   "turn": {
     "started": "Your turn begins.",

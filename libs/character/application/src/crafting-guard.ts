@@ -1,4 +1,6 @@
 import {
+  BatchRefusal,
+  batchRefusal,
   CharacterPatchField,
   CORE_CRAFTING_RANKS,
   CORE_FORMULA_GRANTS,
@@ -34,34 +36,50 @@ const REFUSALS: Readonly<Record<CraftingRefusal, MessageDescriptor>> = {
   [CraftingRefusal.NotSetUp]: message('character.validation.craftingNotSetUp'),
 };
 
-/** One item is made at a time. */
+/** An item sold singly is sold "per one". */
 const ONE_ITEM = ItemQuantity.parse(1);
+
+const BATCH_REFUSALS: Readonly<Record<BatchRefusal, MessageDescriptor>> = {
+  [BatchRefusal.NotBatch]: message('character.validation.craftingNotBatch'),
+  [BatchRefusal.Size]: message('character.validation.craftingBatchSize'),
+};
 
 /** An edit refused for `reason`, blamed on `field` of the patch. */
 function refused(field: string, reason: MessageDescriptor): ValidationError {
   return new ValidationError([{ path: ['patch', field], message: reason }]);
 }
 
-/** The level and price of `item`, refused when no loaded pack has it, it has no price or its level is past a task's. */
-export function craftedItem(registry: ContentRegistry, item: ContentId): CraftedItem {
+/**
+ * The level and the price of `quantity` of `item`, a batch when none is asked for, refused when no loaded pack has it, it
+ * has no price, its level is past a task's or the quantity is not a whole number of its batches.
+ */
+export function craftedItem(registry: ContentRegistry, item: ContentId, quantity?: ItemQuantity): CraftedItem {
   const entry = itemContent(registry).get(item);
 
   if (entry === undefined) {
     throw refused('item', message('character.validation.formulaUnknownItem'));
   }
 
-  const price = purchaseCost(entry.data.price, ONE_ITEM);
+  const batch = ItemQuantity.parse(entry.data.price?.per ?? ONE_ITEM);
+  const made = quantity ?? batch;
+  const price = purchaseCost(entry.data.price, made);
 
   if (price === 0 || entry.level > TASK_LEVEL_MAX) {
     throw refused('item', message('character.validation.craftingNotCraftable'));
   }
 
-  return { level: TaskLevel.parse(entry.level), price };
+  const wrong = batchRefusal(batch, made);
+
+  if (wrong !== undefined) {
+    throw refused('quantity', BATCH_REFUSALS[wrong]);
+  }
+
+  return { level: TaskLevel.parse(entry.level), quantity: made, price };
 }
 
-/** What starting a project on `item` costs in raw materials: half its price. */
-export function craftingStartCost(registry: ContentRegistry, item: ContentId): CopperValue {
-  return craftingMaterials(craftedItem(registry, item).price);
+/** What starting a project on `quantity` of `item` costs in raw materials: half their price. */
+export function craftingStartCost(registry: ContentRegistry, item: ContentId, quantity?: ItemQuantity): CopperValue {
+  return craftingMaterials(craftedItem(registry, item, quantity).price);
 }
 
 /** Refuses starting on an item whose only formula a feat taught and the character no longer has. */
@@ -127,7 +145,7 @@ export function assertCraftingAllowed(
   }
 
   if (patch.field === CharacterPatchField.StartCrafting) {
-    const { level } = craftedItem(registry, patch.item);
+    const { level } = craftedItem(registry, patch.item, patch.quantity);
 
     assertFormulaHeld(character, registry, patch.item);
 
