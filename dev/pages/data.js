@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796993171905,
+  "lastUpdate": 1796993675444,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10438,6 +10438,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2e4b87ed62a8c4f0a0a19db679fec73ddeb5be31",
+          "message": "feat(interop): record why each ignored Pathbuilder field is dropped (#2902)\n\nThe reader ignored eleven build fields of both fixtures with no record of\nwhy. IGNORED_BUILD_FIELDS now lists each with its reason (no character\nfield for age, gender, alignment and xp; size comes from the ancestry;\nresistances and proficiencies come from rules; formula and pets wait for\ntheir stories).\n\nA test fails on a fixture field that is neither read nor listed, so the\nnext field Pathbuilder adds is decided, not dropped by accident. The\ncharacter model doc names the list.\n\nCloses #2573\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:43:23+10:00",
+          "tree_id": "07e893f03769c0f7ac60e1e78095e06db5784770",
+          "url": "https://github.com/DavidDudson/pioneer/commit/2e4b87ed62a8c4f0a0a19db679fec73ddeb5be31"
+        },
+        "date": 1796993670143,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1317,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7185,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 223,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
