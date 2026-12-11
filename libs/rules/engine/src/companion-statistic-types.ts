@@ -72,6 +72,10 @@ export interface CompanionStatistics {
   readonly movement: CompanionMovements;
   readonly senses: ReadonlyArray<ContentText>;
   readonly special: ReadonlyArray<ContentText>;
+  /** The species' Support Benefit wording; absent when the content has none. */
+  readonly support?: ContentText | undefined;
+  /** The species' advanced maneuver name; absent when the content has none. */
+  readonly maneuver?: ContentText | undefined;
   readonly attributes: Readonly<Record<Attribute, CompanionStatistic>>;
   readonly hitPoints: { readonly total: HitPoints; readonly lines: ReadonlyArray<CompanionLine> };
   readonly armorClass: CompanionStatistic;
