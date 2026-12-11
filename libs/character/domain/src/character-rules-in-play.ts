@@ -13,6 +13,7 @@ import type { EquippedRules } from './equipped';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
 import type { SlotContent } from './slot-offer';
+import { supportRulesInPlay } from './support-rules';
 import { rolledWithSpecial } from './with-special-statistics';
 
 /** What the rules in play are read against: the content, the character's inputs and the variants in force. */
@@ -61,7 +62,12 @@ function rulesBeforeHealth(
   const slots = { ...read, situation: as?.options };
   const items = itemContent(registry);
   const equipped = equippedRules(document, items, slots);
-  const added = [...customEffectRules(document), ...overrideRules(document)];
+
+  const added = [
+    ...supportRulesInPlay(registry, slots.supportingSpecies ?? []),
+    ...customEffectRules(document),
+    ...overrideRules(document),
+  ];
 
   return {
     ...equipped,

@@ -15,8 +15,10 @@ import {
   PATCH_COMMANDS,
   RepertoireSwap,
   repertoireSwap,
+  supportingSpecies,
   unfitPicks,
   withCompanions,
+  withSupporting,
 } from '@pioneer/character/domain';
 import type {
   CharacterFacetQuery,
@@ -316,7 +318,10 @@ export class CharacterService {
     const slots = this.#slotContents.of(registry, await variantRulesOfCharacter(this.#content, character, registry));
     const companions = await this.#companions.listForCharacter(character.id);
 
-    return withCompanions(slots, liveCompanionKinds(companions));
+    return withSupporting(
+      withCompanions(slots, liveCompanionKinds(companions)),
+      supportingSpecies(companions, character.document.play.companions),
+    );
   }
 
   /** The picks a slot edit left in slots within the edited one that no longer offer them; none for any other edit. */
