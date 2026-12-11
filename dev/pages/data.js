@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796992238374,
+  "lastUpdate": 1796992240699,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10252,6 +10252,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7104,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4d84bb3934e74834eaed4b15375055d2c96540a4",
+          "message": "test(interop): table-drive the translate specs in foundry (#2855)\n\ntranslate-strikes and ten other translate-* specs use builders and test.each tables in place of copied arrange lines. 783 tests pass; repeated setup lines fall, for example strikes 33 to 0, roll-elements 21 to 0.\n\nMutation check: keeping replaceAll false on a strike fails translate-strikes.\n\nRefs #2841\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:25:52+10:00",
+          "tree_id": "eb6ee1fa9ef0fc0c04539b210ac4c72cf9037303",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4d84bb3934e74834eaed4b15375055d2c96540a4"
+        },
+        "date": 1796992235782,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4858,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7103,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
