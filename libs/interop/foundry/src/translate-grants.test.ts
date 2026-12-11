@@ -26,18 +26,25 @@ function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' }, references });
 }
 
+/** The rules of a translation that left nothing behind, widened so toEqual takes partial expected literals. */
+function rulesOf(raw: Fields): ReadonlyArray<unknown> {
+  const { rules, untranslated } = translated(raw);
+
+  expect(untranslated).toEqual([]);
+
+  // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+  return rules;
+}
+
 describe('GrantItem from Foundry', () => {
   test('preselected choices become choices by flag', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       key: 'GrantItem',
       preselectChoices: { assurance: 'athletics', specialtyCrafting: 'stonemasonry' },
       uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: 'GrantItem',
         item: ASSURANCE,
@@ -47,20 +54,17 @@ describe('GrantItem from Foundry', () => {
   });
 
   test('the flag a grant is named by becomes a slug', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       flag: 'dragonBreath',
       key: 'GrantItem',
       uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([{ key: 'GrantItem', item: ASSURANCE, flag: 'dragon-breath' }]);
+    expect(rules).toEqual([{ key: 'GrantItem', item: ASSURANCE, flag: 'dragon-breath' }]);
   });
 
   test('where the sheet files the grant, and re-evaluating it on update, are dropped', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       allowDuplicate: false,
       key: 'GrantItem',
       nestUnderGranter: false,
@@ -69,10 +73,7 @@ describe('GrantItem from Foundry', () => {
       uuid: 'Compendium.pf2e.feats-srd.Item.Assurance',
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: 'GrantItem',
         item: ASSURANCE,
@@ -85,7 +86,7 @@ describe('GrantItem from Foundry', () => {
 
 describe('Aura from Foundry', () => {
   test('a radius, traits and an effect on enemies carry over, the effect as an entry', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       effects: [
         {
           affects: 'enemies',
@@ -99,10 +100,7 @@ describe('Aura from Foundry', () => {
       traits: ['emotion', 'fear', 'mental'],
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: 'Aura',
         radius: 30,
@@ -114,7 +112,7 @@ describe('Aura from Foundry', () => {
   });
 
   test('an effect that leaves the bearer out and a predicate carry over', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       effects: [
         {
           affects: 'allies',
@@ -128,12 +126,11 @@ describe('Aura from Foundry', () => {
       slug: 'forge-warden',
     });
 
-    expect(untranslated).toEqual([]);
     expect(rules).toHaveLength(1);
   });
 
   test('an aura level and an effect predicate carry over', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       effects: [
         {
           affects: 'allies',
@@ -146,10 +143,7 @@ describe('Aura from Foundry', () => {
       radius: 10,
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toMatchObject take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toMatchObject([
+    expect(rules).toMatchObject([
       { key: 'Aura', level: 4, radius: 10, effects: [{ affects: 'allies', predicate: ['self:shield:raised'] }] },
     ]);
   });
@@ -159,12 +153,8 @@ describe('Aura from Foundry', () => {
   });
 
   test('a radius read from the item’s badge is a formula of its value', () => {
-    const { rules, untranslated } = translated({ key: 'Aura', radius: '5 * @item.badge.value' });
-
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([{ key: 'Aura', radius: '5 * @item.value' }]);
+    const rules = rulesOf({ key: 'Aura', radius: '5 * @item.badge.value' });
+    expect(rules).toEqual([{ key: 'Aura', radius: '5 * @item.value' }]);
   });
 
   test('an effect that does not resolve is kept for the backlog', () => {
@@ -196,7 +186,6 @@ describe('GrantItem preselected from a pick', () => {
     const { rules, untranslated } = translatedAll([skills, grant]);
 
     expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
     expect(rules.map((rule) => rule.key)).toEqual(['ChoiceSet', 'GrantItem']);
     expect(rules[1]).toMatchObject({ item: ASSURANCE, choices: { assurance: { choice: 'skill' } } });
   });

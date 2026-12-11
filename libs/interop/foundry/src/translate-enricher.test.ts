@@ -60,20 +60,24 @@ function words(text: string): Fields {
   return { type: 'text', text, marks: [] };
 }
 
+const SPACE = words(' ');
+const OFF_GUARD_REF = { type: 'ref', id: offGuard };
+const TRIP_REF = { type: 'ref', id: trip };
+
 describe('@UUID', () => {
   test('a link to an imported entry is a Ref, by document id or name', () => {
     expect(runOf(`@UUID[${OFF_GUARD_UUID}] or @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard]`)).toEqual([
-      { type: 'ref', id: offGuard },
+      OFF_GUARD_REF,
       words(' or '),
-      { type: 'ref', id: offGuard },
+      OFF_GUARD_REF,
     ]);
   });
 
   test('keeps a label unless it only repeats the name', () => {
     expect(runOf(`@UUID[${OFF_GUARD_UUID}]{Off-Guard} @UUID[${OFF_GUARD_UUID}]{off-guard to you}`)).toEqual([
-      { type: 'ref', id: offGuard },
-      words(' '),
-      { type: 'ref', id: offGuard, label: 'off-guard to you' },
+      OFF_GUARD_REF,
+      SPACE,
+      { ...OFF_GUARD_REF, label: 'off-guard to you' },
     ]);
   });
 
@@ -100,15 +104,7 @@ describe('[[/act]]', () => {
       '[[/act trip]] [[/act trip dc=20]]{Trips} [[/act trip skill=athletics statistic=athletics]] [[/act trip mode=x]]',
     );
 
-    expect(run).toEqual([
-      { type: 'ref', id: trip },
-      words(' '),
-      { type: 'ref', id: trip, label: 'Trips' },
-      words(' '),
-      { type: 'ref', id: trip },
-      words(' '),
-      { type: 'ref', id: trip },
-    ]);
+    expect(run).toEqual([TRIP_REF, SPACE, { ...TRIP_REF, label: 'Trips' }, SPACE, TRIP_REF, SPACE, TRIP_REF]);
 
     expect(dropped).toEqual(['[[/act]][dc] no-node', '[[/act]][skill] no-node', '[[/act]][statistic] no-node']);
     expect(reported).toEqual(['[[/act]][mode]']);
@@ -117,7 +113,7 @@ describe('[[/act]]', () => {
   test('an action outside the import is its label or name as text, reported', () => {
     const { run, reported } = enriched('[[/act grapple]] [[/act escape]]{Escapes} [[/act unknown-thing]]');
 
-    expect(run).toEqual([words('Grapple'), words(' '), words('Escapes'), words(' '), words('unknown-thing')]);
+    expect(run).toEqual([words('Grapple'), SPACE, words('Escapes'), SPACE, words('unknown-thing')]);
     expect(reported).toEqual(['[[/act]]', '[[/act]]', '[[/act]]']);
   });
 });
@@ -128,13 +124,13 @@ describe('@Check', () => {
       runOf('@Check[reflex|basic] @Check[athletics|dc:20] @Check[warfare-lore] @Check[perception] @Check[flat|dc:5]'),
     ).toEqual([
       { type: 'check', statistic: 'save:reflex', basic: true },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'skill:athletics', dc: 20 },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'skill:lore:warfare' },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'perception' },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'flat', dc: 5 },
     ]);
   });
@@ -162,7 +158,7 @@ describe('@Check', () => {
 
     expect(run).toEqual([
       { type: 'check', statistic: 'skill:athletics' },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'save:will' },
     ]);
     expect(dropped).toEqual(['@Check[against] no-node', '@Check[against] no-node']);
@@ -172,7 +168,7 @@ describe('@Check', () => {
   test('an adjustment is added to a fixed DC', () => {
     expect(runOf('@Check[athletics|dc:20|adjustment:2] @Check[flat|dc:11|adjustment:-1]')).toEqual([
       { type: 'check', statistic: 'skill:athletics', dc: 22 },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'flat', dc: 10 },
     ]);
   });
@@ -193,7 +189,7 @@ describe('@Check', () => {
 
     expect(run).toEqual([
       { type: 'check', statistic: 'skill:athletics' },
-      words(' '),
+      SPACE,
       { type: 'check', statistic: 'save:will' },
     ]);
     expect(reported.toSorted()).toEqual(['@Check[against:occult]', '@Check[basic]']);
@@ -207,7 +203,7 @@ describe('@Check', () => {
   test('a statistic with no selector is its label, else its words, as text', () => {
     const { run, reported } = enriched('@Check[deviant|dc:20] @Check[class]{DC 30 class check}');
 
-    expect(run).toEqual([words('Deviant'), words(' '), words('DC 30 class check')]);
+    expect(run).toEqual([words('Deviant'), SPACE, words('DC 30 class check')]);
     expect(reported).toEqual(['@Check[type:deviant]', '@Check[type:class]']);
   });
 });
@@ -222,7 +218,7 @@ describe('@Damage', () => {
           { formula: '1d6', damageType: 'fire', category: 'persistent' },
         ],
       },
-      words(' '),
+      SPACE,
       { type: 'damage', instances: [{ formula: '1', damageType: 'acid', category: 'splash' }], label: '1 acid splash' },
     ]);
   });
@@ -230,7 +226,7 @@ describe('@Damage', () => {
   test('healing, untyped damage, and references in Pioneer spelling', () => {
     expect(runOf('@Damage[(2*@actor.level)[healing]] @Damage[(@item.level)d4[untyped]]')).toEqual([
       { type: 'damage', instances: [{ formula: '2*@level' }], healing: true },
-      words(' '),
+      SPACE,
       { type: 'damage', instances: [{ formula: '(@item.level)d4' }] },
     ]);
   });
@@ -240,7 +236,7 @@ describe('@Damage', () => {
       '@Damage[(1d4+@item.system.damage.dice)[persistent,poison]]{1d4 + dice} @Damage[1d6[@item.system.damage.damageType]]',
     );
 
-    expect(run).toEqual([words('1d4 + dice'), words(' '), words('1d6[@item.system.damage.damageType]')]);
+    expect(run).toEqual([words('1d4 + dice'), SPACE, words('1d6[@item.system.damage.damageType]')]);
     expect(dropped).toEqual(['@Damage[formula] reads-actor']);
     expect(reported).toEqual(['@Damage[type:@item.system.damage.damageType]']);
   });
@@ -259,7 +255,7 @@ describe('@Damage', () => {
 
     expect(run).toEqual([
       words('1d6[healing],1d6[void]'),
-      words(' '),
+      SPACE,
       { type: 'damage', instances: [{ formula: '6d6', damageType: 'fire' }] },
     ]);
     expect(reported).toEqual(['@Damage[formula]']);
@@ -271,7 +267,7 @@ describe('@Template', () => {
   test('a shape and size, by position or name; a line keeps its width; the label goes', () => {
     expect(runOf('@Template[cone|distance:15] @Template[type:line|distance:120|width:10]{120-foot lines}')).toEqual([
       { type: 'template', shape: 'cone', size: 15 },
-      words(' '),
+      SPACE,
       { type: 'template', shape: 'line', size: 120, width: 10 },
     ]);
     expect(runOf('@Template[square|distance:10]')).toEqual([{ type: 'template', shape: 'square', size: 10 }]);
@@ -280,7 +276,7 @@ describe('@Template', () => {
   test('a shape Pioneer lacks stays text; a width off a line is reported and dropped', () => {
     const { run, reported } = enriched('@Template[hex|distance:10] @Template[burst|distance:20|width:5]');
 
-    expect(run).toEqual([words('10-foot hex'), words(' '), { type: 'template', shape: 'burst', size: 20 }]);
+    expect(run).toEqual([words('10-foot hex'), SPACE, { type: 'template', shape: 'burst', size: 20 }]);
     expect(reported).toEqual(['@Template[type:hex]', '@Template[width]']);
   });
 });
@@ -289,9 +285,9 @@ describe('inline rolls', () => {
   test('a typed roll is damage; a whole number of a time unit is a duration', () => {
     expect(runOf('[[/r 2d6[fire]]] [[/gmr 1 #minute]] [[/r 3 #Rounds]]{3 rounds}')).toEqual([
       { type: 'damage', instances: [{ formula: '2d6', damageType: 'fire' }] },
-      words(' '),
+      SPACE,
       { type: 'duration', count: 1, unit: 'minute' },
-      words(' '),
+      SPACE,
       { type: 'duration', count: 3, unit: 'round' },
     ]);
   });
@@ -299,14 +295,14 @@ describe('inline rolls', () => {
   test('any other roll reads as its label, else its formula, unreported', () => {
     const { run, reported } = enriched('[[/r 1d4 #rounds]]{1d4 rounds} [[/r 1d20+13 #Counteract]]{+13} [[/br 1d4]]');
 
-    expect(run).toEqual([words('1d4 rounds'), words(' '), words('+13'), words(' '), words('1d4')]);
+    expect(run).toEqual([words('1d4 rounds'), SPACE, words('+13'), SPACE, words('1d4')]);
     expect(reported).toEqual([]);
   });
 
   test('a roll reading the actor or item is reported, whatever its label', () => {
     const { run, reported } = enriched('[[/r 1d20+@actor.level]] [[/r 1+@actor.abilities.str.mod]]{feet}');
 
-    expect(run).toEqual([words('1d20+@actor.level'), words(' '), words('feet')]);
+    expect(run).toEqual([words('1d20+@actor.level'), SPACE, words('feet')]);
     expect(reported).toEqual(['[[/r]][formula]', '[[/r]][formula]']);
   });
 });
@@ -317,7 +313,7 @@ describe('other enrichers', () => {
       'A @Embed[Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS inline] B @Localize[PF2E.x]{y} [[/unknown z]]',
     );
 
-    expect(run).toEqual([words('A '), words(' B '), words('y'), words(' '), words('z')]);
+    expect(run).toEqual([words('A '), words(' B '), words('y'), SPACE, words('z')]);
     expect(reported).toEqual(['@UUID[classfeatures]', '@Localize', '[[/unknown]]']);
   });
 
@@ -326,7 +322,7 @@ describe('other enrichers', () => {
       `@Embed[${OFF_GUARD_UUID} inline hr=false] @Embed[inline uuid=${OFF_GUARD_UUID}]`,
     );
 
-    expect(run).toEqual([{ type: 'ref', id: offGuard }, words(' '), { type: 'ref', id: offGuard }]);
+    expect(run).toEqual([OFF_GUARD_REF, SPACE, OFF_GUARD_REF]);
     expect(reported).toEqual([]);
   });
 });

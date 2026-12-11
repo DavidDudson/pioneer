@@ -21,6 +21,16 @@ function translated(raw: Fields, item = 'Align the Stars'): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: { PF2E: { Yes: 'Yes', No: 'No' } }, values: { item } });
 }
 
+/** The rules of a translation that left nothing behind, widened so toEqual takes partial expected literals. */
+function rulesOf(raw: Fields): ReadonlyArray<unknown> {
+  const { rules, untranslated } = translated(raw);
+
+  expect(untranslated).toEqual([]);
+
+  // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+  return rules;
+}
+
 function raise(path: string): Fields {
   return { key: 'ActiveEffectLike', mode: 'upgrade', path, value: 1 };
 }
@@ -43,8 +53,7 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
     const { choices } = ChoiceRule.parse(rules[0]);
     expect(choices).toHaveLength(16);
     expect(choices[0]).toMatchObject({ value: 'acrobatics', predicate: ['skill:acrobatics:rank:0'] });
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
+    // SAFETY: widening only: the second rule is compared as plain data.
     expect(rules[1] as unknown).toEqual({
       key: 'Proficiency',
       selector: { choice: 'first-trained-skill', prefix: 'skill' },
@@ -75,8 +84,7 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
       { label: 'Arcana', value: 'arcana' },
       { label: 'Nature', value: 'nature' },
     ]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
+    // SAFETY: widening only: the second rule is compared as plain data.
     expect(rules[1] as unknown).toEqual({
       key: 'Proficiency',
       selector: { choice: 'elemental-lore', prefix: 'skill' },
@@ -85,7 +93,7 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
   });
 
   test('priority only orders the rule in Foundry, so it is dropped', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       choices: YES_NO,
       flag: 'pick',
       key: RuleElementKey.ChoiceSet,
@@ -93,21 +101,19 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
       rollOption: 'pick',
     });
 
-    expect(untranslated).toEqual([]);
     expect(rules[0]).not.toHaveProperty('priority');
   });
 });
 
 describe('ChoiceSet from Foundry: a config Pioneer has a meaning for', () => {
   test('the ranks config offers ranks one to ten', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       choices: { config: 'ranks' },
       flag: 'rank',
       rollOption: 'rank-pick',
       key: RuleElementKey.ChoiceSet,
     });
 
-    expect(untranslated).toEqual([]);
     // SAFETY: the input is the rule under test, so rules[0] is its translation.
     // The cast names only the fields the test reads from that element.
     const { choices } = rules[0] as { choices: Array<{ value: string; label: string }> };
@@ -117,14 +123,13 @@ describe('ChoiceSet from Foundry: a config Pioneer has a meaning for', () => {
   });
 
   test('the baseWeaponTypes config is a query of weapons', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       choices: { config: 'baseWeaponTypes' },
       flag: 'weaponOne',
       rollOption: 'weapon-one',
       key: RuleElementKey.ChoiceSet,
     });
 
-    expect(untranslated).toEqual([]);
     // SAFETY: the input is the rule under test, so rules[0] is its translation.
     // The cast names only the fields the test reads from that element.
     expect((rules[0] as { choices: unknown }).choices).toEqual({ kind: ContentKind.Weapon, filter: [] });

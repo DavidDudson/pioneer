@@ -12,9 +12,19 @@ function translated(raw: Fields): RuleTranslation {
   return translateRules(ENTRY, [raw], { lang: {}, values: { item: '' } });
 }
 
+/** The rules of a translation that left nothing behind, widened so toEqual takes partial expected literals. */
+function rulesOf(raw: Fields): ReadonlyArray<unknown> {
+  const { rules, untranslated } = translated(raw);
+
+  expect(untranslated).toEqual([]);
+
+  // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
+  return rules;
+}
+
 describe('AdjustModifier from Foundry', () => {
   test('a relabel, which only renames the modifier line, is dropped', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       key: RuleElementKey.AdjustModifier,
       mode: 'add',
       relabel: 'Double Shot',
@@ -23,7 +33,6 @@ describe('AdjustModifier from Foundry', () => {
       value: 4,
     });
 
-    expect(untranslated).toEqual([]);
     expect(rules[0]).toMatchObject({ selectors: ['ranged-attack-roll'], slug: 'double-shot' });
     expect(rules[0]).not.toHaveProperty('relabel');
   });
@@ -42,17 +51,14 @@ describe('AdjustModifier that cannot apply yet from Foundry', () => {
 
 describe('FlatModifier from Foundry', () => {
   test('a selector becomes selectors, a skill or save by its statistic and a domain as it is', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       key: RuleElementKey.FlatModifier,
       selector: ['diplomacy', 'reflex', 'saving-throw', 'ac'],
       type: 'circumstance',
       value: 2,
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: RuleElementKey.FlatModifier,
         selectors: ['skill:diplomacy', 'save:reflex', 'saving-throw', 'ac'],
@@ -63,17 +69,15 @@ describe('FlatModifier from Foundry', () => {
   });
 
   test('a bare selector is one selector, and an omitted type is untyped', () => {
-    const { rules } = translated({ key: RuleElementKey.FlatModifier, selector: 'strike-damage', value: 1 });
+    const rules = rulesOf({ key: RuleElementKey.FlatModifier, selector: 'strike-damage', value: 1 });
 
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       { key: RuleElementKey.FlatModifier, selectors: ['strike-damage'], type: 'untyped', value: 1 },
     ]);
   });
 
   test('hideIfDisabled is dropped and the label becomes the display label', () => {
-    const { rules } = translated({
+    const rules = rulesOf({
       key: RuleElementKey.FlatModifier,
       hideIfDisabled: true,
       label: 'Educate Allies',
@@ -82,9 +86,7 @@ describe('FlatModifier from Foundry', () => {
       value: 1,
     });
 
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: RuleElementKey.FlatModifier,
         display: { label: 'Educate Allies' },
@@ -104,16 +106,14 @@ describe('FlatModifier from Foundry', () => {
     const raw = { key: RuleElementKey.FlatModifier, selector: 'damage', type: 'status', value: 1, ...extra };
     const { rules, untranslated } = translated(raw);
 
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([]);
+    expect(rules).toEqual([]);
     expect(untranslated).toEqual([{ entry: ENTRY, key: RuleElementKey.FlatModifier, raw }]);
   });
 });
 
 describe('predicates from Foundry', () => {
   test('a bare roll option gets a namespace, in compounds and comparisons too', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       key: RuleElementKey.FlatModifier,
       predicate: [
         'action:make-an-impression',
@@ -126,7 +126,6 @@ describe('predicates from Foundry', () => {
       value: 2,
     });
 
-    expect(untranslated).toEqual([]);
     expect(rules[0]).toMatchObject({
       predicate: [
         'action:make-an-impression',
@@ -140,7 +139,7 @@ describe('predicates from Foundry', () => {
 
 describe('AdjustModifier from Foundry', () => {
   test('a selector becomes selectors, and the mode and slug stay', () => {
-    const { rules, untranslated } = translated({
+    const rules = rulesOf({
       key: RuleElementKey.AdjustModifier,
       mode: 'upgrade',
       predicate: ['beastmasters-sigil:major'],
@@ -149,10 +148,7 @@ describe('AdjustModifier from Foundry', () => {
       value: 2,
     });
 
-    expect(untranslated).toEqual([]);
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
+    expect(rules).toEqual([
       {
         key: RuleElementKey.AdjustModifier,
         mode: 'upgrade',
@@ -165,13 +161,9 @@ describe('AdjustModifier from Foundry', () => {
   });
 
   test('suppressing the modifiers of a slug needs no type', () => {
-    const { rules } = translated({ key: RuleElementKey.AdjustModifier, selector: 'ac', slug: 'cover', suppress: true });
+    const rules = rulesOf({ key: RuleElementKey.AdjustModifier, selector: 'ac', slug: 'cover', suppress: true });
 
-    // SAFETY: widening only: an array of rule elements is assignable to readonly unknown[].
-    // The wider type lets toEqual take the partial expected literals.
-    expect(rules as ReadonlyArray<unknown>).toEqual([
-      { key: RuleElementKey.AdjustModifier, selectors: ['ac'], slug: 'cover', suppress: true },
-    ]);
+    expect(rules).toEqual([{ key: RuleElementKey.AdjustModifier, selectors: ['ac'], slug: 'cover', suppress: true }]);
   });
 
   test.each([
