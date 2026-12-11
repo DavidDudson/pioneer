@@ -68,10 +68,10 @@ export function craftedItem(registry: ContentRegistry, item: ContentId, quantity
     throw refused('item', message('character.validation.craftingNotCraftable'));
   }
 
-  const wrong = batchRefusal(batch, made);
+  const refusal = batchRefusal(batch, made);
 
-  if (wrong !== undefined) {
-    throw refused('quantity', BATCH_REFUSALS[wrong]);
+  if (refusal !== undefined) {
+    throw refused('quantity', BATCH_REFUSALS[refusal]);
   }
 
   return { level: TaskLevel.parse(entry.level), quantity: made, price };

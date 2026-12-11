@@ -39,10 +39,7 @@ export const BatchRefusal = {
 
 export type BatchRefusal = ValueOf<typeof BatchRefusal>;
 
-/**
- * Why `quantity` of an item sold `batch` to a price can't be crafted, or undefined when it can: an item sold singly
- * is made one at a time, one sold in batches (10 arrows for 1 sp) in whole batches.
- */
+/** Why `quantity` can't be crafted of an item sold `batch` to a price, or undefined when it can. */
 export function batchRefusal(batch: ItemQuantity, quantity: ItemQuantity): BatchRefusal | undefined {
   if (batch === ONE_ITEM) {
     return quantity === ONE_ITEM ? undefined : BatchRefusal.NotBatch;
