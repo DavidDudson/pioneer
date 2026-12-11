@@ -323,6 +323,12 @@ the same edit, and `apply` writes the ledger entry as a purchase. `ArchiveFormul
 a formula is archived, never deleted (ADR-0062). The service refuses an item no loaded pack has, a formula the book
 has already, an archive of one it lacks and a restore of one not archived, and the same cost check as a shop purchase
 refuses a buy the coins don't cover. Schema version 27.
+Formulas from feats and the basic crafter's book (#2887) are data too (`formula-grants.json`, like the Earn Income
+table, ADR-0064). A feat that grants formulas (Alchemical Crafting, Magical Crafting) lets the player pick a number of
+common items of a trait up to a level; `AddFormula` with a `feat` is refused when the character lacks the feat, the
+item is not of its kind, or the feat's formulas are all picked. A formula a feat taught lapses with the feat: crafting
+it is refused until the character has the feat again. `StartFormulas` adds every common level 0 item the book lacks,
+source `book`, and is refused to a character not trained in Crafting.
 A `RepertoireSpells` element ([ADR-0062](../adr/0062-repertoire-spells-are-a-rule-element.md)) fills the first
 repertoire slot of a rank with a spell the entry must know: a sorcerer's bloodline gift, an oracle's granted
 spell. The slot reads filled and `granted` in the character read, offers that spell alone, and shows on the

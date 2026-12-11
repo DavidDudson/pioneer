@@ -416,7 +416,10 @@
       "loot": {
         "heading": "Add or take coins",
         "reasonLabel": "Reason",
-        "reason": { "gift": "Gift", "loot": "Loot" },
+        "reason": {
+          "gift": "Gift",
+          "loot": "Loot"
+        },
         "note": "Note (optional)",
         "cannotTake": "The coins are worth less than that, so they can't be taken.",
         "add": "Add coins",
@@ -432,7 +435,12 @@
         "empty": "No changes to the coins yet.",
         "showAll": "Show every change",
         "amount": "{amount} {coin}",
-        "coin": { "pp": "pp", "gp": "gp", "sp": "sp", "cp": "cp" },
+        "coin": {
+          "pp": "pp",
+          "gp": "gp",
+          "sp": "sp",
+          "cp": "cp"
+        },
         "reason": {
           "opening": "Starting coins",
           "purchase": "Shop purchase",
@@ -577,8 +585,14 @@
       "source": {
         "feat": "From a feat",
         "purchase": "Bought",
-        "manual": "Added by hand"
-      }
+        "manual": "Added by hand",
+        "featNamed": "From {feat}",
+        "book": "Basic crafter's book"
+      },
+      "startBook": "Add the basic crafter's book",
+      "startBookExplain": "The basic crafter's book gives a character trained in Crafting the formulas for every common item of level 0.",
+      "startingBook": "Adding",
+      "startedBook": "Added"
     },
     "retraining": {
       "heading": "Retraining",
@@ -1197,7 +1211,14 @@
     "spendSustainLimit": "That spell has run to the longest it can be sustained.",
     "spendTooManySpells": "There are too many active spells to add another.",
     "spendNoSuchEffect": "That form is no longer on the character.",
-    "spendShiftNotAllowed": "That spell cannot change the character into that form."
+    "spendShiftNotAllowed": "That spell cannot change the character into that form.",
+    "formulaFeatNoGrant": "That feat adds no formulas.",
+    "formulaFeatNotTaken": "The character doesn't have that feat.",
+    "formulaFeatWrongItem": "That feat can't add a formula for this item. It needs a common item of the feat's kind, within its level.",
+    "formulaFeatFull": "That feat's formulas are all chosen. Archive one to make room.",
+    "formulaStartUntrained": "The basic crafter's book needs the character trained in Crafting.",
+    "formulaStartNotListed": "The basic crafter's book holds only common items of level 0.",
+    "craftingFormulaLapsed": "The feat that gave this formula is no longer in the build. Take it again to craft the item."
   },
   "turn": {
     "started": "Your turn begins.",

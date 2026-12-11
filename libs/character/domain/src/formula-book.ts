@@ -29,6 +29,10 @@ export type FormulaRefusal = ValueOf<typeof FormulaRefusal>;
 
 /** Why `patch` can't be made on `document`'s book, or undefined when it can. What the item is, and the coins, are the service's to check. */
 export function formulaRefusal(document: CharacterDocument, patch: FormulaPatch): FormulaRefusal | undefined {
+  if (patch.field === CharacterPatchField.StartFormulas) {
+    return patch.items.every((item) => formulaFor(document, item) !== undefined) ? FormulaRefusal.Known : undefined;
+  }
+
   const held = formulaFor(document, patch.item);
 
   switch (patch.field) {
@@ -106,6 +110,17 @@ export function withFormulaEdit(
           : { item: patch.item, source: FormulaSource.Feat, feat: patch.feat, archived: false };
 
       return withEntry(document, entry);
+    }
+
+    case CharacterPatchField.StartFormulas: {
+      const fresh = patch.items.filter(
+        (item, index) => formulaFor(document, item) === undefined && patch.items.indexOf(item) === index,
+      );
+
+      return withFormulas(document, [
+        ...document.build.formulas,
+        ...fresh.map((item) => ({ item, source: FormulaSource.Book, archived: false })),
+      ]);
     }
 
     case CharacterPatchField.BuyFormula: {

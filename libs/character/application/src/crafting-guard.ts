@@ -1,22 +1,28 @@
 import {
   CharacterPatchField,
   CORE_CRAFTING_RANKS,
+  CORE_FORMULA_GRANTS,
   craftingMaterials,
   craftingOutcome,
   CraftingRefusal,
   craftingRefusal,
   CraftingResult,
+  formulaFor,
+  heldGrantFeats,
   inventoryRefusal,
+  isLapsed,
   itemContent,
   ItemQuantity,
   payCost,
   purchaseCost,
   rankMeetsLevel,
+  slotContent,
   storableLimits,
   TASK_LEVEL_MAX,
   TaskLevel,
 } from '@pioneer/character/domain';
 import type { Character, CraftedItem, CraftingPatch, RuleLimits } from '@pioneer/character/domain';
+import { ContentKind } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry, CopperValue } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
@@ -56,6 +62,25 @@ export function craftedItem(registry: ContentRegistry, item: ContentId): Crafted
 /** What starting a project on `item` costs in raw materials: half its price. */
 export function craftingStartCost(registry: ContentRegistry, item: ContentId): CopperValue {
   return craftingMaterials(craftedItem(registry, item).price);
+}
+
+/** Refuses starting on an item whose only formula a feat taught and the character no longer has. */
+function assertFormulaHeld(character: Character, registry: ContentRegistry, item: ContentId): void {
+  const formula = formulaFor(character.document, item);
+
+  if (formula?.feat === undefined) {
+    return;
+  }
+
+  const slug = registry.packs
+    .flatMap((pack) => pack.otherEntries)
+    .find((entry) => entry.kind === ContentKind.Feat && entry.id === formula.feat)?.slug;
+
+  const held = heldGrantFeats(CORE_FORMULA_GRANTS, character.document, slotContent(registry));
+
+  if (isLapsed(CORE_FORMULA_GRANTS, slug, held)) {
+    throw refused('item', message('character.validation.craftingFormulaLapsed'));
+  }
 }
 
 /** Refuses finishing a project that could not be paid for, or made for want of room in the inventory. */
@@ -103,6 +128,8 @@ export function assertCraftingAllowed(
 
   if (patch.field === CharacterPatchField.StartCrafting) {
     const { level } = craftedItem(registry, patch.item);
+
+    assertFormulaHeld(character, registry, patch.item);
 
     if (level > character.document.level) {
       throw refused('item', message('character.validation.craftingTooHigh'));

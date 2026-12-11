@@ -585,8 +585,14 @@
       "source": {
         "feat": "Depuis un don",
         "purchase": "Achetée",
-        "manual": "Ajoutée à la main"
-      }
+        "manual": "Ajoutée à la main",
+        "featNamed": "De {feat}",
+        "book": "Manuel de l’artisan"
+      },
+      "startBook": "Ajouter le manuel de l’artisan",
+      "startBookExplain": "Le manuel de l’artisan donne à un personnage entraîné en Artisanat les formules de tous les objets courants de niveau 0.",
+      "startingBook": "Ajout",
+      "startedBook": "Ajouté"
     },
     "retraining": {
       "heading": "Réapprentissage",
@@ -1205,7 +1211,14 @@
     "spendSustainLimit": "Ce sort a atteint la durée maximale pendant laquelle il peut être maintenu.",
     "spendTooManySpells": "Il y a trop de sorts actifs pour en ajouter un autre.",
     "spendNoSuchEffect": "Cette forme ne figure plus sur le personnage.",
-    "spendShiftNotAllowed": "Ce sort ne peut pas transformer le personnage en cette forme."
+    "spendShiftNotAllowed": "Ce sort ne peut pas transformer le personnage en cette forme.",
+    "formulaFeatNoGrant": "Ce don n’ajoute aucune formule.",
+    "formulaFeatNotTaken": "Le personnage n’a pas ce don.",
+    "formulaFeatWrongItem": "Ce don ne peut pas ajouter de formule pour cet objet. Il faut un objet courant du bon type et du bon niveau.",
+    "formulaFeatFull": "Toutes les formules de ce don sont choisies. Archivez-en une pour faire de la place.",
+    "formulaStartUntrained": "Le manuel de l’artisan exige un personnage entraîné en Artisanat.",
+    "formulaStartNotListed": "Le manuel de l’artisan ne contient que des objets courants de niveau 0.",
+    "craftingFormulaLapsed": "Le don qui a donné cette formule ne fait plus partie de la création. Reprenez-le pour fabriquer l’objet."
   },
   "turn": {
     "started": "Votre tour commence.",

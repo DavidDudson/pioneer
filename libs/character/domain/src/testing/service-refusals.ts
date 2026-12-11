@@ -17,13 +17,17 @@ export function retrainingRefused(held: Character, patch: CharacterPatch): boole
   return patch.field === CharacterPatchField.WorkRetraining && retraining === undefined;
 }
 
-/** Whether `patch` is a formula edit the service refuses: one the book can't take, or a purchase, whose cost the service works out. */
+/** Whether `patch` is a formula edit the service refuses: one the book can't take, a purchase, whose cost the service works out, or a starting book, which needs Crafting training the arbitrary character lacks. */
 export function formulaRefused(held: Character, patch: CharacterPatch): boolean {
   if (!isFormulaPatch(patch)) {
     return false;
   }
 
-  return patch.field === CharacterPatchField.BuyFormula || formulaRefusal(held.document, patch) !== undefined;
+  return (
+    patch.field === CharacterPatchField.BuyFormula ||
+    patch.field === CharacterPatchField.StartFormulas ||
+    formulaRefusal(held.document, patch) !== undefined
+  );
 }
 
 /** Whether `patch` is a crafting edit: every one needs a project, a formula and the item's price, which the service reads. */
