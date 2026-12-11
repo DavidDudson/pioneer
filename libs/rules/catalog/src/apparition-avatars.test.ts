@@ -5,29 +5,149 @@ import type { ContentEntry, RuleElement } from '@pioneer/rules/sdk';
 
 import { packEntries } from './testing/pack-entries';
 
-/** The apparition avatar forms: each pack's effects, by the apparition feature that gives the form. */
-const AVATARS: ReadonlyArray<readonly [pack: string, feature: string, effects: ReadonlyArray<string>]> = [
-  ['war-of-immortals', 'crafter-in-the-vault', ['incarnate-dungeon-burrow', 'incarnate-dungeon-fly']],
-  ['war-of-immortals', 'custodian-of-groves-and-gardens', ['peaceful-reaches']],
-  ['war-of-immortals', 'echo-of-lost-moments', ['devourer-of-lost-time']],
-  ['war-of-immortals', 'impostor-in-hidden-places', ['whisper-hiding-in-shadows']],
-  ['war-of-immortals', 'lurker-in-devouring-dark', ['tentacles-from-the-dark']],
-  ['war-of-immortals', 'monarch-of-the-fey-courts', ['queen-of-the-winter-court']],
-  ['war-of-immortals', 'reveler-in-lost-glee', ['ringmaster-of-the-dark-celebration']],
-  ['war-of-immortals', 'stalker-in-darkened-boughs', ['beast-of-the-boughs']],
-  ['war-of-immortals', 'steward-of-stone-and-fire', ['blood-of-planets']],
-  ['war-of-immortals', 'vanguard-of-roaring-waters', ['river-that-splits-the-world']],
-  ['war-of-immortals', 'witness-to-ancient-battles', ['general-of-endless-battle']],
-  ['hells-destiny', 'lamentation-of-sinister-deals', ['cosmic-notary']],
-  ['myth-speakers', 'shepherd-of-errant-winds', ['will-of-the-winds']],
-  ['myth-speakers', 'speaker-in-sibilance', ['medusa-of-merciless-mysteries']],
+/** An apparition's avatar form: the pack and class feature that print it, and what the form sets. */
+interface AvatarForm {
+  readonly pack: string;
+  readonly feature: string;
+  readonly effect: string;
+  readonly speeds: Readonly<Record<string, number>>;
+  readonly strikes: ReadonlyArray<string>;
+  readonly immunities: ReadonlyArray<string>;
+}
+
+const AVATARS: ReadonlyArray<AvatarForm> = [
+  {
+    pack: 'war-of-immortals',
+    feature: 'stalker-in-darkened-boughs',
+    effect: 'beast-of-the-boughs',
+    speeds: { land: 70, fly: 70 },
+    strikes: ['devouring-jaws'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'steward-of-stone-and-fire',
+    effect: 'blood-of-planets',
+    speeds: { land: 50, burrow: 50 },
+    strikes: ['avalanche-of-molten-stone', 'cleansing-eruption'],
+    immunities: ['difficult-terrain', 'greater-difficult-terrain'],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'echo-of-lost-moments',
+    effect: 'devourer-of-lost-time',
+    speeds: { land: 30, fly: 50 },
+    strikes: ['devour-potential', 'scream-of-loss'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'witness-to-ancient-battles',
+    effect: 'general-of-endless-battle',
+    speeds: { land: 70 },
+    strikes: ['final-strike'],
+    immunities: ['immobilized'],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'crafter-in-the-vault',
+    effect: 'incarnate-dungeon-burrow',
+    speeds: { land: 50, burrow: 50 },
+    strikes: ['dungeon-trap', 'deadly-darts'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'crafter-in-the-vault',
+    effect: 'incarnate-dungeon-fly',
+    speeds: { land: 50, fly: 50 },
+    strikes: ['dungeon-trap', 'deadly-darts'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'custodian-of-groves-and-gardens',
+    effect: 'peaceful-reaches',
+    speeds: { land: 60 },
+    strikes: ['gardens-cradle', 'impose-peace'],
+    immunities: ['difficult-terrain', 'greater-difficult-terrain'],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'monarch-of-the-fey-courts',
+    effect: 'queen-of-the-winter-court',
+    speeds: { land: 50, fly: 50, swim: 50 },
+    strikes: ['queens-caress', 'monarchs-spite'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'reveler-in-lost-glee',
+    effect: 'ringmaster-of-the-dark-celebration',
+    speeds: { land: 50 },
+    strikes: ['ringmasters-whip', 'feast-of-the-lost'],
+    immunities: ['difficult-terrain', 'greater-difficult-terrain'],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'vanguard-of-roaring-waters',
+    effect: 'river-that-splits-the-world',
+    speeds: { land: 50, swim: 70 },
+    strikes: ['parting-mountains', 'crash-into-the-sea'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'lurker-in-devouring-dark',
+    effect: 'tentacles-from-the-dark',
+    speeds: { land: 70, swim: 70 },
+    strikes: ['grasping-tentacles'],
+    immunities: [],
+  },
+  {
+    pack: 'war-of-immortals',
+    feature: 'impostor-in-hidden-places',
+    effect: 'whisper-hiding-in-shadows',
+    speeds: { land: 50, fly: 50 },
+    strikes: ['shadowed-touch', 'whisper-of-despair'],
+    immunities: [],
+  },
+  {
+    pack: 'hells-destiny',
+    feature: 'lamentation-of-sinister-deals',
+    effect: 'cosmic-notary',
+    speeds: { land: 30, fly: 50 },
+    strikes: ['burning-pen', 'exacting-language'],
+    immunities: [],
+  },
+  {
+    pack: 'myth-speakers',
+    feature: 'speaker-in-sibilance',
+    effect: 'medusa-of-merciless-mysteries',
+    speeds: { land: 60, climb: 60 },
+    strikes: ['biting-hair', 'jarring-prophecy'],
+    immunities: [],
+  },
+  {
+    pack: 'myth-speakers',
+    feature: 'shepherd-of-errant-winds',
+    effect: 'will-of-the-winds',
+    speeds: { land: 40, fly: 70 },
+    strikes: ['air-blast', 'thunderclap'],
+    immunities: ['difficult-terrain', 'greater-difficult-terrain'],
+  },
 ];
 
-const FORMS = AVATARS.flatMap(([pack, feature, effects]) => effects.map((effect) => ({ pack, feature, effect })));
+const EFFECT_PREFIX = 'effect:spell-effect-avatar-';
+
+/** The serialized heading of an `Avatar` block in a class feature's description. */
+const AVATAR_HEADING = '"text":"Avatar","marks":["strong"]';
+
+const PACKS = ['war-of-immortals', 'hells-destiny', 'myth-speakers'];
 
 async function entryOf(pack: string, kind: 'effect' | 'class-feature', slug: string): Promise<ContentEntry> {
-  const file = await packEntries(pack, kind);
-  const entry = file.find((each) => each.slug === `${kind}:${slug}`);
+  const entries = await packEntries(pack, kind);
+  const entry = entries.find((each) => each.slug === `${kind}:${slug}`);
 
   if (entry === undefined) {
     throw new Error(`${pack} has no ${kind}:${slug}`);
@@ -41,67 +161,72 @@ function ruleOf(entry: ContentEntry, key: RuleElementKey): RuleElement | undefin
 }
 
 describe('apparition avatar forms', () => {
-  test.each(FORMS)('$pack has Avatar ($effect) as a polymorph battle form', async ({ pack, effect }) => {
+  test.each(AVATARS)('$pack has Avatar ($effect) as a polymorph battle form', async ({ pack, effect, speeds }) => {
     const entry = await entryOf(pack, 'effect', `spell-effect-avatar-${effect}`);
-    const form = ruleOf(entry, RuleElementKey.BattleForm);
 
     expect(entry.kind).toBe(ContentKind.Effect);
     expect(entry.traits.map(String)).toContain('polymorph');
-    expect(form).toMatchObject({
+    expect(ruleOf(entry, RuleElementKey.BattleForm)).toMatchObject({
       form: {
         size: 'huge',
         hasHands: true,
         tempHP: 30,
         armorClass: { modifier: '25 + @level' },
         skills: [{ skill: 'skill:athletics', modifier: 35 }],
+        speeds,
       },
     });
   });
 
-  test.each(FORMS)('Avatar ($effect) strikes at +33 and links its apparition', async ({ pack, feature, effect }) => {
-    const entry = await entryOf(pack, 'effect', `spell-effect-avatar-${effect}`);
-    const apparition = await entryOf(pack, 'class-feature', feature);
-    const form = ruleOf(entry, RuleElementKey.BattleForm);
-    const strikes = form?.key === RuleElementKey.BattleForm ? (form.form.strikes ?? []) : [];
+  test.each(AVATARS)(
+    'Avatar ($effect) strikes at +33 with its own Strikes and links its apparition',
+    async ({ pack, feature, effect, strikes }) => {
+      const entry = await entryOf(pack, 'effect', `spell-effect-avatar-${effect}`);
+      const apparition = await entryOf(pack, 'class-feature', feature);
+      const form = ruleOf(entry, RuleElementKey.BattleForm);
+      const own = form?.key === RuleElementKey.BattleForm ? (form.form.strikes ?? []) : [];
 
-    expect(strikes.length).toBeGreaterThan(0);
-    expect(strikes.map(({ modifier }) => Number(modifier))).toEqual(strikes.map(() => 33));
-    expect(JSON.stringify(entry.description)).toContain(apparition.id);
-  });
+      expect(own.map(({ slug }) => String(slug))).toEqual([...strikes]);
+      expect(own.map(({ modifier }) => Number(modifier))).toEqual(own.map(() => 33));
+      expect(JSON.stringify(entry.description)).toContain(apparition.id);
+    },
+  );
+
+  test.each(AVATARS)(
+    'Avatar ($effect) gives the immunities its apparition prints',
+    async ({ pack, effect, immunities }) => {
+      const entry = await entryOf(pack, 'effect', `spell-effect-avatar-${effect}`);
+      const given = entry.rules.flatMap((rule) => (rule.key === RuleElementKey.Immunity ? rule.type : []));
+
+      expect(given.map(String)).toEqual([...immunities]);
+    },
+  );
 
   test('every apparition class feature with an Avatar block has a form', async () => {
     const withBlock = await Promise.all(
-      ['war-of-immortals', 'hells-destiny', 'myth-speakers'].map(async (pack) => {
+      PACKS.map(async (pack) => {
         const features = await packEntries(pack, 'class-feature');
 
         return features
-          .filter((feature) => JSON.stringify(feature.description).includes('"text":"Avatar","marks":["strong"]'))
+          .filter((feature) => JSON.stringify(feature.description).includes(AVATAR_HEADING))
           .map(({ slug }) => `${pack}/${slug.replace('class-feature:', '')}`);
       }),
     );
 
-    expect(new Set(withBlock.flat())).toEqual(new Set(AVATARS.map(([pack, feature]) => `${pack}/${feature}`)));
+    expect(new Set(withBlock.flat())).toEqual(new Set(AVATARS.map(({ pack, feature }) => `${pack}/${feature}`)));
   });
 
-  test('Incarnate Dungeon is one form that burrows and one that flies', async () => {
-    const burrow = await entryOf('war-of-immortals', 'effect', 'spell-effect-avatar-incarnate-dungeon-burrow');
-    const fly = await entryOf('war-of-immortals', 'effect', 'spell-effect-avatar-incarnate-dungeon-fly');
+  test('every committed apparition Avatar effect is in the table', async () => {
+    const committed = await Promise.all(
+      PACKS.map(async (pack) => {
+        const effects = await packEntries(pack, 'effect');
 
-    expect(ruleOf(burrow, RuleElementKey.BattleForm)).toMatchObject({ form: { speeds: { land: 50, burrow: 50 } } });
-    expect(ruleOf(fly, RuleElementKey.BattleForm)).toMatchObject({ form: { speeds: { land: 50, fly: 50 } } });
-  });
+        return effects
+          .filter(({ slug }) => slug.startsWith(EFFECT_PREFIX))
+          .map(({ slug }) => `${pack}/${slug.replace(EFFECT_PREFIX, '')}`);
+      }),
+    );
 
-  test('the forms that ignore difficult terrain are immune to it and to greater difficult terrain', async () => {
-    const peaceful = await entryOf('war-of-immortals', 'effect', 'spell-effect-avatar-peaceful-reaches');
-
-    expect(ruleOf(peaceful, RuleElementKey.Immunity)).toMatchObject({
-      type: ['difficult-terrain', 'greater-difficult-terrain'],
-    });
-  });
-
-  test('General of Endless Battle is immune to immobilized', async () => {
-    const general = await entryOf('war-of-immortals', 'effect', 'spell-effect-avatar-general-of-endless-battle');
-
-    expect(ruleOf(general, RuleElementKey.Immunity)).toMatchObject({ type: ['immobilized'] });
+    expect(new Set(committed.flat())).toEqual(new Set(AVATARS.map(({ pack, effect }) => `${pack}/${effect}`)));
   });
 });

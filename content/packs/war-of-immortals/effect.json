@@ -5550,7 +5550,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Beast of the Boughs."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Beast of the Boughs."
           }
         ]
       }
@@ -5657,7 +5657,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Blood of Planets."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Blood of Planets. Immune to difficult terrain and greater difficult terrain."
           }
         ]
       }
@@ -5782,7 +5782,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Devourer of Lost Time."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Devourer of Lost Time."
           }
         ]
       }
@@ -5903,7 +5903,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. General of Endless Battle."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: General of Endless Battle. Immune to immobilized."
           }
         ]
       }
@@ -6013,7 +6013,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Incarnate Dungeon (burrow Speed 50 feet). dungeon trap also has Grab."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Incarnate Dungeon (burrow Speed 50 feet). dungeon trap also has Grab."
           }
         ]
       }
@@ -6134,7 +6134,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Incarnate Dungeon (fly Speed 50 feet). dungeon trap also has Grab."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Incarnate Dungeon (fly Speed 50 feet). dungeon trap also has Grab."
           }
         ]
       }
@@ -6255,7 +6255,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Peaceful Reaches. garden's cradle also has Grab."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Peaceful Reaches. garden's cradle also has Grab. Immune to difficult terrain and greater difficult terrain."
           }
         ]
       }
@@ -6379,7 +6379,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Queen of the Winter Court."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Queen of the Winter Court."
           }
         ]
       }
@@ -6501,7 +6501,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Ringmaster of the Dark Celebration."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Ringmaster of the Dark Celebration. Immune to difficult terrain and greater difficult terrain."
           }
         ]
       }
@@ -6625,7 +6625,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. River that Splits the World."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: River that Splits the World."
           }
         ]
       }
@@ -6746,7 +6746,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Tentacles from the Dark. grasping tentacles also has Grab."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Tentacles from the Dark. grasping tentacles also has Grab."
           }
         ]
       }
@@ -6853,7 +6853,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Whisper Hiding in Shadows."
+            "text": "Your primary apparition incarnates itself in your body, transforming you into its avatar: a Huge battle form with hands. AC = 25 + your level, 30 temporary Hit Points, darkvision, Athletics +35, and the apparition's attacks at +33, which are the only attacks you can Strike with. Form: Whisper Hiding in Shadows."
           }
         ]
       }

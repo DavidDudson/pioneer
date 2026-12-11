@@ -825,8 +825,8 @@ Each is a committed `Spell Effect: Avatar (<form>)` effect in the pack of the bo
 `BattleForm` as a deity's Avatar (AC 25 + level, 30 temporary Hit Points, Athletics +35), with the apparition's speeds,
 Strikes and terrain immunities. Incarnate Dungeon's either-or speed is two effects. Supreme Incarnation's Avatar
 manifests the primary apparition's form; like a deity's Avatar, the player applies the effect by hand, because the
-Avatar spell lists no forms. Grab and the Medusa's persistent poison are in the effect text, not the engine
-(follow-up). `apparition-avatars.test.ts` checks that every `Avatar` block has a form.
+Avatar spell lists no forms. Grab and the Medusa's persistent poison are in the effect text, not the engine.
+`apparition-avatars.test.ts` checks that every `Avatar` block has a form.
 
 #### Replaced statistics
 
