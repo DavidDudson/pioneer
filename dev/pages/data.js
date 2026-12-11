@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796993675444,
+  "lastUpdate": 1796993843867,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10498,6 +10498,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "faa64770e87f315cfd13d47f4c0ca20d86d0d67d",
+          "message": "feat(importer): drop creature self effects pointing at left-out effect items (#2900)\n\nA creature ability's selfEffect names an effect item the import leaves out on purpose, so it\nhas nothing to resolve to and is no longer reported as an unresolved reference.\n\nA reaction whose trigger is only an @Localize glossary line already takes the trigger from\nthe lang table; a test now pins that. The remaining abilities.trigger gaps are reactions\nwritten as prose with no trigger paragraph, which this does not change.\n\nRefs #2895\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:44:03+10:00",
+          "tree_id": "09b62bf493a181911b6292589e658cbd32fd7271",
+          "url": "https://github.com/DavidDudson/pioneer/commit/faa64770e87f315cfd13d47f4c0ca20d86d0d67d"
+        },
+        "date": 1796993838269,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1317,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7185,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 222,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
