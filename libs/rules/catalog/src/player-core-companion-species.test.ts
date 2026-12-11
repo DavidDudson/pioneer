@@ -4,9 +4,15 @@ import { ContentKind, contentPackFromContents } from '@pioneer/rules/sdk';
 
 import { playerCorePack } from './json-packs';
 
-const SPECIES = contentPackFromContents(await playerCorePack()).otherEntries.filter(
-  ({ kind }) => kind === ContentKind.CompanionSpecies,
-);
+const PACK = await playerCorePack();
+
+const SPECIES = contentPackFromContents(PACK).otherEntries.filter(({ kind }) => kind === ContentKind.CompanionSpecies);
+
+function rules(name: string): ReadonlyArray<unknown> | undefined {
+  const data = named(name)?.data;
+
+  return data !== undefined && 'block' in data ? data.block.supportRules : undefined;
+}
 
 function named(name: string): (typeof SPECIES)[number] | undefined {
   return SPECIES.find((entry) => entry.name === name);
@@ -55,6 +61,29 @@ describe('Player Core companion species', () => {
     ).map(({ name }) => String(name));
 
     expect(lacking).toEqual([]);
+  });
+
+  test('support rules read the tier and reach options', () => {
+    expect(rules('Bear')).toHaveLength(2);
+    expect(rules('Ape')).toMatchObject([{ key: 'HitEffect', effect: { kind: 'condition', condition: 'frightened' } }]);
+    expect(rules('Wolf')).toHaveLength(2);
+
+    for (const { name, data } of SPECIES) {
+      expect('block' in data && (data.block.supportRules ?? []).length > 0, String(name)).toBe(true);
+    }
+  });
+
+  test('each species names an advanced maneuver action of the pack, named for its maneuver', () => {
+    const actions = contentPackFromContents(PACK).otherEntries.filter(({ kind }) => kind === ContentKind.Action);
+
+    const mismatched = SPECIES.flatMap(({ name, data }) => {
+      const block = 'block' in data ? data.block : undefined;
+      const action = actions.find(({ slug }) => slug === block?.maneuverAction);
+
+      return action !== undefined && String(action.name) === block?.maneuver ? [] : [String(name)];
+    });
+
+    expect(mismatched).toEqual([]);
   });
 
   test('a horse is Medium or Large, as two entries over one block', () => {
