@@ -69,6 +69,8 @@ const LISTED_BOOKS: ReadonlyArray<readonly [title: string, license: string | und
   ["Advanced Player's Guide", OGL],
   ['Book of the Dead', OGL],
   ['Lost Omens Knights of Lastwall', OGL],
+  ['Lost Omens Absalom, City of Lost Omens', OGL],
+  ['Lost Omens The Grand Bazaar', OGL],
   ['Gamemastery Guide', OGL],
   ['Dark Archive', OGL],
   ['Bestiary', OGL],

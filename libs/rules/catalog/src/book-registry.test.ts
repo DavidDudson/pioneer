@@ -50,6 +50,7 @@ describe('book registry', () => {
   test('books.json validates and has the remaster core books', () => {
     expect(bookRegistry.books.map((book) => book.id).toSorted()).toStrictEqual(
       [
+        'absalom-city-of-lost-omens',
         'advanced-players-guide',
         'ancestry-guide',
         'bastion-of-blasphemies',
@@ -100,6 +101,7 @@ describe('book registry', () => {
         'shining-kingdoms',
         'spore-war',
         'the-dead-gods-hand',
+        'the-grand-bazaar',
         'the-show-must-go-on',
         'tian-xia-character-guide',
         'tian-xia-world-guide',

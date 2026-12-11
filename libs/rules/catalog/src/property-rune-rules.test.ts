@@ -23,6 +23,22 @@ const WEAPON_GAPS: ReadonlyMap<string, string> = new Map([
   ['rune:conducting', 'the engine builds its damage and resonant trait from the etched energy (`chosenRuneRules`)'],
   ['rune:energy-vulnerability', 'the engine builds its weakness from the etched energy (`chosenRuneRules`)'],
   ['rune:energy-vulnerability-greater', 'the engine builds its weakness from the etched energy (`chosenRuneRules`)'],
+  ['rune:anchoring', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  [
+    'rune:anchoring-greater',
+    'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them',
+  ],
+  ['rune:bloodthirsty', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:crushing', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  [
+    'rune:crushing-greater',
+    'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them',
+  ],
+  ['rune:energizing', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:fanged', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:fanged-greater', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:fanged-major', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:hopeful', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
 ]);
 
 const WEAPON_GAP_SLUGS: ReadonlySet<string> = new Set(WEAPON_GAPS.keys());

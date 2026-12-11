@@ -208,3 +208,35 @@ export async function knightsOfLastwallPack() {
     import('@pioneer/content/packs/knights-of-lastwall/weapon.json'),
   ]);
 }
+
+export async function absalomCityOfLostOmensPack() {
+  return pack(import('@pioneer/content/packs/absalom-city-of-lost-omens/pack.json'), [
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/ancestry.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/ancestry-feature.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/consumable.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/creature.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/effect.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/feat.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/heritage.json'),
+    import('@pioneer/content/packs/absalom-city-of-lost-omens/weapon.json'),
+  ]);
+}
+
+export async function theGrandBazaarPack() {
+  return pack(import('@pioneer/content/packs/the-grand-bazaar/pack.json'), [
+    import('@pioneer/content/packs/the-grand-bazaar/action.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/ancestry.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/ancestry-feature.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/archetype.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/armor.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/consumable.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/creature.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/effect.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/equipment.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/feat.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/heritage.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/rune.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/shield.json'),
+    import('@pioneer/content/packs/the-grand-bazaar/weapon.json'),
+  ]);
+}

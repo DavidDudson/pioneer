@@ -731,7 +731,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.7ZDCShtRg5QZggrU"
     },
-    "data": {}
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
   },
   {
     "id": "9178248a-9f45-5f77-8fc6-45dbb8fcc532",
@@ -921,7 +923,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.MtH5bq0MhaMQbJEL"
     },
-    "data": {}
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
   },
   {
     "id": "0b5d540c-cb3f-5289-90bc-befc873edf2d",
@@ -1328,7 +1332,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.9Iu1gFEuvVz9zaYU"
     },
-    "data": {}
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
   },
   {
     "id": "9d7920c1-3af8-55ed-915b-29ca401b07c4",
@@ -1497,7 +1503,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.S1062No0sYH35AhN"
     },
-    "data": {}
+    "data": {
+      "ancestry": "f2f9fb2f-ddf7-5a2e-92db-fc4668a4bff4"
+    }
   },
   {
     "id": "489e3906-fcf3-5602-ad01-25586df0bcd9",

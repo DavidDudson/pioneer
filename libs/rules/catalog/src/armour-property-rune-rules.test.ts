@@ -19,6 +19,21 @@ const ARMOUR_GAPS: ReadonlyMap<string, string> = new Map([
     'rune:unnerving',
     'a penalty on the attacker: ADR-0018 leaves other creatures to Foundry, so no rule reaches it (not planned)',
   ],
+  ['rune:bitter', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:dread-greater', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:dread-lesser', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:dread-moderate', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:implacable', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  ['rune:stanching', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
+  [
+    'rune:stanching-greater',
+    'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them',
+  ],
+  [
+    'rune:stanching-major',
+    'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them',
+  ],
+  ['rune:stanching-true', 'The Grand Bazaar import brought it in with no rules yet: a follow-up story translates them'],
 ]);
 
 const ARMOUR_GAP_SLUGS: ReadonlySet<string> = new Set(ARMOUR_GAPS.keys());
