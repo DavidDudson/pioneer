@@ -34,13 +34,56 @@ export class LocaleFormat {
     initialValue: this.#i18n.getActiveLang(),
   });
 
+  /**
+   * Building an `Intl` formatter costs far more than using one, and a sheet formats hundreds of values per render, so
+   * each is built once per locale and options.
+   */
+  readonly #numberFormats = new Map<string, Intl.NumberFormat>();
+  readonly #listFormats = new Map<string, Intl.ListFormat>();
+  readonly #segmenters = new Map<string, Intl.Segmenter>();
+
   public number(value: number, options?: Intl.NumberFormatOptions): string {
-    return new Intl.NumberFormat(this.locale(), options).format(value);
+    const locale = this.locale();
+    const key = `${locale}|${JSON.stringify(options ?? {})}`;
+    let format = this.#numberFormats.get(key);
+
+    if (format === undefined) {
+      format = new Intl.NumberFormat(locale, options);
+      this.#numberFormats.set(key, format);
+    }
+
+    return format.format(value);
+  }
+
+  #listFormat(type: Intl.ListFormatType): Intl.ListFormat {
+    const locale = this.locale();
+    const key = `${locale}|${type}`;
+    let format = this.#listFormats.get(key);
+
+    if (format === undefined) {
+      format = new Intl.ListFormat(locale, { type, style: 'long' });
+      this.#listFormats.set(key, format);
+    }
+
+    return format;
+  }
+
+  #segmenter(granularity: 'word' | 'grapheme'): Intl.Segmenter {
+    const locale = this.locale();
+    const key = `${locale}|${granularity}`;
+    let segmenter = this.#segmenters.get(key);
+
+    if (segmenter === undefined) {
+      segmenter = new Intl.Segmenter(locale, { granularity });
+      this.#segmenters.set(key, segmenter);
+    }
+
+    return segmenter;
   }
 
   /** "Elf, Human and Orc", joined the locale's way. */
   public list(items: ReadonlyArray<string>, type: Intl.ListFormatType = 'conjunction'): string {
-    return new Intl.ListFormat(this.locale(), { type, style: 'long' }).format(items);
+    return this.#listFormat(type).format(items);
   }
 
   /**
@@ -48,7 +91,7 @@ export class LocaleFormat {
    * a caller that renders the items itself (as chips) keeps the locale's separators.
    */
   public listParts(items: ReadonlyArray<string>, type: Intl.ListFormatType = 'conjunction'): ReadonlyArray<ListPart> {
-    return new Intl.ListFormat(this.locale(), { type, style: 'long' }).formatToParts(items);
+    return this.#listFormat(type).formatToParts(items);
   }
 
   /** A distance given in feet (as the rules write it), shown in the viewer's unit: "30 ft" or "9 m". */
@@ -72,13 +115,13 @@ export class LocaleFormat {
   public initials(name: string): string {
     const locale = this.locale();
 
-    const words = [...new Intl.Segmenter(locale, { granularity: 'word' }).segment(name)]
+    const words = [...this.#segmenter('word').segment(name)]
       .values()
       .filter((segment) => segment.isWordLike === true)
       .map((segment) => segment.segment)
       .toArray();
 
-    const graphemes = new Intl.Segmenter(locale, { granularity: 'grapheme' });
+    const graphemes = this.#segmenter('grapheme');
     const first = (word: string | undefined): string => [...graphemes.segment(word ?? '')][0]?.segment ?? '';
     const last = words.length > 1 ? first(words.at(-1)) : '';
 
