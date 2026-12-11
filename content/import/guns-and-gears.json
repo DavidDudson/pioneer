@@ -4856,20 +4856,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:black-powder-embodiment",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pWbNhfBiskV4n58a",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:boost-modulation",
       "foundry": "Compendium.pf2e.feats-srd.Item.U9uRb2TezYlQPNJd",
       "gaps": [
@@ -5515,20 +5501,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:fulminating-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.o3J79hnr00ztcwtT",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -6312,20 +6284,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:phase-bullet",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nY8HtHNJMqP0hz3v",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:pistol-phenom-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.PFMsj4LtdAIuGn4R",
       "gaps": [
@@ -6542,20 +6500,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:spell-woven-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XfGJSMH4CifHXMtw",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:spellshot-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.BwDIwjHasZwcd61Z",
       "gaps": [
@@ -6564,12 +6508,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",

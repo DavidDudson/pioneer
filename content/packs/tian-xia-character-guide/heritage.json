@@ -1065,7 +1065,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.TXBsQbzDg1AjJnop"
     },
-    "data": {}
+    "data": {
+      "ancestry": "dd8ed85b-b70c-5816-8ddc-31590346f8d5"
+    }
   },
   {
     "id": "5ab00314-3ac8-5516-b705-1b6c76cfdd76",
@@ -1304,7 +1306,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.lBSO9RuEUv2P4rnp"
     },
-    "data": {}
+    "data": {
+      "ancestry": "dd8ed85b-b70c-5816-8ddc-31590346f8d5"
+    }
   },
   {
     "id": "fb26f568-6b7c-5dec-b101-5cd701e5ebf1",
@@ -1578,7 +1582,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.5WkhF3JYISElgMLL"
     },
-    "data": {}
+    "data": {
+      "ancestry": "dd8ed85b-b70c-5816-8ddc-31590346f8d5"
+    }
   },
   {
     "id": "66a3417e-b7bd-5a05-afe6-3010c30e4753",
@@ -1730,7 +1736,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.wxQwFQGsg6yDiMmN"
     },
-    "data": {}
+    "data": {
+      "ancestry": "dd8ed85b-b70c-5816-8ddc-31590346f8d5"
+    }
   },
   {
     "id": "b957f68b-b330-5a82-8bd7-9c3da71f9c4c",
@@ -2011,7 +2019,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.SienSObWb4deLQig"
     },
-    "data": {}
+    "data": {
+      "ancestry": "9eb3fc7c-9993-5e7e-8187-82c5e231659b"
+    }
   },
   {
     "id": "0f641343-cf70-5d49-a3b8-eef64b31d1de",

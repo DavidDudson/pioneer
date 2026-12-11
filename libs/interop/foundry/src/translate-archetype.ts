@@ -78,6 +78,14 @@ function linkedFeats(content: string, { references }: ArchetypeContext): Array<C
   return [...new Set(ids)];
 }
 
+/** A page title's rarity or class archetype note, `War Mage (Class Archetype)`: not part of the archetype's name. */
+const TITLE_NOTE = /\s*\((?:Class Archetype|Common|Uncommon|Rare|Unique)\)$/u;
+
+/** The archetype's name, a page title without its note. */
+function archetypeName(title: string): string {
+  return title.replace(TITLE_NOTE, '');
+}
+
 /** A journal page and the journal holding it. */
 interface Page {
   readonly journal: FoundryJournal;
@@ -138,7 +146,8 @@ function multiclassOf(envelope: ImportedEnvelope, { references }: ArchetypeConte
 
 /** The archetype entry's envelope: the page's name, introduction and UUID, with the dedication's rarity, source and licence. */
 function envelopeOf(page: Page, dedication: ImportedEnvelope, context: ArchetypeContext): ImportedEnvelope | undefined {
-  const { name: text, text: body } = page.page;
+  const { text: body } = page.page;
+  const text = archetypeName(page.page.name);
   const slug = EntrySlug.safeParse(`${ContentKind.Archetype}:${asciiNameSlug(text)}`);
   const name = ContentText.safeParse(text);
 
@@ -165,7 +174,7 @@ function envelopeOf(page: Page, dedication: ImportedEnvelope, context: Archetype
 
 function built(page: Page, context: ArchetypeContext): Built | undefined {
   const feats = linkedFeats(page.page.text?.content ?? '', context);
-  const dedication = dedicationOf(page.page.name, feats, context);
+  const dedication = dedicationOf(archetypeName(page.page.name), feats, context);
   const envelope = dedication && envelopeOf(page, dedication, context);
 
   if (dedication === undefined || envelope === undefined) {

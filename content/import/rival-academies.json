@@ -517,20 +517,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "feat:aeon-resonance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.OxvZSFGOjGfcSCv8",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:animal-actor",
       "foundry": "Compendium.pf2e.feats-srd.Item.pShjDoTqAdX1m3DK",
       "gaps": [
@@ -619,20 +605,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "feat:embed-aeon-stone",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EZrxp0XxYh9rjghB",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:kitharodian-actor-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.Xiv87UvRqfLPqvin",
       "gaps": [
@@ -651,20 +623,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "feat:orichalcum-bond",
-      "foundry": "Compendium.pf2e.feats-srd.Item.DUajVmPdAlf16CGP",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -799,20 +757,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "feat:rod-of-rule",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZELjVKOohGw3ECwB",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:runelord-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.mz2x4HFrWT8usbEL",
       "gaps": [
@@ -821,12 +765,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",
@@ -843,48 +781,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "feat:sin-counterspell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xblAUCASehLA9fbc",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "feat:sin-reservoir",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zAJY8rLvZjzOK0Mt",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "feat:sinbladed-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2oZYzQnrmKCpMH0V",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

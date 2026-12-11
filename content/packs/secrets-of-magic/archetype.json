@@ -73,6 +73,87 @@
     }
   },
   {
+    "id": "0d2ad056-6c92-5677-96d6-14b337f03538",
+    "pack": "secrets-of-magic",
+    "kind": "archetype",
+    "slug": "archetype:flexible-spellcaster",
+    "name": "Flexible Spellcaster",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've learned how to cast spells flexibly, blending the best elements of spontaneous and prepared spellcasting at the cost of casting fewer spells each day."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "header": [
+          [
+            {
+              "type": "text",
+              "text": "Restricted Spell Slots"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "When applying this archetype to a class that grants additional spell slots with restrictions, such as the specialist wizard's specialist school spells or the cleric's divine font, you still gain those additional slots, but they work as normal for your class, and they don't add more spells to your spell collection. A healing font grants you additional spell slots to cast "
+              },
+              {
+                "type": "text",
+                "text": "heal",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " spells of the highest rank you can cast, but doesn't add "
+              },
+              {
+                "type": "text",
+                "text": "heal",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " to your spell collection. A harming font does the same for the "
+              },
+              {
+                "type": "text",
+                "text": "harm",
+                "marks": ["emphasis"]
+              },
+              {
+                "type": "text",
+                "text": " spell. As a specialist wizard, you prepare one spell per level from your specialty school, which also aren't added to your spell collection."
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.4YtHynO8i1a33zo9"
+    },
+    "data": {
+      "dedication": "9afc6433-5bf8-5462-8c06-82f5449ef03c"
+    }
+  },
+  {
     "id": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a",
     "pack": "secrets-of-magic",
     "kind": "archetype",
@@ -446,6 +527,106 @@
     "data": {
       "dedication": "3da6aa68-ac34-5549-aa38-7fc4feea1454",
       "multiclass": "7ea05af0-ca8f-5259-ae53-50a2b1d0c1b8"
+    }
+  },
+  {
+    "id": "d37be825-a2ba-5c06-a9e6-f1dfb288a796",
+    "pack": "secrets-of-magic",
+    "kind": "archetype",
+    "slug": "archetype:wellspring-mage",
+    "name": "Wellspring Mage",
+    "rarity": "rare",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rare"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The source of your magic buckles against your control, always pressing to be released."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "8th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Energetic Resonance, Spell Relay; "
+          },
+          {
+            "type": "text",
+            "text": "10th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Surging Might; "
+          },
+          {
+            "type": "text",
+            "text": "16th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Scintillating Spell; "
+          },
+          {
+            "type": "text",
+            "text": "18th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Echoing Spell"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.zj9z2BwVX6TLHdx3"
+    },
+    "data": {
+      "dedication": "9a00d534-3021-58ec-a72d-96890cb55a91"
     }
   }
 ]

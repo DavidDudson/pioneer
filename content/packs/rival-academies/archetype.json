@@ -293,5 +293,73 @@
         }
       ]
     }
+  },
+  {
+    "id": "7ebfe0ee-40ca-5917-968b-102959352be0",
+    "pack": "rival-academies",
+    "kind": "archetype",
+    "slug": "archetype:runelord",
+    "name": "Runelord",
+    "rarity": "rare",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rival-academies"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rare"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You've learned arcane magic, following the path of the runelords. You learn the secrets of runic magic, the building blocks of magic. But be warned: You might succumb to sin in your pursuit of power. The seven runes held in highest regard by the runelords echo the addictive power of the seven sins."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Beyond the runes themselves, you also learn the techniques of the ancient runelords. You learn to use their signature weapons and can acquire the secrets of the ancient magic items called "
+          },
+          {
+            "type": "text",
+            "text": "aeon stones",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ", embedding them into your skin."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.09VwtSsYldMkVzU1"
+    },
+    "data": {
+      "dedication": "801a5233-8eec-598f-a033-4f07708fa116"
+    }
   }
 ]

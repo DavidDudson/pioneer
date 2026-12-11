@@ -989,7 +989,8 @@
           "text": "Bespell Strikes",
           "predicate": ["feat:bespell-strikes"]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -1870,7 +1871,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -2583,7 +2585,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   },
   {
@@ -6841,7 +6844,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   },
   {
@@ -8958,7 +8962,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -11403,7 +11408,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -11987,7 +11993,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   },
   {
@@ -15631,7 +15638,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   },
   {
@@ -16572,7 +16580,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -17155,7 +17164,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -17616,7 +17626,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -18021,7 +18032,8 @@
         "triggerEvent": {
           "event": "turn-start"
         }
-      }
+      },
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   },
   {
@@ -18085,7 +18097,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -18336,7 +18349,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -20545,7 +20559,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
     }
   },
   {
@@ -20677,7 +20692,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "88de0e2e-ba5b-501a-9d26-acac46474ecc"
     }
   }
 ]

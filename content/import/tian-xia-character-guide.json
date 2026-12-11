@@ -2555,34 +2555,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "heritage:dijiang",
-      "foundry": "Compendium.pf2e.heritages.Item.TXBsQbzDg1AjJnop",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.TRqoeYfGAFjQbviF"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:gandharva",
-      "foundry": "Compendium.pf2e.heritages.Item.lBSO9RuEUv2P4rnp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.TRqoeYfGAFjQbviF"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "heritage:healer-samsaran",
       "foundry": "Compendium.pf2e.heritages.Item.NK88lPzi3SDAT8w5",
       "gaps": [
@@ -2636,34 +2608,6 @@
             "property": "other-tags",
             "value": "hungerseed-horns"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:kanchil",
-      "foundry": "Compendium.pf2e.heritages.Item.5WkhF3JYISElgMLL",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.TRqoeYfGAFjQbviF"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:leungli",
-      "foundry": "Compendium.pf2e.heritages.Item.wxQwFQGsg6yDiMmN",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.TRqoeYfGAFjQbviF"
         }
       ]
     },
@@ -2763,20 +2707,6 @@
             "path": "system.attributes.ancestryhp",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "heritage:palace-echoes-kitsune",
-      "foundry": "Compendium.pf2e.heritages.Item.SienSObWb4deLQig",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.4BL5wf1VF9feC2rY"
         }
       ]
     },

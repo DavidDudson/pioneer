@@ -6632,12 +6632,6 @@
           "raw": "class-2"
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][statistic]"
         },
@@ -6744,20 +6738,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:blood-calls-blood",
-      "foundry": "Compendium.pf2e.feats-srd.Item.svBQNCS2ZCPlKm6f",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:bloodrager-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.EcyPTxSwtdqrOtxY",
       "gaps": [
@@ -6766,12 +6746,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",
@@ -6874,20 +6848,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:call-the-hunt",
-      "foundry": "Compendium.pf2e.feats-srd.Item.syIPNelJTQSkErvu",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -7500,12 +7460,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.Iqlv8dQHGweSNW7V",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
         }
@@ -7668,34 +7622,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:hematocritical",
-      "foundry": "Compendium.pf2e.feats-srd.Item.AY3XRv2j0cZvHaks",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:heroic-defiance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.81jVmGF9Uo9dp2dI",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:hurl-at-the-horizon",
       "foundry": "Compendium.pf2e.feats-srd.Item.VTmRh5FJTxo4btKO",
       "gaps": [
@@ -7815,20 +7741,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:interrogate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.uFxUj8OgX04w5MXp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:journey-of-the-sky-chariot",
       "foundry": "Compendium.pf2e.feats-srd.Item.zxP9xHpChl9y8wNW",
       "gaps": [
@@ -7856,20 +7768,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:know-thy-doom",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fs2zVzyXrn5yqGqd",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8074,20 +7972,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:multifaceted-will",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LBfLDfLnCFn1iy5h",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:mythic-containment",
       "foundry": "Compendium.pf2e.feats-srd.Item.y3E0V6Nmq7HElfDT",
       "gaps": [
@@ -8120,12 +8004,6 @@
             "type": "custom",
             "value": "floor(@actor.level/2)"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8167,48 +8045,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:patron-reborn",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5jsMIFF9uYekQZpU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:patrons-glamour",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ejGRaQTZYWFSFIW0",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:patrons-whisper",
-      "foundry": "Compendium.pf2e.feats-srd.Item.byLeVAcRoSWgT5DK",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:piercing-doom",
       "foundry": "Compendium.pf2e.feats-srd.Item.4bKTV1UHBP3qSjzr",
       "gaps": [
@@ -8229,12 +8065,6 @@
             "option": "piercing-doom",
             "toggleable": true
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8290,20 +8120,6 @@
             "type": "{item|flags.system.rulesSelections.proteankinResistance}",
             "value": "max(floor(@actor.level/2),1)"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:razors-edge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Qt8sVqczbolTMZZ2",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8405,12 +8221,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.QRqs9NIWeh0ONRSP",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
         }
@@ -8511,12 +8321,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8531,12 +8335,6 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         },
         {
           "type": "enricher",
@@ -8609,12 +8407,6 @@
             "property": "weapon-traits",
             "value": "death"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8668,29 +8460,9 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:siphon-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XKAlLI17siAXFFyD",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:slay",
       "foundry": "Compendium.pf2e.feats-srd.Item.tDd3I3H4ISJ3Izrw",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
@@ -8700,29 +8472,9 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:spear-of-doom",
-      "foundry": "Compendium.pf2e.feats-srd.Item.wixpmBQ5dNm3VMFk",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:spelldrinker",
       "foundry": "Compendium.pf2e.feats-srd.Item.XhblStN7dwnWKmrO",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -8793,20 +8545,6 @@
             "property": "area-size",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:spiritual-secret",
-      "foundry": "Compendium.pf2e.feats-srd.Item.F7zgzUn7ZLNSXhy4",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -8897,12 +8635,6 @@
       "slug": "feat:surging-blood-magic",
       "foundry": "Compendium.pf2e.feats-srd.Item.LLhVVhDPv9Z8Kd1k",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -8995,20 +8727,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:unstable-patronage",
-      "foundry": "Compendium.pf2e.feats-srd.Item.k4u6s0S8N7fBY2fi",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:unstoppable-force",
       "foundry": "Compendium.pf2e.feats-srd.Item.6xLDfQYA1pHzGRG2",
       "gaps": [
@@ -9053,12 +8771,6 @@
           "raw": "class-2"
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]][skill]"
         },
@@ -9069,20 +8781,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:vindicators-judgment",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Z9hrpFRKfLGMJXFp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -9168,28 +8866,8 @@
           "raw": "class-2"
         },
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:watcher-on-the-wall",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FAO6p3pFiFF0QwCc",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -9211,12 +8889,6 @@
       "slug": "feat:zealous-inevitability",
       "foundry": "Compendium.pf2e.feats-srd.Item.eaw645inkbHNylgC",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@Check[traits]"

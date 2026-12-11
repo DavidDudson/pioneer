@@ -1002,6 +1002,106 @@
     }
   },
   {
+    "id": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10",
+    "pack": "guns-and-gears",
+    "kind": "archetype",
+    "slug": "archetype:spellshot",
+    "name": "Spellshot",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "guns-and-gears"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Uncommon"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Spellshots aren't ordinary gunslingers. They come from a tradition of ancient secrets and principles, which they temper with modern innovation and perspective. Spellshots combine magical power into the art of gunplay to create a distinct and mystical way known only to spellshots, enigmatic and unavailable to other gunslingers. The first to identify themselves as spellshots tied their magical traditions to the history of the Star Code and the Crowned Regents in Arcadia. Ancient, reclusive crafters known as the Crowned Regents created star guns, the legendary magical firearms that shoot white-hot blasts of energy. Wielders of star guns became bound together by the Star Code—a set of cultural expectations that defined how one should behave while using these powerful weapons. You can find more information about star guns, the Crowned Regents, and the Star Code in Guns & Gears. While spellshot traditions spread from Arcadia, they're still rare in the Inner Sea region."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "4th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Basic Arcana, Basic Wizard Spellcasting; "
+          },
+          {
+            "type": "text",
+            "text": "6th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Advanced Arcana "
+          },
+          {
+            "type": "text",
+            "text": "8th:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Arcane Breadth; "
+          },
+          {
+            "type": "text",
+            "text": "12th:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Expert Wizard Spellcasting"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.FJGPBhYmD7xTFsrW"
+    },
+    "data": {
+      "dedication": "9847a0c7-d6dc-57bc-a139-8efb23e0f878"
+    }
+  },
+  {
     "id": "411bb6cf-6bd4-5a98-9e78-d230299e5c5d",
     "pack": "guns-and-gears",
     "kind": "archetype",

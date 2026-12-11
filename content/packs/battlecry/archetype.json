@@ -459,6 +459,97 @@
     }
   },
   {
+    "id": "88de0e2e-ba5b-501a-9d26-acac46474ecc",
+    "pack": "battlecry",
+    "kind": "archetype",
+    "slug": "archetype:munitions-master",
+    "name": "Munitions Master",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "battlecry"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Uncommon"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Invention often springs from necessity, and nothing creates necessity like war. While many inventors innovate new tools or seek fortune or fame, the munitions master seeks an edge in battle, one that might mean the difference between victory and defeat for their side. They aim to bring the sheer destructive power of siege weapons to a more compact and personal scale so that they can be deployed anywhere they are needed."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The portable light mortar used by munitions masters first appeared in Dongun Hold, a collaboration between Dongun siege weapon operators and Alkenstar inventors."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Additional Feats:",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "6th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Field Artillery; "
+          },
+          {
+            "type": "text",
+            "text": "16th",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Master Siege Engineer"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.gZVjoq3A0Ny1dKvI"
+    },
+    "data": {
+      "dedication": "b577b449-ab4e-5fe9-af60-8605e1eadd49"
+    }
+  },
+  {
     "id": "ea1f9da5-204d-5d3c-b445-00cc47a953fd",
     "pack": "battlecry",
     "kind": "archetype",
@@ -508,6 +599,65 @@
     },
     "data": {
       "dedication": "5047df2c-c9b2-55e8-9881-1fca355d92af"
+    }
+  },
+  {
+    "id": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da",
+    "pack": "battlecry",
+    "kind": "archetype",
+    "slug": "archetype:war-mage",
+    "name": "War Mage",
+    "rarity": "uncommon",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "battlecry"
+      }
+    ],
+    "description": [
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Uncommon"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You learned the arcane craft at a war college, focusing less on theory and scholarship and more on applied magic and how best to leverage spellcraft on the battlefield. You were schooled in arcana, tried and tested in war, and learned how and when best to employ those spells to turn the tide of battle. Your training included lessons on swordplay and the upkeep of armor alongside the preparation of spells and the deciphering of arcane runes."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "There are many war colleges that provide this specialized training. Perhaps you were schooled in one of Molthune's military academies, or as part of your military training in Taldor or Qadira. Regardless of the source, your unique skills make your combat magic some of the most potent on Golarion."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.NkQidn5vlt6U1EFv"
+    },
+    "data": {
+      "dedication": "8752468f-1f4c-5e6f-929c-ad47b3986d84"
     }
   }
 ]

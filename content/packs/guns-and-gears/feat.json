@@ -2395,7 +2395,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10"
     }
   },
   {
@@ -9682,7 +9683,8 @@
           "per": "round"
         },
         "selfEffect": "f0489e78-7863-54e2-9d9d-69a45481f1a4"
-      }
+      },
+      "archetype": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10"
     }
   },
   {
@@ -14586,7 +14588,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10"
     }
   },
   {
@@ -17981,7 +17984,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10"
     }
   },
   {
@@ -18080,7 +18084,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "d6bdca4f-c326-5a94-9c5c-0da9fb5bfb10"
     }
   },
   {
