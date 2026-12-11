@@ -247,7 +247,12 @@
         }
       },
       "traditions": ["divine", "occult"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 10,
+        "unit": "minute"
+      }
     }
   },
   {
@@ -1174,7 +1179,11 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "until",
+        "until": "next-turn-start"
+      }
     }
   },
   {
@@ -1644,7 +1653,13 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "sustained": true
+      }
     }
   },
   {
@@ -3376,7 +3391,11 @@
         "feet": 60
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "until",
+        "until": "next-turn-start"
+      }
     }
   },
   {

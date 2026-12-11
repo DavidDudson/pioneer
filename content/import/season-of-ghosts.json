@@ -5436,38 +5436,6 @@
     {
       "type": "entry",
       "pack": "season-of-ghosts",
-      "slug": "spell:fateful-condemnation",
-      "foundry": "Compendium.pf2e.spells-srd.Item.ReUoodsqUYSTwSgE",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
-      "slug": "spell:lifes-flowing-river",
-      "foundry": "Compendium.pf2e.spells-srd.Item.CgekONDD5jIxL8oM",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
       "slug": "weapon:branch-of-the-great-sugi",
       "foundry": "Compendium.pf2e.equipment-srd.Item.h7RtjyqHouB3pGgr",
       "gaps": [

@@ -1699,22 +1699,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "spell:unbreaking-wave-containment",
-      "foundry": "Compendium.pf2e.spells-srd.Item.axYqY70kYu2lN20R",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "weapon:goo-grenade-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.SAtG9jrqey2y8EGb",
       "gaps": [

@@ -170,7 +170,11 @@
       },
       "traditions": [],
       "damage": [],
-      "dismiss": true
+      "dismiss": true,
+      "range": {
+        "type": "feet",
+        "feet": 60
+      }
     }
   },
   {

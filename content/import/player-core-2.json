@@ -16114,20 +16114,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "ritual:astral-projection",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4Cntq9odgW6xMpAs",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "yourself and up to 5 willing creatures"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "ritual:clone",
       "foundry": "Compendium.pf2e.spells-srd.Item.pZr1xrCpaSu6qrXU",
       "gaps": [
@@ -16178,15 +16164,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature of a level no greater than double the inveigle ritual's rank"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 year or until dismissed",
-            "sustained": false
-          }
         }
       ]
     },
@@ -16431,20 +16408,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "up to 12 creatures you know by name and have met in person"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "spell:elemental-blast",
-      "foundry": "Compendium.pf2e.spells-srd.Item.Qlp8G3knwLGhAxQ0",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "range.value",
-          "raw": "30 feet (burst only)"
         }
       ]
     },
@@ -16791,14 +16754,6 @@
       "slug": "spell:whispers-of-the-void",
       "foundry": "Compendium.pf2e.spells-srd.Item.FwW2asotQE8dH1WP",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[formula]"

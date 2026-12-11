@@ -6394,6 +6394,10 @@
             "formula": "2d6"
           }
         ]
+      },
+      "range": {
+        "type": "feet",
+        "feet": 30
       }
     },
     "supersedes": ["eeee15c1-25bb-51c0-b502-6fcbb6d62f85"]

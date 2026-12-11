@@ -693,7 +693,11 @@
         }
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 60
+      }
     }
   },
   {
@@ -5008,6 +5012,18 @@
           {
             "key": "w2gt4uxjia7eqhsi",
             "formula": "1d10"
+          }
+        ]
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
           }
         ]
       }
@@ -9392,6 +9408,14 @@
                 "kinds": ["damage"]
               }
             ]
+          }
+        ]
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature"
           }
         ]
       }
@@ -13879,7 +13903,19 @@
         }
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          }
+        ]
+      }
     },
     "supersedes": ["39725f6e-6ef5-5779-a31a-e5010c320ae4"]
   },
@@ -14983,7 +15019,11 @@
         "unit": "minute"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 120
+      }
     },
     "supersedes": ["4b52f4a7-a492-5156-bd7d-ac9502c80a60"]
   },
@@ -16504,7 +16544,23 @@
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
       "damage": [],
-      "dismiss": true
+      "dismiss": true,
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          },
+          {
+            "count": 1,
+            "of": "familiar"
+          }
+        ]
+      }
     }
   },
   {
@@ -18374,7 +18430,19 @@
         }
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          }
+        ]
+      }
     }
   },
   {
@@ -18837,7 +18905,19 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "divine", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          }
+        ]
+      }
     }
   },
   {
@@ -35187,7 +35267,11 @@
         }
       },
       "traditions": ["arcane", "divine", "occult"],
-      "damage": []
+      "damage": [],
+      "range": {
+        "type": "feet",
+        "feet": 100
+      }
     }
   },
   {
@@ -37116,7 +37200,19 @@
         "unit": "minute"
       },
       "traditions": ["occult", "primal"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          }
+        ]
+      }
     },
     "supersedes": ["cbe66b86-4ec9-503b-959a-eb4cebc1c790"]
   },
@@ -37475,7 +37571,19 @@
         "sustained": true
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "eidolon"
+          },
+          {
+            "count": 1,
+            "of": "familiar"
+          }
+        ]
+      }
     },
     "supersedes": ["11019b40-9d55-5fde-b63d-acc5beaacc67"]
   },
@@ -40895,7 +41003,12 @@
         ]
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "round"
+      }
     },
     "supersedes": ["945f673f-0c36-5e2f-b2a3-84554159caca"]
   },

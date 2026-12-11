@@ -2248,15 +2248,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "The city-state of Pol-Bailax"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "instantaneous",
-            "sustained": false
-          }
         }
       ]
     },

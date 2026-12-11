@@ -17398,7 +17398,15 @@
         "unit": "hour"
       },
       "traditions": ["arcane", "divine", "occult"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature"
+          }
+        ]
+      }
     }
   },
   {
@@ -17999,7 +18007,19 @@
         "unit": "hour"
       },
       "traditions": ["primal"],
-      "damage": []
+      "damage": [],
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "companion"
+          },
+          {
+            "count": 1,
+            "of": "eidolon"
+          }
+        ]
+      }
     }
   },
   {

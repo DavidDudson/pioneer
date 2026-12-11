@@ -11631,22 +11631,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:hymn-of-healing",
-      "foundry": "Compendium.pf2e.spells-srd.Item.gSUQlTDYoLDGAsCP",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "heightening",
-          "raw": {
-            "damage": {}
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:ignite-ambition",
       "foundry": "Compendium.pf2e.spells-srd.Item.Dj44lViYKvOJ8a53",
       "gaps": [

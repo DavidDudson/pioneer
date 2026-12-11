@@ -48,8 +48,12 @@ const TIME_UNITS: ReadonlyMap<string, SpellTimeUnit> = new Map(
   Object.values(SpellTimeUnit).map((unit) => [unit, unit]),
 );
 
+/** A pointer to the description that adds nothing to the structure: "1 minute (see text)", "30 feet (see description)". */
+const SEE_TEXT = /\s*\((?:see (?:text|below|description)|burst only)\)$/u;
+
+/** The text lower-cased and trimmed, without a trailing pointer to the description. */
 function words(text: string): string {
-  return text.trim().toLowerCase();
+  return text.trim().toLowerCase().replace(SEE_TEXT, '');
 }
 
 /** `{ count, unit }` from "10 minutes", or undefined. */
@@ -109,8 +113,8 @@ export function castTimeOf(text: string): object | undefined {
   return actionsOrTimeOf(value) ?? singleCastTimeOf(value);
 }
 
-/** "30 feet", "1,000 feet". */
-const FEET = /^(?<feet>\d[\d,]*) feet$/u;
+/** "30 feet", "1,000 feet", "60 ft", and Foundry's bare "30". */
+const FEET = /^(?<feet>\d[\d,]*)(?: feet| ft)?$/u;
 
 /** "100 miles", "1 mile". */
 const MILES = /^(?<miles>\d[\d,]*) miles?$/u;
@@ -164,12 +168,22 @@ const UNTIL: ReadonlyMap<string, object> = new Map([
   ['until the end of your turn', { until: SpellDurationEnd.TurnEnd }],
   ['until the end of the current turn', { until: SpellDurationEnd.TurnEnd }],
   ['until the start of your next turn', { until: SpellDurationEnd.NextTurnStart }],
+  ['until the beginning of your next turn', { until: SpellDurationEnd.NextTurnStart }],
   ['until the end of your next turn', { until: SpellDurationEnd.NextTurnEnd }],
   ["until the end of the target's next turn", { until: SpellDurationEnd.NextTurnEnd, of: TurnOwner.Target }],
   ["until the end of your target's next turn", { until: SpellDurationEnd.NextTurnEnd, of: TurnOwner.Target }],
   ['until your next daily preparations', { until: SpellDurationEnd.DailyPreparations }],
   ['until the next time you make your daily preparations', { until: SpellDurationEnd.DailyPreparations }],
+  ['until you next make your daily preparations', { until: SpellDurationEnd.DailyPreparations }],
 ]);
+
+/** Foundry's word for a spell with no duration, which is how an instant spell is written. */
+const INSTANTANEOUS = 'instantaneous';
+
+/** Whether the duration text is Foundry's word for no duration: the caller leaves the field out. */
+export function isInstantaneous({ value, sustained }: FoundryDurationText): boolean {
+  return !sustained && words(value) === INSTANTANEOUS;
+}
 
 /** Foundry's `duration`: its text, and whether the spell is sustained. */
 export interface FoundryDurationText {
@@ -188,6 +202,9 @@ const VARIES: ReadonlySet<string> = new Set([
 
 /** "up to 10 minutes": a time the caster may end sooner. */
 const UP_TO = 'up to ';
+
+/** "1 year or until dismissed": a time the caster may end sooner, as "up to" says. */
+const OR_UNTIL_DISMISSED = ' or until dismissed';
 
 /** "sustained up to 1 minute", one side of a choice. */
 const SUSTAINED_UP_TO = 'sustained up to ';
@@ -210,6 +227,14 @@ function rolledOf(value: string): object | undefined {
 
 /** A time, up to a time, or sustained up to a time, as the wording says. */
 function timedOf(value: string): object | undefined {
+  const dismissible = value.endsWith(OR_UNTIL_DISMISSED)
+    ? timeOf(value.slice(0, -OR_UNTIL_DISMISSED.length))
+    : undefined;
+
+  if (dismissible !== undefined) {
+    return { type: SpellDurationType.Time, ...dismissible, upTo: true };
+  }
+
   const time = timeOf(value);
 
   if (time !== undefined) {

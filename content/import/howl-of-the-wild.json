@@ -3959,23 +3959,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "spell:albatross-curse",
-      "foundry": "Compendium.pf2e.spells-srd.Item.93SjFTGJUTTmAt6j",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 minute (see text)",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "spell:blood-in-the-water",
       "foundry": "Compendium.pf2e.spells-srd.Item.CXpOlv2ZZq2jVbRX",
       "gaps": [
@@ -3984,20 +3967,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature that can bleed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "spell:canopy-crawler",
-      "foundry": "Compendium.pf2e.spells-srd.Item.3JQPqtE7fkscP3f6",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "target.value",
-          "raw": "yourself or your animal companion"
         }
       ]
     },

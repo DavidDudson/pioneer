@@ -7104,15 +7104,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "one inanimate object of 1 Bulk or less"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 week (see text)",
-            "sustained": false
-          }
         }
       ]
     },
@@ -7233,23 +7224,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "spell:boots-on-the-ground",
-      "foundry": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "Until you next make your daily preparations",
-            "sustained": false
-          }
         }
       ]
     },

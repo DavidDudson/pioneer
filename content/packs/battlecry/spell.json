@@ -678,7 +678,11 @@
         "feet": 100
       },
       "traditions": ["arcane", "occult"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "until",
+        "until": "daily-preparations"
+      }
     }
   },
   {

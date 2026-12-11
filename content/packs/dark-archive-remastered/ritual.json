@@ -618,6 +618,17 @@
           }
         ],
         "casters": 3
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 5,
+            "upTo": true,
+            "of": "creature",
+            "qualifiers": ["willing"]
+          }
+        ],
+        "you": "and"
       }
     },
     "supersedes": ["617a7a59-0270-55f0-9523-9eedb7518b2a"]
