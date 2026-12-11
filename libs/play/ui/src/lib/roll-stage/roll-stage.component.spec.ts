@@ -1,3 +1,4 @@
+import { Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { DamageTone } from '@pioneer/frontier';
@@ -47,9 +48,29 @@ const PERCEPTION: RollPresentation = {
   groups: [],
 };
 
+/** The real presenter, noting every hold the toast asked for. */
+@Injectable()
+class RecordingPresenter extends RollPresenter {
+  public readonly holds: Array<boolean> = [];
+
+  public override hold(held: boolean): void {
+    this.holds.push(held);
+    super.hold(held);
+  }
+}
+
+/** A roll log that counts how often it was opened. */
+class RecordingLog {
+  public opened = 0;
+
+  public readonly open = (): void => {
+    this.opened += 1;
+  };
+}
+
 interface Rendered {
   readonly fixture: ComponentFixture<RollStage>;
-  readonly presenter: RollPresenter;
+  readonly presenter: RecordingPresenter;
   readonly surfaces: Array<HTMLElement>;
 }
 
@@ -64,12 +85,31 @@ async function render(): Promise<Rendered> {
 
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({
-    providers: [providePlayUiI18nTesting(), { provide: DICE_ROLLER_FACTORY, useValue: factory }],
+    providers: [
+      providePlayUiI18nTesting(),
+      { provide: DICE_ROLLER_FACTORY, useValue: factory },
+      { provide: RollPresenter, useClass: RecordingPresenter },
+    ],
   });
   const fixture = TestBed.createComponent(RollStage);
   await fixture.whenStable();
 
-  return { fixture, presenter: TestBed.inject(RollPresenter), surfaces };
+  // SAFETY: RollPresenter is provided with useClass RecordingPresenter just above, so the injected instance is one.
+  return { fixture, presenter: TestBed.inject(RollPresenter) as RecordingPresenter, surfaces };
+}
+
+/** Renders with motion reduced, presents `roll` and returns the toast's status region. */
+interface Toast extends Rendered {
+  readonly status: Element | null;
+}
+
+async function toastFor(roll: RollPresentation): Promise<Toast> {
+  reduceMotion(true);
+  const rendered = await render();
+  rendered.presenter.present(roll);
+  await rendered.fixture.whenStable();
+
+  return { ...rendered, status: hostOf(rendered.fixture).querySelector('[role="status"]') };
 }
 
 function hostOf(fixture: ComponentFixture<RollStage>): HTMLElement {
@@ -95,11 +135,7 @@ describe(RollStage, () => {
   });
 
   it('names the result in the toast: the total, the roll and the damage type, coloured by that type', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(FIREBALL);
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status } = await toastFor(FIREBALL);
     expect(status?.textContent).toContain('21');
     expect(status?.textContent).toContain('Fireball');
     expect(status?.textContent).toContain('Fire');
@@ -117,61 +153,52 @@ describe(RollStage, () => {
   it('opens the roll log from its toast button and puts the toast away', async () => {
     reduceMotion(true);
     const { fixture, presenter } = await render();
-    const open = vi.fn<() => void>();
-    TestBed.inject(RollLogLauncher).register(open);
+    const log = new RecordingLog();
+    TestBed.inject(RollLogLauncher).register(log.open);
     presenter.present(PERCEPTION);
     await fixture.whenStable();
     const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
     expect(button?.textContent.trim()).toBe('Roll log');
     button?.click();
     await fixture.whenStable();
-    expect(open).toHaveBeenCalledTimes(1);
+    expect(log.opened).toBe(1);
     expect(presenter.toast()).toBeUndefined();
   });
 
   it('holds the toast while its button has the pointer or focus', async () => {
     reduceMotion(true);
     const { fixture, presenter } = await render();
-    TestBed.inject(RollLogLauncher).register(vi.fn<() => void>());
-    const hold = vi.spyOn(presenter, 'hold');
+    TestBed.inject(RollLogLauncher).register(new RecordingLog().open);
     presenter.present(PERCEPTION);
     await fixture.whenStable();
     const button = hostOf(fixture).querySelector<HTMLButtonElement>('[role="status"] button');
     // Mouseenter does not bubble, so it goes to the toast the button sits in.
     button?.closest('fr-toast')?.dispatchEvent(new MouseEvent('mouseenter'));
-    expect(hold).toHaveBeenLastCalledWith(true);
+    expect(presenter.holds).toStrictEqual([true]);
     button?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    expect(hold).toHaveBeenCalledTimes(2);
+    expect(presenter.holds).toStrictEqual([true, true]);
     button?.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
-    expect(hold).toHaveBeenLastCalledWith(false);
+    expect(presenter.holds).toStrictEqual([true, true, false]);
   });
 
   it('names the degree a check reached and what it does in the toast', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(withDegree(PERCEPTION, DegreeOfSuccess.Success, BASIC_REFLEX));
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status } = await toastFor(withDegree(PERCEPTION, DegreeOfSuccess.Success, BASIC_REFLEX));
     expect(status?.textContent).toContain('Success');
     expect(status?.textContent).toContain('Takes half damage');
   });
 
   it('shows the dice total beside what a basic save left of it', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present({ ...FIREBALL, lines: [SAVED_LINE] });
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status } = await toastFor({ ...FIREBALL, lines: [SAVED_LINE] });
     expect(status?.textContent).toContain('10');
     expect(status?.textContent).toContain('of 21');
   });
 
   it('names a natural 20 and a natural 1 in the toast apart from the degree, and edges the toast', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present({ ...withDegree(PERCEPTION, DegreeOfSuccess.Failure), natural: Natural.High });
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status, fixture, presenter } = await toastFor({
+      ...withDegree(PERCEPTION, DegreeOfSuccess.Failure),
+      natural: Natural.High,
+    });
+
     expect(status?.textContent).toContain('Natural 20!');
     expect(status?.textContent).toContain('Failure');
     expect(status?.querySelector('.border-celebrate')).not.toBeNull();
@@ -190,11 +217,7 @@ describe(RollStage, () => {
   });
 
   it('shows one toast row per damage type, each in its own colour', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(LONGSWORD);
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status } = await toastFor(LONGSWORD);
     expect(status?.querySelector('.text-damage-physical')?.textContent.trim()).toBe('25');
     expect(status?.querySelector('.text-damage-fire')?.textContent.trim()).toBe('10');
     expect(status?.textContent).toContain('Slashing');
@@ -202,11 +225,7 @@ describe(RollStage, () => {
   });
 
   it('shows an untyped roll in the default colour with no type name', async () => {
-    reduceMotion(true);
-    const { fixture, presenter } = await render();
-    presenter.present(PERCEPTION);
-    await fixture.whenStable();
-    const status = hostOf(fixture).querySelector('[role="status"]');
+    const { status } = await toastFor(PERCEPTION);
     expect(status?.textContent).toContain('16');
     expect(status?.querySelector('[class*="text-damage-"]')).toBeNull();
   });

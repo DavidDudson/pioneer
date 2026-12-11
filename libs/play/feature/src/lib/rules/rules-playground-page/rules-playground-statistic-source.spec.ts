@@ -6,11 +6,13 @@ import type { LoadStatisticDefinitions } from '../statistic-sources';
 import { chooseSchema, openPlayground, pageText, present, pressIn, textAreas } from './playground-harness';
 
 /** Lets the scripted loader's settled promise run its continuation, then renders. */
-async function settle(harness: RouterTestingHarness): Promise<void> {
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, 0);
-  });
+async function settle(harness: RouterTestingHarness, passes = 5): Promise<void> {
+  // Each stable pass lets the settled load's continuation run and render.
   await harness.fixture.whenStable();
+
+  if (passes > 1) {
+    await settle(harness, passes - 1);
+  }
 }
 
 const PACK_DEFINITIONS =
