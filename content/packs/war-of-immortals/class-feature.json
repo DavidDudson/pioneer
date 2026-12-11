@@ -183,7 +183,769 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellcastingEntry",
+        "slug": "animist",
+        "tradition": "divine",
+        "attribute": "wis",
+        "preparation": "prepared"
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "animist-apparition",
+        "tradition": "divine",
+        "attribute": "wis",
+        "preparation": "spontaneous"
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "expert",
+        "predicate": ["feature:expert-spellcaster"]
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "master",
+        "predicate": ["feature:master-spellcaster"]
+      },
+      {
+        "key": "Proficiency",
+        "selector": "spellcasting",
+        "rank": "legendary",
+        "predicate": ["feature:legendary-spellcaster"]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": "cantrip",
+        "value": 2
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 1,
+        "value": 1
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 1,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 2]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 3]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 4]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 6]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 8]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 9]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 6,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 6,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 12]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 7,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 7,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 14]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 8,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 8,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 16]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 9,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist",
+        "rank": 9,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 18]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": "cantrip",
+        "value": 2
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": "cantrip",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": "cantrip",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 1
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 3]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 9]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 6,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 6,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 7,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 7,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 8,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 8,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 19]
+          }
+        ]
+      },
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 9,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 1,
+        "predicate": [
+          {
+            "lt": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          },
+          {
+            "lt": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 1,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 3]
+          },
+          {
+            "lt": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          },
+          {
+            "lt": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 2,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 5]
+          },
+          {
+            "lt": ["self:level", 7]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          },
+          {
+            "lt": ["self:level", 10]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 10]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 3,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 4,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 7]
+          },
+          {
+            "lt": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 4,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 4,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 5,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 9]
+          },
+          {
+            "lt": ["self:level", 13]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 5,
+        "value": 1,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 5,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 6,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 11]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 7,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 13]
+          },
+          {
+            "lt": ["self:level", 15]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 7,
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          },
+          {
+            "lt": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 7,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 8,
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 15]
+          },
+          {
+            "lt": ["self:level", 19]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 8,
+        "value": 2,
+        "predicate": [
+          {
+            "gte": ["self:level", 19]
+          }
+        ]
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 9,
+        "value": 3,
+        "predicate": [
+          {
+            "gte": ["self:level", 17]
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.h825m7hd9qDO3369"
     },
@@ -2047,6 +2809,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:engineering",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "161eed43-e585-5c4f-a01f-3a11431b5e75"
+          },
+          {
+            "rank": 1,
+            "spell": "d79a21f4-82c0-53b7-a473-84069eb69636"
+          },
+          {
+            "rank": 2,
+            "spell": "d1f43afb-1c79-545c-9563-4dbbdd5a8386"
+          },
+          {
+            "rank": 3,
+            "spell": "0474b135-7232-52c1-beff-221dccc82e78"
+          },
+          {
+            "rank": 4,
+            "spell": "04ad7d29-a93e-5d13-9563-5e013d6ca611"
+          },
+          {
+            "rank": 5,
+            "spell": "efcbeb7d-28bc-5644-abad-cbccad85de79"
+          },
+          {
+            "rank": 6,
+            "spell": "f114430f-40b5-5d20-82b8-28d1eeeb02b7"
+          },
+          {
+            "rank": 7,
+            "spell": "4ad15cff-53aa-57b7-b007-305a777fd09a"
+          },
+          {
+            "rank": 8,
+            "spell": "e63be8c2-c9cf-5e4f-94f2-2012eeb04ef7"
+          },
+          {
+            "rank": 9,
+            "spell": "0c07289f-ca48-58ac-a9e3-3ff2cc46c5f1"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -2450,6 +3258,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:herbalism",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "5ad9a64e-8b2e-5db4-8526-bc713e07778c"
+          },
+          {
+            "rank": 1,
+            "spell": "e18819d9-9490-5428-bcdf-4b00ece3defb"
+          },
+          {
+            "rank": 2,
+            "spell": "83605cb1-fc67-5c38-b409-d40018ea36c4"
+          },
+          {
+            "rank": 3,
+            "spell": "30234e3f-a8be-5813-adf9-a56c58ee261c"
+          },
+          {
+            "rank": 4,
+            "spell": "e377968a-b6db-5100-a6fe-373caa017ce3"
+          },
+          {
+            "rank": 5,
+            "spell": "055bd3d8-a0b8-539f-84f8-4baab9936d67"
+          },
+          {
+            "rank": 6,
+            "spell": "9e74612a-5951-5a86-b13d-31d1a2609c4c"
+          },
+          {
+            "rank": 7,
+            "spell": "ea0b986c-facd-554e-b56b-8d4f2e4d8ab3"
+          },
+          {
+            "rank": 8,
+            "spell": "dc60bdf3-ddf1-5c4a-8919-7ef3688f5f7a"
+          },
+          {
+            "rank": 9,
+            "spell": "302117bc-c48c-50a8-a5e0-ce4093296cee"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -3391,6 +4245,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:genealogy",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "d32836d8-9eeb-52c0-a7f8-6e0bc64ed7c7"
+          },
+          {
+            "rank": 1,
+            "spell": "cfd348d1-c3dd-55bd-a814-5ad8a11e26a2"
+          },
+          {
+            "rank": 2,
+            "spell": "b434b2d9-47e5-519e-a542-6dae12c51157"
+          },
+          {
+            "rank": 3,
+            "spell": "ccdc6296-743d-5a72-bd70-2b26d08a379d"
+          },
+          {
+            "rank": 4,
+            "spell": "50de9888-d8e7-5733-b97c-4f360205e33f"
+          },
+          {
+            "rank": 5,
+            "spell": "d894e516-941a-5425-aad2-92f58eeaccac"
+          },
+          {
+            "rank": 6,
+            "spell": "8863d56b-38f3-5724-80df-c0c7f9a8652f"
+          },
+          {
+            "rank": 7,
+            "spell": "99651215-11b0-5244-8514-74c05a562385"
+          },
+          {
+            "rank": 8,
+            "spell": "9cbca3a7-5a5f-55f3-b53c-29e1dabc9ac2"
+          },
+          {
+            "rank": 9,
+            "spell": "fb2cc36e-8e1c-5149-a202-43938814f46a"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -5191,6 +6091,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:underworld",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "d4cea589-6319-5d13-9109-319b4bbcc6e1"
+          },
+          {
+            "rank": 1,
+            "spell": "4f616729-3f27-5aee-a02e-426f121c6fa3"
+          },
+          {
+            "rank": 2,
+            "spell": "e8221b18-c4c7-5d99-a604-a3cf119d41b1"
+          },
+          {
+            "rank": 3,
+            "spell": "3c7ef298-5d47-58c4-a650-2bec5d4bda5d"
+          },
+          {
+            "rank": 4,
+            "spell": "d5adaa25-524b-5b0b-bdb8-ead3422e725b"
+          },
+          {
+            "rank": 5,
+            "spell": "2d183b4e-d77b-58a3-b2b0-3a2e8b7082b1"
+          },
+          {
+            "rank": 6,
+            "spell": "64000c62-eeaa-5b2e-a340-0a6842e50a1e"
+          },
+          {
+            "rank": 7,
+            "spell": "0e5984dc-6b02-5ee0-81df-9b1749de8f65"
+          },
+          {
+            "rank": 8,
+            "spell": "c162b2c7-aa54-5201-ab21-a2909f5790b3"
+          },
+          {
+            "rank": 9,
+            "spell": "e551a4eb-8b73-5a89-979e-a15f470a28ce"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -5659,6 +6605,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:sailing",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "5448a3aa-c872-5662-9382-c4039b0b21d5"
+          },
+          {
+            "rank": 1,
+            "spell": "c9d16d82-fcfd-5431-9d05-06caca157602"
+          },
+          {
+            "rank": 2,
+            "spell": "bacc25dc-fc88-5b92-9a69-14c56e2e8c04"
+          },
+          {
+            "rank": 3,
+            "spell": "9f40500a-0431-52d2-8285-8923aacd4069"
+          },
+          {
+            "rank": 4,
+            "spell": "83ecbae7-3869-5e99-aa2b-a0fc63454814"
+          },
+          {
+            "rank": 5,
+            "spell": "bb0c1c4f-f273-5089-90d5-cde27bd1b122"
+          },
+          {
+            "rank": 6,
+            "spell": "0badddf1-2d81-5e79-86a2-7af6196dbc03"
+          },
+          {
+            "rank": 7,
+            "spell": "ff5c2fe5-1ca7-5488-a869-2d8a54aff05b"
+          },
+          {
+            "rank": 8,
+            "spell": "bd06ad4f-c772-5cf5-b681-ac85bf76f690"
+          },
+          {
+            "rank": 9,
+            "spell": "c59f4c18-32ac-5cd1-b3d2-7215c3e00868"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -6423,6 +7415,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:fey",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "5ad9a64e-8b2e-5db4-8526-bc713e07778c"
+          },
+          {
+            "rank": 1,
+            "spell": "a3738cb8-aa5d-5084-b250-86fe19b7498d"
+          },
+          {
+            "rank": 2,
+            "spell": "35b74c87-60dd-5bfe-8ede-6996b9af8bd9"
+          },
+          {
+            "rank": 3,
+            "spell": "ed8ad89d-b5e6-5f93-9e80-1368a1e0b8dc"
+          },
+          {
+            "rank": 4,
+            "spell": "06dcb2ac-6b0e-512e-bcc4-7dd4abe5d503"
+          },
+          {
+            "rank": 5,
+            "spell": "888ee328-702c-5823-8023-5f7b1c6f813c"
+          },
+          {
+            "rank": 6,
+            "spell": "54bcf730-ab6d-5ba7-9747-86a6debbd00c"
+          },
+          {
+            "rank": 7,
+            "spell": "c4f7f267-8526-5dd9-9ff8-2ef5d29ac387"
+          },
+          {
+            "rank": 8,
+            "spell": "2044ae9b-f82e-5da7-9208-fef06297ca5a"
+          },
+          {
+            "rank": 9,
+            "spell": "3997d8f7-14a9-5f54-869a-920fa859cd44"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -7847,6 +8885,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:fortune-telling",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "bb73ff19-7c70-5f9f-8c0e-dbd71c099926"
+          },
+          {
+            "rank": 1,
+            "spell": "ce5ba457-89bd-5a85-8d45-2faa300f9d49"
+          },
+          {
+            "rank": 2,
+            "spell": "14ef4b6a-5640-523d-ae50-9e3f4fbf860b"
+          },
+          {
+            "rank": 3,
+            "spell": "bd03779f-21b9-55bd-8656-887b25c8f8dd"
+          },
+          {
+            "rank": 4,
+            "spell": "f16d1dce-4fec-5ce3-982c-beead5f20615"
+          },
+          {
+            "rank": 5,
+            "spell": "d894e516-941a-5425-aad2-92f58eeaccac"
+          },
+          {
+            "rank": 6,
+            "spell": "95b8cc6f-1faa-5469-af73-854d269ffcde"
+          },
+          {
+            "rank": 7,
+            "spell": "1748638c-efed-5899-a084-68570d86b128"
+          },
+          {
+            "rank": 8,
+            "spell": "9cbca3a7-5a5f-55f3-b53c-29e1dabc9ac2"
+          },
+          {
+            "rank": 9,
+            "spell": "c23eeb10-88b1-58d0-9b0e-326d9538d589"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9272,6 +10356,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:hunting",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "411dc034-1932-5468-960c-2c3f40ec20ec"
+          },
+          {
+            "rank": 1,
+            "spell": "0326fd8f-6c36-5184-940b-a36b47e8c4a8"
+          },
+          {
+            "rank": 2,
+            "spell": "95a466ec-ea3e-5586-8d0b-c8240e0db7ac"
+          },
+          {
+            "rank": 3,
+            "spell": "9dfded9c-826b-57e9-989b-6b4ea568d4b8"
+          },
+          {
+            "rank": 4,
+            "spell": "79e90fac-94ea-5c87-b497-9b310bdd7106"
+          },
+          {
+            "rank": 5,
+            "spell": "c6cea9c6-25dd-5c7c-8056-4c7bac1dceba"
+          },
+          {
+            "rank": 6,
+            "spell": "3dcf91db-01f1-596c-96b5-d635c0248044"
+          },
+          {
+            "rank": 7,
+            "spell": "8001267e-7972-5d1d-868f-eaba30e2c938"
+          },
+          {
+            "rank": 8,
+            "spell": "c9e1a46f-ea98-5d01-935a-1d7035a3833b"
+          },
+          {
+            "rank": 9,
+            "spell": "05d5f598-dca0-5144-b846-56f387c85245"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9838,6 +10968,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:volcano",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "5f652603-de54-511c-aead-1966a7166ca8"
+          },
+          {
+            "rank": 1,
+            "spell": "76c1b77f-5a24-58fa-8666-064a16646bc0"
+          },
+          {
+            "rank": 2,
+            "spell": "a82710a0-d6a5-51d2-b9e3-c482058ac281"
+          },
+          {
+            "rank": 3,
+            "spell": "989ec875-261d-5d4f-a181-fedf889f9d4b"
+          },
+          {
+            "rank": 4,
+            "spell": "12b87fec-1e48-544a-8e02-78d8f5b1e78b"
+          },
+          {
+            "rank": 5,
+            "spell": "1516123c-bc37-5053-be15-24201abb1d02"
+          },
+          {
+            "rank": 6,
+            "spell": "86c529b1-5a2f-5bac-9c74-674544b5bd32"
+          },
+          {
+            "rank": 7,
+            "spell": "3e8dbadb-f0b5-5b24-b972-f69766d7aba4"
+          },
+          {
+            "rank": 8,
+            "spell": "1001faa9-fabc-5445-b281-5716b5ccab6d"
+          },
+          {
+            "rank": 9,
+            "spell": "6096b768-43d9-56ca-a7f1-8317781601df"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -9890,7 +11066,30 @@
         ]
       }
     ],
-    "rules": [],
+    "rules": [
+      {
+        "key": "SpellSlots",
+        "entry": "animist-apparition",
+        "rank": 10,
+        "value": 1
+      },
+      {
+        "key": "RepertoireCount",
+        "entry": "animist-apparition",
+        "rank": 10,
+        "value": 1
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": 10,
+            "spell": "512e2cb2-1417-5a87-bf87-3de50988af3e"
+          }
+        ]
+      }
+    ],
     "externalIds": {
       "foundry": "Compendium.pf2e.classfeatures.Item.1MHXjNczVZfVvDP6"
     },
@@ -11477,6 +12676,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:river",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "dee4ed95-62af-5f30-9635-1eb3c726bf18"
+          },
+          {
+            "rank": 1,
+            "spell": "34da213b-dfe6-5e19-b7f5-bfc627cadded"
+          },
+          {
+            "rank": 2,
+            "spell": "1871511d-f694-5e6b-b49d-1e7388909900"
+          },
+          {
+            "rank": 3,
+            "spell": "05b4db87-cfd1-5f29-9624-336f9f13260e"
+          },
+          {
+            "rank": 4,
+            "spell": "f0b4d595-f619-5a11-973d-a30a7c9523ad"
+          },
+          {
+            "rank": 5,
+            "spell": "07ae3cd7-dcbd-519c-a9f0-6c9c385a5139"
+          },
+          {
+            "rank": 6,
+            "spell": "f50577f5-5b90-5b71-9332-57599373b4ec"
+          },
+          {
+            "rank": 7,
+            "spell": "edef6d5a-7894-5363-bee6-6e3d8d08a4f0"
+          },
+          {
+            "rank": 8,
+            "spell": "240fd121-70b7-5355-9f4d-83129346adf0"
+          },
+          {
+            "rank": 9,
+            "spell": "05d5f598-dca0-5144-b846-56f387c85245"
+          }
+        ]
       }
     ],
     "externalIds": {
@@ -12538,6 +13783,52 @@
         "key": "Proficiency",
         "selector": "skill:lore:heraldry",
         "rank": "trained"
+      },
+      {
+        "key": "RepertoireSpells",
+        "entry": "animist-apparition",
+        "spells": [
+          {
+            "rank": "cantrip",
+            "spell": "6dee4f5d-f584-5402-af2a-d3738ec685b3"
+          },
+          {
+            "rank": 1,
+            "spell": "566a10d1-097c-5ee1-b473-4e0ab1475228"
+          },
+          {
+            "rank": 2,
+            "spell": "b76d119e-0d8d-52ad-8cca-1a224c3077ae"
+          },
+          {
+            "rank": 3,
+            "spell": "0474b135-7232-52c1-beff-221dccc82e78"
+          },
+          {
+            "rank": 4,
+            "spell": "b0ec9594-b2b6-5d97-99b8-41cc7ffab5d0"
+          },
+          {
+            "rank": 5,
+            "spell": "5acfec50-394e-5699-9d71-1b03aa194da5"
+          },
+          {
+            "rank": 6,
+            "spell": "8863d56b-38f3-5724-80df-c0c7f9a8652f"
+          },
+          {
+            "rank": 7,
+            "spell": "ad19fa16-a5bd-513e-9a73-32f05671fb03"
+          },
+          {
+            "rank": 8,
+            "spell": "95b7c63e-4dd9-55c2-a4fb-eb4c681949d4"
+          },
+          {
+            "rank": 9,
+            "spell": "95c17b7c-b6ab-509f-97ac-64002004ca80"
+          }
+        ]
       }
     ],
     "externalIds": {
