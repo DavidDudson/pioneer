@@ -6,8 +6,11 @@ import type { ContentPackId, ContentRegistry, VariantRuleId } from '@pioneer/rul
 import { injectQuery } from '@tanstack/angular-query-experimental';
 import type { CreateQueryResult } from '@tanstack/angular-query-experimental';
 
+import { CharacterCompanionStore } from './character-companion-store';
 import { CharacterPackStore } from './character-pack-store';
+import { CharacterStore } from './character-store';
 import { CharacterVariantStore } from './character-variant-store';
+import { companionReadsOf, NO_COMPANION_READS, putCompanionsInForce } from './registry-companions';
 import { putVariantsInForce } from './registry-variants';
 import { SheetContentGate } from './sheet-content-gate';
 
@@ -142,7 +145,10 @@ export function injectContentRegistry(
     }
   });
 
-  return injectQuery(() => {
+  const companions = inject(CharacterCompanionStore, { optional: true });
+  const characters = inject(CharacterStore, { optional: true });
+
+  const query = injectQuery(() => {
     // Off the sheet nothing is homebrew and no variant rule is on. On it the registry waits for both lists.
     // It then builds once, over the right packs and variant rules.
     const listing = packs?.packs;
@@ -157,4 +163,19 @@ export function injectContentRegistry(
 
     return { ...contentRegistryQuery(loader, loaded, content), enabled: mayLoad() && !waiting };
   });
+
+  // The companions change under a loaded registry, so they are recorded on it as they change.
+  effect(() => {
+    const registry = query.data();
+
+    if (registry === undefined || companions === null) {
+      return;
+    }
+
+    const held = companions.companions.data()?.companions;
+    const play = characters?.selected()?.document.play.companions ?? {};
+    putCompanionsInForce(registry, held === undefined ? NO_COMPANION_READS : companionReadsOf(held, play));
+  });
+
+  return query;
 }
