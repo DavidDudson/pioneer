@@ -95,6 +95,8 @@ export const ItemFixture = {
   /** A wand of Fireball: cast once a day at 3rd rank, kept when spent. */
   FireballWand: 'fireball-wand',
   FireballScroll: 'fireball-scroll',
+  /** A mirror bonded to one character, who uses its activation once a day wherever it is. */
+  BondedMirror: 'bonded-mirror',
 } as const;
 
 export type ItemFixture = (typeof ItemFixture)[keyof typeof ItemFixture];
@@ -223,6 +225,15 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       activations: [
         { slug: 'take-to-the-skies', name: 'Take to the Skies', frequency: { max: 1, per: 'hour' }, cost: 'two' },
       ],
+    },
+    traits: ['magical'],
+  },
+  [ItemFixture.BondedMirror]: {
+    kind: ContentKind.Equipment,
+    data: {
+      bulk: 'light',
+      usage: { type: 'bonded' },
+      activations: [{ slug: 'scry', name: 'Scry', frequency: { max: 1, per: 'day' }, cost: 'two' }],
     },
     traits: ['magical'],
   },

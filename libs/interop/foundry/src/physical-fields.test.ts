@@ -63,7 +63,7 @@ describe('usageOf', () => {
     ['implanted', { type: 'implanted' }],
     ['carried', { type: 'carried' }],
     ['other', { type: 'other' }],
-    ['bonded', { type: 'other' }],
+    ['bonded', { type: 'bonded' }],
   ] as const)('%s', (usage, expected) => {
     const log = freshLog();
 
