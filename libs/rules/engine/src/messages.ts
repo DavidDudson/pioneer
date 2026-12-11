@@ -23,4 +23,9 @@ export const EngineMessage = {
   ActionFormCantCast: 'engine.action.formCantCast',
   ActionFormCantSpeak: 'engine.action.formCantSpeak',
   ActionFormNoHands: 'engine.action.formNoHands',
+  PositioningFlanking: 'engine.positioning.flanking',
+  PositioningReactionBlock: 'engine.positioning.reactionBlock',
+  PositioningReactionBlockUnlessHigher: 'engine.positioning.reactionBlockUnlessHigher',
+  PositioningReactionBlocked: 'engine.positioning.reactionBlocked',
+  PositioningLatch: 'engine.positioning.latch',
 } as const;

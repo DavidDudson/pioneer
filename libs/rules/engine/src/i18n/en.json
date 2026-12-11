@@ -36,6 +36,13 @@
       "formCantCast": "Can't cast spells in {form}.",
       "formCantSpeak": "Can't speak in {form}.",
       "formNoHands": "Has no hands to use in {form}."
+    },
+    "positioning": {
+      "flanking": "Your companion counts as flanking from its own space or an empty space within {feet} feet, chosen for each attack.",
+      "reactionBlock": "Creatures your companion threatens can't use reactions triggered by your actions.",
+      "reactionBlockUnlessHigher": "Creatures your companion threatens can't use reactions triggered by your actions, unless their level is higher than yours.",
+      "reactionBlocked": "Your companion threatens it, so it can't react to your actions.",
+      "latch": "Your companion can latch onto a creature you damaged. A smaller creature takes a {feet}-foot Speed penalty and can't Fly while it is latched."
     }
   }
 }
