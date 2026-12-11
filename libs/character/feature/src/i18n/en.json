@@ -1267,7 +1267,7 @@
       "discrepancyWhy": "Why Pioneer's value is what it is",
       "ruleBreaking": "{count, plural, one {# item was kept as imported but breaks a rule} other {# items were kept as imported but break a rule}}.",
       "ruleBreakingReview": "Review them in the inventory",
-      "ruleBreakingPicks": "{count, plural, one {# heritage, language or spell fits no slot, so it was kept as imported but breaks a rule} other {# heritages, languages or spells fit no slot, so they were kept as imported but break a rule}}. Place each in a slot or dismiss it, on the sheet.",
+      "ruleBreakingPicks": "{count, plural, one {# heritage, language, spell or attribute boost fits no slot, so it was kept as imported but breaks a rule} other {# heritages, languages, spells or attribute boosts fit no slot, so they were kept as imported but break a rule}}. Place each in a slot or dismiss it, on the sheet.",
       "ruleBreakingFeats": "{count, plural, one {# feat fits no slot, so it was kept as imported but breaks a rule} other {# feats fit no slot, so they were kept as imported but break a rule}}. Place each in a slot or dismiss it, on the sheet's feats.",
       "statistic": {
         "named": "{name}",

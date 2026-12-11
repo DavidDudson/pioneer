@@ -149,25 +149,23 @@ function placedIn(set: BoostSet, boosts: ImportedBoosts, choices: Record<SlotKey
 
 /**
  * The boosts of a Gradual Attribute Boosts `set`, each in the slot of the level it was taken at that still offers its
- * attribute. An attribute the set already raises (the rule gives a group's boosts different attributes) takes no slot.
+ * attribute. An attribute the set already raises (the rule gives a group's boosts different attributes) takes its slot
+ * all the same: the character keeps it and it is flagged as breaking a rule (`repeatedBoosts`).
  */
 function placeByLevel(
   set: BoostSet,
   { attributes, taken = [] }: ImportedBoosts,
   choices: Record<SlotKey, ChoiceValue>,
 ): Array<Attribute> {
-  const raised = new Set<Attribute>(set.fixed);
-
   return attributes.flatMap((attribute, index) => {
     const slot = set.slots.find(
       (each) => each.level === taken[index] && choices[each.key] === undefined && each.options.includes(attribute),
     );
 
-    if (slot === undefined || raised.has(attribute)) {
+    if (slot === undefined) {
       return [];
     }
 
-    raised.add(attribute);
     choices[slot.key] = ChoiceValue.parse(attribute);
 
     return [attribute];

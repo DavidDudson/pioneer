@@ -312,11 +312,6 @@ export function flawSlots(document: CharacterDocument, content: BoostContent): R
   });
 }
 
-/** What one set raises: its fixed attributes and its slots' picks, each once. */
-function raised(set: BoostSet): ReadonlySet<Attribute> {
-  return new Set([...set.fixed, ...set.slots.flatMap((slot) => slot.pick ?? [])]);
-}
-
 /** The part of `set` taken by `level`: all of it from the set's level, or the boosts of a gradual set taken so far. */
 function takenBy(set: BoostSet, level: Level): ReadonlyArray<BoostSet> {
   if (set.level <= level) {
@@ -342,9 +337,12 @@ export function attributeModifiers(document: CharacterDocument, content: BoostCo
       attribute,
       modifierOf(
         flaws.has(attribute),
-        current
-          .filter((set) => raised(set).has(attribute))
-          .map(({ source }) => (source === BoostSource.Apex ? BoostKind.Apex : BoostKind.Regular)),
+        // Every boost counts, a repeat within a set too (see `repeatedBoosts`).
+        current.flatMap((set) =>
+          [...set.fixed, ...set.slots.flatMap((slot) => slot.pick ?? [])].flatMap((raised) =>
+            raised === attribute ? [set.source === BoostSource.Apex ? BoostKind.Apex : BoostKind.Regular] : [],
+          ),
+        ),
       ),
     ]),
   );
