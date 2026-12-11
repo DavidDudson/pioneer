@@ -16,6 +16,7 @@ import {
   Proficiency,
   RuleSlug,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 
 import { CompanionSource } from './companion-statistic-types';
@@ -47,6 +48,7 @@ const bear = CompanionStatBlock.parse({
       slug: 'jaws',
       attribute: Attribute.Strength,
       damage: { dice: 1, die: DieSize.D8, damageType: DamageType.Piercing },
+      traits: ['agile'],
     },
   ],
 });
@@ -133,6 +135,20 @@ describe('a mature companion at level 5', () => {
   test('names the tier on the lines it adds', () => {
     const tiers = mature.attributes.str.lines.filter((line) => line.source === CompanionSource.Tier);
     expect(tiers.map((line) => line.tier)).toStrictEqual([CompanionTier.Mature]);
+  });
+});
+
+describe('the traits of a companion attacks', () => {
+  test('are the stat block ones, with none added to a young or mature companion', () => {
+    expect(derive(3, []).strikes[0]?.traits).toStrictEqual([Trait.parse('agile')]);
+    expect(derive(5, [CompanionTier.Mature]).strikes[0]?.traits).toStrictEqual([Trait.parse('agile')]);
+  });
+
+  test('gain magical at nimble or savage, once', () => {
+    const magical = [Trait.parse('agile'), Trait.parse('magical')];
+
+    expect(derive(8, [CompanionTier.Mature, CompanionTier.Nimble]).strikes[0]?.traits).toStrictEqual(magical);
+    expect(derive(8, [CompanionTier.Mature, CompanionTier.Savage]).strikes[0]?.traits).toStrictEqual(magical);
   });
 });
 

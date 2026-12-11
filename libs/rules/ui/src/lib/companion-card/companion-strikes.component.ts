@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input, output } from '@angu
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Button, LocaleFormat, Size, Stack, Text } from '@pioneer/frontier';
 
+import { TraitChip } from '../trait-chip/trait-chip.component';
 import { lineWords, signedModifier } from './companion-card';
 import type { CompanionCardCheck, CompanionCardDamage, CompanionCardStrike } from './companion-card';
 import { CompanionRoll } from './companion-roll.component';
@@ -16,7 +17,7 @@ const CompanionStrikesMessage = {
 /** The unarmed attacks of a companion: each with its attack modifier and damage, and buttons that ask to roll them. */
 @Component({
   selector: 'pio-companion-strikes',
-  imports: [Button, CompanionRoll, Stack, Text, TranslocoPipe],
+  imports: [Button, CompanionRoll, Stack, Text, TraitChip, TranslocoPipe],
   templateUrl: './companion-strikes.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

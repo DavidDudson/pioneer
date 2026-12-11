@@ -100,6 +100,8 @@ export interface CompanionCardStrike {
   readonly damage: string;
   /** The dice the damage roll throws, "1d8+2"; undefined when the damage is flat and there is nothing to roll. */
   readonly expression: string | undefined;
+  /** The attack's traits: agile, finesse, magical. */
+  readonly traits: ReadonlyArray<Trait>;
 }
 
 /** A check the player asked to roll: what it is called and the modifier one d20 takes. */

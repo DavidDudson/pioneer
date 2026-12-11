@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Trait } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
@@ -11,6 +12,7 @@ const JAWS: CompanionCardStrike = {
   attack: 9,
   damage: '1d8+2 piercing',
   expression: '1d8+2',
+  traits: [Trait.parse('agile'), Trait.parse('magical')],
 };
 
 /** The rendered strikes and what pressing their buttons asked for. */
@@ -51,6 +53,13 @@ describe(CompanionStrikes, () => {
 
     expect(host.textContent).toContain('+9');
     expect(host.textContent).toContain('1d8+2 piercing');
+  });
+
+  it('shows the traits of each attack beside its damage', async () => {
+    const { host } = await render([JAWS]);
+    const badges = [...host.querySelectorAll('pio-trait-chip')].map((chip) => chip.textContent.trim());
+
+    expect(badges).toStrictEqual(['Agile', 'Magical']);
   });
 
   it('asks to roll the attack with its modifier', async () => {
