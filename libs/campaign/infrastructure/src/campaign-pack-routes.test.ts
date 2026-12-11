@@ -1,35 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  CampaignInviteService,
-  CampaignPartyService,
-  CampaignService,
-  InMemoryCampaignInviteRepository,
-  InMemoryCampaignPartyRepository,
-  InMemoryCampaignRepository,
-  InMemoryCharacterDirectory,
-  InMemoryMemberDirectory,
-  InMemoryPackCatalog,
-} from '@pioneer/campaign/application';
+import { InMemoryMemberDirectory, InMemoryPackCatalog } from '@pioneer/campaign/application';
 import type { KnownPack } from '@pioneer/campaign/application';
 import { EnabledPackId, PackPublisher, PackTitle } from '@pioneer/campaign/domain';
-import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
+import { newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
-import { problemHandler } from '@pioneer/shared/server';
-import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import type { RouteClient, RouteJson, RouteRequestInit } from '@pioneer/shared/server/testing';
-import { Elysia } from 'elysia';
 
-import { campaignRoutes } from './campaign-routes';
-import {
-  itemApprovalService,
-  itemTransferService,
-  keyItemService,
-  packService,
-  partyStashService,
-  ruleLimitService,
-  variantService,
-} from './testing/campaign-pack-fixtures';
+import { campaignApp } from './testing/campaign-app';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
@@ -46,10 +24,7 @@ function known(id: EnabledPackId, title: string): KnownPack {
 }
 
 function app(): RouteClient {
-  const clock = fixedClock('2026-10-10T10:00:00Z');
-  const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
-  const inviteRepository = new InMemoryCampaignInviteRepository();
 
   const catalog = new InMemoryPackCatalog()
     .pack({ ...known(core, 'Player Core'), official: true })
@@ -59,32 +34,7 @@ function app(): RouteClient {
     .pack({ ...known(foreign, 'Foreign'), readers: [ezren] })
     .extend(feats, spells);
 
-  const party = new CampaignPartyService(
-    {
-      campaigns,
-      party: new InMemoryCampaignPartyRepository(campaigns),
-      characters: new InMemoryCharacterDirectory(),
-      directory,
-    },
-    clock,
-  );
-
-  const services = {
-    campaigns: new CampaignService({ campaigns, invites: inviteRepository, directory }, clock),
-    invites: new CampaignInviteService(campaigns, inviteRepository, clock),
-    party,
-    packs: packService(campaigns, clock, catalog),
-    variants: variantService(campaigns, clock),
-    ruleLimits: ruleLimitService(campaigns, clock),
-    itemApprovals: itemApprovalService(campaigns, clock),
-    keyItems: keyItemService(campaigns, clock),
-    itemTransfers: itemTransferService(campaigns, clock),
-    partyStash: partyStashService(campaigns),
-  };
-
-  const api = new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
-
-  return routeClient(api);
+  return campaignApp({ directory, catalog });
 }
 
 interface PackJson {

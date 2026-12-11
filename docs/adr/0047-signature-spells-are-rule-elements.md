@@ -31,6 +31,10 @@ Alternatives:
   spells its repertoire knows at that rank. Its pick is cast at every rank from its own up to the entry's highest
   below 10th (`castRanks`), since a 10th-rank slot casts only Magnum Opus's spells; any other repertoire spell only
   at the rank it was learned.
+- `SignatureSpells { entry, every: true }` makes every spell in the entry's repertoire a signature spell instead, with no
+  signature slots to pick: the Animist's apparition spells (Animist & Apparition Spellcasting). `spellcastingInPlay`
+  marks it `everySignature`; a repertoire spell is cast at every rank from its own up to the entry's highest below 10th
+  (`everySignatureCastRanks`), however the slot that holds it was learned.
 - The importer gives Player Core's Signature Spells a `SignatureSpells` naming the bard's entry, the book's only
   spontaneous class. The shared feature names each class's entry; one not in play adds nothing.
 

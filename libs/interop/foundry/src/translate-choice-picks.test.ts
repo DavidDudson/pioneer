@@ -31,17 +31,21 @@ function rulesOf(raw: Fields): ReadonlyArray<unknown> {
   return rules;
 }
 
+/** A ChoiceSet rule as Foundry writes it: the fields, under their key. */
+function choiceSet(fields: Fields): Fields {
+  return { key: RuleElementKey.ChoiceSet, ...fields };
+}
+
 function raise(path: string): Fields {
   return { key: 'ActiveEffectLike', mode: 'upgrade', path, value: 1 };
 }
 
 describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
   test('the skills config with a predicate on the skill offers each skill while it holds', () => {
-    const pick = {
+    const pick = choiceSet({
       choices: { config: 'skills', predicate: ['skill:{choice|value}:rank:0'] },
       flag: 'firstTrainedSkill',
-      key: RuleElementKey.ChoiceSet,
-    };
+    });
 
     const { rules, untranslated } = translateRules(
       ENTRY,
@@ -62,14 +66,13 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
   });
 
   test('choices that are skills’ rank paths offer the skills, and the upgrade of the pick raises the one picked', () => {
-    const pick = {
+    const pick = choiceSet({
       choices: [
         { label: 'PF2E.Skill.Arcana', value: 'system.skills.arcana.rank' },
         { label: 'PF2E.Skill.Nature', value: 'system.skills.nature.rank' },
       ],
       flag: 'elementalLore',
-      key: RuleElementKey.ChoiceSet,
-    };
+    });
 
     const { rules, untranslated } = translateRules(
       ENTRY,
@@ -93,13 +96,7 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
   });
 
   test('priority only orders the rule in Foundry, so it is dropped', () => {
-    const rules = rulesOf({
-      choices: YES_NO,
-      flag: 'pick',
-      key: RuleElementKey.ChoiceSet,
-      priority: 5,
-      rollOption: 'pick',
-    });
+    const rules = rulesOf(choiceSet({ choices: YES_NO, flag: 'pick', priority: 5, rollOption: 'pick' }));
 
     expect(rules[0]).not.toHaveProperty('priority');
   });
@@ -107,12 +104,7 @@ describe('ChoiceSet from Foundry: a pick an ActiveEffectLike reads', () => {
 
 describe('ChoiceSet from Foundry: a config Pioneer has a meaning for', () => {
   test('the ranks config offers ranks one to ten', () => {
-    const rules = rulesOf({
-      choices: { config: 'ranks' },
-      flag: 'rank',
-      rollOption: 'rank-pick',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const rules = rulesOf(choiceSet({ choices: { config: 'ranks' }, flag: 'rank', rollOption: 'rank-pick' }));
 
     // SAFETY: the input is the rule under test, so rules[0] is its translation.
     // The cast names only the fields the test reads from that element.
@@ -123,12 +115,9 @@ describe('ChoiceSet from Foundry: a config Pioneer has a meaning for', () => {
   });
 
   test('the baseWeaponTypes config is a query of weapons', () => {
-    const rules = rulesOf({
-      choices: { config: 'baseWeaponTypes' },
-      flag: 'weaponOne',
-      rollOption: 'weapon-one',
-      key: RuleElementKey.ChoiceSet,
-    });
+    const rules = rulesOf(
+      choiceSet({ choices: { config: 'baseWeaponTypes' }, flag: 'weaponOne', rollOption: 'weapon-one' }),
+    );
 
     // SAFETY: the input is the rule under test, so rules[0] is its translation.
     // The cast names only the fields the test reads from that element.
@@ -137,7 +126,7 @@ describe('ChoiceSet from Foundry: a config Pioneer has a meaning for', () => {
 });
 
 describe('ChoiceSet from Foundry: a pick whose reader is kept for the backlog', () => {
-  const PICK = { choices: YES_NO, flag: 'fighterSkill', key: RuleElementKey.ChoiceSet, rollOption: 'fighter-skill' };
+  const PICK = choiceSet({ choices: YES_NO, flag: 'fighterSkill', rollOption: 'fighter-skill' });
 
   test('is not offered, so the pick and its reader stay together', () => {
     const reader = { key: 'TempHP', value: '@item.flags.system.rulesSelections.fighterSkill' };

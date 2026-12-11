@@ -50,11 +50,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:android",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Android feat"
       },
@@ -70,11 +70,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:android",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Android feat",
         "predicate": [
@@ -100,11 +100,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:android",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Android feat",
         "predicate": [
@@ -130,11 +130,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:android",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Android feat",
         "predicate": [
@@ -160,11 +160,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:android",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Android feat",
         "predicate": [
@@ -257,11 +257,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fleshwarp",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fleshwarp feat"
       },
@@ -277,11 +277,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fleshwarp",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fleshwarp feat",
         "predicate": [
@@ -307,11 +307,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fleshwarp",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fleshwarp feat",
         "predicate": [
@@ -337,11 +337,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fleshwarp",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fleshwarp feat",
         "predicate": [
@@ -367,11 +367,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:fleshwarp",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Fleshwarp feat",
         "predicate": [
@@ -470,11 +470,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kitsune",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kitsune feat"
       },
@@ -490,11 +490,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kitsune",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kitsune feat",
         "predicate": [
@@ -520,11 +520,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kitsune",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kitsune feat",
         "predicate": [
@@ -550,11 +550,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kitsune",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kitsune feat",
         "predicate": [
@@ -580,11 +580,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kitsune",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kitsune feat",
         "predicate": [
@@ -677,11 +677,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sprite",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sprite feat"
       },
@@ -697,11 +697,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sprite",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sprite feat",
         "predicate": [
@@ -727,11 +727,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sprite",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sprite feat",
         "predicate": [
@@ -757,11 +757,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sprite",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sprite feat",
         "predicate": [
@@ -787,11 +787,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sprite",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sprite feat",
         "predicate": [

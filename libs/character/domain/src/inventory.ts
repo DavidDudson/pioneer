@@ -3,6 +3,7 @@ import { message, Pg, Uuid } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { CharacterId } from './character-fields';
 import { LedgerEntrySchema } from './coin-ledger';
 import { CoinsSchema } from './coins';
 import { byId, containersOf } from './inventory-containers';
@@ -60,6 +61,8 @@ export const InventoryItemSchema = z.strictObject({
   state: ItemStateSchema.optional(),
   origin: z.literal(ItemOrigin.Import).optional(),
   keyItem: KeyItemId.optional(),
+  /** The character a bonded item (usage `bonded`) is bonded to, who uses its activations wherever it is. */
+  bondedTo: CharacterId.optional(),
 });
 
 export type InventoryItem = z.infer<typeof InventoryItemSchema>;
@@ -193,6 +196,15 @@ export function investItem(inventory: Inventory, id: InventoryItemId, invested: 
     const { invested: _old, ...rest } = item;
 
     return invested ? { ...rest, invested } : rest;
+  });
+}
+
+/** `id` bonded to `owner`, or no longer bonded when it is undefined. */
+export function bondItem(inventory: Inventory, id: InventoryItemId, owner: CharacterId | undefined): Inventory {
+  return updateItem(inventory, id, (item) => {
+    const { bondedTo: _old, ...rest } = item;
+
+    return owner === undefined ? rest : { ...rest, bondedTo: owner };
   });
 }
 

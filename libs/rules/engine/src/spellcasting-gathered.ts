@@ -24,6 +24,8 @@ export interface Gathered {
   readonly deitySpells: Set<Slug>;
   /** The entries a `SignatureSpells` element names. */
   readonly signatures: Set<Slug>;
+  /** The entries a `SignatureSpells` element with `every` names: all their repertoire spells are signature spells. */
+  readonly everySignature: Set<Slug>;
   /** The spells the `FocusSpells` elements give, by the entry they name. */
   readonly focusSpells: Map<Slug, Array<ContentId>>;
   /** The Focus Points the `FocusPool` elements add, by the entry they name. */
@@ -108,6 +110,10 @@ export function gatherSpells(gathered: Gathered, element: RuleElement): void {
 
   if (element.key === RuleElementKey.SignatureSpells) {
     gathered.signatures.add(element.entry);
+
+    if (element.every === true) {
+      gathered.everySignature.add(element.entry);
+    }
   }
 
   gatherFocus(gathered, element);

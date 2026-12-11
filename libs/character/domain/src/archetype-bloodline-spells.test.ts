@@ -25,8 +25,8 @@ const CLAWS = 'flurry-of-claws';
 
 const BLOODLINES = {
   demonic: ['divine', INITIAL],
-  'draconic-arcane': ['arcane', CLAWS],
-  'draconic-primal': ['primal', CLAWS],
+  'draconic:arcane': ['arcane', CLAWS],
+  'draconic:primal': ['primal', CLAWS],
 } satisfies Readonly<Record<string, readonly [tradition: string, spell: string]>>;
 
 const CROSSBLOODED = { not: 'parent:granter:slug:crossblooded-evolution' };
@@ -70,7 +70,14 @@ pack
         key: 'ChoiceSet',
         flag: 'bloodline',
         rollOption: 'feat:sorcerer-dedication',
-        choices: Object.keys(BLOODLINES).map((value) => ({ value, label: value })),
+        choices: ['demonic', 'draconic'].map((value) => ({ value, label: value })),
+      },
+      {
+        key: 'ChoiceSet',
+        flag: 'draconic-exemplar',
+        rollOption: 'feat:sorcerer-dedication:draconic',
+        choices: ['arcane', 'primal'].map((value) => ({ value, label: value })),
+        predicate: ['feat:sorcerer-dedication:draconic'],
       },
     ],
   })
@@ -111,12 +118,13 @@ function focusOf(builder: CharacterBuilder): CharacterFocus {
   return characterFocus(entries, spellContent(registry), document.level);
 }
 
-/** A level 6 character of the class named, with the bloodline Sorcerer Dedication picked, if any. */
+/** A level 6 character of the class named, with the bloodline Sorcerer Dedication picked (`draconic:<exemplar>` for a draconic one). */
 function character(name: string, bloodline = 'demonic'): CharacterBuilder {
-  return new CharacterBuilder()
-    .atLevel(6)
-    .picking('class', pack.idOf(ContentKind.Class, name))
-    .picking(`${DEDICATION}:0`, bloodline);
+  const [pick, exemplar] = bloodline.split(':');
+  const builder = new CharacterBuilder().atLevel(6).picking('class', pack.idOf(ContentKind.Class, name));
+  const picked = builder.picking(`${DEDICATION}:0`, pick ?? bloodline);
+
+  return exemplar === undefined ? picked : picked.picking(`${DEDICATION}:1`, exemplar);
 }
 
 function spellsOf(builder: CharacterBuilder): Array<string> {
@@ -141,8 +149,8 @@ describe('a character with Sorcerer Dedication', () => {
 
   test.each<[string, MagicTradition]>([
     ['demonic', 'divine'],
-    ['draconic-arcane', 'arcane'],
-    ['draconic-primal', 'primal'],
+    ['draconic:arcane', 'arcane'],
+    ['draconic:primal', 'primal'],
   ])("a %s bloodline's focus entry is %s", (bloodline, tradition) => {
     const { entries } = focusOf(character('basic-bloodline-spell', bloodline));
 

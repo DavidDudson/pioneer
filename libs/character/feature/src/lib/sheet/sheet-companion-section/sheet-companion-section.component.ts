@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import type { CompanionId } from '@pioneer/character/domain';
-import { injectTranslate, Stack } from '@pioneer/frontier';
+import { injectTranslate, List, ListItem, Stack, Text } from '@pioneer/frontier';
 import { DiceExpressionText, parseDiceExpression } from '@pioneer/rules/dice';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
+import type { PositioningLine } from '@pioneer/rules/engine';
 import { ContentKind, Level } from '@pioneer/rules/sdk';
 import type { HitPoints } from '@pioneer/rules/sdk';
 import { CompanionCard } from '@pioneer/rules/ui';
@@ -18,7 +20,9 @@ import {
   CompanionControlsKind,
   SheetFamiliarControls,
 } from '../sheet-familiar-controls/sheet-familiar-controls.component';
+import { sheetPositioning } from '../sheet-positioning';
 import { SheetRolls } from '../sheet-rolls';
+import { SheetState } from '../sheet-state';
 
 /** One companion card with the id that keys it. */
 interface CompanionCardEntry {
@@ -34,7 +38,7 @@ interface CompanionCardEntry {
  */
 @Component({
   selector: 'pio-sheet-companion-section',
-  imports: [CompanionCard, SheetFamiliarControls, Stack],
+  imports: [CompanionCard, List, ListItem, SheetFamiliarControls, Stack, Text, TranslocoPipe],
   templateUrl: './sheet-companion-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -44,6 +48,7 @@ export class SheetCompanionSection {
   readonly #play = inject(PlayStore);
   readonly #translate = injectTranslate();
   readonly #rolls = inject(SheetRolls);
+  readonly #sheet = inject(SheetState);
   readonly #registry = injectContentRegistry([ContentKind.CompanionSpecies]);
 
   protected readonly Kind = CompanionControlsKind;
@@ -86,6 +91,14 @@ export class SheetCompanionSection {
             },
           ];
     });
+  });
+
+  /** What the Support Benefits in play change about flanking, reactions and latching; none when no companion is supporting. */
+  protected readonly positioning = computed((): ReadonlyArray<PositioningLine> => {
+    const registry = this.#sheet.engine();
+    const character = this.#sheet.character();
+
+    return registry === undefined || character === undefined ? [] : sheetPositioning(registry, character);
   });
 
   /** Rolls a skill or an attack: one d20 plus its modifier, on the dice overlay like the character's own. */

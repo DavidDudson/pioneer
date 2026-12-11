@@ -65,6 +65,8 @@ export const Boundary = {
   Rest: 'rest',
   Day: 'day',
   Session: 'session',
+  /** Comes back when the polymorph effect it was used under ends, or by hand. */
+  PolymorphEffect: 'polymorph-effect',
   /** Comes back only when the player resets it. */
   Manual: 'manual',
 } as const;
@@ -157,6 +159,7 @@ const FREQUENCY_BOUNDARIES: Readonly<Record<FrequencyPeriod, Boundary>> = {
   [FrequencyPeriod.Week]: Boundary.Manual,
   [FrequencyPeriod.Month]: Boundary.Manual,
   [FrequencyPeriod.Year]: Boundary.Manual,
+  [FrequencyPeriod.PolymorphEffect]: Boundary.PolymorphEffect,
 };
 
 /** The boundary uses of a `frequency` come back on. */

@@ -13,10 +13,19 @@ class CountingRead {
   };
 }
 
+interface NumbersFixture {
+  readonly memo: RequestMemo<string, number>;
+  readonly read: CountingRead;
+}
+
+/** A memo of numbers with a read that counts its runs. */
+function numbers(): NumbersFixture {
+  return { memo: new RequestMemo<string, number>(), read: new CountingRead() };
+}
+
 describe('RequestMemo', () => {
   test('reads every time outside a scope', async () => {
-    const memo = new RequestMemo<string, number>();
-    const read = new CountingRead();
+    const { memo, read } = numbers();
 
     await memo.of('a', read.run);
     await memo.of('a', read.run);
@@ -25,8 +34,7 @@ describe('RequestMemo', () => {
   });
 
   test('answers a key once within a scope', async () => {
-    const memo = new RequestMemo<string, number>();
-    const read = new CountingRead();
+    const { memo, read } = numbers();
 
     const answers = await inRequestScope(async () => [
       await memo.of('a', read.run),
@@ -38,8 +46,7 @@ describe('RequestMemo', () => {
   });
 
   test('shares one read between concurrent callers', async () => {
-    const memo = new RequestMemo<string, number>();
-    const read = new CountingRead();
+    const { memo, read } = numbers();
 
     const answers = await inRequestScope(async () =>
       Promise.all([memo.of('a', read.run), memo.of('a', read.run), memo.of('a', read.run)]),
@@ -50,8 +57,7 @@ describe('RequestMemo', () => {
   });
 
   test('reads again in the next scope', async () => {
-    const memo = new RequestMemo<string, number>();
-    const read = new CountingRead();
+    const { memo, read } = numbers();
 
     const first = await inRequestScope(async () => memo.of('a', read.run));
     const second = await inRequestScope(async () => memo.of('a', read.run));

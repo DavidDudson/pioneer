@@ -47,11 +47,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:catfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Catfolk feat"
       },
@@ -67,11 +67,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:catfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Catfolk feat",
         "predicate": [
@@ -97,11 +97,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:catfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Catfolk feat",
         "predicate": [
@@ -127,11 +127,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:catfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Catfolk feat",
         "predicate": [
@@ -157,11 +157,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:catfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Catfolk feat",
         "predicate": [
@@ -253,11 +253,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kobold",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kobold feat"
       },
@@ -273,11 +273,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kobold",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kobold feat",
         "predicate": [
@@ -303,11 +303,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kobold",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kobold feat",
         "predicate": [
@@ -333,11 +333,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kobold",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kobold feat",
         "predicate": [
@@ -363,11 +363,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:kobold",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Kobold feat",
         "predicate": [
@@ -457,11 +457,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:orc",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Orc feat"
       },
@@ -477,11 +477,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:orc",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Orc feat",
         "predicate": [
@@ -507,11 +507,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:orc",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Orc feat",
         "predicate": [
@@ -537,11 +537,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:orc",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Orc feat",
         "predicate": [
@@ -567,11 +567,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:orc",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Orc feat",
         "predicate": [
@@ -658,11 +658,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:ratfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Ratfolk feat"
       },
@@ -678,11 +678,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:ratfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Ratfolk feat",
         "predicate": [
@@ -708,11 +708,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:ratfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Ratfolk feat",
         "predicate": [
@@ -738,11 +738,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:ratfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Ratfolk feat",
         "predicate": [
@@ -768,11 +768,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:ratfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Ratfolk feat",
         "predicate": [
@@ -869,11 +869,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tengu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tengu feat"
       },
@@ -889,11 +889,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tengu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tengu feat",
         "predicate": [
@@ -919,11 +919,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tengu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tengu feat",
         "predicate": [
@@ -949,11 +949,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tengu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tengu feat",
         "predicate": [
@@ -979,11 +979,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tengu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tengu feat",
         "predicate": [

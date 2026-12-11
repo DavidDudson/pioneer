@@ -25,6 +25,8 @@ export {
   readPioneerCharacter,
 } from './read-pioneer-character';
 
+export { MAX_IMPORT_BYTES } from './max-import-bytes';
+
 export { registryNamer } from './registry-namer';
 
 export { PioneerExportContract } from './pioneer-export-contract';

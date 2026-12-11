@@ -1,97 +1,119 @@
+import type { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 
-import { button, openPlayground, pick, present, press, typeExpression, typeNumber } from './testing/playground-harness';
+import {
+  button,
+  openPlayground,
+  pageText,
+  pick,
+  present,
+  press,
+  pressAll,
+  textProblems,
+  typeExpression,
+  typeNumber,
+} from './testing/playground-harness';
+
+/** Opens the playground on `faces`, types `expression` when given and turns the target on. */
+async function openTarget(faces: ReadonlyArray<number>, expression?: string): Promise<RouterTestingHarness> {
+  const harness = await openPlayground(faces);
+
+  if (expression !== undefined) {
+    await typeExpression(harness, expression);
+  }
+
+  await press(harness, 'Apply to a target');
+
+  return harness;
+}
+
+/** The picker of each kind of adjustment, in the order the page lists them. */
+const KIND_PICKER = { immunity: 0, weakness: 1, resistance: 2 } as const;
+
+/** Picks `damageType` for `kind` and presses its add button. */
+async function addTo(harness: RouterTestingHarness, kind: keyof typeof KIND_PICKER, damageType: string): Promise<void> {
+  pick(harness, KIND_PICKER[kind], damageType);
+  await press(harness, `Add ${kind}`);
+}
+
+/** Presses the button labelled `label` in the page's own element, as the remove buttons are. */
+async function remove(harness: RouterTestingHarness, label: string): Promise<void> {
+  present(harness.routeNativeElement?.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)).click();
+  await harness.fixture.whenStable();
+}
 
 describe('DicePlaygroundPage with a target', () => {
   it('applies damage to a target with immunity, weakness and resistance and explains each', async () => {
-    const harness = await openPlayground([6, 4, 3]);
-    await typeExpression(harness, '1d8[slashing]+1d6[fire]+1d4[cold]');
-    await press(harness, 'Apply to a target');
-    pick(harness, 0, 'fire');
-    await press(harness, 'Add immunity');
-    pick(harness, 1, 'cold');
-    await press(harness, 'Add weakness');
+    const harness = await openTarget([6, 4, 3], '1d8[slashing]+1d6[fire]+1d4[cold]');
+    await addTo(harness, 'immunity', 'fire');
+    await addTo(harness, 'weakness', 'cold');
     pick(harness, 2, 'physical');
     await typeNumber(harness, 1, '3');
     await press(harness, 'Add resistance');
     await press(harness, 'Roll');
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Damage taken: 11');
-    expect(text).toContain('Resistance 3 to physical: 3 prevented.');
-    expect(text).toContain('Immune to fire: 4 ignored.');
-    expect(text).toContain('Weakness 5 to cold: 5 more.');
-    expect(text).toContain('6 dealt, 3 taken');
+    const wanted = [
+      'Damage taken: 11',
+      'Resistance 3 to physical: 3 prevented.',
+      'Immune to fire: 4 ignored.',
+      'Weakness 5 to cold: 5 more.',
+      '6 dealt, 3 taken',
+    ];
+
+    expect(textProblems(harness, wanted)).toStrictEqual([]);
   });
 
-  it('doubles a critical, persistent included, and shows persistent damage apart', async () => {
-    const harness = await openPlayground([3, 4, 2]);
-    await typeExpression(harness, '2d6[piercing]+1d6[persistent,bleed]');
-    await press(harness, 'Apply to a target');
-    await press(harness, 'Critical hit');
-    await press(harness, 'Roll');
+  it.each([
+    {
+      name: 'doubles a critical, persistent included, and shows persistent damage apart',
+      faces: [3, 4, 2],
+      expression: '2d6[piercing]+1d6[persistent,bleed]',
+      presses: ['Critical hit', 'Roll'],
+      wanted: ['Damage taken: 14', 'Critical hit: 7 doubled to 14.', 'Persistent damage: 4 at the end of each turn'],
+    },
+    {
+      name: 'labels untagged damage as untyped',
+      faces: [3, 3],
+      expression: '2d6+4',
+      presses: ['Roll'],
+      wanted: ['Untyped', 'Damage taken: 10'],
+    },
+  ])('$name', async ({ faces, expression, presses, wanted }) => {
+    const harness = await openTarget(faces, expression);
+    await pressAll(harness, presses);
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Damage taken: 14');
-    expect(text).toContain('Critical hit: 7 doubled to 14.');
-    expect(text).toContain('Persistent damage: 4 at the end of each turn');
-  });
-
-  it('labels untagged damage as untyped', async () => {
-    const harness = await openPlayground([3, 3]);
-    await typeExpression(harness, '2d6+4');
-    await press(harness, 'Apply to a target');
-    await press(harness, 'Roll');
-
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Untyped');
-    expect(text).toContain('Damage taken: 10');
+    expect(textProblems(harness, wanted)).toStrictEqual([]);
   });
 
   it('removes an immunity so the type is taken again', async () => {
-    const harness = await openPlayground([4]);
-    await typeExpression(harness, '1d6[fire]');
-    await press(harness, 'Apply to a target');
-    pick(harness, 0, 'fire');
-    await press(harness, 'Add immunity');
-
-    const remove = present(
-      harness.routeNativeElement?.querySelector<HTMLButtonElement>('button[aria-label="Remove immunity to Fire"]'),
-    );
-
-    remove.click();
-    await harness.fixture.whenStable();
+    const harness = await openTarget([4], '1d6[fire]');
+    await addTo(harness, 'immunity', 'fire');
+    await remove(harness, 'Remove immunity to Fire');
     await press(harness, 'Roll');
 
-    expect(present(harness.routeNativeElement).textContent).toContain('Damage taken: 4');
+    expect(pageText(harness)).toContain('Damage taken: 4');
   });
 
   it('replaces a weakness to the same type instead of adding a second', async () => {
-    const harness = await openPlayground([2]);
-    await typeExpression(harness, '1d4[cold]');
-    await press(harness, 'Apply to a target');
-    pick(harness, 1, 'cold');
-    await press(harness, 'Add weakness');
+    const harness = await openTarget([2], '1d4[cold]');
+    await addTo(harness, 'weakness', 'cold');
     pick(harness, 1, 'cold');
     await typeNumber(harness, 0, '10');
     await press(harness, 'Add weakness');
     await press(harness, 'Roll');
 
-    const text = present(harness.routeNativeElement).textContent;
-    expect(text).toContain('Damage taken: 12');
-    expect(text).not.toContain('Cold 5');
+    expect(textProblems(harness, ['Damage taken: 12'], ['Cold 5'])).toStrictEqual([]);
   });
 
   it.each(['0', '100', ''])('does not add a weakness with the value box holding “%s”', async (entry) => {
-    const harness = await openPlayground([2]);
-    await press(harness, 'Apply to a target');
+    const harness = await openTarget([2]);
     pick(harness, 1, 'cold');
     await typeNumber(harness, 0, entry);
 
-    const root = present(harness.routeNativeElement);
-    expect(root.textContent).toContain('Enter a value from 1 to 99.');
+    expect(pageText(harness)).toContain('Enter a value from 1 to 99.');
     expect(button(harness, 'Add weakness').disabled).toBe(true);
 
+    const root = present(harness.routeNativeElement);
     const valueInput = present(root.querySelectorAll<HTMLInputElement>('input[type="number"]')[0]);
     valueInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     await harness.fixture.whenStable();
@@ -99,47 +121,32 @@ describe('DicePlaygroundPage with a target', () => {
   });
 
   it('removes a resistance so the full damage is taken again', async () => {
-    const harness = await openPlayground([6]);
-    await typeExpression(harness, '1d8[slashing]');
-    await press(harness, 'Apply to a target');
-    pick(harness, 2, 'physical');
-    await press(harness, 'Add resistance');
-
-    const remove = present(
-      harness.routeNativeElement?.querySelector<HTMLButtonElement>('button[aria-label="Remove resistance Physical 5"]'),
-    );
-
-    remove.click();
-    await harness.fixture.whenStable();
+    const harness = await openTarget([6], '1d8[slashing]');
+    await addTo(harness, 'resistance', 'physical');
+    await remove(harness, 'Remove resistance Physical 5');
     await press(harness, 'Roll');
 
-    expect(present(harness.routeNativeElement).textContent).toContain('Damage taken: 6');
+    expect(pageText(harness)).toContain('Damage taken: 6');
   });
 
   it('lists an immunity added twice only once', async () => {
-    const harness = await openPlayground([4]);
-    await press(harness, 'Apply to a target');
-    pick(harness, 0, 'fire');
-    await press(harness, 'Add immunity');
-    pick(harness, 0, 'fire');
-    await press(harness, 'Add immunity');
+    const harness = await openTarget([4]);
+    await addTo(harness, 'immunity', 'fire');
+    await addTo(harness, 'immunity', 'fire');
 
     const removes = harness.routeNativeElement?.querySelectorAll('button[aria-label="Remove immunity to Fire"]');
     expect(removes?.length).toBe(1);
   });
 
   it('applies a weakness to area damage only when the roll is from an area effect', async () => {
-    const harness = await openPlayground([3, 4, 3, 4]);
-    await typeExpression(harness, '2d6[fire]');
-    await press(harness, 'Apply to a target');
-    pick(harness, 1, 'area-damage');
-    await press(harness, 'Add weakness');
+    const harness = await openTarget([3, 4, 3, 4], '2d6[fire]');
+    await addTo(harness, 'weakness', 'area-damage');
     await press(harness, 'Roll');
-    expect(present(harness.routeNativeElement).textContent).not.toMatch(/Weakness \d+ to/u);
+    expect(pageText(harness)).not.toMatch(/Weakness \d+ to/u);
 
     await press(harness, 'Area effect');
     await press(harness, 'Roll');
-    expect(present(harness.routeNativeElement).textContent).toMatch(/Weakness \d+ to/u);
+    expect(pageText(harness)).toMatch(/Weakness \d+ to/u);
   });
 
   it('only offers a critical hit with a target', async () => {

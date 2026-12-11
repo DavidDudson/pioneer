@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Drawer, Section, Stack } from '@pioneer/frontier';
 
+import { SheetBoons } from '../sheet-boons/sheet-boons.component';
 import { SheetCustomEffectsSection } from '../sheet-custom-effects/sheet-custom-effects.component';
+import { SheetKnownRituals } from '../sheet-known-rituals/sheet-known-rituals.component';
 import { SheetOverridesSection } from '../sheet-overrides/sheet-overrides.component';
 import { SheetPacks } from '../sheet-packs/sheet-packs.component';
 import { SheetRuleLimits } from '../sheet-rule-limits/sheet-rule-limits.component';
@@ -24,7 +26,9 @@ const CONFIGURATION_PARAM = 'configuration';
   imports: [
     Drawer,
     Section,
+    SheetBoons,
     SheetCustomEffectsSection,
+    SheetKnownRituals,
     SheetOverridesSection,
     SheetPacks,
     SheetRuleLimits,

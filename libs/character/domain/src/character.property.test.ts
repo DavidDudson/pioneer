@@ -7,6 +7,7 @@ import { fakeSeeded, registerFake } from '@pioneer/shared/kernel/testing';
 import { assert, nat, option, pre, property, record, uuid } from 'fast-check';
 import * as z from 'zod';
 
+import type { BoonPatch, RitualPatch } from './build-grant-patch';
 import { Character } from './character';
 import { overrideProblem } from './character-override';
 import type { OverrideProblem } from './character-override';
@@ -118,6 +119,8 @@ type UnaimedField =
   | typeof CharacterPatchField.SimplifyCoins
   | typeof CharacterPatchField.GrantSpellAccess
   | typeof CharacterPatchField.RevokeSpellAccess
+  | BoonPatch['field']
+  | RitualPatch['field']
   | UnplacedPickPatch['field']
   | OverridePatch['field']
   | CustomEffectPatch['field']
@@ -140,6 +143,10 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.SimplifyCoins,
   CharacterPatchField.GrantSpellAccess,
   CharacterPatchField.RevokeSpellAccess,
+  CharacterPatchField.AddRitual,
+  CharacterPatchField.RemoveRitual,
+  CharacterPatchField.AddBoon,
+  CharacterPatchField.RemoveBoon,
   CharacterPatchField.DismissUnplacedFeat,
   CharacterPatchField.DismissUnplacedHeritage,
   CharacterPatchField.DismissUnplacedLanguage,

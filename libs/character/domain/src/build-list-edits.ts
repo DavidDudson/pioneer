@@ -1,6 +1,6 @@
+import type { SpellAccessPatch } from './build-grant-patch';
 import type { CharacterDocument } from './character-document';
 import { CharacterPatchField } from './character-patch';
-import type { SpellAccessPatch } from './character-patch';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 import { dismissedPick } from './unplaced-picks';
 

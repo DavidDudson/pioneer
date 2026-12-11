@@ -305,6 +305,35 @@ describe('spellcastingInPlay slots', () => {
     expect(signaturesOf([])).toBe(false);
   });
 
+  test('an entry a signature spells element with every names has every spell a signature spell, only if spontaneous', () => {
+    const bard = entry('bard', 'occult', { attribute: 'cha', preparation: 'spontaneous' });
+
+    const entries = entriesOf([
+      WIZARD,
+      [{ key: 'SignatureSpells', entry: 'wizard', every: true }, 'wizard-spellcasting'],
+      [bard, 'bard-spellcasting'],
+      [{ key: 'SignatureSpells', entry: 'bard', every: true }, 'signature-spells'],
+    ]);
+
+    expect(
+      entries.map(({ slug, signatures, everySignature }) => [String(slug), signatures, everySignature]),
+    ).toStrictEqual([
+      ['bard', true, true],
+      ['wizard', false, false],
+    ]);
+  });
+
+  test('an entry a signature spells element without every names has only signature slots', () => {
+    const entries = entriesOf([
+      [entry('bard', 'occult', { attribute: 'cha', preparation: 'spontaneous' }), 'bard-spellcasting'],
+      [{ key: 'SignatureSpells', entry: 'bard' }, 'signature-spells'],
+    ]);
+
+    expect(entries.map(({ signatures, everySignature }) => [signatures, everySignature])).toStrictEqual([
+      [true, false],
+    ]);
+  });
+
   test('a prepared entry, or one no signature spells element names, has none', () => {
     const entries = entriesOf([
       WIZARD,

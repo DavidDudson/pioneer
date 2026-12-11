@@ -220,6 +220,12 @@ export {
 
 export { PreparedPickProblem } from './prepared-pick-problem';
 
+export { BoonProblem, boonProblem } from './boons';
+
+export { RitualProblem, ritualProblem } from './rituals';
+
+export type { BoonPatch, ContentListPatch, RitualPatch } from './build-grant-patch';
+
 export { SpellAccessProblem, spellAccessProblem } from './spell-access';
 
 export { unplacedFeatBreaks } from './unplaced-feats';
@@ -262,6 +268,7 @@ export type { FamiliarSpellSlot } from './familiar-spells';
 
 export {
   castRanks,
+  everySignatureCastRanks,
   isSignatureKey,
   SignaturePickProblem,
   type SignatureSlot,
@@ -481,6 +488,7 @@ export {
   decodeCharacterDocument,
   CLASS_FEATURES_MAX,
   RITUALS_MAX,
+  BOONS_MAX,
   SPELL_ACCESS_MAX,
   UNPLACED_FEATS_MAX,
   UNPLACED_LANGUAGES_MAX,
@@ -520,6 +528,7 @@ export {
   inventoryRefusal,
   InventorySchema,
   investItem,
+  bondItem,
   ItemQuantity,
   moveItem,
   type NewItem,
@@ -536,6 +545,7 @@ export {
   type InventoryKind,
   isContainer,
   isInvestable,
+  isBondedTo,
   isWearable,
   type ItemContent,
   itemContent,
@@ -808,11 +818,14 @@ export {
   needsRestContent,
 } from './play-needs';
 
+export { reinvest, type ReinvestOutcome, type Reinvestment, type ReinvestRefusal } from './reinvest';
+
 export { applyRestCommand, preparedDaily, refocused, rested, sessionStarted } from './rest-actions';
 
 export { conditionRecovery, restHealing, restRecovery } from './rest-limits';
 
 export {
+  INVESTED_PICKS_MAX,
   isRestCommand,
   PREPARED_PICKS_MAX,
   type PreparedPick,
@@ -1143,6 +1156,8 @@ export {
 } from './environments';
 
 export { characterLiftedRestrictions } from './environment-lifts';
+
+export { characterPositioning } from './character-positioning';
 
 export {
   AirRounds,

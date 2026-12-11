@@ -48,9 +48,10 @@ const PERIODS: ReadonlyArray<readonly [RegExp, FrequencyPeriod]> = [
   [/^week$/u, FrequencyPeriod.Week],
   [/^month$/u, FrequencyPeriod.Month],
   [/^year$/u, FrequencyPeriod.Year],
+  [/^polymorph effect$/u, FrequencyPeriod.PolymorphEffect],
 ];
 
-const PRINTED = /^(?<count>[a-z]+|\d+)(?: times)?\s+(?:per|every)\s+(?<unit>.+?)\.?$/iu;
+const PRINTED = /^(?<count>[a-z]+|\d+)(?: times)?\s+(?:per|every|during the duration of each)\s+(?<unit>.+?)\.?$/iu;
 
 /** The number a count in the text is: a word, "once", "twice" or digits. */
 function countOf(count: string | undefined): number | undefined {

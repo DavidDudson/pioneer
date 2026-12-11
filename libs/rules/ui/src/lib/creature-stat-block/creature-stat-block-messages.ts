@@ -89,4 +89,5 @@ export const PERIOD_MESSAGES: Readonly<Record<FrequencyPeriod, string>> = {
   [FrequencyPeriod.Week]: 'rules.creatureStatBlock.period.week',
   [FrequencyPeriod.Month]: 'rules.creatureStatBlock.period.month',
   [FrequencyPeriod.Year]: 'rules.creatureStatBlock.period.year',
+  [FrequencyPeriod.PolymorphEffect]: 'rules.creatureStatBlock.period.polymorphEffect',
 };

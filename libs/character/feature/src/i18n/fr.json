@@ -119,6 +119,24 @@
     "sidePanel": {
       "title": "Contenu"
     },
+    "knownRitualsHeading": "Rituels connus",
+    "knownRituals": {
+      "explain": "Un rituel connu peut être lancé avec les bonnes compétences et les bons lanceurs. Apprenez-en un que le contenu définit.",
+      "empty": "Aucun rituel connu",
+      "pick": "Choisir un rituel",
+      "learn": "Apprendre le rituel",
+      "forget": "Oublier",
+      "forgetNamed": "Oublier {name}"
+    },
+    "boonsHeading": "Faveurs permanentes",
+    "boons": {
+      "explain": "Une faveur permanente est un effet dont les règles restent en vigueur pour de bon, comme la Bénédiction du moissonneur. Ajoutez-en une que le contenu définit, et ses modificateurs apparaissent dans chaque détail.",
+      "empty": "Aucune faveur permanente",
+      "pick": "Choisir une faveur",
+      "add": "Ajouter la faveur",
+      "remove": "Retirer",
+      "removeNamed": "Retirer {name}"
+    },
     "customEffectsHeading": "Effets personnalisés",
     "customEffects": {
       "empty": "Aucun effet personnalisé",
@@ -978,6 +996,10 @@
       "preparedChange": "Modifier",
       "preparedDone": "Terminé",
       "preparedSpell": "{spell} est préparé dans {slot}",
+      "investedHeading": "Objets investis",
+      "investedCount": "{count} objets investis sur {max}",
+      "investedOff": "{name} est retiré",
+      "investedOn": "{name} est investi",
       "heading": "Repos et préparatifs"
     },
     "packsHeading": "Packs de contenu",
@@ -1079,6 +1101,10 @@
     "unknownSpell": "Ce sort n’est pas disponible pour la préparation. Choisissez-en un autre.",
     "spellAccessCommon": "Ce sort est courant : tous les lanceurs de sorts de sa tradition y ont déjà accès.",
     "spellAccessFull": "Ce personnage a déjà accès à {maximum} sorts peu courants, rares et uniques, le maximum qu’une construction liste. Retirez-en d’abord un.",
+    "boonUnknown": "Cet effet n’est pas une faveur que ce personnage peut porter. Choisissez-en un autre.",
+    "boonFull": "Ce personnage porte déjà {maximum} faveurs permanentes, le maximum qu’une construction liste. Retirez-en une d’abord.",
+    "ritualUnknown": "Ce n’est pas un rituel que ce personnage peut apprendre. Choisissez-en un autre.",
+    "ritualFull": "Ce personnage connaît déjà {maximum} rituels, le maximum qu’une construction liste. Oubliez-en un d’abord.",
     "overrideReasonRequired": "Indiquez pourquoi cette statistique diffère de ce que donnent les règles. Une dérogation a besoin d’une raison.",
     "overrideUnknown": "Cette dérogation ne figure plus sur le personnage. Rechargez la fiche et réessayez.",
     "overrideFull": "Ce personnage a autant de dérogations qu’il peut en contenir. Retirez-en d’abord une.",
@@ -1119,6 +1145,8 @@
     "staffSlotNotExpendable": "Seul un emplacement de sort d’une entrée de lanceur de sorts préparés peut être dépensé pour des charges. Choisissez-en un autre.",
     "preparedSlotNotPrepared": "Les préparatifs quotidiens ne modifient que les sorts préparés. Choisissez un emplacement d’une entrée de lanceur de sorts préparés.",
     "preparedSlotRepeated": "Un emplacement ne peut être modifié qu’une fois par préparatifs quotidiens. Retirez le doublon.",
+    "investedItemNotHeld": "Cet objet n’est pas dans l’inventaire du personnage. Choisissez-en un autre.",
+    "investedItemRepeated": "Un objet ne peut être investi qu’une fois. Retirez le doublon.",
     "environmentUnknown": "Ce n’est pas un environnement du contenu que ce personnage utilise.",
     "explorationUnknown": "Ce n’est pas une activité d’exploration du contenu que ce personnage utilise.",
     "shapeNotShifting": "Cet objet n’a pas de rune de métamorphose : il ne peut pas prendre une autre forme.",
@@ -1305,6 +1333,7 @@
       "filePlaceholder": "Collez le texte d’un fichier .pioneer.json",
       "problem": {
         "malformed": "Ce n’est pas un fichier de personnage Pioneer. Choisissez le fichier .pioneer.json enregistré par « Exporter en JSON », ou collez tout son texte.",
+        "tooLarge": "Ce fichier dépasse {{ megabytes }} Mo, plus que Pioneer ne peut lire. Choisissez un fichier plus petit.",
         "newerFormat": "Ce fichier a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "newerCharacter": "Ce personnage a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "invalidCharacter": "C’est bien un fichier Pioneer, mais son personnage n’est pas valide : rien ne peut en être importé."

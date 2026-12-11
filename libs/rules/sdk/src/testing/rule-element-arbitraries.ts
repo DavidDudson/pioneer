@@ -231,7 +231,7 @@ const damageAlteration = oneof(
 const outcomes = uniqueArray(anyOf(DegreeOfSuccess), { minLength: 1, maxLength: LIST_MAX });
 const criticalSpecialization = element('CriticalSpecialization', {});
 const note = element('Note', { selectors: targets, text: richTextJson }, { title: contentText, outcome: outcomes });
-const signatureSpells = element('SignatureSpells', { entry: slugText });
+const signatureSpells = element('SignatureSpells', { entry: slugText }, { every: constant(true) });
 
 const focusSpells = element('FocusSpells', {
   entry: slugText,

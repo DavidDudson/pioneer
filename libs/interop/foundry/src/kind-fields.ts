@@ -1,5 +1,5 @@
 import { AttributeSchema, ContentKind, Proficiency, RuleElementKey, Size } from '@pioneer/rules/sdk';
-import type { Attribute } from '@pioneer/rules/sdk';
+import type { Attribute, OwnTrait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { resolveUuid } from './entry-references';
@@ -124,10 +124,14 @@ export function grantItems(items: FoundryGrantedItems, field: string, input: Kin
   }
 }
 
-/** A kind of feat slot: its flag prefix, the trait its feats have, its prompt, and the field its levels come from. */
+/**
+ * A kind of feat slot: its flag prefix, the trait its feats have (or, with `own`, the trait the character shares: an
+ * ancestry slot also takes the feats of the heritage), its prompt, and the field its levels come from.
+ */
 export interface FeatSlot {
   readonly slot: string;
-  readonly trait: string;
+  readonly trait: string | undefined;
+  readonly own?: OwnTrait;
   readonly prompt: string;
   readonly field: string;
 }
@@ -138,14 +142,15 @@ export interface FeatSlot {
  * slot however the levels change.
  */
 export function featSlots(
-  { slot, trait, prompt, field }: FeatSlot,
+  { slot, trait, own, prompt, field }: FeatSlot,
   levels: ReadonlyArray<number>,
   input: KindInput,
 ): void {
   for (const level of levels) {
     const flag = `${slot}-${level}`;
-    const filter = [`item:trait:${trait}`, { lte: ['item:level', 'self:level'] }];
-    const choices = { kind: ContentKind.Feat, filter };
+    const levelCap = { lte: ['item:level', 'self:level'] };
+    const filter = trait === undefined ? [levelCap] : [`item:trait:${trait}`, levelCap];
+    const choices = { kind: ContentKind.Feat, filter, ...setFields({ ownTrait: own }) };
     addRule(input, field, { key: RuleElementKey.ChoiceSet, flag, prompt, choices, ...fromLevel(level) });
     addRule(input, field, { key: RuleElementKey.GrantItem, item: { choice: flag }, ...fromLevel(level) });
   }

@@ -1,75 +1,22 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  CampaignInviteService,
-  CampaignPartyService,
-  CampaignService,
-  InMemoryCampaignInviteRepository,
-  InMemoryCampaignPartyRepository,
-  InMemoryCampaignRepository,
-  InMemoryCharacterDirectory,
-  InMemoryMemberDirectory,
-} from '@pioneer/campaign/application';
+import { InMemoryMemberDirectory } from '@pioneer/campaign/application';
 import { INVITE_LIFETIME } from '@pioneer/campaign/domain';
 import { newId, UserId } from '@pioneer/shared/kernel';
 import type { Clock, Problem } from '@pioneer/shared/kernel';
 import { ManualClock } from '@pioneer/shared/kernel/testing';
-import { problemHandler } from '@pioneer/shared/server';
-import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import type { RouteClient, RouteJson } from '@pioneer/shared/server/testing';
-import { Elysia } from 'elysia';
 
-import { campaignRoutes } from './campaign-routes';
-import {
-  itemApprovalService,
-  itemTransferService,
-  keyItemService,
-  packService,
-  partyStashService,
-  ruleLimitService,
-  variantService,
-} from './testing/campaign-pack-fixtures';
+import { campaignApp } from './testing/campaign-app';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
 const seelah = UserId.parse(newId());
 
 function app(clock: Clock = new ManualClock('2026-10-10T10:00:00Z')): RouteClient {
-  const campaigns = new InMemoryCampaignRepository();
   const directory = new InMemoryMemberDirectory().name(amiri, 'Amiri').name(ezren, 'Ezren');
-  const inviteRepository = new InMemoryCampaignInviteRepository();
-  const service = new CampaignService({ campaigns, invites: inviteRepository, directory }, clock);
-  const invites = new CampaignInviteService(campaigns, inviteRepository, clock);
 
-  const partyService = new CampaignPartyService(
-    {
-      campaigns,
-      party: new InMemoryCampaignPartyRepository(campaigns),
-      characters: new InMemoryCharacterDirectory(),
-      directory,
-    },
-    clock,
-  );
-
-  const api = new Elysia().use(problemHandler).use(
-    campaignRoutes(
-      {
-        campaigns: service,
-        invites,
-        party: partyService,
-        packs: packService(campaigns, clock),
-        variants: variantService(campaigns, clock),
-        ruleLimits: ruleLimitService(campaigns, clock),
-        itemApprovals: itemApprovalService(campaigns, clock),
-        keyItems: keyItemService(campaigns, clock),
-        itemTransfers: itemTransferService(campaigns, clock),
-        partyStash: partyStashService(campaigns),
-      },
-      new FakeAuthenticator(),
-    ),
-  );
-
-  return routeClient(api);
+  return campaignApp({ clock, directory });
 }
 
 interface InviteJson {

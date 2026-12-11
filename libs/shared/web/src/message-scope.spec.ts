@@ -12,11 +12,17 @@ import { describe, expect, it } from 'vitest';
 import { provideI18n } from './i18n';
 import { loadMessageScopes, loadWithMessages, provideMessageScope } from './message-scope';
 
+/** An app with an empty source locale, ready before anything renders. */
+async function booted(): Promise<TranslocoService> {
+  TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
+  await TestBed.inject(ApplicationInitStatus).donePromise;
+
+  return TestBed.inject(TranslocoService);
+}
+
 describe(loadMessageScopes, () => {
   it('loads each scope under its own key, with no route injector', async () => {
-    TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
-    const i18n = TestBed.inject(TranslocoService);
+    const i18n = await booted();
 
     await loadMessageScopes(i18n, [
       { scope: 'first', messages: { en: async (): Promise<Translation> => ({ greeting: 'Hello {name}' }) } },
@@ -28,8 +34,7 @@ describe(loadMessageScopes, () => {
   });
 
   it('resolves at once when there are no scopes', async () => {
-    TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
+    await booted();
 
     await expect(loadMessageScopes(TestBed.inject(TranslocoService), [])).resolves.toBeUndefined();
   });
@@ -37,8 +42,7 @@ describe(loadMessageScopes, () => {
 
 describe(loadWithMessages, () => {
   it('loads the route scope together with the route code', async () => {
-    TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
+    await booted();
     let fetched = 0;
 
     const scopeMessages = async (): Promise<Translation> => {
@@ -65,8 +69,7 @@ describe(loadWithMessages, () => {
   });
 
   it('loads code alone when the route has no scope', async () => {
-    TestBed.configureTestingModule({ providers: [provideI18n({ en: async () => ({}) })] });
-    await TestBed.inject(ApplicationInitStatus).donePromise;
+    await booted();
 
     const loaded = await TestBed.runInInjectionContext(loadWithMessages(async () => 'component'));
     expect(loaded).toBe('component');

@@ -34,6 +34,15 @@ function polymorphs(effects: ReadonlyArray<ActiveEffect>, content: EffectContent
     .toArray();
 }
 
+/** Whether a polymorph effect in `before` is gone from `after`, so the uses counted over its duration come back. */
+export function endedPolymorph(
+  before: ReadonlyArray<ActiveEffect>,
+  after: ReadonlyArray<ActiveEffect>,
+  content: EffectContent,
+): boolean {
+  return polymorphs(before, content).some((id) => !after.some((each) => each.id === id));
+}
+
 /** Whether `id` is an effect on its last use, so spending it ends it and gives back what it gave. */
 function isLastUse(id: EffectInstanceId): (each: ActiveEffect) => boolean {
   return (each) => each.id === id && each.uses === LAST_EFFECT_USE;

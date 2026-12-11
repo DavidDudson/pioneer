@@ -56,6 +56,13 @@ function runOf(text: string): unknown {
   return enriched(text).run;
 }
 
+/** The run and what the enrichment reported, plus what it dropped when it dropped anything. */
+function outcomeOf(text: string): Fields {
+  const { run, reported, dropped } = enriched(text);
+
+  return dropped.length > 0 ? { run, reported, dropped } : { run, reported };
+}
+
 function words(text: string): Fields {
   return { type: 'text', text, marks: [] };
 }
@@ -82,32 +89,27 @@ describe('@UUID', () => {
   });
 
   test('a target outside the import is its label, else its Foundry name, as text, reported by pack', () => {
-    const { run, reported } = enriched(
+    const text =
       '@UUID[Compendium.pf2e.spell-effects.Item.5MI4YKeDSBGLtqKM]; @UUID[Compendium.pf2e.feats-srd.Item.Cobra Stance]; ' +
-        '@UUID[Compendium.pf2e.journals.JournalEntry.45SK8rdbbxvEHfMn]{the rules}',
-    );
+      '@UUID[Compendium.pf2e.journals.JournalEntry.45SK8rdbbxvEHfMn]{the rules}';
 
-    expect(run).toEqual([
-      words('Spell Effect: Bless'),
-      words('; '),
-      words('Cobra Stance'),
-      words('; '),
-      words('the rules'),
-    ]);
-    expect(reported).toEqual(['@UUID[spell-effects]', '@UUID[feats-srd]', '@UUID[journals]']);
+    expect(outcomeOf(text)).toEqual({
+      run: [words('Spell Effect: Bless'), words('; '), words('Cobra Stance'), words('; '), words('the rules')],
+      reported: ['@UUID[spell-effects]', '@UUID[feats-srd]', '@UUID[journals]'],
+    });
   });
 });
 
 describe('[[/act]]', () => {
   test('an imported action is a Ref; the DC and statistic it is rolled with are dropped, other options reported', () => {
-    const { run, reported, dropped } = enriched(
-      '[[/act trip]] [[/act trip dc=20]]{Trips} [[/act trip skill=athletics statistic=athletics]] [[/act trip mode=x]]',
-    );
+    const text =
+      '[[/act trip]] [[/act trip dc=20]]{Trips} [[/act trip skill=athletics statistic=athletics]] [[/act trip mode=x]]';
 
-    expect(run).toEqual([TRIP_REF, SPACE, { ...TRIP_REF, label: 'Trips' }, SPACE, TRIP_REF, SPACE, TRIP_REF]);
-
-    expect(dropped).toEqual(['[[/act]][dc] no-node', '[[/act]][skill] no-node', '[[/act]][statistic] no-node']);
-    expect(reported).toEqual(['[[/act]][mode]']);
+    expect(outcomeOf(text)).toEqual({
+      run: [TRIP_REF, SPACE, { ...TRIP_REF, label: 'Trips' }, SPACE, TRIP_REF, SPACE, TRIP_REF],
+      reported: ['[[/act]][mode]'],
+      dropped: ['[[/act]][dc] no-node', '[[/act]][skill] no-node', '[[/act]][statistic] no-node'],
+    });
   });
 
   test('an action outside the import is its label or name as text, reported', () => {
@@ -152,17 +154,13 @@ describe('@Check', () => {
   });
 
   test("a check the reader rolls against a target's DC keeps no DC, dropped", () => {
-    const { run, reported, dropped } = enriched(
-      '@Check[athletics|defense:fortitude] @Check[will|against:class|rollerRole:origin]',
-    );
+    const text = '@Check[athletics|defense:fortitude] @Check[will|against:class|rollerRole:origin]';
 
-    expect(run).toEqual([
-      { type: 'check', statistic: 'skill:athletics' },
-      SPACE,
-      { type: 'check', statistic: 'save:will' },
-    ]);
-    expect(dropped).toEqual(['@Check[against] no-node', '@Check[against] no-node']);
-    expect(reported).toEqual([]);
+    expect(outcomeOf(text)).toEqual({
+      run: [{ type: 'check', statistic: 'skill:athletics' }, SPACE, { type: 'check', statistic: 'save:will' }],
+      reported: [],
+      dropped: ['@Check[against] no-node', '@Check[against] no-node'],
+    });
   });
 
   test('an adjustment is added to a fixed DC', () => {
@@ -232,13 +230,14 @@ describe('@Damage', () => {
   });
 
   test('an untranslatable reference or type keeps the label, else the formula, as text', () => {
-    const { run, reported, dropped } = enriched(
-      '@Damage[(1d4+@item.system.damage.dice)[persistent,poison]]{1d4 + dice} @Damage[1d6[@item.system.damage.damageType]]',
-    );
+    const text =
+      '@Damage[(1d4+@item.system.damage.dice)[persistent,poison]]{1d4 + dice} @Damage[1d6[@item.system.damage.damageType]]';
 
-    expect(run).toEqual([words('1d4 + dice'), SPACE, words('1d6[@item.system.damage.damageType]')]);
-    expect(dropped).toEqual(['@Damage[formula] reads-actor']);
-    expect(reported).toEqual(['@Damage[type:@item.system.damage.damageType]']);
+    expect(outcomeOf(text)).toEqual({
+      run: [words('1d4 + dice'), SPACE, words('1d6[@item.system.damage.damageType]')],
+      reported: ['@Damage[type:@item.system.damage.damageType]'],
+      dropped: ['@Damage[formula] reads-actor'],
+    });
   });
 
   test("a splash marker on part of a formula is not read as the whole instance's category", () => {
@@ -249,17 +248,17 @@ describe('@Damage', () => {
   });
 
   test('healing mixed with damage stays text; options are dropped', () => {
-    const { run, reported, dropped } = enriched(
-      '@Damage[1d6[healing],1d6[void]] @Damage[6d6[fire]|options:area-damage]',
-    );
+    const text = '@Damage[1d6[healing],1d6[void]] @Damage[6d6[fire]|options:area-damage]';
 
-    expect(run).toEqual([
-      words('1d6[healing],1d6[void]'),
-      SPACE,
-      { type: 'damage', instances: [{ formula: '6d6', damageType: 'fire' }] },
-    ]);
-    expect(reported).toEqual(['@Damage[formula]']);
-    expect(dropped).toEqual(['@Damage[options] no-node']);
+    expect(outcomeOf(text)).toEqual({
+      run: [
+        words('1d6[healing],1d6[void]'),
+        SPACE,
+        { type: 'damage', instances: [{ formula: '6d6', damageType: 'fire' }] },
+      ],
+      reported: ['@Damage[formula]'],
+      dropped: ['@Damage[options] no-node'],
+    });
   });
 });
 
@@ -309,20 +308,18 @@ describe('inline rolls', () => {
 
 describe('other enrichers', () => {
   test('an unresolved @Embed is reported by pack; @Localize is reported; both leave only a label', () => {
-    const { run, reported } = enriched(
-      'A @Embed[Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS inline] B @Localize[PF2E.x]{y} [[/unknown z]]',
-    );
+    const text =
+      'A @Embed[Compendium.pf2e.classfeatures.Item.l3X6D8uMlt2y6vGS inline] B @Localize[PF2E.x]{y} [[/unknown z]]';
 
-    expect(run).toEqual([words('A '), words(' B '), words('y'), SPACE, words('z')]);
-    expect(reported).toEqual(['@UUID[classfeatures]', '@Localize', '[[/unknown]]']);
+    expect(outcomeOf(text)).toEqual({
+      run: [words('A '), words(' B '), words('y'), SPACE, words('z')],
+      reported: ['@UUID[classfeatures]', '@Localize', '[[/unknown]]'],
+    });
   });
 
   test('an @Embed of an imported entry is a Ref to it, whatever its options', () => {
-    const { run, reported } = enriched(
-      `@Embed[${OFF_GUARD_UUID} inline hr=false] @Embed[inline uuid=${OFF_GUARD_UUID}]`,
-    );
+    const text = `@Embed[${OFF_GUARD_UUID} inline hr=false] @Embed[inline uuid=${OFF_GUARD_UUID}]`;
 
-    expect(run).toEqual([OFF_GUARD_REF, SPACE, OFF_GUARD_REF]);
-    expect(reported).toEqual([]);
+    expect(outcomeOf(text)).toEqual({ run: [OFF_GUARD_REF, SPACE, OFF_GUARD_REF], reported: [] });
   });
 });

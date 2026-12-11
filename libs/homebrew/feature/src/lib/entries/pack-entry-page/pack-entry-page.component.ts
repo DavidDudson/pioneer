@@ -10,6 +10,7 @@ import {
   AsyncRegion,
   Field,
   FieldError,
+  FieldHint,
   Heading,
   injectTranslate,
   Label,
@@ -37,6 +38,7 @@ import { HomebrewStore } from '../../data/homebrew-store';
 interface EditEntryModel {
   readonly name: string;
   readonly rarity: Rarity;
+  readonly sourceUrl: string;
 }
 
 /** Skeleton rows shown while the entries load. */
@@ -56,6 +58,7 @@ const PLACEHOLDERS = ['first', 'second'] as const;
     AsyncRegion,
     Field,
     FieldError,
+    FieldHint,
     FormField,
     Heading,
     Label,
@@ -107,7 +110,7 @@ export class PackEntryPage {
   });
   protected readonly rarities = injectOptionRows(this.rarityOptions);
 
-  protected readonly model = signal<EditEntryModel>({ name: '', rarity: Rarity.Common });
+  protected readonly model = signal<EditEntryModel>({ name: '', rarity: Rarity.Common, sourceUrl: '' });
   protected readonly form = form(this.model, (path) => {
     validateStandardSchema(path, EditEntryForm);
   });
@@ -123,7 +126,7 @@ export class PackEntryPage {
 
       if (entry !== undefined && untracked(this.#filledFor) !== entry.id) {
         this.#filledFor.set(entry.id);
-        this.model.set({ name: entry.name, rarity: entry.rarity });
+        this.model.set({ name: entry.name, rarity: entry.rarity, sourceUrl: entry.sourceUrl ?? '' });
       }
     });
   }
@@ -135,9 +138,10 @@ export class PackEntryPage {
       return;
     }
 
-    const changes = EditEntryForm.parse(value);
+    const { sourceUrl, ...changes } = EditEntryForm.parse(value);
     await this.store.updateEntry(entry.packId, entry.id, {
       ...changes,
+      sourceUrl: sourceUrl === '' ? undefined : sourceUrl,
       level: entry.level,
       traits: entry.traits,
     });

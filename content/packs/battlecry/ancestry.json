@@ -47,11 +47,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:jotunborn",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Jotunborn feat"
       },
@@ -67,11 +67,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:jotunborn",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Jotunborn feat",
         "predicate": [
@@ -97,11 +97,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:jotunborn",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Jotunborn feat",
         "predicate": [
@@ -127,11 +127,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:jotunborn",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Jotunborn feat",
         "predicate": [
@@ -157,11 +157,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:jotunborn",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Jotunborn feat",
         "predicate": [

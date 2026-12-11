@@ -41,6 +41,12 @@
                     />
                     <fr-field-error />
                   </fr-field>
+                  <fr-field>
+                    <fr-label>{{ 'homebrew.entry.sourceUrlLabel' | transloco }}</fr-label>
+                    <fr-text-input [formField]="form.sourceUrl" />
+                    <fr-field-hint>{{ 'homebrew.entry.sourceUrlHint' | transloco }}</fr-field-hint>
+                    <fr-field-error />
+                  </fr-field>
                   <fr-stack direction="horizontal" justify="end" gap="sm">
                     <fr-link [to]="['../..']">{{ 'homebrew.entry.back' | transloco }}</fr-link>
                     <fr-async-button

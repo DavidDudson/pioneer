@@ -19,6 +19,7 @@ describe('printedFrequency', () => {
     ['twice per 10 minutes.', 2, FrequencyPeriod.TenMinutes],
     ['once every 24 hours', 1, FrequencyPeriod.TwentyFourHours],
     ['2 times per round', 2, FrequencyPeriod.Round],
+    ['once during the duration of each polymorph effect', 1, FrequencyPeriod.PolymorphEffect],
   ])('%s', (text, max, per) => {
     expect(printedFrequency(text)).toEqual({ max: Uses.parse(max), per });
   });
