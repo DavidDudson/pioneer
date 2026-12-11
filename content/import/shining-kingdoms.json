@@ -703,12 +703,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.iYTHfcZWAnzLgK13",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Adventure: Night of the Gray Death"
         }
@@ -741,20 +735,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "feat:inspiring-recitation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.c2UuV5n5leFx9vlU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -833,20 +813,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "feat:lions-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.hh0e2aeFjQOwu51T",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "feat:master-prophet-spellcasting",
       "foundry": "Compendium.pf2e.feats-srd.Item.zQazwiELy8Vhb1tS",
       "gaps": [
@@ -912,20 +878,6 @@
             "text": "{item|description}",
             "title": "{item|name}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "feat:slowing-strike",
-      "foundry": "Compendium.pf2e.feats-srd.Item.v2AScyQidSsrfm6z",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1052,20 +1004,6 @@
             "property": "pd-recovery-dc",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
-      "slug": "feat:stunning-surprise",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lM9WNBFmOyoCJblW",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

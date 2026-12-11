@@ -57,6 +57,9 @@ A pack the import has not committed yet is a story of its own: the importer cann
 `just content-import --pack <pack> --book <book> --apply-references archetype,ancestry` sets the reference a committed
 entry lacks (a feat's `archetype`, a heritage's `ancestry`) when its backlog lists an `unresolved-reference` gap on
 that field and the import now resolves it, then clears the gap. With `archetype` it also adds the archetypes the import
-now builds and the pack lacks (their backlog items come from the import). Fields the entry already holds, and
+now builds and the pack lacks (their backlog items come from the import).
+A feat the import cannot resolve (no page of the Archetypes journal links it) takes the archetype of the dedication its
+prerequisites name, looked up among the committed archetypes of every pack (a reprint takes the remastered book's); the
+run lists the feats whose dedication or archetype is in no pack. Fields the entry already holds, and
 everything else, stay as committed. A second run changes nothing. Review that `git diff` shows added
 `archetype`/`ancestry` fields, new archetype entries and cleared gaps only.

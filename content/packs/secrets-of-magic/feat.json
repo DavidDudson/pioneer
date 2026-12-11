@@ -9427,7 +9427,8 @@
           "text": "Runelord Dedication",
           "predicate": ["feat:runelord-dedication"]
         }
-      ]
+      ],
+      "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
     }
   },
   {

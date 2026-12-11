@@ -501,11 +501,14 @@ if (!dryRun && outcomesOnly) {
     ].join('\n'),
   );
 } else if (!dryRun && referencesOnly.size > 0) {
-  const { written, filled, added } = await applyReferences(output, targets, referencesOnly);
+  const { written, filled, added, unresolved } = await applyReferences(output, targets, referencesOnly);
   console.log(
     [
       `Took ${filled} ${[...referencesOnly].join(', ')} references into committed entries and added ${added} archetypes; wrote:`,
       ...written.map((file) => `  ${file}`),
+      ...(unresolved.length > 0
+        ? ['No archetype from a dedication in any pack for:', ...unresolved.map((slug) => `  ${slug}`)]
+        : []),
     ].join('\n'),
   );
 } else if (!dryRun && creaturesOnly) {

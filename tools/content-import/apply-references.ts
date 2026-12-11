@@ -121,3 +121,150 @@ export function newArchetypes<Entry extends { readonly pack: string; readonly ki
 
   return fresh.filter((entry) => entry.pack === pack && entry.kind === 'archetype' && !have.has(entry.slug));
 }
+
+/** The archetypes by the lowercased name of their dedication feat, each name with every archetype it could mean. */
+export type DedicationArchetypes = ReadonlyMap<string, ReadonlySet<string>>;
+
+function textOf(node: unknown): string {
+  if (Array.isArray(node)) {
+    return node.map((child) => textOf(child)).join(' ');
+  }
+
+  if (!isRecord(node)) {
+    return '';
+  }
+
+  return typeof node['text'] === 'string' ? node['text'] : textOf(node['content']) + textOf(node['items']);
+}
+
+/**
+ * The archetype of each dedication feat, across the committed packs: `feats` and `archetypes` are the entries of every
+ * pack. A name a legacy book and a remastered one both claim (a reprint) keeps the remastered archetypes (those of the
+ * `remastered` packs); a name two archetypes of the same edition claim keeps both, so a lookup can tell it is ambiguous.
+ */
+export function dedicationArchetypes(
+  feats: ReadonlyArray<unknown>,
+  archetypes: ReadonlyArray<unknown>,
+  remastered: ReadonlySet<string>,
+): DedicationArchetypes {
+  const names = new Map(
+    feats.flatMap((feat) =>
+      isRecord(feat) && typeof feat['id'] === 'string' && typeof feat['name'] === 'string'
+        ? [[feat['id'], feat['name'].toLowerCase()] as const]
+        : [],
+    ),
+  );
+
+  const found = new Map<string, Map<string, string>>();
+
+  for (const archetype of archetypes) {
+    const data = isRecord(archetype) ? archetype['data'] : undefined;
+    const dedication = isRecord(data) ? data['dedication'] : undefined;
+    const name = typeof dedication === 'string' ? names.get(dedication) : undefined;
+
+    if (name !== undefined && isRecord(archetype) && typeof archetype['id'] === 'string') {
+      found.set(name, new Map([...(found.get(name) ?? []), [archetype['id'], String(archetype['pack'])]]));
+    }
+  }
+
+  return new Map(
+    [...found].map(([name, claims]) => {
+      const remasteredClaims = [...claims].filter(([, pack]) => remastered.has(pack));
+      const kept = remasteredClaims.length > 0 ? remasteredClaims : [...claims];
+
+      return [name, new Set(kept.map(([id]) => id))];
+    }),
+  );
+}
+
+const WORD = /[\p{L}\p{N}]/u;
+
+/** `text` with each occurrence of `name` that is not part of a longer word replaced by a space. */
+function withoutWholeName(text: string, name: string): string {
+  const parts: Array<string> = [];
+  let from = 0;
+  let at = text.indexOf(name, from);
+
+  while (at >= 0) {
+    const end = at + name.length;
+    const whole = !WORD.test(text.charAt(at - 1)) && !WORD.test(text.charAt(end));
+
+    parts.push(text.slice(from, at), whole ? ' ' : name);
+    from = end;
+    at = text.indexOf(name, from);
+  }
+
+  return parts.join('') + text.slice(from);
+}
+
+/**
+ * The one archetype whose dedication the prerequisites of `data` name. None when they name no dedication, several
+ * archetypes' (or one two archetypes claim), or a dedication no pack holds. A longer name is matched before one it contains.
+ */
+export function archetypeOfDedication(data: JsonRecord, dedications: DedicationArchetypes): string | undefined {
+  const names = [...dedications.keys()].toSorted((left, right) => right.length - left.length);
+  const archetypes = new Set<string>();
+  let rest = textOf(data['prerequisites']).toLowerCase();
+
+  for (const name of names) {
+    const left = withoutWholeName(rest, name);
+
+    if (left !== rest) {
+      rest = left;
+
+      for (const archetype of dedications.get(name) ?? []) {
+        archetypes.add(archetype);
+      }
+    }
+  }
+
+  const [only] = archetypes;
+
+  return archetypes.size === 1 && !rest.includes('dedication') ? only : undefined;
+}
+
+/** A kind file after the dedication lookup: the merge, and the feats (slugs) whose dedication gave no archetype. */
+export interface DedicationMerge extends ReferenceMerge {
+  readonly unresolved: ReadonlyArray<string>;
+}
+
+/**
+ * `entries` with each wanted `archetype` an entry still lacks set to the archetype of the dedication its prerequisites
+ * name, looked up across packs. The gaps it answers are in `filled`, those it cannot in `unresolved` (slugs).
+ */
+export function withDedicationArchetypes(
+  entries: ReadonlyArray<unknown>,
+  wanted: WantedReferences,
+  dedications: DedicationArchetypes,
+): DedicationMerge {
+  const filled: Array<string> = [];
+  const unresolved: Array<string> = [];
+
+  const merged = entries.map((entry) => {
+    const slug = isRecord(entry) ? String(entry['slug']) : '';
+    const held = isRecord(entry) ? entry['data'] : undefined;
+
+    if (
+      !isRecord(entry) ||
+      wanted.get(slug)?.has('archetype') !== true ||
+      !isRecord(held) ||
+      held['archetype'] !== undefined
+    ) {
+      return entry;
+    }
+
+    const archetype = archetypeOfDedication(held, dedications);
+
+    if (archetype === undefined) {
+      unresolved.push(slug);
+
+      return entry;
+    }
+
+    filled.push(gapKey(slug, 'archetype'));
+
+    return { ...entry, data: { ...held, archetype } };
+  });
+
+  return { entries: merged, filled, unresolved };
+}
