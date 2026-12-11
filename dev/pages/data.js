@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796993908286,
+  "lastUpdate": 1796994329287,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10738,6 +10738,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4b34d5ef36bf2dcfdda796dbf598c3bacf726ba8",
+          "message": "feat(i18n): route hand-joined lists and name sorts through LocaleFormat (#2857)\n\n* feat(i18n): route hand-joined lists and name sorts through LocaleFormat\n\nLists of names and sorts of displayed text used `.join(', ')` and\n`localeCompare` with the browser default. They now go through\n`LocaleFormat.list`, `compare` and `compareNames`, so the UI locale\ndecides the separators, conjunction and collation.\n\nPure helpers take a `Pick<LocaleFormat, ...>` like they take `translate`;\nthe property kinds get `formatList` on their context. Adds de, ar and ja\nspecs for the skill note, the locale picker and the key item runes.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(i18n): tighten the locale specs and sort spell filter options by locale\n\nSpell filter option labels now sort with the locale comparator instead of\nlocaleCompare. The locale specs use fixtures a comma join or a code-unit\nsort cannot pass: a German list format for the property kinds, umlaut names\nfor the locale picker, and a picker option note under de, ar and ja. The\nspell filter spec expects the localized list.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:00:20+10:00",
+          "tree_id": "fc8d50694b4094462265113a00191895f6f32c92",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4b34d5ef36bf2dcfdda796dbf598c3bacf726ba8"
+        },
+        "date": 1796994325736,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4889,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1318,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7188,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 213,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
