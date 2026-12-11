@@ -127,10 +127,8 @@ export function signatureSlots(document: CharacterDocument, reads: PreparedReads
 }
 
 /**
- * The ranks each repertoire spell is cast at, for an entry whose every spell is a signature spell (Animist & Apparition
- * Spellcasting, ADR-0047): by the key of the repertoire slot holding it, the ranks from its own up to the entry's highest
- * below 10th, or the rank it was learned at if that is higher. Cantrips heighten by themselves and an empty slot holds
- * nothing, so neither is listed; an entry with its own signature slots, or none, lists nothing.
+ * The cast ranks of each filled repertoire slot of an entry whose every spell is a signature spell (ADR-0047), by slot
+ * key. An entry without `everySignature` lists nothing.
  */
 export function everySignatureCastRanks(
   document: CharacterDocument,

@@ -23,7 +23,7 @@ registry.register(spellFixtures());
 
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
 
-/** The same, with every repertoire spell of the bard a signature spell. */
+/** The content with every repertoire spell of the bard a signature spell. */
 const everyRegistry = new ContentRegistry();
 
 everyRegistry.register(playerCoreClasses({ everySignature: true }));
@@ -204,7 +204,15 @@ describe('an entry whose every spell is a signature spell', () => {
     expect(castRanksOf(document).get(SlotKey.parse('repertoire:bard:3:0'))).toStrictEqual(ranks(1, 2, 3));
   });
 
-  test('lists neither an empty slot nor a cantrip, and never casts into the 10th-rank slot', () => {
+  test('lists no cantrip', () => {
+    const document = bard(5, { 'repertoire:bard:cantrip:0': 'detect-magic', 'repertoire:bard:1:0': 'force-barrage' });
+    const cast = castRanksOf(document);
+
+    expect(cast.has(SlotKey.parse('repertoire:bard:cantrip:0'))).toBe(false);
+    expect(cast.size).toBe(1);
+  });
+
+  test('lists no empty slot, and never casts into the 10th-rank slot', () => {
     const document = bard(19, { 'repertoire:bard:1:0': 'force-barrage' });
     const cast = castRanksOf(document);
 
