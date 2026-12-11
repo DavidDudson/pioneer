@@ -112,6 +112,20 @@ describe('FlatModifier from Foundry', () => {
 });
 
 describe('predicates from Foundry', () => {
+  test('a misspelt inflicts option is the condition it means', () => {
+    const { rules } = translated({
+      key: RuleElementKey.FlatModifier,
+      predicate: [{ or: ['item:trait:sleep', 'inflicts:paralysis', 'inflicts:immobolized', 'inflicts:prone'] }],
+      selector: 'will',
+      type: 'status',
+      value: 1,
+    });
+
+    expect(rules[0]).toMatchObject({
+      predicate: [{ or: ['item:trait:sleep', 'inflicts:paralyzed', 'inflicts:immobilized', 'inflicts:prone'] }],
+    });
+  });
+
   test('a bare roll option gets a namespace, in compounds and comparisons too', () => {
     const { rules, untranslated } = translated({
       key: RuleElementKey.FlatModifier,

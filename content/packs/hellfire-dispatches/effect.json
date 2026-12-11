@@ -1049,7 +1049,7 @@
               "inflicts:confused",
               "inflicts:controlled",
               "inflicts:grabbed",
-              "inflicts:immobolized",
+              "inflicts:immobilized",
               "inflicts:restrained"
             ]
           }

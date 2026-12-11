@@ -3,6 +3,7 @@ import { present } from '@pioneer/shared/kernel';
 
 import { fromFoundryFormula } from './foundry-formula';
 import { SKILLS } from './foundry-skills';
+import { inflictedSpelling } from './inflicted-options';
 import { adjustsUnreachable } from './translate-adjust-unreachable';
 import type { Fields } from './translate-choice-reads';
 import { withRollFields } from './translate-roll-fields';
@@ -39,7 +40,9 @@ function isOperands(operand: unknown): operand is [string, ...Array<unknown>] {
 
 /** A roll option in a namespace: as it is when it names one, else under `option`. */
 export function namespaced(option: string): string {
-  return option.includes(SEPARATOR) ? option : `${BARE_OPTION_NAMESPACE}${SEPARATOR}${option}`;
+  const spelt = inflictedSpelling(option);
+
+  return spelt.includes(SEPARATOR) ? spelt : `${BARE_OPTION_NAMESPACE}${SEPARATOR}${spelt}`;
 }
 
 /** A predicate statement with each bare roll option given a namespace; anything it does not recognise is as it was. */
