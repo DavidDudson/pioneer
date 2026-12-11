@@ -19,7 +19,7 @@ export {
   unmatchedRows,
 } from './import-report';
 
-export { PathbuilderBuild, PathbuilderExport, PathbuilderFileJson } from './pathbuilder-export';
+export { IGNORED_BUILD_FIELDS, PathbuilderBuild, PathbuilderExport, PathbuilderFileJson } from './pathbuilder-export';
 
 export type { ImportedBoosts } from './read-boosts';
 

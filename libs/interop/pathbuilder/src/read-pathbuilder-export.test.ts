@@ -7,6 +7,7 @@ import briarRose from './fixtures/briar-rose.json';
 import mordredFixture from './fixtures/mordred.json';
 import { ImportKind, PathbuilderName } from './import-kind';
 import type { ImportKind as ImportKindType } from './import-kind';
+import { IGNORED_BUILD_FIELDS, PathbuilderBuild } from './pathbuilder-export';
 import { usesGradualBoosts } from './read-boosts';
 import { PathbuilderProblem, readPathbuilderExport } from './read-pathbuilder-export';
 import type { PathbuilderImport, PathbuilderInput } from './read-pathbuilder-export';
@@ -264,5 +265,21 @@ describe('readPathbuilderExport feats', () => {
     );
     expect(feats.find((feat) => feat.name === 'Vigilant Goloma')?.slotted).toBe(false);
     expect(feats.find((feat) => feat.name === 'Skill Training')?.choice).toBe(PathbuilderName.parse('Intimidation'));
+  });
+});
+
+describe('the fields of an export the reader leaves out', () => {
+  const readFields = Object.keys(PathbuilderBuild.shape);
+  const ignored = Object.keys(IGNORED_BUILD_FIELDS);
+
+  test('are all recorded: a field of a fixture is read, or dropped with a reason', () => {
+    for (const fixture of [mordredFixture, briarRose]) {
+      const neither = Object.keys(fixture.build).filter((key) => !readFields.includes(key) && !ignored.includes(key));
+      expect(neither).toStrictEqual([]);
+    }
+  });
+
+  test('are not also read, so a field that gains a reader leaves the list', () => {
+    expect(ignored.filter((key) => readFields.includes(key))).toStrictEqual([]);
   });
 });
