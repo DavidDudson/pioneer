@@ -90,11 +90,36 @@ describe('CharacterSheetPage rest actions', () => {
     await vi.waitFor(() => {
       expect(textOf(restOf(root))).toContain('Hero Points from 0 to 1');
     });
+    expect([...restOf(root).querySelectorAll('fr-list-item')].map((item) => textOf(item))).toContain(
+      'Hero Points from 0 to 1',
+    );
+    expect(restOf(root).contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(buttonOf(root, 'Start of session'));
     buttonOf(root, 'Cancel').click();
     await vi.waitFor(() => {
       expect(textOf(restOf(root))).not.toContain('Hero Points from');
+      expect(document.activeElement).toBe(buttonOf(root, 'Start of session'));
     });
     TestBed.inject(HttpTestingController).expectNone({ method: 'PATCH', url: PLAY_URL });
+  });
+
+  it('moves focus into the preview again when another action replaces it', async () => {
+    const { root } = await openSheet(BARD, { tab: SheetMode.Downtime, play: playOf(0, 3), packs: PACKS });
+    await vi.waitFor(() => {
+      expect(restOf(root).querySelectorAll('button')).toHaveLength(4);
+    });
+
+    buttonOf(root, 'Start of session').click();
+    await vi.waitFor(() => {
+      expect(textOf(restOf(root))).toContain('Hero Points from 0 to 1');
+    });
+    buttonOf(root, 'Refocus').focus();
+    buttonOf(root, 'Refocus').click();
+
+    await vi.waitFor(() => {
+      expect(textOf(restOf(root))).toContain('Nothing to restore.');
+      expect(present(restOf(root).querySelector('pio-sheet-rest-preview')).contains(document.activeElement)).toBe(true);
+    });
   });
 
   it('says so when an action has nothing to restore', async () => {
