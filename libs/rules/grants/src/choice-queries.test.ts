@@ -199,6 +199,29 @@ describe('resolveGrants choice queries', () => {
     expect(offered(resolve(content, { situation: ['ancestry:human'] }))).toEqual(['Adapted Cantrip']);
   });
 
+  test('ownTrait on an ancestry also offers the feats of the heritage, and none of another heritage', () => {
+    const query = entry('fighter', [
+      {
+        key: 'ChoiceSet',
+        flag: 'ancestry-feat',
+        choices: { kind: 'feat', filter: ['item:level:1'], ownTrait: 'ancestry' },
+      },
+    ]);
+
+    const content = [
+      query,
+      feat('adapted-cantrip', ['trait:human', 'level:1'], 'Adapted Cantrip'),
+      feat('bestial-manifestation', ['trait:nephilim', 'level:1'], 'Bestial Manifestation'),
+      feat('elf-atavism', ['trait:aiuvarin', 'level:1'], 'Elf Atavism'),
+    ];
+
+    expect(offered(resolve(content, { situation: ['ancestry:human', 'heritage:nephilim'] }))).toEqual([
+      'Adapted Cantrip',
+      'Bestial Manifestation',
+    ]);
+    expect(offered(resolve(content, { situation: ['ancestry:human'] }))).toEqual(['Adapted Cantrip']);
+  });
+
   test('keeps an entry option apart from the character fact of the same name', () => {
     const content = [fighter(['feat:sudden-charge']), feat('sudden-charge', ['feat:sudden-charge'], 'Sudden Charge')];
     expect(offered(resolve(content))).toEqual([]);

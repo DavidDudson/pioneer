@@ -52,11 +52,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:samsaran",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Samsaran feat"
       },
@@ -72,11 +72,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:samsaran",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Samsaran feat",
         "predicate": [
@@ -102,11 +102,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:samsaran",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Samsaran feat",
         "predicate": [
@@ -132,11 +132,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:samsaran",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Samsaran feat",
         "predicate": [
@@ -162,11 +162,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:samsaran",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Samsaran feat",
         "predicate": [
@@ -268,11 +268,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sarangay",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sarangay feat"
       },
@@ -288,11 +288,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sarangay",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sarangay feat",
         "predicate": [
@@ -318,11 +318,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sarangay",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sarangay feat",
         "predicate": [
@@ -348,11 +348,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sarangay",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sarangay feat",
         "predicate": [
@@ -378,11 +378,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:sarangay",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Sarangay feat",
         "predicate": [
@@ -492,11 +492,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tanuki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tanuki feat"
       },
@@ -512,11 +512,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tanuki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tanuki feat",
         "predicate": [
@@ -542,11 +542,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tanuki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tanuki feat",
         "predicate": [
@@ -572,11 +572,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tanuki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tanuki feat",
         "predicate": [
@@ -602,11 +602,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:tanuki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Tanuki feat",
         "predicate": [
@@ -713,11 +713,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:wayang",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Wayang feat"
       },
@@ -733,11 +733,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:wayang",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Wayang feat",
         "predicate": [
@@ -763,11 +763,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:wayang",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Wayang feat",
         "predicate": [
@@ -793,11 +793,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:wayang",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Wayang feat",
         "predicate": [
@@ -823,11 +823,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:wayang",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Wayang feat",
         "predicate": [
@@ -923,11 +923,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaksha",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaksha feat"
       },
@@ -943,11 +943,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaksha",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaksha feat",
         "predicate": [
@@ -973,11 +973,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaksha",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaksha feat",
         "predicate": [
@@ -1003,11 +1003,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaksha",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaksha feat",
         "predicate": [
@@ -1033,11 +1033,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaksha",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaksha feat",
         "predicate": [
@@ -1150,11 +1150,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaoguai",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaoguai feat"
       },
@@ -1170,11 +1170,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaoguai",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaoguai feat",
         "predicate": [
@@ -1200,11 +1200,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaoguai",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaoguai feat",
         "predicate": [
@@ -1230,11 +1230,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaoguai",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaoguai feat",
         "predicate": [
@@ -1260,11 +1260,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:yaoguai",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Yaoguai feat",
         "predicate": [

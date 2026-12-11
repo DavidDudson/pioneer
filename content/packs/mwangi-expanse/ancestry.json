@@ -53,11 +53,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:anadi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Anadi feat"
       },
@@ -73,11 +73,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:anadi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Anadi feat",
         "predicate": [
@@ -103,11 +103,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:anadi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Anadi feat",
         "predicate": [
@@ -133,11 +133,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:anadi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Anadi feat",
         "predicate": [
@@ -163,11 +163,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:anadi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Anadi feat",
         "predicate": [
@@ -310,11 +310,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:conrasu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Conrasu feat"
       },
@@ -330,11 +330,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:conrasu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Conrasu feat",
         "predicate": [
@@ -360,11 +360,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:conrasu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Conrasu feat",
         "predicate": [
@@ -390,11 +390,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:conrasu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Conrasu feat",
         "predicate": [
@@ -420,11 +420,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:conrasu",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Conrasu feat",
         "predicate": [
@@ -518,11 +518,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goloma",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goloma feat"
       },
@@ -538,11 +538,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goloma",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goloma feat",
         "predicate": [
@@ -568,11 +568,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goloma",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goloma feat",
         "predicate": [
@@ -598,11 +598,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goloma",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goloma feat",
         "predicate": [
@@ -628,11 +628,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:goloma",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Goloma feat",
         "predicate": [
@@ -724,11 +724,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:shisk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Shisk feat"
       },
@@ -744,11 +744,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:shisk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Shisk feat",
         "predicate": [
@@ -774,11 +774,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:shisk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Shisk feat",
         "predicate": [
@@ -804,11 +804,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:shisk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Shisk feat",
         "predicate": [
@@ -834,11 +834,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:shisk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Shisk feat",
         "predicate": [

@@ -51,11 +51,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:automaton",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Automaton feat"
       },
@@ -71,11 +71,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:automaton",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Automaton feat",
         "predicate": [
@@ -101,11 +101,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:automaton",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Automaton feat",
         "predicate": [
@@ -131,11 +131,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:automaton",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Automaton feat",
         "predicate": [
@@ -161,11 +161,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:automaton",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Automaton feat",
         "predicate": [

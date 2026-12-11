@@ -57,11 +57,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:azarketi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Azarketi feat"
       },
@@ -77,11 +77,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:azarketi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Azarketi feat",
         "predicate": [
@@ -107,11 +107,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:azarketi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Azarketi feat",
         "predicate": [
@@ -137,11 +137,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:azarketi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Azarketi feat",
         "predicate": [
@@ -167,11 +167,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:azarketi",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Azarketi feat",
         "predicate": [

@@ -593,6 +593,7 @@ export {
   ChoiceOption,
   ChoiceQuery,
   OwnedQuery,
+  OWN_TRAIT_SOURCES,
   OwnTrait,
   ChoiceRef,
   isChoiceRef,

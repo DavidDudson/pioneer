@@ -49,11 +49,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:athamaru",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat"
       },
@@ -69,11 +69,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:athamaru",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
         "predicate": [
@@ -99,11 +99,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:athamaru",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
         "predicate": [
@@ -129,11 +129,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:athamaru",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
         "predicate": [
@@ -159,11 +159,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:athamaru",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
         "predicate": [
@@ -270,11 +270,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:awakened-animal",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat"
       },
@@ -290,11 +290,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:awakened-animal",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
         "predicate": [
@@ -320,11 +320,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:awakened-animal",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
         "predicate": [
@@ -350,11 +350,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:awakened-animal",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
         "predicate": [
@@ -380,11 +380,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:awakened-animal",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
         "predicate": [
@@ -474,11 +474,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:centaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat"
       },
@@ -494,11 +494,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:centaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
         "predicate": [
@@ -524,11 +524,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:centaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
         "predicate": [
@@ -554,11 +554,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:centaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
         "predicate": [
@@ -584,11 +584,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:centaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
         "predicate": [
@@ -693,11 +693,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:merfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat"
       },
@@ -713,11 +713,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:merfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
         "predicate": [
@@ -743,11 +743,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:merfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
         "predicate": [
@@ -773,11 +773,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:merfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
         "predicate": [
@@ -803,11 +803,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:merfolk",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
         "predicate": [
@@ -900,11 +900,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:minotaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat"
       },
@@ -920,11 +920,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:minotaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
         "predicate": [
@@ -950,11 +950,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:minotaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
         "predicate": [
@@ -980,11 +980,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:minotaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
         "predicate": [
@@ -1010,11 +1010,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:minotaur",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
         "predicate": [
@@ -1107,11 +1107,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:surki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Surki feat"
       },
@@ -1127,11 +1127,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:surki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
         "predicate": [
@@ -1157,11 +1157,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:surki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
         "predicate": [
@@ -1187,11 +1187,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:surki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
         "predicate": [
@@ -1217,11 +1217,11 @@
         "choices": {
           "kind": "feat",
           "filter": [
-            "item:trait:surki",
             {
               "lte": ["item:level", "self:level"]
             }
-          ]
+          ],
+          "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
         "predicate": [
