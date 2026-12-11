@@ -24,6 +24,16 @@ output "database_url" {
   sensitive   = true
 }
 
+output "backup_bucket" {
+  description = "R2 bucket the nightly backup workflow writes to; set it as BACKUP_BUCKET on the production environment."
+  value       = cloudflare_r2_bucket.backups.name
+}
+
+output "backup_endpoint" {
+  description = "R2 S3 endpoint for the backup bucket; set it as BACKUP_S3_ENDPOINT on the production environment."
+  value       = "https://${var.cloudflare_account_id}.r2.cloudflarestorage.com"
+}
+
 output "deploy_role_arn" {
   description = "Role the deploy workflow assumes; set it as AWS_DEPLOY_ROLE_ARN on the production environment."
   value       = aws_iam_role.deploy.arn

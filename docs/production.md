@@ -206,6 +206,6 @@ writes its own packs back and leaves packs it does not ship as they are.
   The new pair is bound to the Worker in the same apply.
 - **Neon limits.** Free suspends the database at 1 GB of storage, 5 GB of egress or 100 CU-hours in a month
   (ADR-0015). Usage alerts are #116; moving to Neon Launch is a plan change on the same project.
-- **Backups** are nightly dumps to R2 (#115). Neon Free keeps only 6 hours of history.
+- **Backups** are nightly dumps to R2 with a restore runbook: [backups.md](backups.md). Neon Free keeps only 6 hours of history.
 - **Debugging.** Lambda logs are in CloudWatch (`aws logs tail /aws/lambda/pioneer-api --follow`); Worker logs are
   in the Cloudflare dashboard (observability is on).
