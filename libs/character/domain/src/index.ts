@@ -530,6 +530,7 @@ export {
   type NewItem,
   removeItem,
   renameItem,
+  setCustomItemBulk,
   setItemQuantity,
 } from './inventory';
 

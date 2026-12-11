@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { AttributeModifier, BulkCount, BulkWeight } from '@pioneer/rules/sdk';
+import type { Bulk } from '@pioneer/rules/sdk';
 
 import {
   BulkLimit,
@@ -244,5 +245,26 @@ describe('containerLoad', () => {
     expect(containerLoad(inventory, content, PACK_ID)).toBeUndefined();
     const missing = InventoryItemId.parse(nextId());
     expect(containerLoad(inventory, content, missing)).toBeUndefined();
+  });
+});
+
+/** An inventory of one custom item of `quantity`, weighing `bulk` when given. */
+function customStock(quantity: number, bulk?: Bulk): Inventory {
+  const custom: JsonObject = { id: nextId(), name: 'Comb', quantity, origin: 'import' };
+  const customItems = bulk === undefined ? [custom] : [{ ...custom, bulk }];
+
+  return InventorySchema.parse({ items: [], customItems, coins: {} });
+}
+
+describe('custom item Bulk', () => {
+  test('weighs nothing until its Bulk is set', () => {
+    expect(carriedBulk(customStock(2), content)).toBe(light(0));
+  });
+
+  test('counts light Bulk and whole Bulk once per item', () => {
+    expect(carriedBulk(customStock(2, BulkWeight.Light), content)).toBe(light(2));
+    const three = BulkCount.parse(3);
+
+    expect(carriedBulk(customStock(2, three), content)).toBe(light(60));
   });
 });

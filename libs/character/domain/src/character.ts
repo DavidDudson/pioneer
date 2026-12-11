@@ -19,9 +19,9 @@ import { withLoreEdit } from './custom-lore';
 import { isDocumentPatch, withDocumentEdit } from './document-edits';
 import { withEarnedIncome } from './earn-income';
 import { equipmentChange } from './equipment-change';
-import { inventoryRefusal, moveItem, removeItem, renameItem, setItemQuantity } from './inventory';
+import { inventoryRefusal } from './inventory';
 import type { Inventory, InventoryEdit } from './inventory';
-import { withAddedItem, withAddedKit } from './item-purchase';
+import { lineOf, withAddedItem, withAddedKit, withLineEdit } from './item-purchase';
 import type { EditInputs } from './item-purchase';
 import { storableLimits } from './rule-limits';
 import type { RuleLimits } from './rule-limits';
@@ -246,20 +246,16 @@ export class Character {
         return this.#stock(patch, (inventory) => withAddedKit(inventory, patch, inputs), inputs.limits);
       }
 
-      case CharacterPatchField.RemoveItem: {
-        return this.#stock(patch, (inventory) => removeItem(inventory, patch.id), inputs.limits);
-      }
-
-      case CharacterPatchField.SetItemQuantity: {
-        return this.#stock(patch, (inventory) => setItemQuantity(inventory, patch.id, patch.quantity), inputs.limits);
-      }
-
-      case CharacterPatchField.MoveItem: {
-        return this.#stock(patch, (inventory) => moveItem(inventory, patch.id, patch.container), inputs.limits);
-      }
-
-      case CharacterPatchField.RenameItem: {
-        return this.#stock(patch, (inventory) => renameItem(inventory, patch.id, patch.name), inputs.limits);
+      case CharacterPatchField.RemoveItem:
+      case CharacterPatchField.SetItemQuantity:
+      case CharacterPatchField.MoveItem:
+      case CharacterPatchField.RenameItem:
+      case CharacterPatchField.SetCustomItemBulk: {
+        return this.#stock(
+          { ...patch, line: lineOf(patch) },
+          (inventory) => withLineEdit(inventory, patch),
+          inputs.limits,
+        );
       }
 
       case CharacterPatchField.SetCoins: {

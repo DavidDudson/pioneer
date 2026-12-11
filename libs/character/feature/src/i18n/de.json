@@ -402,9 +402,11 @@
       "acknowledgementRevoking": "Wird zurückgenommen …",
       "removeConfirm": "{name} entfernen? Erneut drücken",
       "customHeading": "Gegenstände ohne Inhalt",
-      "customExplain": "Der Import hat diese unter dem Namen behalten, den Pathbuilder ihnen gab, weil kein geladener Inhalt sie enthält. Sie wiegen nichts. Entfernen Sie einen, sobald Sie den echten Gegenstand hinzugefügt haben.",
+      "customExplain": "Der Import hat diese unter dem Namen behalten, den Pathbuilder ihnen gab, weil kein geladener Inhalt sie enthält. Sie wiegen nichts, bis Sie ihre Sperrigkeit festlegen. Entfernen Sie einen, sobald Sie den echten Gegenstand hinzugefügt haben.",
       "customLine": "{name} × {count}",
       "customBadge": "Importiert",
+      "customBulkOf": "Sperrigkeit von {name}",
+      "customBulkPlaceholder": "L, 0 oder eine ganze Zahl",
       "removing": "Wird entfernt …",
       "coinsHeading": "Münzen",
       "simplify": {
