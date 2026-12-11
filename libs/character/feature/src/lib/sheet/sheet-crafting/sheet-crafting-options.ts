@@ -1,6 +1,8 @@
 import {
   CORE_CRAFTING_RANKS,
+  CORE_EARN_INCOME,
   craftingMaterials,
+  earnIncomeDc,
   EarnRank,
   itemContent,
   ItemQuantity,
@@ -11,8 +13,10 @@ import {
 } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
-import { DegreeOfSuccess, Proficiency } from '@pioneer/rules/sdk';
-import type { ContentRegistry, CopperValue } from '@pioneer/rules/sdk';
+import type { StatisticValue } from '@pioneer/rules/engine';
+import { DegreeOfSuccess, EntrySlug, Proficiency } from '@pioneer/rules/sdk';
+import type { ContentRegistry, CopperValue, Dc } from '@pioneer/rules/sdk';
+import type { NamedStatistic } from '@pioneer/rules/ui';
 
 import { formulaRows } from '../sheet-formula-book/sheet-formula-book-rows';
 
@@ -125,7 +129,27 @@ export function itemName(registry: ContentRegistry | undefined, item: string): s
   return entry?.name ?? item;
 }
 
-/** The ranks that can craft. */
-export const CRAFT_RANKS: ReadonlyArray<EarnRank> = Object.values(Proficiency).filter(
-  (rank): rank is EarnRank => EarnRank.safeParse(rank).success,
-);
+/** The slug of the Crafting skill's statistic. */
+const CRAFTING_STATISTIC = EntrySlug.parse('statistic:crafting');
+
+/** The Crafting skill among the sheet's skills: its rank when trained or better, and what the engine derived for it. */
+export interface CraftingSkill {
+  readonly name: string;
+  readonly rank: EarnRank;
+  readonly statistic: StatisticValue;
+}
+
+/** The character's Crafting skill, undefined while it is untrained or not derived. */
+export function craftingSkillOf(skills: ReadonlyArray<NamedStatistic> | undefined): CraftingSkill | undefined {
+  const skill = skills?.find(({ slug }) => slug === CRAFTING_STATISTIC);
+  const rank = EarnRank.safeParse(skill?.rank);
+
+  return skill !== undefined && skill.result.ok && rank.success
+    ? { name: skill.name, rank: rank.data, statistic: skill.result }
+    : undefined;
+}
+
+/** The DC of a Crafting check for an item of `level`: the DC of that level in the income table. */
+export function craftingDc(level: TaskLevel): Dc {
+  return earnIncomeDc(CORE_EARN_INCOME, level);
+}
