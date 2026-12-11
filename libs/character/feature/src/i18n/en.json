@@ -1297,6 +1297,7 @@
       "filePlaceholder": "Paste the text of a .pioneer.json file",
       "problem": {
         "malformed": "This isn't a Pioneer character file. Choose the .pioneer.json file Export as JSON saved, or paste all of its text.",
+        "tooLarge": "This file is over {{ megabytes }} MB, more than Pioneer reads. Choose a smaller file.",
         "newerFormat": "This file was saved by a newer Pioneer than this one, so it cannot be read here yet. Update Pioneer and try again.",
         "newerCharacter": "This character was saved by a newer Pioneer than this one, so it cannot be read here yet. Update Pioneer and try again.",
         "invalidCharacter": "This is a Pioneer file, but its character is not valid, so nothing can be imported from it."

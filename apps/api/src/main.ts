@@ -1,5 +1,4 @@
 import { systemClock } from '@pioneer/shared/kernel';
-import { Elysia } from 'elysia';
 
 import { createApp } from './app';
 import { seedOfficialContent } from './content';
@@ -7,6 +6,7 @@ import { connect, runMigrations } from './database';
 import { readEnv, readHealthEnv, readMigrateEnv } from './env';
 import { grantMaintainer } from './grant-maintainer';
 import { API_PREFIX } from './identity';
+import { createServer } from './server';
 import { spa } from './spa';
 
 /**
@@ -106,7 +106,7 @@ if (command === MIGRATE_COMMAND) {
     await seedOfficialContent(db, systemClock, log);
   }
 
-  const server = new Elysia().use(createApp(db, env));
+  const server = createServer().use(createApp(db, env));
 
   if (env.WEB_DIST !== undefined) {
     server.use(spa(env.WEB_DIST));

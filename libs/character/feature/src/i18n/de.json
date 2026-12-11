@@ -1305,6 +1305,7 @@
       "filePlaceholder": "Fügen Sie den Text einer .pioneer.json-Datei ein",
       "problem": {
         "malformed": "Das ist keine Pioneer-Charakterdatei. Wählen Sie die .pioneer.json-Datei, die „Als JSON exportieren“ gespeichert hat, oder fügen Sie ihren gesamten Text ein.",
+        "tooLarge": "Diese Datei ist größer als {{ megabytes }} MB und damit größer, als Pioneer liest. Wählen Sie eine kleinere Datei.",
         "newerFormat": "Diese Datei wurde von einer neueren Pioneer-Version gespeichert und kann hier noch nicht gelesen werden. Aktualisieren Sie Pioneer und versuchen Sie es erneut.",
         "newerCharacter": "Dieser Charakter wurde von einer neueren Pioneer-Version gespeichert und kann hier noch nicht gelesen werden. Aktualisieren Sie Pioneer und versuchen Sie es erneut.",
         "invalidCharacter": "Das ist eine Pioneer-Datei, aber ihr Charakter ist ungültig, daher kann nichts daraus importiert werden."

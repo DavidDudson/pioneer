@@ -26,7 +26,7 @@ import {
   Text,
   TextArea,
 } from '@pioneer/frontier';
-import { PioneerFileJson } from '@pioneer/interop/pioneer';
+import { MAX_IMPORT_BYTES, PioneerFileJson } from '@pioneer/interop/pioneer';
 import type { PioneerImportPreview } from '@pioneer/interop/pioneer';
 import { slugName } from '@pioneer/rules/sdk';
 import { ApiError } from '@pioneer/shared/web';
@@ -38,6 +38,8 @@ import { CONTENT_KIND_KEYS } from '../pioneer-import-labels';
 interface ImportModel {
   readonly json: string;
 }
+
+const BYTES_PER_MEGABYTE = 1_048_576;
 
 /** One kind of content the file names that no loaded pack has, ready to show. */
 interface UnmatchedView {
@@ -109,6 +111,8 @@ export class PioneerImportPage {
   readonly #text = computed(() => this.model().json.trim());
   readonly #file = computed(() => parsed(this.#text()));
 
+  readonly #tooLarge = signal(false);
+
   protected readonly malformed = computed(() => this.#text() !== '' && this.#file() === undefined);
 
   /** Asked of the server once the text is JSON; a file it can't read comes back as the query's error. */
@@ -131,6 +135,12 @@ export class PioneerImportPage {
   });
 
   protected readonly problem = computed((): string | undefined => {
+    if (this.#tooLarge()) {
+      return this.#i18n.translate('character.import.pioneer.problem.tooLarge', {
+        megabytes: MAX_IMPORT_BYTES / BYTES_PER_MEGABYTE,
+      });
+    }
+
     if (this.malformed()) {
       return this.#i18n.translate('character.import.pioneer.problem.malformed');
     }
@@ -153,10 +163,13 @@ export class PioneerImportPage {
   );
 
   protected load(text: string): void {
-    this.model.set({ json: text });
+    const tooLarge = new Blob([text]).size > MAX_IMPORT_BYTES;
+    this.#tooLarge.set(tooLarge);
+    this.model.set({ json: tooLarge ? '' : text });
   }
 
   protected cancel(): void {
+    this.#tooLarge.set(false);
     this.model.set({ json: '' });
   }
 

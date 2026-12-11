@@ -4,7 +4,6 @@
  * this file or ./dev, so none of it ships; the `verify-dev-free` target checks the built output.
  */
 import { systemClock } from '@pioneer/shared/kernel';
-import { Elysia } from 'elysia';
 
 import { createApp } from './app';
 import { seedOfficialContent } from './content';
@@ -13,6 +12,7 @@ import { devSignInRoutes } from './dev/dev-sign-in';
 import { assertLocalOrigin, assertTunnelOrigin, DEV_HOSTNAME } from './dev/local-only';
 import { seedDevData } from './dev/seed';
 import { readEnv } from './env';
+import { createServer } from './server';
 import { spa } from './spa';
 
 /** `main.dev.ts seed` migrates and seeds content and the dev users, then exits; no argument also serves. */
@@ -50,7 +50,7 @@ if (command === SEED_COMMAND) {
   console.info('dev data seeded');
 } else {
   // Loopback only: nothing else on the network can reach the dev sign-in.
-  const server = new Elysia().use(createApp(db, env, [devSignInRoutes]));
+  const server = createServer().use(createApp(db, env, [devSignInRoutes]));
 
   // WEB_DIST serves the production build from this origin, keeping the dev sign-in; unset, the Angular dev server serves the app.
   if (env.WEB_DIST !== undefined) {
