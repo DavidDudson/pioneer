@@ -17496,7 +17496,7 @@
     "data": {
       "bulk": "light",
       "usage": {
-        "type": "other"
+        "type": "bonded"
       }
     }
   },

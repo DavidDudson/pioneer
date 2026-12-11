@@ -207,8 +207,7 @@ const BARE: ReadonlyMap<string, UsageType> = new Map([
   ['implanted', UsageType.Implanted],
   ['carried', UsageType.Carried],
   ['other', UsageType.Other],
-  // Bonded to one character (a mirror): Pioneer has no usage of its own for it yet.
-  ['bonded', UsageType.Other],
+  ['bonded', UsageType.Bonded],
 ]);
 
 /** Usages that name what the item goes on after a prefix: `affixed-to-armor`. */
