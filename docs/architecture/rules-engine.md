@@ -475,6 +475,11 @@ pacifying) or `natural-twenty` (a natural 20 that is a critical hit, vorpal). `r
 spends a reaction on. Besides a condition or damage, its effect can be `pacify` or `decapitate`, each against a save.
 The Strike only shows these effects, worded from the fields; the engine applies nothing to the target.
 
+`FlankingOverride` (the owner counts as flanking from its own or an empty space within `feet`), `ReactionBlock`
+(creatures the owner threatens can't react to the character's actions, unless `unlessLevelHigher`) and `Latch` (the owner
+holds a creature the character damaged, cutting a smaller one's Speeds) are the Dromaeosaur, Snake and Crocodile support
+benefits. `positioningInPlay` reads them from the rules in play; like `HitEffect` the engine applies nothing.
+
 A `HitEffect` is what a hit does to its target: a condition (`frightened 1`, `off-guard`), a content effect, a Speed or
 attack penalty, no Step, or difficult terrain, for a `duration` and against an optional `save`. It happens on any hit
 unless its `trigger` says otherwise (the `CriticalEffect` triggers). Companion support benefits and advanced

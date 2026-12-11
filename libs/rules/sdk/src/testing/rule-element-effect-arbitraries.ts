@@ -167,6 +167,12 @@ const hitEffect = element('HitEffect', {
   duration: criticalDuration,
 });
 
+const flankingOverride = element('FlankingOverride', { feet });
+
+const reactionBlock = element('ReactionBlock', { unlessLevelHigher: boolean() });
+
+const latch = element('Latch', { speedPenalty: feet, duration: criticalDuration });
+
 const persistentFlatCheck = element(
   'PersistentFlatCheck',
   {
@@ -195,5 +201,8 @@ export const effectElements: ReadonlyArray<Arbitrary<JsonObject>> = [
   criticalEffect,
   criticalRange,
   hitEffect,
+  flankingOverride,
+  reactionBlock,
+  latch,
   persistentFlatCheck,
 ];

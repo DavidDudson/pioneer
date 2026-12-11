@@ -657,6 +657,8 @@ export { CriticalWeaknessElement } from './rule-element-critical-weakness';
 
 export { HitEffectElement, HitEffectKind } from './rule-element-hit-effect';
 
+export { FlankingOverrideElement, LatchElement, ReactionBlockElement } from './rule-element-positioning';
+
 export { CriticalSpecializationElement } from './rule-element-critical-specialization';
 
 export {

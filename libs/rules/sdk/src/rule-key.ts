@@ -58,6 +58,9 @@ export const RuleElementKey = {
   CriticalEffect: 'CriticalEffect',
   CriticalRange: 'CriticalRange',
   HitEffect: 'HitEffect',
+  FlankingOverride: 'FlankingOverride',
+  ReactionBlock: 'ReactionBlock',
+  Latch: 'Latch',
 } as const;
 
 export type RuleElementKey = ValueOf<typeof RuleElementKey>;
