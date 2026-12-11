@@ -205,6 +205,12 @@ describe('skill slots with a second class', () => {
     expect(levels).toEqual(Array.from({ length: 19 }, (_unused, index) => index + 2));
     expect(increaseLevels(slotsOf(document, withoutDual))).toEqual([3, 5, 7, 9, 11, 13, 15, 17, 19]);
   });
+
+  // Pathbuilder gives both classes' increases and the sum of their additional skills; the Gamemastery Guide (p.192) does not.
+  test('does not double the increases of two classes that give them at the same levels', () => {
+    const document = dualOf('fighter', 'cleric');
+    expect(increaseLevels(slotsOf(document, withDual))).toEqual([3, 5, 7, 9, 11, 13, 15, 17, 19]);
+  });
 });
 
 const sharedFeats = (document: CharacterDocument, content: typeof withDual): number =>
