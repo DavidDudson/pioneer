@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796984285384,
+  "lastUpdate": 1796992093931,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10018,6 +10018,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "efca861732f3082ddef3b4e6f4ec15faa93c2745",
+          "message": "feat(play): add crafting projects (#2864)\n\nA character can keep one crafting project in the build: the item with its\nlevel and price from the day it started, the raw materials paid and the\ndays worked. Starting needs a formula in the book that is not archived\nand an item no higher than the character's level, and pays half the\nprice. The first four days are the setup. Finishing takes the rank and\nthe degree of the Crafting check: a success adds the item and pays the\nrest of the price, less what each extra day takes off at the Earn Income\nrate; a failure returns the materials and a critical failure spoils a\ntenth. Giving the project up returns them in full. Every coin movement is\na crafting ledger entry. Schema version 28.\n\nThe Downtime tab gets a Crafting section, with en, de and fr messages.\n\nCloses #2389\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:24:08+10:00",
+          "tree_id": "083c57903ad6aa6dcb924edc273ba5757cdff181",
+          "url": "https://github.com/DavidDudson/pioneer/commit/efca861732f3082ddef3b4e6f4ec15faa93c2745"
+        },
+        "date": 1796992089736,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4853,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1275,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7097,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
