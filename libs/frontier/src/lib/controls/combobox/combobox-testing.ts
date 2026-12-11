@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { vi } from 'vitest';
+import { onTestFinished } from 'vitest';
 
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
 import { Combobox } from './combobox.component';
@@ -20,10 +20,29 @@ export const FEATS: ReadonlyArray<ComboboxOption<string>> = [
 
 /** Nothing is laid out in jsdom: give the listbox's scroll container a height and every option a touch-target row. */
 export function stubLayout(): void {
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(VIEWPORT_PX);
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-    DOMRect.fromRect({ width: VIEWPORT_PX, height: ROW_PX }),
+  const layout = {
+    offsetHeight: { configurable: true, get: (): number => VIEWPORT_PX },
+    getBoundingClientRect: {
+      configurable: true,
+      value: (): DOMRect => DOMRect.fromRect({ width: VIEWPORT_PX, height: ROW_PX }),
+    },
+  };
+
+  const original = Object.entries(layout).map(
+    ([name]) => [name, Object.getOwnPropertyDescriptor(HTMLElement.prototype, name)] as const,
   );
+
+  Object.defineProperties(HTMLElement.prototype, layout);
+
+  onTestFinished(() => {
+    for (const [name, descriptor] of original) {
+      if (descriptor === undefined) {
+        Reflect.deleteProperty(HTMLElement.prototype, name);
+      } else {
+        Object.defineProperty(HTMLElement.prototype, name, descriptor);
+      }
+    }
+  });
 }
 
 export function longList(): ReadonlyArray<ComboboxOption<string>> {

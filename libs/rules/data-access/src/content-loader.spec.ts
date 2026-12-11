@@ -16,7 +16,7 @@ import {
 import type { ContentRegistry, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { BundleStore } from './bundle-store';
 import { ContentLoader } from './content-loader';
@@ -163,9 +163,31 @@ function otherSlugs(registry: ContentRegistry): ReadonlyArray<string> {
   return registry.packs[0]?.otherEntries.map((language) => language.slug) ?? [];
 }
 
+/** The registry of the language kind, as a page asks for it once the ancestry is read. */
+const languageRegistry = async (loader: ContentLoader): Promise<ContentRegistry> =>
+  loader.registry([ContentKind.Language]);
+
+/** Reads the common language's description from `loader`, `times` over, and checks it is the spoken one. */
+async function readSpoken(loader: ContentLoader, language: ContentEntry, times = 1): Promise<void> {
+  for (let read = 0; read < times; read += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each read must finish before the next, to see the first one kept
+    await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
+  }
+}
+
+function query(kinds: ReadonlyArray<ContentKind>): ContentSearchQuery {
+  return ContentSearchQuery.parse({ query: SearchText.parse('common'), kinds: kinds.join(',') });
+}
+
 describe(ContentLoader, () => {
+  let store: MemoryBundleStore;
+
+  beforeEach(() => {
+    store = new MemoryBundleStore();
+  });
+
   it('builds a registry of the kinds asked for', async () => {
-    const { loader } = load();
+    const { loader } = load(store);
 
     const registry = await loader.registry([ContentKind.Ancestry]);
 
@@ -196,9 +218,7 @@ describe(ContentLoader, () => {
     await expect.poll(() => kindsFetched(delivery.requests)).toHaveLength(2);
     const before = delivery.requests.length;
 
-    const registry = await loader.registry([ContentKind.Language]);
-
-    expect(otherSlugs(registry)).toStrictEqual(['language:common']);
+    expect(otherSlugs(await languageRegistry(loader))).toStrictEqual(['language:common']);
     expect(delivery.requests).toHaveLength(before);
   });
 
@@ -209,16 +229,14 @@ describe(ContentLoader, () => {
     idle();
     await expect.poll(() => kindsFetched(delivery.requests)).toStrictEqual(['ancestry', 'language']);
     delivery.offline = false;
-    const registry = await loader.registry([ContentKind.Language]);
-
-    expect(otherSlugs(registry)).toStrictEqual(['language:common']);
+    expect(otherSlugs(await languageRegistry(loader))).toStrictEqual(['language:common']);
   });
 
   it('reads the manifest again when a re-seed since it was read leaves a bundle gone', async () => {
     const { loader, delivery } = await loadedAncestry();
     delivery.reseed(reseeded);
 
-    const registry = await loader.registry([ContentKind.Language]);
+    const registry = await languageRegistry(loader);
 
     expect(registry.packs[0]?.otherEntries.map((language) => String(language.name))).toStrictEqual([
       'Common (Taldane)',
@@ -227,7 +245,6 @@ describe(ContentLoader, () => {
   });
 
   it('a kept bundle that no longer reads is fetched again', async () => {
-    const store = new MemoryBundleStore();
     const first = load(store);
     await first.loader.registry([ContentKind.Ancestry]);
     const keys = await store.keys();
@@ -241,7 +258,6 @@ describe(ContentLoader, () => {
   });
 
   it('reuses a pack built from the same bundles, still reading them, in a later page', async () => {
-    const store = new MemoryBundleStore();
     const packCache: ContentPackCache = new Map();
     const first = await load(store, packCache).loader.registry([ContentKind.Ancestry]);
     const { loader, delivery } = nextVisit(store, packCache);
@@ -250,7 +266,6 @@ describe(ContentLoader, () => {
 
     expect(second.packs[0]).toBe(first.packs[0]);
     expect(delivery.requests).toStrictEqual(['manifest']);
-    // Other kinds are other bundles: a pack of its own.
     await loader.registry([ContentKind.Ancestry, ContentKind.Language]);
     expect(packCache.size).toBe(2);
   });
@@ -259,38 +274,33 @@ describe(ContentLoader, () => {
     const language = ContentEntry.parse({ ...common, description: spoken });
 
     it('fetches the entry’s shard, and only that, once it is opened', async () => {
-      const { loader, delivery } = load(new MemoryBundleStore(), new Map(), describedPacks);
+      const { loader, delivery } = load(store, new Map(), describedPacks);
 
-      await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
+      await readSpoken(loader, language);
       expect(descriptionRequests(delivery.requests)).toHaveLength(1);
       expect(descriptionRequests(delivery.requests)[0]).toMatch(/^homebrew\/language\.desc\.en\.[\da-f]\./u);
     });
 
     it('serves a shard already read without another request, and from the store on a later visit', async () => {
-      const store = new MemoryBundleStore();
       const first = load(store, new Map(), describedPacks);
-      await first.loader.description(language);
-      await first.loader.description(language);
+      await readSpoken(first.loader, language, 2);
       expect(descriptionRequests(first.delivery.requests)).toHaveLength(1);
       const { loader, delivery } = nextVisit(store, new Map(), describedPacks);
 
-      await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
+      await readSpoken(loader, language);
       expect(delivery.requests).toStrictEqual(['manifest']);
     });
 
     it('is undefined, without a request, for an entry with no description', async () => {
       const { loader, delivery } = load();
 
-      const description = await loader.description(ContentEntry.parse(common));
-
-      expect(description).toBeUndefined();
+      await expect(loader.description(ContentEntry.parse(common))).resolves.toBeUndefined();
       expect(descriptionRequests(delivery.requests)).toStrictEqual([]);
     });
 
     it('fetches a kept shard that no longer reads again', async () => {
-      const store = new MemoryBundleStore();
       const first = load(store, new Map(), describedPacks);
-      await first.loader.description(language);
+      await readSpoken(first.loader, language);
       const kept = await store.keys();
       const shards = kept.filter((key) => key.includes('.desc.'));
       await Promise.all(shards.map(async (key) => store.write(key, { [language.id]: 'truncated' })));
@@ -301,61 +311,56 @@ describe(ContentLoader, () => {
   });
 
   describe('search', () => {
-    const words = SearchText.parse('common');
+    let served: Loaded;
 
-    function query(kinds: ReadonlyArray<ContentKind>): ContentSearchQuery {
-      return ContentSearchQuery.parse({ query: words, kinds: kinds.join(',') });
-    }
+    beforeEach(() => {
+      served = load(store);
+    });
 
     it('asks the server for the entries that match, and keeps nothing', async () => {
-      const { loader, delivery } = load();
-
-      const found = await loader.search(query([]));
+      const found = await served.loader.search(query([]));
 
       expect(found).toStrictEqual({ ids: [ContentEntry.parse(common).id], total: 1 });
-      expect(delivery.requests).toStrictEqual(['search']);
+      expect(served.delivery.requests).toStrictEqual(['search']);
     });
 
     it('passes the kinds on', async () => {
-      const { loader } = load();
-
-      const found = await loader.search(query([ContentKind.Ancestry]));
+      const found = await served.loader.search(query([ContentKind.Ancestry]));
 
       expect(found).toStrictEqual({ ids: [], total: 0 });
     });
 
     it('fails when the server cannot be reached', async () => {
-      const { loader, delivery } = load();
-      delivery.offline = true;
+      served.delivery.offline = true;
 
-      await expect(loader.search(query([]))).rejects.toThrow('Failed to fetch');
+      await expect(served.loader.search(query([]))).rejects.toThrow('Failed to fetch');
     });
   });
 
   describe('list and facets', () => {
-    it('lists the entries the server keeps, a page at a time, and keeps nothing', async () => {
-      const { loader, delivery } = load();
+    let served: Loaded;
 
-      const page = await loader.list(ContentListQuery.parse({ limit: '1' }));
+    beforeEach(() => {
+      served = load(store);
+    });
+
+    it('lists the entries the server keeps, a page at a time, and keeps nothing', async () => {
+      const page = await served.loader.list(ContentListQuery.parse({ limit: '1' }));
 
       expect(page.entries.map(({ name }) => String(name))).toStrictEqual(['common name']);
       expect(page.total).toBe(2);
-      expect(delivery.requests).toStrictEqual(['list']);
+      expect(served.delivery.requests).toStrictEqual(['list']);
     });
 
     it('narrows by the filters', async () => {
-      const { loader } = load();
-
-      const kept = await loader.list(ContentListQuery.parse({ filters: rarity('is', 'common') }));
-      const excluded = await loader.list(ContentListQuery.parse({ filters: rarity('isNot', 'common') }));
+      const kept = await served.loader.list(ContentListQuery.parse({ filters: rarity('is', 'common') }));
+      const excluded = await served.loader.list(ContentListQuery.parse({ filters: rarity('isNot', 'common') }));
 
       expect([kept.total, excluded.total]).toStrictEqual([2, 0]);
     });
 
     it('counts the values of a property, leaving its own picks out of what it counts', async () => {
-      const { loader } = load();
-
-      const counted = await loader.facets(
+      const counted = await served.loader.facets(
         ContentFacetQuery.parse({ property: 'rarity', filters: rarity('is', 'rare'), kinds: 'language' }),
       );
 
@@ -363,10 +368,9 @@ describe(ContentLoader, () => {
     });
 
     it('fails when the server cannot be reached', async () => {
-      const { loader, delivery } = load();
-      delivery.offline = true;
+      served.delivery.offline = true;
 
-      await expect(loader.list(ContentListQuery.parse({}))).rejects.toThrow('Failed to fetch');
+      await expect(served.loader.list(ContentListQuery.parse({}))).rejects.toThrow('Failed to fetch');
     });
   });
 });
