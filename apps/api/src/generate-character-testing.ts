@@ -38,13 +38,27 @@ export const PLAYER_CORE_CLASSES = [
 
 const now = fixedClock('2026-01-01T00:00:00Z').now();
 
-/** The registry of the catalog's packs, or only of those named by `packs`. */
-async function registryOf(packs?: ReadonlyArray<string>): Promise<ContentRegistry> {
+/**
+ * Registries already loaded in this process, by the packs asked for. Content is never changed in place, so the
+ * generation specs that run in one `bun test` process load it once instead of once per file.
+ */
+const REGISTRIES = new Map<string, Promise<ContentRegistry>>();
+
+async function loadRegistry(packs?: ReadonlyArray<string>): Promise<ContentRegistry> {
   const registry = new ContentRegistry();
   const wanted = contentCatalog.filter((loader) => packs === undefined || packs.includes(loader.id));
   await Promise.all(wanted.map(async (loader) => registry.load(loader)));
 
   return registry;
+}
+
+/** The registry of the catalog's packs, or only of those named by `packs`. */
+async function registryOf(packs?: ReadonlyArray<string>): Promise<ContentRegistry> {
+  const key = packs === undefined ? '*' : [...packs].toSorted().join(',');
+  const loaded = REGISTRIES.get(key) ?? loadRegistry(packs);
+  REGISTRIES.set(key, loaded);
+
+  return loaded;
 }
 
 /** The content of the catalog's packs, or only of those named by `packs`. */
