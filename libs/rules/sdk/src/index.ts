@@ -427,6 +427,14 @@ export {
   variantLimitsInForce,
 } from './content-registry';
 
+export {
+  resolveSupersession,
+  supersessionOf,
+  type Supersession,
+  type SupersessionConflict,
+  type SupersedingEntry,
+} from './supersession';
+
 export { StatisticData, StatisticDefinition, StatisticId, StatisticKind, StatisticKindSchema } from './statistic';
 
 export { SOURCE_SLUG_MAX, StatisticPer } from './statistic';
