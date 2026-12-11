@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796993905397,
+  "lastUpdate": 1796993908286,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10678,6 +10678,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ef5c8a565be709c9313896e5378e87e32aec38fc",
+          "message": "feat(importer): resolve archetype feats by their dedication (#2907)\n\n* feat(importer): resolve archetype feats by their dedication prerequisite\n\nA feat no archetype journal page links now takes the archetype of the\ndedication its prerequisites name, looked up among the committed archetypes\nof every pack; a reprint takes the remastered book's archetype. Feats whose\ndedication or archetype is in no pack are listed by the run.\n\nApplied to the committed packs with --apply-references archetype.\n\nCloses #2894\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): resolve a dedication only when it is the only one named\n\nA feat that names a dedication no pack holds beside one it does stays\nunresolved; dedication names match whole words only.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:53:12+10:00",
+          "tree_id": "0418a23047e8f5b17a209c258022f853467ad55c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/ef5c8a565be709c9313896e5378e87e32aec38fc"
+        },
+        "date": 1796993903884,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4889,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1318,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7188,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
