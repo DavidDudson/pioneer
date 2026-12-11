@@ -80,6 +80,8 @@
     "namePlaceholder": "Rending Strike",
     "nameHint": "Its slug is made from the kind and name, and cannot change later.",
     "rarityLabel": "Rarity",
+    "sourceUrlLabel": "Source link",
+    "sourceUrlHint": "Optional. A web page that shows where this entry comes from, starting with http:// or https://.",
     "create": "Create entry",
     "creating": "Creating",
     "created": "Created",

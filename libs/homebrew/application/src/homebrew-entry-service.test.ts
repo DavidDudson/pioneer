@@ -12,6 +12,7 @@ import {
   PackId,
   Rarity,
   Trait,
+  WebUrl,
 } from '@pioneer/rules/sdk';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import { ConflictError, fixedClock, newId, NotFoundError, UserId, ValidationError } from '@pioneer/shared/kernel';
@@ -147,6 +148,23 @@ describe('HomebrewEntryService', () => {
     expect(updated).toMatchObject({ id: created.id, slug: created.slug, kind: ContentKind.Feat, level: THIRD_LEVEL });
     expect(updated.name).toBe(ContentText.parse('Rending Strike (Greater)'));
     expect(updated.rarity).toBe(Rarity.Uncommon);
+  });
+
+  test('the source URL is cited on create, changed on update and cleared by leaving it out', async () => {
+    const url = WebUrl.parse('https://example.com/amiri');
+    const created = await service.create(amiri, pack, { ...sword, sourceUrl: url });
+    const { sourceUrl: _cited, ...plain } = sword;
+    const ref = { pack, id: created.id };
+    const changed = WebUrl.parse('https://example.com/amiri-2');
+
+    expect(created.sourceUrl).toBe(url);
+    const withChanged = await service.update(amiri, ref, { ...plain, sourceUrl: changed });
+    const cleared = await service.update(amiri, ref, plain);
+    const listed = await service.list(amiri, pack, false);
+
+    expect(withChanged.sourceUrl).toBe(changed);
+    expect(cleared.sourceUrl).toBeUndefined();
+    expect(listed[0]?.sourceUrl).toBeUndefined();
   });
 
   test('archive hides the entry from the list and restore brings it back, both harmless twice', async () => {

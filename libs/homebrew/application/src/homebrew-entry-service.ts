@@ -6,7 +6,7 @@ import type {
   UpdateHomebrewEntryBody,
 } from '@pioneer/homebrew/domain';
 import { ContentEntry, contentId, entrySlug, SourceKind } from '@pioneer/rules/sdk';
-import type { ContentKind, ContentPackId, ContentText, EntrySlug, JsonValue, PackId } from '@pioneer/rules/sdk';
+import type { ContentKind, ContentPackId, ContentText, EntrySlug, JsonValue, PackId, WebUrl } from '@pioneer/rules/sdk';
 import { ConflictError, fieldIssues, message, NotFoundError, ValidationError } from '@pioneer/shared/kernel';
 import type { Clock, UserId, Uuid } from '@pioneer/shared/kernel';
 
@@ -31,9 +31,21 @@ function summarize(pack: ContentPackId, { entry, updatedAt, archivedAt }: Stored
     level: 'level' in entry ? entry.level : undefined,
     rarity: entry.rarity,
     traits: [...entry.traits],
+    sourceUrl: homebrewUrl(entry),
     archivedAt,
     updatedAt,
   };
+}
+
+/** The URL the entry's homebrew source cites, if any. */
+function homebrewUrl({ sources }: ContentEntry): WebUrl | undefined {
+  for (const source of sources) {
+    if (source.kind === SourceKind.Homebrew) {
+      return source.url;
+    }
+  }
+
+  return undefined;
 }
 
 /** The fields of an entry before its kind's schema has checked them. */
@@ -46,7 +58,12 @@ interface EntryCandidate {
   readonly level: CreateHomebrewEntryBody['level'];
   readonly rarity: CreateHomebrewEntryBody['rarity'];
   readonly traits: CreateHomebrewEntryBody['traits'];
-  readonly sources: ReadonlyArray<{ readonly kind: SourceKind; readonly author: UserId; readonly pack: PackId }>;
+  readonly sources: ReadonlyArray<{
+    readonly kind: SourceKind;
+    readonly author: UserId;
+    readonly pack: PackId;
+    readonly url?: WebUrl;
+  }>;
   readonly description: ReadonlyArray<never>;
   readonly rules: ReadonlyArray<never>;
   readonly data: JsonValue;
@@ -115,7 +132,7 @@ export class HomebrewEntryService {
     return summarize(pack, { entry, updatedAt: now });
   }
 
-  /** Changes a live entry's name, level, rarity and traits. Its kind, slug and id stay; the kind's schema still has to hold. */
+  /** Changes a live entry's name, level, rarity, traits and source URL. Its kind, slug and id stay; the kind's schema still has to hold. */
   public async update(actor: UserId, ref: EntryRef, input: UpdateHomebrewEntryBody): Promise<HomebrewEntrySummary> {
     await this.#owned(actor, ref.pack);
     const found = await this.#entries.find(ref);
@@ -124,7 +141,8 @@ export class HomebrewEntryService {
       throw new NotFoundError('HomebrewEntry', ref.id);
     }
 
-    const entry = checked({ ...found.entry, ...input });
+    const { sourceUrl, ...fields } = input;
+    const entry = checked({ ...found.entry, ...fields, sources: withUrl(found.entry, sourceUrl) });
     const now = this.#clock.now();
     const replaced = await this.#entries.replace(ref.pack, entry, { actor, command: HomebrewCommand.UpdateEntry, now });
 
@@ -170,6 +188,26 @@ export class HomebrewEntryService {
   }
 }
 
+/** The source of a homebrew entry: its author and pack, citing `url` when given. */
+function homebrewSource(author: UserId, pack: PackId, url: WebUrl | undefined): EntryCandidate['sources'][number] {
+  const source = { kind: SourceKind.Homebrew, author, pack };
+
+  return url === undefined ? source : { ...source, url };
+}
+
+/** The entry's sources with its homebrew source citing `url` (or nothing); other sources stay as they are. */
+function withUrl({ sources }: ContentEntry, url: WebUrl | undefined): ContentEntry['sources'] {
+  return sources.map((source) => {
+    if (source.kind !== SourceKind.Homebrew) {
+      return source;
+    }
+
+    const { url: _previous, ...rest } = source;
+
+    return url === undefined ? rest : { ...rest, url };
+  });
+}
+
 /** What `input` describes as a whole entry, before the kind's schema has checked it; a 422 for a kind or name that cannot be filed. */
 function newEntry(actor: UserId, pack: HomebrewPack, input: CreateHomebrewEntryBody): EntryCandidate {
   const data = starterData(input.kind);
@@ -195,7 +233,7 @@ function newEntry(actor: UserId, pack: HomebrewPack, input: CreateHomebrewEntryB
     level: input.level,
     rarity: input.rarity,
     traits: input.traits,
-    sources: [{ kind: SourceKind.Homebrew, author: actor, pack: pack.slug }],
+    sources: [homebrewSource(actor, pack.slug, input.sourceUrl)],
     description: [],
     rules: [],
     data,
