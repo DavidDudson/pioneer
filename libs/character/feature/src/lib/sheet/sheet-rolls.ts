@@ -9,7 +9,7 @@ import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, S
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import type { CheckNode, Dc, DegreeOfSuccess, Selector } from '@pioneer/rules/sdk';
+import type { CheckNode, Dc, DegreeOfSuccess, Selector, Trait } from '@pioneer/rules/sdk';
 import { conditionalLineText, STATISTIC_ROLLER } from '@pioneer/rules/ui';
 import type { ConditionWords, RollableStatistic, StatisticRoller } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
@@ -20,6 +20,7 @@ import { describeSaveError } from './sheet-field';
 import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
 import { checkContext, sheetRollSetup } from './sheet-roll-setup';
+import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
 import { SheetState } from './sheet-state';
 
@@ -36,6 +37,8 @@ export interface CheckSetup extends RollSetup {
   readonly selector: Selector;
   readonly chosen: ReadonlySet<RuleId>;
   readonly as?: RollAs | undefined;
+  /** The traits the roll is made against. */
+  readonly against: ReadonlySet<Trait>;
 }
 
 /** `1d20+7`, `1d20-1`, or a bare `1d20` for a +0 check: the statistic's total added to one d20. */
@@ -105,11 +108,11 @@ export class SheetRolls implements StatisticRoller {
       return undefined;
     }
 
-    const offered = sheetRollSetup(registry, character, pending);
+    const { name, selector, chosen, as, against } = pending;
+    const context = against.size === 0 ? undefined : { traits: [...against] };
+    const offered = sheetRollSetup(registry, character, { selector, chosen, as, context });
 
-    return offered === undefined
-      ? undefined
-      : { ...offered, name: pending.name, selector: pending.selector, chosen: pending.chosen, as: pending.as };
+    return offered === undefined ? undefined : { ...offered, name, selector, chosen, as, against };
   });
 
   /**
@@ -134,7 +137,7 @@ export class SheetRolls implements StatisticRoller {
       return;
     }
 
-    const reasons = this.#reasons({ ...offered, name, selector, chosen });
+    const reasons = this.#reasons({ ...offered, name, selector, chosen, against: new Set() });
     this.#finish({ name, statistic: offered.statistic, reasons, dc, check });
   }
 
@@ -179,7 +182,7 @@ export class SheetRolls implements StatisticRoller {
   public setUp({ name, statistic }: RollableStatistic): void {
     const { selector } = statistic;
     this.saveError.set(undefined);
-    this.#pending.set({ name, selector, chosen: new Set(this.#state.claims().get(selector)) });
+    this.#pending.set({ name, selector, chosen: new Set(this.#state.claims().get(selector)), against: new Set() });
   }
 
   /**
@@ -195,7 +198,7 @@ export class SheetRolls implements StatisticRoller {
     this.#state.release(selector);
 
     if (offered !== undefined) {
-      const reasons = this.#reasons({ ...offered, name, selector, chosen, as });
+      const reasons = this.#reasons({ ...offered, name, selector, chosen, as, against: new Set() });
       this.#finish({ name, statistic: offered.statistic, reasons, dc: undefined });
     }
   }
@@ -207,21 +210,12 @@ export class SheetRolls implements StatisticRoller {
 
   /** Counts a situation for the check being set up, or stops counting it. */
   public choose(line: RuleId, on: boolean): void {
-    this.#pending.update((pending) => {
-      if (pending === undefined) {
-        return pending;
-      }
+    this.#pending.update((pending) => pending && { ...pending, chosen: switched(pending.chosen, line, on) });
+  }
 
-      const chosen = new Set(pending.chosen);
-
-      if (on) {
-        chosen.add(line);
-      } else {
-        chosen.delete(line);
-      }
-
-      return { ...pending, chosen };
-    });
+  /** Says the check being set up is made against a source with `trait`, or no longer is. */
+  public against(trait: Trait, on: boolean): void {
+    this.#pending.update((pending) => pending && { ...pending, against: switched(pending.against, trait, on) });
   }
 
   /** Sets a `RollOption` toggle on the character, who keeps it from roll to roll. */
@@ -270,12 +264,15 @@ export class SheetRolls implements StatisticRoller {
   }
 
   /** The toggles `setup` is rolled with, worded: the situations claimed, then the `RollOption` toggles that are on. */
-  #reasons({ conditional, toggles, chosen }: CheckSetup): ReadonlyArray<string> {
+  #reasons({ conditional, toggles, chosen, against }: CheckSetup): ReadonlyArray<string> {
     const words = this.#words();
     const claimed = conditional.filter(({ modifier }) => chosen.has(modifier.id));
     const kept = toggles.filter(({ on }) => on);
 
+    const traits = [...against].map((trait) => this.#i18n.translate('character.sheet.roll.against', { trait }));
+
     return [
+      ...traits,
       ...claimed.map((line) => conditionalLineText(line, words)),
       ...kept.map(({ origin }) => words.names.entries.get(origin.entry) ?? origin.entry),
     ];

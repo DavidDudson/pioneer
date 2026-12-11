@@ -44,6 +44,8 @@ export const FOUNDRY_IMPORTS: ReadonlyArray<FoundryImport> = [
   imported('advanced-players-guide'),
   imported('book-of-the-dead'),
   imported('knights-of-lastwall'),
+  imported('absalom-city-of-lost-omens'),
+  imported('the-grand-bazaar'),
   imported('gamemastery-guide'),
   imported('dark-archive'),
   imported('bestiary-1'),

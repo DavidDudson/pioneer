@@ -1412,7 +1412,8 @@
         {
           "text": "animal companion that's Large or greater"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -1535,7 +1536,8 @@
         {
           "text": "animal companion with wings"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -6135,7 +6137,8 @@
         {
           "text": "animal companion with antlers, head, or horn unarmed attack"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -7254,7 +7257,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -9556,7 +9560,8 @@
         {
           "text": "animal companion with an agile or finesse unarmed attack"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -10181,7 +10186,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -12876,7 +12882,8 @@
         {
           "text": "animal companion with a foot, hoof, or talon unarmed attack"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -13775,7 +13782,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -15146,7 +15154,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -16315,7 +16324,8 @@
         {
           "text": "animal companion with a tail unarmed attack"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -16958,7 +16968,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {
@@ -18800,7 +18811,8 @@
         {
           "text": "animal companion with a claw, fist, pincer, or talon unarmed attack"
         }
-      ]
+      ],
+      "archetype": "8cafc248-4e40-5b5e-9ff7-9744d55b52d4"
     }
   },
   {

@@ -575,6 +575,28 @@
     "foundryVersion": "8.6.0"
   },
   {
+    "id": "absalom-city-of-lost-omens",
+    "publisher": "paizo",
+    "license": "OGL",
+    "remaster": false,
+    "released": "2021-12-22",
+    "aonSourceUrl": "https://2e.aonprd.com/Sources.aspx?ID=108",
+    "legacy": "whole",
+    "productLine": "lost-omens",
+    "foundryVersion": "8.6.0"
+  },
+  {
+    "id": "the-grand-bazaar",
+    "publisher": "paizo",
+    "license": "OGL",
+    "remaster": false,
+    "released": "2021-10-13",
+    "aonSourceUrl": "https://2e.aonprd.com/Sources.aspx?ID=100",
+    "legacy": "whole",
+    "productLine": "lost-omens",
+    "foundryVersion": "8.6.0"
+  },
+  {
     "id": "gamemastery-guide",
     "publisher": "paizo",
     "license": "OGL",

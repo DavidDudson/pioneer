@@ -29,7 +29,9 @@ const pack = new ContentPackBuilder().withId('focus-import');
 pack
   .withSpell('lay-on-hands', { rank: 1, traditions: [], traits: ['focus'] })
   .withSpell('read-fate', { rank: 1, traditions: [], traits: ['focus'] })
-  .withSpell('shield', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] });
+  .withSpell('shield', { rank: 1, traditions: [], traits: ['cantrip', 'focus'] })
+  .withSpell('vessel-a', { rank: 1, traditions: [], traits: ['focus'] })
+  .withSpell('vessel-b', { rank: 1, traditions: [], traits: ['focus'] });
 
 const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
 
@@ -59,6 +61,35 @@ pack
       { key: 'FocusSpells', entry: 'champion-focus', spells: [spellId('shield')] },
     ],
   })
+  .withClassFeature('attunement', {
+    rules: [
+      { key: 'SpellcastingEntry', slug: 'animist-focus', tradition: 'divine', attribute: 'cha', preparation: 'focus' },
+      {
+        key: 'ChoiceSet',
+        flag: 'apparition-primary',
+        rollOption: 'apparition-primary',
+        choices: [
+          { value: 'a', label: 'Apparition A' },
+          { value: 'b', label: 'Apparition B' },
+        ],
+      },
+      {
+        key: 'FocusSpells',
+        entry: 'animist-focus',
+        spells: [spellId('vessel-a')],
+        predicate: ['apparition-primary:a'],
+      },
+      {
+        key: 'FocusSpells',
+        entry: 'animist-focus',
+        spells: [spellId('vessel-b')],
+        predicate: ['apparition-primary:b'],
+      },
+    ],
+  })
+  .withClass('animist', ['cha'], {
+    rules: [{ key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'attunement') }],
+  })
   .withClass('champion', ['str'], {
     rules: [{ key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'devotion') }],
   })
@@ -75,6 +106,8 @@ const lookup = entryLookup({
     ['lay-on-hands', 'Lay on Hands'],
     ['read-fate', 'Read Fate'],
     ['shield', 'Shield'],
+    ['vessel-a', 'Vessel A'],
+    ['vessel-b', 'Vessel B'],
   ].map(([slug, name]) => ({ id: ContentId.parse(spellId(slug ?? '')), name: ContentText.parse(name ?? '') })),
 });
 
@@ -138,6 +171,17 @@ describe('placeFocus', () => {
 
     expect(Object.values(choices).map(String)).toStrictEqual(['hands']);
     expect(gaps).toStrictEqual([gap('Read Fate', 3, SpellGapReason.NotGranted)]);
+  });
+
+  test('the vessel spell of an apparition that is not the primary is no gap', () => {
+    const { choices, gaps } = placeFocus(
+      character('animist'),
+      content,
+      exporting('divine', [], ['Vessel A', 'Vessel B']),
+    );
+
+    expect(Object.values(choices)).toHaveLength(1);
+    expect(gaps).toStrictEqual([]);
   });
 
   test('a focus cantrip the entry lacks is listed as a cantrip', () => {

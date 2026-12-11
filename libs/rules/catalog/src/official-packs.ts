@@ -34,6 +34,7 @@ import {
   wardensOfWildwoodPack,
 } from './more-orc-packs';
 import {
+  absalomCityOfLostOmensPack,
   advancedPlayersGuidePack,
   ancestryGuidePack,
   bestiary1Pack,
@@ -46,6 +47,7 @@ import {
   gamemasteryGuidePack,
   impossibleLandsPack,
   knightsOfLastwallPack,
+  theGrandBazaarPack,
   theShowMustGoOnPack,
 } from './ogl-packs';
 import {
@@ -96,6 +98,8 @@ export const officialPacks: ReadonlyArray<PackContentsLoader> = [
   checkedLoader('advanced-players-guide', advancedPlayersGuidePack),
   checkedLoader('book-of-the-dead', bookOfTheDeadPack),
   checkedLoader('knights-of-lastwall', knightsOfLastwallPack),
+  checkedLoader('absalom-city-of-lost-omens', absalomCityOfLostOmensPack),
+  checkedLoader('the-grand-bazaar', theGrandBazaarPack),
   checkedLoader('gamemastery-guide', gamemasteryGuidePack),
   checkedLoader('dark-archive', darkArchivePack),
   checkedLoader('bestiary-1', bestiary1Pack),

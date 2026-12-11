@@ -6274,20 +6274,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:spell-acceleration",
-      "foundry": "Compendium.pf2e.feats-srd.Item.udGP9jMEOyipkA7n",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:storming-breath",
       "foundry": "Compendium.pf2e.feats-srd.Item.EBmZyzDWhFSLydlM",
       "gaps": [

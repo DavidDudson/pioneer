@@ -27,6 +27,8 @@ export const FOUNDRY_BOOK_TITLES: ReadonlyMap<string, BookId> = new Map([
   ["Pathfinder Advanced Player's Guide", BookId.parse('advanced-players-guide')],
   ['Pathfinder Book of the Dead', BookId.parse('book-of-the-dead')],
   ['Pathfinder Lost Omens Knights of Lastwall', BookId.parse('knights-of-lastwall')],
+  ['Pathfinder Lost Omens Absalom, City of Lost Omens', BookId.parse('absalom-city-of-lost-omens')],
+  ['Pathfinder Lost Omens The Grand Bazaar', BookId.parse('the-grand-bazaar')],
   ['Pathfinder Gamemastery Guide', BookId.parse('gamemastery-guide')],
   ['Pathfinder Dark Archive', BookId.parse('dark-archive')],
   ['Pathfinder Bestiary', BookId.parse('bestiary-1')],

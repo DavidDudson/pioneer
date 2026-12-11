@@ -749,20 +749,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:adamantine-body",
-      "foundry": "Compendium.pf2e.feats-srd.Item.GIr0i1ucWnMSLwJo",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:additional-servings",
       "foundry": "Compendium.pf2e.feats-srd.Item.243yFdMntCMPLLrp",
       "gaps": [
@@ -1023,20 +1009,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:echoing-violence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.DaW1Ugz0a24jhWLY",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:elemental-spark",
       "foundry": "Compendium.pf2e.feats-srd.Item.JMB4ldz7BQ5tx0hM",
       "gaps": [
@@ -1255,20 +1227,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:form-up",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UpnXrLhJZ06HTaJh",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:fox-arson",
       "foundry": "Compendium.pf2e.feats-srd.Item.N8PVMhhGgkJr41yj",
       "gaps": [
@@ -1286,20 +1244,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:generals-gambit",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HX67CcR59JO2RJXI",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1393,20 +1337,6 @@
             "type": "circumstance",
             "value": "@weapon.system.damage.dice"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:know-your-enemy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tlqz29fgp45bjSg6",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -2030,12 +1960,6 @@
       "slug": "feat:strategist-stance",
       "foundry": "Compendium.pf2e.feats-srd.Item.fJwsZM6WXwP8EStV",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
         {
           "type": "enricher",
           "enricher": "@Check[roller]"
@@ -2729,12 +2653,6 @@
             "type": "{item|flags.system.rulesSelections.weakness}",
             "value": "max(1,floor(@actor.level/3))"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "ancestry",
-          "raw": "Compendium.pf2e.ancestries.Item.6F2fSFC1Eo1JdpY4"
         },
         {
           "type": "enricher",

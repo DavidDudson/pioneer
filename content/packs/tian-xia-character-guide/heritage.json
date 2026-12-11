@@ -2704,7 +2704,9 @@
     "externalIds": {
       "foundry": "Compendium.pf2e.heritages.Item.cKgxEWnRVazFPi3M"
     },
-    "data": {}
+    "data": {
+      "ancestry": "27e7dede-8013-5397-a843-ea6dc8780a67"
+    }
   },
   {
     "id": "027e4209-7334-5ec8-be0e-e50f47d445c2",

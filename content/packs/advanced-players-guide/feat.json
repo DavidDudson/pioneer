@@ -47661,7 +47661,8 @@
           "text": "Vigilante Dedication",
           "predicate": ["feat:vigilante-dedication"]
         }
-      ]
+      ],
+      "archetype": "7b072a8c-631e-5bfe-91ce-8ebfb17e39ee"
     }
   },
   {

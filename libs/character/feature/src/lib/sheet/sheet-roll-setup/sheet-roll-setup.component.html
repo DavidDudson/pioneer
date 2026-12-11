@@ -7,6 +7,19 @@
       (perRollChange)="chooseSituation($event)"
       (rememberedChange)="flipToggle($event)"
     />
+    @if (shown.against.length > 0) {
+      <fr-stack gap="xs">
+        <fr-text variant="caption" tone="muted">{{ 'character.sheet.roll.againstHeading' | transloco }}</fr-text>
+        @for (trait of shown.against; track trait.id) {
+          <fr-toggle-button
+            [size]="small"
+            [value]="trait.on"
+            (valueChange)="chooseTrait({ id: trait.id, on: $event })"
+            >{{ trait.text }}</fr-toggle-button
+          >
+        }
+      </fr-stack>
+    }
     @if (rolls.saveError(); as error) {
       <fr-alert>{{ error.key | transloco: error.params }}</fr-alert>
     }

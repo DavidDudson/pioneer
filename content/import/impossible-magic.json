@@ -3174,28 +3174,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.oIfCpkpH0Jb1mzj9",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:basic-martial-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TltRTR1e5KGly64k",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -3885,20 +3865,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:hybrid-study-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.H2GlPobLyqgBYbd9",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -4714,20 +4680,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
-      "slug": "feat:spellstriker",
-      "foundry": "Compendium.pf2e.feats-srd.Item.16QBDinolgG2M66d",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },

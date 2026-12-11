@@ -29,6 +29,8 @@ const warOfImmortals = PackId.parse('war-of-immortals');
 const mwangiExpanse = PackId.parse('mwangi-expanse');
 const impossibleMagic = PackId.parse('impossible-magic');
 const knightsOfLastwall = PackId.parse('knights-of-lastwall');
+const absalomCityOfLostOmens = PackId.parse('absalom-city-of-lost-omens');
+const theGrandBazaar = PackId.parse('the-grand-bazaar');
 const gunsAndGears = PackId.parse('guns-and-gears');
 const battlecry = PackId.parse('battlecry');
 const chelaxInfernalInheritance = PackId.parse('cheliax-infernal-inheritance');
@@ -96,6 +98,7 @@ describe('content catalog', () => {
     const registry = new ContentRegistry();
     await Promise.all(contentCatalog.map(async (loader) => registry.load(loader)));
     expect(registry.packs.map((pack) => pack.id).toSorted()).toStrictEqual([
+      absalomCityOfLostOmens,
       advancedPlayersGuide,
       ancestryGuide,
       bastionOfBlasphemies,
@@ -147,6 +150,7 @@ describe('content catalog', () => {
       shiningKingdoms,
       sporeWar,
       theDeadGodsHand,
+      theGrandBazaar,
       theShowMustGoOn,
       tianXiaCharacterGuide,
       tianXiaWorldGuide,

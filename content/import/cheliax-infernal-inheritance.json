@@ -883,12 +883,6 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.jm4phmw7NbnX4PXk",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        },
-        {
           "type": "enricher",
           "enricher": "[[/act]]"
         }
@@ -971,20 +965,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:born-in-the-saddle",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3aUlLF4V2KW7Hga5",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
         }
       ]
     },
@@ -1441,34 +1421,6 @@
       "pack": "cheliax-infernal-inheritance",
       "slug": "feat:proscribe-devilry",
       "foundry": "Compendium.pf2e.feats-srd.Item.lfw7OFBNN7joVftG",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:reckless-riding-lunge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ks47UekSCM8gek6M",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unresolved-reference",
-          "field": "archetype",
-          "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:ride-by-recovery",
-      "foundry": "Compendium.pf2e.feats-srd.Item.oUCQymKo4eWxgteP",
       "gaps": [
         {
           "type": "field",

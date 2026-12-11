@@ -62,5 +62,8 @@ Alternatives:
   apparition's Lore costs a slot (it should not: the book grants it) and the import's expected skills follow.
 - The pool-spell and repertoire-count work (ADR-0062, ADR-0063) is reused, so the only new element is
   `FocusPool`, beside the apparition roll options.
+- Pathbuilder lists the vessel spell of every attuned apparition, but only the primary's can be cast (Apparition
+  Attunement: "your primary attuned apparition can use your body as a conduit"), so the importer treats the others as
+  expected and reports no gap for them (#2881).
 - Variants an apparition's text mentions (the Dark Tapestry Lurker) stay text on the same feature, not modelled.
 - The Foundry export (roadmap) writes no attunement; Foundry players pick their apparitions by hand.

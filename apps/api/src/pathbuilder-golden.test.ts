@@ -262,11 +262,7 @@ describe('Pathbuilder spells over the official packs', () => {
     async () => {
       const { character, report } = await imported(briarRoseExport);
       expect(spellPickCount(character.document.build.choices)).toBe(35);
-      expect(gapSummary(report.spellGaps)).toStrictEqual([
-        // Pathbuilder lists the vessel spell of every attuned apparition; only the primary's is a focus spell of the Animist (ADR-0092).
-        'divine wis focus not-granted: 2',
-        'occult wis focus no-entry: 3',
-      ]);
+      expect(gapSummary(report.spellGaps)).toStrictEqual(['occult wis focus no-entry: 3']);
     },
     LOAD_TIMEOUT_MS,
   );
