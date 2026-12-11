@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796992283720,
+  "lastUpdate": 1796993171905,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10378,6 +10378,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b325cfff5637348ec650598b31f7a4cf521f0d50",
+          "message": "feat(content): import the Absalom and Grand Bazaar books for two ancestries (#2904)\n\nRegisters absalom-city-of-lost-omens and the-grand-bazaar as pre-remaster OGL books\n(whole), maps their Foundry titles, adds their Section 15 notices to the Legal page\nand NOTICE.md, and imports their entries from the pf2e-8.6.0 pin: 37 for Absalom,\nCity of Lost Omens (with the Azarketi ancestry) and 398 for The Grand Bazaar (with\nthe Poppet ancestry). 19 Grand Bazaar property runes are recorded as rule gaps.\n\n--apply-references ancestry takes the Azarketi ancestry into the 4 Ancestry Guide\nheritages and the Poppet ancestry into tsukumogami-poppet; no ancestry gap remains.\n\nCloses #2896\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:41:27+10:00",
+          "tree_id": "dd43b69b287a854b38663f5c1455c98d298db515",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b325cfff5637348ec650598b31f7a4cf521f0d50"
+        },
+        "date": 1796993167954,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4884,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1317,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7185,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
