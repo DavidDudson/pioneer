@@ -1,4 +1,4 @@
-import { ChoiceValue, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
+import { Bulk, ChoiceValue, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
 import { Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -49,6 +49,8 @@ export const CharacterPatchField = {
   MoveItem: 'moveItem',
   /** The player's name for an item, or the content's again when `name` is absent. */
   RenameItem: 'renameItem',
+  /** What one of a custom item (an import's item no content matched) weighs: negligible, light or whole Bulk. */
+  SetCustomItemBulk: 'setCustomItemBulk',
   /** How an item is carried: worn, held in one or two hands, stowed or dropped. */
   CarryItem: 'carryItem',
   /** An item is invested, or no longer is. */
@@ -152,6 +154,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
     id: InventoryItemId,
     name: InventoryItemName.optional(),
   }),
+  z.object({ field: z.literal(CharacterPatchField.SetCustomItemBulk), id: InventoryItemId, bulk: Bulk }),
   z.object({ field: z.literal(CharacterPatchField.CarryItem), id: InventoryItemId, carry: CarrySchema }),
   z.object({ field: z.literal(CharacterPatchField.InvestItem), id: InventoryItemId, invested: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.SetItemBroken), id: InventoryItemId, broken: z.boolean() }),
@@ -230,14 +233,9 @@ export type KitPatch = Extract<
   { readonly field: typeof CharacterPatchField.GiftKit | typeof CharacterPatchField.BuyKit }
 >;
 
-const KIT_FIELDS: ReadonlySet<CharacterPatchField> = new Set<KitPatch['field']>([
-  CharacterPatchField.GiftKit,
-  CharacterPatchField.BuyKit,
-]);
-
 /** Whether `patch` adds a kit's items (`KitPatch`). */
 export function isKitPatch(patch: CharacterPatch): patch is KitPatch {
-  return KIT_FIELDS.has(patch.field);
+  return patch.field === CharacterPatchField.GiftKit || patch.field === CharacterPatchField.BuyKit;
 }
 
 const INVENTORY_FIELDS: ReadonlySet<CharacterPatchField> = new Set<InventoryPatch['field']>([
@@ -249,6 +247,7 @@ const INVENTORY_FIELDS: ReadonlySet<CharacterPatchField> = new Set<InventoryPatc
   CharacterPatchField.SetItemQuantity,
   CharacterPatchField.MoveItem,
   CharacterPatchField.RenameItem,
+  CharacterPatchField.SetCustomItemBulk,
   CharacterPatchField.SetCoins,
   CharacterPatchField.EarnIncome,
   CharacterPatchField.GiftCoins,

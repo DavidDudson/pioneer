@@ -402,9 +402,11 @@
       "acknowledgementRevoking": "Annulation…",
       "removeConfirm": "Retirer {name} ? Appuyez à nouveau",
       "customHeading": "Objets sans contenu",
-      "customExplain": "L’import les a conservés sous le nom donné par Pathbuilder, car aucun contenu chargé ne les contient. Ils ne pèsent rien. Retirez-en un une fois l’objet réel ajouté.",
+      "customExplain": "L’import les a conservés sous le nom donné par Pathbuilder, car aucun contenu chargé ne les contient. Ils ne pèsent rien tant que vous n’avez pas réglé leur Encombrement. Retirez-en un une fois l’objet réel ajouté.",
       "customLine": "{name} × {count}",
       "customBadge": "Importé",
+      "customBulkOf": "Encombrement de {name}",
+      "customBulkPlaceholder": "L, 0 ou un nombre entier",
       "removing": "Retrait…",
       "coinsHeading": "Pièces",
       "simplify": {
