@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  effect,
   ElementRef,
   EnvironmentInjector,
   inject,
@@ -16,7 +17,7 @@ import { describeSaveError } from '../sheet-field';
 import type { RestLine } from '../sheet-rest';
 
 /**
- * What a chosen Rest action would do, with Confirm and Cancel. It takes focus as it opens, and gives it back to
+ * What a chosen Rest action would do, with Confirm and Cancel. It takes focus as it opens or another action replaces it, and gives it back to
  * `opener` as it closes, once the buttons it hid from are enabled again.
  */
 @Component({
@@ -49,12 +50,15 @@ export class SheetRestPreview {
   public constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
     const injector = inject(EnvironmentInjector);
-    afterNextRender(
-      () => {
-        host.nativeElement.focus();
-      },
-      { injector },
-    );
+    effect(() => {
+      this.title();
+      afterNextRender(
+        () => {
+          host.nativeElement.focus();
+        },
+        { injector },
+      );
+    });
 
     inject(DestroyRef).onDestroy(() => {
       const opener = this.opener();

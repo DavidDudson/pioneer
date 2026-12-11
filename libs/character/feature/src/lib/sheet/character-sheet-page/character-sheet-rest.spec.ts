@@ -103,6 +103,25 @@ describe('CharacterSheetPage rest actions', () => {
     TestBed.inject(HttpTestingController).expectNone({ method: 'PATCH', url: PLAY_URL });
   });
 
+  it('moves focus into the preview again when another action replaces it', async () => {
+    const { root } = await openSheet(BARD, { tab: SheetMode.Downtime, play: playOf(0, 3), packs: PACKS });
+    await vi.waitFor(() => {
+      expect(restOf(root).querySelectorAll('button')).toHaveLength(4);
+    });
+
+    buttonOf(root, 'Start of session').click();
+    await vi.waitFor(() => {
+      expect(textOf(restOf(root))).toContain('Hero Points from 0 to 1');
+    });
+    buttonOf(root, 'Refocus').focus();
+    buttonOf(root, 'Refocus').click();
+
+    await vi.waitFor(() => {
+      expect(textOf(restOf(root))).toContain('Nothing to restore.');
+      expect(present(restOf(root).querySelector('pio-sheet-rest-preview')).contains(document.activeElement)).toBe(true);
+    });
+  });
+
   it('says so when an action has nothing to restore', async () => {
     const { root } = await openSheet(BARD, { tab: SheetMode.Downtime, play: playOf(0, 0), packs: PACKS });
     await vi.waitFor(() => {
