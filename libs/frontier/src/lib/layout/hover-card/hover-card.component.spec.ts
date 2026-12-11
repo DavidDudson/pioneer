@@ -259,9 +259,15 @@ describe('a hover card nested in another card', () => {
     // The inner card is not inside the outer one in the DOM, so moving onto it leaves the outer card.
     cards()[0]?.dispatchEvent(new MouseEvent('mouseleave'));
     cards()[1]?.dispatchEvent(new MouseEvent('mouseenter'));
-    await new Promise<void>((resolve) => {
-      setTimeout(resolve, 400);
-    });
+    // Two hover delays pass: a card that was going to close would have by now.
+    vi.useFakeTimers();
+
+    try {
+      await vi.advanceTimersByTimeAsync(400);
+    } finally {
+      vi.useRealTimers();
+    }
+
     fixture.detectChanges();
 
     expect(cards()).toHaveLength(2);
