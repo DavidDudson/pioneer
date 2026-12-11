@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { Size, Trait } from '@pioneer/rules/sdk';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { CompanionCardMovement, CompanionCardStatus, CompanionCardTier } from './companion-card';
 import type { CompanionCardView } from './companion-card';
@@ -87,7 +87,10 @@ export const WithBreakdown: CompanionCardStory = {
     },
   },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText('Base')).toBeVisible();
+    const canvas = within(canvasElement);
+    // The lines sit in a closed disclosure behind the number, so open Armor Class first.
+    await userEvent.click(canvas.getByText(String(BRUNO.armorClass)));
+    await expect(canvas.getByText('Base')).toBeVisible();
   },
 };
 
