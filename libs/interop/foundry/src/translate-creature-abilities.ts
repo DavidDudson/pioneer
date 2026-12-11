@@ -41,7 +41,9 @@ type Usage = z.infer<typeof Usage>;
  * in a glossary entry. Reported when the item is not shaped as an action.
  */
 function usageOf(item: Embedded, html: string, input: KindInput): Usage | undefined {
-  const system = { ...item.system, description: { value: html } };
+  // An effect item on a creature is left out on purpose, so its self effect has no entry to point at and is no gap.
+  const { selfEffect: _selfEffect, ...own } = item.system;
+  const system = { ...own, description: { value: html } };
   const { _id: id } = item;
   const parsed = FoundryDocument.safeParse({ _id: id, name: item.name, type: 'action', system });
 
