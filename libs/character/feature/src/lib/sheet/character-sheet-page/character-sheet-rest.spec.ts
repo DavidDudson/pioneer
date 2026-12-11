@@ -90,9 +90,15 @@ describe('CharacterSheetPage rest actions', () => {
     await vi.waitFor(() => {
       expect(textOf(restOf(root))).toContain('Hero Points from 0 to 1');
     });
+    expect([...restOf(root).querySelectorAll('fr-list-item')].map((item) => textOf(item))).toContain(
+      'Hero Points from 0 to 1',
+    );
+    expect(restOf(root).contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(buttonOf(root, 'Start of session'));
     buttonOf(root, 'Cancel').click();
     await vi.waitFor(() => {
       expect(textOf(restOf(root))).not.toContain('Hero Points from');
+      expect(document.activeElement).toBe(buttonOf(root, 'Start of session'));
     });
     TestBed.inject(HttpTestingController).expectNone({ method: 'PATCH', url: PLAY_URL });
   });

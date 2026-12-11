@@ -2,17 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { INVENTORY_KINDS, RestCommandField } from '@pioneer/character/domain';
 import type { PreparedPick, RestCommand } from '@pioneer/character/domain';
-import {
-  AsyncButton,
-  AsyncData,
-  AsyncPending,
-  AsyncRegion,
-  Button,
-  ButtonVariant,
-  Skeleton,
-  Stack,
-  Text,
-} from '@pioneer/frontier';
+import { AsyncData, AsyncPending, AsyncRegion, Button, Skeleton, Stack } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
 import type { ContentKind } from '@pioneer/rules/sdk';
 import { OptionPicker } from '@pioneer/rules/ui';
@@ -22,7 +12,6 @@ import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { SheetFamiliarReplace } from '../sheet-familiar-replace/sheet-familiar-replace.component';
 import { FEAT_CONTENT_KINDS } from '../sheet-feats';
-import { describeSaveError } from '../sheet-field';
 import { sheetPreparedSlots, SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 import { restLines } from '../sheet-rest';
 import type { RestLine } from '../sheet-rest';
@@ -32,6 +21,7 @@ import { preparedLines, preparedPicks, restPreparedEntries } from '../sheet-rest
 import type { RestPreparedEntry } from '../sheet-rest-prepared';
 import { SheetRestPrepared } from '../sheet-rest-prepared/sheet-rest-prepared.component';
 import type { StagedSpell } from '../sheet-rest-prepared/sheet-rest-prepared.component';
+import { SheetRestPreview } from '../sheet-rest-preview/sheet-rest-preview.component';
 import { sheetSlotContent } from '../sheet-slot-content';
 import { sheetStaffLimits, staffOptions, staffSlotOptions } from '../sheet-staff';
 import type { StaffOption, StaffSlotOption } from '../sheet-staff';
@@ -91,17 +81,16 @@ interface RestPreview {
   selector: 'pio-sheet-rest',
   imports: [
     OptionPicker,
-    AsyncButton,
     AsyncData,
     AsyncPending,
     AsyncRegion,
     Button,
     SheetFamiliarReplace,
     SheetRestInvested,
+    SheetRestPreview,
     SheetRestPrepared,
     Skeleton,
     Stack,
-    Text,
     TranslocoPipe,
   ],
   templateUrl: './sheet-rest.component.html',
@@ -113,8 +102,10 @@ export class SheetRest {
   readonly #characters = inject(CharacterStore);
   readonly #sheet = inject(SheetState);
 
+  /** The action pressed to open the preview, which gets focus back when the preview closes. */
+  protected readonly opener = signal<HTMLElement | undefined>(undefined);
+
   protected readonly actions = ACTIONS;
-  protected readonly cancelVariant = ButtonVariant.Ghost;
   protected readonly registry = injectContentRegistry(REST_CONTENT_KINDS);
   protected readonly playQuery = this.#play.play;
 
@@ -252,20 +243,23 @@ export class SheetRest {
       return undefined;
     }
 
+    const lines = [
+      ...restLines({ registry, character, play: read.play, maxima: { hitPoints, resources } }, command),
+      ...this.#preparedLines(),
+      ...(this.invested()?.lines ?? []),
+    ];
+
     return {
       action,
       command,
-      lines: [
-        ...restLines({ registry, character, play: read.play, maxima: { hitPoints, resources } }, command),
-        ...this.#preparedLines(),
-        ...(this.invested()?.lines ?? []),
-      ],
+      lines: lines.length === 0 ? [{ key: 'character.sheet.rest.nothing', params: {} }] : lines,
     };
   });
 
   protected readonly choose =
-    (action: RestAction): (() => void) =>
-    (): void => {
+    (action: RestAction): ((event: MouseEvent) => void) =>
+    (event: MouseEvent): void => {
+      this.opener.set((event.target instanceof Element ? event.target.closest('button') : undefined) ?? this.opener());
       this.#chosen.set(action);
       this.#clearPicks();
     };
@@ -306,13 +300,6 @@ export class SheetRest {
     } finally {
       this.busy.set(false);
     }
-  };
-
-  /** The server's reason (a conflict), else the sheet's own wording. */
-  protected readonly describeError = (error: Error): string => {
-    const { key, params } = describeSaveError(error);
-
-    return this.#i18n.translate(key, params);
   };
 
   #clearPicks(): void {
