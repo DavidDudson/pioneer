@@ -928,6 +928,8 @@
       "heading": "Test de {name}",
       "breakdown": "Détail",
       "setupHeading": "Test de {name} : choisissez ce qui s’applique",
+      "againstHeading": "Contre une source ayant le trait",
+      "against": "Contre une source ayant le trait {trait}",
       "modifier": "Modificateur {modifier}",
       "go": "Lancer",
       "cancel": "Annuler",

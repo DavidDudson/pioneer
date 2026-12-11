@@ -1,4 +1,10 @@
-import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
+import {
+  deriveStatistics,
+  LineStatusKind,
+  NO_SITUATION,
+  variantRulesInPlay,
+  vitalsInPlay,
+} from '@pioneer/rules/engine';
 import type {
   BreakdownLine,
   RollContext,
@@ -11,7 +17,8 @@ import type {
   VitalsInPlay,
 } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import { AncestryId } from '@pioneer/rules/sdk';
+import { predicateOptions } from '@pioneer/rules/predicate';
+import { AncestryId, Trait } from '@pioneer/rules/sdk';
 import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
@@ -153,6 +160,11 @@ export interface RollSetup {
   readonly conditional: ReadonlyArray<BreakdownLine>;
   /** The character's `RollOption` toggles that move a line of the statistic, with their state. */
   readonly toggles: ReadonlyArray<ToggleSlot>;
+  /**
+   * The traits a source may carry that a line of the statistic reads (`option:fear`), for the player to say what the
+   * roll is made against, with the traits the context already carries. Empty when no line reads one.
+   */
+  readonly sourceTraits: ReadonlyArray<Trait>;
 }
 
 /** The statistic a roll is for, and the rules whose situation it has claimed. */
@@ -258,7 +270,25 @@ function setupFor(
       ? offered
       : deriveStatistics(content, inputs, { ...rules, situation: claimed, context }).get(sheet.selector);
 
-  return statistic?.ok === true ? { statistic, conditional, toggles } : undefined;
+  return statistic?.ok === true
+    ? { statistic, conditional, toggles, sourceTraits: sourceTraitsOf(offerFor(sheet, rules).conditional, context) }
+    : undefined;
+}
+
+/** The traits the conditional `lines` read as `option:<trait>`, then the ones `context` carries, each once. */
+function sourceTraitsOf(lines: ReadonlyArray<BreakdownLine>, context: RollContext | undefined): ReadonlyArray<Trait> {
+  const read = lines.flatMap(({ status }) =>
+    status.kind === LineStatusKind.Conditional ? [...predicateOptions(status.when)] : [],
+  );
+
+  const named = read.flatMap((option) => {
+    const [namespace, name, ...rest] = option.split(':');
+    const trait = Trait.safeParse(name);
+
+    return namespace === 'option' && rest.length === 0 && trait.success ? [trait.data] : [];
+  });
+
+  return [...new Set([...named, ...(context?.traits ?? [])])];
 }
 
 /**

@@ -928,6 +928,8 @@
       "heading": "Probe auf {name}",
       "breakdown": "Aufschlüsselung",
       "setupHeading": "Probe auf {name}: Wählen Sie, was zutrifft",
+      "againstHeading": "Gegen eine Quelle mit dem Merkmal",
+      "against": "Gegen eine Quelle mit dem Merkmal {trait}",
       "modifier": "Modifikator {modifier}",
       "go": "Würfeln",
       "cancel": "Abbrechen",

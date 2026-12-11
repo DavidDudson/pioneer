@@ -920,6 +920,8 @@
       "heading": "{name} check",
       "breakdown": "Breakdown",
       "setupHeading": "{name} check: choose what applies",
+      "againstHeading": "Made against a source with the trait",
+      "against": "Against a {trait} source",
       "modifier": "Modifier {modifier}",
       "go": "Roll",
       "cancel": "Cancel",
