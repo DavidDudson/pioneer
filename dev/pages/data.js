@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796992093931,
+  "lastUpdate": 1796992132629,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10078,6 +10078,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0da5aaf052174a01c3f6d670860afbc12d273464",
+          "message": "feat(importer): resolve archetype pages and heritage ancestries (#2867)\n\nAn archetype journal page titled \"War Mage (Class Archetype)\" or \"Godling (Rare)\" never\nmatched its dedication, so its feats had no archetype. The title's note is now left out\nof the archetype's name and slug.\n\n--apply-references <archetype,ancestry> takes the references the import now resolves into\nthe committed feats and heritages whose backlog lists them, adds the archetypes the\npack lacked, and clears the answered gaps. Applied: 87 feat archetypes, 13 new\narchetypes, 8 heritage ancestries. 199 archetype feats stay reported: no journal\npage links them. 5 ancestries stay reported: their ancestry is in no committed pack.\n\nCloses #2566\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:24:49+10:00",
+          "tree_id": "222c7c8c69a81f27b3b3345038f3acf8e1f7e4d4",
+          "url": "https://github.com/DavidDudson/pioneer/commit/0da5aaf052174a01c3f6d670860afbc12d273464"
+        },
+        "date": 1796992129007,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4854,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7099,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
