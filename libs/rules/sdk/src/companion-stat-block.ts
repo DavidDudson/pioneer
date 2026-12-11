@@ -2,7 +2,9 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute';
+import { EntrySlug } from './content-id';
 import { ContentText } from './content-text';
+import { RuleElement } from './rule-element';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
 import { Feet, HitPoints } from './units';
@@ -93,6 +95,13 @@ export const CompanionStatBlock = z.strictObject({
   support: ContentText.optional(),
   /** The name of the advanced maneuver a nimble or savage companion of the species learns: `Bear Hug`. */
   maneuver: ContentText.optional(),
+  /** The `action` entry of the advanced maneuver, by slug; the action is offered once the companion is nimble or savage. */
+  maneuverAction: EntrySlug.optional(),
+  /**
+   * What the Support Benefit does to the master's Strikes while it lasts, as rule elements read off the book's wording.
+   * A benefit no element can express yet is a `Note`. Tier scaling reads the companion's tier roll options.
+   */
+  supportRules: z.array(RuleElement).readonly().optional(),
   attacks: z.array(CompanionAttack).min(1).readonly(),
 });
 

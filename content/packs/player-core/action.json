@@ -16470,5 +16470,796 @@
       "category": "offensive",
       "modes": ["encounter"]
     }
+  },
+  {
+    "id": "25db4f8e-c4b0-503d-a863-9556e7df3d2f",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:frightening-display",
+    "name": "Frightening Display",
+    "rarity": "common",
+    "traits": ["visual"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You Demoralize the target. The display has the visual trait, and you need no shared language. While the target is frightened by it, it is off-guard to the ape."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=66"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "bdaa5c4b-9bb5-59c9-83fc-13dd151138bc",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:throw-rock",
+    "name": "Throw Rock",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The sapling picks up or retrieves a rock and throws it in a ranged Strike that deals 2d6 bludgeoning damage, or 3d6 if it is specialized. The range increment is 30 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=67"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "1cee559c-ef53-5e28-8020-35b65c95f31e",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:badger-rage",
+    "name": "Badger Rage",
+    "rarity": "common",
+    "traits": ["concentrate", "emotion", "mental"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The badger is not fatigued or raging."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The badger rages for 1 minute. It cannot stop voluntarily, and the rage ends early if it perceives no enemies or falls unconscious. It gains a +4 bonus to bite damage and +2 to claw damage, takes a –1 penalty to AC, and cannot use concentrate actions, except Seek. It then cannot use Badger Rage for 1 minute."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=68"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "d30d202a-ad24-5dd1-ac45-715fe60996cc",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:wing-thrash",
+    "name": "Wing Thrash",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The bat makes wing Strikes against up to three adjacent foes. Its multiple attack penalty increases only after all the attacks."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=69"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "d8989cdb-7d3c-508a-8b9e-1ac84e65844b",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:bear-hug",
+    "name": "Bear Hug",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 207,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The bear's last action was a successful claw Strike."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The bear makes another claw Strike against the same target. If it hits, the target is grabbed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=70"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "22ebb91c-0d44-5924-9bc2-94fc3f83b3ba",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:flyby-attack",
+    "name": "Flyby Attack",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 208,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The bird Flies and makes a talon Strike at any point during the movement."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=71"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "f8fc4dc1-be09-589a-965a-3fcffc9b4fef",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:boar-charge",
+    "name": "Boar Charge",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 208,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The boar Strides twice in a straight line and then makes a tusk Strike. It gains a +2 circumstance bonus to the attack roll if it moved at least 20 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=72"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "822b9108-a199-55d5-a18e-bb1078146bdb",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:cat-pounce",
+    "name": "Cat Pounce",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 208,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The cat Strides and then Strikes. If it was undetected at the start, it remains undetected until after the attack."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=73"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "2d2c7353-e39c-536b-8693-ab9bb9f12107",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:death-roll",
+    "name": "Death Roll",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 208,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The crocodile has a creature grabbed."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The crocodile makes a jaws Strike against the grabbed creature with a +2 circumstance bonus. On a hit the creature is knocked prone. On a miss the crocodile releases it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=74"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "2228fd4f-02e3-559d-8141-46db52d83cf2",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:darting-attack",
+    "name": "Darting Attack",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 209,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The raptor Steps up to 10 feet and then Strikes, or Strikes and then Steps up to 10 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=75"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "4b1a7165-6400-51b8-8898-653e91439480",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:gallop",
+    "name": "Gallop",
+    "rarity": "common",
+    "traits": ["move"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 209,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The horse Strides twice, with a +10-foot circumstance bonus to its Speed for the movement."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=76"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "447d6d69-0a16-5374-8331-53beb16c84f4",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:fire-breath",
+    "name": "Fire Breath",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 209,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Once per hour."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The drake breathes fire in a 30-foot cone. Each creature in the area takes 1d6 fire damage for every 2 levels the drake has, with a basic Reflex save. The DC is a trained DC from the drake's Constitution, or an expert one if it is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=77"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "6606248c-d1dd-5395-956d-32c215c3e314",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:grab-and-sting",
+    "name": "Grab and Sting",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The scorpion makes a pincer Strike. On a hit the target is grabbed until the end of your next turn, and the scorpion makes a stinger Strike against it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=78"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "fdfca2d6-9cfd-5585-876b-afbe5e703ef5",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:shred",
+    "name": "Shred",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The shark hit with a jaws Strike on its most recent action this turn."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The target takes 2d8 slashing damage, or 3d8 if the shark is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=79"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "839f09cd-f6dd-5b4a-82c1-afbd6f5229a2",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:constrict",
+    "name": "Constrict",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The snake has a smaller creature grabbed."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The snake deals 12 bludgeoning damage to the creature, or 20 if it is specialized, with a basic Fortitude save against your class DC."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=80"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "291ab121-4df1-560d-8053-b1cb96ee7fd7",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:takedown",
+    "name": "Takedown",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 210,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The wolf's last action was a successful jaws Strike."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The wolf knocks the target of the Strike prone."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=83"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
   }
 ]
