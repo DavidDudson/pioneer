@@ -22,6 +22,7 @@ import { withUnderwater } from './environment-fixtures';
 import { FIRE_ITEMS, FIRE_STAFF_SPELLS } from './fire-staff';
 import { HUNTERS_BLADE } from './hunters-blade';
 import { HUNTERS_CLOAK } from './hunters-cloak';
+import { MASTERWORK_SWORD } from './masterwork-sword';
 import { MOVEMENT_CHARM } from './movement-charm';
 import { RuneFixture, RUNES } from './rune-fixtures';
 import { ALCHEMISTS_FIRE, HOLY_WATER } from './thrown-items';
@@ -36,7 +37,6 @@ const ARROWS_PER_BULK = 10;
 const ARROWS_PER_BATCH = 10;
 const BAG_OF_HOLDING_CAPACITY = 25;
 const FLAME_TONGUE_LEVEL = 8;
-const MASTERWORK_LEVEL = 9;
 
 /** The id of the fixture rune `name`. */
 export function runeFixtureId(name: RuneFixture): ContentId {
@@ -154,18 +154,7 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       tags: ['starlit-sentinel-weapon'],
     },
   },
-  [ItemFixture.MasterworkSword]: {
-    kind: ContentKind.Weapon,
-    level: MASTERWORK_LEVEL,
-    data: {
-      bulk: 1,
-      price: { coins: { gp: 1 } },
-      category: 'martial',
-      group: 'sword',
-      damage: { dice: 1, die: 'd8', damageType: 'slashing' },
-      usage: { type: 'held', hands: 'one' },
-    },
-  },
+  [ItemFixture.MasterworkSword]: MASTERWORK_SWORD,
   [ItemFixture.LeatherArmor]: {
     kind: ContentKind.Armor,
     data: { bulk: 1, category: 'light', group: 'leather', acBonus: 1, dexCap: 4, checkPenalty: 1 },
