@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797000663933,
+  "lastUpdate": 1797000709576,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer benchmarks": [
@@ -199062,6 +199062,390 @@ window.BENCHMARK_DATA = {
             "value": 0.715,
             "unit": "ms",
             "extra": "median 1.411 ms, 51 runs after 20 warm-up, budget 6.155 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "01cf4336b970471d35d565bc5b33257507d118ae",
+          "message": "test(campaign): share one campaignApp builder across the route specs (#2911)\n\nFive campaign route specs each copied about 40 lines wiring the same\nin-memory services. campaignApp() takes the clock, member directory,\ncharacter directory and pack catalog a spec varies.\n\nRefs #2844\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:44:18+10:00",
+          "tree_id": "a409155f1f225d71cc2e166117ce9c68abbc76c8",
+          "url": "https://github.com/DavidDudson/pioneer/commit/01cf4336b970471d35d565bc5b33257507d118ae"
+        },
+        "date": 1797000705588,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "character: feat picker trained-again marks over the feats available to a level 20 Rogue",
+            "value": 177.698,
+            "unit": "ms",
+            "extra": "median 218.292 ms, 51 runs after 20 warm-up, budget 661.817 ms"
+          },
+          {
+            "name": "character: level 20 Bard with every slot and its gear filled",
+            "value": 29.797,
+            "unit": "ms",
+            "extra": "median 33.004 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Cleric with every slot and its gear filled",
+            "value": 34.164,
+            "unit": "ms",
+            "extra": "median 37.931 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Druid with every slot and its gear filled",
+            "value": 28.104,
+            "unit": "ms",
+            "extra": "median 31.039 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Fighter with every slot and its gear filled",
+            "value": 28.742,
+            "unit": "ms",
+            "extra": "median 31.397 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Ranger with every slot and its gear filled",
+            "value": 29.544,
+            "unit": "ms",
+            "extra": "median 31.894 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Rogue with every slot and its gear filled",
+            "value": 32.761,
+            "unit": "ms",
+            "extra": "median 35.957 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Witch with every slot and its gear filled",
+            "value": 28.699,
+            "unit": "ms",
+            "extra": "median 30.845 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Wizard with every slot and its gear filled",
+            "value": 29.236,
+            "unit": "ms",
+            "extra": "median 31.327 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Alchemist with every slot and its gear filled",
+            "value": 29.362,
+            "unit": "ms",
+            "extra": "median 31.374 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Barbarian with every slot and its gear filled",
+            "value": 30.385,
+            "unit": "ms",
+            "extra": "median 32.546 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Champion with every slot and its gear filled",
+            "value": 29.693,
+            "unit": "ms",
+            "extra": "median 32.094 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Investigator with every slot and its gear filled",
+            "value": 35.724,
+            "unit": "ms",
+            "extra": "median 38.896 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Monk with every slot and its gear filled",
+            "value": 28.259,
+            "unit": "ms",
+            "extra": "median 30.007 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Oracle with every slot and its gear filled",
+            "value": 30.236,
+            "unit": "ms",
+            "extra": "median 32.452 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Sorcerer with every slot and its gear filled",
+            "value": 29.25,
+            "unit": "ms",
+            "extra": "median 31.119 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Swashbuckler with every slot and its gear filled",
+            "value": 31.927,
+            "unit": "ms",
+            "extra": "median 34.44 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Animist with every slot and its gear filled",
+            "value": 32.676,
+            "unit": "ms",
+            "extra": "median 35.43 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Exemplar with every slot and its gear filled",
+            "value": 34.263,
+            "unit": "ms",
+            "extra": "median 36.421 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Magus with every slot and its gear filled",
+            "value": 28.343,
+            "unit": "ms",
+            "extra": "median 30.168 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Summoner with every slot and its gear filled",
+            "value": 28.54,
+            "unit": "ms",
+            "extra": "median 30.296 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Kineticist with every slot and its gear filled",
+            "value": 34.938,
+            "unit": "ms",
+            "extra": "median 37.395 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Alchemist with every slot and its gear filled",
+            "value": 28.767,
+            "unit": "ms",
+            "extra": "median 30.433 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Barbarian with every slot and its gear filled",
+            "value": 30.502,
+            "unit": "ms",
+            "extra": "median 32.141 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Bard with every slot and its gear filled",
+            "value": 28.088,
+            "unit": "ms",
+            "extra": "median 29.72 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Champion with every slot and its gear filled",
+            "value": 30.11,
+            "unit": "ms",
+            "extra": "median 32.521 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Cleric with every slot and its gear filled",
+            "value": 29.192,
+            "unit": "ms",
+            "extra": "median 31.746 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Druid with every slot and its gear filled",
+            "value": 27.855,
+            "unit": "ms",
+            "extra": "median 29.494 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Fighter with every slot and its gear filled",
+            "value": 29.947,
+            "unit": "ms",
+            "extra": "median 32.062 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Monk with every slot and its gear filled",
+            "value": 28.791,
+            "unit": "ms",
+            "extra": "median 31.12 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Ranger with every slot and its gear filled",
+            "value": 30.146,
+            "unit": "ms",
+            "extra": "median 31.626 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Rogue with every slot and its gear filled",
+            "value": 32.029,
+            "unit": "ms",
+            "extra": "median 34.242 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Sorcerer with every slot and its gear filled",
+            "value": 25.4,
+            "unit": "ms",
+            "extra": "median 28.17 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Wizard with every slot and its gear filled",
+            "value": 25.371,
+            "unit": "ms",
+            "extra": "median 27.443 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Investigator with every slot and its gear filled",
+            "value": 31.025,
+            "unit": "ms",
+            "extra": "median 34.077 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Oracle with every slot and its gear filled",
+            "value": 26.124,
+            "unit": "ms",
+            "extra": "median 28.012 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Swashbuckler with every slot and its gear filled",
+            "value": 27.413,
+            "unit": "ms",
+            "extra": "median 29.818 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Witch with every slot and its gear filled",
+            "value": 25.018,
+            "unit": "ms",
+            "extra": "median 26.85 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Thaumaturge with every slot and its gear filled",
+            "value": 26.646,
+            "unit": "ms",
+            "extra": "median 28.811 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Psychic with every slot and its gear filled",
+            "value": 26.257,
+            "unit": "ms",
+            "extra": "median 27.956 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Thaumaturge with every slot and its gear filled",
+            "value": 27.533,
+            "unit": "ms",
+            "extra": "median 29.475 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Magus with every slot and its gear filled",
+            "value": 26.425,
+            "unit": "ms",
+            "extra": "median 28.62 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Necromancer with every slot and its gear filled",
+            "value": 25.858,
+            "unit": "ms",
+            "extra": "median 27.689 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Runesmith with every slot and its gear filled",
+            "value": 25.923,
+            "unit": "ms",
+            "extra": "median 27.596 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Summoner with every slot and its gear filled",
+            "value": 26.25,
+            "unit": "ms",
+            "extra": "median 27.803 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Gunslinger with every slot and its gear filled",
+            "value": 27.159,
+            "unit": "ms",
+            "extra": "median 28.892 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Inventor with every slot and its gear filled",
+            "value": 27.919,
+            "unit": "ms",
+            "extra": "median 29.749 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Commander with every slot and its gear filled",
+            "value": 27.398,
+            "unit": "ms",
+            "extra": "median 29.087 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Guardian with every slot and its gear filled",
+            "value": 26.293,
+            "unit": "ms",
+            "extra": "median 27.674 ms, 51 runs after 20 warm-up"
+          },
+          {
+            "name": "character: level 20 Rogue skill ranks",
+            "value": 18.363,
+            "unit": "ms",
+            "extra": "median 21.904 ms, 51 runs after 20 warm-up, budget 37.102 ms"
+          },
+          {
+            "name": "character: level 20 Rogue slots",
+            "value": 43.45,
+            "unit": "ms",
+            "extra": "median 49.809 ms, 51 runs after 20 warm-up, budget 94.442 ms"
+          },
+          {
+            "name": "character: filter a thousand spells",
+            "value": 0.413,
+            "unit": "ms",
+            "extra": "median 0.502 ms, 51 runs after 20 warm-up, budget 2.453 ms"
+          },
+          {
+            "name": "character: count the spell filter options over a thousand spells",
+            "value": 0.641,
+            "unit": "ms",
+            "extra": "median 0.759 ms, 51 runs after 20 warm-up, budget 4.906 ms"
+          },
+          {
+            "name": "character: spell picker rows over a thousand spells",
+            "value": 0.052,
+            "unit": "ms",
+            "extra": "median 0.076 ms, 51 runs after 20 warm-up, budget 1.626 ms"
+          },
+          {
+            "name": "catalog: level 20 Fighter derives grants and every statistic",
+            "value": 6.336,
+            "unit": "ms",
+            "extra": "median 7.798 ms, 51 runs after 20 warm-up, budget 15.091 ms"
+          },
+          {
+            "name": "catalog: level 20 Fighter with Proficiency Without Level and a homebrew pack restating Perception",
+            "value": 5.352,
+            "unit": "ms",
+            "extra": "median 7.273 ms, 51 runs after 20 warm-up, budget 15.091 ms"
+          },
+          {
+            "name": "engine: gather the spells of a level 20 caster",
+            "value": 0.14,
+            "unit": "ms",
+            "extra": "median 0.205 ms, 51 runs after 20 warm-up, budget 1.51 ms"
+          },
+          {
+            "name": "grants: a query over 1000 entries",
+            "value": 1.227,
+            "unit": "ms",
+            "extra": "median 1.383 ms, 51 runs after 20 warm-up, budget 3.112 ms"
+          },
+          {
+            "name": "grants: level 20 character with every slot picked over 1000 more feats",
+            "value": 1.015,
+            "unit": "ms",
+            "extra": "median 1.293 ms, 51 runs after 20 warm-up, budget 4.712 ms"
+          },
+          {
+            "name": "grants: level 20 Fighter resolves to a fixpoint",
+            "value": 0.431,
+            "unit": "ms",
+            "extra": "median 0.721 ms, 51 runs after 20 warm-up, budget 4.78 ms"
           }
         ]
       }
