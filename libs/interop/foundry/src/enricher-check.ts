@@ -8,6 +8,7 @@ import type { EnricherContext } from './enricher-context';
 import { enricherParams } from './foundry-enricher';
 import { loreSelector, loreSlugTopic } from './foundry-lore';
 import { slugify } from './foundry-slug';
+import { inflictedSpelling } from './inflicted-options';
 import type { RunNode } from './rich-text-run';
 
 /**
@@ -221,7 +222,7 @@ function optionsOf(params: ReadonlyMap<string, string>, context: EnricherContext
   const options: Array<RollOption> = [];
 
   for (const value of values) {
-    const option = RollOption.safeParse(value);
+    const option = RollOption.safeParse(inflictedSpelling(value));
 
     if (option.success) {
       options.push(option.data);
