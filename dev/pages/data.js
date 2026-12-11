@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796992240699,
+  "lastUpdate": 1796992283720,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10312,6 +10312,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7103,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "566a66f7ecdf704600bdfe610d25790fbaa925b3",
+          "message": "fix(content): check the Support and maneuver wording against Player Core (#2876)\n\nSupport Benefit and Advanced Maneuver text matches Player Core pp. 206-210 for all species. Corrects the Wolf Support rules to read creatures it threatens, and the Support action to state the move-only rule, the rider rule, page 206 and its Archives of Nethys link.\\n\\nCloses #2794.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:27:17+10:00",
+          "tree_id": "fdf7a47c3839b789c22df8c801b464944f73766e",
+          "url": "https://github.com/DavidDudson/pioneer/commit/566a66f7ecdf704600bdfe610d25790fbaa925b3"
+        },
+        "date": 1796992279253,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 484,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4861,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1276,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7108,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
