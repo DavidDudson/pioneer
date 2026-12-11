@@ -201,7 +201,7 @@ function withoutWholeName(text: string, name: string): string {
  * The one archetype whose dedication the prerequisites of `data` name. None when they name no dedication, several
  * archetypes' (or one two archetypes claim), or a dedication no pack holds. A longer name is matched before one it contains.
  */
-export function archetypeOfDedication(data: JsonRecord, dedications: DedicationArchetypes): string | undefined {
+function archetypeOfDedication(data: JsonRecord, dedications: DedicationArchetypes): string | undefined {
   const names = [...dedications.keys()].toSorted((left, right) => right.length - left.length);
   const archetypes = new Set<string>();
   let rest = textOf(data['prerequisites']).toLowerCase();

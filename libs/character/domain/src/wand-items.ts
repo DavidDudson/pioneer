@@ -19,7 +19,7 @@ export interface WandSpell {
  * its spell (play-and-campaigns.md, "Staves and charged items"). The daily uses come from the consumable's `uses`,
  * once when absent.
  */
-export function wandSpellOf(entry: ContentEntry | undefined): WandSpell | undefined {
+function wandSpellOf(entry: ContentEntry | undefined): WandSpell | undefined {
   if (entry?.kind !== ContentKind.Consumable || entry.data.category !== ConsumableCategory.Wand) {
     return undefined;
   }
@@ -58,9 +58,4 @@ export function itemWands(registry: ContentRegistry): ReadonlyMap<ContentId, Wan
   WANDS_READ.set(registry, read);
 
   return read;
-}
-
-/** Whether an inventory item is a wand. */
-export function isWand(item: InventoryItem, content: ItemContent): boolean {
-  return wandSpell(item, content) !== undefined;
 }

@@ -37,7 +37,7 @@ export function hasCoatingRune(line: InventoryItem, base: ItemEntry | undefined,
 }
 
 /** Whether `entry` is a poison or oil that can be applied to a weapon: an oil, or an injury poison. */
-export function fitsCoating(entry: ItemEntry | undefined): boolean {
+function fitsCoating(entry: ItemEntry | undefined): boolean {
   if (entry?.kind !== ContentKind.Consumable) {
     return false;
   }

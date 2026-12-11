@@ -62,7 +62,7 @@ export const FormulaGrantRefusal = {
 export type FormulaGrantRefusal = ValueOf<typeof FormulaGrantRefusal>;
 
 /** The grant of the feat whose roll option is `feat`, if it adds formulas. */
-export function grantOf(grants: FormulaGrants, feat: EntrySlug): FormulaGrant | undefined {
+function grantOf(grants: FormulaGrants, feat: EntrySlug): FormulaGrant | undefined {
   return grants.feats.find((grant) => grant.feat === feat);
 }
 
