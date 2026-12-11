@@ -1,7 +1,8 @@
 import { characterFocus, characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { CharacterDocument, CharacterFocus, SlotContent } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ContentId, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import { ContentId, isRollOptionStatement, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import type { Predicate } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 
 import { openPicks, picking } from './choice-search';
@@ -96,6 +97,17 @@ function keyOf(tradition: string, attribute: string, id: ContentId): string {
 /** The choice flag of the primary apparition: an animist casts the vessel spell of that one only (ADR-0092). */
 const PRIMARY_APPARITION = 'apparition-primary';
 
+/** Whether every way `statements` holds needs a roll option of the primary apparition: a bare option, or one inside an `and`. */
+function needsPrimary(statements: Predicate): boolean {
+  return statements.some((statement) => {
+    if (isRollOptionStatement(statement)) {
+      return statement.startsWith(`${PRIMARY_APPARITION}:`);
+    }
+
+    return 'and' in statement && needsPrimary(statement.and);
+  });
+}
+
 /**
  * The focus spells the character's features name for the primary apparition alone. Pathbuilder lists the vessel spell of
  * every attuned apparition, but only the primary's can be cast (War of Immortals, Apparition Attunement), so the others
@@ -105,10 +117,7 @@ function primaryOnly(document: CharacterDocument, content: SpellPlacementContent
   return new Set(
     characterGrants(document, content.slots).items.flatMap(({ entry }) =>
       entry.rules.flatMap((rule) =>
-        rule.key === RuleElementKey.FocusSpells &&
-        JSON.stringify(rule.predicate ?? []).includes(`"${PRIMARY_APPARITION}:`)
-          ? rule.spells
-          : [],
+        rule.key === RuleElementKey.FocusSpells && needsPrimary(rule.predicate ?? []) ? rule.spells : [],
       ),
     ),
   );
