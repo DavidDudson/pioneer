@@ -210,6 +210,7 @@ describe.skipIf(adminUrl === undefined)('DrizzleCharacterRepository (postgres)',
       unplacedSpells: [],
       repertoireSwaps: [],
       boons: [],
+      formulas: [],
       lores: {},
     });
     await repository.update(

@@ -1333,6 +1333,7 @@
       "filePlaceholder": "Collez le texte d’un fichier .pioneer.json",
       "problem": {
         "malformed": "Ce n’est pas un fichier de personnage Pioneer. Choisissez le fichier .pioneer.json enregistré par « Exporter en JSON », ou collez tout son texte.",
+        "tooLarge": "Ce fichier dépasse {{ megabytes }} Mo, plus que Pioneer ne peut lire. Choisissez un fichier plus petit.",
         "newerFormat": "Ce fichier a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "newerCharacter": "Ce personnage a été enregistré par une version plus récente de Pioneer et ne peut pas encore être lu ici. Mettez Pioneer à jour et réessayez.",
         "invalidCharacter": "C’est bien un fichier Pioneer, mais son personnage n’est pas valide : rien ne peut en être importé."
