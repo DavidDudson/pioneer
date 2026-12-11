@@ -223,6 +223,11 @@ function withCountsRestored<Play extends RestPlay>(
   return { play: next, changes: [...outcome.changes, ...changes] };
 }
 
+/** `play` with the slots and uses that reset on `boundary` back, for a boundary an edit crosses, such as a polymorph effect ending. */
+export function countsRestoredOn<Play extends RestPlay>(play: Play, limits: RestLimits, boundary: Boundary): Play {
+  return withCountsRestored(unchanged(play), limits, boundary).play;
+}
+
 /** A pool and the points it is to hold. */
 interface PointsTarget {
   readonly resource: Resource;

@@ -4,9 +4,10 @@ import { applyBreathCommand, breathRestored, isBreathCommand } from './breath';
 import type { BreathCommand, BreathState } from './breath';
 import { applyConditionCommand, ConditionCommandField, isConditionCommand } from './conditions';
 import type { ConditionCommand } from './conditions';
+import { Boundary } from './counted-resources';
 import { isEffectCommand } from './effect-commands';
 import type { EffectCommand } from './effect-commands';
-import { applyEffectEdit } from './effect-ending';
+import { applyEffectEdit, endedPolymorph } from './effect-ending';
 import type { ActiveEffect, EffectContent } from './effects';
 import { exposureAfterCommand } from './environment-exposure';
 import type { Exposure } from './environment-exposure';
@@ -17,7 +18,7 @@ import type { ExplorationActivity, ExplorationCommand } from './exploration-comm
 import { applyResourceCommand, ResourceCommandField } from './resource-commands';
 import type { ResourceCommand, ResourceLimits } from './resource-commands';
 import { ResourceCount } from './resource-count';
-import { applyRestCommand } from './rest-actions';
+import { applyRestCommand, countsRestoredOn } from './rest-actions';
 import { isRestCommand } from './rest-types';
 import type { RestCommand, RestLimits, RestPlay } from './rest-types';
 import { applySpendCommand, isSpendCommand } from './spend-commands';
@@ -158,9 +159,15 @@ function applyListCommand<Play extends CountingPlay>(
   command: EffectCommand | ActiveSpellCommand,
   limits: CountingLimits,
 ): Play {
-  return isActiveSpellCommand(command)
-    ? { ...play, activeSpells: [...applyActiveSpellCommand(play.activeSpells, command)] }
-    : applyEffectEdit(play, command, limits.effects);
+  if (isActiveSpellCommand(command)) {
+    return { ...play, activeSpells: [...applyActiveSpellCommand(play.activeSpells, command)] };
+  }
+
+  const edited = applyEffectEdit(play, command, limits.effects);
+
+  return endedPolymorph(play.effects, edited.effects, limits.effects)
+    ? countsRestoredOn(edited, limits, Boundary.PolymorphEffect)
+    : edited;
 }
 
 /** `play` after a pool, condition, toggle or restoring edit, within the limits. */

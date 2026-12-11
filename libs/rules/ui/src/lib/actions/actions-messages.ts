@@ -53,6 +53,7 @@ export const RechargeMessage: Readonly<Record<FrequencyPeriod, string>> = {
   [FrequencyPeriod.Week]: 'rules.actions.recharge.week',
   [FrequencyPeriod.Month]: 'rules.actions.recharge.month',
   [FrequencyPeriod.Year]: 'rules.actions.recharge.year',
+  [FrequencyPeriod.PolymorphEffect]: 'rules.actions.recharge.polymorphEffect',
 } as const;
 
 /** How each action cost is worded, spelled out so the key check sees them. */

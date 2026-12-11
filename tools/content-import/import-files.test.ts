@@ -70,7 +70,7 @@ describe('content/import/gm-core.json', () => {
     const { fields, count } = await gmCoreBacklog();
 
     expect(count).toBeLessThan(46);
-    expect(fields).toEqual(new Set(['description.frequency', 'effect']));
+    expect(fields).toEqual(new Set(['effect']));
   });
 
   // Foundry's equipment effects for these five consumables are in no pack yet; a sixth must not join them.

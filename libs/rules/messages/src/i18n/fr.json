@@ -262,7 +262,8 @@
         "day": "par jour",
         "week": "par semaine",
         "month": "par mois",
-        "year": "par an"
+        "year": "par an",
+        "polymorphEffect": "par effet de métamorphose"
       }
     },
     "richText": {
@@ -408,7 +409,8 @@
         "day": "Lors de la prochaine préparation quotidienne.",
         "week": "Une semaine après l’utilisation.",
         "month": "Un mois après l’utilisation.",
-        "year": "Un an après l’utilisation."
+        "year": "Un an après l’utilisation.",
+        "polymorphEffect": "À la fin de l’effet de métamorphose."
       },
       "emptyAll": "Aucune action ne correspond aux filtres.",
       "filters": "Filtres",

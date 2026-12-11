@@ -222,6 +222,8 @@ export function countedViews(registry: ContentRegistry, character: Character, sp
  */
 export function resettableUses(registry: ContentRegistry, character: Character, spent: ResourcesSpent): Array<UseView> {
   return countedViews(registry, character, spent).uses.filter(
-    ({ boundary, current, max }) => (boundary === Boundary.Rest || boundary === Boundary.Manual) && current < max,
+    ({ boundary, current, max }) =>
+      (boundary === Boundary.Rest || boundary === Boundary.Manual || boundary === Boundary.PolymorphEffect) &&
+      current < max,
   );
 }
