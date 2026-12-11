@@ -74,7 +74,7 @@ async function open(fixture: ComponentFixture<RichTextView>): Promise<void> {
   );
 }
 
-function renderFetching(load: () => Promise<EntryPreview | undefined>): ComponentFixture<RichTextView> {
+function renderFetching(load: (id: ContentId) => Promise<EntryPreview | undefined>): ComponentFixture<RichTextView> {
   TestBed.configureTestingModule({
     providers: [
       provideRichTextTesting(),
@@ -92,11 +92,53 @@ function renderFetching(load: () => Promise<EntryPreview | undefined>): Componen
   return fixture;
 }
 
+/** Renders the reference over `loader` and opens its card. */
+async function openFetching(loader: FakeLoader): Promise<ComponentFixture<RichTextView>> {
+  const fixture = renderFetching(loader.load);
+  await focus(fixture);
+
+  return fixture;
+}
+
 async function focus(fixture: ComponentFixture<RichTextView>): Promise<void> {
   tabStop(fixture)?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
   await vi.waitFor(() => {
     fixture.detectChanges();
     expect(card()).not.toBeNull();
+  });
+}
+
+/** A fetch that answers each call with the next outcome it holds, the last one again once they run out, and records what it was asked for. */
+class FakeLoader {
+  public readonly asked: Array<ContentId> = [];
+  private readonly outcomes: ReadonlyArray<() => Promise<EntryPreview | undefined>>;
+
+  public constructor(...outcomes: ReadonlyArray<() => Promise<EntryPreview | undefined>>) {
+    this.outcomes = outcomes;
+  }
+
+  public readonly load = async (id: ContentId): Promise<EntryPreview | undefined> => {
+    const outcome = this.outcomes[Math.min(this.asked.length, this.outcomes.length - 1)];
+    this.asked.push(id);
+
+    return outcome?.();
+  };
+}
+
+/** Waits for the open card to show `text`. */
+async function expectCardText(fixture: ComponentFixture<RichTextView>, text: string): Promise<void> {
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(card()?.textContent).toContain(text);
+  });
+}
+
+/** Presses Escape on the reference and waits for the card to go. */
+async function close(fixture: ComponentFixture<RichTextView>): Promise<void> {
+  tabStop(fixture)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(card()).toBeNull();
   });
 }
 
@@ -124,98 +166,73 @@ describe('content preview', () => {
 
   describe('an entry the page fetches on first open', () => {
     it('fetches nothing until the card opens, then shows a skeleton and the entry with a link to it', async () => {
-      const { promise, resolve: settle } = Promise.withResolvers<EntryPreview | undefined>();
-      const load = vi.fn<() => Promise<EntryPreview | undefined>>(async () => promise);
-      const fixture = renderFetching(load);
-      expect(load).not.toHaveBeenCalled();
+      const pending = Promise.withResolvers<EntryPreview | undefined>();
+      const loader = new FakeLoader(async () => pending.promise);
+      const fixture = renderFetching(loader.load);
+      expect(loader.asked).toStrictEqual([]);
       await focus(fixture);
       expect(card()?.querySelector('fr-skeleton')).not.toBeNull();
-      settle(FIREBALL_PREVIEW);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('A roaring blast of fire');
-      });
+      pending.resolve(FIREBALL_PREVIEW);
+      await expectCardText(fixture, 'A roaring blast of fire');
       expect(card()?.querySelector('a')?.getAttribute('href')).toBe('/content/spell/fireball');
     });
 
     it('says in the card when the fetch fails, and tries again when it reopens', async () => {
-      const load = vi
-        .fn<() => Promise<EntryPreview | undefined>>()
-        .mockRejectedValueOnce(new Error('offline'))
-        .mockResolvedValueOnce(FIREBALL_PREVIEW);
+      const loader = new FakeLoader(
+        async () => {
+          throw new Error('offline');
+        },
+        async () => FIREBALL_PREVIEW,
+      );
 
-      const fixture = renderFetching(load);
+      const fixture = await openFetching(loader);
+      await expectCardText(fixture, 'could not be loaded');
+      await close(fixture);
       await focus(fixture);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('could not be loaded');
-      });
-      const element = tabStop(fixture);
-      element?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()).toBeNull();
-      });
-      await focus(fixture);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('A roaring blast of fire');
-      });
-      expect(load).toHaveBeenCalledTimes(2);
+      await expectCardText(fixture, 'A roaring blast of fire');
+      expect(loader.asked).toHaveLength(2);
     });
 
     it('opens again while loading without fetching again', async () => {
-      const { promise, resolve: settle } = Promise.withResolvers<EntryPreview | undefined>();
-      const load = vi.fn<() => Promise<EntryPreview | undefined>>(async () => promise);
-      const fixture = renderFetching(load);
-      await focus(fixture);
+      const pending = Promise.withResolvers<EntryPreview | undefined>();
+      const loader = new FakeLoader(async () => pending.promise);
+      const fixture = await openFetching(loader);
       const element = tabStop(fixture);
       element?.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
       element?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       await settled();
-      settle(FIREBALL_PREVIEW);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('A roaring blast of fire');
-      });
-      expect(load).toHaveBeenCalledTimes(1);
+      pending.resolve(FIREBALL_PREVIEW);
+      await expectCardText(fixture, 'A roaring blast of fire');
+      expect(loader.asked).toHaveLength(1);
     });
 
     it('fetches again when it reopens after the entry was not found', async () => {
-      const load = vi
-        .fn<() => Promise<EntryPreview | undefined>>()
-        .mockResolvedValueOnce(undefined)
-        .mockResolvedValueOnce(FIREBALL_PREVIEW);
+      const loader = new FakeLoader(
+        async () => undefined,
+        async () => FIREBALL_PREVIEW,
+      );
 
-      const fixture = renderFetching(load);
+      const fixture = await openFetching(loader);
+      await expectCardText(fixture, 'not in the content');
+      await close(fixture);
       await focus(fixture);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('not in the content');
-      });
-      tabStop(fixture)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()).toBeNull();
-      });
-      await focus(fixture);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('A roaring blast of fire');
-      });
-      expect(load).toHaveBeenCalledTimes(2);
+      await expectCardText(fixture, 'A roaring blast of fire');
+      expect(loader.asked).toHaveLength(2);
     });
 
     it('never shows the result of an entry the card has since changed away from', async () => {
       const first = Promise.withResolvers<EntryPreview | undefined>();
 
-      const load = vi
-        .fn<(id: ContentId) => Promise<EntryPreview | undefined>>()
-        .mockImplementationOnce(async () => first.promise)
-        .mockResolvedValue(CLUMSY_PREVIEW);
+      const loader = new FakeLoader(
+        async () => first.promise,
+        async () => CLUMSY_PREVIEW,
+      );
 
       TestBed.configureTestingModule({
-        providers: [provideRichTextTesting(), provideEntryPreviews({ preview: (): undefined => undefined, load })],
+        providers: [
+          provideRichTextTesting(),
+          provideEntryPreviews({ preview: (): undefined => undefined, load: loader.load }),
+        ],
       });
       const fixture = TestBed.createComponent(Host);
       fixture.detectChanges();
@@ -224,7 +241,7 @@ describe('content preview', () => {
       element?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
       await vi.waitFor(() => {
         fixture.detectChanges();
-        expect(load).toHaveBeenCalledTimes(1);
+        expect(loader.asked).toHaveLength(1);
       });
       fixture.componentInstance.entry.set(OTHER);
       fixture.detectChanges();
@@ -235,12 +252,10 @@ describe('content preview', () => {
     });
 
     it('says so when the entry does not exist', async () => {
-      const fixture = renderFetching(async () => undefined);
-      await focus(fixture);
-      await vi.waitFor(() => {
-        fixture.detectChanges();
-        expect(card()?.textContent).toContain('not in the content');
-      });
+      const loader = new FakeLoader(async () => undefined);
+      const fixture = await openFetching(loader);
+      await expectCardText(fixture, 'not in the content');
+      expect(loader.asked).toHaveLength(1);
     });
   });
 

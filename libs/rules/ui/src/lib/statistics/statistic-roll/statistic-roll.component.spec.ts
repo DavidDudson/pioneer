@@ -50,19 +50,7 @@ async function renderStatistic(value: StatisticValue): Promise<ComponentFixture<
 }
 
 async function render(total: number): Promise<ComponentFixture<StatisticRoll>> {
-  TestBed.configureTestingModule({
-    providers: [
-      provideRulesUiI18nTesting(),
-      { provide: STATISTIC_ROLLER, useValue: { roll: (): undefined => undefined } },
-    ],
-  });
-  const fixture = TestBed.createComponent(StatisticRoll);
-  fixture.componentRef.setInput('name', 'Acrobatics');
-  fixture.componentRef.setInput('kind', StatisticKind.Check);
-  fixture.componentRef.setInput('statistic', statistic('skill:acrobatics', { base: [term(`${total}`, total)] }));
-  await fixture.whenStable();
-
-  return fixture;
+  return renderStatistic(statistic('skill:acrobatics', { base: [term(`${total}`, total)] }));
 }
 
 function labelOf(fixture: ComponentFixture<StatisticRoll>): HTMLElement | null {

@@ -55,10 +55,13 @@ function entriesOf(
   return [...spellcastingInPlay({ rules, facts })];
 }
 
+/** A wizard entry, as its class gives it. */
+const WIZARD: readonly [RuleJson, string] = [entry('wizard', 'arcane'), 'wizard-spellcasting'];
+
 describe('spellcastingInPlay', () => {
   test('each entry element gives an entry with its tradition, attribute, preparation and origin, in slug order', () => {
     const entries = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
+      WIZARD,
       [entry('first-world-magic', 'primal', { attribute: 'cha', preparation: 'innate' }), 'first-world-magic'],
     ]);
 
@@ -102,7 +105,7 @@ describe('spellcastingInPlay', () => {
     expect(entriesOf([[{ key: 'Proficiency', selector: 'spellcasting', rank: 'expert' }, 'feat']])).toEqual([]);
   });
   test('an entry with no spell slots elements has no slots', () => {
-    const [wizard] = entriesOf([[entry('wizard', 'arcane'), 'wizard-spellcasting']]);
+    const [wizard] = entriesOf([WIZARD]);
 
     expect(wizard?.slots).toEqual({ ranks: [] });
     expect(wizard?.pools).toEqual([]);
@@ -139,6 +142,9 @@ const slots = (
   ...extra,
 });
 
+/** Two first-rank slots for the wizard, from its class. */
+const WIZARD_TWO_FIRST: readonly [RuleJson, string] = [slots('wizard', [1, 2]), 'wizard-spellcasting'];
+
 const AT_THIRD = { predicate: [{ gte: ['self:level', 3] }] };
 const AT_FIFTH = { predicate: [{ gte: ['self:level', 5] }] };
 
@@ -146,10 +152,10 @@ describe('spellcastingInPlay slots', () => {
   test('counts add up per rank, cantrips apart, lowest rank first, for the elements whose predicates hold', () => {
     const [wizard] = entriesOf(
       [
-        [entry('wizard', 'arcane'), 'wizard-spellcasting'],
+        WIZARD,
         [slots('wizard', [2, 2], AT_THIRD), 'wizard-spellcasting'],
         [slots('wizard', ['cantrip', 5]), 'wizard-spellcasting'],
-        [slots('wizard', [1, 2]), 'wizard-spellcasting'],
+        WIZARD_TWO_FIRST,
         [slots('wizard', [1, 1], { predicate: [{ gte: ['self:level', 2] }] }), 'wizard-spellcasting'],
         [slots('wizard', [3, 2], AT_FIFTH), 'wizard-spellcasting'],
       ],
@@ -166,11 +172,7 @@ describe('spellcastingInPlay slots', () => {
   });
 
   test('slots for an entry not in play add nothing to the others', () => {
-    const entries = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
-      [slots('wizard', [1, 2]), 'wizard-spellcasting'],
-      [slots('cleric', [1, 1]), 'basic-cleric-spellcasting'],
-    ]);
+    const entries = entriesOf([WIZARD, WIZARD_TWO_FIRST, [slots('cleric', [1, 1]), 'basic-cleric-spellcasting']]);
 
     expect(entries.map(({ slug, slots: own }): [string, object] => [slug, own])).toEqual([
       ['wizard', { ranks: [{ rank: 1, count: 2 }] }],
@@ -181,8 +183,8 @@ describe('spellcastingInPlay slots', () => {
     const curriculumCantrip = slots('wizard', ['cantrip', 1], { pool: 'curriculum' });
 
     const [wizard] = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
-      [slots('wizard', [1, 2]), 'wizard-spellcasting'],
+      WIZARD,
+      WIZARD_TWO_FIRST,
       [curriculumCantrip, 'school-of-battle-magic'],
       [slots('wizard', [1, 1], { pool: 'curriculum' }), 'school-of-battle-magic'],
       [slots('wizard', [1, 1], { pool: 'bonded' }), 'bonded-item'],
@@ -234,7 +236,7 @@ describe('spellcastingInPlay slots', () => {
   });
   test('the highest rank is never 10th: 10th-rank slots take no abilities that add slots', () => {
     const [wizard] = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
+      WIZARD,
       [slots('wizard', [9, 3]), 'wizard-spellcasting'],
       [slots('wizard', [10, 1]), 'archwizards-spellcraft'],
       [slots('wizard', ['highest', 1], { pool: 'bonded' }), 'bonded-item'],
@@ -258,7 +260,7 @@ describe('spellcastingInPlay slots', () => {
       poolSpells({ entry: 'wizard', pool: 'curriculum', spells });
 
     const [wizard] = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
+      WIZARD,
       [slots('wizard', [1, 1], { pool: 'curriculum' }), 'school-of-battle-magic'],
       [curriculum([HEAL, FIREBALL]), 'school-of-battle-magic'],
       [curriculum([FIREBALL, HARM]), 'homebrew-feat'],
@@ -305,7 +307,7 @@ describe('spellcastingInPlay slots', () => {
 
   test('a prepared entry, or one no signature spells element names, has none', () => {
     const entries = entriesOf([
-      [entry('wizard', 'arcane'), 'wizard-spellcasting'],
+      WIZARD,
       [{ key: 'SignatureSpells', entry: 'wizard' }, 'wizard-spellcasting'],
       [entry('bard', 'occult', { attribute: 'cha', preparation: 'spontaneous' }), 'bard-spellcasting'],
     ]);

@@ -59,6 +59,11 @@ interface Visit {
   readonly delivery: TestContentDelivery;
 }
 
+interface NamedVisit extends Visit {
+  /** The language names bundle the page's manifest names. */
+  readonly names: BundleFile;
+}
+
 /** A fresh page over `store`, served `packs`: what a later visit looks like. */
 function visit(store: BundleStore, packs: ReadonlyArray<PackContentsLoader> = homebrew('Common')): Visit {
   TestBed.resetTestingModule();
@@ -76,6 +81,13 @@ function languageNames(manifest: ContentManifest): BundleFile {
   }
 
   return names;
+}
+
+/** A page that has read its manifest, so a test can ask for the language names bundle. */
+async function visitWithNames(store: BundleStore = new MemoryBundleStore()): Promise<NamedVisit> {
+  const page = visit(store);
+
+  return { ...page, names: languageNames(await page.cache.manifest()) };
 }
 
 /** Fails as IndexedDB does when the browser refuses it. */
@@ -135,8 +147,8 @@ describe(ContentBundleCache, () => {
 
   it('serves a bundle it holds without a request', async () => {
     const store = new MemoryBundleStore();
-    const first = visit(store);
-    const names = languageNames(await first.cache.manifest());
+    const first = await visitWithNames(store);
+    const { names } = first;
     const fetched = await first.cache.bundle(PACK, names);
 
     const { cache, delivery } = visit(store);
@@ -157,8 +169,8 @@ describe(ContentBundleCache, () => {
 
   it('evicts bundles a new manifest no longer names', async () => {
     const store = new MemoryBundleStore();
-    const first = visit(store);
-    const oldNames = languageNames(await first.cache.manifest());
+    const first = await visitWithNames(store);
+    const { names: oldNames } = first;
     await first.cache.bundle(PACK, oldNames);
 
     const { cache } = visit(store, homebrew('Common (Taldane)'));
@@ -199,8 +211,7 @@ describe(ContentBundleCache, () => {
   });
 
   it('a store that fails only means fetching again', async () => {
-    const { cache, delivery } = visit(brokenStore);
-    const names = languageNames(await cache.manifest());
+    const { cache, delivery, names } = await visitWithNames(brokenStore);
 
     await cache.bundle(PACK, names);
     await cache.bundle(PACK, names);
@@ -222,8 +233,7 @@ describe(ContentBundleCache, () => {
   });
 
   it('shares one fetch between asks for a bundle made while it is in flight', async () => {
-    const { cache, delivery } = visit(new MemoryBundleStore());
-    const names = languageNames(await cache.manifest());
+    const { cache, delivery, names } = await visitWithNames();
 
     const [first, second, third] = await Promise.all([
       cache.bundle(PACK, names),
@@ -237,8 +247,7 @@ describe(ContentBundleCache, () => {
   });
 
   it('does not keep a failed bundle read, so the next ask fetches again', async () => {
-    const { cache, delivery } = visit(new MemoryBundleStore());
-    const names = languageNames(await cache.manifest());
+    const { cache, delivery, names } = await visitWithNames();
     delivery.offline = true;
 
     await expect(cache.bundle(PACK, names)).rejects.toThrow('Failed to fetch');

@@ -13,7 +13,7 @@ import {
   PackId,
   SearchText,
 } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import type { ContentRegistry, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';
@@ -82,6 +82,7 @@ const rarity = (operator: string, value: string): string =>
 const contents: PackContents = packContentsFromFiles(packFile, [[ancestry, common]]);
 const packs: ReadonlyArray<PackContentsLoader> = [{ id: PACK, load: async (): Promise<PackContents> => contents }];
 const spoken = [{ type: 'paragraph', content: [{ type: 'text', text: 'Spoken everywhere.' }] }];
+const SPOKEN_DESCRIPTION = { text: spoken, untranslated: false };
 const described: PackContents = packContentsFromFiles(packFile, [[ancestry, { ...common, description: spoken }]]);
 
 const describedPacks: ReadonlyArray<PackContentsLoader> = [
@@ -138,6 +139,30 @@ function kindsFetched(requests: ReadonlyArray<string>): ReadonlyArray<string> {
   return requests.flatMap((request) => /\/(?<kind>[a-z-]+)\.mech\./u.exec(request)?.groups?.['kind'] ?? []);
 }
 
+/** A loader that has already fetched the ancestry bundle, as a page past its first request. */
+async function loadedAncestry(): Promise<Loaded> {
+  const loaded = load();
+  await loaded.loader.registry([ContentKind.Ancestry]);
+
+  return loaded;
+}
+
+/** A later visit: a fresh page over the same `store`, and `packCache` when it shares one. */
+function nextVisit(
+  store: BundleStore,
+  packCache: ContentPackCache = new Map(),
+  served: ReadonlyArray<PackContentsLoader> = packs,
+): Loaded {
+  TestBed.resetTestingModule();
+
+  return load(store, packCache, served);
+}
+
+/** The slugs of the languages the first pack of `registry` holds besides what was asked for. */
+function otherSlugs(registry: ContentRegistry): ReadonlyArray<string> {
+  return registry.packs[0]?.otherEntries.map((language) => language.slug) ?? [];
+}
+
 describe(ContentLoader, () => {
   it('builds a registry of the kinds asked for', async () => {
     const { loader } = load();
@@ -158,8 +183,7 @@ describe(ContentLoader, () => {
   });
 
   it('prefetches the likely next kinds when idle', async () => {
-    const { loader, delivery, idle } = load();
-    await loader.registry([ContentKind.Ancestry]);
+    const { delivery, idle } = await loadedAncestry();
 
     idle();
 
@@ -167,21 +191,19 @@ describe(ContentLoader, () => {
   });
 
   it('a later registry of a prefetched kind needs no request', async () => {
-    const { loader, delivery, idle } = load();
-    await loader.registry([ContentKind.Ancestry]);
+    const { loader, delivery, idle } = await loadedAncestry();
     idle();
     await expect.poll(() => kindsFetched(delivery.requests)).toHaveLength(2);
     const before = delivery.requests.length;
 
     const registry = await loader.registry([ContentKind.Language]);
 
-    expect(registry.packs[0]?.otherEntries.map((language) => language.slug)).toStrictEqual(['language:common']);
+    expect(otherSlugs(registry)).toStrictEqual(['language:common']);
     expect(delivery.requests).toHaveLength(before);
   });
 
   it('a prefetch that fails is dropped, and the kind loads when needed', async () => {
-    const { loader, delivery, idle } = load();
-    await loader.registry([ContentKind.Ancestry]);
+    const { loader, delivery, idle } = await loadedAncestry();
     delivery.offline = true;
 
     idle();
@@ -189,12 +211,11 @@ describe(ContentLoader, () => {
     delivery.offline = false;
     const registry = await loader.registry([ContentKind.Language]);
 
-    expect(registry.packs[0]?.otherEntries.map((language) => language.slug)).toStrictEqual(['language:common']);
+    expect(otherSlugs(registry)).toStrictEqual(['language:common']);
   });
 
   it('reads the manifest again when a re-seed since it was read leaves a bundle gone', async () => {
-    const { loader, delivery } = load();
-    await loader.registry([ContentKind.Ancestry]);
+    const { loader, delivery } = await loadedAncestry();
     delivery.reseed(reseeded);
 
     const registry = await loader.registry([ContentKind.Language]);
@@ -212,8 +233,7 @@ describe(ContentLoader, () => {
     const keys = await store.keys();
     const mechanics = keys.filter((kept) => kept.includes('ancestry.mech.'));
     await Promise.all(mechanics.map(async (key) => store.write(key, [{ truncated: true }])));
-    TestBed.resetTestingModule();
-    const { loader } = load(store);
+    const { loader } = nextVisit(store);
 
     const registry = await loader.registry([ContentKind.Ancestry]);
 
@@ -224,8 +244,7 @@ describe(ContentLoader, () => {
     const store = new MemoryBundleStore();
     const packCache: ContentPackCache = new Map();
     const first = await load(store, packCache).loader.registry([ContentKind.Ancestry]);
-    TestBed.resetTestingModule();
-    const { loader, delivery } = load(store, packCache);
+    const { loader, delivery } = nextVisit(store, packCache);
 
     const second = await loader.registry([ContentKind.Ancestry]);
 
@@ -242,9 +261,7 @@ describe(ContentLoader, () => {
     it('fetches the entry’s shard, and only that, once it is opened', async () => {
       const { loader, delivery } = load(new MemoryBundleStore(), new Map(), describedPacks);
 
-      const description = await loader.description(language);
-
-      expect(description).toStrictEqual({ text: spoken, untranslated: false });
+      await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
       expect(descriptionRequests(delivery.requests)).toHaveLength(1);
       expect(descriptionRequests(delivery.requests)[0]).toMatch(/^homebrew\/language\.desc\.en\.[\da-f]\./u);
     });
@@ -255,12 +272,9 @@ describe(ContentLoader, () => {
       await first.loader.description(language);
       await first.loader.description(language);
       expect(descriptionRequests(first.delivery.requests)).toHaveLength(1);
-      TestBed.resetTestingModule();
-      const { loader, delivery } = load(store, new Map(), describedPacks);
+      const { loader, delivery } = nextVisit(store, new Map(), describedPacks);
 
-      const description = await loader.description(language);
-
-      expect(description).toStrictEqual({ text: spoken, untranslated: false });
+      await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
       expect(delivery.requests).toStrictEqual(['manifest']);
     });
 
@@ -280,12 +294,9 @@ describe(ContentLoader, () => {
       const kept = await store.keys();
       const shards = kept.filter((key) => key.includes('.desc.'));
       await Promise.all(shards.map(async (key) => store.write(key, { [language.id]: 'truncated' })));
-      TestBed.resetTestingModule();
-      const { loader } = load(store, new Map(), describedPacks);
+      const { loader } = nextVisit(store, new Map(), describedPacks);
 
-      const description = await loader.description(language);
-
-      expect(description).toStrictEqual({ text: spoken, untranslated: false });
+      await expect(loader.description(language)).resolves.toStrictEqual(SPOKEN_DESCRIPTION);
     });
   });
 
