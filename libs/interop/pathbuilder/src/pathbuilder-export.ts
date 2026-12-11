@@ -202,6 +202,30 @@ export const PathbuilderBuild = z.looseObject({
 
 export type PathbuilderBuild = z.output<typeof PathbuilderBuild>;
 
+/**
+ * The fields of an export's build that the reader leaves out on purpose, each with why. Every other field is in
+ * `PathbuilderBuild`: read, and carried onto the character or compared in the discrepancy report (`mods` carries the
+ * Potency Bonus and custom bonuses only that report reads). A test fails on a field of a fixture that is in neither, so
+ * a field Pathbuilder adds is decided here, not dropped by accident.
+ */
+export const IGNORED_BUILD_FIELDS = {
+  age: 'The character has no field for it; the appearance and personality notes are free text the player writes.',
+  gender: 'The character has no field for it; the appearance and personality notes are free text the player writes.',
+  alignment: 'The remaster dropped alignment (Player Core), and the character has no field for it.',
+  xp: "The character stores its level, not experience points; the export's level is read.",
+  size: "A character's size comes from its ancestry's content, so the export's would only repeat it.",
+  sizeName: "A character's size comes from its ancestry's content, so the export's would only repeat it.",
+  resistances:
+    "Resistances come from the rules of the feats, features and items the character holds; the export's list is a computed total, and the discrepancy report does not compare it yet.",
+  specificProficiencies:
+    'A list of weapons and armor ranked by name, empty in both fixtures; proficiencies come from rules, and the discrepancy report compares the ranks.',
+  inventorMods:
+    "An Inventor's innovation modifications, empty in both fixtures; no class feature of that shape is imported yet.",
+  formula:
+    'Crafting formulas wait for the formula book (#2388 feat(play): formula book), then #2572 feat(interop): carry the crafting formulas a Pathbuilder export lists.',
+  pets: 'Pets are carried by #2166 feat(interop): import a Pathbuilder pet.',
+} as const satisfies Readonly<Record<string, string>>;
+
 /** The file as exported. `success: false` is how Pathbuilder marks a failed export. */
 export const PathbuilderExport = z.looseObject({
   success: z.boolean(),

@@ -862,7 +862,10 @@ GM added is the GM's to remove, as for an override.
   `ancestryFlaws` the ancestry doesn't flaw already takes a flaw slot, once, in export order. No modifier is stored:
   Pathbuilder's scores are only a check. The import report (unmatched names by kind, the filled fields the character
   can't hold yet, the boosts no slot took, and each attribute whose derived modifier differs from Pathbuilder's) is
-  returned, not stored: the sheet shows it until dismissed or reloaded. A dual class
+  returned, not stored: the sheet shows it until dismissed or reloaded. Fields of the export the reader leaves out are
+  listed with a reason in `IGNORED_BUILD_FIELDS` (`age`, `gender`, `alignment`, `xp`, `size`, `sizeName`, `resistances`,
+  `specificProficiencies`, `inventorMods`, and `formula` and `pets` until their stories land); a test fails on a fixture
+  field that is neither read nor listed. A dual class
   ([#549](https://github.com/DavidDudson/pioneer/issues/549)) is carried when the second class matches loaded content
   and a pack defines the Dual Class variant rule: the second class goes in its slot, the second entry of
   `classBoosts` in its `secondClass` boost set, and the variant rule is enabled for the character (a
