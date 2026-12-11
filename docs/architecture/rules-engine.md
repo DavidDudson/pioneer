@@ -818,6 +818,16 @@ breath resistance and extra jaws damage), a formula over `@item`, or a Strike wi
 backlog.
 The engine applies the replaced statistics, Strikes, temporary Hit Points, defences, traits and restrictions.
 
+#### Apparition avatar forms
+
+An Animist's apparition has an avatar form, written in its class feature as an `Avatar` block (speeds, Strikes at +33).
+Each is a committed `Spell Effect: Avatar (<form>)` effect in the pack of the book that prints it: the same Huge
+`BattleForm` as a deity's Avatar (AC 25 + level, 30 temporary Hit Points, Athletics +35), with the apparition's speeds,
+Strikes and terrain immunities. Incarnate Dungeon's either-or speed is two effects. Supreme Incarnation's Avatar
+manifests the primary apparition's form; like a deity's Avatar, the player applies the effect by hand, because the
+Avatar spell lists no forms. Grab and the Medusa's persistent poison are in the effect text, not the engine.
+`apparition-avatars.test.ts` checks that every `Avatar` block has a form.
+
 #### Replaced statistics
 
 `battleFormInPlay` picks the form in force: a `BattleForm` element whose predicate holds, the one with the smallest
