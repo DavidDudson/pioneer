@@ -35,12 +35,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.jD0M3yV6gjkXafsJ",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -135,20 +129,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core-2",
-      "slug": "action:vampire-nosferatu-plagued-coffin-restoration",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.hOOXkWcTw9EFKJev",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
         }
       ]
     },
@@ -2463,12 +2443,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "planar sight 120 feet"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
         },
         {
           "type": "field",
@@ -5519,12 +5493,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Hidden Mind"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -7556,12 +7524,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Unfettered Movement"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"
@@ -7707,12 +7669,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.Note",
           "raw": {
             "key": "Note",
@@ -7736,12 +7692,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
         }
       ]
     },
@@ -7756,12 +7706,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
         },
         {
           "type": "field",
@@ -7789,12 +7733,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
         }
       ]
     },
@@ -7815,12 +7753,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
         },
         {
           "type": "field",
@@ -7854,12 +7786,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Soul Anchor"
         }
       ]
     },
@@ -9860,12 +9786,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "Truespeech"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Unfettered Movement"
         },
         {
           "type": "field",
@@ -12368,12 +12288,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -12638,20 +12552,6 @@
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "holy"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core-2",
-      "slug": "creature:vigilia",
-      "foundry": "Compendium.pf2e.pathfinder-monster-core-2.Actor.9FaVwxdsH5w0e114",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
         }
       ]
     },
@@ -13004,12 +12904,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Hidden Mind"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.Note",
           "raw": {
             "key": "Note",
@@ -13057,12 +12951,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "Telepathy 100 feet"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Hidden Mind"
         },
         {
           "type": "field",
@@ -13224,12 +13112,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "snow vision"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
         },
         {
           "type": "field",

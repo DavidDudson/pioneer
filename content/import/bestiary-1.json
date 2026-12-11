@@ -6053,12 +6053,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Raise a Shield"
-        },
-        {
-          "type": "field",
           "reason": "unresolved-reference",
           "field": "spellcasting.spells",
           "raw": "Tongues (Constant)"

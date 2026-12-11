@@ -111363,6 +111363,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -111370,7 +111382,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },
@@ -111900,6 +111917,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -111907,7 +111936,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },
@@ -112497,6 +112531,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -112504,7 +112550,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },
@@ -113071,6 +113122,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -113078,7 +113141,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },
@@ -113742,6 +113810,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -113749,7 +113829,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },
@@ -114249,6 +114334,18 @@
         },
         {
           "name": "Soul Anchor",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                }
+              ]
+            }
+          ],
           "traits": ["divine"],
           "description": [
             {
@@ -114256,7 +114353,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature within 60 feet would drop to 0 Hit Points"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within 60 feet would drop to 0 Hit Points"
                 }
               ]
             },

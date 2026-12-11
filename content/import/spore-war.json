@@ -1919,12 +1919,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Unfettered Movement"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "cold-iron"

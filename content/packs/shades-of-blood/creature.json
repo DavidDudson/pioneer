@@ -16501,6 +16501,23 @@
         },
         {
           "name": "Frustrated Rage",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requirements",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Losko misses a Strike against a creature"
+                }
+              ]
+            }
+          ],
           "requirements": [
             {
               "type": "paragraph",
@@ -16519,7 +16536,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Requirements",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Requirements",
                   "marks": ["strong"]
                 },
                 {

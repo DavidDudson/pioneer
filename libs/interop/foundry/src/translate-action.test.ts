@@ -218,13 +218,11 @@ describe('translateKindData: action values', () => {
     });
   });
 
-  test('a set system field with no place in the schema is reported; one left at its default is not', () => {
+  test('a death note is a display flag left out on purpose; a field left at its default is not reported', () => {
     const translation = translate([
       action({ actions: { value: 1 }, deathNote: true, subfeatures: { keyOptions: [] } }),
     ]);
 
-    expect(translation.kindDataGaps).toEqual([
-      { entry: idOf('action:test-action'), reason: KindDataGapReason.UnmappedField, field: 'deathNote', raw: true },
-    ]);
+    expect(translation.kindDataGaps).toEqual([]);
   });
 });

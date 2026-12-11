@@ -16576,6 +16576,18 @@
       "abilities": [
         {
           "name": "Ferocious Fall",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The orc raiding party is about to lose a segment due to passing a Hit Point threshold"
+                }
+              ]
+            }
+          ],
           "traits": [],
           "description": [
             {
@@ -16583,7 +16595,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "The orc raiding party is about to lose a segment due to passing a Hit Point threshold"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The orc raiding party is about to lose a segment due to passing a Hit Point threshold"
                 }
               ]
             },

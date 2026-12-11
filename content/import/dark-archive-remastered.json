@@ -66,12 +66,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.cfqRc4clMniqQNsl",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         }
@@ -122,20 +116,6 @@
             "type": "{item|flags.system.rulesSelections.shiftingIridescence}",
             "value": "ternary(gte(@actor.level,17),15,ternary(gte(@actor.level,9),10,5))"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-primeval-grasp-for-life",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.R0tsWv6QHd2jbQON",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
         }
       ]
     },

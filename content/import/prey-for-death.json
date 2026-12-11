@@ -436,12 +436,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Fervent Casting"
-        },
-        {
-          "type": "field",
           "reason": "unresolved-reference",
           "field": "items",
           "raw": "Iron Religious Symbol of Gorum"
@@ -1377,12 +1371,6 @@
               "value": 2
             }
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Fervent Casting"
         },
         {
           "type": "field",
