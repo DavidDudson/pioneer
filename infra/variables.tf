@@ -74,6 +74,17 @@ variable "oauth" {
   }
 }
 
+variable "backup_retention_days" {
+  description = "How long a nightly dump is kept in the pioneer-backups R2 bucket."
+  type        = number
+  default     = 30
+
+  validation {
+    condition     = var.backup_retention_days >= 7
+    error_message = "Keep dumps for at least a week, so a slow-moving corruption is still recoverable."
+  }
+}
+
 variable "github_repository" {
   description = "owner/name of the GitHub repository whose production environment may assume the deploy role."
   type        = string
