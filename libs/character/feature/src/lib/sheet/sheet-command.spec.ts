@@ -9,6 +9,7 @@ const READY: CompanionActionState = {
   phase: TurnPhase.Turn,
   status: CompanionStatus.Active,
   commanded: false,
+  supporting: false,
   busy: false,
 };
 
@@ -35,6 +36,10 @@ describe(canSpendOnCompanion, () => {
 
   it('refuses it for a companion that was commanded this turn', () => {
     expect(canSpendOnCompanion({ ...READY, commanded: true })).toBe(false);
+  });
+
+  it('refuses it for a companion that is supporting', () => {
+    expect(canSpendOnCompanion({ ...READY, supporting: true })).toBe(false);
   });
 
   it('refuses it while the content lacks the action', () => {

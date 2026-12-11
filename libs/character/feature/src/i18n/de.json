@@ -700,6 +700,7 @@
       "amount": "Trefferpunkte für {name}",
       "command": "{name} befehlen",
       "commanded": "Befohlen: 2 Aktionen in diesem Zug",
+      "supporting": "Unterstützt: Ihr habt seinen Unterstützungsvorteil bis zum Beginn Eures nächsten Zugs",
       "support": "{name} unterstützen",
       "noConditions": "Keine Zustände beim Gefährten"
     },
@@ -1128,6 +1129,7 @@
     "effectNoUses": "Dieser Effekt hat keine Nutzungen zum Verbrauchen.",
     "companionUnknown": "Dieser Gefährte gehört nicht zu diesem Charakter. Laden Sie den Bogen neu und versuchen Sie es erneut.",
     "companionInactive": "Nur ein Gefährte, der bei seinem Meister ist, kann Befehle erhalten.",
+    "companionOccupied": "Ein Gefährte, der in diesem Zug Befehle erhalten hat, kann nicht unterstützen, und ein unterstützender kann keine Befehle erhalten.",
     "companionIllegal": "Ein Gefährte kann von seinem aktuellen Status nicht in diesen wechseln. Ein toter Gefährte kann nur wiedererweckt werden.",
     "consumableNotHeld": "Dieser Gegenstand ist kein Verbrauchsgut, das Sie halten.",
     "consumableWrongAction": "Dieser Verbrauch ist nicht die Aktivierung dieses Verbrauchsguts.",

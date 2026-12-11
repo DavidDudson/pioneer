@@ -97,6 +97,9 @@ export class SheetFamiliarControls {
   /** Whether the familiar was commanded this turn, and so has its 2 actions. */
   protected readonly commanded = computed((): boolean => this.#entry().commanded);
 
+  /** Whether the companion is supporting, so its master has the Support Benefit until its next turn. */
+  protected readonly supporting = computed((): boolean => this.#entry().supporting);
+
   /** A Command is spent during a turn, on a familiar that is with its master and not yet commanded. */
   protected readonly canCommand = computed((): boolean => {
     const registry = this.#registry.data();
@@ -107,6 +110,7 @@ export class SheetFamiliarControls {
       phase: turn?.phase,
       status: this.#entry().status,
       commanded: this.commanded(),
+      supporting: this.supporting(),
       busy: this.busy(),
     });
   });
@@ -128,6 +132,7 @@ export class SheetFamiliarControls {
       phase: this.#play.play.data()?.play.turn?.phase,
       status: this.#entry().status,
       commanded: this.commanded(),
+      supporting: this.supporting(),
       busy: this.busy(),
     }),
   );
@@ -185,6 +190,11 @@ export class SheetFamiliarControls {
 
     if (action !== undefined) {
       await this.#send({ field: PlayCommandField.SpendAction, id: SpendId.parse(newId()), action, cost: ONE_ACTION });
+      await this.#send({
+        field: PlayCommandField.SetCompanionSupporting,
+        companion: this.companion(),
+        supporting: true,
+      });
     }
   };
 

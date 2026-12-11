@@ -150,6 +150,7 @@ describe(companionCardView, () => {
         temp: HitPoints.parse(3),
         conditions: [],
         commanded: false,
+        supporting: false,
       },
     });
 
@@ -170,6 +171,7 @@ describe(companionCardView, () => {
         temp: HitPoints.parse(0),
         conditions: [],
         commanded: false,
+        supporting: false,
       },
     });
 

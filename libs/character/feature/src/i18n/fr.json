@@ -700,6 +700,7 @@
       "amount": "Points de vie de {name}",
       "command": "Commander {name}",
       "commanded": "Commandé : 2 actions ce tour-ci",
+      "supporting": "Soutien : vous avez son avantage de soutien jusqu'au début de votre prochain tour",
       "support": "Soutenir {name}",
       "noConditions": "Aucun état sur le compagnon"
     },
@@ -1128,6 +1129,7 @@
     "effectNoUses": "Cet effet n’a aucune utilisation à dépenser.",
     "companionUnknown": "Ce compagnon n’en est pas un de ce personnage. Rechargez la fiche et réessayez.",
     "companionInactive": "Seul un compagnon qui est avec son maître peut recevoir des ordres.",
+    "companionOccupied": "Un compagnon qui a reçu des ordres ce tour ne peut pas soutenir, et un compagnon qui soutient ne peut pas recevoir d'ordres.",
     "companionIllegal": "Un compagnon ne peut pas passer à ce statut depuis son état actuel. Un compagnon mort ne peut qu’être ressuscité.",
     "consumableNotHeld": "Cet objet n’est pas un consommable que vous tenez.",
     "consumableWrongAction": "Cette dépense n’est pas l’activation de ce consommable.",

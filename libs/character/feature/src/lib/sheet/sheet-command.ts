@@ -9,14 +9,25 @@ export interface CompanionActionState {
   readonly status: CompanionStatus;
   /** It was commanded this turn already: a commanded companion has used its actions and cannot Support. */
   readonly commanded: boolean;
+  /** It is supporting: until its master's next turn it takes only basic move actions, so it cannot be commanded or Support again. */
+  readonly supporting: boolean;
   /** A change is on its way. */
   readonly busy: boolean;
 }
 
 /**
  * Command an Animal gives a companion 2 actions, and Support asks for one, both on its master's turn. Either is spent
- * on a companion that is with its master and not yet commanded; a dead or absent one cannot be (animal-companions.md).
+ * on a companion that is with its master and not yet commanded or supporting; a dead or absent one cannot be (animal-companions.md).
  */
-export function canSpendOnCompanion({ hasAction, phase, status, commanded, busy }: CompanionActionState): boolean {
-  return hasAction && phase === TurnPhase.Turn && status === CompanionStatus.Active && !commanded && !busy;
+export function canSpendOnCompanion({
+  hasAction,
+  phase,
+  status,
+  commanded,
+  supporting,
+  busy,
+}: CompanionActionState): boolean {
+  return (
+    hasAction && phase === TurnPhase.Turn && status === CompanionStatus.Active && !commanded && !supporting && !busy
+  );
 }
