@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797000429873,
+  "lastUpdate": 1797000532141,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -11212,6 +11212,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7254,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "01cf4336b970471d35d565bc5b33257507d118ae",
+          "message": "test(campaign): share one campaignApp builder across the route specs (#2911)\n\nFive campaign route specs each copied about 40 lines wiring the same\nin-memory services. campaignApp() takes the clock, member directory,\ncharacter directory and pack catalog a spec varies.\n\nRefs #2844\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:44:18+10:00",
+          "tree_id": "a409155f1f225d71cc2e166117ce9c68abbc76c8",
+          "url": "https://github.com/DavidDudson/pioneer/commit/01cf4336b970471d35d565bc5b33257507d118ae"
+        },
+        "date": 1797000527465,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4894,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7257,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
