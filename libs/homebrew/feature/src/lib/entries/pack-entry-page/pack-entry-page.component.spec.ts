@@ -110,7 +110,13 @@ describe('PackEntryPage', () => {
     const save = await vi.waitFor(() => http.expectOne(`/api/homebrew/packs/${id}/entries/${entryId}`));
 
     expect(save.request.method).toBe('PATCH');
-    expect(save.request.body).toStrictEqual({ name: 'Rending Blow', rarity: 'common', level: 3, traits: ['fighter'] });
+    expect(save.request.body).toStrictEqual({
+      name: 'Rending Blow',
+      rarity: 'common',
+      sourceUrl: undefined,
+      level: 3,
+      traits: ['fighter'],
+    });
     save.flush({ ...strike, name: 'Rending Blow' });
     // The change refetches the list and the pack before the page leaves.
     await vi.waitFor(() => {
@@ -124,6 +130,24 @@ describe('PackEntryPage', () => {
     await vi.waitFor(() => {
       expect(router.url).toBe(`/homebrew/${id}`);
     });
+  });
+
+  it('saves a source link and shows the one the entry has', async () => {
+    const harness = await open([{ ...strike, sourceUrl: 'https://example.com/a' }]);
+    const root = present(harness.routeNativeElement);
+    await vi.waitFor(() => {
+      expect(root.querySelectorAll('input')[1]?.value).toBe('https://example.com/a');
+    });
+    const link = present(root.querySelectorAll('input')[1]);
+    link.value = 'https://example.com/b';
+    link.dispatchEvent(new Event('input'));
+    harness.detectChanges();
+
+    present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    const http = TestBed.inject(HttpTestingController);
+    const save = await vi.waitFor(() => http.expectOne(`/api/homebrew/packs/${id}/entries/${entryId}`));
+
+    expect(save.request.body).toMatchObject({ sourceUrl: 'https://example.com/b' });
   });
 
   it('says so when the entry is not in the live list', async () => {
